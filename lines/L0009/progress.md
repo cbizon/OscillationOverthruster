@@ -12,7 +12,7 @@
 - 12b4023 = D0108: consistent_modes slip test at SLIP_ROLL (was SLIP0).
 - 604866a = D0109: `SLIP_HOLD = 1e-9` (integrate's start tolerance, named): consistent_modes
   slip test and held-drift count use it. Hysteresis: stop at 1e-10, slip again above 1e-9.
-- Scripts: `diag/collapse_probe.py snap.pkl out.jsonl cap t_stop [h_small n_log t_from]`
+- Scripts (e01c2f1): `diag/collapse_probe.py snap.pkl out.jsonl cap t_stop [h_small n_log t_from]`
   (every trial step below h_small after t_from: modes, slips, N, friction ratio, event
   values); `diag/steps_probe.py` takes an optional t_stop (f04_step.pkl has none).
 - Method tests 57 pass at 604866a. RUN PYTHON WITH
