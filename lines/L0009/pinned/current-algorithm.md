@@ -1,7 +1,7 @@
 # Resting-contact method (line L0009): the current algorithm
 
 As built on branch `method/rest` (worktree `sequel-data/worktrees/rest`), as of the
-2026-11-28 08:44Z run of line L0009 (method/rest 828dc7b: two stacks whose spheres touch below v_rest join into one stack, D0105, tested in E0129; before it dbc0f59: the check of pairs inside a stack ignores crossings within the touch search's round-off floor, D0104, tested in E0126; before it 39e28e3: spheres detached by a pulling contact at a stack's start stay in it as members with no contact, D0103, tested in E0122; contacts carried over rolling keep rolling at a new stack's start, D0101, and a touch on a stack sphere is reported where the gap actually crosses the search floor, D0102, both tested in E0120 and E0121; pairs inside a stack checked, D0100; direct force-matrix build, E0117; earlier versions tested in E0108 to E0116). Source: `granular/edmd.py`, `granular/sim.py`,
+2026-11-29 05:07Z run of line L0009 (method/rest 20a39a8: the touch that makes a new stack from a live one keeps the contacts that were rolling there rolling, removing their slip with tangential impulses, D0106, tested in E0131; before it 828dc7b: two stacks whose spheres touch below v_rest join into one stack, D0105, tested in E0129; before it dbc0f59: the check of pairs inside a stack ignores crossings within the touch search's round-off floor, D0104, tested in E0126; before it 39e28e3: spheres detached by a pulling contact at a stack's start stay in it as members with no contact, D0103, tested in E0122; contacts carried over rolling keep rolling at a new stack's start, D0101, and a touch on a stack sphere is reported where the gap actually crosses the search floor, D0102, both tested in E0120 and E0121; pairs inside a stack checked, D0100; direct force-matrix build, E0117; earlier versions tested in E0108 to E0116). Source: `granular/edmd.py`, `granular/sim.py`,
 `granular/stack.py`, `granular/rest_kernel.py` on that branch; design in
 `lines/L0009/design.md`; decisions D0073 to D0085 and later ones in
 `ledger/decisions.jsonl`. Units: sphere diameter D, gravity g, sphere mass.
@@ -79,7 +79,12 @@ sphere k touches a STACK sphere h:
                                      if k was riding; one restitution-0 touch over
                                      the whole new stack removes every closing
                                      contact's approach by normal impulses, the
-                                     plate immovable (D0089)
+                                     plate immovable (D0089); contacts that were
+                                     rolling in the live stack also have their
+                                     slip removed in the same touch, by tangential
+                                     impulses on velocities and spins, so they stay
+                                     rolling (D0106, 2026-11-29; applies to every
+                                     touch below: two stacks, side wall, inner pair)
     else:                            break the stack, ordinary collision follows
 
 a contact whose push would be negative ("pulls") is not a contact:
@@ -154,7 +159,9 @@ at a stack's start: a contact that slips, or needs more than 0.5 × push to
     live stack the new one comes from (join, split, wall or inner join,
     dropped contact) keeps rolling unless it needs more than 0.5 × push:
     its slip there is the integration's drift, e.g. 1.75e-11 (D0101,
-    2026-11-28)
+    2026-11-28); the touch's impulses no longer give it slip (D0106: before
+    it, seed 1's side-wall joins left such contacts slipping 1.8e-8 to
+    3.6e-8, above the start check's 1e-9, and every start was refused, E0130)
 plate work and friction loss: integrated with the motion and booked in the
     engine's energy accounts at each span's end, with the plate's vertical
     impulse (change of the stack's vertical momentum plus its weight × time)

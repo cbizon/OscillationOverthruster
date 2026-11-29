@@ -1,0 +1,87 @@
+{
+ "experiment_id": "E0131",
+ "line_id": "L0009",
+ "commit": "20a39a8 (method/rest, D0106); probe 0081a6d",
+ "results": {
+  "seed1": {
+   "start": "runs/E0130/snap.pkl (A0232), t 5.921597447285378",
+   "cap_cpu_s": 699.794741004,
+   "calls": [
+    {
+     "kind": "call",
+     "n": 0,
+     "name": "_on_span_end",
+     "t": 5.921597447285378,
+     "i": 84,
+     "j": -1,
+     "moved": {
+      "wall_joined": 1,
+      "held_projected": 1
+     },
+     "sizes": [
+      5
+     ],
+     "cpu": 699.794
+    }
+   ],
+   "furthest_event_time": 5.921597447285378,
+   "e0129_same_call": "call 37: moved broken, start_refused, wall_joined, held_kept 3",
+   "start_refused_at_cap": 5,
+   "touch_max_gain": 6.593537445805659e-17,
+   "held_projected": 1
+  },
+  "f04": {
+   "start": "runs/E0129/f04_step.pkl (A0231), 5.29",
+   "cap_cpu_s": 699.783202979,
+   "n_calls": 17,
+   "furthest_event_time": 5.293388390290797,
+   "last_call_cpu_before": 43.174,
+   "longest_call_s": 656.6,
+   "first_difference_from_E0129": "its call 1 (E0129 call 289, 5.290941982706351): E0129 start_refused, here joined with held_projected",
+   "held_projected": 8,
+   "start_refused_at_cap": 47,
+   "start_refused_at_start": 47,
+   "touch_max_gain": 1.4051651156811285e-15,
+   "e0129_at_equal_point": "E0129 passed 5.2933 69 s after 5.29 and reached 5.294985 at 479 s"
+  },
+  "step_probe": {
+   "file": "steps.jsonl, steps2.jsonl",
+   "first_integrate": "5.921597447285378 -> 5.927292214677028 in 179 steps, 5.1 CPU s, ends at contact 5 sticking ('roll')",
+   "second_integrate": "reaches 5.928664226 then steps of 1.26e-12 to 1.58e-12 for >6000 steps (cap 150 s), t advancing 4.4e-10 per 500 steps",
+   "contact": "contact 3 (body 3 on body 2), sliding at the friction limit: slip 4.68e-8 at step 300 (h 1.2e-8), 4.33e-12 at step 600 (h 1.6e-12); its event value (slip along its start direction) equals the slip and never reaches zero"
+  }
+ },
+ "conclusion": "Falsified as registered. D0106 acted: seed 1's first call, refused in E0129 (call 37), now starts the five-sphere stack (held_projected 1, no refusal), and at f* 0.4 the run differs from E0129 at its call 1 (a refused start there becomes a join). No energy gain beyond round-off (6.6e-17 seed 1; f* 0.4 maximum unchanged at 1.4e-15). But neither layer got further at equal CPU: seed 1 spent its whole 700 s cap in that first handler call, f* 0.4 reached 5.293388 by 43 s and then spent 656 s in one stack-hit call. The probe shows why in seed 1: the accepted stack integrates normally for 0.0057 time units (5.1 s), then a sliding contact's slip decays toward zero and the integrator's steps collapse to ~1.4e-12 without ever locating the slip-zero event (the friction force jumps at zero slip and the error control rejects any step that crosses it). The f* 0.4 stall was not probed.",
+ "files": [
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0131/f04.out",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0131/f04_log.jsonl",
+   "bytes": 4145,
+   "sha256": "7b79ec6e8155b17409876240987a2a7726eb0db62718d362a36baa73747784b3"
+  },
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0131/s1.out",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0131/s1_log.jsonl",
+   "bytes": 1833,
+   "sha256": "6ad330d06409a43f5c3e22f5740f33c1fe5b646bbfef84fd138910108d131390"
+  },
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0131/steps.jsonl",
+   "bytes": 1325,
+   "sha256": "0d9447794a3ab13b0e9fae970bf2be6d2af67abb9d0fbb671cf0d9a1863c1b9a"
+  },
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0131/steps2.jsonl",
+   "bytes": 4650,
+   "sha256": "aa4744f31a7d2b891e77638b52af87409d11ff89de14167660b917fe62716664"
+  }
+ ]
+}
