@@ -1,6 +1,56 @@
 # L0009 Option four — progress
 
-## Current state (after the Nov 29 05:07Z timer run, summary sessions/2026-11-29-L0009.json)
+## Current state (after the Nov 29 06:14Z timer run, summary sessions/2026-11-29-L0009-2.json)
+
+**Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip 604866a.**
+- dddac61 = D0107: `stack.SLIP_ROLL = 1e-10`. A sliding contact's event value is
+  min(slip . sref, |slip| - SLIP_ROLL), so its 'roll' event fires when the slip falls to the
+  floor; below SLIP_ROLL a sliding contact's friction follows its hint (was SLIP0 1e-13).
+  `consistent_modes(t, y, rolled=k)` skips the slip test for the just-rolled contact (sim.py
+  `_stack_span` and `evolve` pass it). Counters `floor_rolled`, `floor_slip_max` (roll events
+  that leave slip > SLIP0). Coulomb-time test loosened to the 1e-10 residual.
+- 12b4023 = D0108: consistent_modes slip test at SLIP_ROLL (was SLIP0).
+- 604866a = D0109: `SLIP_HOLD = 1e-9` (integrate's start tolerance, named): consistent_modes
+  slip test and held-drift count use it. Hysteresis: stop at 1e-10, slip again above 1e-9.
+- Scripts: `diag/collapse_probe.py snap.pkl out.jsonl cap t_stop [h_small n_log t_from]`
+  (every trial step below h_small after t_from: modes, slips, N, friction ratio, event
+  values); `diag/steps_probe.py` takes an optional t_stop (f04_step.pkl has none).
+- Method tests 57 pass at 604866a. RUN PYTHON WITH
+  `/Users/bizon/Projects/experiments/sequel.L0009/.venv/bin/python`; ALWAYS give a CPU cap.
+- No `ps` here: read /proc/<pid>/stat (fields 14+15 = CPU ticks); finished jobs stay zombies.
+
+Results this run:
+- Checker (Nov 29 05:07Z review): the slip circles at ~5e-12, never crosses zero, so the
+  planned 'sign change on rejected steps' fix would not fire. Taken: D0107 floor instead.
+  The checker's out-of-plane point: the layer is planar (all y = 0.5263, vy = 0 at start), but
+  inside the stack vy, wx, wz grow from 1e-24 to ~1e-13 near zero slip (round-off amplified).
+- E0132 (D0107, falsified on completion): acted (roll event at 5.928664226077734, the E0131
+  collapse instant); seed 1 reached 5.9249018811 then stuck; f* 0.4 stuck at 5.2948472555
+  (a floor-rolled contact re-slipped by the 1e-13 slip test -> D0108).
+- E0133 (D0108, falsified on f* 0.4): seed 1 completes 5.93 (143 s); f* 0.4 stuck at
+  5.2951862987 (two contacts at 1.0e-10 + round-off sent each other sliding -> D0109).
+- E0134 (D0109, supported): seed 1 completes 5.92 -> 5.93 in 105.6 CPU s; f* 0.4 completes
+  5.29 -> 5.30 in 134.3 CPU s. floor_rolled 48 / 91; touch_max_gain 7.1e-17 / 1.4e-15.
+
+## What's next
+
+0. Run on: seed 1 from 5.92 (A0232 snap.pkl, t_stop 5.93) on to 6.0 and beyond; f* 0.4 from
+   runs/E0129/f04_step.pkl (5.29) on; seed 2 from its last state (E0116, older code; may need
+   regenerating). Pass an out.pkl to trace_live so step-end pickles are kept (this run kept
+   none: the 5.93 / 5.30 states must be regenerated, ~2 min CPU each). Record CPU per unit of
+   simulated time; trace the first new stall with collapse_probe.py.
+1. Is D0103 still needed? Singular force matrices (E0117). Residual-slip removal by impulse at
+   the floor roll (exact rolling) if the 1e-10 residual ever matters.
+2. Open to Chris: D0105 (join stacks), D0106 (held contacts stick through a touch), the slip
+   floor (D0107-D0109); immovable bounce between v_rest and v_wake.
+
+## Jobs in flight
+
+None (all E0132-E0134 processes ended; active.jsonl has no L0009 entries). Snapshots kept:
+runs/E0130 (A0232), runs/E0129 (A0231), E0128, E0125, E0121, E0119, E0118, E0114.
+Data this run: runs/E0132 (A0234), E0133 (A0235), E0134 (A0236): logs only.
+
+## Older state (after the Nov 29 05:07Z timer run, summary sessions/2026-11-29-L0009.json)
 
 **Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip 0081a6d
 (code 20a39a8).**

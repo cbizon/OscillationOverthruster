@@ -1,0 +1,89 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0009",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "This timer run set out to unstick the two test layers. Each was spending its whole CPU cap inside one moving-stack integration, where a sliding contact was coming to rest. The checker had shown that the planned fix (look for the slip changing sign on rejected steps) could never fire, because the slip circles at about 5e-12 instead of crossing zero. In its place, a sliding contact now counts as stopped once its slip falls to 1e-10 (the slip floor), and a rolling contact counts as slipping only above 1e-9. With that, the seed 1 layer completes its step to 5.93 in 106 CPU seconds and the f* 0.4 layer its step to 5.30 in 134 CPU seconds, with no energy gain beyond round-off.",
+ "experiments": [
+  {
+   "experiment_id": "E0132",
+   "question": "Does treating a sliding contact as stopped once its slip falls to one ten-billionth (the slip floor) get seed 1's five-sphere stack past the point where the integrator's steps collapsed?",
+   "what_was_done": "Added the slip floor to the stack integrator. Ran seed 1 from the saved state at 5.9216 and the f* 0.4 layer from 5.29, each logging every handler call, plus a step-size probe on each. During the run I added a probe that logs every contact's state on very small steps; it was not in the registration.",
+   "result": "The fix acted. Exactly where the steps used to collapse, the integrator now stops with the contact switched to rolling, and seed 1 moved past its old furthest point within half a minute of CPU. Both layers then got stuck again in one call each, so I stopped them by hand after about nine minutes of CPU each. The new probe showed why at f* 0.4. A contact switched to rolling by the floor keeps up to 1e-10 of slip. At the next contact change, the stack's start check, which still treated anything above 1e-13 as slipping, sent it back to sliding. Its slip was already at the floor, so it stopped again at once, and the steps shrank to 5e-18.",
+   "takeaway": "The floor works where it was aimed. The test that switches a rolling contact back to sliding must agree with it."
+  },
+  {
+   "experiment_id": "E0133",
+   "question": "If the rolling contact's slip check uses the same 1e-10 as the floor, do both layers get past those stalls?",
+   "what_was_done": "Changed the check and reran both layers with a 400-second CPU cap, with the contact-state probe on f* 0.4.",
+   "result": "Seed 1 completed its step to 5.93 in 143 CPU seconds. f* 0.4 passed its stall but stuck a moment later. Two contacts sat at exactly 1e-10 slip plus round-off, at the limit of friction, and each roll event sent the other one sliding, all at a single instant.",
+   "takeaway": "The threshold where sliding stops and the one where rolling counts as slipping need a gap between them."
+  },
+  {
+   "experiment_id": "E0134",
+   "question": "With a rolling contact counting as slipping only above 1e-9 (ten times the floor, and the value the integrator already accepts at a stack's start), do both layers complete their steps?",
+   "what_was_done": "Changed the threshold and reran both layers with a 300-second CPU cap, plus the probe on f* 0.4.",
+   "result": "Both completed their steps. Seed 1 went from 5.92 to 5.93 in 106 CPU seconds; before this run it never got past 5.9216 in 900 seconds. f* 0.4 went from 5.29 to 5.30 in 134 CPU seconds; before, it stalled at 5.2934. The floor switched contacts to rolling 48 times in seed 1 and 91 times at f* 0.4, each leaving at most 1e-10 of slip. The largest energy gain in a touch stayed at 1.4e-15.",
+   "takeaway": "The stalls inside one stack integration, where a sliding contact comes to rest, are gone in both layers. The next question is how far the first drive cycle now gets, and at what cost per unit of simulated time."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "A sliding contact in a moving stack now counts as stopped once its slip falls to 1e-10, and a rolling contact counts as slipping only above 1e-9 (the slip floor, decisions D0107 to D0109). Each stopped contact keeps up to 1e-10 of slip while it rolls. Is that acceptable, or should the leftover slip be removed with a small impulse when the contact stops?",
+   "why_it_matters": "It sets how exactly rolling is enforced. With the leftover slip, velocities can be off by up to 1e-10; removing it is exact but adds a second correction step at every stop.",
+   "default_if_unanswered": "Keep the floor as it is, run the layers on, and remove the leftover slip only if the energy audit or a test shows it matters."
+  },
+  {
+   "question": "When a touch forms or changes a moving stack, contacts that were rolling now keep rolling through it (D0106, asked last run). Is that acceptable? And is joining two moving stacks that touch slower than the rest speed (D0105, asked Nov 28) acceptable?",
+   "why_it_matters": "Both decide how moving stacks interact. The alternatives brought back loops at a single instant.",
+   "default_if_unanswered": "Keep both."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Run both test layers and seed 2 on from these steps for as long as each run allows, keeping step pickles, and record CPU per unit of simulated time and the share of sphere-time in stacks.",
+   "rationale": "This is the first time both stuck layers complete a step. Whether cycle 0 finishes, and at what cost, is what the line's closing condition turns on."
+  },
+  {
+   "direction": "Remove the leftover slip at a floor stop with a tangential impulse (like D0106 does for held contacts), and compare the energy audit with and without it.",
+   "rationale": "This would make rolling exact and would let the slip checks go back toward round-off, if the 1e-10 leftover ever shows up in the audit."
+  },
+  {
+   "direction": "Check whether the out-of-plane motion that grows inside stacks (from 1e-24 to about 1e-13 near zero slip) matters, for example by projecting the planar layer's stacks back to the plane.",
+   "rationale": "The checker asked about it. It fed the circling slip, and in a planar layer it is pure round-off."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 0.85,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 0.88,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0009"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-29T06:14:05Z",
+  "actual_start": "2026-11-29T06:14:05Z",
+  "ended": "2026-11-29T06:52:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.85,
+  "cores_available": 33,
+  "disk_free_gb": {
+   "start": 73,
+   "end": 73
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0132",
+    "reason": "Both traces were stopped by hand at about 540 CPU s (cap 900), each stuck in one handler call. The cause was found and fixed in E0133 and E0134."
+   }
+  ],
+  "limits_hit": "CPU caps of 300 to 400 s per run, set by the time left; the final runs finished their steps well inside them. No step-end pickles were kept, so the next run has to regenerate the 5.93 and 5.30 states (about 2 CPU minutes each). CPU hours are this run's, against the 100 CPU-hour per-run limit (under 50%). From the processes' own CPU counters (/proc stat and the trace logs): E0132 about 2140 CPU s, E0133 564 s, E0134 277 s, plus tests and a short scratch probe. pmset, uptime, ps and caffeinate don't exist on this Linux worker, so sleep could not be checked; timestamps show no gap."
+ }
+}

@@ -474,6 +474,19 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, timer run: a slip floor ends the stalls inside stack integrations; both stuck layers complete their steps (ran Nov 29 06:14Z)
+
+Started by the line's timer; no instruction. Summary: `sessions/2026-11-29-L0009-2.json`.
+
+- Current state: the checker showed that near zero slip a sliding contact's slip circles at
+  about 5e-12 and never crosses zero, so the integrator could not stop it. A slip floor
+  (D0107: a sliding contact rolls once its slip falls to 1e-10) and a rolling tolerance ten
+  times higher (D0108, D0109: a rolling contact counts as slipping only above 1e-9) end both
+  stalls. Seed 1 completes 5.92 to 5.93 in 106 CPU s and f* 0.4 completes 5.29 to 5.30 in
+  134 CPU s (E0134, method/rest 604866a); E0132 and E0133 were the two intermediate steps.
+  No energy gain beyond round-off (1.4e-15).
+- Next: run the layers on from these steps (keep step pickles) and see how far cycle 0 gets.
+
 ### L0009, timer run: side-wall refusals traced and removed; stacks now stall where a sliding contact comes to rest (ran Nov 29 05:07Z)
 
 Started by the line's timer; no instruction. Summary: `sessions/2026-11-29-L0009.json`.
