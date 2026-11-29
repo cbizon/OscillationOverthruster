@@ -65,3 +65,9 @@ You asked:
 Answer:
 
 They should clearly be allowed to grow as needed.  I can't see any value to a limit- it's not physical, we're talking about 16 balls, we're not trying to run in a microprocessor.
+
+## 2026-11-29 17:47:48, Chris, from the dashboard
+
+Seed 2 reaches 6.34 cheaply (17 CPU seconds per unit time) and then hits a same-instant loop at 6.3463: a two-sphere stack built at the plate is cut by the plate at its own first instant, broken, and built again. 
+
+This seems like a fatal flaw in the algorithm.  Is it?  If so, what do we need to change to make it work?
