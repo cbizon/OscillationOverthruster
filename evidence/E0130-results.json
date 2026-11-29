@@ -1,0 +1,144 @@
+{
+ "experiment_id": "E0130",
+ "line_id": "L0009",
+ "commit": "828dc7b (method/rest); diag7.py committed in 20a39a8",
+ "results": {
+  "snapshot": {
+   "t": 5.921597447285378,
+   "handler": "_on_span_end",
+   "cpu_s": 85.57,
+   "from_": "runs/E0118/s1_f0.3_t5.92.pkl, run_to(5.93)"
+  },
+  "new_stack_contacts": [
+   [
+    1,
+    -1,
+    "roll"
+   ],
+   [
+    0,
+    1,
+    "roll"
+   ],
+   [
+    2,
+    1,
+    "slide"
+   ],
+   [
+    3,
+    2,
+    "slide"
+   ],
+   [
+    3,
+    -1,
+    "roll"
+   ],
+   [
+    4,
+    2,
+    "slide"
+   ],
+   [
+    3,
+    "wall0-1",
+    "roll"
+   ]
+  ],
+  "held": [
+   0,
+   1,
+   4
+  ],
+  "slip_before_projection": [
+   8.500145032286355e-17,
+   1.5208508131795946e-17,
+   0.04037797295048611,
+   1.2061018317297397e-07,
+   1.1559257593203362e-15,
+   0.031044081755655945,
+   0.65426520198735
+  ],
+  "slip_at_start": [
+   1.7834777999922724e-08,
+   1.7723656792220393e-08,
+   0.040377954218190446,
+   1.0191207931188328e-07,
+   3.597825544850144e-08,
+   0.031044106630851345,
+   0.6542652019873395
+  ],
+  "projection": {
+   "plate_jz": 3.8589128385753075e-08,
+   "plate_work": 2.5247525266189632e-08,
+   "n_impulses": 7,
+   "max_dv": 3.597825429257568e-08
+  },
+  "switched_by_consistent_modes": [
+   6
+  ],
+  "modes_after": [
+   "roll",
+   "roll",
+   "slide",
+   "slide",
+   "roll",
+   "slide",
+   "slide"
+  ],
+  "push_N": [
+   7.3753126942897245,
+   2.9051196405827073,
+   1.6760562460945425,
+   4.5538478683411565,
+   7.770823478674216,
+   2.9624509637573717,
+   1.218819702326289
+  ],
+  "friction_ratio": [
+   0.21041043302008627,
+   0.051547413153211735,
+   0.9999999999999999,
+   1.0,
+   0.42917306964536234,
+   1.0,
+   1.0
+  ],
+  "integrate_refused": "stack start: conditions violated [1, 3, 9]",
+  "refused_entries_as_contacts": [
+   0,
+   1,
+   4
+  ],
+  "held_slip_before": [
+   8.500145032286355e-17,
+   1.5208508131795946e-17,
+   1.1559257593203362e-15
+  ],
+  "held_slip_after": [
+   1.7834777999922724e-08,
+   1.7723656792220393e-08,
+   3.597825544850144e-08
+  ]
+ },
+ "conclusion": "Supported. The refusal lists entries 1, 3, 9 = rolling-condition entries of contacts 0, 1, 4, which are exactly the three contacts held rolling (D0101). Their slip is 8.5e-17, 1.5e-17, 1.2e-15 before the wall touch projection and 1.78e-8, 1.77e-8, 3.60e-8 after it; the projection's largest velocity change is 3.6e-8 (the wall approach removed by normal impulses over the stack). consistent_modes skips the slip test for held contacts, integrate refuses rolling contacts slipping above 1e-9. No contact pulls (all pushes positive); the new wall contact itself is switched to sliding (slip 0.654) and sits at the friction limit as do the three sliding contacts.",
+ "files": [
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0130/snap.pkl",
+   "bytes": 16043675,
+   "sha256": "f2686a0df8738d986bca0f4983b2333c273bc949dc9b53198c2fa1378097f2e5"
+  },
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0130/snap.log",
+   "bytes": 65,
+   "sha256": "cb1978f37b8267ca65f6b932a391cb359b3bef9a97a38e41e8dfaf9e91c522e8"
+  },
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0130/diag7_one.json",
+   "bytes": 2311,
+   "sha256": "ea7c6dab3d7173166001e54ed3d240d6eace98958cebe372ba8eddd10d317ed2"
+  }
+ ],
+ "notes": "The pickle (16 MB) is kept as the start state for E0131. A first attempt to rerun this call with D0106 inside diag7.py had no CPU cap and was stopped by the tool's 10-minute limit without output (its partial file was removed); E0131 reruns it with trace_live.py."
+}
