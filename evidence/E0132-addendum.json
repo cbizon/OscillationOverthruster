@@ -1,0 +1,20 @@
+{
+  "experiment_id": "E0132",
+  "written": "2026-11-29T08:10Z",
+  "why": "Checker review 2026-11-29-L0009-2 point 2: E0132's f* 0.4 step probe (registration method item 4, diag/steps_probe.py, cap 900 CPU s) was not stopped with the two traces and kept writing runs/E0132/f04_steps.jsonl until 06:46:01, after A0234 was recorded (06:36:35) and evidence/E0132-results.json written (06:38). The checksum in E0132-results.json (8,833 bytes, 6d76db01...) is of an intermediate version. A0234 was re-recorded this run (manifest ledger/manifests/A0234-3.tsv); this file gives the final file and the probe's result, which E0132's outcome did not report.",
+  "file": {
+    "path": "runs/E0132/f04_steps.jsonl",
+    "artifact": "A0234",
+    "bytes": 10775,
+    "sha256": "6157fae71085519cd4acfa3820997b1bac217ba7862572aaee5fe67363d8b4a2"
+  },
+  "probe_result": {
+    "integrate_calls_logged": 13,
+    "third_integrate_from": 5.291253509502677, "note_integrate": "the third integrate call (from 5.2912535095) took 7072 steps; later calls reached the stall at 5.2948472555",
+    "step_lines": 79,
+    "first_step_line": {"n": 300, "t": 5.291253509680815, "h": 5.119682834530119e-12},
+    "last_step_line": {"n": 37000, "t": 5.2948473201851325, "h": 2.96674437101083e-12, "cpu_s": 891.581321603},
+    "stopped_by": "its 900 CPU s cap (last line {\"cap\": true})",
+    "reading": "From step 10000 (t 5.2948472602) to step 37000 (t 5.2948473202) the integrator advanced 6.0e-11 in time with steps of 1.7e-12 to 3.1e-12: the stall at 5.2948472555 that collapse_probe.py traced in the same run (a floor-rolled contact re-sent sliding by the 1e-13 slip test), which D0108 (E0133) removed. It adds nothing beyond E0132's outcome except confirming that the stall held to 891 CPU s."
+  }
+}
