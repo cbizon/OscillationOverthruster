@@ -55,3 +55,13 @@ Yes, friction is real
 ## 2026-11-24 23:16, Chris, from the dashboard
 
 Implement this idea.  Make sure you stick to the plan - under no circumstances should you move to a time stepped code in sheep's clothing.
+
+## 2026-11-29 17:44:43, Chris, from the dashboard
+
+You asked:
+
+> The moving-stack store now holds up to 16 spheres instead of 8 (decision D0112), because a ninth sphere joining a stack stopped the f* 0.4 layer. Is a fixed limit acceptable, or should stacks be allowed to grow as large as the layer?
+
+Answer:
+
+They should clearly be allowed to grow as needed.  I can't see any value to a limit- it's not physical, we're talking about 16 balls, we're not trying to run in a microprocessor.
