@@ -1,7 +1,7 @@
 # Resting-contact method (line L0009): the current algorithm
 
 As built on branch `method/rest` (worktree `sequel-data/worktrees/rest`), as of the
-2026-11-29 05:07Z run of line L0009 (method/rest 20a39a8: the touch that makes a new stack from a live one keeps the contacts that were rolling there rolling, removing their slip with tangential impulses, D0106, tested in E0131; before it 828dc7b: two stacks whose spheres touch below v_rest join into one stack, D0105, tested in E0129; before it dbc0f59: the check of pairs inside a stack ignores crossings within the touch search's round-off floor, D0104, tested in E0126; before it 39e28e3: spheres detached by a pulling contact at a stack's start stay in it as members with no contact, D0103, tested in E0122; contacts carried over rolling keep rolling at a new stack's start, D0101, and a touch on a stack sphere is reported where the gap actually crosses the search floor, D0102, both tested in E0120 and E0121; pairs inside a stack checked, D0100; direct force-matrix build, E0117; earlier versions tested in E0108 to E0116). Source: `granular/edmd.py`, `granular/sim.py`,
+2026-11-29 06:14Z run of line L0009 (method/rest 604866a: a sliding contact counts as come to rest when its slip falls to 1e-10, the slip floor, and a rolling contact counts as slipping only above 1e-9, D0107 to D0109, tested in E0132 to E0134; before it 20a39a8: the touch that makes a new stack from a live one keeps the contacts that were rolling there rolling, removing their slip with tangential impulses, D0106, tested in E0131; before it 828dc7b: two stacks whose spheres touch below v_rest join into one stack, D0105, tested in E0129; before it dbc0f59: the check of pairs inside a stack ignores crossings within the touch search's round-off floor, D0104, tested in E0126; before it 39e28e3: spheres detached by a pulling contact at a stack's start stay in it as members with no contact, D0103, tested in E0122; contacts carried over rolling keep rolling at a new stack's start, D0101, and a touch on a stack sphere is reported where the gap actually crosses the search floor, D0102, both tested in E0120 and E0121; pairs inside a stack checked, D0100; direct force-matrix build, E0117; earlier versions tested in E0108 to E0116). Source: `granular/edmd.py`, `granular/sim.py`,
 `granular/stack.py`, `granular/rest_kernel.py` on that branch; design in
 `lines/L0009/design.md`; decisions D0073 to D0085 and later ones in
 `ledger/decisions.jsonl`. Units: sphere diameter D, gravity g, sphere mass.
@@ -20,7 +20,8 @@ that model, and with the rest speed set to zero it is the base engine exactly.
 | wake speed v_wake | above this a hit wakes a still sphere (still spheres not built yet) | 0.05 √(gD) |
 | overlap check | largest overlap the engine accepts | 2e-8 D (unchanged) |
 | integrator tolerance | stack integration, relative / absolute | 1e-12 / 1e-13 |
-| slip floor | slip below which a contact counts as not slipping | 1e-13 |
+| slip floor | slip at which a sliding contact counts as come to rest and rolls; below it a sliding contact's friction follows the direction rolling needed (D0107) | 1e-10 |
+| rolling slip tolerance | slip above which a rolling contact counts as slipping and is sent sliding (D0109; was 1e-13 before 2026-11-29) | 1e-9 |
 | cell-exit sampling | spacing of the check that a stack sphere stays in its cell (plate and side-wall crossings are then found exactly, by bisection) | 2e-4 D of motion |
 
 None of these is physics: v_rest and v_wake are the paper's thresholds (bulk checks at
@@ -152,9 +153,15 @@ motion: integrated by an adaptive Dormand-Prince 5(4) method at the tolerances
 contact changes, each a located root of the dense output, cut back to it:
     push reaches zero        -> contact opens (span ends, stack splits)
     rolling needs > 0.5 push -> contact slides
-    sliding slip reaches 0   -> contact rolls (or slides on if rolling needs
-                                more friction than 0.5 × push)
-at a stack's start: a contact that slips, or needs more than 0.5 × push to
+    sliding slip reaches 0,  -> contact rolls (or slides on if rolling needs
+    or its size falls to        more friction than 0.5 × push); the residual
+    the slip floor 1e-10        slip, at most 1e-10, is kept while it rolls
+                                (D0107: near zero slip the friction direction
+                                turns faster than the integrator can follow
+                                and the slip circled at ~5e-12 without ever
+                                reaching zero, E0131)
+at a stack's start and after every contact change: a contact that slips
+    more than 1e-9 (D0109), or needs more than 0.5 × push to
     roll, starts sliding; except that a contact which was rolling in the
     live stack the new one comes from (join, split, wall or inner join,
     dropped contact) keeps rolling unless it needs more than 0.5 × push:
