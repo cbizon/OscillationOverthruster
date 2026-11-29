@@ -1,0 +1,58 @@
+{
+  "host": "hatteras",
+  "job_id": "166149",
+  "experiment_id": "E0135",
+  "line_id": "L0009",
+  "commit": "661577fa7bd5e6b15e0712f83523419d5ff640d2",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0009",
+      "commit": "661577fa7bd5e6b15e0712f83523419d5ff640d2",
+      "branch": "line/L0009"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0009",
+      "commit": "4e7559d236ff62a3e08fe931728d06224c78bd24",
+      "branch": null
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "f1f939c95207972b748ea32c2d859639b436e49a",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0232",
+      "path": "snap.pkl"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "set -u; C=$PWD; O=$ROBOROBO_OUT; E=$(cd ../engine && pwd); git -C $E rev-parse HEAD > $O/engine_commit.txt; IN=$(find $ROBOROBO_IN -name snap.pkl | head -1); echo \"input=$IN\" > $O/setup.txt; cd $E; NUMBA_CACHE_DIR=$O/nb PYTHONPATH=$E uv run --project $C python scripts/rest_plate/run_on.py $IN 22.36 0.01 100800 $O/run 3600 > $O/run_on_stdout.txt 2>&1; echo \"rc=$?\" >> $O/setup.txt; rm -rf $O/nb",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0009"
+  ],
+  "sbatch": {
+    "time": "30:00:00",
+    "mem": "4G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0135/20261129T080523Z",
+  "submitted_at": "2026-11-29T08:05:23Z",
+  "state": "CANCELLED",
+  "exit_code": "0:0",
+  "elapsed": "00:10:53",
+  "cpu_hours": 0.181,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0135/hatteras-166149",
+  "synced_at": "2026-11-29T08:16:33Z",
+  "cancel_requested": {
+    "at": "2026-11-29T08:16:48Z",
+    "reason": "same-instant loop at 5.92284941094384 (stack hit 93-94, join refused, pull dropped, 470+ calls at one event time); diagnosed from the log, the per-step cap would only spend another ~50 CPU min"
+  },
+  "ended_at": "2026-11-29T08:17:44Z",
+  "artifact_id": "A0239",
+  "record": "evidence/E0135/hatteras-166149.json"
+}

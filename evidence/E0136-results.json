@@ -1,0 +1,77 @@
+{
+ "experiment_id": "E0136",
+ "written": "2026-11-29T08:22Z",
+ "artifact": "A0237",
+ "code": "method/rest 4e7559d (scripts/rest_plate/diag/roll_work.py from 204b06d) with the D0108 comment edit of stack.py uncommitted (comment only; committed in 54f6b10)",
+ "layers": {
+  "seed 1 f* 0.3, A0232 to 5.93": {
+   "file": {
+    "path": "runs/E0136/s1_roll_work.jsonl",
+    "bytes": 10763,
+    "sha256": "212e133f86549868e503651b6fc290ffcea959a6489260c03cf2e3d1f59bf510"
+   },
+   "summary": {
+    "kind": "summary",
+    "stopped_by": "completed",
+    "t_reached": 5.93,
+    "cpu": 104.447041042,
+    "floor_rolled": 48,
+    "touch_max_gain": 7.065374415796868e-17,
+    "bookings": 32,
+    "W_roll": 4.640915451436418e-14,
+    "W_roll_pos": 1.180229818411681e-13,
+    "W_slide": -0.003409478309991369,
+    "W_booked": -0.003374788104518333,
+    "max_roll_power": 3.3118898695426543e-10,
+    "min_roll_power": -2.1326319077813967e-10,
+    "max_roll_slip": 1.000000694174485e-10,
+    "max_booking_W_roll": 7.733663941168624e-14,
+    "max_check_err": 2.886529180677818e-05,
+    "roll_samples": 1218,
+    "roll_pos_samples": 195
+   },
+   "probe_check": {
+    "total_relative_error": 0.010279224754935612,
+    "booking_relative_error_median": 2.390278047693667e-07,
+    "bookings_over_1e_3": 10,
+    "bookings": 32,
+    "sign": "the probe's sliding work is more negative than the booked column in 22 of 32 bookings"
+   }
+  },
+  "f* 0.4 seed 1, A0231 to 5.30": {
+   "file": {
+    "path": "runs/E0136/f04_roll_work.jsonl",
+    "bytes": 13832,
+    "sha256": "3f6743921a249552e5ab8726c9f1adf95a31d4b517ad8f18fb1965e6b00d5765"
+   },
+   "summary": {
+    "kind": "summary",
+    "stopped_by": "completed",
+    "t_reached": 5.3,
+    "cpu": 129.811229144,
+    "floor_rolled": 91,
+    "touch_max_gain": 1.4051651156811285e-15,
+    "bookings": 43,
+    "W_roll": -8.772799713028368e-14,
+    "W_roll_pos": 8.193112657345522e-14,
+    "W_slide": -0.0005608750124689666,
+    "W_booked": -0.0005472763719650503,
+    "max_roll_power": 1.0226235230203009e-10,
+    "min_roll_power": -1.4437064255691432e-10,
+    "max_roll_slip": 3.722887595192443e-09,
+    "max_booking_W_roll": 4.0880262988956706e-14,
+    "max_check_err": 4.597386600780133e-06,
+    "roll_samples": 1905,
+    "roll_pos_samples": 423
+   },
+   "probe_check": {
+    "total_relative_error": 0.02484784888998038,
+    "booking_relative_error_median": 0.004572325832415182,
+    "bookings_over_1e_3": 26,
+    "bookings": 43,
+    "sign": "the probe's sliding work is more negative than the booked column in 36 of 43 bookings"
+   }
+  }
+ },
+ "judgement": "Not a test by the registration: the probe's total friction work misses the engine's booked friction column by more than 1e-3 of it in both layers (seed 1 1.0e-2, f* 0.4 2.5e-2), with the misses concentrated in some bookings (seed 1 median 2.4e-7, but 10 of 32 bookings above 1e-3) and of one sign (probe more negative). The cause is not found. Within the probe as it stands, rolling-contact friction work is small: net +4.6e-14 (seed 1) and -8.8e-14 (f* 0.4), positive part 1.2e-13 and 8.2e-14, no booking above +7.8e-14; largest sampled rolling power +3.3e-10 (seed 1, matching the checker's +3.3e-10). Rolling slip reached 3.7e-9 at f* 0.4 (above SLIP_HOLD 1e-9: sampled inside a step, before the next consistent_modes)."
+}
