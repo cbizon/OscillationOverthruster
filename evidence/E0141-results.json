@@ -1,0 +1,85 @@
+{
+ "experiment_id": "E0141",
+ "code": "method/rest 98c8896 (engine 74624b3; roll_work.py fixed)",
+ "layers": {
+  "seed 1 f* 0.3, A0232 to 5.93": {
+   "start": "runs/E0130/snap.pkl (A0232)",
+   "file": {
+    "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0141/s1_roll_work.jsonl",
+    "bytes": 10841,
+    "sha256": "35cab30303f4cda3623a268c2b52c4a66b29a266e970ffe73cc9233ffed8548c"
+   },
+   "summary": {
+    "kind": "summary",
+    "stopped_by": "completed",
+    "t_reached": 5.93,
+    "cpu": 97.64356728,
+    "floor_rolled": 48,
+    "touch_max_gain": 7.065374415796868e-17,
+    "bookings": 32,
+    "W_roll": 4.640927358048034e-14,
+    "W_roll_pos": 1.180230167012387e-13,
+    "W_slide": -0.003374788104572444,
+    "W_booked": -0.003374788104518333,
+    "max_roll_power": 3.3118898695426543e-10,
+    "min_roll_power": -2.1326319077813967e-10,
+    "max_roll_slip": 1.0000009146283255e-10,
+    "max_booking_W_roll": 7.733667561192309e-14,
+    "max_check_err": 4.309486795195383e-15,
+    "roll_samples": 1218,
+    "roll_pos_samples": 195,
+    "max_seg_err": 3.2761112285826135e-15,
+    "segs_checked": 276
+   },
+   "probe_check": {
+    "total_relative_error": -2.2821398896590163e-12,
+    "max_booking_abs_error": 4.309486795195383e-15,
+    "max_segment_abs_error": 3.2761112285826135e-15,
+    "segments_checked": 276,
+    "bookings_over_1e_6_relative": 0
+   }
+  },
+  "f* 0.4, A0231 to 5.30": {
+   "start": "runs/E0129/f04_step.pkl (A0231)",
+   "file": {
+    "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0141/f04_roll_work.jsonl",
+    "bytes": 8903,
+    "sha256": "c1857f38f0f2e96ccf58e5c34e8dc024d8f918d04ae271cc37a9fd62263ba056"
+   },
+   "summary": {
+    "kind": "summary",
+    "stopped_by": "completed",
+    "t_reached": 5.3,
+    "cpu": 70.78899915000001,
+    "floor_rolled": 38,
+    "touch_max_gain": 1.4051651156811285e-15,
+    "bookings": 26,
+    "W_roll": 3.6789237460796436e-14,
+    "W_roll_pos": 1.8313078120823899e-13,
+    "W_slide": -0.0006152820510375813,
+    "W_booked": -0.0006152820509107906,
+    "max_roll_power": 6.568778418772506e-11,
+    "min_roll_power": -1.4417229284434953e-10,
+    "max_roll_slip": 3.7228875951060523e-09,
+    "max_booking_W_roll": 1.0012621195083887e-13,
+    "max_check_err": 1.0041835120594769e-13,
+    "roll_samples": 1656,
+    "roll_pos_samples": 99,
+    "max_seg_err": 2.930354947969059e-14,
+    "segs_checked": 266
+   },
+   "probe_check": {
+    "total_relative_error": -1.4627623231952915e-10,
+    "max_booking_abs_error": 1.0041835120594769e-13,
+    "max_segment_abs_error": 2.930354947969059e-14,
+    "segments_checked": 266,
+    "bookings_over_1e_6_relative": 0
+   }
+  }
+ },
+ "E0136_for_comparison": {
+  "seed1_total_relative_error": 0.010279224754935612,
+  "f04_total_relative_error": 0.02484784888998038
+ },
+ "note": "seed 1 reproduces E0136 path (32 bookings, 48 floor rolls, booked column equal to 1e-14); f* 0.4 path differs from E0136 (26 bookings vs 43, 38 floor rolls vs 91): the engine changed between them (E0136 at 4e7559d, here 74624b3 with D0113 and D0114), not checked where."
+}
