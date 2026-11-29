@@ -1,6 +1,61 @@
 # L0009 Option four — progress
 
-## Current state (after the Nov 28 08:44Z timer run, summary sessions/2026-11-28-L0009-3.json)
+## Current state (after the Nov 29 05:07Z timer run, summary sessions/2026-11-29-L0009.json)
+
+**Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip 0081a6d
+(code 20a39a8).**
+- 20a39a8 = D0106: `Simulation._touch_projection(st, x, v, t, w=None)`; when w is given and st
+  has held rolling contacts (st.held, D0101) it calls `_touch_projection_held`: normal rows
+  (inequalities, active set) plus two tangential rows per held rolling contact (equalities, no
+  Coulomb bound), over velocities AND spins, kinetic-energy metric (I = K m r^2). All four
+  callers (free-sphere join, two-stack join D0105, `_on_wall`, `_on_inner`) pass spins, book
+  rotational KE in the touch (`Simulation._ke`) and write `self.W`. Counter `held_projected`.
+  Without held rolling contacts the old projection runs unchanged. Method tests 57 pass.
+- Scripts: `diag/diag7.py` (instrumented stack starts: slips before/after the projection, held,
+  modes, pushes, friction ratios, refusal), `diag/steps_probe.py` (every 500th DP step's t, h;
+  each integrate call; contact state at steps 300-303, 600; SIGPROF cap). trace_live logs
+  `held_projected`.
+- RUN PYTHON WITH `/Users/bizon/Projects/experiments/sequel.L0009/.venv/bin/python`.
+- ALWAYS give diagnostics a CPU cap (SIGPROF): a diag7 rerun without one hung 10 min and was
+  killed by the tool limit.
+
+Results this run:
+- E0130 (supported): seed 1's refused side-wall start (5.921597447285, E0129 call 37): refused
+  entries [1, 3, 9] = contacts 0, 1, 4 = exactly the held rolling ones; slip 1e-16 before the
+  touch projection, 1.78e-8 / 1.77e-8 / 3.60e-8 after (normal impulses, max dv 3.6e-8).
+- E0131 (D0106, falsified): acted (seed 1 call accepted, held_projected 1; f* 0.4 differs from
+  E0129 at its call 1, held_projected 8, no new refusals) but both stall in ONE handler call:
+  seed 1 the whole 700 s cap (event time stays 5.921597447), f* 0.4 reaches 5.293388 at 43 s
+  then 656 s in one stack-hit call (58-69). Probe on seed 1: first integrate 5.9215974 ->
+  5.9272922 (179 steps, 5.1 s, ends contact 5 'roll'), second integrate collapses near
+  5.928664226: contact 3 (body 3 on body 2, sliding at the friction limit) slip 4.7e-8 -> 4.3e-12
+  while h falls to 1.3e-12..1.6e-12, >6000 steps; its event value (slip along sref) never
+  reaches zero. Classic step collapse at a friction discontinuity (zero slip).
+- Checker (Nov 28 review) acknowledged: E0128 should have been 'falsified' by its registered
+  1e-12 approach threshold (the pair sits at a fixed 7e-14 overlap, pressed); D0105 is not shown
+  to end the cascade (seed 1 passed it before any two-stack join). Neither outcome can be
+  re-recorded (program check refuses a second outcome); stated in the summary and line note.
+
+## What's next
+
+0. Step collapse at a sliding contact coming to rest (E0131): in `stack.integrate`, when a trial
+   step is rejected, check the event values at its end (or the dense output) for a sign change
+   of a sliding contact's slip; if found, locate it by bisection on the step length (as for an
+   accepted step's event) and return the 'roll' event there. No new constants. Test from
+   runs/E0130/snap.pkl (to 5.93; collapse near 5.928664) with trace_live and a cap.
+1. Probe f* 0.4's 656 s call (runs/E0129/f04_step.pkl, 17th call at 5.293388, 58-69) with
+   steps_probe.py: same collapse?
+2. Is D0103 still needed? Complementarity solve at starts. Singular force matrices (E0117).
+3. Open to Chris: joining stacks (D0105) acceptable; immovable bounce between v_rest and v_wake.
+
+## Jobs in flight
+
+None (both E0131 processes ended at their 700 s caps; no step pickles written since neither
+finished a step). Snapshots kept: runs/E0130 (A0232: snap.pkl just before the first refused wall
+join, 5.921597447285378, made at 828dc7b; the start state for the next test), runs/E0129 (A0231:
+f04_step.pkl at 5.29), runs/E0128 (A0230), runs/E0125, E0121, E0119, E0118, E0114.
+
+## Older state (after the Nov 28 08:44Z timer run, summary sessions/2026-11-28-L0009-3.json)
 
 **Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip 828dc7b.**
 - 828dc7b = D0105: `_on_stack_hit` -> `Simulation._join_stacks` when two stacks touch below

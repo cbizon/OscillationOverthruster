@@ -474,6 +474,21 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, timer run: side-wall refusals traced and removed; stacks now stall where a sliding contact comes to rest (ran Nov 29 05:07Z)
+
+Started by the line's timer; no instruction. Summary: `sessions/2026-11-29-L0009.json`.
+
+- Current state: seed 1's refused starts at the side wall came from the touch itself. Its
+  push-only impulses made contacts that were rolling in the old stack slip by about 2e-8 (E0130).
+  Removing that slip in the same touch (D0106, method/rest 20a39a8) ends the refusals in both
+  layers with no energy gain. But each layer now spends its CPU cap inside one stack
+  integration: in seed 1 a sliding contact's slip shrinks toward zero and the integrator's steps
+  collapse to about 1e-12 (E0131, falsified; f* 0.4's stall not yet probed). Correction to the
+  Nov 28 08:44Z section below: joining two stacks (D0105) was not shown to end the 1e-14
+  cascade, because seed 1 passed it before any two stacks joined (checker, Nov 28).
+- Next: make the stack integrator locate a sliding contact coming to rest instead of shrinking
+  its step; test from runs/E0130/snap.pkl and runs/E0129/f04_step.pkl.
+
 ### L0009, timer run: stack-to-stack touches traced and joined; seed 1 now crawls at a side-wall touch (ran Nov 28 08:44Z)
 
 Started by the line's timer; no instruction. Summary: `sessions/2026-11-28-L0009-3.json`.

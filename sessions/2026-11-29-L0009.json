@@ -1,0 +1,88 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0009",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to find why seed 1's five-sphere stack was refused at every start after touching the side wall, and to stop it. The cause is the touch itself: removing the approach with push-only impulses made three contacts that were rolling in the old stack slip by about two hundred-millionths, and the start check refuses a rolling contact that slips. A fix that removes that slip in the same touch ends the refusals in both test layers with no energy gain, but neither layer got further: each now spends its whole CPU allowance inside one stack integration, in seed 1 because the integrator's steps collapse where a sliding contact comes to rest.",
+ "experiments": [
+  {
+   "experiment_id": "E0130",
+   "question": "Why is the new stack refused every time seed 1's five-sphere stack touches the right side wall (the crawl that held seed 1 near time 5.9216 last run)?",
+   "what_was_done": "Saved the layer just before the first refused start (85 CPU seconds from the saved state at 5.92) and reran that one step with every contact's slip, push and friction recorded before and after the touch that removes the wall approach.",
+   "result": "The refusal names exactly the three contacts that were rolling in the old stack and are kept rolling in the new one. Before the touch their slip is about one ten-thousand-trillionth; after it, two to four hundred-millionths, above the start check's limit of one billionth. The touch changes the spheres' velocities by at most about four hundred-millionths, by pushes along the contact lines only, and that is what makes the rolling contacts slip. Nothing pulls, and no contact needs more friction than allowed.",
+   "takeaway": "The refusals are made by our own touch rule, not by drift carried over from the old stack or by friction running out. Last run's guess (carried-over contacts slipping or needing more friction) was half right: they slip, but the slip comes from the touch."
+  },
+  {
+   "experiment_id": "E0131",
+   "question": "If the touch also removes the slip of contacts that were rolling (decision D0106), do seed 1 and the frequency 0.4 layer get further than last run at the same CPU?",
+   "what_was_done": "Changed the touch so that, for each contact that was rolling in the old stack, sideways impulses on the spheres' velocities and spins remove its slip as well, chosen as the smallest change in kinetic energy. Then ran seed 1 from the saved state and the frequency 0.4 layer from its saved state at 5.29, each with a 700 CPU-second cap, and probed the integrator's step sizes in seed 1.",
+   "result": "The change acted: seed 1's first start, refused last run, now goes ahead, and the frequency 0.4 layer differs from last run at its second handler call, where a refused start becomes a join; no start was refused in either run, and no touch gained energy beyond round-off. But seed 1 spent its whole 700 seconds in that first call, and the frequency 0.4 layer reached 5.293388 (last run reached 5.294985 at a comparable CPU) and then spent 656 seconds in one call. In seed 1 the new stack moves normally for about six thousandths of a time unit, then one sliding contact's slip shrinks towards zero, and the integrator's steps shrink with it to about one trillionth of a time unit for more than six thousand steps, never reaching the point where the contact should start rolling.",
+   "takeaway": "The refusal crawl is gone, but it hid a deeper problem in the stack integrator: friction jumps where a sliding contact comes to rest, and the step-size control shrinks the step instead of finding that moment. That has to be handled as an event before either layer can move on. Whether the frequency 0.4 stall is the same thing was not checked."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "When a moving stack is formed or changed by a touch, contacts that were rolling now keep rolling through the touch: the touch removes their slip with sideways impulses (decision D0106), which can only remove energy. Is that acceptable, or should such contacts start sliding after a touch instead?",
+   "why_it_matters": "It decides whether contacts may stick through a touch. Letting them slide brings back the tiny-slip sliding contacts that made joining contacts pull and loop (Nov 28 runs).",
+   "default_if_unanswered": "Keep D0106 and go on to fix the integrator's step collapse at a contact coming to rest."
+  },
+  {
+   "question": "Is joining two moving stacks into one when they touch slower than the rest speed (decision D0105) acceptable? (Asked Nov 28; still open.) Note the checker's correction: it was not shown to end the earlier cascade, but it removes a rule (break both) that cannot end while the stacks press together.",
+   "why_it_matters": "It changes how moving stacks interact; breaking both instead loops whenever two stacks press together.",
+   "default_if_unanswered": "Keep D0105."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Make the stack integrator stop at a sliding contact coming to rest: when a trial step crosses zero slip, find the crossing first (as the event search does on accepted steps) instead of shrinking the step on the error estimate; test from the saved seed 1 state (runs/E0130) and the frequency 0.4 state (runs/E0129).",
+   "rationale": "It is the measured cause of seed 1's stall (E0131), it adds no constant, and the same jump in friction can stall any stack."
+  },
+  {
+   "direction": "Probe the frequency 0.4 layer's 656-second call with the step probe before changing anything for it.",
+   "rationale": "Its cause is unknown; if it is the same collapse, one fix serves both layers."
+  },
+  {
+   "direction": "Once a layer completes cycle 0, check whether the earlier rescues (members kept with no contact, D0103) still act at all.",
+   "rationale": "Each rule added for a loop is a candidate for removal under the 'minimally invasive' bar; members_released is still zero everywhere."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 649.4,
+   "limit": 10000
+  },
+  "disk_gb": {
+   "spent": 0.88,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0009"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-29T05:07:23Z",
+  "actual_start": "2026-11-29T05:07:23Z",
+  "ended": "2026-11-29T05:47:00Z",
+  "interruptions": [
+   {
+    "start": "2026-11-29T05:15:50Z",
+    "end": "2026-11-29T05:25:55Z",
+    "cause": "A diagnostic rerun of E0130's call with the fix had no CPU cap and hung in one handler call until the tool's 10-minute limit stopped it, with no output (times approximate, from the tool's start and stop notices); redone inside E0131 with a capped run."
+   }
+  ],
+  "cpu_hours": 0.65,
+  "cores_available": 35,
+  "disk_free_gb": {
+   "start": 73,
+   "end": 73
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0131",
+    "reason": "Both runs stopped at their 700 CPU-second caps inside one handler call (step collapse in seed 1; f* 0.4 not probed); no step pickles written."
+   }
+  ],
+  "limits_hit": "CPU caps of 700 s per run, set by the time left in the run; they did not change the answer (both stalls are inside one handler call). Sleep could not be checked (pmset and uptime do not exist on this Linux worker); log timestamps show no gap. cpu_hours 0.65: Measured: E0131 two runs 699.8 + 699.8 s (logs), E0130 snapshot 85.6 s (log), probes 150 s + 25 s (CPU caps), the first diag7 call about 5 s. Not measured: the stopped diag7 run (at most 600 s wall) and the 200 s-wall location probe; counted at about 0.8 CPU per wall second (the rate the capped runs showed)."
+ }
+}
