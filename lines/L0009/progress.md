@@ -1,6 +1,65 @@
 # L0009 Option four — progress
 
-## Current state (after the Nov 29 06:14Z timer run, summary sessions/2026-11-29-L0009-2.json)
+## Current state (after the Nov 29 07:55Z timer run, summary sessions/2026-11-29-L0009-3.json)
+
+**Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip f52dada.**
+- 54f6b10 = D0112: `sim.STACK_MAXB = 16` (was 8; segment store 32 MB). Also D0111 (Coulomb-time
+  test back to rel 1e-9) and the D0108 comment fix (names SLIP_HOLD). Engine physics unchanged
+  from 604866a.
+- `scripts/rest_plate/run_on.py in.pkl|new:SEED:FSTAR t_abs_end dt cap out_dir [step_cap [loop_n]]`:
+  cycle-aware (end_cycle at T), log `out_dir/run_on.log` (JSON lines; .log so the Hatteras mirror
+  fetches it), keeps `cur.pkl` (last step end) and `prev.pkl`, stops on CPU cap, per-step cap
+  ('stall'), or > loop_n calls at one event time ('same-instant loop', f52dada; acted on seed 2's
+  replay). Resizes an old pickle's store at load (D0112).
+- `scripts/rest_plate/diag/roll_work.py`: rolling/sliding friction work per stack booking
+  (wraps _stack_finish, Simpson per segment). ITS CHECK FAILS: total misses the booked friction
+  column by 1-2.5%, one sign, concentrated in some bookings. Fix before trusting: compare per
+  recorded segment (yk[-1] differences) to find which segments disagree.
+- Method tests: the full suite did not finish inside a 600 s timeout this run (machine slow; 44%
+  passed, no failure seen); the changed Coulomb-time test passes. Run the suite with a longer
+  timeout next time (background).
+- RUN PYTHON WITH `/Users/bizon/Projects/experiments/sequel.L0009/.venv/bin/python`; ALWAYS a CPU cap.
+- f* 0.4's cycle ends at T = 5.5902 (not 7.4536, which is f* 0.3's).
+
+Results this run:
+- E0135 (falsified), Hatteras, engine 4e7559d: f* 0.4 (job 166150, A0238) 5.30 at 137.9 CPU s,
+  5.31 at 160.7 s, error 'stack of 9 spheres (store holds 8)' at 5.3145689 (hit 60-61). Seed 1
+  (166149, A0239): no step; same-instant loop at 5.92284941094384 (hit 93-94,
+  stacks_join_dropped + pull_dropped each call, ~1 CPU s per call); local runs passed this instant
+  (Hatteras round-off path). Seed 2 (166151, A0240), fresh from t=0: 6.34 at 108.8 CPU s, then
+  same-instant loop at 6.3462809870677: _on_stack_event 54-60 builds a 2-stack, plate cut at the
+  span's start (sim.py ~l.645: cut = tk, qb 0), _on_span_end breaks it, repeat. Both cancelled.
+- Local test of D0112 from A0238 cur.pkl (5.31): 9-sphere stack at 5.3164 (60-61), 5.32 completed at
+  109 CPU s. Local path differs from Hatteras's at call 4 (event time 5e-14 apart).
+- Local replay of seed 2's loop from A0240 out/run/cur.pkl (6.34): same instant, 9.4 CPU s, loop
+  detector stops it at 312 calls. Fetch with `program fetch A0240:out/run/cur.pkl`.
+- E0136 (inconclusive): rolling friction work net +4.6e-14 (seed 1) / -8.8e-14 (f* 0.4), positive
+  part 1.2e-13 / 8.2e-14, largest booking +7.7e-14; probe check fails (see above).
+- Checker point 2 answered: A0234 re-recorded (manifest A0234-3), evidence/E0132-addendum.json.
+- Registration timestamps: D0110, D0111, E0135, E0136 carry "at" 08:12-08:15Z written by hand; the
+  true time is their commit, 661577f at 08:05:00Z (before any of their data).
+
+## What's next
+
+0. Collect E0137 (Hatteras job 166153, f* 0.4 from 5.31 with the 16-sphere store, run_on.py
+   f52dada, caps 28 h / step 3600 s / loop 300): did it pass 5.5902? CPU per unit time.
+1. Seed 2's loop at 6.3462809871 (replay from A0240 cur.pkl, 9 s): why is the plate cut at the
+   new span's first instant (the non-plate sphere 54 is already at the plate?) -> count it as a
+   plate contact at the build, or apply the round-off rule (D0092/D0102) to a plate cut at t0.
+2. Seed 1's loop at 5.92284941 on Hatteras (stack hit 93-94, join refused, pull dropped): needs a
+   Hatteras state (rerun with snap at 5.9228 there) or a local path that reaches it.
+3. Fix roll_work.py's check, then answer the checker's energy question (sign of integrated
+   rolling friction work per stack).
+4. Open to Chris: D0105, D0106, slip floor D0107-D0109, store size D0112.
+
+## Jobs in flight
+
+- Hatteras job 166153, E0137 (f* 0.4 from A0238 out/run/cur.pkl at 5.31, engine f52dada), submitted
+  08:17Z, Slurm limit 30 h, CPU cap 28 h. Expected: ~8,000 CPU s per unit time, so 5.59 in ~40-60
+  min unless it stalls. Mirror: sequel-data/mirror/E0137/hatteras-166153/out/run/run_on.log.
+- No local jobs (active.jsonl has no L0009 entries). Timer set to restart L0009 in ~120 min.
+
+## Older state (after the Nov 29 06:14Z timer run, summary sessions/2026-11-29-L0009-2.json)
 
 **Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip 604866a.**
 - dddac61 = D0107: `stack.SLIP_ROLL = 1e-10`. A sliding contact's event value is

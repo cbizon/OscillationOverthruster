@@ -474,6 +474,25 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, timer run: run on with the slip floor; f* 0.4 stops on the stack store size, seeds 1 and 2 hit same-instant loops (ran Nov 29 07:55Z)
+
+Started by the line's timer; no instruction. Summary: `sessions/2026-11-29-L0009-3.json`.
+
+- Current state: the three 2D test layers ran on with the slip floor on Hatteras
+  (E0135, `scripts/rest_plate/run_on.py`). None completes cycle 0. f* 0.4 passes 5.30
+  (138 CPU s, as locally) and 5.31, then stops on the stack store's limit of 8 spheres at
+  5.3146; the limit is now 16 (D0112) and it runs on from 5.31 as E0137 (Hatteras job
+  166153). Seed 2 reaches 6.34 at 17 CPU s per unit time, then loops at 6.3462809871: a
+  two-sphere stack at the plate (54 on 60) is cut by the plate at its own start, broken,
+  rebuilt (replays locally from A0240 cur.pkl in 9 CPU s). Seed 1 on Hatteras departs from
+  the local path at round-off and loops at 5.92284941 (stack hit 93-94, join refused).
+- Checker points: rolling-contact friction work measured at most ~1e-13 per step (E0136),
+  but the probe's check misses the booked friction by 1-2.5%: inconclusive. E0132's
+  changed file re-recorded (A0234-3) with `evidence/E0132-addendum.json`. Coulomb-time test
+  tolerance restored to 1e-9 (D0111); stale D0108 comment fixed.
+- Next: collect E0137; fix seed 2's plate-cut-at-start loop; then seed 1's loop; fix the
+  friction-work probe.
+
 ### L0009, timer run: a slip floor ends the stalls inside stack integrations; both stuck layers complete their steps (ran Nov 29 06:14Z)
 
 Started by the line's timer; no instruction. Summary: `sessions/2026-11-29-L0009-2.json`.

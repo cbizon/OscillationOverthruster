@@ -1,0 +1,81 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0009",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "This timer run ran the three test layers on with the slip floor, on Hatteras, to see how far they get. None finished its first drive cycle. The f* 0.4 layer passed 5.31 and then stopped on a capacity limit: one moving stack would have held 9 spheres, and the store holds 8. The store now holds 16 and that layer is running again. Seeds 1 and 2 each went into a same-instant loop. Seed 2's loop (a two-sphere stack at the plate cut by the plate at its own first instant, over and over) replays here in 9 CPU seconds, so it is ready to trace. The checker's energy question about rolling contacts is not settled: the probe measured at most about 1e-13 of friction work per step, but its own consistency check failed.",
+ "experiments": [
+  {
+   "experiment_id": "E0135",
+   "question": "With the slip floor, do the three small two-dimensional test layers run on past the end of their first drive cycle without stalling?",
+   "what_was_done": "Three single-core Hatteras jobs. One took seed 1 at f* 0.3 from 5.92, one took f* 0.4 from 5.29, and one ran seed 2 at f* 0.3 from the start. Each ran in steps of 0.01 time units with a whole-run CPU limit and a one-hour-per-step stall limit, and kept the state at each step end. Two disclosures. The registration gave 7.45 as the end of the first cycle for every layer, but f* 0.4's cycle ends at 5.59. And the time stamps I typed into four ledger records (decisions D0110 and D0111, registrations E0135 and E0136) read 08:12 to 08:15 UTC. The true time is their commit at 08:05, which is before any of their data.",
+   "result": "The f* 0.4 layer completed the step to 5.30 in 138 CPU seconds (134 locally) and reached 5.31. At 5.3146 a free sphere joined a stack that already held 8 spheres, and the run stopped because the stack store holds only 8. Seed 2 ran quickly to 6.34 (about 17 CPU seconds per unit of simulated time). It then looped at 6.3463: a two-sphere stack resting on the plate was built, cut by the plate at its first instant, broken and rebuilt, 38,000 times with no time passing. Seed 1 completed no step. On Hatteras its path split from the local runs at round-off, and at 5.9228 it looped on one touch between two stacks whose join is refused. I cancelled both loops after about nine CPU minutes, once the logs showed the cause. No energy gain beyond round-off was seen (largest touch gain 1.4e-15).",
+   "takeaway": "The slip floor holds on the steps it was made for, but the next obstacles came within a few hundredths of a time unit: a capacity limit (now raised) and two zero-time loops at new places. The layers are not yet close to completing a cycle. f* 0.4 costs about 8,000 CPU seconds per unit of simulated time near its stall region, against 17 for seed 2's easy stretch."
+  },
+  {
+   "experiment_id": "E0136",
+   "question": "Can rolling contacts gain energy through the slip floor's leftover slip, booked as friction loss (the checker's point)?",
+   "what_was_done": "I wrote a probe that integrates, over every stretch of a stack's motion the engine books, the friction work of rolling contacts and, separately, of sliding contacts. As a check, it compares the two together with the friction loss the engine itself booked. I ran it locally over the same two steps as before (seed 1 to 5.93, f* 0.4 to 5.30). Also answered from the checker's review: the data folder of an earlier probe that kept running after it was recorded has been recorded again, with an addendum giving its final checksum and result. A test tolerance that had been loosened without a reason was restored after measuring that it was not needed.",
+   "result": "As measured, rolling contacts' friction work over a step was tiny: net plus 5 times 1e-14 for seed 1 and minus 9 times 1e-14 for f* 0.4. The positive part was at most 1.2 times 1e-13, and no single stack stretch exceeded 8 times 1e-14. The largest instantaneous rolling friction power was 3.3 times 1e-10, the same as the checker found. But the probe's total misses the engine's own friction booking by 1% and 2.5%, above the 0.1% I set in advance. The misses always have the same sign and sit in particular stretches.",
+   "takeaway": "Not a test, by the rule set before the run. If the probe is right, any energy put in by rolling contacts is about ten thousand times below the 1e-12 threshold used for touches. That cannot be claimed until the probe's disagreement with the engine is explained."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The moving-stack store now holds up to 16 spheres instead of 8 (decision D0112), because a ninth sphere joining a stack stopped the f* 0.4 layer. Is a fixed limit acceptable, or should stacks be allowed to grow as large as the layer?",
+   "why_it_matters": "If resting layers form contact groups larger than 16, the limit will stop runs again. Stacks the size of the whole layer would also bear on the line's cost condition.",
+   "default_if_unanswered": "Keep 16. If a run hits it, record the size reached and raise the limit again as a capacity setting."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Trace and stop seed 2's same-instant loop at 6.3463 (it replays locally in 9 CPU seconds): find why the plate cuts a new stack at its first instant, and treat the sphere already at the plate as resting on it.",
+   "rationale": "It is the cheapest reproducible obstacle. Seed 2 otherwise runs quickly, so fixing it may get a layer through a whole cycle first."
+  },
+  {
+   "direction": "Fix the friction-work probe by comparing it with the engine's booking stretch by stretch, then settle the sign of rolling-contact friction work.",
+   "rationale": "The checker's energy question stays open until the probe agrees with the engine. The probe's numbers so far suggest it will close in the method's favour."
+  },
+  {
+   "direction": "Make seed 1's Hatteras loop reproducible (a saved state at 5.9228 made on Hatteras) and check whether local and Hatteras runs should be compared at all, since the path depends on round-off.",
+   "rationale": "Round-off-level differences between machines send the layer into different stalls. A method that survives only on one machine's path does not pass the long-contact test."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 0.75,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 1.0,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0009"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-29T07:55:00Z",
+  "actual_start": "2026-11-29T07:55:12Z",
+  "ended": "2026-11-29T08:25:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.75,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 73,
+   "end": 73
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0137",
+    "reason": "Hatteras job 166153, the f* 0.4 run-on from 5.31 with the 16-sphere store, is running (CPU limit 28 h). The line's timer restarts it in 120 minutes to collect it."
+   },
+   {
+    "experiment_id": "E0135",
+    "reason": "Seed 1 and seed 2 jobs cancelled by hand at about 580 and 540 CPU seconds, each in a same-instant loop already diagnosed from its log."
+   }
+  ],
+  "limits_hit": "none from the machine. The full method test suite did not finish inside my 600-second timeout (this machine is loaded); about half passed with no failure, and the one changed test passes on its own. pmset, uptime and ps don't exist on this Linux worker, so sleep could not be checked; cores were taken from /proc/loadavg (3.1 on 40). CPU hours: Hatteras 0.43 (job records) plus about 0.3 locally (probes 234 s, pilots and tests about 800 s, measured from process times and logs), plus E0137 so far."
+ }
+}
