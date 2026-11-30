@@ -1,0 +1,63 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. Its numbers check out, it answered my challenge from Nov 24 properly, and it reports its own falsified prediction honestly. Hysteresis at the lower frequencies is not known yet: the three slow loops at f* 0.38, 0.33 and 0.27 have only just started on Hatteras. Two things to know. First, the pattern statement in the line's state ('squares at f* 0.27 and 0.30') comes from looking at the maps, not from the registered automatic label, and the label disagrees on the way up at f* 0.30. Second, the f* 0.27 loop is budgeted almost exactly at its 95 CPU-hour cap, so it may stop before it finishes the way down, which is the part the hysteresis question needs.",
+ "findings": [
+  {
+   "title": "The f* 0.27 loop may hit its CPU cap before it finishes the way down, where the hysteresis answer lies.",
+   "detail": "The settle-then-step loop at f* 0.27 (E0147) has 17 steps. The earlier f* 0.44 loop (E0090) averaged about 243 cycles a step. At the registration's estimated 80 CPU-seconds a cycle on Hatteras, that comes to about 92 CPU-hours, against a total cap of 95. The cost per cycle comes from a three-cycle pilot on the Mac, scaled to Hatteras. tools/settle_ramp.py checks the cap before each step and stops the loop once it is passed. An estimate that is 5% too low therefore loses the last steps, Gamma 1.7 and 1.6 on the way down. Those are exactly the steps where the fast pass showed the way down still patterned at 1.75 while the way up was flat. The f* 0.33 loop (E0146) is closer to the cap than its 90 CPU-hour estimate suggests.",
+   "action": "When collecting, check first whether either loop stopped on the cap. If one did, register a continuation from the kept checkpoint for the missing way-down steps (a new experiment, under the 100 CPU-hour per-run limit), and don't read a gap from a loop with an incomplete way down."
+  },
+  {
+   "title": "The line's state calls the pattern squares at f* 0.27 and 0.30 without saying the registered label disagrees.",
+   "detail": "The shape survey (E0144) was registered with an automatic label, and that prediction is falsified on the way up. Near onset on the way up the label finds squares in 4 of 9 patterned steps at f* 0.27 and in none of 8 at f* 0.30 (6 mixed, 2 stripes). I looked at the five picture strips myself. f* 0.27 is a clear square lattice on both branches. f* 0.30 on the way up, just above onset, shows wavy stripes and cells, and squares only from about Gamma 2.2. At f* 0.33 the two branches differ: cells on the way up, clean stripes on the way down near onset (the label agrees, stripes in 8 of 9 steps). The summary's 'competing' hides that. The session summary and the outcome do say the eye and the label disagree, but the line's state, which Chris reads first, states 'squares at f* 0.27 and 0.30' flatly. The progress notes also say the 'patterned' threshold should move from 0.05 to 0.5 D^2 for the settled loops. That changes how the running experiments will be judged, and no decision record exists for it.",
+   "action": "In the next update of the line's state, say the pattern is read by eye from unsettled 25-cycle steps: squares at f* 0.27, squares at 0.30 except just above onset on the way up, and at 0.33 cells going up and stripes coming down. Record the change of the patterned threshold to 0.5 D^2 as a decision before any settled-loop data are read."
+  },
+  {
+   "title": "Several hand-written timestamps in the records are later than the commits that contain them.",
+   "detail": "The frozen-test evidence (evidence/E0145-frozen-tests.txt) says the tests ran at about 02:17Z, but it was committed at 02:07:06. The outcome of E0144 says 02:10Z and the line records say 02:15Z, also after that commit. The three loop registrations say 01:50Z, after the jobs were submitted (01:45:28 to 01:45:57Z). Git shows they were committed at 01:44:47, before submission, so the order was in fact right. The stamps are guesses that make the order look wrong. I reran the frozen tests on this commit and got 74 passed, so the result itself holds.",
+   "action": "Take 'at' times from the clock (date -u) when the record is written."
+  }
+ ],
+ "checked": [
+  "My Nov 24 challenge was answered. The 400-cycles-a-step loop re-read over its last 100 cycles gives a gap of 0.039 D at Gamma 2.2 and 0.069 at 2.25, the same as my own re-read then. The line's state now compares the loops over the same window and no longer says the gap was 'the ramp being too fast'.",
+  "The correction of the slip is right: the largest whole-step gap at 400 cycles a step is 0.103 D at Gamma 2.25, with 0.101 at 2.2 (evidence/E0069-last100.json).",
+  "The label counts quoted in the summary and the outcome (4 of 9, 0 of 8, 7 of 11, 5 of 10, 6 of 7, 0 of 7, 7 of 7) all match evidence/E0144-judgement.json, and prediction (iii) holds there: the onset wavenumber is 2 at f* 0.27 against 4 at f* 0.44.",
+  "The registrations of the three loops were committed (01:44:47Z) before the jobs were submitted (01:45Z), and the jobs run that commit.",
+  "The engine the new loops run (granular/ on that commit) is identical to main's and has not changed since Nov 12. The old frictionless branch is indeed gone from the repository. The switch is recorded as a decision (D0115), with a pilot showing the two agree to round-off until the first landing.",
+  "SEQUEL_MU and SEQUEL_FIELD_FRAMES are read by tools/field_recorder.py, which tools/settle_ramp.py calls, so the loops run without friction and store height snapshots, as registered.",
+  "The frozen referee tests pass on the loops' commit: 74 passed when I reran them, with scratch inside sequel-data, since removed.",
+  "No claims were proposed or changed, and none on this line is under an open challenge.",
+  "program check passes. The latest approval is from Nov 24, so none was made in the last day.",
+  "sequel-data is 0.95 GB against the 15 GB ceiling, disk free is 72 GB against the 40 GB floor, tmp/ is empty, and I found no files written outside the program folders in the session's window apart from Claude's own tool state. The Moon et al. PDF the session mentions is no longer on disk.",
+  "The f* 0.33 loop, the shape survey and the frequency choices are each covered by a registration or a decision (D0116), and every experiment belongs to this line."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Instead run at some lower frequencies.",
+   "verdict": "partly",
+   "finding": "Done as asked so far. Three settle-then-step loops without friction were registered and submitted, at f* 0.38, 0.33 and 0.27, with the same layer, seed and stopping rule as at f* 0.44. They are running, with no steps collected. The choice of frequencies, the coarser Gamma grid at f* 0.27 and the change of engine are recorded as decisions and listed as departures. The risk is that the f* 0.27 loop is budgeted at its CPU cap (see findings)."
+  },
+  {
+   "asked": "And determine the pattern that forms.",
+   "verdict": "partly",
+   "finding": "Answered provisionally from the existing 25-cycle fast pass, honestly labelled as unsettled. The picture strips support squares at f* 0.27 and stripes at 0.38 and 0.44. At 0.30 and 0.33 the picture depends on the branch, which the headline smooths over (see findings). The settled answer waits for the loops."
+  },
+  {
+   "asked": "Assuming that we don't find any hysteresis at the lower frequencies and assuming that the patterns are square like (they many not make full squares due to the small box and 0 friction), then open a new line.  The hypothesis is that hysteresis depends on friction.",
+   "verdict": "not_answered",
+   "finding": "Correctly held back: the condition (no hysteresis at the lower frequencies) can't be known until the loops finish, and the session says it read the item as conditional. It also took up Chris's point about Moon (2004) and found that the conflict is about whether frictionless squares appear at all. It asks Chris whether to examine that first. Little of the session went to work no item asked for; the re-read at f* 0.44 answered my previous challenge."
+ }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 01:27:45, within a minute of schedule, and made its last commit at 02:07:57, about forty minutes later. It submitted three multi-day Hatteras jobs, which were running at the last sync, and did the pattern survey and the re-read locally. Nothing ran on the Mac afterwards, and the machine is lightly loaded (load about 4 on 40 cores). The machine did not limit the science. The per-run CPU limit did: it shaped the f* 0.27 Gamma grid and left out f* 0.30, as the summary says.",
+  "discrepancies": [
+   "The frozen-test evidence is stamped about 02:17Z, ten minutes after the commit that contains it (02:07:06), and after the recorded end time of 02:08.",
+   "The registrations are stamped 01:50Z, but they were committed at 01:44:47 and the jobs were submitted at 01:45Z.",
+   "pmset does not exist on this Linux machine, so sleep can't be checked. The commit times show no gap."
+  ]
+ }
+}
