@@ -1,0 +1,78 @@
+{
+ "what": "Conditions of Moon, Swift and Swinney, Phys. Rev. E 69, 031301 (2004), read from the rendered pages of the arXiv PDF (cond-mat/0308541) for line L0021 on 2026-11-30, and compared with this engine.",
+ "source": {
+  "url": "https://arxiv.org/pdf/cond-mat/0308541",
+  "bytes": 653658,
+  "sha256": "a3c53a8451f59461364f002551ab8301698ed039a0f1e42ebef7292ce7ad4429",
+  "note": "scratch copy only, not kept"
+ },
+ "collision_model": {
+  "paper": "Walton's rule; e = max[e0, 1-(1-e0)(vn/sqrt(g sigma))^(3/4)] (their eq. 7); with friction e0=0.7, beta0=0.35, mu=0.5 for grain-grain and grain-wall; frictionless runs mu=0 (beta=-1)",
+  "this_engine": "granular/sim.py: EPS 0.7, ALPHA 0.75, V0 1.0 (sqrt(g D)), MU 0.5, BETA0 0.35, KINERTIA 0.4; e = 1 - (1-EPS) vn^0.75 below V0, EPS above (granular/edmd.py restitution): the same law and constants. SEQUEL_MU=0 sets friction to zero for grain-grain, plate and side-wall collisions alike."
+ },
+ "boundaries": {
+  "paper": "periodic in both horizontal directions for all three geometries; a rerun of their Fig. 3 case with rigid side walls (frictional, or frictionless with e0 0.5) gave no qualitative difference",
+  "this_engine": "solid side walls at x=0, L and y=0, L (granular/edmd.py, EV_WALL), same collision rule as the plate. No periodic option."
+ },
+ "quasi_2d_loop_fig1": {
+  "N": 8900,
+  "box": "200 sigma x 10 sigma, periodic",
+  "H_sigma": 4,
+  "fstar": 0.3,
+  "frictionless_path": "Gamma 2.8 down to 1.5 then up to 2.8, step 0.1",
+  "frictional_path": "Gamma 3.5 down to 2.1 then up to 3.5, step 0.1",
+  "per_step": "40 cycles for the amplitude to saturate, then the mean of ten f/2-strobed frames (20 cycles)",
+  "amplitude": "largest Fourier mode of the layer's upper envelope (height where volume fraction drops to 0.2), container at equilibrium moving up",
+  "read_from_figure_by_eye": {
+   "frictionless_onset_down": 1.7,
+   "frictionless_onset_up": 1.95,
+   "frictional_onset_down": 2.5,
+   "frictional_onset_up": 2.6,
+   "note": "approximate, from the steepest rise of each branch in Fig. 1; their text: Gamma_c about 30% lower without friction, transition hysteretic in both cases"
+  }
+ },
+ "jump_tests_fig4": {
+  "N": 65500,
+  "box": "100 sigma x 100 sigma, periodic",
+  "H_sigma": 6,
+  "restitution": 0.7,
+  "friction": 0,
+  "cases": [
+   {
+    "panel": "a",
+    "gamma": 3.0,
+    "fstar": 0.27,
+    "with_friction": "squares within 20 cycles",
+    "frictionless": "unstable stripe-like structure slowly forms",
+    "last_frame_cycles": 80
+   },
+   {
+    "panel": "b",
+    "gamma": 3.0,
+    "fstar": 0.44,
+    "with_friction": "stripes",
+    "frictionless": "stripes slowly form, positions oscillate with period about 40 cycles",
+    "last_frame_cycles": 132
+   },
+   {
+    "panel": "c",
+    "gamma": 4.0,
+    "fstar": 0.4,
+    "with_friction": "hexagons",
+    "frictionless": "irregularly moving peaks, sometimes stripes, sometimes cells",
+    "last_frame_cycles": 198
+   }
+  ],
+  "also": "restitution lowered to 0.5 and 0.3: no stable pattern"
+ },
+ "square_melting_fig3": {
+  "N": 181390,
+  "box": "200 sigma x 200 sigma, periodic",
+  "H_sigma": 4,
+  "gamma": 3.0,
+  "fstar": 0.27,
+  "protocol": "stable frictional square pattern, then grain-wall friction removed (b) or removed and e0_wall 0.5 (c)",
+  "result": "disorder within about 20 cycles; last frame 90 cycles; square pattern stable only for wall friction above 0.3"
+ },
+ "this_program_depth_convention": "depth 5.42 D for 60000 spheres in a 100 D box (referee/long_contact.py); 65500 spheres -> 5.92 D (D0159)"
+}
