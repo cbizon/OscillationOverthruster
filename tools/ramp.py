@@ -16,7 +16,8 @@ OUTDIR/step-KKK-gG (survival, audit, bulk quantities, final checkpoint).
 Nothing in the engine or the referee is changed: only the checkpoint's
 recorded Gamma and cycle number are rewritten.
 
-Resumable: steps whose summary says 'completed' are skipped.  Stops at the
+Resumable: steps whose summary says 'completed' are skipped; a step left "running" by a killed job
+is resumed from its last checkpoint.  Stops at the
 first step that does not complete; with --turn-on-stop a step of the down
 branch that does not complete is the engine's floor: the remaining steps at
 or below the last completed Gamma are skipped and the ramp goes on upward
@@ -66,6 +67,9 @@ ap.add_argument("--max-cpu-hours-total", type=float, default=None,
 ap.add_argument("--keep-checkpoints-every", type=float, default=None,
                 help="delete a completed step's checkpoint once the next step has completed, unless its "
                      "Gamma is a multiple of this or it is step 0 (a 3D checkpoint is 7 MB)")
+ap.add_argument("--checkpoint-every", type=int, default=None,
+                help="cycles between checkpoints inside a step (default: --hold, i.e. only at the step's end); "
+                     "1 makes a killed job lose at most the cycle in progress (Nov 30, uncapped loops)")
 ap.add_argument("--wrapper", default="lc_counters.py",
                 help="lc_counters.py, or field_recorder.py to also record the height field")
 a = ap.parse_args()
@@ -101,7 +105,8 @@ def referee(k, cycles, resume):
     cmd = [sys.executable, str(TOOLS / a.wrapper), "--engine", str(engine),
            "--outdir", str(step_dir(k)), "--dim", str(a.dim), "--gamma", str(gammas[k]),
            "--fstar", str(a.fstar), "--N", str(a.N), "--L", str(a.L), "--seed", str(a.seed),
-           "--cycles", str(cycles), "--checkpoint-every", str(cycles),
+           "--cycles", str(cycles),
+           "--checkpoint-every", str(min(cycles, a.checkpoint_every) if a.checkpoint_every else cycles),
            "--max-cpu-hours", str(step_cap(k))]
     if a.depth is not None:
         cmd += ["--depth", str(a.depth)]
@@ -146,7 +151,9 @@ for k, g in enumerate(gammas):
         raise SystemExit("total CPU cap reached before step %d (Gamma %s): %.2f h" % (k, g, spent / 3600))
     if floor is not None and g <= floor + 1e-9:
         continue                # below or at the floor: skipped after a stop
-    if s is not None and "outcome" in s:
+    if s is not None and "outcome" in s and s["outcome"] != "running":
+        # "running": the job was killed inside this step (e.g. a Slurm time limit); it is
+        # resumed below from the step's last whole-cycle checkpoint (--checkpoint-every)
         if a.turn_on_stop and last is not None and floor is None and g < gammas[last]:
             floor = gammas[last]
             continue
