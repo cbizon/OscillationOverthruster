@@ -144,3 +144,19 @@ If a stall that one of the removed rules was added for comes back, report it wit
 For every pulling contact dropped at a join in these runs, say whether a contact labelled sliding stops within 1e-9 of the join (the Nov 28 failure).
 
 Method tests must pass. Where a test relied on a removed tolerance, say which test and why, and do not loosen the check to make it pass.
+
+## 2026-11-30 18:10, Chris, from a discussion
+
+Build items 1 and 2 on the method branch. Item 3 is a trace only.
+
+1. **Side-by-side riders.** Two plate riders that touch slower than the rest speed are built into one moving stack: both plate contacts plus the contact between them, started with the same restitution-0 touch over the whole stack used at joins. The side contact's friction is what matters here: it moves weight between the two riders and brakes their rolling. Three or more riders in a row follow the same rule. Before building, confirm from the seed 2 trace what turns spheres 54 and 60 back towards each other after each fallback collision.
+
+2. **When a contact opens, everywhere.** A contact opens only if its gap would grow with a positive velocity beyond round-off. When its push reaches zero, work out the gap's acceleration with that contact removed. If it is positive, the contact opens and the stack splits. If it is zero or negative, the contact stays with zero push and the stack goes on. The same rule applies at every stack start (build, join, split, rebuild). It replaces dropping any contact that would pull.
+
+3. **Contacts at a stack's start.** At every stack start, every pair already at zero gap is a candidate contact: sphere and plate, sphere and side wall, two spheres in the stack. Each is kept or dropped by the rule in 2. At seed 1, the 92-94 stack is built without sphere 92's wall contact although 92 is pressed against the wall. Before changing the wall handler, trace why the wall touch there broke the stack instead of joining it, and report it.
+
+4. **Trace the f* 0.4 lift; do not fix it.** At the 8-14 rebuild (t = 5.3320607), split sphere 20's velocity change into its parts: the normal impulse at each contact, the tangential impulses that keep rolling contacts rolling, and the plate. Say which part gave it the 1.09e-5 upward velocity. I can imagine it being physical, so change nothing in the touch.
+
+5. **Housekeeping.** Correct the pinned algorithm file: there is no limit on stack size (D0114), so remove "at most 8 spheres".
+
+For each change, show that it acted: where the first call differs from the current code, and how often the new path ran. Test from the E0182 saved states just before each stop (seed 1, seed 2, f* 0.4). Report how far each gets and what stops it, with the same overlap and loop reporting as before. Do not run the layers from time zero on Hatteras until I have seen those results. Method tests must pass. Where a test relied on old behaviour, say which test and why, and don't loosen it.
