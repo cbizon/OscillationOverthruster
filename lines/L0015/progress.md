@@ -32,15 +32,30 @@
 
 ## Jobs in flight (E0185, Hatteras, 7-day Slurm limit each, 1 CPU, 4G)
 
-See the table in "Job ids" below (filled at submission). Each job's
+| f* | job | input | starts at |
+|---|---|---|---|
+| 0.27 | 166896 | none (from scratch; Gamma list in sequel-data/logs/E0185-gammas-027.txt) | step 0, Gamma 3.0 |
+| 0.30 | 166895 | A0061:nudge-3d-f0.30 | step 79, Gamma 4.35 |
+| 0.33 | 166882 | A0177:out/loop | step 84, Gamma 4.6 |
+| 0.38 | 166884 | A0180:out/loop | step 83, Gamma 4.55 |
+| 0.44 | 166869 | A0200:out/loop | step 84, Gamma 4.6 (first cycle checked identical to E0089) |
+| 0.50 | 166879 | A0194:out/loop | step 84, Gamma 4.6 |
+| 0.57 | 166888 | A0176:out/loop | step 84 |
+| 0.65 | 166889 | A0184:out/loop | step 84 |
+| 0.74 | 166891 | A0183:out/loop | step 84 |
+| 0.84 | 166894 | A0181:out/loop | step 84 |
+
+Submitted with `~/Projects/experiments/sequel-data/logs/E0185-submit.sh` (commands
+there; Gamma lists in `logs/E0185-gammas-*.txt`). 166869, 166879 ran commit
+61e6457, 166882 584d6f1, the rest cc58ee7 (same ramp.py logic for running
+jobs; cc58ee7 adds the resume of a "running" step). Each job's
 outputs: `$ROBOROBO_OUT/loop` (ramp.jsonl, step folders with fields.npz).
 If a job hits the 7-day limit: continue it from its own artifact
 (`--input <its artifact>:out/loop`, same command), never from scratch.
-Note: in a step that is still running, its checkpoint is the last whole
-cycle; continue_loop.sh removes a non-completed last step, which would
-throw that away. Before continuing a timed-out job, change continue_loop.sh
-to keep a step whose outcome is "running"/absent and let ramp.py resume it
-(ramp.py's resume path needs a summary without "outcome" or a new flag).
+A job killed inside a step leaves that step "running" with no ramp.jsonl
+row: continue_loop.sh keeps it (it only removes steps with a non-completed
+ramp.jsonl row), and ramp.py (commit cc58ee7 on) resumes it from its last
+whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
 ## Patterns on the diagram
 
@@ -69,6 +84,12 @@ to keep a step whose outcome is "running"/absent and let ramp.py resume it
    energy gains. Per-cycle costs from audit.json (D0090), per pair of cycles.
 
 ## Rules learned
+
+- sequel-data/tmp is shared and other lines empty it mid-run: keep anything
+  a running script needs in sequel-data/logs.
+- program submit refuses (in seconds) while the tree has uncommitted
+  changes: commit first, and don't edit tracked files while a chain of
+  submits runs.
 
 - Per-cycle costs from each cycle's audit.json count, never step averages;
   counters are running totals: difference steps.

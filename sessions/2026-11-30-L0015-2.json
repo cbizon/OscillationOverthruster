@@ -1,0 +1,78 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0015",
+ "instruction": "lines/L0015/instruction.md",
+ "answers": [
+  {
+   "asked": "So the phase diagram should show pattern type and transitions. Hysteresis is ok, but we should understand it as provisional, but possibly a step artifact.  Complete the phase diagram.",
+   "status": "partly",
+   "answer": "Not yet complete. The runs that complete it are now running without a cap (below), and the drawing that shows pattern type and transitions is written and tested, but the nudge's pattern labels do not exist yet, so the pinned diagram still shows amplitude only. The labels for every step run so far come from the program-wide pattern survey (L0013), whose nudge part had not run; the new diagram is drawn as soon as it lands.",
+   "departures": "Pattern labels are taken from L0013's survey rather than computed by this line, to avoid labelling the same steps twice. Hysteresis (the way down differing from the way up) is drawn but labelled provisional on the figure, as asked."
+  },
+  {
+   "asked": "Show the patterns on the phase diagrams and complete the runs, ignore the cpu cap",
+   "status": "partly",
+   "answer": "Runs: yes, restarted with no CPU cap. f* 0.27 job 166896, f* 0.30 job 166895, f* 0.33 job 166882, f* 0.38 job 166884, f* 0.44 job 166869, f* 0.50 job 166879, f* 0.57 job 166888, f* 0.65 job 166889, f* 0.74 job 166891, f* 0.84 job 166894 are submitted to Hatteras (the first three running at 18:00Z), each continuing its loop from where the old cap stopped it, up to Gamma 7.0 and back down, with a checkpoint after every cycle. Patterns: not on the diagram yet (see the first item).",
+   "departures": "f* 0.27 had never finished its first step and left no saved state, so it starts again from scratch, and goes down only to Gamma 2.0 before turning (the lowest turning point of the other loops), since without a cap there is no cost floor to turn at (decision D0153). The loops still stop going down at their old turning point (2.0 to 2.35), which the old half-hour cap set in the first pass."
+  }
+ ],
+ "headline": "Chris asked for the nudge's phase diagram with pattern types, and for its runs to be completed without the CPU cap. The loops are now continuing on Hatteras with no cap and a checkpoint every cycle; the first rerun cycle at Gamma 4.6 reproduces the capped run exactly, so the continuation is the same simulation. The drawing that shows pattern type and transitions is ready, but it waits for the nudge's pattern labels.",
+ "experiments": [
+  {
+   "experiment_id": "E0185",
+   "question": "Can every nudge fast-pass loop, run with no CPU cap, go on from where it stopped (Gamma 4.55 or 4.6 at most frequencies) up to Gamma 7.0 and back down, and does the cost per cycle fall again above 4.6 as the inelastic ball model predicts?",
+   "what_was_done": "Each loop restarts the step the old 48 CPU-hour cap stopped, from the end state of the step before, with no cap and a checkpoint after every drive cycle (before, only every 25 cycles), so a job stopped by the cluster's time limit loses at most one cycle and can be continued. The ramp tool was changed so that it can resume a step cut off in the middle. A tiny test confirmed the resume path.",
+   "result": "Jobs started. At f* 0.44 the first cycle of the rerun Gamma 4.6 step matches the capped run to every digit (636.48 events per particle, the same energies), so nothing but the cap and the checkpointing changed. No other results yet.",
+   "takeaway": "The runs that complete the diagram are going. At f* 0.44 and 0.50 one expensive cycle at Gamma 4.6 costs more than 48 CPU-hours, so these two loops may take weeks per step if the cycles stay that expensive."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "At f* 0.44 and 0.50, one expensive cycle at Gamma 4.6 costs more than 48 CPU-hours, so a 25-cycle step there could take three weeks or more, and longer if the next steps are like it. Should these two loops run as long as that takes?",
+   "why": "They are the slowest part of completing the diagram; the other loops should get through much sooner. The weekly budget is not the limit (about 1,700 CPU-hours a week for all ten), time is.",
+   "default": "Let them run and continue each from its checkpoint when it reaches the 7-day cluster limit, reporting progress each time."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Label the new steps the uncapped loops add (above Gamma 4.6 and the way back down) with the same pattern survey, as an L0015 job next to the data, each time a loop has advanced substantially.",
+   "rationale": "L0013's survey covers only the steps run before tonight; the diagram's upper half needs these labels."
+  },
+  {
+   "direction": "Compare collisions per pair of cycles near Gamma 4.5 to 4.6 with the plain engine's loops (L0018) at the same frequencies.",
+   "rationale": "It would tell whether the cost blow-up at f* 0.44 and 0.50 is physics or the nudge method."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 707.014,
+   "limit": 10000,
+   "note": "from program check at the start; under 50%"
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100,
+   "note": "local only; only seconds of tests ran here"
+  }
+ },
+ "open_blockers": [],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T17:38:51Z",
+  "actual_start": "2026-11-30T17:38:51Z",
+  "ended": "2026-11-30T18:36:00Z",
+  "interruptions": [
+   "About 17:57Z another line emptied the shared scratch folder (sequel-data/tmp) while this run had files in it (a test folder was half deleted, which first made a test fail). Separately, seven submits failed within seconds because the code tree had an uncommitted change; program jobs showed they created no job. All were resubmitted from a script kept in sequel-data/logs; all ten loops were submitted by 18:24Z."
+  ],
+  "cpu_hours": 0.0,
+  "cores_available": 35,
+  "disk_free_gb": {
+   "start": 61,
+   "end": 61
+  },
+  "unfinished_runs": [
+   "The ten E0185 loops on Hatteras, by design (days to weeks)."
+  ],
+  "limits_hit": "none for the science. Submitting a job took 1 to 11 minutes. Linux host: no pmset or uptime; cores_available from /proc/loadavg (load 4.9 on 40 cores); sleep could not be checked. Local CPU was a few seconds of tests and drawing (frozen engine tests: 74 passed)."
+ }
+}

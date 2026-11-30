@@ -585,6 +585,20 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): all ten loops resubmitted without a CPU cap (ran Nov 30 17:39Z)
+
+Chris (Nov 29, Nov 30): show pattern type and transitions on the diagram,
+treat hysteresis as provisional, complete the runs ignoring the CPU cap.
+E0185 continues all ten nudge loops on Hatteras with no cap and a
+checkpoint after every cycle (jobs 166869 to 166896, table in
+`lines/L0015/progress.md`; D0152, D0153 for f\* 0.27 from scratch). At
+f\* 0.44 the rerun Gamma 4.6 step's first cycle is identical to E0089's
+(`evidence/E0185/start-check.json`). `tools/ramp.py` can now resume a step
+left running by a killed job. `tools/l0015_pattern_diagram.py` draws the
+pattern label of every step with ticks where it changes; it waits for the
+nudge part of L0013's survey (E0167). Summary:
+`sessions/2026-11-30-L0015-2.json`.
+
 ### L0015 (nudge fast pass): budget-guard timer moot; checker's Nov 26 wording points fixed (ran Nov 26 09:01Z)
 
 Started by the service for the D0072 budget-guard timers (cancel any E0089
@@ -2340,10 +2354,10 @@ These are findings, not edits; the referee is his.
 - **Fast pass, friction off (L0014, Nov 30 05:43Z run):** nothing
   running; both pinned figures drawn. Waiting for Chris: close the line, or
   keep it for redrawing with a better pattern measure.
-- **Nudge fast pass (L0015, Nov 26 09:01Z run):** nothing running. Waiting
-  for Chris: a bigger step cap from Gamma 4.6 to 5.0, or a short cost probe
-  from the saved 4.6 state (new experiment); what "per run" means; whether
-  amplitude without pattern type is enough on the phase diagram.
+- **Nudge fast pass (L0015, Nov 30 17:39Z run):** all ten loops running
+  on Hatteras without a cap (E0185). Next: follow them, continue any that
+  reach the 7-day limit, draw the pattern-type diagram once L0013's survey
+  has labelled the nudge steps.
 - **Nudge (L0001):** waiting for Chris: close now, or after a frozen-test
   run on 16f3334 (needs the nudge branch on this machine, B0008).
 - **Grapenuts (L0020):** collect the rest of E0099 (deep 2D, 3D) and
