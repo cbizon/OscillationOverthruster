@@ -952,6 +952,25 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
 
+### First bulk check where the ride method acts, run 2 of Nov 29 (L0019)
+
+Session summary: `sessions/2026-11-29-L0019-2.json`. No instruction; started
+by the service when an unmodified-engine baseline job (E0151) finished.
+
+- **Bulk check at Gamma 3.5 f\* 0.3 depth 10 (E0150), the first condition
+  where ride captures and a baseline exists:** the current ride versions
+  (2.1 and 2.2, which ran identically there, 44 captures in 120 cycles) pass
+  all seven quantities (worst 1.36 sd). The original version 2 (159
+  captures) fails badly (horizontal kinetic energy 1.27 against 1.71, 76 sd)
+  and stays in that different state for the whole run, so version 2's
+  physics was wrong there and version 2.1's change of the slow search fixed
+  it. One seed, and the method acts rarely, so this is a weak test.
+- **Baselines (E0151):** the unmodified engine's seed 2 at Gamma 5 f\* 0.5
+  depth 5 failed on a sphere overlap at cycle 28; three engine jobs still
+  run. The three C-code baselines failed to compile on Hatteras (the old
+  constant HUGE is not defined there); rebuilt with the Mac pilot's value
+  (D0126) and resubmitted.
+
 ### Bulk check and faster search, Nov 29 instruction (L0019)
 
 Session summary: `sessions/2026-11-29-L0019.json`. Instruction:

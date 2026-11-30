@@ -1,0 +1,50 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0019",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because an unmodified-engine baseline finished at Gamma 3.5, f* 0.3, depth 10, the first condition where the ride method captures spheres and can be bulk-checked. The current ride versions pass there (worst 1.36 standard deviations, 44 captures in 120 cycles), while the original version 2 settled in a clearly different state, so the Nov 29 change to the contact search also fixed a physics error. The three 1998 C code baselines had failed to compile on Hatteras; they were fixed and resubmitted.",
+ "experiments": [
+  {
+   "experiment_id": "E0150",
+   "question": "Does the ride method change the bulk physics where it actually captures spheres?",
+   "what_was_done": "Judged the seven bulk quantities of the three ride versions' 120-cycle runs at Gamma 3.5, f* 0.3, depth 10 (cycles 20 to 120) against the new 1020-cycle unmodified-engine baseline at that condition (ten blocks of 100 cycles), and looked at how each quantity evolves over the run.",
+   "result": "Versions 2.1 and 2.2 (identical runs there, 44 captures) pass all seven quantities; the worst is the centre-of-mass height at 1.36 standard deviations of the baseline's block means, against a limit of 3.62. The original version 2 (159 captures) fails six of seven: horizontal kinetic energy 1.27 against the baseline's 1.71 (76 standard deviations) and a layer about 0.7 diameters thicker. It sits in that state from about cycle 20 to the end, so it is a different steady state, not a slow start.",
+   "takeaway": "The first real bulk test of the method passes for the current version, at one condition, one seed, with the method acting on few spheres. Version 2's handling of very slow contacts was changing the physics; version 2.1's change removed that, which means version 2 results at other conditions should not be trusted."
+  },
+  {
+   "experiment_id": "E0151",
+   "question": "Can baselines be obtained at the conditions where the ride method acts?",
+   "what_was_done": "Collected the finished baseline jobs on Hatteras.",
+   "result": "One baseline completed (unmodified engine, seed 3, Gamma 3.5 f* 0.3 depth 10, 1020 cycles in 0.66 CPU-hours). The unmodified engine with seed 2 at Gamma 5 f* 0.5 depth 5 stopped at cycle 28 on two overlapping spheres, so it gives no baseline. All three 1998 C code jobs failed before running: the code uses an old constant for 'no event' that the Mac's compiler defines and Hatteras's does not. They were rebuilt with the value the Mac uses, so the build matches the November pilots (decision D0126), and resubmitted. Three unmodified-engine jobs are still running.",
+   "takeaway": "One of the five conditions where the method acts now has a baseline; the other four wait on the six running jobs."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Once the remaining baselines land, judge the ride runs at every condition where they capture spheres, and run a second seed at Gamma 3.5 f* 0.3 depth 10 for both the ride method and the baseline.",
+   "rationale": "One seed with 44 captures is a weak test; the version 2 failure shows the bulk check can catch a real error, so it is worth making it count."
+  },
+  {
+   "direction": "Change the capture rule so that only a sphere really resting on top of a riding sphere is captured, then rerun the twelve 2D conditions.",
+   "rationale": "This is the remaining cause of the stops at Gamma 5 that keep the method at eight of twelve conditions."
+  }
+ ],
+ "budget": {"cpu_hours": {"spent": 655.1, "limit": 10000}},
+ "open_blockers": ["B0010"],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T04:10:00Z",
+  "actual_start": "2026-11-30T04:10:35Z",
+  "ended": "2026-11-30T04:19:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 35,
+  "disk_free_gb": {"start": 72, "end": 72},
+  "unfinished_runs": [
+   {"experiment_id": "E0151", "reason": "Three unmodified-engine baselines still running on Hatteras (up to 3 to 8 CPU-hours each) and three C code baselines just resubmitted; a wake timer is set for five hours."}
+  ],
+  "limits_hit": "This machine has no C compiler, so the C build fix could not be tried here before resubmitting; if it is wrong the jobs fail within a minute. pmset is not available on this Linux machine, so sleep and wake could not be checked. CPU this run: no Hatteras CPU finished in this run; the local judge run took a few minutes of one core and was not measured separately (recorded as 0). Decision D0126 carries the time stamp 04:30Z though it was written at about 04:15Z."
+ }
+}

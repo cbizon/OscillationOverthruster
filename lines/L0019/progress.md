@@ -202,27 +202,42 @@ Speed (E0152, E0153):
   Locally v2.2 still freezes at G5 f0.3 d10 (cycle 10), f0.5 d10 (30),
   f0.5 d15 (6); completes G5 f0.3 d5.
 
+Bulk check where the method acts (run 2 of Nov 29, E0150 continued):
+- G3.5 f0.3 d10, baseline = unmodified engine seed 3, 1020 cycles (166348,
+  A0302). v2.1 and v2.2 (byte-identical quantities there; v2.2's floor never
+  fired; 44 captures) PASS, worst 1.36 sd (zcm). v2 (7ae3349, 159 captures)
+  FAILS, worst 76 sd: ke_horizontal 1.27 vs 1.71, thickness 8.7 vs 8.0. Time
+  series (evidence/E0150-g3.5-f0.3-d10-timeseries.json, tools/ride_timeseries.py):
+  v2 sits in that different state from ~cycle 20 to 120, not a slow drift.
+  So v2's slow-search handling (root-search limit re-predicts) changed the
+  physics; v2.1's pressed-contact step fixed it. One seed; method acts rarely.
+- E0151 failures: 166347 (unmodified seed 2, G5 f0.5 d5) died on sphere pair
+  overlap at cycle 28 (no baseline). C jobs 166372/73/74 failed to COMPILE on
+  Hatteras: `HUGE` undeclared (glibc C++). tools/c_baseline_src.py now builds
+  with -DHUGE=0x1.fffffep+127f (Apple MAXFLOAT, the pilot's value; D0126;
+  its "at" stamp says 04:30Z, actually written ~04:15Z). Resubmitted as
+  166473 (G3.5 f0.3 d15), 166474 (G3.5 f0.5 d15), 166475 (G5 f0.5 d5).
+  Not compiled locally (no C compiler here): if they fail again, read the
+  Slurm log first.
+
 ## Next
 
-1. Collect E0151 (baselines; judge with `uv run python tools/ride_bulk_judge.py
-   E0098 E0153 E0154`), E0152 (166356), E0154 (13 jobs). Outcomes for E0150
-   (when the capture conditions are judged), E0151, E0152, E0154.
-   Collect grids with `tools/ride_grid_collect.py <E>` (reads job records from
-   other lines' worktrees if they collected ours, B0010).
+1. Collect E0151: engine 166346 (G3.5 f0.3 d10 seed 2), 166350 (G5 f0.5 d5
+   seed 3), 166351 (G3.5 f0.5 d15 seed 1); C 166473-166475. Judge with
+   `uv run python tools/ride_bulk_judge.py E0098 E0153 E0154`. Then outcomes
+   for E0151 and E0150, and consider a claim for the conditions that pass
+   with captures (referee decides).
 2. Fix freeze type 2: capture onto a riding sphere only when the free sphere
    is really on top (contact normal within some angle of vertical, or the
    contact can carry the free sphere's weight: its normal has an upward
    component that, with friction, holds it), and decide what a slow
    collision between two riders of different clusters does. This is a
    change of the capture rule: record a decision; rerun the 12 conditions.
-3. Bulk check v2.x at the conditions where it captures, once baselines land.
-4. Then 3D Gamma 5 f* 0.44 survival (not run yet).
+3. Then 3D Gamma 5 f* 0.44 survival (not run yet).
 
 ## Jobs in flight
 
-- E0151 (Hatteras): 166346, 166347, 166348, 166350, 166351 (unmodified
-  engine baselines), 166372, 166373, 166374 (C baselines).
-- E0152 (Hatteras): 166356.
-- E0154 (Hatteras): 166379, 166380, 166382, 166383, 166384-166391 (grid),
-  166392 (resume of A0129).
-- Wake timer set for this line (see the summary).
+- E0151 (Hatteras): 166346, 166350, 166351 (unmodified engine baselines),
+  166473, 166474, 166475 (C baselines, resubmitted with the HUGE fix).
+- E0152 and E0154 collected (outcomes recorded in the Nov 30 02:18Z run).
+- Wake timer: 300 minutes from 04:16Z Nov 30 (collect E0151).
