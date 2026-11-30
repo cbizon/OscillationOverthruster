@@ -15,7 +15,11 @@ Every available baseline is judged, not just the preferred one, so that a
 condition with two baselines shows both.  Writes evidence/E0150-results.json.
 Fetched files are scratch (tmp/fetch).
 
-    uv run python tools/ride_bulk_judge.py
+    uv run python tools/ride_bulk_judge.py [E0098 E0153 E0154 ...]
+
+Each judged row records the method run's capture count (plate and sphere
+captures over its 120 cycles): a run with none followed exactly the
+unmodified engine's rules, so its pass says nothing about the ride method.
 """
 
 import json
@@ -86,11 +90,21 @@ def baselines(bulk):
 
 def main():
     bulk = load_bulk()
+    import sys
     methods = []
-    for m in jobs("E0098"):
-        c = json.loads((m["mirror"] / "out" / "run" / "counters.json").read_text())
-        if c["cycle"] >= 120:
-            methods.append(m)
+    for exp in (sys.argv[1:] or ["E0098"]):
+        for m in jobs(exp):
+            rec = json.loads((HERE / "evidence" / exp / (m["job"] + ".json")).read_text())
+            if rec.get("state") != "COMPLETED" or "--resume" in rec["command"][2]:
+                continue
+            cfile = m["mirror"] / "out" / "run" / "counters.json"
+            if not cfile.exists():
+                continue
+            c = json.loads(cfile.read_text())
+            if c["cycle"] >= 120:
+                m["engine_commit"] = rec["trees"]["engine"]["commit"][:7]
+                m["captures"] = c["counters"].get("C_CAPTURE", 0) + c["counters"].get("C_SCAPTURE", 0)
+                methods.append(m)
     found, unavailable = baselines(bulk)
     rows, unjudged = [], []
     for m in methods:
@@ -98,6 +112,8 @@ def main():
         here = [b for b in found if b["cond"] == m["cond"]]
         if not here:
             unjudged.append(dict(condition=dict(zip(("gamma", "f_star", "depth"), m["cond"])),
+                                 method_experiment=m["experiment"], method_engine=m["engine_commit"],
+                                 method_captures=m["captures"],
                                  method_job=m["job"], method_artifact=m["artifact"],
                                  plate_contact_phases=meas["plate_contact_phases"]))
             print(m["cond"], "no baseline", flush=True)
@@ -106,7 +122,8 @@ def main():
             verdict = bulk.judge(b["base"], meas)
             rows.append(dict(
                 condition=dict(zip(("gamma", "f_star", "depth"), m["cond"])),
-                method="ride v2 (method/ride 7ae3349, v_capture 1e-4)",
+                method="ride, method/ride " + m["engine_commit"] + ", v_capture 1e-4",
+                method_experiment=m["experiment"], method_captures=m["captures"],
                 method_job=m["job"], method_artifact=m["artifact"],
                 baseline_code=b["code"], baseline_experiment=b["experiment"],
                 baseline_job=b["job"], baseline_artifact=b["artifact"],
@@ -117,7 +134,7 @@ def main():
                 method_plate_contact_phases=meas["plate_contact_phases"],
                 drifting=[k for k, v in meas["quantities"].items()
                           if isinstance(v, dict) and v.get("drifting")]))
-            print(m["cond"], b["code"], "pass" if rows[-1]["passes"] else "FAIL",
+            print(m["experiment"], m["cond"], "captures", m["captures"], b["code"], "pass" if rows[-1]["passes"] else "FAIL",
                   "worst %.2f sd" % rows[-1]["worst_sigmas"],
                   {k: round(v["sigmas"], 2) for k, v in verdict.items()}, flush=True)
     out = dict(experiment_id="E0150", tool="tools/ride_bulk_judge.py",
