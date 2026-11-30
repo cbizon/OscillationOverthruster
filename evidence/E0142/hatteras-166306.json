@@ -1,0 +1,54 @@
+{
+  "host": "hatteras",
+  "job_id": "166306",
+  "experiment_id": "E0142",
+  "line_id": "L0009",
+  "commit": "3431182af4d020306a16962d442df20605b692d5",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0009",
+      "commit": "3431182af4d020306a16962d442df20605b692d5",
+      "branch": "line/L0009"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0009",
+      "commit": "115b9035afd7b6533398d0fee0770123837b364f",
+      "branch": "method/rest"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "daeff9b8f7b81a43d5473db5f0aada81e8a203e0",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0240",
+      "path": "out/run/cur.pkl"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "set -u; C=$PWD; O=$ROBOROBO_OUT; E=$(cd ../engine && pwd); git -C $E rev-parse HEAD > $O/engine_commit.txt; IN=$(find $ROBOROBO_IN -name \"*.pkl\" | head -1); echo \"input=$IN\" > $O/setup.txt; cd $E; export NUMBA_CACHE_DIR=$O/nb PYTHONPATH=$E; uv run --project $C python scripts/rest_plate/snap_at.py $IN 6.59 6.58848490931 $O/loop.pkl 0.01 > $O/snap.log 2>&1; [ -f $O/loop.pkl ] && uv run --project $C python scripts/rest_plate/diag/loop_probe.py $O/loop.pkl 6 600 > $O/loop_probe.log 2>&1; true; echo \"rc=$?\" >> $O/setup.txt; rm -rf $O/nb",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0009"
+  ],
+  "sbatch": {
+    "time": "24:00:00",
+    "mem": "4G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0142/20261130T000047Z",
+  "submitted_at": "2026-11-30T00:00:47Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:02:05",
+  "cpu_hours": 0.035,
+  "nodes": "compute-13-2",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0142/hatteras-166306",
+  "synced_at": "2026-11-30T00:02:16Z",
+  "ended_at": "2026-11-30T00:22:29Z",
+  "artifact_id": "A0248",
+  "record": "evidence/E0142/hatteras-166306.json"
+}
