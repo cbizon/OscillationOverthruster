@@ -369,6 +369,24 @@ Started by Chris. Summary: `sessions/2026-11-29-L0018.json`.
   zero at run time (D0118, as L0017's D0115): same model, trajectories not
   bit-identical.
 
+### L0017 (slow loops), two quench runs collected (ran Nov 30 09:10Z)
+
+Started by the service (quench jobs 166478 and 166479 ended). Summary:
+`sessions/2026-11-30-L0017-2.json`.
+
+- Quench-from-pattern test at f* 0.27 (E0162), two of five runs: a square
+  pattern settled at Gamma 2.2 and dropped to 1.85 or 1.9 stays square
+  (wavelength 33 D) and nearly as strong (amplitude over the last 100 cycles
+  1.52 and 1.63, against 1.63 and 1.62 at 2.2). On the fast pass's way up
+  those Gammas were flat or barely patterned. Not yet a hysteresis result:
+  the registered comparison is the settled way up of the f* 0.27 loop
+  (E0147), which has not reached those Gammas. Evidence:
+  `evidence/E0162-interim.json`.
+- Checker's challenges answered: per-step CPU cap of the running loops
+  recorded, with the rule that a step cut by it is reported as unsettled and
+  continued (D0134); time stamps corrected (D0135); Moon protocol table in
+  `lines/L0021/pinned/moon-protocols.md` corrected.
+
 ### L0017 (slow loops), timer check of the three lower-frequency loops (ran Nov 30 08:08Z)
 
 Started by the service (this line's timer). Summary: `sessions/2026-11-30-L0017.json`.

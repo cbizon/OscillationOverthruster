@@ -1,0 +1,93 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because two of the five quench runs at f* 0.27 finished. In both, a square pattern made at Gamma 2.2 and dropped straight to Gamma 1.85 or 1.9 stays square and nearly as strong once it settles. On the fast pass going up, those Gammas were flat or barely patterned. That points to hysteresis without friction, but it is not a result yet: the registered comparison is the settled way up of the f* 0.27 loop, and that loop has not reached those Gammas. The checker's open challenges were answered. The running loops' cap of 20 CPU-hours per step is now recorded: it allows about 650 to 1300 cycles a step, not 3000, and any step it cuts will be reported as unsettled and continued (D0134). The hand-typed time stamps were corrected (D0135), and the Moon protocol table was fixed: about 60 cycles a step, and a frictionless loop from Gamma 2.8 to 1.5.",
+ "experiments": [
+  {
+   "experiment_id": "E0162",
+   "question": "At f* 0.27, without friction, does a square pattern dropped into the onset window survive where the slowly settled way up is flat?",
+   "what_was_done": "Collected the two finished runs, one dropped to Gamma 1.85 and one to 1.9 (different seeds). Measured the pattern amplitude over the last 100 cycles, its wandering, and the pattern shape, at Gamma 2.2 and after the drop, with a new script (tools/l0017_quench.py).",
+   "result": "Both runs settled at the rule's minimum: 250 cycles at 2.2, then 200 at the target. At 2.2 both layers were squares with a wavelength of 33 sphere diameters, amplitude 1.63 and 1.62. After the drop both stayed squares at the same wavelength. Amplitude was 1.52 at Gamma 1.85 and 1.63 at 1.9. Band variance was 5.2 and 6.0 square diameters; the patterned threshold is 0.5. For context, the fast pass going up gave 0.07 and 0.61 at those Gammas, and coming down 3.7 and 4.3. After the drop the amplitude is unusually steady: blocks of 25 cycles agree within 0.006, against 0.32 at 2.2. Energy audits were clean (worst about three parts in ten trillion). The runs used 4.8 CPU-hours each.",
+   "takeaway": "The pattern does not die after the drop, at least over 200 cycles. If the settled way up turns out flat at 1.85 and 1.9, that meets the registered test for hysteresis without friction at two neighbouring Gammas. At 1.9 the fast pass was already slightly patterned on the way up, so 1.85 carries more weight. Until the settled way up gets there (about two more days), this is an interim observation, not a claim. The very steady amplitude should be checked against the height snapshots first."
+  },
+  {
+   "experiment_id": "E0147",
+   "question": "Settled loop at f* 0.27 (way up and down, 17 steps), the reference for the quench test.",
+   "what_was_done": "Status only, from the cluster's copy of its small files.",
+   "result": "Running. First step (Gamma 1.6) finished at 200 cycles and 111 CPU-seconds a cycle. Second step (1.7) under way, with no finished block in the copy at 09:10Z. Gamma 1.85 and 1.9 are its fourth and fifth steps. It has a 20 CPU-hour cap per step, which allows about 650 cycles a step.",
+   "takeaway": "The quench comparison waits for this loop's steps at 1.85 and 1.9."
+  },
+  {
+   "experiment_id": "E0146",
+   "question": "Settled loop at f* 0.33.",
+   "what_was_done": "Status only.",
+   "result": "Running. Two steps finished (Gamma 1.6 and 1.65, 200 and 100 cycles, 78 to 88 CPU-seconds a cycle). A step can last about 850 cycles before the per-step cap.",
+   "takeaway": "Nothing to judge yet."
+  },
+  {
+   "experiment_id": "E0145",
+   "question": "Settled loop at f* 0.38.",
+   "what_was_done": "Status only.",
+   "result": "Running. Two steps finished (Gamma 1.7 and 1.75, 250 and 200 cycles, 50 to 58 CPU-seconds a cycle). A step can last about 1300 cycles before the per-step cap.",
+   "takeaway": "Nothing to judge yet."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Once the quench result is judged, if quenched squares survive where the settled way up is flat, repeat the quench at Gamma 1.85 with two more seeds and a longer settle (at least 1000 cycles). This checks that the pattern isn't decaying slowly below what the stopping rule can see.",
+   "rationale": "The two runs settled at the rule's minimum of 200 cycles, and slow decay is the obvious way a false hysteresis could appear."
+  },
+  {
+   "direction": "Run the same quench with friction on, in L0022 once it is active, to see whether friction changes how far down a square pattern survives.",
+   "rationale": "Chris's hypothesis is that hysteresis depends on friction. Comparing the lowest Gamma at which a quenched pattern survives, with and without friction, tests that directly."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 656.991,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T09:10:00Z",
+  "actual_start": "2026-11-30T09:10:19Z",
+  "ended": "2026-11-30T09:17:59Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 71,
+   "end": 71
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0162",
+    "reason": "Three of five quench runs (Gamma 1.7, 1.8, 1.95; jobs 166476, 166477, 166480) still running on Hatteras; a job end restarts the line."
+   },
+   {
+    "experiment_id": "E0147",
+    "reason": "Running on Hatteras (job 166325); on its second of 17 steps."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "Running on Hatteras (job 166324); will stop at its 95 CPU-hour total cap and be continued."
+   },
+   {
+    "experiment_id": "E0145",
+    "reason": "Running on Hatteras (job 166323)."
+   },
+   {
+    "experiment_id": "E0163",
+    "reason": "Running on Hatteras (job 166481), about a week."
+   }
+  ],
+  "limits_hit": "none. Nothing ran locally; only reading the two fetched job folders (26 MB each), now deleted. scheduled_start is the service's start time to the minute (not given exactly in the prompt). pmset and uptime do not exist on this Linux machine, so sleep could not be checked; cores come from /proc/loadavg (load 2.1 of 40)."
+ }
+}
