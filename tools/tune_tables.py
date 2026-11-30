@@ -19,6 +19,7 @@ from pathlib import Path
 
 MIRROR = Path("~/Projects/experiments/sequel-data/mirror").expanduser()
 HERE = Path(__file__).resolve().parent.parent
+TWO_STATE = (3.5, 0.3, 10.0)   # the layer has two lasting states here (see the note in the page)
 GRID = [(g, f, d) for g in (3.5, 5.0) for f in (0.3, 0.5) for d in (5.0, 10.0, 15.0)] + [(5.0, 0.44, 5.42)]
 NAMES = dict(zcm="centre-of-mass height", thickness="layer thickness", ke_vertical="vertical kinetic energy",
              ke_horizontal="horizontal kinetic energy", temp_vertical="vertical temperature",
@@ -72,7 +73,31 @@ def main():
            "booked throughput: summed over the run, and the smallest and largest single cycle; negative is a loss. "
            "**gaining contacts** = share of whole spring contacts that ended with more energy than they started "
            "with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts "
-           "then the baseline engine at the same condition on Hatteras.", ""]
+           "then the baseline engine at the same condition on Hatteras.", "",
+           "**Gamma 3.5, f* 0.3, depth 10 has two states.** A run there settles either into the state of the "
+           "baseline (horizontal kinetic energy about 1.71) or into a calmer one (about 1.27, with every bulk "
+           "quantity 10 to 78 block standard deviations off). Which one depends on the seed, at every setting tried; "
+           "sequel's unmodified engine, started from the calm state, stays in it for 300 cycles. A 'fail (calm "
+           "state)' there says which state the run reached, not that the setting changes the physics. How often "
+           "each code reaches each state is being measured.", "",
+           "## Overview", "",
+           "| setting | seeds | survived 120 cycles | bulk at the three conditions with a one-state baseline | two-state condition (baseline state / calm state) | CPU hours for one seed of the grid |",
+           "|---|---|---|---|---|---|"]
+    for k, n in settings:
+        sel = [r for r in rows if (r["stiffness"], r["steps"]) == (k, n)]
+        seeds = sorted({r["seed"] for r in sel})
+        done = [r for r in sel if r["run"]["outcome"] == "completed" and not r["run"]["slow_episodes"]]
+        judged = [r for r in sel if r.get("bulk_passes") is not None
+                  and (r["cond"]["gamma"], r["cond"]["f_star"], r["cond"]["depth"]) != TWO_STATE]
+        two = [r for r in sel if r.get("bulk_passes") is not None
+               and (r["cond"]["gamma"], r["cond"]["f_star"], r["cond"]["depth"]) == TWO_STATE]
+        s1 = [r for r in sel if r["seed"] == min(seeds)]
+        cpu = sum(r["run"]["cpu_seconds"] for r in s1) / 3600
+        out.append(f"| stiffness {k:.0e}, {n:.0f} kicks | {', '.join(map(str, seeds))} | {len(done)} of {len(sel)} | "
+                   f"{sum(r['bulk_passes'] for r in judged)} of {len(judged)} pass | "
+                   f"{sum(r['bulk_passes'] for r in two)} / {sum(not r['bulk_passes'] for r in two)} | "
+                   f"{cpu:.1f} ({len(s1)} of 13 conditions finished) |")
+    out.append("")
     for k, n in settings:
         out += [f"## Stiffness {k:.0e}, {n:.0f} kicks per contact time", "",
                 "| condition | seed | survived | bulk | worst | net | cycles | gaining contacts | overlap | CPU s/cycle (grapenuts / baseline) |",
@@ -91,6 +116,8 @@ def main():
                     bulk, worst = "no baseline yet", ""
                 else:
                     bulk = "pass" if r["bulk_passes"] else "**fail**"
+                    if (g, f, d) == TWO_STATE and not r["bulk_passes"]:
+                        bulk = "**fail** (calm state)"
                     q, v = max(r["quantities"].items(), key=lambda kv: abs(kv[1]["sigmas"]))
                     worst = f"{NAMES[q]} {v['sigmas']:+.1f} ({v['candidate_mean']:.3g} vs {v['baseline_mean']:.3g})"
                 share, _, _ = contacts(ru["path"])
