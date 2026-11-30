@@ -15,3 +15,13 @@ You asked:
 Answer:
 
 Start a new line checking Moon results - I'm not sure I believe them.  I think that there might be some insufficiently slow loops and things like that.
+
+## 2026-11-29 22:31:54, Chris, from the dashboard
+
+You asked:
+
+> The friction line needs an engine with friction that survives near onset at low frequency. The unmodified engine with friction stalls in long contacts. When the line opens, should its loops use the nudge, or wait for one of the newer contact methods?
+
+Answer:
+
+start with nudge, but we might replace it later
