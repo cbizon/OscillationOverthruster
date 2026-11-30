@@ -190,6 +190,10 @@ def main(argv):
     res, snaps = {}, {}
     for a in argv[4:]:
         lab, p = a.split("=", 1)
+        if not ((Path(p) / "fields.npz").exists() and (Path(p) / "quantities.npz").exists()):
+            res[lab] = {"missing": True}   # step without stored fields (did not finish)
+            print(lab, "missing", flush=True)
+            continue
         r, g, s = analyse(Path(p), man, f"{prefix}/{lab}")
         res[lab] = r
         snaps[f"{lab}__full"] = g
