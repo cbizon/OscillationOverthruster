@@ -1,0 +1,94 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0009",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the last of the three from-zero layer runs (seed 2 at f* 0.3) ended on Hatteras; with it, the three-layer experiment (E0182) is complete and its outcome written. None of the three layers crashed or fell back into the old loops, but none passes its first drive cycle: seed 1 and f* 0.4 stop on overlaps beyond round-off at t 5.90 and 5.33, and seed 2 stalls at t 6.3648 in an endless series of collisions between two plate riders side by side, which the moving-stack code refuses to join. The run also answered the checker's open challenges on this line. Answering the checker's challenges: the f* 0.4 stop starts when a rebuilt stack sets a sphere it keeps on the plate moving upward, not at the hand-back; the ledger now corrects how far the final code had run before this experiment, records the per-gap overlap threshold as a decision, and counts seed 1's wall cycle as 32 cycles (57 stack pieces).",
+ "experiments": [
+  {
+   "experiment_id": "E0182",
+   "question": "With zero-gap booking and the round-off overlap check, how far do the three 2D test layers get from time zero, and what stops each?",
+   "what_was_done": "Collected the seed 2 job, summarised its log, and replayed its last saved state locally with a probe on the two colliding spheres.",
+   "result": "Seed 2 ran to t 6.3648 and stopped because one 0.01 time step used up its whole 3600 CPU-second step limit (the log called this the CPU cap by a labelling error in the run script, now fixed). Spheres 54 and 60 ride the plate side by side. Each time they touch, the moving-stack code refuses to build a stack of two riders and falls back to an ordinary collision, which is nearly elastic at these speeds (restitution 0.9998) and lifts both off the plate. The plate catches both again, and they close in at about 0.73 of their previous closing speed. The time between collisions therefore shrinks geometrically, and after about a hundred collisions they meet every 1e-14 or so of time. The second such burst made 1.18 million collisions before the step limit; an earlier burst of 0.41 million ended by itself.",
+   "takeaway": "All three layers are now stopped by one of three mechanisms that the booking rules cannot fix: a sphere against a side wall inside a stack (seed 1), a sphere handed back onto the plate when a stack breaks (f* 0.4), and two riders side by side (seed 2). Each needs a decision from Chris about how the moving-stack code should treat that configuration."
+  },
+  {
+   "experiment_id": "E0182",
+   "question": "Checker's challenge: why was sphere 20, which the 8-sphere stack counted as resting on the plate, 4.1e-9 above the plate when the stack broke at f* 0.4?",
+   "what_was_done": "Replayed the f* 0.4 saved state at t 5.33 locally with a probe recording sphere 20's height above the plate and its vertical speed relative to the plate at every stack start, segment and handler call.",
+   "result": "Until t 5.33206 the sphere sits on the plate to round-off (within 2.1e-14) whenever its stack holds it there. Then sphere 8 hits sphere 14 and the stack is rebuilt from 7 to 8 spheres. The old stack's state had sphere 20 on the plate and moving with it. The new stack's starting state gives it an upward speed of 1.09e-5 relative to the plate, while still listing its contact with the plate. The stack's integration holds contact accelerations, not velocities, so the sphere rises steadily: 4.1e-9 when the stack breaks 3.8e-4 later. The break then puts it back down onto the plate, 3.1e-11 into the sphere beside it.",
+   "takeaway": "The f* 0.4 stop starts in how a rebuilt stack sets its starting velocities: the speed change at the join is not made consistent with a plate contact the stack keeps. The hand-back rule only exposed it. So last run's question about the hand-back rule was the wrong question, and it is replaced below."
+  },
+  {
+   "experiment_id": "E0181",
+   "question": "Checker's challenge: did the final code of the local runs really take seed 2 to t 6.5?",
+   "what_was_done": "Checked the local runs' records.",
+   "result": "No: the final code only ran short continuations from states saved by the earlier build (seed 2 from 6.43 to 6.5). The earlier record said otherwise; the correction is written into that experiment's evidence file and into the three-layer experiment's outcome (the ledger allows one outcome per experiment).",
+   "takeaway": "The three layers on Hatteras are the first runs of the final code from time zero."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Two spheres riding the plate side by side and touching are never joined into a moving stack; the code collides them, the plate catches them, and they collide again, ever faster (seed 2 stalls there). Should the moving-stack code build a stack from two riders side by side, with both on the plate and touching each other?",
+   "why_it_matters": "Any two riders that come to rest against each other on the plate will do this, so no layer gets through a drive cycle without it.",
+   "default_if_unanswered": "Change nothing in the engine; propose a two-rider stack design next run, on paper."
+  },
+  {
+   "question": "At seed 1 a sphere pinned between a side wall and its neighbour goes round a build, cut-at-the-wall, break, rebuild cycle 32 times in 5e-12 of time, and its overlap with the neighbour grows by about 1e-15 per cycle until it passes the threshold. Should a moving stack keep the wall as one of its contacts instead of being cut there?",
+   "why_it_matters": "Each cycle adds round-off, so any sphere resting against a side wall inside a stack will end in an overlap stop.",
+   "default_if_unanswered": "Change nothing in the engine."
+  },
+  {
+   "question": "When a hit rebuilds a moving stack, the new stack can start a sphere moving away from the plate at 1e-5 while still counting it as resting on the plate (f* 0.4: it rose 4e-9 and was then put back into its neighbour). Should the rebuilt stack's starting velocities be made consistent with every contact it keeps, so that a sphere kept on the plate starts with the plate's vertical speed, or should a contact that starts opening be dropped from the stack?",
+   "why_it_matters": "This made the f* 0.4 stop, and any stack rebuilt by a hit can do the same with any kept contact. It replaces last run's question about the hand-back rule, which only exposed the gap.",
+   "default_if_unanswered": "Change nothing in the engine."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Design a moving stack of two plate riders side by side (both held by the plate, joined by their contact), on paper first, and test it on the seed 2 saved state at t 6.36.",
+   "rationale": "It is the stop that costs the most compute (a stall, not a quick overlap stop) and the configuration is common in a layer at rest on the plate."
+  },
+  {
+   "direction": "Let a moving stack hold a side wall as a contact, and test it on the seed 1 saved state at t 5.90.",
+   "rationale": "Removes the wall-cut cycle that grows the seed 1 overlap."
+  },
+  {
+   "direction": "Make a rebuilt stack's starting velocities consistent with every contact it keeps (no kept contact starts opening), test on the f* 0.4 saved state at t 5.33, then rerun the three layers from time zero.",
+   "rationale": "A small, local fix in the stack start that removes the f* 0.4 stop at its origin rather than at the hand-back."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 735.9,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.2,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 2.0,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T19:02:00Z",
+  "actual_start": "2026-11-30T19:02:19Z",
+  "ended": "2026-11-30T19:25:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.2,
+  "cores_available": 34,
+  "disk_free_gb": {
+   "start": 60,
+   "end": 60
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. (This Linux worker has no pmset, uptime or ps: sleep could not be checked; load came from /proc/loadavg (5.4 of 40 cores); local CPU is the measured user time of the replays.)"
+ }
+}
