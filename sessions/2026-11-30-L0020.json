@@ -1,0 +1,146 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0020",
+ "instruction": "none: started by the service for job, timer",
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "status": "partly",
+   "answer": "Yes, with one condition still being settled: stiffness 1e8 with 80 kicks per contact time passes with three seeds. All 39 of its runs (twelve 2D conditions and the 3D 2400-sphere case, seeds 1 to 3) complete 120 cycles with no slowdown, and it passes bulk physics in every seed at the three conditions whose baseline is a single state. The exception is Gamma 3.5, f* 0.3, depth 10. There the layer has two lasting states, and the seed decides which one a run reaches, not the setting. Two of three seeds settle in a calmer state, with horizontal kinetic energy 1.27 to 1.28 against the baseline's 1.71, and fail by about 75 block standard deviations. Every other setting behaves the same way there, the finest included (stiffness 1e10 with 320 kicks passes one seed of three). Sequel's own engine stays in that calm state for 300 cycles once it is there (L0019's run). The open question is whether grapenuts reaches the calm state more often than sequel's engine does from a fresh start; ten more seeds of each are running on Hatteras.",
+   "departures": "At the two-state condition, a run that fails only because it settled in the calm state is not counted against its setting (decision D0142). Counting the rule literally would fail every setting tried on a seed lottery. The energy check is reported, not used as pass or fail (D0128, from Chris's Nov 29 answer). Bulk can't be judged at Gamma 3.5 depth 15 or at any Gamma 5 condition: sequel's engine stalls there and the 1998 C code crashed in every seed L0019 tried. The 3D 60,000-sphere bulk conditions are not judged yet; only their cost pilots were submitted this run."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "status": "partly",
+   "answer": "Not settled yet. The cheapest candidate is stiffness 1e8 with 20 kicks, so far on one seed. It survives 120 cycles at all thirteen conditions and passes bulk at the three one-state conditions. At the two-state condition it lands in the calm state, as most runs do. Its full grid costs 5.0 CPU-hours per seed, against 14.5 at 80 kicks and over 21.4 at stiffness 1e10 with 320 kicks. Seeds 2 and 3 at 20 kicks are now on Hatteras. So is a further back-off on seed 1 (stiffness 1e8 with 10 and with 5 kicks, and stiffness 3e7 with 20 kicks), to find where it starts to fail.",
+   "departures": "None beyond the two-state handling above."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "status": "partly",
+   "answer": "Tables per setting are in lines/L0020/pinned/tuning-tables.md, now with an overview row per setting. Cost in CPU-seconds per cycle on Hatteras, stiffness 1e8 with 20 kicks against sequel's engine: 0.19 against 0.059 at Gamma 3.5, f* 0.3, depth 5 (3.2 times); 0.14 against 0.045 at f* 0.5, depth 5 (3.2 times); 1.55 against 0.32 at f* 0.5, depth 10 (4.9 times); 2.45 against 2.29 at f* 0.3, depth 10 (1.1 times). Against the stiffest setting it is 1.2 times cheaper at depth 5 and up to 17 times cheaper at Gamma 5, f* 0.3, depth 10 (16.4 against 279). At 80 kicks the same four conditions cost 0.30, 0.18, 4.9 and 8.4. Physics at the one-state conditions: every setting is within 3.03 block standard deviations of the baseline on every quantity. Energy error, with the springs' dissipation counted, as a fraction of the energy flow: net over a run between -1.2e-3 and +8.8e-6 at 20 kicks, -2.6e-4 and +7.4e-7 at 80 kicks, and -7.3e-6 and +6.3e-9 at stiffness 1e10 with 320 kicks. Largest overlap: 1.9e-3 sphere diameters at 20 kicks, 1.4e-4 at 1e10 with 320 kicks.",
+   "departures": "No baseline cost where sequel's engine stalls. The final comparison waits for three seeds of the cheapest setting and for the 60,000-sphere 3D runs."
+  }
+ ],
+ "headline": "All 93 collected grapenuts runs completed their 120 cycles with no slowdown, at five settings of spring stiffness and kicks per contact time; two more runs of the stiffest setting are still going. Every setting passes bulk physics at the three conditions with a one-state baseline. At the fourth, Gamma 3.5, f* 0.3, depth 10, the layer has two lasting states, and the seed decides which one a run reaches, not the setting. This undoes last run's reading that the stiff settings fail there. Stiffness 1e8 with 80 kicks passes with three seeds except at that condition, and 20 kicks is the cheapest candidate on one seed; seeds 2 and 3, a further back-off, a test of how often each code reaches each state, and 60,000-sphere 3D pilots are on Hatteras.",
+ "experiments": [
+  {
+   "experiment_id": "E0173",
+   "question": "Do the stiff settings fail bulk physics at Gamma 3.5, f* 0.3, depth 10 because of the setting or because of the seed?",
+   "what_was_done": "Ran seeds 2 and 3 of the two stiffest settings at that condition and judged them against the baseline, together with every other run there.",
+   "result": "Stiffness 1e10 with 320 kicks passed in seed 2 (horizontal kinetic energy 1.69 against 1.71) and failed in seed 3; stiffness 1e9 with 80 kicks failed in both. Over eleven runs at five settings, two settle near 1.71 and nine near 1.27, including seeds 2 and 3 of the setting that passed on seed 1.",
+   "takeaway": "The failure comes from the seed. The layer has two lasting states at this condition, and the baseline, a single run of sequel's engine, sits in one of them. Sequel's engine holds the calm state too, at the same value, so it is not a grapenuts error."
+  },
+  {
+   "experiment_id": "E0161",
+   "question": "Do stiffness 1e9 and 1e8 with 80 kicks survive and pass bulk physics over the whole grid, and does 1e8 do so in three seeds?",
+   "what_was_done": "Collected 52 runs: the whole grid at both settings on seed 1, and seeds 2 and 3 at stiffness 1e8.",
+   "result": "All 52 completed 120 cycles with no slowdown, including the Gamma 5 deep layers and the 3D case. Both settings pass bulk physics at the three one-state conditions in every seed. At the two-state condition, three of four runs settle in the calm state.",
+   "takeaway": "Stiffness 1e8 with 80 kicks is a three-seed passing setting, except at the two-state condition, which is being tested separately."
+  },
+  {
+   "experiment_id": "E0168",
+   "question": "Does backing off to 40 and 20 kicks at stiffness 1e8 still pass?",
+   "what_was_done": "Collected the full grid on seed 1 at both, and submitted seeds 2 and 3 at 20 kicks.",
+   "result": "All 26 runs completed 120 cycles. Both pass bulk physics at the three one-state conditions; both landed in the calm state at the two-state condition. 20 kicks costs 5.0 CPU-hours for the whole grid, against 7.9 at 40 and 14.5 at 80.",
+   "takeaway": "20 kicks is the cheapest candidate so far; seeds 2 and 3 are running."
+  },
+  {
+   "experiment_id": "E0174",
+   "question": "Where does backing off start to fail: stiffness 1e8 with 10 or 5 kicks, or stiffness 3e7 with 20?",
+   "what_was_done": "Registered and submitted the full grid at those three settings, seed 1.",
+   "result": "No results yet: the jobs were submitted to Hatteras this run and are still running.",
+   "takeaway": "Not known until the jobs finish."
+  },
+  {
+   "experiment_id": "E0175",
+   "question": "At the two-state condition, does grapenuts reach the calm state more often than sequel's unmodified engine from a fresh start?",
+   "what_was_done": "Registered and submitted ten fresh starts of each code (grapenuts at stiffness 1e8 with 20 kicks), seeds 4 to 13.",
+   "result": "No results yet: the jobs were submitted to Hatteras this run and are still running.",
+   "takeaway": "Will decide whether the calm-state failures count against grapenuts."
+  },
+  {
+   "experiment_id": "E0176",
+   "question": "What does grapenuts cost at the 3D 60,000-sphere conditions Chris asked for after the survival case?",
+   "what_was_done": "Registered and submitted 10-cycle pilots at Gamma 3, f* 0.44; Gamma 6, f* 0.84; and Gamma 5, f* 0.44, at stiffness 1e8 with 20 kicks.",
+   "result": "No results yet: the jobs were submitted to Hatteras this run and are still running.",
+   "takeaway": "Sets whether 120-cycle runs are affordable."
+  },
+  {
+   "experiment_id": "E0177",
+   "question": "Can sequel's unmodified engine provide the 60,000-sphere 3D baselines, and at what cost?",
+   "what_was_done": "Registered and submitted 10-cycle pilots at the two 3D bulk conditions.",
+   "result": "No results yet: the jobs were submitted to Hatteras this run and are still running.",
+   "takeaway": "Sets the cost of the 1,020-cycle baselines."
+  },
+  {
+   "experiment_id": "E0160",
+   "question": "Does the stiffest setting survive and pass over the whole grid?",
+   "what_was_done": "Collected 11 of 13 runs.",
+   "result": "All 11 completed 120 cycles; bulk passes at the three one-state conditions. Gamma 5 depth 15 at both f* is still running.",
+   "takeaway": "The stiffest setting brings no gain in bulk physics over stiffness 1e8 and costs up to 17 times more per cycle."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "A second 10-block baseline at Gamma 3.5, f* 0.3, depth 10 in the calm state (sequel's unmodified engine continued for 1,020 cycles from a calm-state checkpoint), so runs in either state can be judged on their physics, not on which state the seed chose.",
+   "rationale": "The referee's bulk rule at this condition now tests which state a seed reaches. This affects every method line judged there (L0019's ride method shows the same split). It is a referee-side baseline, so it belongs to L0019 or Chris, not to this line."
+  },
+  {
+   "direction": "Once the cheapest setting has three seeds, the phase-diagram fast pass of L0016 with grapenuts at that setting.",
+   "rationale": "The phase diagram is the part of Chris's original Nov 19 evaluation not yet started, and the cheap setting makes it affordable."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 635.87,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.07,
+   "limit": 100
+  }
+ },
+ "open_blockers": [],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T15:01:00Z",
+  "actual_start": "2026-11-30T15:01:39Z",
+  "ended": "2026-11-30T15:50:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.07,
+  "cores_available": 33.7,
+  "disk_free_gb": {
+   "start": 65,
+   "end": 65.0
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0160",
+    "reason": "Gamma 5 depth 15 at both f* (stiffness 1e10, 320 kicks) still running on Hatteras."
+   },
+   {
+    "experiment_id": "E0168",
+    "reason": "Seeds 2 and 3 at stiffness 1e8 with 20 kicks, full grid, 26 jobs submitted this run."
+   },
+   {
+    "experiment_id": "E0174",
+    "reason": "Back-off below 20 kicks and below stiffness 1e8, seed 1, 39 jobs submitted this run."
+   },
+   {
+    "experiment_id": "E0175",
+    "reason": "Ten fresh starts each of grapenuts and sequel's engine at the two-state condition, 20 jobs submitted this run."
+   },
+   {
+    "experiment_id": "E0176",
+    "reason": "Grapenuts 60,000-sphere 3D cost pilots, 3 jobs."
+   },
+   {
+    "experiment_id": "E0177",
+    "reason": "Sequel engine 60,000-sphere 3D cost pilots, 2 jobs."
+   }
+  ],
+  "limits_hit": "none. This Linux container has no pmset or uptime, so sleep was not measured; cores_available is 40 minus the 1-minute load average from /proc/loadavg. Under 50% of the weekly CPU budget (636 of 10,000 CPU-hours by program check at the start). Jobs submitted this run are estimated at about 40 CPU-hours on Hatteras. cpu_hours is this container's own CPU counter (cgroup cpuacct, 237 CPU-seconds), for the local bulk judging and engine tests; the Hatteras jobs collected at the start ran before this run, and their CPU is in their job records (stiffness 1e8 and 1e9 grid, 61.4 CPU-hours; stiffest grid so far, 21.7; back-off, 13.1; seed check, 1.45). Nothing stopped the run. Two delays: the service's renumbering commit had emptied lines/L0020/progress.md, which was restored from history at the start; and a batch of job submissions was refused for about a minute (15:08Z to 15:09Z) because an edit to a tool left the worktree uncommitted, so it was stopped, committed and resubmitted."
+ }
+}
