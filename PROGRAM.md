@@ -1116,6 +1116,24 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
 
+### Checker's challenges answered, Nov 30 15:08Z (L0019)
+
+Session summary: `sessions/2026-11-30-L0019-2.json`. No instruction; started
+by the service for the checker's open challenges. No new experiments; both
+Hatteras jobs (E0171, E0172) still running.
+
+- **Seed wording corrected:** ride seed 2 failed by running about 1.4% high
+  in horizontal kinetic energy, with no low-energy spell; seed 3's low spell
+  ends by about cycle 40, after which it sits 1.4 sd below the baseline
+  (`evidence/E0172-late-window.json`).
+- **"Both codes stall" widening withdrawn:** put to Chris as a proposal
+  (D0144, replaces D0139); those conditions are "no baseline yet".
+- **In-place ledger repair of the last run:** put to Chris (blocker B0012).
+- **Judge mislabel fixed:** ride runs are no longer labelled "unmodified" in
+  the E0171 and E0172 result files; nothing else changed. Record times
+  corrected by D0143.
+- The E0172 id clash with L0020 is gone: L0020's experiment is now E0173.
+
 ### Baselines collected, ride fails at two new seeds, Nov 30 14:00Z (L0019)
 
 Session summary: `sessions/2026-11-30-L0019.json`. No instruction; started
