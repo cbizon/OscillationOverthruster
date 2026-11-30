@@ -2,13 +2,13 @@
 
 ## Status
 
-Active, waiting on Chris (B0009). All thirty width-200 loops have ended.
-E0076 (baseline) and E0075 (nudge): all ten each, collected. E0074 (friction
-off): f* 0.84, 0.74, 0.65 completed all 213 steps; the other seven were
-cancelled Nov 26 about 11:24Z (D0094) because each had passed the 100
-CPU-hour per-run limit (101.1 CPU-hours by Slurm, one core). None had a
-stopped step. Resuming them is Chris's call: about 118 to 274 CPU-hours a
-loop in total. Nothing is running for this line.
+Active. Chris answered B0009 on Nov 29 (lines/L0018/instruction.md):
+resume the seven cancelled friction-off loops, ignore the caps, complete the
+run. Resumed Nov 30 as E0149 (seven Hatteras jobs, table below), with no
+total CPU cap and E0074's 4 CPU-hour per-step cap unchanged (D0117). The
+frictionless branch method/mu0-unmodified (765c1f0) is gone from the
+repository, so the jobs run main's engine with SEQUEL_MU=0 (D0118; same as
+L0017's D0115). B0009 resolved.
 
 ## What is done
 
@@ -95,20 +95,45 @@ loop in total. Nothing is running for this line.
 
 ## Jobs in flight
 
-None. E0074 jobs 164668 to 164674 cancelled Nov 26 (artifacts A0204 to
-A0210); 164667 (f* 0.65) completed (A0203).
+E0149 on Hatteras, submitted Nov 30 about 02:20-02:35Z. Each copies the
+cancelled run folder's loop (artifact:out) to $ROBOROBO_OUT/loop and runs
+tools/continue_loop.sh -> tools/ramp.py with E0074's arguments and
+SEQUEL_MU=0. Remaining CPU (checker's Nov 26 pricing of the remaining
+steps): about 6, 13, 27, 35, 57, 120, 144 CPU-hours.
 
-To resume a cancelled loop (only if Chris says so): submit the same command
-as its job record (evidence/E0074/hatteras-<job>.json) with the run folder as
-`--input A02xx` and ramp.py's outdir pointing at a copy of it; ramp.py skips
-completed steps and continues from the latest kept checkpoint (step 0, every
-Gamma multiple of 0.5, and the latest completed step). Use
-`--max-cpu-hours-total` so a loop cannot pass whatever allowance Chris sets.
+| f* | input | job | wall time | resumes at |
+| --- | --- | --- | --- | --- |
+| 0.57 | A0204:out | 166343 | 1 day | step 200, Gamma 2.3 down (interrupted step resumed) |
+| 0.50 | A0205:out | 166344 | 30 h | after Gamma 3.0 down |
+| 0.44 | A0206:out | 166345 | 2 days | after Gamma 4.15 down |
+| 0.38 | A0207:out | 166349 | 2.5 days | after Gamma 5.3 down |
+| 0.33 | A0208:out | 166354 | 4 days | after Gamma 6.55 down |
+| 0.30 | A0209:out | 166357 | 7 days | after Gamma 6.65 up |
+| 0.27 | A0210:out | 166359 | 7 days (may need one more resume) | after Gamma 5.95 up |
+
+Collect with `program jobs`, then tools/collect_width200_loops.py (reads the
+mirror and job records; it will need the E0149 run folders' `out/loop/`
+layout and the E0074 job's earlier steps). ramp.jsonl is not mirrored (not
+in fetch patterns); per-step summary.json files are. Checks at collection:
+(1) every resumed step's counters.json says mu 0 and mu_override "0"; (2)
+the first resumed step's cost per cycle within 1.5 times the step before
+the cancel; (3) cpu_hours of the E0149 job record + E0074's 101.1 = loop
+total. A loop cut by its wall time is resumed the same way from its E0149
+artifact (input A0xxx:out/loop).
+
+Resume check done Nov 30 (evidence/E0149-resume-check.json): f* 0.57 step 200
+(Gamma 2.3, the interrupted step) completed 25/25 cycles, mu 0.0, no audit
+failures, 68.9 CPU-s a cycle vs 83.1 at step 199 (0.83 times). Checks (1) and
+(2) above still to do for the other six loops at collection.
+
+E0074 jobs 164668 to 164674 cancelled Nov 26 (artifacts A0204 to A0210);
+164667 (f* 0.65) completed (A0203).
 
 ## What is next
 
-- B0009 (Chris): resume the seven cancelled E0074 loops or not, and under
-  what per-run allowance. Default if unanswered: leave them cancelled.
+- Collect E0149 as its jobs end (f* 0.57 first, about a day; f* 0.27
+  last, about 6 days or a wall-time resume). Then rewrite the E0074 results
+  over all ten loops and regenerate the pinned table.
 - LESSON: a Hatteras job with a wall time over 100 hours on one core can pass
   the 100 CPU-hour per-run limit. Check wall time x cores against it at
   submission, and use ramp.py --max-cpu-hours-total.

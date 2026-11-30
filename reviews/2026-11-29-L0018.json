@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-29",
+  "line_id": "L0018",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. All seven cancelled friction-off loops in the wider box are running again on Hatteras with the original settings and friction set to zero. The one resumed step that has finished matches the evidence file byte for byte, and the item is honestly marked as only partly answered. One thing Chris should know: the run kept each step's own 4 CPU-hour cap, even though Chris said to ignore 'the caps'. It justified that by saying no step has used more than about one CPU-hour, but steps have used up to 3.2. The cap will probably still not bind, but the margin is under two times, not four, so a step stopped by the cap could still leave a loop unfinished.",
+  "findings": [
+    {
+      "title": "Keeping the 4 CPU-hour per-step cap rests on a false number: steps have used up to 3.2 CPU-hours, not 'about 1'.",
+      "detail": "The run read Chris's 'ignore the caps' as the 100 CPU-hour per-run limit only, and kept each step's 4 CPU-hour cap (decision D0117). The reason given in D0117 and in the summary's departures is that 'no step so far has used more than about 1 CPU-hour'. In evidence/E0074-results.json the first step of the f* 0.27 loop used 3.2 CPU-hours, f* 0.30 used 2.9, f* 0.33 used 2.5 and f* 0.38 used 2.2. The steps still to run end each loop near Gamma 1.7 going down, which at width 100 cost about as much as those first steps (evidence/E0060-results.json: the last step of the f* 0.30 loop took 1,116 CPU-seconds, against 1,351 for its first). At the width-200-over-width-100 cost ratio measured on those low-Gamma steps (about 7.5 to 9), the last steps of the f* 0.30 and f* 0.27 loops should take about 2 to 2.5 CPU-hours. At the highest ratio seen in any step of those loops (about 15 to 16), they would pass 4. So the cap probably will not bind, but if it does, the loop stops with a 'cap' outcome, and that would not be the full run Chris asked for.",
+      "action": "Correct the number in D0117's reasoning with a new decision record. When collecting, check every last-leg step's CPU use against the 4-hour cap. If any loop ends on a cap stop, resume that step with a larger cap (Chris said to ignore the caps), rather than reporting it as a stop."
+    },
+    {
+      "title": "The experiment's registration names an engine commit that was already gone when it was written.",
+      "detail": "The registration of the resume experiment (E0149) says the loops run on the frictionless branch at commit 765c1f0. That commit was already missing from the repository, and git still cannot find it. About a hundred seconds later, and before any job was submitted, decision D0118 recorded that the main engine runs instead, with friction set to zero at run time. All seven job records confirm this: the engine is main, each command exports SEQUEL_MU=0, and the finished step's counters.json shows mu 0.0. The substitution was recorded before any data existed, so it is not a post-hoc change. But the registration's method still describes an engine that never ran.",
+      "action": "No new run is needed. When writing E0149's outcome, say that the engine was main with friction set to zero at run time (D0118), not the registered branch."
+    },
+    {
+      "title": "The run conditions give 0.0 CPU-hours, but the jobs it started had used about 3 by the time it ended.",
+      "detail": "run_conditions.cpu_hours and the per-run budget's spent are both 0.0. The seven job records, synced at 02:54Z, give 0.53, 0.47, 0.45, 0.43, 0.41, 0.39 and 0.37 CPU-hours, about 3.0 in all, used between submission and the run's end. That is small, but it is the CPU the session's own jobs used.",
+      "action": "From now on, count the session's own cluster jobs, up to the run's end, in cpu_hours."
+    },
+    {
+      "title": "Two of the seven wall times are tighter than the 'about 1.5 times the estimate' D0117 says.",
+      "detail": "The f* 0.27 loop is priced at about 144 more CPU-hours on one core and has a 7-day wall time (168 hours), a margin of about 1.17 times. The f* 0.30 loop is priced at about 120 hours against 168, about 1.4 times. The other five have 1.6 times or more. The summary already says f* 0.27 may need one more resume, and the restart costs at most the one step that was cut. So this is a minor point.",
+      "action": "If f* 0.27 is cut by its wall time, resume it the same way. No other change is needed."
+    }
+  ],
+  "checked": [
+    "The Asked item is copied word for word, and 'partly' is the right status: the jobs are resubmitted but not finished.",
+    "No time went to work that no item asked for.",
+    "The open point from my previous review is answered: the summary, line state and note now give the remaining cost as about 6 to 144 CPU-hours a loop, about 400 in all, priced from the steps still to run.",
+    "All seven job records use the cancelled run folders as inputs (one per loop, in f* order), the main engine, SEQUEL_MU=0, and exactly the original jobs' arguments (same Gamma list, 25 cycles a step, 4 CPU-hour step cap, checkpoints kept every 0.5 in Gamma, field recorder), with no total CPU cap.",
+    "The resume-check evidence matches the mirrored files: the SHA-256 and byte counts of both summary.json and counters.json agree. The step completed 25 of 25 cycles with no audit failures, slow stretches or energy gains, and mu is 0.0.",
+    "The continuity numbers hold: 1,722.8 CPU-seconds over 25 cycles is 68.9 a cycle; the step before the cancel was 83.1 (evidence/E0074-results.json); the ratio is 0.83, inside the registered factor of 1.5.",
+    "The interrupted step restarts from its start-of-step checkpoint (a step's folder holds only the checkpoint it started from until it finishes), so 'its CPU count starts at zero' is right, and nothing partial is mixed in.",
+    "Between the code the original loops ran and the code now, granular/, referee/, tools/ramp.py and tools/field_recorder.py are unchanged; only tools/lc_counters.py changed, and these jobs do not use it.",
+    "Blocker B0009 is resolved with Chris's answer, and no blockers are open on this line.",
+    "No claims were proposed or changed, and none are open on this line.",
+    "program check passes. The latest approval is still the Nov 24 one, so none were made in the last day.",
+    "sequel-data is 1.0 gigabyte against a 15 gigabyte ceiling, and free disk is 72 gigabytes against a 40 gigabyte floor.",
+    "The files now in sequel-data/tmp/ and ~/.tmp/pytest-of-roborobo belong to line L0019's concurrent run (they name the L0019 worktree, and some were written after this run ended), not to this run.",
+    "The line's state for 'Wider or deeper box' (L0018) and its note say what the evidence says."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "resume the jobs; ignore the caps.  Complete the run so that we can have a full answer to the question.",
+      "verdict": "partly",
+      "finding": "The jobs are resumed: all seven loops are running from their last completed step, with no total CPU cap, and the first resumed step finished cleanly. 'Complete the run' cannot be done in one session, and the answer says so. Reading 'ignore the caps' as the per-run limit only, and keeping the 4 CPU-hour per-step cap, is a recorded departure (D0117). It is defensible for comparability with the three finished loops, but it rests on a false figure (see findings). If a step hits that cap, the run will not be complete as Chris asked."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A 37-minute run, from 02:17 to 02:54Z. It registered the resume experiment, recorded two decisions, resolved the blocker and submitted seven Hatteras jobs. It waited for one resumed step to finish and checked it before ending. The work left waits on the seven jobs: the first should end within about a day, and the last in about six days. The machine did not limit the science. The host is Linux, so pmset is unavailable, as recorded. The load average now (1.6 to 3.0) fits the 37.6 of 40 cores recorded as available, and free disk (72 gigabytes) matches.",
+    "discrepancies": [
+      "cpu_hours is 0.0, but the run's own seven Hatteras jobs had used about 3.0 CPU-hours by its end (job records synced at 02:54Z).",
+      "sequel-data/tmp/ is not empty now, but what is there was left by line L0019's concurrent run, not by this one."
+    ]
+  }
+}

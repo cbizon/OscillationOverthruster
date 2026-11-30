@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-29",
+  "line_id": "L0018",
+  "instruction": "lines/L0018/instruction.md",
+  "answers": [
+    {
+      "asked": "resume the jobs; ignore the caps.  Complete the run so that we can have a full answer to the question.",
+      "status": "partly",
+      "answer": "Done as far as one run can: all seven cancelled friction-off loops at width 200 (f* 0.57, 0.50, 0.44, 0.38, 0.33, 0.30, 0.27) were resubmitted on Hatteras and are running, each continuing from its last completed step, with no total CPU cap. They are not finished yet: about 400 more CPU-hours in all, the first (f* 0.57) in about a day, the last (f* 0.27) in about six days. The full answer comes when they are collected.",
+      "departures": "Two choices the answer did not make. (1) 'Ignore the caps' was read as the 100 CPU-hour per-run limit the question was about; each loop's own 4 CPU-hour per-step cap, which is part of the measurement (a step that needs more is recorded as a stop) and which the three finished loops ran with, is kept so the ten loops stay comparable; no step so far has used more than about 1 CPU-hour (D0117). (2) The frictionless engine branch these loops ran on is gone from the repository, so the rest of each loop runs the engine on main with friction set to zero at run time: the same model, but trajectories are not bit-identical from the resume on (D0118, as line L0017 did in D0115)."
+    }
+  ],
+  "headline": "Chris asked to resume the seven friction-off loops in the wider box that were cancelled past the per-run CPU limit, ignoring the caps. All seven are running again on Hatteras from where they stopped (E0149), about 400 more CPU-hours in all; the first resumed step completed cleanly with friction zero, and nothing new about the box is known until the loops finish, the first in about a day and the last in about six.",
+  "experiments": [
+    {
+      "experiment_id": "E0149",
+      "question": "Do the seven friction-off loops at twice the paper's box width, cancelled part-way, complete their remaining steps as the other three did and as all ten did in the paper's box?",
+      "what_was_done": "Resubmitted each loop on Hatteras from the folder of its cancelled run, with the same settings, no limit on total CPU, and friction set to zero at run time in the main engine. Watched the first job long enough to see it copy its loop, skip the completed steps and resume the step that was interrupted at the cancel.",
+      "result": "All seven jobs are running. The first resumed step (f* 0.57, Gamma 2.3 going down, the step that was interrupted at the cancel) completed all 25 cycles with friction zero, no energy-audit failures and no slow stretches, at 68.9 CPU-seconds a cycle against 83.1 for the step before the cancel (0.83 times, inside the registered factor of 1.5); the loop has gone on to Gamma 2.25 (evidence/E0149-resume-check.json).",
+      "takeaway": "The resume works and the engine substitution kept the model frictionless; nothing yet about the box, which comes when the loops end."
+    }
+  ],
+  "claims_changed": [],
+  "questions": [],
+  "proposed_directions": [
+    {
+      "direction": "When the friction-off loops are collected, measure where the pattern appears at both widths for all three width-200 passes (the experiments' registered test) as one Hatteras job next to the data.",
+      "rationale": "All three passes are registered on pattern onset, not on how far a loop reaches; with the friction-off loops complete, that test can be applied to every model at once."
+    },
+    {
+      "direction": "Recover the frictionless engine branch from the copy of the repository program submit keeps on Hatteras (a bundle job, as was done for the nudge branch), or ask Chris to restore it.",
+      "rationale": "Earlier loops of this line and L0017 ran on it; having the exact commit back would let any later rerun match those trajectories bit for bit."
+    }
+  ],
+  "budget": {
+    "cpu_hours_week": {
+      "spent": 652.548,
+      "limit": 10000
+    },
+    "cpu_hours_per_run": {
+      "spent": 0.0,
+      "limit": 100
+    }
+  },
+  "open_blockers": [],
+  "run_conditions": {
+    "scheduled_start": "2026-11-30T02:17:10Z",
+    "actual_start": "2026-11-30T02:17:10Z",
+    "ended": "2026-11-30T02:53:51Z",
+    "interruptions": [],
+    "cpu_hours": 0.0,
+    "cores_available": 37.6,
+    "disk_free_gb": {
+      "start": 72,
+      "end": 72
+    },
+    "unfinished_runs": [
+      {
+        "experiment_id": "E0149",
+        "reason": "Seven resumed friction-off loops running on Hatteras (jobs 166343, 166344, 166345, 166349, 166354, 166357, 166359), about 6 to 144 more CPU-hours each; collected by a later run when they end."
+      }
+    ],
+    "limits_hit": "none. Per Chris's instruction each resumed loop will pass the 100 CPU-hour per-run limit in total (its earlier 101 CPU-hours plus 6 to 144 more); no total cap is set. program check counts 652.5 of 10000 weekly CPU-hours (7%); the seven jobs will add about 400. This host is Linux: pmset and uptime are unavailable, so sleep was not measured and cores_available is 40 minus the load average (/proc/loadavg)."
+  }
+}

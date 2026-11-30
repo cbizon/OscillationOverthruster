@@ -1,0 +1,48 @@
+{
+  "host": "hatteras",
+  "job_id": "166372",
+  "experiment_id": "E0151",
+  "line_id": "L0019",
+  "commit": "d4937bb4b5ec8074979436065fa3fff2fa0e836a",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0019",
+      "commit": "d4937bb4b5ec8074979436065fa3fff2fa0e836a",
+      "branch": "line/L0019"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "daeff9b8f7b81a43d5473db5f0aada81e8a203e0",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0002",
+      "path": "pilot/g3.5-f0.3-d15/seed-16532"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1; SRC=$(find \"$ROBOROBO_IN\" -type d -name src | head -1); RJ=$(find \"$ROBOROBO_IN\" -name run.json | head -1); which g++; uv run python tools/c_baseline_src.py --src \"$SRC\" --pilot-run-json \"$RJ\" --gamma 3.5 --fstar 0.3 --depth 15 --width 100 --cycles 1020 --seeds 16532 1 2 --timeout-hours 3 --outdir \"$ROBOROBO_OUT/run\"",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0019"
+  ],
+  "sbatch": {
+    "time": "12:00:00",
+    "mem": "24G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0151/20261130T023742Z",
+  "submitted_at": "2026-11-30T02:37:42Z",
+  "state": "FAILED",
+  "exit_code": "1:0",
+  "elapsed": "00:00:32",
+  "cpu_hours": 0.009,
+  "nodes": "compute-6-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0151/hatteras-166372",
+  "ended_at": "2026-11-30T02:39:44Z",
+  "artifact_id": "A0274",
+  "record": "evidence/E0151/hatteras-166372.json"
+}
