@@ -369,6 +369,24 @@ Started by Chris. Summary: `sessions/2026-11-29-L0018.json`.
   zero at run time (D0118, as L0017's D0115): same model, trajectories not
   bit-identical.
 
+### L0018 (wider box), first resumed friction-off loop collected (ran Nov 30 11:27Z)
+
+Started by the service (job 166343 of E0149 ended). Summary:
+`sessions/2026-11-30-L0018.json`.
+
+- Current state: the f\* 0.57 friction-off loop at width 200 is complete:
+  all 213 steps with no stop, as at width 100; its 13 resumed steps ran with
+  friction zero, the costliest at 0.95 CPU-hours (cap 4); 110.1 CPU-hours for
+  the loop (evidence/E0149-results.json, artifact A0459). Four of ten
+  friction-off loops are now complete; six are running with no stop so far.
+- Correction (D0136): steps in these loops have used up to 3.2 CPU-hours,
+  not "about 1" as D0117 said; a step stopped by its 4 CPU-hour cap will be
+  resumed with a larger cap.
+- Next: collect the other six with `tools/collect_e0149.py` as they end
+  (f\* 0.50 in about 9 hours, f\* 0.27 in about six days), regenerate the
+  pinned table, then write the friction-off outcomes and measure pattern
+  onset at both widths.
+
 ### L0017 (slow loops), two more quench runs collected (ran Nov 30 10:16Z)
 
 Started by the service (quench jobs 166476 and 166477 ended). Summary:
