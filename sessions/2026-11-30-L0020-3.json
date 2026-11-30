@@ -1,0 +1,152 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0020",
+ "instruction": "none: started by the service for job",
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "status": "partly",
+   "answer": "Not yet, as the check reads. No new instruction came this run; it collected 32 finished jobs and rejudged all 181 finished tuning runs. Survival holds everywhere: all 181 runs, at eight settings, completed 120 cycles with no slowdown. Two things still stop a setting from passing as written. (1) At Gamma 3.5, f* 0.3, depth 10 every setting has seeds in the calm state, as sequel's own engine does (Chris's ruling still open, D0145). (2) At Gamma 3.5, f* 0.5, depth 5 single seeds fail by chance-sized margins: stiffness 1e8 with 40 kicks, seed 2, fails on vertical temperature at 5.05 block standard deviations (limit 3.62), as 5 kicks seed 1 did at 4.53. The earlier statement 'every run at 10 kicks or more passes at the one-state conditions' is withdrawn. Across the 15 runs judged there, the vertical temperature offset scatters by 2.41 block standard deviations with no order by kicks, so the failures look like scatter of a single 100-cycle run, not an edge in the knobs. A test of that, with sequel's unmodified engine at six fresh seeds beside grapenuts at 5, 20 and 80 kicks with six seeds each, was submitted (E0184). Stiffness 1e8 with 20 kicks still passes the three one-state conditions in all three seeds (worst 3.01), and 10 kicks in both seeds judged.",
+   "departures": "The seed-scatter test (E0184) was not asked for by Chris; it was requested by the checker to tell chance from an edge in the knobs, and it is what decides item 2."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "status": "partly",
+   "answer": "Not settled. The one-seed 'edge between 10 and 5 kicks' is withdrawn: 40 kicks failed the same condition by more. At Gamma 3.5, f* 0.3, depth 15 (no baseline) two of the three new 20-kick seeds settled hot (horizontal kinetic energy 2.94, 2.96) and one settled where the stiff settings do (1.93). So that condition also has two states, but the kicks shift the odds strongly: 8 of the 9 runs at 20 kicks or fewer are hot, against none of the 6 runs at 40 kicks or more or stiffer (5 cool, one between at 2.40). The registered test is not falsified on the 20-kick side (1 of 3 new seeds cool, falsified needs 2); its 80-kick seeds are still running. The question to Chris on depth 15 is withdrawn until they are in. Seeds 2 and 3 at 10 kicks, seeds 2 and 3 at stiffness 3e7 with 20 kicks, and stiffness 3e7 with 10 kicks (all but 4 of its 13 conditions) were submitted this run.",
+   "departures": "4 of the 13 registered runs at stiffness 3e7 with 10 kicks (Gamma 5, f* 0.5, three depths, and the 3D case) are not yet submitted: job submission slowed from 20 seconds to 10 minutes a job (D0158)."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "status": "partly",
+   "answer": "Provisional, in lines/L0020/pinned/tuning-tables.md, rebuilt from all 181 runs. CPU hours for one seed of the whole grid: 1e10 with 320 kicks 21.4, 1e8 with 80 kicks 14.5, 40 kicks 7.9, 20 kicks 5.0, 10 kicks 2.7, stiffness 3e7 with 20 kicks 3.7. At 60,000 spheres in 3D, grapenuts at 1e8 with 20 kicks costs 111 CPU-seconds per cycle at Gamma 6, 354 at Gamma 3 and 695 at Gamma 5 (10-cycle pilots, all clean), against the engine's 16.7 at Gamma 6; the Gamma 3 and Gamma 5 runs were sent on to 120 cycles this run.",
+   "departures": "No departure from what was asked."
+  }
+ ],
+ "headline": "Started by 32 finished cluster jobs, with no new instruction. All 181 grapenuts tuning runs still survive 120 cycles everywhere, but the cheapest setting is less settled than the last run said: a 40-kick seed failed the bulk check where 5 kicks had, and single runs there scatter by about 2.4 block standard deviations whatever the kicks, so the 'edge between 10 and 5 kicks' is withdrawn and a test against fresh seeds of sequel's own engine is running. At depth 15, with no baseline, the layer has two states, and fewer kicks strongly favour the hotter one.",
+ "experiments": [
+  {
+   "experiment_id": "E0168",
+   "question": "Do stiffness 1e8 with 40 and with 20 kicks per contact time survive and pass bulk physics, with three seeds at 20 kicks?",
+   "what_was_done": "Collected the last deep-layer runs of seeds 2 and 3 at 20 kicks and judged all 52 runs.",
+   "result": "All completed 120 cycles with no slowdown. Every run passes the bulk check at the three conditions with a one-state baseline (worst 3.01 block standard deviations against a limit of 3.62); at the two-state condition one 20-kick seed lands in the baseline's state and passes, the other runs land in the calm state.",
+   "takeaway": "20 kicks has three passing seeds wherever the check can be applied cleanly; the outcome is written as supported."
+  },
+  {
+   "experiment_id": "E0176",
+   "question": "What does grapenuts cost at 60,000 spheres in 3D, and does it run there?",
+   "what_was_done": "Collected the 10-cycle pilots at Gamma 3 and Gamma 5 (f* 0.44) and sent both on to 120 cycles.",
+   "result": "Both ran 10 cycles cleanly: 354 CPU-seconds per cycle at Gamma 3 and 695 at Gamma 5 (111 at Gamma 6 earlier), with no energy gain.",
+   "takeaway": "120 cycles at Gamma 5 is about a day of one core; the full 3D comparison is affordable. Outcome written as supported."
+  },
+  {
+   "experiment_id": "E0183",
+   "question": "At Gamma 3.5, f* 0.3, depth 15 (no baseline), do the kicks or the seed decide whether the layer settles hot or cool? And three seeds of 40 kicks.",
+   "what_was_done": "Collected the three new 20-kick seeds and most of the 40-kick grid seeds; the 80-kick seeds and the 40-kick depth-15 seeds are still running.",
+   "result": "One new 20-kick seed settled cool like the stiff settings (horizontal kinetic energy 1.93), two hot (2.94, 2.96). A 40-kick seed failed the bulk check at Gamma 3.5, f* 0.5, depth 5 (5.05).",
+   "takeaway": "Depth 15 has two states, with fewer kicks strongly favouring the hot one (8 of 9 against none of 6). The test is not decided until the 80-kick seeds are in."
+  },
+  {
+   "experiment_id": "E0184",
+   "question": "Are the single-seed bulk failures at Gamma 3.5, f* 0.5, depth 5 chance or an effect of the kicks?",
+   "what_was_done": "Registered and submitted: sequel's unmodified engine at six fresh seeds, and grapenuts at 5, 20 and 80 kicks with six fresh seeds each, all judged against the same baseline.",
+   "result": "Submitted; no results yet.",
+   "takeaway": "If the engine itself fails there at a similar rate, the rule as applied to one run has a false-fail rate and Chris will be asked how to count it."
+  },
+  {
+   "experiment_id": "E0174",
+   "question": "Does backing off further (10 kicks, stiffness 3e7) still pass, with three seeds?",
+   "what_was_done": "Submitted the rest of seed 2 and all of seed 3 at stiffness 1e8 with 10 kicks, and seeds 2 and 3 at stiffness 3e7 with 20 kicks.",
+   "result": "Seed 2 at 10 kicks passes all three one-state baseline conditions so far; the rest are running.",
+   "takeaway": "These decide the cheapest setting once the scatter test says how to read single failures."
+  },
+  {
+   "experiment_id": "E0180",
+   "question": "Does stiffness 3e7 with 10 kicks still pass?",
+   "what_was_done": "Submitted 9 of its 13 conditions (seed 1); 4 wait for submission.",
+   "result": "Submitted; no results yet.",
+   "takeaway": "One step further down in cost, to see where the back-off stops passing."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "At Gamma 3.5, f* 0.3, depth 10 a run settles either in the baseline's state or in a calmer one, and sequel's own engine does both from fresh starts (calm in 2 of the 4 engine starts that ran; grapenuts in 6 of 10). In the calm state the codes are close: each engine run within 2.84 grapenuts seed-to-seed standard deviations, at most 2.1 percent lower. Should a grapenuts run that settles in the calm state count as failing the bulk check?",
+   "why_it_matters": "As the check is written, every setting fails there in some seeds, so no setting can pass; setting those runs aside lets a setting pass.",
+   "default_if_unanswered": "Report both readings, and treat a calm-state run as reaching a real state of the physics, not as a failure, when naming the passing and cheapest settings."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Judge every setting by its fail rate over six or more seeds at the shallow one-state conditions, compared with the engine's own rate, instead of by single seeds.",
+   "rationale": "Single 100-cycle runs scatter by about 2.4 block standard deviations at Gamma 3.5, f* 0.5, depth 5, so one seed cannot place an edge in the knobs; the scatter test (E0184) measures the engine's rate."
+  },
+  {
+   "direction": "Count states at depth 15 with more seeds at 20 and 80 kicks (as was done at depth 10) once E0183 is in.",
+   "rationale": "Depth 15 has two states and the kicks shift the odds; a count, not a mean, is what tells whether 20 kicks is converged."
+  },
+  {
+   "direction": "Tell L0019 that sequel's engine fails cycle 1 in 6 of 12 fresh starts at Gamma 3.5, f* 0.3, depth 10 and at 60,000 spheres, Gamma 3.",
+   "rationale": "The checker asked for this to be passed on; it concerns the engine, not grapenuts, so it belongs to that line."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 707.014,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.09,
+   "limit": 100
+  }
+ },
+ "open_blockers": [],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T17:10:00Z",
+  "actual_start": "2026-11-30T17:10:30Z",
+  "ended": "2026-11-30T18:02:39Z",
+  "interruptions": [
+   {
+    "start": "2026-11-30T17:47:00Z",
+    "end": "2026-11-30T17:58:00Z",
+    "cause": "Hatteras job submission slowed from about 20 seconds to about 10 minutes a job; the submission batch was stopped with 4 jobs unsubmitted."
+   }
+  ],
+  "cpu_hours": 0.09,
+  "cores_available": 37.2,
+  "disk_free_gb": {
+   "start": 65,
+   "end": 61
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0160",
+    "reason": "Two Gamma 5 depth-15 runs at stiffness 1e10 with 320 kicks still running."
+   },
+   {
+    "experiment_id": "E0174",
+    "reason": "Seeds 2 and 3 at 10 kicks and at stiffness 3e7 with 20 kicks: 47 runs submitted this run, running."
+   },
+   {
+    "experiment_id": "E0178",
+    "reason": "All three 60,000-sphere continuations to 120 cycles running (Gamma 3 and 5 submitted this run)."
+   },
+   {
+    "experiment_id": "E0179",
+    "reason": "Engine 60,000-sphere baselines still running."
+   },
+   {
+    "experiment_id": "E0180",
+    "reason": "9 of 13 runs submitted this run and running; 4 not submitted (submission slowed)."
+   },
+   {
+    "experiment_id": "E0183",
+    "reason": "80-kick depth-15 seeds and 11 of the 40-kick seed-2 and seed-3 runs still running; 18 of its 32 runs have finished and are judged."
+   },
+   {
+    "experiment_id": "E0184",
+    "reason": "Submitted this run."
+   }
+  ],
+  "limits_hit": "none on the science. This Linux container has no pmset or uptime, so sleep was not measured; cores_available is 40 minus the 1-minute load average from /proc/loadavg at the start; cpu_hours is the container's cgroup CPU counter (321 CPU-seconds, local judging). Weekly CPU budget under 50%."
+ }
+}

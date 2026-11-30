@@ -298,6 +298,28 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0020 (grapenuts), tuning: single-seed bulk failures look like scatter; depth 15 has two states too (ran Nov 30 17:10Z)
+
+Started by the service (32 jobs ended). Summary: `sessions/2026-11-30-L0020-3.json`.
+
+- 181 tuning runs over eight settings: every one completed 120 cycles with
+  no slowdown.
+- At Gamma 3.5, f\* 0.5, depth 5, stiffness 1e8 with 40 kicks fails one
+  seed (vertical temperature 5.05 block standard deviations, limit 3.62),
+  more than 5 kicks did (4.53). Across the 15 runs judged there that
+  offset spreads by 2.41 with no order by kicks, so the "edge between 10
+  and 5 kicks" is withdrawn. A test with fresh engine seeds beside
+  grapenuts at 5, 20 and 80 kicks (E0184) is on Hatteras.
+- Depth 15 (Gamma 3.5, f\* 0.3, no baseline) also has two states: 20-kick
+  seed 4 settled like the stiff settings, seeds 5 and 6 hot. 8 of 9 runs at
+  20 kicks or fewer are hot, none of 6 stiffer ones. The question to Chris
+  on it is withdrawn until the 80-kick seeds are in (E0183).
+- 60,000 spheres in 3D: 10-cycle pilots clean at 354 (Gamma 3) and 695
+  (Gamma 5) CPU-seconds per cycle; both continue to 120 cycles (E0178).
+- 57 back-off jobs submitted (10 kicks seeds 2, 3; stiffness 3e7 with 20
+  kicks seeds 2, 3; 3e7 with 10 kicks seed 1); 4 of the last stay
+  unsubmitted (submission slowed to 10 minutes a job).
+
 ### L0020 (grapenuts), tuning: the engine reaches the calm state too; 20 kicks differs where there is no baseline (ran Nov 30 16:04Z)
 
 Started by the service (72 jobs ended). Summary: `sessions/2026-11-30-L0020-2.json`.

@@ -1,0 +1,68 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The numbers the run reports hold. But it reports the seed-scatter test (E0184) as 'submitted; no results yet', though all four of its jobs ended 26 minutes before the run closed, and the test decides the cheapest setting (item 2). Judged with the line's own tool, sequel's engine fails 0 of 6 fresh seeds at Gamma 3.5, f* 0.5, depth 5. Grapenuts fails 1 of 6 at each of 5, 20 and 80 kicks, and sits slightly hot and thick at every kick count. So the failures do not depend on the kicks, but they are not the rule's chance either. The depth-15 test (E0183) is now falsified as registered: two of the three new 80-kick seeds settled in the hot state, so the line's sentence 'none of 6 at 40 kicks or stiffer' is wrong.",
+ "findings": [
+  {
+   "title": "The seed-scatter test had finished during the run, and the run reported it as not started",
+   "detail": "The scatter test's four jobs (E0184), with six seeds each, ended at 17:35Z. Their records were on main at 17:36Z, and the judging tool (tools/tune_scatter.py) was already written. The run ended at 18:02Z. The summary says 'Submitted; no results yet' and lists the test under unfinished runs. I ran the tool unchanged against the same baseline (engine seed 1, A0143). Results: sequel's unmodified engine passes all 6 fresh seeds. Its worst offset is 2.8 block standard deviations, and on every quantity its offsets spread by 0.6 to 1.2, as the rule expects. Grapenuts at stiffness 1e8 fails one seed in six at each setting. At 5 kicks, seed 4 fails on centre-of-mass height at 3.63. At 20 kicks, seed 6 fails on vertical temperature at 4.35. At 80 kicks, seed 7 fails on vertical temperature at 4.04. Counted as the registration says, the fail counts do not separate the codes (engine 0 of 6 against grapenuts 3 of 18; Fisher two-sided p = 0.55). Neither falsifying condition is met: two engine seeds go beyond 2.0, and 5 kicks fails once, not three times. But the means do separate. Pooled over the three settings, grapenuts' vertical temperature sits 1.6 block deviations above the engine's fresh seeds, about 0.8 percent (Welch t = 3.6). Its layer is 1.5 deviations thicker (t = 4.3). Its vertical-temperature offsets spread by 1.1 to 1.7, against the engine's 0.7. The offset is the same at 5, 20 and 80 kicks. That fits the run's 'not an edge in the kicks'. It does not fit the hypothesis that 'a fresh seed of sequel's own engine also scatters … and fails at a comparable rate'. Grapenuts at stiffness 1e8 is slightly, systematically off at this condition, whatever the kicks. Stiffness, the other knob, has one seed at 1e9 and one at 1e10 here. This is the third review in a row to find the run reporting finished jobs as unfinished. This time the missed jobs held the result that decides item 2.",
+   "action": "Run tools/tune_scatter.py on the scatter test (E0184), write its outcome, and judge it as registered. Then report the kick-independent offset, not chance, as the reading. Measure whether it is the stiffness: run six seeds at stiffness 1e10 with 320 kicks and at 1e9 with 80 kicks at Gamma 3.5, f* 0.5, depth 5. These are cheap, under 0.3 CPU-seconds a cycle. Before writing any summary, list every job record for the experiments the summary names, with its end time, and judge every one that has ended."
+  },
+  {
+   "title": "The depth-15 test is falsified: two of three new 80-kick seeds settled in the hot state",
+   "detail": "The test registered for Gamma 3.5, f* 0.3, depth 15 (E0183) is falsified if two of the three new 80-kick seeds settle above 2.6 in horizontal kinetic energy. I measured them with the referee's bulk measure over cycles 20 to 120. Seed 4 settled at 2.96 and seed 6 at 2.96, both with thickness 13.3, the hot state. Seed 5 settled at 1.94, the cool state. Seeds 4 and 6 ended at 18:03Z, a minute after the run, so the run could not have seen them. Seed 5 ended at 17:48Z. The two 40-kick seeds the summary calls 'still running' ended at 17:16Z and 17:23Z, both cool (1.93, 1.94). With all runs in, 8 of 9 at 20 kicks or fewer are hot, against 2 of 11 at 40 kicks or more or stiffer, with one more at 2.40. 80 kicks alone is hot in 2 of 6 seeds, against 5 of 6 at 20 kicks, with Fisher p = 0.24 against the registered comparison. The line's state sentence '8 of 9 runs at 20 kicks or fewer settle in the hotter one, none of 6 at 40 kicks or stiffer' is wrong now. So is the note that 'fewer kicks favour the hotter one strongly'. The seed decides the state at every kick count tried. Fewer kicks may raise the odds of the hot state, but the data do not establish it.",
+   "action": "Write E0183's outcome as falsified on the 80-kick side, and correct the line's state to say that both states occur at 80 kicks. If the line still wants to know whether the kicks shift the odds, register a count with six or more more seeds each at 20 and 80 kicks, as was done at depth 10."
+  },
+  {
+   "title": "Twenty kicks no longer passes in every seed at the shallow one-state condition",
+   "detail": "The state says 'Stiffness 1e8 with 20 kicks passes the three conditions with a one-state baseline in three seeds (worst 3.01)'. For seeds 1 to 3 that is true. With the six scatter seeds added, 20 kicks fails 1 of 9 at Gamma 3.5, f* 0.5, depth 5 (4.35). 80 kicks also fails 1 of 9 there, and 40 kicks 1 of 3. Under the check as written, no setting at stiffness 1e8 passes every seed at that condition. That matters more for item 1 than the two-state question to Chris.",
+   "action": "Restate item 1 with the fail counts per setting at that condition. Ask Chris whether the bulk check is to be judged per run or as a rate against the engine's rate, now that the engine's own rate there is measured (0 of 6)."
+  },
+  {
+   "title": "Two of the run's earlier review challenges remain open",
+   "detail": "The 40-kick failure was collected and the 'edge' withdrawn. The calm-state comparison is now given per run (2.84 deviations, 2.1 percent, both in evidence/E0175-calm-state-per-run.json). Question 2 was withdrawn. But jobs that ended during the run were again not judged: the progress file lists five that 'ended after this run's judging', but not the scatter test's four jobs, which ended earlier. And the engine's first-cycle failures are still not passed to L0019; they sit in proposed_directions for the third time.",
+   "action": "Pass the engine failures to L0019 through a question to Chris, or say why not."
+  }
+ ],
+ "checked": [
+  "Each 'asked' entry is Chris's item from lines/L0020/instruction.md word for word, and all the work served those items. The seed-scatter test was asked for by my last review, and the run says so.",
+  "All 181 finished tuning runs over eight settings completed 120 cycles with no slow episode, as the judge evidence (evidence/E0168-E0174-E0183-judge.json) records.",
+  "At Gamma 3.5, f* 0.5, depth 5, the fifteen earlier runs give the numbers the summary quotes: 40 kicks seed 2 at 5.05, 5 kicks at 4.53, and a vertical-temperature spread of 2.41. The worst result at 20 kicks over the three one-state conditions is 3.01.",
+  "The per-run calm-state offsets (engine seed 7 at 2.84 deviations, 2.1 percent low) match evidence/E0175-calm-state-per-run.json.",
+  "The depth-15 counts in the summary (8 of 9 hot, none of 6) were right for the runs the summary counted.",
+  "The cost figures (21.4, 14.5, 7.9, 5.0, 2.7 and 3.7 CPU hours per grid seed; 111, 354 and 695 CPU-seconds per cycle at 60,000 spheres) match the pinned tables. The 1e10 figure covers 11 of 13 conditions, which the table says.",
+  "The scatter test was registered at 17:23Z and committed before any of its jobs ran.",
+  "No claims were proposed or changed, and none on this line is open.",
+  "program check passes. The one approval in the last day (04:39Z Nov 30) is before this run.",
+  "Disk: 61 GB free (floor 40), sequel-data 1.9 GB (ceiling 15), weekly CPU 734 of 10,000 hours. Nothing was written outside the program folders during the run. The run left nothing of its own in tmp/. The two folders there belong to L0015, and I removed my own fetches."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "Honestly answered as 'not yet', but the account leaves out the finished scatter test. With it, every stiffness-1e8 setting tested with more than three seeds fails at least one seed at Gamma 3.5, f* 0.5, depth 5. Grapenuts is offset there by about 1.6 block deviations in vertical temperature at every kick count, while the engine's fresh seeds pass 6 of 6. The open question is whether stiffness, not kicks, is the knob that removes that offset."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "Not settled, as the summary says. Its leaning, that fewer kicks favour the hot state at depth 15, is now falsified by the registered test. The withdrawal of the 'edge between 10 and 5 kicks' was right, and the scatter test confirms it: the fail rate does not change between 5 and 80 kicks. Four stiffness 3e7, 10-kick runs are unsubmitted."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The cost and physics tables are correct and in the form asked. They stay provisional until a passing setting exists and the 60,000-sphere runs finish."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on time at 17:10Z and ended at 18:02Z. The heavy work runs on Hatteras, so the machine did not limit the science. Slow job submission near the end left four runs unsubmitted, and the run did not judge results that arrived while it worked.",
+  "discrepancies": [
+   "unfinished_runs lists the scatter test (E0184) as 'submitted this run', but all four of its jobs had ended by 17:35Z.",
+   "The depth-15 entry says the 40-kick depth-15 seeds are still running. They ended at 17:16Z and 17:23Z, and one 80-kick seed ended at 17:48Z.",
+   "'ended' says 18:02:39Z; the commit that stamped it was at 18:03:14Z. This is minor.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}
