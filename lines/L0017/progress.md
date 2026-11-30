@@ -56,27 +56,49 @@ chaotically.
 
 | experiment | f* | job | Gammas | cap |
 | --- | --- | --- | --- | --- |
-| E0145 | 0.38 | 166323 | 1.7 to 2.3 and back, step 0.05 (25 steps) | 95 CPU-h |
-| E0146 | 0.33 | 166324 | 1.6 to 2.2 and back, step 0.05 (25 steps) | 95 CPU-h |
-| E0147 | 0.27 | 166325 | 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2 and back (17 steps) | 95 CPU-h |
+| E0145 | 0.38 | 166323 | 1.7 to 2.3 and back, step 0.05 (25 steps) | 95 CPU-h total (old) |
+| E0146 | 0.33 | 166324 | 1.6 to 2.2 and back, step 0.05 (25 steps) | 95 CPU-h total (old) |
+| E0147 | 0.27 | 166325 | 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2 and back (17 steps) | 95 CPU-h total (old) |
+| E0162 | 0.27 | 166476 to 166480 | quench test: 2.2 then 1.7 / 1.8 / 1.85 / 1.9 / 1.95 (seeds 11 to 15, in that order) | none (60 per step) |
+| E0163 | 0.30 | 166481 | 1.6 to 2.2 and back, step 0.05 (25 steps) | none (60 per step) |
 
-All were submitted Nov 30 at 01:45Z, from commit 2959c0d, with a 5-day wall
-limit. They store height snapshots (SEQUEL_FIELD_FRAMES=0,8,16,24) and keep
-all checkpoints, so a loop can be extended. A timer wakes the line on Nov 30
-at 07:59Z. Check then that `counters.json` in the mirror shows `fields_kept`
-> 0. If not, cancel and resubmit.
+E0145 to E0147 were submitted Nov 30 01:45Z from commit 2959c0d; E0162 and
+E0163 Nov 30 04:14Z from adee3fe. All have a 5-day wall limit, store height
+snapshots (SEQUEL_FIELD_FRAMES=0,8,16,24) and keep checkpoints from Gamma
+1.5 to 2.5. The snapshot check is done: at Nov 30 04:10Z every first step
+had `fields_kept` > 0 (401 at 100 cycles for E0145).
+
+Measured speed on Hatteras (first step): E0145 58 CPU-s a cycle, E0146 95,
+E0147 120. The registrations assumed about 80 at f* 0.27. **Consequence:**
+E0146 and E0147 will hit their 95 CPU-h total cap (and maybe the 5-day wall)
+partway down. Chris said not to stop for CPU limits (D0125). When they end,
+continue each loop: `program submit ... --input <artifact of the ended job>:loop`
+with a command that copies `$ROBOROBO_IN/loop` to `$ROBOROBO_OUT/loop` and
+reruns the same settle_ramp.py command without `--max-cpu-hours-total`
+(settle_ramp skips completed steps, and resumes an interrupted step from its
+checkpoint). Check the input path layout with a dry look at the artifact
+first. The same applies to E0163 if the wall limit stops it.
+
+## Moon et al. (2004), read this run (for L0021, L0022)
+
+Their onset loop (Fig. 1) is quasi-2D (8900 spheres, 200 D long), f* 0.3,
+steps 0.1, 40 cycles + 10 averaged per step, and is "weakly hysteretic" both
+with and without friction. Their frictionless "stripes only" (Fig. 4) is 3D,
+65500 spheres in 100 D, flat start jumped to square conditions. Table:
+lines/L0021/pinned/moon-protocols.md. The PDF text was extracted with a
+zlib scan in tmp (Greek symbols lost).
 
 ## Next
 
-1. On collection: `program fetch` the loop. Run tools/settle_loop_gap.py
-   (check that its branch assignment handles these Gamma lists), then
-   tools/l0017_shape_survey.py LABEL=DIR:100 to get the shape over the last
-   100 cycles. Redraw both pinned files. (l0017_pattern_figure.py currently
-   reads the E0144 survey; generalise it to the settled loops.)
-2. Judge: the gap over the last 100 cycles against the wandering (the spread
-   of the 25-cycle-block amplitude within the last 100 cycles).
-3. If there is no hysteresis and the pattern is squares: open the friction line
-   (proposed, with purpose, closes_when and pinned), as Chris instructed.
-   Default design: the same loop at f* 0.27 with friction (the unmodified
-   engine with friction stalls; it needs a contact method: nudge, or the
-   L0009/L0019 methods). Ask Chris which engine.
+1. On collection of E0162 (about a day): fetch, compare each target's last-100
+   amplitude with E0147's way-up value at the same Gamma (E0147 reaches 1.95
+   about 2 days in; if not there yet, compare when it is). Shape at 2.2 for
+   seeds 11 to 15 (five independent square patterns?).
+2. On collection of the loops: `program fetch`, tools/settle_loop_gap.py
+   (check its branch assignment handles these Gamma lists), then
+   tools/l0017_shape_survey.py LABEL=DIR:100. Redraw both pinned files
+   (generalise l0017_pattern_figure.py to the settled loops).
+3. Judge: gap over the last 100 cycles against the wandering.
+4. Lines L0021 (Moon check) and L0022 (friction and hysteresis) were opened
+   as proposed; they run when Chris activates them (their progress files say
+   what to do first).

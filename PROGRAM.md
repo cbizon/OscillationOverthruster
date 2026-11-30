@@ -336,6 +336,26 @@ Started by Chris. Summary: `sessions/2026-11-29-L0018.json`.
   zero at run time (D0118, as L0017's D0115): same model, trajectories not
   bit-identical.
 
+### L0017 (slow loops), Chris's answers of Nov 29: Moon check, nudge for friction, no CPU stops (ran Nov 30 04:09Z)
+
+Started by Chris (service start). Summary: `sessions/2026-11-29-L0017-2.json`.
+
+- Two lines opened as proposed (they run once Chris activates them):
+  checking Moon et al. 2004 (L0021) and friction and hysteresis, starting
+  with the nudge (L0022).
+- No CPU stop for this line's loops any more (D0125). The f* 0.30 loop left
+  out for cost is running (E0163), and so is a quench test at f* 0.27:
+  squares made at Gamma 2.2, then dropped straight to 1.7, 1.8, 1.85, 1.9
+  or 1.95 (E0162, five jobs, about a day; D0126).
+- The loops at f* 0.33 and 0.27 run at 95 and 120 CPU-seconds a cycle (80
+  was assumed). They will stop at their old 95 CPU-hour cap partway down and
+  will be continued from their output.
+- Moon et al. (2004): their onset loop is in a nearly two-dimensional box,
+  with 50 cycles a step, and is weakly hysteretic both with and without
+  friction. Their "stripes only without friction" comes from 3D jumps with
+  65500 spheres in a box 100 D wide. Table:
+  `lines/L0021/pinned/moon-protocols.md`.
+
 ### L0017 (slow loops), Chris's instruction of Nov 29: lower frequencies and the pattern that forms (ran Nov 30 01:27Z)
 
 Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
@@ -2067,9 +2087,11 @@ These are findings, not edits; the referee is his.
   (jobs 164655-164662), f\* 0.33 to 0.84, 48 CPU-hour per step guard.
   The inelastic ball model (E0088) predicts cost peaks near Gamma 4.6
   and drops by 5.0.
-- **Slow loops (L0017):** E0090 collected (see Current state). Waiting for
-  Chris: more seeds of the settle-then-step loop at f\* 0.44 with a stricter
-  stopping rule, a second f\*, or stop. No jobs running.
+- **Slow loops (L0017):** collect the quench test at f\* 0.27 (E0162, about
+  a day) and compare it with the way up of the f\* 0.27 loop; continue the
+  f\* 0.33 and 0.27 loops (E0146, E0147) from their output when they stop at
+  their old cap; the f\* 0.30 loop (E0163) runs about a week. Proposed lines
+  L0021 (Moon check) and L0022 (friction and hysteresis) wait for Chris.
 - **Ride v2 (L0019)**: E0098 is collected (eight of twelve completed; four
   Gamma 5 runs at the CPU cap, time in the riding-pair root search). Next,
   if Chris agrees: count root-search steps from the A0129 checkpoint on

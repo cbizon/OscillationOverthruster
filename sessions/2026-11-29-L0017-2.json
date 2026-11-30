@@ -1,0 +1,134 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0017",
+ "instruction": "lines/L0017/instruction.md",
+ "answers": [
+  {
+   "asked": "Start a new line checking Moon results - I'm not sure I believe them.  I think that there might be some insufficiently slow loops and things like that.",
+   "status": "partly",
+   "answer": "Opened, as proposed: 'Checking Moon et al. 2004' (L0021). It runs once you make it active. Reading the paper supports your suspicion about loop speed. Their onset loop took only 40 cycles to settle plus 10 to measure at each Gamma step of 0.1, in a nearly two-dimensional box (8900 spheres, 200 diameters long, f* 0.3). There they found the onset weakly hysteretic both with and without friction. Their 'only stripes without friction' comes from a different test: 65500 frictionless spheres in a 3D box 100 diameters wide (close to our 60000 in 100), jumped from a flat layer to conditions that make squares with friction. They saw 'an unstable stripe-like structure slowly forms'. The run length is not stated in the text I could read. The line's first runs, when active: their 3D jump test, run for thousands of cycles; then their quasi-2D loop as they ran it and with settled steps, with and without friction. A side-by-side table is pinned at lines/L0021/pinned/moon-protocols.md.",
+   "departures": "Opened as proposed rather than active, because lines the agent opens must start proposed. No experiment yet: a proposed line may not run any. I read the paper from the arXiv PDF by pulling its text out myself, which lost the Greek symbols. The exact Gamma values of their square conditions and some coefficients are marked 'to confirm'."
+  },
+  {
+   "asked": "start with nudge, but we might replace it later",
+   "status": "answered",
+   "answer": "Done. The friction line, 'Friction and hysteresis' (L0022), is opened as proposed with the nudge as its engine. Its purpose says a result on the nudge alone stays provisional until a second contact method checks it. When active, it first runs a short pilot to measure the nudge's cost at f* 0.27. Then it repeats the frictionless slow loop and the quench test at f* 0.27 with friction.",
+   "departures": "Your Nov 29 20:21 entry said to open this line once the lower frequencies showed no hysteresis with square-like patterns. The square-like part holds. The hysteresis part is not known yet. I opened the line now, as proposed, so it can start the moment you activate it, given your 22:36 entry about not waiting. Whether to activate it before the frictionless answer is your call."
+  },
+  {
+   "asked": "do not stop for cpu limits - keep going I want results not \"I stopped even though the cluster was empty and you're not ready for the results\"",
+   "status": "answered",
+   "answer": "Yes. This line's loops no longer stop at the 100 CPU-hour per-run limit (decision D0125). I added two things that were held back. First, the f* 0.30 settle-then-step loop, left out last time for cost, on a 0.05 Gamma grid (running, about a week). Second, a quench test at f* 0.27 to get the hysteresis answer in about a day instead of a week. Five jobs each make squares at Gamma 2.2, then drop straight to 1.7, 1.8, 1.85, 1.9 or 1.95 and settle. A pattern that survives where the slow way up is still flat means hysteresis. The three loops already running carry the old 95 CPU-hour cap. At their measured speed (95 and 120 CPU-seconds a cycle at f* 0.33 and 0.27, against the 80 I assumed), two of them will hit it partway down. They will be continued from their output with no cap when they stop.",
+   "departures": "The running loops were not cancelled and resubmitted without a cap. Cancelling would lose their 2.5 hours of progress, and their 5-day wall limit would stop them anyway. They are continued instead. The quench test is my addition, not something you asked for. A jump disturbs the layer more than slow stepping, so a pattern that vanishes after the jump is weaker evidence against hysteresis than the slow loop's way down (D0126)."
+  }
+ ],
+ "headline": "This run acted on Chris's three new entries. Two lines are opened as proposed: one checks Moon et al. (2004) and one tests friction and hysteresis, starting with the nudge. CPU limits no longer stop this line, so a loop at f* 0.30 and a one-day quench test at f* 0.27 were started next to the three running loops. The paper itself shows that Moon et al.'s onset loops took about 50 cycles a step in a nearly two-dimensional box, and found weak hysteresis both with and without friction. No new hysteresis result yet.",
+ "experiments": [
+  {
+   "experiment_id": "E0162",
+   "question": "At f* 0.27, where the layer forms squares without friction, does a square pattern survive when Gamma drops in one jump into the range where the slow way up is still flat?",
+   "what_was_done": "Five jobs on the cluster, one for each of five target Gammas from 1.7 to 1.95, each with its own starting seed. Each first lets squares form and settle at Gamma 2.2, then drops to its target and settles again. Same layer and stopping rule as the slow loops.",
+   "result": "Submitted and running. Each job takes about seventeen hours.",
+   "takeaway": "Nothing yet. When it is collected, it is compared with the way up of the slow loop at f* 0.27."
+  },
+  {
+   "experiment_id": "E0163",
+   "question": "Same slow loop at f* 0.30, which was left out for cost: is there hysteresis there, and which pattern forms?",
+   "what_was_done": "Settle-then-step loop from Gamma 1.6 to 2.2 and back in steps of 0.05, no friction, with height snapshots, no total CPU cap.",
+   "result": "Submitted and running; about a week, and it will need continuing past the cluster's five-day wall limit.",
+   "takeaway": "Nothing yet."
+  },
+  {
+   "experiment_id": "E0145",
+   "question": "The three slow loops started last run (f* 0.38, 0.33, 0.27): are they working?",
+   "what_was_done": "Checked the copies of their small files.",
+   "result": "All three are running cleanly, with energy audits clean to about 1e-14, and they store height snapshots (401 kept at 100 cycles at f* 0.38). They cost 58, 95 and 120 CPU-seconds a cycle, so the f* 0.33 and 0.27 loops will stop at their old 95 CPU-hour cap partway down.",
+   "takeaway": "They will be continued without a cap. No gap is read from a loop whose way down is incomplete."
+  },
+  {
+   "experiment_id": "E0146",
+   "question": "The three slow loops started last run (f* 0.38, 0.33, 0.27): are they working?",
+   "what_was_done": "Checked the copies of their small files.",
+   "result": "All three are running cleanly, with energy audits clean to about 1e-14, and they store height snapshots (401 kept at 100 cycles at f* 0.38). They cost 58, 95 and 120 CPU-seconds a cycle, so the f* 0.33 and 0.27 loops will stop at their old 95 CPU-hour cap partway down.",
+   "takeaway": "They will be continued without a cap. No gap is read from a loop whose way down is incomplete."
+  },
+  {
+   "experiment_id": "E0147",
+   "question": "The three slow loops started last run (f* 0.38, 0.33, 0.27): are they working?",
+   "what_was_done": "Checked the copies of their small files.",
+   "result": "All three are running cleanly, with energy audits clean to about 1e-14, and they store height snapshots (401 kept at 100 cycles at f* 0.38). They cost 58, 95 and 120 CPU-seconds a cycle, so the f* 0.33 and 0.27 loops will stop at their old 95 CPU-hour cap partway down.",
+   "takeaway": "They will be continued without a cap. No gap is read from a loop whose way down is incomplete."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Should the friction line (L0022) be made active now, so its loop at f* 0.27 with friction runs alongside the frictionless one, or only after the frictionless slow loops show no hysteresis?",
+   "why_it_matters": "The frictional loop takes days on the cluster too; starting now saves that time but spends CPU on a comparison whose frictionless half may already show hysteresis.",
+   "default_if_unanswered": "It stays proposed; nothing runs in it until you activate it."
+  },
+  {
+   "question": "For the Moon check (L0021), is the 3D jump test at their square conditions, run for thousands of cycles, the right first experiment, or do you want their quasi-2D onset loop first?",
+   "why_it_matters": "The jump test addresses the stripes-versus-squares disagreement directly; the quasi-2D loop addresses their hysteresis-without-friction claim and your loop-speed suspicion.",
+   "default_if_unanswered": "When the line is active, start both, the 3D jump test first."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Activate L0021 and run Moon et al.'s 3D frictionless jump test at their conditions for thousands of cycles.",
+   "rationale": "It is the experiment their stripes-only conclusion rests on, at a size close to ours; a long run decides whether their stripe-like structures were transients."
+  },
+  {
+   "direction": "Run the quench test also at f* 0.33, where the fast pass showed cells going up and stripes coming down.",
+   "rationale": "Different patterns on the two branches at one Gamma are themselves a sign of two stable states; a one-day check, like the one at f* 0.27."
+  },
+  {
+   "direction": "Make the slow loop re-submit itself past the cluster's wall limit.",
+   "rationale": "Every loop at low f* needs more than five days; continuing by hand costs a run each time."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 655.1,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T04:09:00Z",
+  "actual_start": "2026-11-30T04:09:34Z",
+  "ended": "2026-11-30T04:20:25Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 72,
+   "end": 72
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0145",
+    "reason": "Running on Hatteras (job 166323); a later run collects it."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "Running on Hatteras (job 166324); will stop at its 95 CPU-hour cap and be continued."
+   },
+   {
+    "experiment_id": "E0147",
+    "reason": "Running on Hatteras (job 166325); will stop at its 95 CPU-hour cap and be continued."
+   },
+   {
+    "experiment_id": "E0162",
+    "reason": "Running on Hatteras (jobs 166476 to 166480), about 17 hours; a job end or the timer restarts the line."
+   },
+   {
+    "experiment_id": "E0163",
+    "reason": "Running on Hatteras (job 166481), about a week."
+   }
+  ],
+  "limits_hit": "Nothing limited the science this run. Sleep could not be checked (pmset does not exist on this Linux machine); the clock showed no gap. One permission refusal (reading program.toml with sed) was worked around with the file reader. Nothing ran locally beyond text extraction; the six new cluster jobs had used under 0.1 CPU-hours by the end. The cluster's five-day wall limit will interrupt the low-frequency loops; they are continued from checkpoints. Record times: the four records written at the start (decisions D0125 and D0126, registrations E0162 and E0163) carry hand-written times of 04:22Z and 04:25Z. They were really written at about 04:13Z. They were committed (adee3fe) before the jobs were submitted at 04:14Z, so the order was right, but the stamps are wrong. This repeats the checker's Nov 29 finding; later records this run take their times from the clock."
+ }
+}
