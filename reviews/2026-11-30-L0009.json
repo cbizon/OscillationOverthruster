@@ -1,0 +1,111 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0009",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The build Chris asked for (zero-gap booking, no checks from a negative start gap, the round-off overlap check) is there and acts, but the run's account of how far the final code gets cannot be trusted. Its 'from time zero' local results for the final code actually started from states saved by earlier builds at t = 5.29, 5.93 and 6.43. The Hatteras runs that really start from zero contradict them, and they did so before the run ended. Seed 2 has been stuck since t = 6.23 in a creeping loop of more than 177,000 repeated collisions of spheres 54 and 60. Seed 1 stopped on the overlap check at 5.9043, after a 91-call loop in which a two-sphere stack is built at the wall and broken again about 1.6e-13 later. So the item 4 answer ('seed 2 from time zero does not loop') is wrong, and so is 'no results yet' for the cluster runs.",
+ "findings": [
+  {
+   "title": "The local runs called 'from time zero with the final code' started late, from states the earlier builds had saved.",
+   "detail": "The final code's three local runs (in A0547) start from snapshots in sequel-data/tmp/pk: f* 0.4 at t = 5.29, seed 1 at 5.93 and seed 2 at 6.43. Each snapshot was saved by an earlier build of the code during its run from t = 1. Seed 2's final run made only 9 handler calls, over 0.07 time units. It never passed the old loop times 6.3463 and 6.3257 with the final code. Yet item 4 says 'Locally, seed 2 from time zero does not loop: it completes t = 6.5. That is past its old loops at 6.3463 and 6.3257'. The headline says the same in other words, and so do the line state ('Locally from time zero, with the fixes that run found, seed 2 reaches t = 6.5 with no stop') and PROGRAM.md. Seed 1's final run covered only 5.93 to 5.954, and f* 0.4's only 5.29 to 5.303. The starting snapshots were in tmp/, were never recorded, and have now been deleted, so these three runs cannot be repeated.",
+  "action": "Correct the line state, PROGRAM.md and the E0181 outcome with a new record: the final code ran locally only from t = 1 to 4.9 (where nothing happens) and over short stretches from earlier builds' states. Treat the Hatteras runs as the first test of the final code from zero."
+  },
+  {
+   "title": "Seed 2 from time zero loops on Hatteras, and the job's stop rules cannot catch that loop.",
+   "detail": "In the mirror of job 166786 (as of 16:41), the stack event for spheres 54 and 60 at t = 6.231295 is followed by 177,475 'fallback collision' calls on that same pair. The times between them shrink to about 1.2e-14, so by t = 6.33086877976 the run is creeping. This used 183 of its 220 CPU seconds. Every call has its own time, so the registered stop (more than 300 handler calls at one instant) never fires. The 3600-CPU-second-per-step stop may also never fire, because the creep still advances. The job can spend its full 24-hour cap producing nothing. This is item 4's 'If seed 2 still loops, report it and say where', and the answer to it is: yes, at 6.2313, spheres 54-60. It is also the pair whose overlap the old booking grew to 9.5e-12 (E0165).",
+  "action": "Next run: cancel job 166786 with a reason (program cancel), take its sequence from the log, and say which path makes the 'fallback collision' repeat. Add a stop on a run of calls on one pair whose times keep shrinking, or on a fixed count of calls inside a tiny time window, so the cluster runs end when they loop."
+  },
+  {
+   "title": "Seed 1 from time zero stopped on Hatteras at 5.9043, after a wall loop; the run had the result but reported 'no results yet'.",
+   "detail": "Job 166783 ended at 16:38 after 168 CPU seconds, and its record (A0565) was committed at 16:42:03. The run's own records were committed at 16:42:27. From call 306 (t = 5.904301844772) there are 91 calls in a repeating sequence. Spheres 92 and 94 are built into a stack at the right wall (wall cut), sphere 93 is sometimes joined, and the stack breaks at a span end 1.6e-13 later. Then it starts again. The round-off overlap check then stopped the run on pair 92-94 at 1.7319e-14, against a threshold of 1.7317e-14, after a span end that broke the stack at the wall. This is the 'stack built and cut at its own first instant' kind of loop, now at the wall, and it falls well before 5.93, where the local final-code run started. It bears on item 8, since the wall start-gap rule was added for a sphere at the wall by round-off. The booking counters show the new paths ran: 1,402 bookings before contact and 163 by acceleration.",
+  "action": "Report this stop and loop as asked in items 7 and 8: the sequence, the code step that left 92-94 overlapped (the span end that broke at the wall), and whether the overlap grew over the 30 cycles."
+  },
+  {
+   "title": "Not yet asked: the overlap threshold is crossed by about one part in ten thousand.",
+   "detail": "At seed 1, the depth was 1.73195e-14 against a threshold of 1.73172e-14. The threshold is derived (T0069), and the agent was right not to loosen it. But a stop this close to the line means the derivation decides whether the run stops. The first local f* 0.4 stop (41-42, 2.1e-12, 250 times its threshold) is a different kind and is still not traced.",
+  "action": "When tracing the seed 1 stop, say whether the pair's overlap was growing cycle by cycle, which makes it a real failure, or sat at a fixed round-off value."
+  },
+  {
+   "title": "The decision record for the overlap threshold still states the rule that was replaced.",
+   "detail": "Decision D0147 says the threshold is 4 times machine precision times the box size, 5.3e-14. The summary says this was replaced by a threshold per gap before any result was used, and the term T0069 and the code use that one. No decision records the change.",
+  "action": "Append a decision that supersedes D0147 with the per-gap rule and its added speed-times-time, plate-phase and step terms."
+ },
+  {
+   "title": "Smaller record problems: an engine commit, two timestamps, a blocker and earlier items.",
+   "detail": "The Hatteras registration (E0182) names engine ba96391, but the jobs ran f9f31cf. The line note and update carry 'at' 16:48, five minutes after the run's last commit. The summary lists B0011 as open, but Chris resolved it at 14:33. My last review asked for the store-widening script, a corrective record for the f* 0.4 cost rate (E0137), and 30 unexamined dropped pulls at f* 0.4. These are still not done or mentioned. The pulls are partly overtaken: the cluster logs so far show 94 dropped pulling contacts, and none was followed by a sliding contact stopping within 1e-9.",
+  "action": "Fix these in the next run's records, or say why each is deferred."
+  }
+ ],
+ "checked": [
+  "Each of the ten Asked items is copied word for word into the answers, in order.",
+  "Every registration was committed before its data. The local runs (E0181) were registered at 16:11:41, before their first log at 16:21, and the cluster runs (E0182) at 16:33:38, before submission at 16:33:41.",
+  "All nine local logs in the E0181 evidence match their recorded sizes and checksums.",
+  "The saved-state stops (86-94 at 4.95e-14, 30-34 at 5.17e-14, 22-26 at 5.08e-14) and the local stops (wall 8.1e-7, wall 4.2e-15, pair 41-42 at 2.1e-12) are as stated in the evidence.",
+  "The new booking acted. The counters are zero up to t = 1 and nonzero later: on Hatteras there were 163 bookings by acceleration at seed 1 and 47 at f* 0.4.",
+  "The f* 0.4 run on Hatteras passed 5.3027, where the first local build stopped, and was at 5.309 with no stop when last mirrored.",
+  "Fix 2 was not built, and no tolerance was loosened. The one failing method test pins the old trajectory, as the summary says.",
+  "No claims were proposed or changed, and every experiment of the run belongs to L0009.",
+  "program check passes. The only approval in the last day is Chris's of 04:39. sequel-data is 1.6 GB of the 15 GB limit, free disk is 65 GB against the 40 GB floor, tmp/ is empty, active.jsonl is empty, and nothing was written outside the program folders except the harness's and uv's caches."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Book every touch at zero gap or just before it, never inside contact, in every search: pairs involving a stack sphere, rider pairs, the plate and the walls. A pair already at contact is judged by its normal velocity, and by its normal acceleration when the velocity is at round-off. Remove the 1e-13 contact band and reporting the touch at half the tolerance.",
+   "verdict": "answered",
+   "finding": "Built, and shown to act through nonzero booking counters on all three cluster runs. The departures, three bug fixes and the base engine's free-free and wall booking left unchanged, are stated and put to Chris."
+  },
+  {
+   "asked": "Remove every rule that measures a crossing from an already-negative start gap: the offsets at the walls, between spheres inside a stack, and at the plate.",
+   "verdict": "answered",
+   "finding": "Removed, with the replacement rule recorded (D0148). Seed 1's wall loop on Hatteras suggests the wall case is not yet settled (finding three)."
+  },
+  {
+   "asked": "Replace the 2e-8 stop with an overlap check at round-off. Derive the threshold from the precision of positions in the box, and say how. Any overlap beyond it stops the run with a report: which pair or which sphere and boundary, how deep, when, and what the code did just before (the last handler call and what it did to that pair).",
+   "verdict": "answered",
+   "finding": "Derived and explained, and reports are written. The decision record still holds the replaced rule (finding five). As the departure says, the report gives the last call's counters, not what it did to that pair."
+  },
+  {
+   "asked": "Do not build fix 2 (the handed-back rider starting to roll). If seed 2 still loops, report it and say where.",
+   "verdict": "not_answered",
+   "finding": "Fix 2 was not built, but the report is wrong. The final code never ran seed 2 past the old loop times locally: its run started at 6.43. On Hatteras, from zero, seed 2 loops from 6.2313 on spheres 54-60 (findings one and two)."
+  },
+  {
+   "asked": "The three saved states already hold overlaps from the old booking, so do not continue from them. Load each one only to show that the new check stops it at once and reports the overlapped pair.",
+   "verdict": "answered",
+   "finding": "Each is stopped at its next event time, and the pair and depth are reported. The evidence matches."
+  },
+  {
+   "asked": "Before using the cluster, run each of the three layers (seed 1, seed 2, f* 0.4) locally from time zero to t = 1 with the new code, with a CPU cap. Fix crashes and plain bugs found there before submitting. Report any overlap stop or loop found there as below, and do not add a tolerance to get past it.",
+   "verdict": "answered",
+   "finding": "Done to t = 1 as asked, and usefully run further. The account of the final code's runs beyond t = 1 overstates where they started (finding one)."
+  },
+  {
+   "asked": "Then run the three layers from time zero with the new code on Hatteras, with a CPU cap of 24 hours each and checkpoints so they can be continued. For each, say: how far it gets, and what stopped it; how often each new path ran; every stop on the overlap check, traced to the step of the code that made the overlap; any same-instant loop, with its sequence.",
+   "verdict": "partly",
+   "finding": "Submitted as asked. Before the run ended, seed 1 had already stopped (a wall loop, then the overlap check at 5.9043) and seed 2 was looping. The summary says 'no results yet'."
+  },
+  {
+   "asked": "If a stall that one of the removed rules was added for comes back, report it with its sequence; do not add a tolerance to get past it. The f* 0.4 overlap that grew over four span ends of one stack came from stack span ends, not from a search. If it recurs, trace it first.",
+   "verdict": "partly",
+   "finding": "The wall case found locally is reported and fixed without a tolerance, and the growing pair is identified from the overlap measurement (E0165). The seed 1 wall loop on Hatteras may be the wall rule's old stall coming back, and it is not reported."
+  },
+  {
+   "asked": "For every pulling contact dropped at a join in these runs, say whether a contact labelled sliding stops within 1e-9 of the join (the Nov 28 failure).",
+   "verdict": "partly",
+   "finding": "Local only, and 8 of the f* 0.4 drops were not logged. The cluster logs so far hold 94 drops, 6 at seed 1 and 88 at f* 0.4, with none followed by a sliding stop within 1e-9. This supports the 'no' once collected."
+  },
+  {
+   "asked": "Method tests must pass. Where a test relied on a removed tolerance, say which test and why, and do not loosen the check to make it pass.",
+   "verdict": "partly",
+   "finding": "134 of 135 pass. The failing test pins the old trajectory's first stack event, not a tolerance, as stated, and it was left unchanged with a question to Chris."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "strained",
+  "assessment": "The run started 9 seconds after its slot and ended after about 40 minutes. In that time it built the change, made three rounds of fixes and submitted the cluster jobs. That left no time to run the final code locally from the start, or to read the cluster logs that were already showing a stop and a loop. Sleep can't be checked because pmset doesn't exist on this Linux worker. The file times show no gap.",
+  "discrepancies": [
+   "'No results yet' for the Hatteras runs: seed 1 ended at 16:38 and was recorded at 16:42:03, before the run's last commits.",
+   "The line note and update are stamped 16:48, after the run's last commit at 16:43.",
+   "B0011 is listed as open, but it was resolved by Chris at 14:33."
+  ]
+ }
+}
