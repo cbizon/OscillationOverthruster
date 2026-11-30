@@ -1,6 +1,45 @@
 # L0009 Option four — progress
 
-## Current state (after the Nov 30 17:12Z run, summary sessions/2026-11-30-L0009-2.json)
+## Current state (after the Nov 30 19:02Z service run, summary sessions/2026-11-30-L0009-3.json)
+
+Started by the service: E0182 seed 2 (hatteras 166786, A0616) ended. E0182 now has its OUTCOME
+(supported by the registered test; stop kind as expected for 1 layer of 3). Engine unchanged (f9f31cf).
+method/rest tip c3bf1e3: run_on.py stop label fix (54993f1), diag/runlog_bursts.py, diag/fallback_probe.py
+and diag/plategap_probe.py (tip now the plategap commit).
+
+- f* 0.4 (answers the checker): sphere 20's 4.135e-9 plate gap opened ALL AT ONCE in velocity at
+  t 5.3320607055097, when sphere 8 hit 14 and the 7-sphere stack was rebuilt as 8: old stack had 20 at
+  gap 3.9e-15, rel. vz 1.1e-15; new stack's start state gives it vz +1.094e-5 above the plate while its
+  plate contact stays in the list ('slide'); integration holds acceleration, not velocity, so the gap
+  grows linearly (1.094e-5 x 3.78e-4 = 4.134e-9 at the break). The hand-back only exposed it.
+  evidence/E0182/trace/f4_plategap.json. Before that, gap at round-off whenever 20 has a plate contact.
+
+- Seed 2: STALL (not cpu cap; log label wrong, fixed) at t 6.3648483: step 6.36->6.37 used the 3600 s
+  step limit. Burst 2 = 1177468 fallback collisions of riders 54-60 from 6.3646456 (burst 1 407437,
+  ended by itself). Replay (evidence/E0182/trace/s2_fallback.json): build_stack raises "both spheres
+  riding: side-by-side stacks not built yet" every time; fallback collision restitution 0.9998, frees
+  both; each recaptured by the plate (1 plate event + 1 capture each); closing speed x0.726 per cycle
+  -> geometric collapse to round-off by call ~83-100, then ~1.1e-14 time per call.
+- Seed 1 wall cycle: 32 cycles (57 stack pieces), overlap +1.0e-15 per cycle (corrected from "57").
+- Ledger corrections made for the checker: E0181 correction in evidence/E0181-results.json (a second
+  outcome record is refused by program check; final code only ran short
+  continuations from older-build states), D0162 supersedes D0147 (per-gap threshold), E0182 outcome
+  says engine f9f31cf (registration says ba96391).
+- Still open from the checker (deferred): f* 0.4 41-42 overlap (E0181, old build) untraced; store-
+  widening script and E0137 cost-rate correction.
+
+## What's next
+
+1. Chris to answer (questions in sessions/2026-11-30-L0009-3.json): side-by-side riders (build a
+   two-rider stack vs keep fallback), wall-cut cycle, plate gap / hand-back at f* 0.4.
+   No engine change before that. No jobs running.
+2. Older: base-engine free-free/wall booking; the pinned-trajectory test (1 method test fails).
+
+## Jobs in flight
+
+- None (hatteras or local). No timers set.
+
+## Earlier: state after the Nov 30 17:12Z run, summary sessions/2026-11-30-L0009-2.json)
 
 Started by the service: E0182 jobs 166783 (seed 1, A0565) and 166788 (f* 0.4, A0575) ended.
 Engine unchanged (method/rest f9f31cf); diag probes added on method/rest at 58d5a22:

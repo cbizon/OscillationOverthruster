@@ -1,54 +1,226 @@
 {
-  "experiment_id": "E0182",
-  "line_id": "L0009",
-  "status": "partial: two of three layers ended (seed 1 at f* 0.3, seed 1 at f* 0.4); seed 2 at f* 0.3 still running on hatteras (job 166786)",
-  "collected_at": "2026-11-30T17:25:00Z",
-  "engine_commit": "f9f31cf8a7c86b24e3d31d3ecf57de6478c77642",
-  "layers": {
-    "seed1_fstar0.3": {
-      "job": "hatteras-166783", "artifact": "A0565", "rc": 0, "elapsed": "00:03:36",
-      "reached_t": 5.904301844777537, "cpu_s": 167.994, "handler_calls": 397,
-      "stopped_by": "overlap",
-      "report": {"kind": "pair", "who": [92, 94], "depth": 1.7319479184152442e-14, "threshold": 1.7317221329021648e-14,
-                 "found_by": "scan after handler", "last_call": "_on_span_end (stack 92-94 broken at the right wall)"},
-      "book_counts": {"before_contact": 1402, "at_contact_velocity": 0, "at_contact_acceleration": 163, "at_contact_opening_stepped": 11},
-      "stats": {"built": 141, "joined": 103, "broken": 140, "spans": 265, "fallback_collisions": 1, "span_at_contact_opening": 4, "wall_cuts": 67, "largest": 6},
-      "pull_lines": 6, "pull_lines_with_sliding_contact_stopping_within_1e9": 0,
-      "same_instant_loop": "none (max 10 handler calls at one instant, t 5.898466)",
-      "trace": {
-        "method": "local replay of the job's cur.pkl (t 5.90) with scripts/rest_plate/diag/span_trace.py (engine f9f31cf); reproduces the stop exactly (same pair, depth, time)",
-        "finding": "A creeping wall cycle, not a same-instant loop: sphere 92 sits 2.8e-15 from the right wall and touches 94; from t 5.904301844772229 the stack 92-94 (sometimes with 93) is built, its span is cut at the wall 1.63e-13 later, broken there (ordinary wall event), and rebuilt at once. 57 such spans over 5.3e-12 of time (90 handler calls, 31 CPU s). The 92-94 overlap at the span ends rises monotonically from -1.47e-14 to +1.73e-14, about 1.1e-15 per cycle, and crosses the threshold (1.73e-14) on the last one.",
-        "files": {"evidence/E0182/trace/s1_trace.json": "b8b6247f9adfb0c2c9cbcfd97452bc3879f7e5d0c67506b1e3872dc66846055a",
-                  "evidence/E0182/trace/s1_ovl.json": "e1e6ef48126bca275ce7cf951084fe59b0d249780464ebd643127007b6e1c36b"}
-      }
+ "experiment_id": "E0182",
+ "line_id": "L0009",
+ "status": "complete: all three layers ended",
+ "collected_at": "2026-11-30T19:25:00Z",
+ "engine_commit": "f9f31cf8a7c86b24e3d31d3ecf57de6478c77642",
+ "layers": {
+  "seed1_fstar0.3": {
+   "job": "hatteras-166783",
+   "artifact": "A0565",
+   "rc": 0,
+   "elapsed": "00:03:36",
+   "reached_t": 5.904301844777537,
+   "cpu_s": 167.994,
+   "handler_calls": 397,
+   "stopped_by": "overlap",
+   "report": {
+    "kind": "pair",
+    "who": [
+     92,
+     94
+    ],
+    "depth": 1.7319479184152442e-14,
+    "threshold": 1.7317221329021648e-14,
+    "found_by": "scan after handler",
+    "last_call": "_on_span_end (stack 92-94 broken at the right wall)"
+   },
+   "book_counts": {
+    "before_contact": 1402,
+    "at_contact_velocity": 0,
+    "at_contact_acceleration": 163,
+    "at_contact_opening_stepped": 11
+   },
+   "stats": {
+    "built": 141,
+    "joined": 103,
+    "broken": 140,
+    "spans": 265,
+    "fallback_collisions": 1,
+    "span_at_contact_opening": 4,
+    "wall_cuts": 67,
+    "largest": 6
+   },
+   "pull_lines": 6,
+   "pull_lines_with_sliding_contact_stopping_within_1e9": 0,
+   "same_instant_loop": "none (max 10 handler calls at one instant, t 5.898466)",
+   "trace": {
+    "method": "local replay of the job's cur.pkl (t 5.90) with scripts/rest_plate/diag/span_trace.py (engine f9f31cf); reproduces the stop exactly (same pair, depth, time)",
+    "finding": "A creeping wall cycle, not a same-instant loop: sphere 92 sits 2.8e-15 from the right wall and touches 94; from t 5.904301844772229 the stack 92-94 (sometimes with 93) is built, its span is cut at the wall 1.63e-13 later, broken there (ordinary wall event), and rebuilt at once. 57 such stack pieces, starting at 32 distinct instants (32 cycles; the 2- and 3-sphere stacks often start together), over 5.3e-12 of time (90 handler calls, 31 CPU s). The 92-94 overlap at the span ends rises nearly monotonically (one small dip at the start) from -1.47e-14 to +1.73e-14, about 1.0e-15 per cycle (32 cycles), and crosses the threshold (1.73e-14) on the last one.",
+    "files": {
+     "evidence/E0182/trace/s1_trace.json": "b8b6247f9adfb0c2c9cbcfd97452bc3879f7e5d0c67506b1e3872dc66846055a",
+     "evidence/E0182/trace/s1_ovl.json": "e1e6ef48126bca275ce7cf951084fe59b0d249780464ebd643127007b6e1c36b"
     },
-    "seed1_fstar0.4": {
-      "job": "hatteras-166788", "artifact": "A0575", "rc": 0,
-      "reached_t": 5.33243872337518, "cpu_s": 581.0, "handler_calls": 907,
-      "stopped_by": "overlap",
-      "report": {"kind": "pair", "who": [20, 29], "depth": 3.0972446829480305e-11, "threshold": 8.076428017909851e-15,
-                 "found_by": "scan after handler", "last_call": "_on_stack_hit 30-37 (sphere 37 broke the 8-sphere stack)"},
-      "book_counts": {"before_contact": 4390, "at_contact_velocity": 1, "at_contact_acceleration": 202, "at_contact_opening_stepped": 13},
-      "stats": {"built": 260, "joined": 224, "broken": 245, "spans": 613, "fallback_collisions": 79, "span_at_contact_opening": 78, "span_at_contact_closing": 94, "largest": 8},
-      "pull_lines": 112, "pull_lines_with_sliding_contact_stopping_within_1e9": 0,
-      "same_instant_loop": "none detected (max 67 handler calls at one instant, t 5.29945; detector at 300)",
-      "trace": {
-        "method": "local replay of cur.pkl (t 5.33) with span_trace.py, finish_probe.py and handback_probe.py (engine f9f31cf + diag 58d5a22); reproduces the stop exactly",
-        "finding": "The overlap is made by the hand-back at the stack break, not by booking or the stack integration. At the break instant the stack state has 20-29 apart (gap 2.79e-14; every inner contact of the stack has gap >= 3.6e-15). The break hands sphere 20 back as on the plate (it has a plate contact in the stack) although it is 4.135e-9 above the plate; _hand_back moves its centre down 4.135e-9 onto the plate, and 29, touching it from the side, is then 3.097e-11 inside it. 29 and 8 were moved by round-off only (3.2e-15, 7.1e-15).",
-        "files": {"evidence/E0182/trace/f4_trace.json": "ec7fd034e862f72a5a32dc72afc5182bfb863273b7cda555557709ed8e76a025",
-                  "evidence/E0182/trace/f4_finish.json": "2e71adff16cf5c4ff226eaa7d2ed6579fd35633e28c29a6f36461a66282aeb69",
-                  "evidence/E0182/trace/f4_handback.json": "a093b5fe352c11dcdc0e9a76672688599f1bbf2bf0700e96d8d7b43a0a00e534"}
-      }
-    },
-    "seed2_fstar0.3": {
-      "job": "hatteras-166786", "state_at_collection": "RUNNING (mirror log 2026-11-30T17:08Z)",
-      "reached_t": 6.364836957341751, "cpu_s_at_mirror": 1823.2, "handler_calls": 894703,
-      "finding": "Two bursts of repeated ordinary collisions of spheres 54 and 60 (both riding the plate side by side, so no stack is built and _on_stack_event falls back to the engine collision): 407437 calls from t 6.3305498 to 6.3310287 (about 403 CPU s) which ended and the run went on, then from t 6.3646456 a second burst, 487144 calls by the mirror time with t advancing about 1.1e-14 per call. Booked at contact by acceleration 1204098 times by t 6.34. Not a same-instant loop (time advances), so the 300-call detector does not fire; the job runs until the 24 h CPU cap unless the burst ends."
+    "cycle_count": {
+     "pieces": 57,
+     "distinct_build_instants": 32,
+     "counted_from": "evidence/E0182/trace/s1_trace.json spans with t0 >= 5.904301844772229, all ending at the wall",
+     "corrected_at": "2026-11-30 L0009-3 run, after the checker counted 32"
     }
+   }
   },
-  "judged_against_registration": {
-    "old_loops_recur": "no: seed 1 stopped at 5.9043 and f* 0.4 at 5.3324, before the old loop instants 5.9228 and 5.3708",
-    "crash_in_new_code": "no: both ended with rc 0 on an overlap stop with a report",
-    "first_stop_kind": "seed 1: overlap at a stack span end (as expected); f* 0.4: overlap made by the hand-back at a stack break (a stop kind the registration did not list)"
+  "seed1_fstar0.4": {
+   "job": "hatteras-166788",
+   "artifact": "A0575",
+   "rc": 0,
+   "reached_t": 5.33243872337518,
+   "cpu_s": 581.0,
+   "handler_calls": 907,
+   "stopped_by": "overlap",
+   "report": {
+    "kind": "pair",
+    "who": [
+     20,
+     29
+    ],
+    "depth": 3.0972446829480305e-11,
+    "threshold": 8.076428017909851e-15,
+    "found_by": "scan after handler",
+    "last_call": "_on_stack_hit 30-37 (sphere 37 broke the 8-sphere stack)"
+   },
+   "book_counts": {
+    "before_contact": 4390,
+    "at_contact_velocity": 1,
+    "at_contact_acceleration": 202,
+    "at_contact_opening_stepped": 13
+   },
+   "stats": {
+    "built": 260,
+    "joined": 224,
+    "broken": 245,
+    "spans": 613,
+    "fallback_collisions": 79,
+    "span_at_contact_opening": 78,
+    "span_at_contact_closing": 94,
+    "largest": 8
+   },
+   "pull_lines": 112,
+   "pull_lines_with_sliding_contact_stopping_within_1e9": 0,
+   "same_instant_loop": "none detected (max 67 handler calls at one instant, t 5.29945; detector at 300)",
+   "trace": {
+    "method": "local replay of cur.pkl (t 5.33) with span_trace.py, finish_probe.py and handback_probe.py (engine f9f31cf + diag 58d5a22); reproduces the stop exactly",
+    "finding": "The overlap is made by the hand-back at the stack break, from a plate gap the stack integration had opened (see plate_gap_trace). At the break instant the stack state has 20-29 apart (gap 2.79e-14; every inner contact of the stack has gap >= 3.6e-15). The break hands sphere 20 back as on the plate (it has a plate contact in the stack) although it is 4.135e-9 above the plate; _hand_back moves its centre down 4.135e-9 onto the plate, and 29, touching it from the side, is then 3.097e-11 inside it. 29 and 8 were moved by round-off only (3.2e-15, 7.1e-15).",
+    "files": {
+     "evidence/E0182/trace/f4_trace.json": "ec7fd034e862f72a5a32dc72afc5182bfb863273b7cda555557709ed8e76a025",
+     "evidence/E0182/trace/f4_finish.json": "2e71adff16cf5c4ff226eaa7d2ed6579fd35633e28c29a6f36461a66282aeb69",
+     "evidence/E0182/trace/f4_handback.json": "a093b5fe352c11dcdc0e9a76672688599f1bbf2bf0700e96d8d7b43a0a00e534"
+    },
+    "plate_gap_trace": {
+     "method": "local replay of cur.pkl (t 5.33) with scripts/rest_plate/diag/plategap_probe.py (engine f9f31cf unchanged), recording sphere 20 plate gap and its stack at every handler call and segment end; about 215 CPU s per replay",
+     "finding": "Sphere 20's plate gap stays at round-off (|gap| <= 2.1e-14, vertical velocity equal to the plate's to 1e-15) in every stack where it has a plate contact, from 5.33 until 5.3320607055097 (between 5.33068 and 5.33165 it is in stacks without a plate contact, 5e-7 to 8e-7 above the plate, landing at a plate cut). At that instant sphere 8 hits sphere 14 (_on_stack_hit 8-14) and the 7-sphere stack is rebuilt as an 8-sphere stack: the old stack's state at the finish has sphere 20 at gap 3.9e-15 and relative velocity 1.1e-15, but the new stack's start state gives it a vertical velocity 1.094e-5 above the plate's, while its plate contact stays in the stack's contact list (label 'slide') through all segments. The integration then keeps that separating velocity (it holds the contact's acceleration, not its velocity), so the gap opens linearly: 4.4e-10 after the first 4e-5 step, 1e-9 at 5.33216, 4.135e-9 at the break 5.3324387 (= 1.094e-5 x 3.78e-4), 6.1e-8 at the span's planned end. So the gap neither drifted from round-off nor came from a contact about to open or a join of an off-plate sphere: it opened all at once in velocity, at the start of the 8-sphere stack after the 8-14 hit (the join's velocity change is not projected onto the kept plate contact), and grew steadily in position.",
+     "answers_checker": "The 4.1e-9 gap opened all at once in velocity, at the rebuild of the 7-sphere stack into an 8-sphere stack after sphere 8 hit sphere 14 (t 5.3320607055097): the new stack start state gave sphere 20 a vertical velocity 1.094e-5 above the plate while its plate contact stayed in the contact list; the integration then carried it away linearly. So the f* 0.4 stop is an integration (stack start) problem first; the hand-back only turned the gap into an overlap.",
+     "files": {
+      "evidence/E0182/trace/f4_plategap.json": "ef397b0b0641923b628b7d6c5c55699344902e71e3780f36c484a1e9412a7540"
+     }
+    }
+   }
+  },
+  "seed2_fstar0.3": {
+   "job": "hatteras-166786",
+   "artifact": "A0616",
+   "rc": 0,
+   "elapsed": "01:09:34",
+   "cpu_hours_slurm": 1.159,
+   "reached_t": 6.364848283924215,
+   "last_step_completed_t": 6.36,
+   "cpu_s": 4078.16,
+   "handler_calls": 1585028,
+   "stopped_by": "stall: the step from t 6.36 to 6.37 took the whole 3600 CPU s step limit (started at CPU 478.166 s, stopped at 4078.161 s). The log's last line says 'cpu cap' (kind 'cap') because run_on.py chose the label by comparing CPU times to the limits, which missed by the timer's granularity; the 24 h cap was not reached. Label fixed on method/rest 54993f1 (the stop label now follows the limit that armed the timer; checked locally: step limit 0.5 s gives 'stall', CPU cap 3 s gives 'cpu cap').",
+   "book_counts_at_t_6.36": {
+    "before_contact": 426844,
+    "at_contact_velocity": 0,
+    "at_contact_acceleration": 1204113,
+    "at_contact_opening_stepped": 1
+   },
+   "stats_at_stop": {
+    "built": 48,
+    "joined": 24,
+    "broken": 48,
+    "spans": 82,
+    "fallback_collisions": 1584907,
+    "largest": 5,
+    "pull_dropped": 1
+   },
+   "pull_lines": 1,
+   "pull_lines_with_sliding_contact_stopping_within_1e9": 0,
+   "same_instant_loop": "none (max 6 handler calls at one instant, t 6.355200339082875; detector at 300)",
+   "overlap_stop": "none",
+   "bursts": [
+    {
+     "name": "_on_stack_event",
+     "i": 54,
+     "j": 60,
+     "calls": 407437,
+     "t_first": 6.330549775308332,
+     "t_last": 6.33102868448324,
+     "dt_per_call": 1.1754218451683316e-09,
+     "cpu_first": 44.467,
+     "cpu_last": 447.555,
+     "moved": {
+      "fallback_collisions": 407437
+     }
+    },
+    {
+     "name": "_on_stack_event",
+     "i": 54,
+     "j": 60,
+     "calls": 1177468,
+     "t_first": 6.364645595452009,
+     "t_last": 6.364848283924215,
+     "dt_per_call": 1.7213940790372e-10,
+     "cpu_first": 493.929,
+     "cpu_last": 4078.16,
+     "moved": {
+      "fallback_collisions": 1177468
+     }
+    }
+   ],
+   "burst2_first_call_times": [
+    6.364645595452009,
+    6.364694876670429,
+    6.364730659669353,
+    6.364756642548746,
+    6.3647755103442085,
+    6.364789211704599
+   ],
+   "burst2_first_intervals": [
+    4.9281218e-05,
+    3.5782999e-05,
+    2.5982879e-05,
+    1.8867796e-05,
+    1.370136e-05
+   ],
+   "burst2_interval_ratio": "0.726, 0.726, 0.726, 0.726 (each interval about 0.726 of the one before)",
+   "burst2_time_advance_per_call_at_end": "about 1.1e-14 (last 13 calls, 6.364848283924079 to 6.364848283924215)",
+   "finding": "Spheres 54 and 60 ride the plate side by side; their contact is not built into a stack (_on_stack_event raises ValueError for side-by-side riders) and falls back to an ordinary collision. Two bursts of such collisions: the first, 407437 calls from t 6.3305498 to 6.3310287 (about 403 CPU s), ended by itself; the second, 1177468 calls from t 6.3646456, is an inelastic collapse: the time between successive 54-60 collisions shrinks geometrically by a factor of about 0.726 per collision until it reaches round-off (about 1.1e-14 per call at t 6.3648483), so time stops advancing in practice and the step stalls. Not a same-instant loop (time advances every call), not an overlap (no overlap stop). 1584907 fallback collisions in all.",
+   "files": {
+    "evidence/E0182/trace/s2_bursts.json": "ec62f334ef7a0c177a3f913b63247a0db1596c1a98b7de176c49cbe5d4c7104c",
+    "log (in A0616, mirrored)": {
+     "path": "sequel-data/mirror/E0182/hatteras-166786/out/run/run_on.log",
+     "bytes": 282046388
+    }
+   },
+   "script": "scripts/rest_plate/diag/runlog_bursts.py on method/rest 54993f1",
+   "trace": {
+    "method": "local replay of the seed 2 job checkpoint (t 6.36, from A0616 via program fetch) with scripts/rest_plate/diag/fallback_probe.py (method/rest, engine f9f31cf unchanged), wrapping _on_stack_event and build_stack for pair 54-60 from t 6.3646; first 3000 calls of burst 2; 54 CPU s; probe on method/rest c3bf1e3 (diagnostic only)",
+    "finding": "The stack builder refuses the pair every time (both spheres riding: side-by-side stacks are not built), and the fallback ordinary collision is nearly elastic at these speeds (normal velocity reversed with restitution 0.9998 at the first call); it frees both riders. Between two calls each sphere has exactly one plate event and one capture back to riding (counters plate 2, capture 2, pair collision 1), and the capture changes their horizontal velocities so that they close again at 0.726 of the previous closing speed. So burst 2 is a geometric collapse driven by collide, free, recapture: closing speed -4.770e-05 at the first call, -1.009e-14 by call 100 (round-off; the tiny-collision counter fires from call 83), after which time advances about 1.1e-14 per call. Over the whole job the burst advanced time 2.0e-4 in 1177468 calls; the advance per call is not uniform (about 1.1e-14 at calls 1000-2999 of the replay and at the end of the job).",
+    "answers_checker": "The error is ValueError \"both spheres riding: side-by-side stacks not built yet\" (all 3000 calls). The normal velocity after each fallback collision is the reverse of the one before (restitution 0.9998); the closing speed shrinks by 0.726 per cycle through the recapture by the plate. So it is both: a refusal in the stack builder sends the pair to the fallback, and the fallback plus recapture is a geometric (Zeno-type) collapse.",
+    "files": {
+     "evidence/E0182/trace/s2_fallback.json": "7496c3ae150dcf1bf0b5ed840a140c0ce46abbeca74b43f11fd9a8d8c179f5f0"
+    }
+   }
   }
+ },
+ "judged_against_registration": {
+  "old_loops_recur": "no: seed 1 stopped at 5.9043 and f* 0.4 at 5.3324, before the old loop instants 5.9228 and 5.3708; seed 2 has no same-instant loop",
+  "crash_in_new_code": "no: all three ended with rc 0 (two overlap stops with reports, one step stall)",
+  "first_stop_kind": "seed 1: overlap at a stack span end (as expected); f* 0.4: overlap made by the hand-back at a stack break (not a listed kind); seed 2: step stall in an inelastic collapse of two side-by-side riders handled as ordinary collisions (not the listed rider-slip loop)",
+  "verdict": "supported by the registered falsification test (no crash in the new code, no recurrence of the old loops); the expected kind of first stop held for one layer of three",
+  "how_far": {
+   "seed1_fstar0.3": 5.904301844777537,
+   "seed1_fstar0.4": 5.33243872337518,
+   "seed2_fstar0.3": 6.364848283924215
+  },
+  "cpu_hours_total": 1.398
+ }
 }

@@ -830,6 +830,19 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, service run for the last of the three layers from time zero (ran Nov 30 19:02Z)
+
+Started by the service: seed 2's Hatteras job ended. Summary: `sessions/2026-11-30-L0009-3.json`.
+
+- Current state: the three-layer run from time zero (E0182) is complete. No layer crashed or looped,
+  and none finished a drive cycle. Seed 1 stops at t = 5.904 (a wall-cut cycle grows an overlap),
+  f* 0.4 at t = 5.332, and seed 2 stalls at t = 6.3648. At f* 0.4, a rebuilt 8-sphere stack set a
+  sphere it counts as resting on the plate moving upward at 1.1e-5, and a later hand-back pushed it
+  into its neighbour. At seed 2, two side-by-side plate riders are never joined into a stack, so
+  they collide ever faster.
+- Next: Chris to say how the moving-stack code should treat each of the three configurations; no
+  engine change and no jobs until then.
+
 ### L0009, service run for the first two finished jobs of the three layers from time zero (ran Nov 30 17:12Z)
 
 Started by the service: two Hatteras jobs ended. Summary: `sessions/2026-11-30-L0009-2.json`.
