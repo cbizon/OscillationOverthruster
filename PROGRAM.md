@@ -321,6 +321,16 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   Tables per setting: `lines/L0020/pinned/tuning-tables.md`.
 - The 1998 C code crashed in every seed at Gamma 3.5 depth 15 and Gamma 5,
   f\* 0.5, depth 5 (L0019's runs), so those conditions have no baseline.
+### L0013 (phase diagrams), no new instruction: pattern at every step of the three fast passes (ran Nov 30 04:35Z)
+
+- Current state: all three 3D fast passes (friction off, nudge, unmodified
+  engine with friction) kept height snapshots at every step, the nudge and
+  baseline passes included. One Hatteras job labels the pattern at every
+  step of all three (E0167, tools/l0013_phase_survey.py); the pinned diagram
+  `lines/L0013/pinned/phase-diagram.svg` is drawn from it by
+  tools/l0013_phase_diagram.py. Line purpose written (it had none).
+- Next: collect E0167, draw the diagram, judge nudge against baseline
+  labels; then amplitude against Gamma for the three models side by side.
 ### L0016 (baseline fast pass), Chris's instruction of Nov 29: the phase diagram (ran Nov 30 05:44Z)
 
 Started by Chris. Summary: `sessions/2026-11-30-L0016.json`.
@@ -1105,6 +1115,27 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   container), and a read-only Hatteras job (E0095, D0062) found no copy
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
+
+### Baselines collected, ride fails at two new seeds, Nov 30 14:00Z (L0019)
+
+Session summary: `sessions/2026-11-30-L0019.json`. No instruction; started
+by the service when the E0151 baseline jobs ended.
+
+- **No new baseline (E0151):** the unmodified engine hit its CPU cap
+  (Gamma 3.5 f\* 0.3 depth 10 seed 2, now continued without a cap) or sphere
+  overlaps (Gamma 5 f\* 0.5 depth 5, Gamma 3.5 f\* 0.5 depth 15); the 1998 C
+  code compiled but aborted in its own root search in all nine attempts. Its
+  Hatteras output differs from the Mac pilot's from the first records.
+- **Second seeds at Gamma 3.5 f\* 0.3 depth 10 (E0172):** ride 2.2 fails at
+  seeds 2 and 3 on horizontal kinetic energy (+4.2 and -10.7 sd); the
+  unmodified engine's seed 2 passes against the same baseline. Ride 2.2 now
+  passes at one seed of three there.
+- **Version 2's low-energy state (E0171, the checker's test):** ride 2.2
+  continued from it stays there for 200 cycles; the unmodified engine's
+  continuation is still running. Captures happen almost all in the first ten
+  cycles, so the open question is whether start-up captures select a
+  long-lived state of the layer.
+- D0126's id collided with L0017's; restated as D0137.
 
 ### First bulk check where the ride method acts, run 2 of Nov 29 (L0019)
 
