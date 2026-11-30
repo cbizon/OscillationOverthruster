@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0009 join loops</title>
+<style>
+  :root { --ink:#1c1f24; --mute:#667085; --line:#d5d9e0; --bg:#fafafa; --card:#fff;
+          --A:#2f6fd0; --B:#d9822b; --J:#7a4fc2; --R:#128a7e; --bad:#c62828; --roll:#2e7d32; --slide:#b26a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { padding:14px 20px 0; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .sub { color:var(--mute); font-size:13px; margin:0 0 10px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .tabs button { border:1px solid var(--line); background:var(--card); padding:8px 12px; border-radius:6px 6px 0 0; cursor:pointer; font:inherit; color:var(--mute); text-align:left; }
+  .tabs button.on { color:var(--ink); border-bottom-color:var(--card); font-weight:600; }
+  main { display:flex; gap:16px; padding:0 20px 20px; align-items:flex-start; flex-wrap:wrap; }
+  .scene { flex:1 1 560px; min-width:320px; background:var(--card); border:1px solid var(--line); border-radius:0 6px 6px 6px; padding:8px; }
+  .scene svg { width:100%; height:auto; display:block; }
+  .side { flex:1 1 380px; min-width:300px; max-width:560px; }
+  .steps { display:flex; flex-direction:column; gap:4px; margin:0 0 12px; padding:0; list-style:none; }
+  .steps button { width:100%; text-align:left; border:1px solid var(--line); background:var(--card); border-radius:6px; padding:6px 10px; cursor:pointer; font:inherit; color:var(--ink); }
+  .steps button.on { border-color:var(--ink); background:#eef2f8; font-weight:600; }
+  .steps .n { display:inline-block; width:1.5em; color:var(--mute); }
+  .nav { display:flex; gap:8px; margin-bottom:12px; }
+  .nav button { border:1px solid var(--line); background:var(--card); border-radius:6px; padding:6px 14px; cursor:pointer; font:inherit; }
+  .nav button.loop { border-color:var(--bad); color:var(--bad); }
+  .cap { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:12px 14px; }
+  .cap h2 { font-size:16px; margin:0 0 6px; }
+  .cap p { margin:0 0 8px; }
+  table { border-collapse:collapse; font-size:13px; margin:6px 0 10px; width:100%; }
+  th, td { border-bottom:1px solid var(--line); padding:3px 6px; text-align:left; white-space:nowrap; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.hot td { background:#fdecea; }
+  tr.warm td { background:#fff4dd; }
+  .legend { font-size:12.5px; color:var(--mute); margin-top:10px; }
+  .legend span.k { display:inline-block; margin-right:12px; white-space:nowrap; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:-1px; margin-right:4px; }
+  .note { font-size:12.5px; color:var(--mute); }
+  svg text { font-family:-apple-system, "Helvetica Neue", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The two join-loop failures (line L0009, Option four)</h1>
+  <p class="sub">Each picture is one instant. Nothing visibly moves between steps (all steps happen at the same simulated time, to within 1e-9), so the steps change what is marked, not where the spheres are. Click a step, or use the arrow keys.</p>
+  <div class="tabs" id="tabs"></div>
+</header>
+<main>
+  <div class="scene">
+    <div id="svgbox"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="side">
+    <ol class="steps" id="steps"></ol>
+    <div class="nav" id="nav"></div>
+    <div class="cap" id="cap"></div>
+    <div class="cap" style="margin-top:12px">
+      <h2>Spheres at this instant</h2>
+      <div id="sphtab"></div>
+      <p class="note" id="srcnote"></p>
+    </div>
+  </div>
+</main>
+<script>
+const DATA = /*DATA*/;
+
+const f3 = x => (x === 0 ? "0" : (Math.abs(x) < 1e-3 || Math.abs(x) >= 1e4) ? x.toExponential(1).replace("e", "e") : Number(x.toPrecision(3)).toString());
+const sgn = x => (x > 0 ? "+" : "") + f3(x);
+const nm = c => c.spheres[1] === "plate" ? c.spheres[0] + " on plate" : (String(c.spheres[1]).startsWith("Wall") ? c.spheres[0] + " on side wall" : c.spheres[0] + " on " + c.spheres[1]);
+
+function contactTable(d, opt) {
+  opt = opt || {};
+  let h = "<table><tr><th>contact</th><th class=num>slip speed</th><th>label</th>" + (opt.N ? "<th class=num>push N</th>" : "<th>why</th>") + "</tr>";
+  d.contacts.forEach((c, k) => {
+    const isNew = k === d.newK, cls = (opt.N && c.N < 0) ? "hot" : (opt.warm === k ? "warm" : "");
+    const why = c.held ? "carried over rolling" : (c.why.startsWith("slip test") ? "slip test: above 1e-9" : (c.why.startsWith("rolling") ? "slip below 1e-9" : "carried over sliding"));
+    h += `<tr class="${cls}"><td>${isNew ? "<b>new " + c.spheres[0] + "–" + c.spheres[1] + "</b>" : nm(c)}</td><td class=num>${f3(c.slip)}</td><td>${c.label === "roll" ? "rolling" : "sliding"}</td>` +
+         (opt.N ? `<td class=num>${sgn(c.N)}</td>` : `<td>${why}</td>`) + "</tr>";
+  });
+  return h + "</table>";
+}
+function altTable(d) {
+  let h = "<table><tr><th>labelling</th><th class=num>push at the new contact</th></tr>";
+  h += `<tr class=hot><td>as the code chose</td><td class=num>${sgn(d.push.chosen)}</td></tr>`;
+  h += `<tr><td>every contact rolling</td><td class=num>${sgn(d.push["all rolling"])}</td></tr>`;
+  Object.keys(d.push).filter(k => k.startsWith("contact")).forEach(k => {
+    const i = +k.split(" ")[1], c = d.contacts[i];
+    h += `<tr><td>only ${i === d.newK ? "the new contact" : nm(c)} switched to rolling (its slip: ${f3(c.slip)})</td><td class=num>${sgn(d.push[k])}</td></tr>`;
+  });
+  return h + "</table>";
+}
+function afterTable(d) {
+  let h = "<table><tr><th class=num>time after restart</th><th class=num>normal velocity</th><th class=num>normal accel.</th><th class=num>gap</th></tr>";
+  d.after.forEach(a => { h += `<tr><td class=num>${a.dt === 0 ? "0" : a.dt.toExponential(0)}</td><td class=num>${sgn(a.vn)}</td><td class=num>${sgn(a.acc_n)}</td><td class=num>${sgn(a.gap)}</td></tr>`; });
+  return h + "</table><p class=note>Positive velocity or acceleration opens the pair. Negative gap means overlap.</p>";
+}
+function kernelTable(d) {
+  let h = "<table><tr><th class=num>time after restart</th><th class=num>gap measure hv</th><th class=num>its rate of change</th></tr>";
+  ["tau=0", "tau=1e-14", "tau=1e-12"].forEach(k => { const v = d.kernel[k]; h += `<tr><td class=num>${k.slice(4)}</td><td class=num>${sgn(v.hv)}</td><td class=num>${sgn(v.dd)}</td></tr>`; });
+  return h + "</table><p class=note>hv is the squared centre distance minus the squared contact distance. The search counts a touch when hv is at or below −0.5e-13 and its rate of change is negative.</p>";
+}
+
+const SCENES = [
+ { key: "seed 1 at 5.92284941094384", tab: "Failure 1: a round-off approach counted as a touch",
+   title: "Seed 1, frequency 0.3, t = 5.92284941094384",
+   blurb: "The f* 0.4 loop at t = 5.3708 is the same failure with other spheres and numbers.",
+   newK: 6, pair: [93, 94], gA: [84, 93], gB: [92, 94, 86], labA: "stack (84, 93)", labB: "stack (92, 94, 86)",
+   steps: [
+    { t: "Just before the touch", groups: "AB", contacts: "old",
+      cap: d => `<p>Two <b>stacks</b> sit on the rising plate. A stack is a group of touching spheres that the code moves together as one system; each contact in it is labelled <b>rolling</b> (no slip) or <b>sliding</b> (friction at 0.5 times the push).</p>
+        <p>Blue: 93 rolls on the plate and 84 slides on 93. Orange: 92 is wedged in the corner of the plate and the right wall, 94 slides on 92, and 86 slides on 94.</p>
+        <p>Arrows show each sphere's velocity <i>relative to the plate</i> (the plate is moving up at ${f3(d.plate_vz)}). Curved arrows show spin. 93 and 94 are closing at ${f3(d.touch.approach_before_projection)}.</p>` },
+    { t: "The touch: 93 meets 94", groups: "AB", contacts: "old", hi: true,
+      cap: d => `<p>Sphere 93 touches sphere 94. The pair search books a touch where the pair is already overlapped by a round-off amount: gap ${f3(d.touch.gap)}.</p>
+        <p>Approach speed ${f3(d.touch.approach_before_projection)}. That is below the rest speed (0.01), so the code does not bounce them. It joins the two stacks into one.</p>` },
+    { t: "Join into one stack, label the contacts", groups: "J", contacts: "all", slips: true, hi: true,
+      cap: d => `<p>One stack of 5 spheres with 7 contacts. The <b>touch projection</b> (normal impulses at every contact that remove any approach) leaves the pair approaching at ${f3(d.touch.approach_after_projection)}: round-off.</p>
+        <p>Each contact gets a label. Old contacts keep the label they had. The new 93–94 contact goes through the slip test: its surfaces slide past each other at ${f3(d.contacts[d.newK].slip)}, far above the 1e-9 rolling threshold, so it is <b>sliding</b>. That is a real slip.</p>` + contactTable(d) },
+    { t: "Solve the pushes: the new contact pulls", groups: "J", contacts: "all", forces: true, hi: true,
+      cap: d => `<p>With those labels the code solves for the push at every contact (green arrows, length in proportion). The new contact comes out at <b>${f3(d.push.chosen)}</b>: negative, so it would have to <i>pull</i> the spheres together. Contacts can't pull. (The red arrow is drawn larger than scale so it can be seen.)</p>` + contactTable(d, { N: true }) +
+        `<p>Would other labels make it push?</p>` + altTable(d) +
+        `<p>Only by calling a contact rolling when it measurably slides (0.008 or 0.04). So the pull is real: these two spheres should come apart.</p>` },
+    { t: "Drop the contact, restart the two stacks", groups: "AB", contacts: "old", dropped: true, accel: "open", hi: true,
+      cap: d => `<p>The code drops the pulling contact and restarts the parts as the two original stacks. Their own motion opens the pair (red arrows: relative normal acceleration ${sgn(d.after[0].acc_n)}).</p>` + afterTable(d) +
+        `<p>The velocity turns from closing (${f3(d.after[0].vn)}, round-off) to opening within 1e-14. But the pair starts overlapped by 4.7e-14 and the gap only comes back above zero after about 1e-6. No contact changes label in that time.</p>` },
+    { t: "The search books the touch again", groups: "AB", contacts: "old", dropped: true, hi: true, loop: 1,
+      cap: d => `<p>At the restart instant the pair search looks at 93–94 and sees:</p>` + kernelTable(d) +
+        `<p>Both conditions hold at time zero: the pair is below the level, and it is closing, at ${f3(d.kernel["tau=0"].dd)}. That closing rate is the round-off left by the touch projection. So the search reports a touch with zero delay, and the code is back at step 2 at the same simulated time.</p>
+        <p>On the cluster this repeated 308 times before the loop detector stopped the run. 1e-14 later the rate is already positive.</p>` },
+    { t: "What should happen", groups: "AB", contacts: "old", dropped: true, accel: "open",
+      cap: d => `<p><b>The two separate.</b> The new contact slides on a real slip and would have to pull, and the pair's own motion opens it.</p>
+        <p>Proposed fix 1 changes step 6: after a pulling contact is dropped, the pair's next touch is measured from its gap at the restart, as is already done for pairs inside a stack and at the plate. It then touches again only if the gap really closes further, or the approach is faster than round-off.</p>
+        <p class=note>The checker's caveat: the fix must hold off the re-touch for the whole time the pair is still overlapped, about 1e-6, not 1e-14.</p>` }
+   ] },
+ { key: "seed 2 at 6.588484909318842", tab: "Failure 2: a dying slip, and a plate rider that disagrees with the stack",
+   title: "Seed 2, frequency 0.3, t = 6.588484909318842",
+   blurb: "This is the failure first traced on Nov 28, plus one new ingredient (step 6).",
+   newK: 3, pair: [25, 27], gA: [22, 27, 26], gB: [25], labA: "stack (22, 27, 26)", labB: "25, riding the plate",
+   steps: [
+    { t: "Just before the touch", groups: "AB", contacts: "old",
+      cap: d => `<p>Blue: a <b>stack</b> (a group of touching spheres moved together as one system) of three. 22 rolls on the plate, 26 rolls on 22, and 27 is labelled <b>sliding</b> on 22, with a slip speed of only ${f3(d.contacts[1].slip)}.</p>
+        <p>Teal: sphere 25 rides the plate alone, rolling. A lone sphere on the plate is not a stack: it is a <b>plate rider</b>, moved by a closed-form formula.</p>
+        <p>Arrows show velocity <i>relative to the plate</i> (the plate is moving up at ${f3(d.plate_vz)}). Curved arrows show spin. Everything here drifts right at about 0.04 while rolling.</p>` },
+    { t: "The touch: 25 meets 27", groups: "AB", contacts: "old", hi: true,
+      cap: d => `<p>Sphere 25 touches sphere 27 of the stack. Gap ${f3(d.touch.gap)} (overlapped at the search's round-off level).</p>
+        <p>Approach speed ${f3(d.touch.approach_before_projection)}: the saved state is already one of the loop's repeats, so the approach is at round-off level. It is below the rest speed (0.01), so the code joins 25 to the stack.</p>` },
+    { t: "Join into one stack, label the contacts", groups: "J", contacts: "all", slips: true, hi: true, warm: 1,
+      cap: d => `<p>One stack of 4 spheres with 5 contacts. After the <b>touch projection</b> (normal impulses that remove any approach) the pair is separating at ${f3(-d.touch.approach_after_projection)}: round-off.</p>
+        <p>The new 25–27 contact slides at ${f3(d.contacts[d.newK].slip)}, so the slip test labels it sliding. That is right.</p>
+        <p>The one to watch is <b>27 on 22</b>: it keeps its old label, sliding, on a slip of ${f3(d.contacts[1].slip)}. That is 4 times the 1e-9 rolling threshold, so neither the threshold nor the 1e-10 slip floor makes it roll. It is a real slip, but one that is about to die.</p>` + contactTable(d, { warm: 1 }) },
+    { t: "Solve the pushes: the new contact pulls", groups: "J", contacts: "all", forces: true, hi: true, warm: 1,
+      cap: d => `<p>With those labels the new contact's push is <b>${f3(d.push.chosen)}</b>: it would have to pull. (The red arrow is drawn larger than scale.)</p>` + contactTable(d, { N: true, warm: 1 }) + altTable(d) +
+        `<p>Switching 27 on 22 alone to rolling turns the new contact's push to ${sgn(d.push["contact 1 rolling"])}. So the pull comes entirely from treating a 4e-9 slip as full sliding friction.</p>` },
+    { t: "Drop the contact; the pair opens, then closes 1.09e-9 later", groups: "AB", contacts: "old", dropped: true, accel: "open", hi: true, warm: 1,
+      cap: d => `<p>The pulling contact is dropped. Following the parts forward with the stack's equations:</p>` + afterTable(d) +
+        `<p>The pair opens at ${sgn(d.after[0].acc_n)} for 1.09e-9. Then 27 on 22 stops slipping and becomes rolling (at t = 6.588484910409646), and the pair's acceleration turns to ${sgn(d.after[4].acc_n)}: it closes. 25 and 27 really do come back together, a billionth of a time unit later.</p>` },
+    { t: "What the code does instead: the rider slides at once", groups: "AB", contacts: "old", dropped: true, accel: "close", hi: true, loop: 1, warm: 4,
+      cap: d => `<p>The code does not follow 25 with the stack's equations. Alone on the plate, 25 is handed back as a plate rider. Inside the stack its plate slip of ${f3(d.contacts[4].slip)} counted as rolling. The rider's formula has no such floor: any slip above zero is sliding with full friction until it reaches zero.</p>
+        <p>So in the event queue's own view the pair is closing from the restart instant:</p>` + kernelTable(d) +
+        `<p>The search reports the touch with zero delay, instead of 1.09e-9 later, and the code is back at step 2. Sometimes the search first advances by its minimum step of 1e-14, so this loop creeps forward by about 1e-14 every few calls.</p>
+        <p class=note>The checker's caveat: the rider's sliding is read from the code and fits the numbers, but the rider's starting slip and roll time were not recorded.</p>` },
+    { t: "What should happen", groups: "J", contacts: "all", hi: true,
+      cap: d => `<p><b>The two stay in contact and press.</b> The 4e-9 slip of 27 on 22 dies within 1.1e-9. With that contact rolling, the new contact pushes (${sgn(d.push["contact 1 rolling"])}).</p>
+        <p>Proposed fix 2 changes step 6: a sphere handed back to the plate with slip at or below the 1e-10 slip floor starts its ride rolling, as the stack treated it. With fix 1 as well, the pair re-touches 1.09e-9 later, when 27 on 22 rolls, and the join there holds.</p>` }
+   ] }
+];
+
+let si = 0, st = 0;
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+
+function draw() {
+  const sc = SCENES[si], d = Object.assign({ newK: sc.newK }, DATA[sc.key]), step = sc.steps[st];
+  const byId = {}; d.spheres.forEach(s => byId[s.id] = s);
+  const xs = d.spheres.map(s => s.x), zs = d.spheres.map(s => s.z);
+  let x0 = Math.min(...xs) - 1.15, x1 = Math.max(...xs) + 1.15, z0 = d.plate_z - 0.38, z1 = Math.max(...zs) + 1.1;
+  if (x1 > d.L - 0.6) x1 = d.L + 0.35;
+  const S = 190, W = (x1 - x0) * S, H = (z1 - z0) * S;
+  const X = x => (x - x0) * S, Y = z => (z1 - z) * S;
+  const box = document.getElementById("svgbox"); box.innerHTML = "";
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+  const defs = el("defs", {}, svg);
+  [["v", "#1c1f24"], ["w", "#7a1fa2"], ["f", "#2e7d32"], ["bad", "#c62828"]].forEach(([id, c]) => {
+    const m = el("marker", { id: "ah-" + id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: c }, m);
+  });
+  // plate and wall
+  el("rect", { x: 0, y: Y(d.plate_z), width: W, height: H - Y(d.plate_z), fill: "#e3e6eb" }, svg);
+  el("line", { x1: 0, y1: Y(d.plate_z), x2: W, y2: Y(d.plate_z), stroke: "#1c1f24", "stroke-width": 2.5 }, svg);
+  el("text", { x: 8, y: Y(d.plate_z) + 22, "font-size": 14, fill: "#667085" }, svg, `plate, moving up at ${f3(d.plate_vz)}`);
+  if (x1 > d.L) {
+    el("rect", { x: X(d.L), y: 0, width: W - X(d.L), height: H, fill: "#e3e6eb" }, svg);
+    el("line", { x1: X(d.L), y1: 0, x2: X(d.L), y2: Y(d.plate_z), stroke: "#1c1f24", "stroke-width": 2.5 }, svg);
+    el("text", { x: X(d.L) - 8, y: 18, "font-size": 14, fill: "#667085", "text-anchor": "end" }, svg, "side wall");
+  }
+  // context spheres
+  d.context.forEach(c => {
+    el("circle", { cx: X(c.x), cy: Y(c.z), r: c.r * S, fill: "#f2f3f5", stroke: "#c3c8d0", "stroke-dasharray": "4 4" }, svg);
+    el("text", { x: X(c.x), y: Y(c.z) + 5, "font-size": 13, fill: "#a0a6b0", "text-anchor": "middle" }, svg, c.id);
+  });
+  // focus spheres
+  const col = id => step.groups === "J" ? "#7a4fc2" : (sc.gA.includes(id) ? "#2f6fd0" : (si === 1 ? "#128a7e" : "#d9822b"));
+  d.spheres.forEach(s => {
+    const hot = step.hi && sc.pair.includes(s.id);
+    el("circle", { cx: X(s.x), cy: Y(s.z), r: s.r * S, fill: col(s.id), "fill-opacity": 0.13, stroke: col(s.id), "stroke-width": hot ? 4.5 : 2.2 }, svg);
+  });
+  // spins
+  const dim = step.forces ? 0.25 : 1;
+  const wmax = Math.max(...d.spheres.map(s => Math.abs(s.wy)));
+  d.spheres.forEach(s => {
+    const cx = X(s.x), cy = Y(s.z), R = 0.33 * S;
+    if (Math.abs(s.wy) > 1e-9) {
+      const sweep = (40 + 230 * Math.abs(s.wy) / wmax) * Math.PI / 180, cw = s.wy > 0;
+      const a0 = -Math.PI / 2, a1 = a0 + (cw ? sweep : -sweep);
+      el("path", { d: `M${cx + R * Math.cos(a0)},${cy + R * Math.sin(a0)} A${R},${R} 0 ${sweep > Math.PI ? 1 : 0} ${cw ? 1 : 0} ${cx + R * Math.cos(a1)},${cy + R * Math.sin(a1)}`,
+        fill: "none", stroke: "#7a1fa2", opacity: dim, "stroke-width": 2.2, "marker-end": "url(#ah-w)" }, svg);
+    }
+    el("text", { x: cx, y: cy + 42, "font-size": 12.5, opacity: dim, fill: "#7a1fa2", "text-anchor": "middle" }, svg, "spin " + (Math.abs(s.wy) > 1e-9 ? sgn(s.wy) : "0"));
+    el("text", { x: cx, y: cy + 26, "font-size": 17, "font-weight": 700, fill: "#1c1f24", "text-anchor": "middle" }, svg, s.id);
+  });
+  // velocity arrows (relative to the plate)
+  const vr = s => [s.vx, s.vz - d.plate_vz], vmax = Math.max(...d.spheres.map(s => Math.hypot(...vr(s)))), kv = 0.85 / vmax;
+  d.spheres.forEach(s => {
+    const [vx, vz] = vr(s), cx = X(s.x), cy = Y(s.z);
+    el("circle", { cx, cy, r: 3.5, fill: "#1c1f24" }, svg);
+    if (Math.hypot(vx, vz) > 1e-6) el("line", { x1: cx, y1: cy, x2: X(s.x + vx * kv), y2: Y(s.z + vz * kv), stroke: "#1c1f24", opacity: dim, "stroke-width": 2.6, "marker-end": "url(#ah-v)" }, svg);
+  });
+  // contacts
+  const geom = c => {
+    const a = byId[c.spheres[0]], b = c.spheres[1];
+    if (b === "plate") return { p: [a.x, a.z - a.r], n: [0, 1] };
+    if (String(b).startsWith("Wall")) return { p: [a.x + a.r, a.z], n: [-1, 0] };
+    const o = byId[b], dx = a.x - o.x, dz = a.z - o.z, L = Math.hypot(dx, dz);
+    return { p: [o.x + dx / L * o.r, o.z + dz / L * o.r], n: [dx / L, dz / L] };
+  };
+  d.contacts.forEach((c, k) => {
+    const isNew = k === d.newK;
+    if (isNew && step.contacts !== "all" && !step.dropped) return;
+    const g = geom(c), px = X(g.p[0]), py = Y(g.p[1]);
+    if (isNew && step.dropped) {
+      el("line", { x1: px - 9, y1: py - 9, x2: px + 9, y2: py + 9, stroke: "#c62828", "stroke-width": 3 }, svg);
+      el("line", { x1: px - 9, y1: py + 9, x2: px + 9, y2: py - 9, stroke: "#c62828", "stroke-width": 3 }, svg);
+      return;
+    }
+    if (step.warm === k) el("circle", { cx: px, cy: py, r: 15, fill: "none", stroke: "#b26a00", "stroke-width": 2, "stroke-dasharray": "3 3" }, svg);
+    if (c.label === "roll") el("circle", { cx: px, cy: py, r: 6.5, fill: "#2e7d32", stroke: "#fff", "stroke-width": 1.5 }, svg);
+    else el("rect", { x: px - 6, y: py - 6, width: 12, height: 12, fill: "#fff", stroke: isNew ? "#c62828" : "#b26a00", "stroke-width": 2.6, transform: `rotate(45 ${px} ${py})` }, svg);
+    if (step.forces) {
+      const bad = c.N < 0, len = bad ? 0.42 : c.N * 0.11, dir = bad ? -1 : 1;
+      const from = bad ? [g.p[0] + g.n[0] * 0.5, g.p[1] + g.n[1] * 0.5] : g.p;
+      el("line", { x1: X(from[0]), y1: Y(from[1]), x2: X(from[0] + dir * g.n[0] * len), y2: Y(from[1] + dir * g.n[1] * len), stroke: bad ? "#c62828" : "#2e7d32", "stroke-width": bad ? 4 : 3.2, "stroke-opacity": 0.85, "marker-end": `url(#ah-${bad ? "bad" : "f"})` }, svg);
+      const tx = X(g.p[0] + g.n[0] * 0.2) + 14, ty = Y(g.p[1] + g.n[1] * 0.2) - 6;
+      el("text", { x: tx, y: ty, "font-size": 13.5, "font-weight": 600, fill: bad ? "#c62828" : "#2e7d32", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, svg, "N " + sgn(c.N));
+    } else if (step.slips) {
+      el("text", { x: px + 12, y: py - 9, "font-size": 13, fill: c.label === "roll" ? "#2e7d32" : (isNew ? "#c62828" : "#b26a00"), stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, svg, "slip " + f3(c.slip));
+    }
+  });
+  // pair acceleration arrows
+  if (step.accel) {
+    const a = byId[sc.pair[0]], b = byId[sc.pair[1]], dx = a.x - b.x, dz = a.z - b.z, L = Math.hypot(dx, dz), n = [dx / L, dz / L];
+    const dir = step.accel === "open" ? 1 : -1, len = 0.42;
+    [[a, 1], [b, -1]].forEach(([s, side]) => {
+      const base = [s.x - side * n[0] * (dir > 0 ? 0.0 : -0.42) * 0 + side * n[0] * (dir > 0 ? 0.08 : 0.5), s.z + side * n[1] * (dir > 0 ? 0.08 : 0.5)];
+      el("line", { x1: X(base[0]), y1: Y(base[1]) - 16, x2: X(base[0] + side * dir * n[0] * len), y2: Y(base[1] + side * dir * n[1] * len) - 16, stroke: "#c62828", "stroke-width": 3.2, "stroke-dasharray": "7 4", "marker-end": "url(#ah-bad)" }, svg);
+    });
+    const mid = [(a.x + b.x) / 2, (a.z + b.z) / 2];
+    el("text", { x: X(mid[0]), y: Y(mid[1]) - 44, "font-size": 14, "font-weight": 600, fill: "#c62828", "text-anchor": "middle", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, svg, step.accel === "open" ? "pair accelerating apart" : "pair accelerating together");
+  }
+  // group labels
+  const grp = step.groups === "J" ? [["#7a4fc2", "one joined stack"]] : [["#2f6fd0", sc.labA], [si === 1 ? "#128a7e" : "#d9822b", sc.labB]];
+  document.getElementById("legend").innerHTML =
+    grp.map(([c, t]) => `<span class=k><span class=dot style="background:${c}"></span>${t}</span>`).join("") +
+    `<span class=k><span class=dot style="background:#2e7d32"></span>rolling contact</span>` +
+    `<span class=k><span class=dot style="background:#fff;border:2px solid #b26a00;border-radius:0;transform:rotate(45deg)"></span>sliding contact</span>` +
+    `<span class=k>→ velocity relative to the plate (longest arrow = ${f3(vmax)})</span>` +
+    `<span class=k style="color:#7a1fa2">↻ spin (clockwise positive; longest arc = ${f3(wmax)})</span>` +
+    `<span class=k>dashed grey: other spheres nearby, for context</span>`;
+
+  // side panel
+  document.getElementById("tabs").innerHTML = "";
+  SCENES.forEach((s, i) => { const b = document.createElement("button"); b.textContent = s.tab; b.className = i === si ? "on" : ""; b.onclick = () => { si = i; st = 0; draw(); }; document.getElementById("tabs").appendChild(b); });
+  const ol = document.getElementById("steps"); ol.innerHTML = "";
+  sc.steps.forEach((s, i) => { const li = document.createElement("li"), b = document.createElement("button"); b.innerHTML = `<span class=n>${i + 1}</span>${s.t}`; b.className = i === st ? "on" : ""; b.onclick = () => { st = i; draw(); }; li.appendChild(b); ol.appendChild(li); });
+  const nav = document.getElementById("nav"); nav.innerHTML = "";
+  const mk = (t, fn, cls) => { const b = document.createElement("button"); b.textContent = t; if (cls) b.className = cls; b.onclick = fn; nav.appendChild(b); };
+  mk("← Back", () => { if (st > 0) { st--; draw(); } });
+  mk("Next →", () => { if (st < sc.steps.length - 1) { st++; draw(); } });
+  if (step.loop != null) mk("↺ The loop: back to the touch", () => { st = step.loop; draw(); }, "loop");
+  document.getElementById("cap").innerHTML = `<h2>${st + 1}. ${step.t}</h2><p class=note>${sc.title}. ${sc.blurb}</p>` + step.cap(d);
+  let h = "<table><tr><th>sphere</th><th class=num>radius</th><th class=num>velocity rel. plate (x, z)</th><th class=num>spin</th></tr>";
+  d.spheres.forEach(s => { h += `<tr><td>${s.id}</td><td class=num>${s.r.toFixed(4)}</td><td class=num>${sgn(s.vx)}, ${sgn(Math.abs(s.vz - d.plate_vz) < 1e-9 ? 0 : s.vz - d.plate_vz)}</td><td class=num>${Math.abs(s.wy) > 1e-9 ? sgn(s.wy) : "0"}</td></tr>`; });
+  document.getElementById("sphtab").innerHTML = h + "</table>";
+  document.getElementById("srcnote").textContent = "Positions, velocities and spins are read from the state saved on Hatteras just before the loop (" + (si === 0 ? "A0246" : "A0248") + "), at the touch instant" + (si === 0 ? "; spins are interpolated over 5% of one integration step" : "") + ". Slips, pushes and the follow-forward numbers are from evidence/E0143-results.json. The arrows are the arriving state in every step: the touch projection changes velocities by at most 1e-3, too little to see.";
+}
+document.addEventListener("keydown", e => {
+  const n = SCENES[si].steps.length;
+  if (e.key === "ArrowRight" && st < n - 1) { st++; draw(); }
+  if (e.key === "ArrowLeft" && st > 0) { st--; draw(); }
+});
+draw();
+</script>
+</body>
+</html>
