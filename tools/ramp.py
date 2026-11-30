@@ -66,6 +66,9 @@ ap.add_argument("--max-cpu-hours-total", type=float, default=None,
 ap.add_argument("--keep-checkpoints-every", type=float, default=None,
                 help="delete a completed step's checkpoint once the next step has completed, unless its "
                      "Gamma is a multiple of this or it is step 0 (a 3D checkpoint is 7 MB)")
+ap.add_argument("--checkpoint-every", type=int, default=None,
+                help="cycles between checkpoints inside a step (default: --hold, i.e. only at the step's end); "
+                     "1 makes a killed job lose at most the cycle in progress (Nov 30, uncapped loops)")
 ap.add_argument("--wrapper", default="lc_counters.py",
                 help="lc_counters.py, or field_recorder.py to also record the height field")
 a = ap.parse_args()
@@ -101,7 +104,8 @@ def referee(k, cycles, resume):
     cmd = [sys.executable, str(TOOLS / a.wrapper), "--engine", str(engine),
            "--outdir", str(step_dir(k)), "--dim", str(a.dim), "--gamma", str(gammas[k]),
            "--fstar", str(a.fstar), "--N", str(a.N), "--L", str(a.L), "--seed", str(a.seed),
-           "--cycles", str(cycles), "--checkpoint-every", str(cycles),
+           "--cycles", str(cycles),
+           "--checkpoint-every", str(min(cycles, a.checkpoint_every) if a.checkpoint_every else cycles),
            "--max-cpu-hours", str(step_cap(k))]
     if a.depth is not None:
         cmd += ["--depth", str(a.depth)]
