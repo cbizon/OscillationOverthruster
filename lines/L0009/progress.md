@@ -1,5 +1,47 @@
 # L0009 Option four — progress
 
+## Current state (after the Nov 30 04:33Z run, summary sessions/2026-11-29-L0009-6.json)
+
+**Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`.** Engine
+physics unchanged for every existing run; new this run:
+- `granular/edmd.py`: E0166 trial "zero-gap booking" (T0064, D0129) in `first_contact_any`, OFF unless
+  the parameter vector is extended past NP_FLOAT=18 and `P[P_BOOK0=18] > 0`; P[19..22] count paths
+  (booked before contact / overlapped closing by velocity / by acceleration / stepped past opening).
+- `diag/join_collide.py snap.pkl out.json cap [skip]` (E0164): pair as an ordinary collision
+  (collide_pp + each part's touch projection, repeated until no approach) and code state, to 1e-5.
+- `diag/overlap_watch.py <run_on args>` (E0165): run_on.py with class hooks; writes out/overlap.json.
+- `diag/book0_probe.py snap.pkl out.json cap flag max_calls [loop_n]` (E0166): trial on/off from a
+  pickle; stops cleanly at the CPU cap (SIGXCPU caught).
+- Method tests 57 pass (130 s, machine loaded); referee tests 74 pass.
+- RUN PYTHON WITH `/Users/bizon/Projects/experiments/sequel.L0009/.venv/bin/python`; ALWAYS a CPU cap.
+- `program` commands (fetch, record) EMPTY tmp/fetch: copy a fetched pickle to tmp/pk/ before
+  starting background jobs on it (lost one f* 0.4 run to this).
+- Do not run `program jobs` while other lines' jobs are ending if avoidable (blocker B0010).
+
+Results this run (Chris's Nov 29 23:09 instruction, six items):
+1. E0164: at seed 1 / f* 0.4 the pull is right; without the join the pair separates, stays
+   apart to 1e-5 (seed 1 needs 26 rounds of collision + stack correction to settle).
+2. Touches booked at hv in (-1e-13, -0.5e-13], in practice near -1e-13 (steps land at the full floor).
+3. E0165 on Hatteras, NOT YET COLLECTED: jobs 166498 (seed 1), 166501 (f* 0.4), 166503 (seed 2):
+   part seg (last saved state to the loop, cap 1 h) then part zero (from t=0 with today's engine,
+   cap 24 h). Outputs out/seg/overlap.json, out/zero/overlap.json (+ run_on.log).
+4. Rules table in the pinned file (from code + decisions).
+5. E0166: seed 1 loop gone (reaches 5.93), seed 2 still loops (closing by acceleration: the rider
+   slides on its 1e-10 slip), f* 0.4: see evidence/E0166-results.json.
+6. Proposal written in the pinned file; nothing built beyond the switched-off trial.
+
+## What's next
+
+0. Read Chris's reply to items 1-6 (pinned file). Default if none: wait (Chris said do not build).
+1. Collect E0165 (job ends restart the line; timer set as fallback): per layer and part, deepest
+   pair/plate/wall overlap, booking histogram, negative start gaps and per-pair series; write
+   evidence/E0165-results.json, add the numbers to the pinned file's item 3.
+
+## Jobs in flight
+
+- Hatteras 166498, 166501, 166503 (E0165), submitted 04:42-04:44Z, Slurm limit 30 h.
+- No local jobs (active.jsonl has no L0009 entries).
+
 ## Current state (after the Nov 30 01:05Z run, summary sessions/2026-11-29-L0009-5.json)
 
 **Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip 44cc876

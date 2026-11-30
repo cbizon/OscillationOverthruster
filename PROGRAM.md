@@ -308,6 +308,38 @@ The five options in `notes/contact-options.md`.
   tools/l0013_phase_diagram.py. Line purpose written (it had none).
 - Next: collect E0167, draw the diagram, judge nudge against baseline
   labels; then amplitude against Gamma for the three models side by side.
+### L0016 (baseline fast pass), Chris's instruction of Nov 29: the phase diagram (ran Nov 30 05:44Z)
+
+Started by Chris. Summary: `sessions/2026-11-30-L0016.json`.
+
+- The pinned phase diagram is drawn: `lines/L0016/pinned/phase-diagram.svg`
+  (script `tools/l0016_phase_diagram.py`). It covers all 462 completed steps
+  of the ten baseline loops (E0073) plus the 19 steps that did not finish.
+  Each step's pattern was labelled by script on Hatteras (E0170).
+- One seed, 25 unsettled cycles a step. Strong patterns only at f\* 0.30 to
+  0.38: squares low on the way down, stripes above them and on the way up.
+  At f\* 0.44 to 0.84 the layer is at most weakly patterned between Gamma 2.2
+  and about 4.1. Patterns shorter than 12.5 D are not measured.
+- Next: waiting for Chris on whether the figure is right and whether to
+  close the line.
+### L0014 (fast pass, friction off), Chris's instruction of Nov 29: generate the pinned artifacts (ran Nov 30 05:43Z)
+
+Started by Chris (service start). Summary: `sessions/2026-11-30-L0014.json`.
+
+- Both pinned figures drawn from recorded data by `tools/l0014_pinned.py`:
+  `lines/L0014/pinned/phase-diagram.svg` (Gamma against f*, every one of
+  the 2130 steps marked by its pattern shape label) and
+  `lines/L0014/pinned/hysteresis-diagrams.svg` (amplitude going up and
+  down in Gamma, one panel per frequency).
+- For the phase diagram, every step of the ten loops was labelled with the
+  fixed shape classifier (E0169, `evidence/E0169-results.json`); it agrees
+  step for step with the earlier onset survey (E0144). Without friction, in
+  25-cycle steps, no pattern forms below Gamma about 4 at f* 0.50 and
+  above, so no high-frequency stripes; higher up there are squares at
+  f* 0.57 and stripes at 0.74. Most patterned steps are labelled 'mixed'.
+- Near onset the way down stays patterned 0.1 to 0.15 in Gamma below the
+  way up at f* 0.30 to 0.38 and to the bottom of the loop at 0.27; one seed
+  at the fast rate, so possibly ramp lag (L0017 tests it).
 
 ### L0020 (grapenuts), Chris's instruction of Nov 29: tune stiffness and kick step until every check passes (ran Nov 30 03:11Z)
 
@@ -346,6 +378,71 @@ Started by Chris. Summary: `sessions/2026-11-29-L0018.json`.
   repository, so the resumed loops run main's engine with friction set to
   zero at run time (D0118, as L0017's D0115): same model, trajectories not
   bit-identical.
+
+### L0018 (wider box), first resumed friction-off loop collected (ran Nov 30 11:27Z)
+
+Started by the service (job 166343 of E0149 ended). Summary:
+`sessions/2026-11-30-L0018.json`.
+
+- Current state: the f\* 0.57 friction-off loop at width 200 is complete:
+  all 213 steps with no stop, as at width 100; its 13 resumed steps ran with
+  friction zero, the costliest at 0.95 CPU-hours (cap 4); 110.1 CPU-hours for
+  the loop (evidence/E0149-results.json, artifact A0459). Four of ten
+  friction-off loops are now complete; six are running with no stop so far.
+- Correction (D0136): steps in these loops have used up to 3.2 CPU-hours,
+  not "about 1" as D0117 said; a step stopped by its 4 CPU-hour cap will be
+  resumed with a larger cap.
+- Next: collect the other six with `tools/collect_e0149.py` as they end
+  (f\* 0.50 in about 9 hours, f\* 0.27 in about six days), regenerate the
+  pinned table, then write the friction-off outcomes and measure pattern
+  onset at both widths.
+
+### L0017 (slow loops), two more quench runs collected (ran Nov 30 10:16Z)
+
+Started by the service (quench jobs 166476 and 166477 ended). Summary:
+`sessions/2026-11-30-L0017-3.json`.
+
+- Quench-from-pattern test at f* 0.27 (E0162), four of five runs: a square
+  pattern settled at Gamma 2.2 and dropped straight to a lower Gamma goes
+  flat within 25 cycles at 1.7 (amplitude over the last 100 cycles 0.03 D),
+  keeps patches of squares with defects at 1.8 (0.93), and survives intact at
+  1.85 and 1.9 (1.52, 1.63). Evidence `evidence/E0162-interim.json`,
+  snapshots `evidence/E0162-snapshots.png`. Not judged: the settled way up
+  of the f* 0.27 loop (E0147) is readable only when that job ends (about
+  Dec 4); the 1.95 run is still going.
+- Pinned amplitude plot now shows the quench runs on the f* 0.27 panel.
+
+### L0017 (slow loops), two quench runs collected (ran Nov 30 09:10Z)
+
+Started by the service (quench jobs 166478 and 166479 ended). Summary:
+`sessions/2026-11-30-L0017-2.json`.
+
+- Quench-from-pattern test at f* 0.27 (E0162), two of five runs: a square
+  pattern settled at Gamma 2.2 and dropped to 1.85 or 1.9 stays square
+  (wavelength 33 D) and nearly as strong (amplitude over the last 100 cycles
+  1.52 and 1.63, against 1.63 and 1.62 at 2.2). On the fast pass's way up
+  those Gammas were flat or barely patterned. Not yet a hysteresis result:
+  the registered comparison is the settled way up of the f* 0.27 loop
+  (E0147), which has not reached those Gammas. Evidence:
+  `evidence/E0162-interim.json`.
+- Checker's challenges answered: per-step CPU cap of the running loops
+  recorded, with the rule that a step cut by it is reported as unsettled and
+  continued (D0134); time stamps corrected (D0135); Moon protocol table in
+  `lines/L0021/pinned/moon-protocols.md` corrected.
+
+### L0017 (slow loops), timer check of the three lower-frequency loops (ran Nov 30 08:08Z)
+
+Started by the service (this line's timer). Summary: `sessions/2026-11-30-L0017.json`.
+
+- All three loops (f* 0.38, 0.33, 0.27) are running and storing height
+  snapshots: four kept per cycle plus the first, at every finished step
+  (1001 after 250 cycles at f* 0.38). Energy audits clean (worst 1.7e-13).
+- Progress after 6.4 hours: each loop has finished its first step and is
+  on its second (of 25, 25 and 17). Measured cost: 50 to 58, 79 to 88, and
+  111 CPU-seconds a cycle. The two lower-frequency loops will still hit
+  their old cap and need continuing. Evidence:
+  `evidence/E0145-E0147-check-20261130.json`.
+- The quench test and the f* 0.30 loop are running too. Nothing else to do.
 
 ### L0017 (slow loops), Chris's answers of Nov 29: Moon check, nudge for friction, no CPU stops (ran Nov 30 04:09Z)
 
@@ -564,6 +661,19 @@ with no code and no runs: `lines/L0009/design.md`.
   - the paper's restitution of 0.4 on frozen spheres, its periodic check
     and its energy return are dropped.
 - Five choices for Chris end the design.
+
+### L0009, Chris's instruction of Nov 29 23:09: overlaps at the join loops, and a zero-gap booking trial (ran Nov 30 04:33Z)
+
+Started by Chris. Summary: `sessions/2026-11-29-L0009-6.json`.
+
+- Current state: at seed 1 and f* 0.4 the pull is right. Without the join the touching pair
+  separates and stays apart for 1e-5 (E0164). Touches are booked near -1e-13 in the squared-gap
+  measure, about 5e-14 inside contact. A switched-off trial that books touches at zero gap
+  (T0064, E0166) removes the seed 1 and f* 0.4 loops from the saved states. Seed 2 still loops
+  (a rider sliding on a leftover slip, the Nov 28 failure). At f* 0.4 an overlap doubled to
+  1.2e-13 over four restarts of one stack. Answers and proposal:
+  `lines/L0009/pinned/join-loop-sequences.md`.
+- Next: waiting for Chris. Overlap depth over the three runs is running on the cluster (E0165).
 
 ### L0009, Chris's instruction of Nov 29 20:03: the exact event sequence at the three join loops (ran Nov 30 01:05Z)
 
@@ -982,6 +1092,46 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   container), and a read-only Hatteras job (E0095, D0062) found no copy
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
+
+### Baselines collected, ride fails at two new seeds, Nov 30 14:00Z (L0019)
+
+Session summary: `sessions/2026-11-30-L0019.json`. No instruction; started
+by the service when the E0151 baseline jobs ended.
+
+- **No new baseline (E0151):** the unmodified engine hit its CPU cap
+  (Gamma 3.5 f\* 0.3 depth 10 seed 2, now continued without a cap) or sphere
+  overlaps (Gamma 5 f\* 0.5 depth 5, Gamma 3.5 f\* 0.5 depth 15); the 1998 C
+  code compiled but aborted in its own root search in all nine attempts. Its
+  Hatteras output differs from the Mac pilot's from the first records.
+- **Second seeds at Gamma 3.5 f\* 0.3 depth 10 (E0172):** ride 2.2 fails at
+  seeds 2 and 3 on horizontal kinetic energy (+4.2 and -10.7 sd); the
+  unmodified engine's seed 2 passes against the same baseline. Ride 2.2 now
+  passes at one seed of three there.
+- **Version 2's low-energy state (E0171, the checker's test):** ride 2.2
+  continued from it stays there for 200 cycles; the unmodified engine's
+  continuation is still running. Captures happen almost all in the first ten
+  cycles, so the open question is whether start-up captures select a
+  long-lived state of the layer.
+- D0126's id collided with L0017's; restated as D0137.
+
+### First bulk check where the ride method acts, run 2 of Nov 29 (L0019)
+
+Session summary: `sessions/2026-11-29-L0019-2.json`. No instruction; started
+by the service when an unmodified-engine baseline job (E0151) finished.
+
+- **Bulk check at Gamma 3.5 f\* 0.3 depth 10 (E0150), the first condition
+  where ride captures and a baseline exists:** the current ride versions
+  (2.1 and 2.2, which ran identically there, 44 captures in 120 cycles) pass
+  all seven quantities (worst 1.36 sd). The original version 2 (159
+  captures) fails badly (horizontal kinetic energy 1.27 against 1.71, 76 sd)
+  and stays in that different state for the whole run, so version 2's
+  physics was wrong there and version 2.1's change of the slow search fixed
+  it. One seed, and the method acts rarely, so this is a weak test.
+- **Baselines (E0151):** the unmodified engine's seed 2 at Gamma 5 f\* 0.5
+  depth 5 failed on a sphere overlap at cycle 28; three engine jobs still
+  run. The three C-code baselines failed to compile on Hatteras (the old
+  constant HUGE is not defined there); rebuilt with the Mac pilot's value
+  (D0126) and resubmitted.
 
 ### Bulk check and faster search, Nov 29 instruction (L0019)
 
@@ -2044,6 +2194,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, friction off (L0014, Nov 30 05:43Z run):** nothing
+  running; both pinned figures drawn. Waiting for Chris: close the line, or
+  keep it for redrawing with a better pattern measure.
 - **Nudge fast pass (L0015, Nov 26 09:01Z run):** nothing running. Waiting
   for Chris: a bigger step cap from Gamma 4.6 to 5.0, or a short cost probe
   from the saved 4.6 state (new experiment); what "per run" means; whether

@@ -8,7 +8,18 @@ run. Resumed Nov 30 as E0149 (seven Hatteras jobs, table below), with no
 total CPU cap and E0074's 4 CPU-hour per-step cap unchanged (D0117). The
 frictionless branch method/mu0-unmodified (765c1f0) is gone from the
 repository, so the jobs run main's engine with SEQUEL_MU=0 (D0118; same as
-L0017's D0115). B0009 resolved.
+L0017's D0115). B0009 resolved. NOTE: id D0118 is also used by another line's
+decision (Ride v2.1, 02:40Z); ours is the one stamped 02:20:38Z (said in D0136).
+
+Nov 30 11:27Z run: f* 0.57 (166343, A0459) collected, COMPLETE: 213/213
+steps, no stop, 13 resumed steps all mu 0 / mu_override "0", first resumed
+step 0.83 times the step before the cancel, costliest resumed step 0.954
+CPU-h (Gamma 1.7 down), loop 101.147 + 8.96 = 110.11 CPU-h, median cost
+ratio up 10.09, down 8.2, resumed steps 11.9 (evidence/E0149-results.json).
+Checker Nov 29 findings answered: D0136 corrects D0117's "about 1 CPU-hour"
+(largest steps 0.87 to 3.21 CPU-h, f* 0.84 to 0.27; a cap stop gets resumed
+with a larger cap); E0149 outcome must say engine main + SEQUEL_MU=0 (D0118),
+not 765c1f0; count own cluster jobs' CPU up to run end in cpu_hours.
 
 ## What is done
 
@@ -103,7 +114,7 @@ steps): about 6, 13, 27, 35, 57, 120, 144 CPU-hours.
 
 | f* | input | job | wall time | resumes at |
 | --- | --- | --- | --- | --- |
-| 0.57 | A0204:out | 166343 | 1 day | step 200, Gamma 2.3 down (interrupted step resumed) |
+| 0.57 | A0204:out | 166343 | 1 day | DONE Nov 30 11:24Z, A0459, collected |
 | 0.50 | A0205:out | 166344 | 30 h | after Gamma 3.0 down |
 | 0.44 | A0206:out | 166345 | 2 days | after Gamma 4.15 down |
 | 0.38 | A0207:out | 166349 | 2.5 days | after Gamma 5.3 down |
@@ -111,9 +122,15 @@ steps): about 6, 13, 27, 35, 57, 120, 144 CPU-hours.
 | 0.30 | A0209:out | 166357 | 7 days | after Gamma 6.65 up |
 | 0.27 | A0210:out | 166359 | 7 days (may need one more resume) | after Gamma 5.95 up |
 
-Collect with `program jobs`, then tools/collect_width200_loops.py (reads the
-mirror and job records; it will need the E0149 run folders' `out/loop/`
-layout and the E0074 job's earlier steps). ramp.jsonl is not mirrored (not
+Progress at 11:30Z Nov 30 (resumed steps done, all completed): 0.50 at
+step 203 (Gamma 2.15 down, 10 left, ~9 h); 0.44 at 186 (3.0 down); 0.38 at
+153 (4.65 up); 0.33 at 128 (5.9 down); 0.30 at 113 (6.65 down); 0.27 at 96
+(6.5 up). Largest resumed step 0.89 CPU-h.
+
+Collect with `program jobs`, then `python3 -I tools/collect_e0149.py
+hatteras-<job>` (merges the loop into evidence/E0149-results.json, runs the
+checks below plus check 4: every step's CPU against the 4 CPU-h cap), then
+`python3 -I tools/l0018_pinned_ranges.py` (overlays E0149 rows). ramp.jsonl is not mirrored (not
 in fetch patterns); per-step summary.json files are. Checks at collection:
 (1) every resumed step's counters.json says mu 0 and mu_override "0"; (2)
 the first resumed step's cost per cycle within 1.5 times the step before
@@ -131,8 +148,9 @@ E0074 jobs 164668 to 164674 cancelled Nov 26 (artifacts A0204 to A0210);
 
 ## What is next
 
-- Collect E0149 as its jobs end (f* 0.57 first, about a day; f* 0.27
-  last, about 6 days or a wall-time resume). Then rewrite the E0074 results
+- Collect E0149 as its jobs end (f* 0.57 done; f* 0.50 next, ~9 h; f* 0.27
+  last, about 6 days or a wall-time resume). If a step ends on a cap stop,
+  resume that step with a larger cap (D0136). Then rewrite the E0074 results
   over all ten loops and regenerate the pinned table.
 - LESSON: a Hatteras job with a wall time over 100 hours on one core can pass
   the 100 CPU-hour per-run limit. Check wall time x cores against it at

@@ -1,0 +1,98 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0009",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can mostly be trusted: every number I checked is in the evidence, every checksum matches, the registrations went in before their data, and the description of where touches are booked matches the code. Two answers say more than the evidence does. First, 'yes, the pull is right' (item 1) rests on a check that is not independent of the push calculation. Under the collision method that was registered, the pair at seed 1 comes back and overlaps to 1.8e-9. Only after the collision was repeated 26 times does the pair settle into exactly the code's own state, with the same forces. Second, Chris asked whether the Nov 28 failure comes back on the trial. Only seed 2 was examined, while the f* 0.4 trial run dropped thirty pulling contacts, six of them in a burst within about ten billionths of a time unit, and none were looked at.",
+ "findings": [
+  {
+   "title": "The 'ordinary collision' check of the pull at seed 1 ends in the code's own state, so it does not test the pull independently.",
+   "detail": "The registration of the ordinary-collision check (E0164) describes one collision followed by each stack's correction of its contacts. Under that method the evidence shows the seed 1 pair closing at 1.8e-4 straight after the correction, overlapped by 1.9e-12 at 1e-8 and by 1.8e-9 at 1e-5. That meets the registration's own 'falsified if' condition. The script was then changed two minutes after the registration to repeat collision and correction until nothing approached, and the outcome was recorded as 'supported'. The repeats shrink the approach by about a third each round and end, after 26 rounds, at a round-off approach. From there the pair's gap, velocity and acceleration are those of the code's dropped-contact state: the gap at 1e-5 is 5.6477e-12 in both, to every printed digit. Its acceleration of +0.114 comes from the same stack forces with the same rolling and sliding labels the push calculation used. So the check shows that an inelastic cascade of collisions ends where the code starts. It does not show that the pull is right by a route that avoids the push calculation. If a label is wrong, both are wrong together. The repeated collisions also raise the kinetic energy by 9e-4 (about 0.08%). The code's own state raises it by 6e-4. Both are put down to plate work, but this was not separated. At f* 0.4 the check does nothing: the saved state is a round-off re-touch, as the departure says.",
+   "action": "Record a new experiment that supersedes this one, rather than calling the repeated version the registered method. Say in the pinned file and the line state that the pair separates once the collision cascade is fully inelastic, and that this agrees with the push calculation under the same labels. For a check that really is independent, take the labels from the measured slips after the collision, or use a small contact-set solve on the joined stack (Chris has held that back as a fix, but it is allowed as a diagnostic). Separate the plate's work from the energy gain."
+  },
+  {
+   "title": "The trial's f* 0.4 run dropped thirty pulling contacts, and none was checked for the Nov 28 failure.",
+   "detail": "Item 5 asks 'in particular whether the Nov 28 failure ... comes back, and where'. The answer names only seed 2, which already looped that way before the trial. The f* 0.4 trial run (in A0366) records thirty pulled-and-dropped contacts in 125 handler calls. Six of them come in a row at the ends of one stack's spans, between 5.3719634272 and 5.3719634356. Five fall within about 2.5e-9 of each other and the sixth 6e-9 after them. The pair 25-34 is touched and dropped as pulling three times within 3e-5. This is the pattern of a contact that ends its sliding just after a join, which is the Nov 28 kind. The run also reached only 5.37395 before its CPU cap. The summary puts that down to cost per event, but these bursts are part of where the calls went. The seed 1 trial run dropped no pull after the first call, so the question is open only at f* 0.4.",
+   "action": "For each pulled-and-dropped contact in the f* 0.4 trial run, log the labels and slips of the joined stack's contacts, and say whether a contact labelled sliding stops within 1e-9 of the join. Then answer item 5's 'where' for all three states."
+  },
+  {
+   "title": "Which pair's overlap 'doubled over four restarts' at f* 0.4 is not recorded.",
+   "detail": "The evidence logs only the deepest pair overlap in the whole layer after each call. Over four span ends of one stack it goes 5.1e-14, 7.4e-14, 9.6e-14, 1.21e-13. Nothing records whether it is the same pair each time. The deepest pair of the whole run, spheres 9 and 10 at 1.22e-13, is booked later, at 5.37300. Item 3 asks 'does the overlap of any one pair get deeper', and the answer and the line state say yes. The steady growth makes that likely, but it is not shown. This overlap is larger than the 1e-13 search floor and larger than the E0165 registration's falsification level for a pair overlap. It goes away by itself (the deepest overlap is back to 5.2e-14 by 5.37317).",
+   "action": "Take the pair from the cluster overlap measurement (E0165), which logs overlaps pair by pair, or rerun the trial's f* 0.4 stretch to 5.3716 with the pair recorded. Until then, say 'the deepest overlap in the layer' rather than 'one overlap'."
+  },
+  {
+   "title": "The seed 2 account (the rider slides on a 1e-10 leftover slip) is still inferred, not measured.",
+   "detail": "In the trial, the overlapped pair at seed 2 is judged closing by acceleration 598 times. Followed with the stacks' own forces (E0164), the dropped-contact state gives +0.099 at the restart, which is opening. The disagreement fits the stated mechanism, but no record holds the rider's slip or its label, as my previous review noted. Fix 2 is proposed on this basis.",
+   "action": "Before fix 2 is built, log the rider's starting slip, its label and its roll time at seed 2's hand-over."
+  },
+  {
+   "title": "Three points from earlier reviews are again neither done nor answered.",
+   "detail": "Fixed this run: every 'at' time now agrees with its commit, and the pinned file now states that the overlap lasts about 1e-6. Not addressed and not mentioned: the store-widening script and its test, the counter for the plate and wall start-gap offsets (the overlap measurement E0165 will partly cover this), and a corrective record for the misreported cost rate of the f* 0.4 run-on (E0137).",
+   "action": "Do these, or say in the summary why each is deferred."
+  },
+  {
+   "title": "The recorded CPU understates the run's use, and the tests wrote outside the program's folders.",
+   "detail": "The 0.7 CPU hours counts the six E0166 runs that produced output (2,120 CPU seconds, which matches) and an unmeasured 0.1 for the probes. It leaves out the first f* 0.4 pair, which by the evidence's own note died on the 840-second cap with no output, so up to about 0.47 more hours. The registered cap was 600 s and 840 s was used. The method tests wrote pytest's default folder in the home directory at 04:35. The summary's 'ended' (05:24:28) comes before the run's own commit at 05:27:34.",
+   "action": "Count the capped-out runs, give the tests a base folder inside sequel-data/tmp, and take 'ended' after the last commit."
+  }
+ ],
+ "checked": [
+  "All seven Asked items are copied word for word into the answers.",
+  "Every registration was committed before its data: the ordinary-collision check at 04:36:35 against data from 04:38:58, and the trial at 04:45:57 against data from 04:55:00, with the trial code committed at 04:45:56. All 'at' times agree with the commits.",
+  "All twelve output files of the trial (A0366) match the sizes and checksums in the evidence.",
+  "The gaps, velocities and accelerations at 1e-8, 1e-7, 1e-6 and 1e-5 quoted for item 1, and the 26 rounds, are in the ordinary-collision evidence. The values follow constant accelerations of +0.114 and +0.062, and no label changed in the stacks within 1e-5.",
+  "Item 2 matches the code: the search books a touch at the first point where the squared-gap measure is at or below -0.5e-13. Its step solves for the worst case reaching -1e-13, so a steady approach lands just above -1e-13, as the corrected term (T0054) says.",
+  "The trial is switched off for every existing run. It books a closing pair at a squared-gap measure between 0 and 1e-13 and aims its steps at 0.5e-13, so it never books a new touch inside contact. It was changed only in the stack-pair search, as decision D0129 records.",
+  "The trial acted: at seed 1 and f* 0.4 the first difference from the baseline is the second call. The path counts (102/18/5/28 and 359/4/16/26), the 598 acceleration bookings at seed 2, the 80 calls to 5.93, and the deepest overlaps quoted are all in the evidence.",
+  "The dates and decisions in the table of rules that accept an overlap (item 4) match the decision records I spot-checked (D0092, D0102, D0113).",
+  "Every experiment of the run belongs to L0009. Nothing was built beyond the switched-off trial, as Chris asked in item 6, and no time went to work no item asked for.",
+  "The three cluster jobs for the overlap measurement are recorded with job records and are in the line's progress file.",
+  "program check passes after I removed my own scratch folder. The only approval in the last day is Chris's 04:39 commit, 'Approve human-only files (14)'. sequel-data is 996 MB of the 15 GB limit, free disk is 71 GB against the 40 GB floor, tmp/ is empty, and active.jsonl is empty."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Is the pull at seed 1 and f* 0.4 right? Test it independently of the push calculation. From each saved state (E0142), treat the touching pair (93-94 at seed 1, 14-20 at f* 0.4) as an ordinary collision with no join, and follow both stacks forward for 1e-5. Does the pair separate and stay apart, or come back and press within that time? Give the gap, normal velocity and normal acceleration of the pair at 1e-8, 1e-7, 1e-6 and 1e-5. Also follow the state the code actually produces (contact dropped, parts restarted) out to 1e-5, since the last run stopped at 1e-6.",
+   "verdict": "partly",
+   "finding": "Gives all the asked numbers, and follows the code's own state to 1e-5. But the 'independent' test settles only once the collision is repeated 26 times, and it then ends in the code's own state with the same forces and labels (finding one). As registered, with one collision, the seed 1 pair comes back and presses. At f* 0.4 the test does nothing, as the departure says."
+  },
+  {
+   "asked": "Where exactly is a touch booked? The pinned file says where the squared-gap measure reaches -0.5e-13, but the restarted pairs sit near -1e-13. Which is it, and why the difference?",
+   "verdict": "answered",
+   "finding": "Correct against the code: the report level is -0.5e-13, and steps sized for the worst case land near -1e-13 for a steady approach. The term and the pinned file are corrected."
+  },
+  {
+   "asked": "How deep do overlaps get? For each of the three layers, over the whole run up to its loop: the deepest overlap of any pair of spheres, and of any sphere with the plate or a wall, with when it happened and which pair. How many times did a check measure a crossing from an already-negative start gap, and what was the deepest such start gap? Does the overlap of any one pair get deeper over successive restarts? Show the numbers.",
+   "verdict": "partly",
+   "finding": "Honestly marked partly: the whole-run measurement is still running on the cluster. The local numbers are in the trial's evidence. Seed 1's start overlap is 4.95e-14, a little under the quoted 5.1e-14. That the f* 0.4 deepening is one pair is not recorded (finding three)."
+  },
+  {
+   "asked": "Why are touches booked inside contact at all? List each rule that accepts or creates an overlap (the 1e-13 contact band, the round-off rule, reporting the touch at half the tolerance, the start-gap offsets at the wall, inside a stack and at the plate), and for each say what failure it was added to fix and whether that failure is still fixed today.",
+   "verdict": "answered",
+   "finding": "The table is in the pinned file, with dates that match the decisions I checked. It says plainly which fixes still hold."
+  },
+  {
+   "asked": "What happens if touches are booked at zero gap or just before it, never inside, and a pair already at contact is judged by its normal velocity, and by its normal acceleration when the velocity is at round-off? Build this as a trial on the method branch and run it from the three saved states only, not the full layers. For each: where the first call differs from the current code, how often the new path ran, whether the loop is gone, and what the deepest overlap is afterwards. Say plainly what breaks, in particular whether the Nov 28 failure (the join landing while a contact is still labelled sliding for less than 1e-9) comes back, and where.",
+   "verdict": "partly",
+   "finding": "Built and run as asked, and shown to act, with path counts and deepest overlaps. 'Whether the Nov 28 failure comes back, and where' was examined only at seed 2. The f* 0.4 trial run's thirty dropped pulls were not examined (finding two)."
+  },
+  {
+   "asked": "Given 1 to 5: what do you now propose, and which step of each pinned sequence does it change? Do not build it; I want to read the answers first.",
+   "verdict": "answered",
+   "finding": "Three proposals, each tied to steps of the pinned sequences, and none built. Proposal 1 leans on item 1's conclusion, which is weaker than stated."
+  },
+  {
+   "asked": "Update the pinned sequences file with anything this changes, including the checker's point that at seed 1 and f* 0.4 the pair stays overlapped for about 1e-6 while it opens.",
+   "verdict": "answered",
+   "finding": "The pinned file now gives the overlap lasting about 1e-6 and 1.2e-6, the follow to 1e-5, the corrected booking level, the rules table, the trial and the proposal."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started 46 seconds after its scheduled time and committed 54 minutes later. The machine did not limit the science beyond the self-chosen CPU caps: the f* 0.4 trial run stopped at 5.37395 on its 840-second cap. The whole-run overlap measurement is left running on the cluster as planned. Sleep can't be checked because pmset doesn't exist on this Linux worker, and the file times show no gap.",
+  "discrepancies": [
+   "The CPU of 0.7 hours leaves out the first f* 0.4 pair of trial runs, which by the evidence's own note died on the cap. That is up to about 0.47 hours more.",
+   "'ended' 05:24:28 is before the run's own record commit at 05:27:34.",
+   "The trial runs used an 840-second CPU cap where the registration says 600 seconds."
+  ]
+ }
+}

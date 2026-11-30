@@ -1,0 +1,51 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It was a two-minute timer check with no instruction and no claims. Every number it gives about the three slow loops matches the cluster copies: running, first Gamma step done, height snapshots kept, energy audits clean. What Chris must know: the run did not take up any of the challenges from my review four hours earlier, which it was required to answer. The main one is the hidden 20 CPU-hour cap on each Gamma step, which will end the f* 0.27 loop if any one step runs past about 650 cycles. The run's takeaway still names only the total cap.",
+ "findings": [
+  {
+   "title": "The run did not answer the open challenges from the previous review of this line, including the per-step CPU cap that can end the slowest loop early.",
+   "detail": "My review of the 04:09Z run was committed at 04:27Z, before this run started at 08:08Z. It found that each running loop also has a cap of 20 CPU-hours per Gamma step (max_cpu_hours 20.0 in every step summary I read today). At the costs this run measured, that ends a step at about 650 cycles at f* 0.27 (111 CPU-seconds a cycle), about 820 to 910 at f* 0.33 and about 1240 to 1440 at f* 0.38. The registrations allow up to 3000 cycles a step. When the cap is hit, the loop exits. The run's takeaway says only that the f* 0.33 and 0.27 loops 'will still stop at their old CPU cap partway down', meaning the 95 CPU-hour total. The per-step cap is not mentioned in the summary, the progress file or the ledger. No step has come near it yet: the longest, the first f* 0.27 step, used 22,000 of the 72,000 CPU-seconds allowed. The other two challenges were also left open. No decision corrects the time stamps of the four records written after their commit (decisions D0125 and D0126, registrations E0162 and E0163). The Moon protocol table still gives about 50 cycles a step rather than about 60, and still marks the frictionless range 'to confirm'.",
+  "action": "At the next run: record a decision that the running loops' real step maximum is about 650, 850 and 1300 cycles (f* 0.27, 0.33, 0.38), not 3000. Write in progress.md that any step ending as 'cpu_budget' is reported as cut by the cap, not settled, and is continued with a per-step cap of at least 3000 cycles' worth. Append the correction decision for the time stamps. Fix lines/L0021/pinned/moon-protocols.md, or say in questions why it waits for that line to be activated."
+ },
+ {
+  "title": "The three loops again appear as three experiments with word-for-word identical text.",
+  "detail": "The question, method, result and takeaway are the same paragraph for the f* 0.38, 0.33 and 0.27 loops (E0145, E0146, E0147). I asked for this to change last time. It hides which loop is where: the f* 0.27 loop had only just started its second step (zero cycles at the check), while the f* 0.38 loop was 150 cycles into its second.",
+  "action": "Give each running loop its own result: its frequency, its step and cycles, its cost a cycle and where it is expected to stop."
+ },
+ {
+  "title": "'Every step keeps height snapshots' is slightly broader than the evidence.",
+  "detail": "At the check, the second step of the f* 0.27 loop had run zero cycles and had no counters file, so it had no snapshots yet. The cost for that loop, 111 CPU-seconds a cycle, comes from its first step alone. The PROGRAM.md entry, 'at every finished step', is the accurate version.",
+  "action": "Use the 'every finished step' wording in summaries too."
+ },
+ {
+  "title": "The recorded end time is a minute before the run's commit.",
+  "detail": "run_conditions gives ended 08:11:17Z. The commit that holds the summary is stamped 08:12:18Z. This is the same kind of slip as last time. It is small, but the end time is meant to be measured.",
+  "action": "Take 'ended' from date -u after the final commit, or state that it is the time the summary was written."
+ }
+ ],
+ "checked": [
+  "No instruction applied: the run was started by the line's timer, so there are no Asked items and the answers list is rightly empty. None of the run went to unasked work.",
+  "Every per-step number in the evidence file matches the cluster mirror copies: cycles 250 and 150 at f* 0.38, 200 and 50 at f* 0.33, 200 at f* 0.27; CPU-seconds; worst energy residuals.",
+  "The SHA-256 of every summary file recorded in the evidence matches the mirror copy now.",
+  "Snapshots kept equal four a cycle plus the first at every finished step (1001, 601, 801, 201, 801), with kept frames 0, 8, 16 and 24, from the counters files.",
+  "Every finished step ended as 'completed', with no energy gains and no slow episodes. The worst energy residual is 1.7e-13 relative, as stated ('about two parts in ten trillion').",
+  "The costs per cycle (50 to 58, 79 to 88 and 111 CPU-seconds) follow from the step summaries.",
+  "The line note says what the evidence says, and the line's state did not need to change.",
+  "No claims were proposed or changed, and none on this line is under an open challenge.",
+  "program check passes. One approval was made in the last day, at 04:39Z on Nov 30; Chris should confirm it was his. Another line's grapenuts runs (A0305) are still growing and are not yet re-recorded.",
+  "sequel-data is about 1.0 GB against the 15 GB ceiling, free disk is 71 GB against the 40 GB floor, tmp/ is empty, and nothing was written outside the program folders in the run's window.",
+  "The weekly CPU budget is 657 of 10000 hours (7%), matching program check."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at its scheduled 08:08:54Z, read the mirror copies, and committed at 08:12:18Z. That was all a timer check needed. Nothing ran locally, and the machine did not limit the science. The cluster jobs carry on, and their per-step and total CPU caps, not the machine, are what may cut them short.",
+  "discrepancies": [
+   "The ended time is 08:11:17Z, but the final commit is at 08:12:18Z.",
+   "pmset and uptime do not exist on this Linux machine, so sleep can't be checked. The commit times show no gap, as the run says."
+  ]
+ }
+}

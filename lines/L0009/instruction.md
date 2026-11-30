@@ -116,3 +116,31 @@ Answer these, in order:
 6. Given 1 to 5: what do you now propose, and which step of each pinned sequence does it change? Do not build it; I want to read the answers first.
 
 Update the pinned sequences file with anything this changes, including the checker's point that at seed 1 and f* 0.4 the pair stays overlapped for about 1e-6 while it opens.
+
+## 2026-11-30 08:53, Chris, from a discussion
+
+Overlap is a failure. If every touch is booked at zero gap or just before it, no pair should ever overlap, and nothing in the code should accept one. Build this on the method branch:
+
+1. Book every touch at zero gap or just before it, never inside contact, in every search: pairs involving a stack sphere, rider pairs, the plate and the walls. A pair already at contact is judged by its normal velocity, and by its normal acceleration when the velocity is at round-off. Remove the 1e-13 contact band and reporting the touch at half the tolerance.
+
+2. Remove every rule that measures a crossing from an already-negative start gap: the offsets at the walls, between spheres inside a stack, and at the plate.
+
+3. Replace the 2e-8 stop with an overlap check at round-off. Derive the threshold from the precision of positions in the box, and say how. Any overlap beyond it stops the run with a report: which pair or which sphere and boundary, how deep, when, and what the code did just before (the last handler call and what it did to that pair).
+
+4. Do not build fix 2 (the handed-back rider starting to roll). If seed 2 still loops, report it and say where.
+
+The three saved states already hold overlaps from the old booking, so do not continue from them. Load each one only to show that the new check stops it at once and reports the overlapped pair.
+
+Before using the cluster, run each of the three layers (seed 1, seed 2, f* 0.4) locally from time zero to t = 1 with the new code, with a CPU cap. Fix crashes and plain bugs found there before submitting. Report any overlap stop or loop found there as below, and do not add a tolerance to get past it.
+
+Then run the three layers from time zero with the new code on Hatteras, with a CPU cap of 24 hours each and checkpoints so they can be continued. For each, say:
+- how far it gets, and what stopped it;
+- how often each new path ran;
+- every stop on the overlap check, traced to the step of the code that made the overlap;
+- any same-instant loop, with its sequence.
+
+If a stall that one of the removed rules was added for comes back, report it with its sequence; do not add a tolerance to get past it. The f* 0.4 overlap that grew over four span ends of one stack came from stack span ends, not from a search. If it recurs, trace it first.
+
+For every pulling contact dropped at a join in these runs, say whether a contact labelled sliding stops within 1e-9 of the join (the Nov 28 failure).
+
+Method tests must pass. Where a test relied on a removed tolerance, say which test and why, and do not loosen the check to make it pass.

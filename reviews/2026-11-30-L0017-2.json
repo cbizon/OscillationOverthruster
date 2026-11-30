@@ -1,0 +1,49 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account of the two finished quench runs can be trusted. A square pattern settled at Gamma 2.2 and dropped to Gamma 1.85 or 1.9 is still a square pattern 200 cycles later, and the run rightly calls this an interim observation, not a result. The unusually steady amplitude after the drop, which the run flagged itself, is not an artefact. The height snapshots show a real standing square pattern that flips every drive cycle and repeats every two, unchanged over the last hundred cycles. It answered all three of my open challenges. One factual slip: it says the f* 0.38 and 0.33 loops have each finished two Gamma steps, but each has finished only its first.",
+ "findings": [
+  {
+   "title": "The summary says the f* 0.38 and f* 0.33 loops have each finished two Gamma steps; each has finished only one.",
+   "detail": "The f* 0.33 loop (E0146) is listed as 'two steps finished (Gamma 1.6 and 1.65, 200 and 100 cycles)'. A step can't finish before 200 cycles: the stopping rule needs four 50-cycle blocks. The step log shows the Gamma 1.65 step had just completed its second 50-cycle chunk at 08:51Z, so it was still running. The f* 0.38 loop (E0145) is listed with its Gamma 1.75 step 'finished' at 200 cycles. Its last chunk was written at 08:39Z, and by the 09:10Z copy no third step had been started, so that step was still running too, probably because it had not yet met the settling rule. The cost a cycle quoted for these partial steps is right. Nothing is judged from them, so this misstates progress but does not affect any result.",
+  "action": "When reporting a running loop, count a step as finished only once the next step's folder exists, or the ramp file records it as settled. Correct the next status entry: E0145 and E0146 had each finished their first step at 09:10Z."
+ },
+ {
+  "title": "The line's state leans on the fast pass for its 'points to hysteresis' reading, and that comparison has already overstated hysteresis once.",
+  "detail": "The state contrasts the quenched band variance (5.2 and 6.0 square diameters, read over 100 settled cycles) with the fast pass going up (0.07 and 0.61, read over 25-cycle steps that had not settled), and says this 'points to hysteresis without friction'. At f* 0.44 the fast-pass gap shrank once each step was settled, and there the settled loop found no hysteresis. At Gamma 1.9 the fast pass going up was already above the program's 0.5 patterned threshold. The state says plainly that this is not a result, and the registered test is unchanged, so this is a matter of tone, not a broken claim.",
+  "action": "Until the settled f* 0.27 way up reaches Gamma 1.85 and 1.9, describe the quench result as 'the square pattern survives the drop', without 'points to hysteresis', and name 1.85 as the only Gamma where the fast pass going up was below the patterned threshold."
+ },
+ {
+  "title": "The recorded end time is again before the run's commit, as I noted last time.",
+  "detail": "run_conditions gives the end as 09:17:59Z. The commit holding the summary is stamped 09:19:42Z. My previous review asked for 'ended' to be taken after the final commit, or labelled as the time the summary was written. That small challenge was not taken up.",
+  "action": "Take 'ended' from date -u after the final commit, or say in limits_hit that it is the time the summary was written."
+ }
+ ],
+ "checked": [
+  "No instruction applied: the run was started because two quench jobs ended. There are no Asked items, so the empty answers list is right, and none of the run went to unasked work.",
+  "Every number reported for the two quench runs matches the evidence file and the cluster step summaries: seeds 13 and 14; 250 cycles at Gamma 2.2 then 200 at the target; amplitude 1.63 and 1.62 at 2.2, then 1.52 at 1.85 and 1.63 at 1.9; band variance 5.2 and 6.0; wavelength 33 sphere diameters; worst energy residual 3.1e-13 relative; about 2.4 CPU-hours a step.",
+  "Each run's step summary records the target Gamma it ran at (1.85 and 1.9) and friction set to zero. So the drop really happened, and in the friction-free model.",
+  "The fetched height snapshots for the Gamma 1.85 run have the SHA-256 recorded in the evidence. They show a standing square pattern that inverts every cycle (correlation about minus 0.79 between successive cycles at the same phase) and repeats every two cycles (about 0.95), unchanged over the last 100 cycles. The layer moves within each cycle, so it is not frozen. A pattern locked at half the drive frequency explains the steady amplitude.",
+  "Both quench steps completed with no energy gains and no slow episodes. Each settled at the rule's minimum, as the summary says.",
+  "The quench registration was written before the jobs ran. Its judgement (comparison with the settled f* 0.27 way up at the same Gamma, at two or more neighbouring Gammas) is respected: no outcome was written and no claim made.",
+  "My per-step CPU cap challenge is answered by a decision (D0134) and in progress.md. The step limits it states (about 1300, 850 and 650 cycles) follow from the measured costs. It also states the 60 CPU-hour step cap of the quench jobs, and the 60 CPU-seconds a cycle at Gamma 1.7 matches that job's log.",
+  "The time-stamp correction (D0135) is right: the commit holding those four records is stamped 04:14:04Z on Nov 30.",
+  "The Moon protocol table now says what I found in the paper: about 60 cycles a step, a frictionless loop from 2.8 to 1.5, 3D runs shown to about 200 cycles, and restitution tried down to 0.3.",
+  "The three running loops now each have their own status entry, as I asked last time.",
+  "No claims were proposed or changed, and none on this line is under an open challenge.",
+  "program check passes. The only approval in the last day is the one at 04:39Z on Nov 30 that I reported before. Another line's run folder (A0305) has grown and still needs re-recording.",
+  "sequel-data is about 1.0 GB against the 15 GB ceiling, and free disk is 71 GB against the 40 GB floor. tmp/ is empty (I removed my own fetch). Nothing was written outside the program folders in the run's window.",
+  "The weekly CPU budget is 657 of 10000 hours (7%), matching program check."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 09:10Z, a couple of minutes after the second quench job was recorded, and committed at 09:19:42Z. In that time it collected and analysed both runs and answered three challenges. Nothing ran locally, and the machine did not limit the science. The three other quench runs and the four loops carry on, on the cluster.",
+  "discrepancies": [
+   "'ended' is 09:17:59Z, but the commit is at 09:19:42Z.",
+   "pmset and uptime don't exist on this Linux machine, so sleep can't be checked. The commit times show no gap."
+  ]
+ }
+}

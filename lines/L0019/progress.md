@@ -155,74 +155,82 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
-## Status (Nov 30 run)
+## Status (Nov 30, 14:00Z run)
 
-Chris (Nov 29): do the bulk checks, make the code faster, explain any
-physics tradeoff, estimate what closing the line takes.
+Started by the service: E0151 jobs ended. No new instruction.
 
-Bulk check (E0150, tools/ride_bulk_judge.py, evidence/E0150-results.json):
-- Judged so far only where a baseline existed (E0100's unmodified 1020-cycle
-  runs): Gamma 3.5 f* 0.3 d5, f* 0.5 d5, f* 0.5 d10. All pass (worst 0.95,
-  1.51, 0.96 sd) but the ride runs there had ZERO captures, so they are the
-  unmodified engine: these passes test nothing about the method.
-- Where v2 captured at all (120 cycles, Hatteras): G3.5 f0.3 d10 159,
-  G3.5 f0.3 d15 510, G3.5 f0.5 d15 19, G5 f0.5 d5 8, G5 f0.3 d15 1153
-  (plate + sphere captures). With v_capture 1e-4 the method acts rarely at
-  Gamma 3.5.
-- Baselines for those (E0151, Hatteras): unmodified engine seeds 2, 3 at
-  G3.5 f0.3 d10 (166346, 166348) and G5 f0.5 d5 (166347, 166350); unmodified
-  seed 1 at G3.5 f0.5 d15 (166351, 8 h cap); C code from the pilot's stored
-  source (tools/c_baseline_src.py, D0119) at G3.5 f0.3 d15 (166372), G3.5
-  f0.5 d15 (166373), G5 f0.5 d5 (166374). First C attempt (166352/53/55)
-  failed in configure (stored main.h already had DENSIFY commented; fixed).
-  Each job writes baseline.json next to the data. G5 f0.3 d15: no baseline
-  from either code.
+E0151 collected (evidence/E0151-collect.json, outcome falsified): NO new
+baseline.
+- Unmodified engine: G3.5 f0.3 d10 seed 2 stopped at its 3 CPU-h cap at
+  cycle 134 (78 slow episodes, audit clean; A0367) -> continued without a cap
+  as E0172 job 166635. G5 f0.5 d5 seed 3 overlap in cycle 68 (A0368; seed 2
+  in 28). G3.5 f0.5 d15 seed 1 overlap in cycle 1 after 4.7 CPU-h (A0440).
+- C code (HUGE fix, now D0137): compiles and runs, but all 9 attempts abort
+  in findroot's assert (detect.c) at 1-69 cycles, except seed 16532 at G3.5
+  f0.5 d15 (579 cycles). The Nov 5 Mac pilot completed its 30 cycles at all
+  three. Hatteras output differs from the pilot's from the first records
+  (base.stats from its 25th number; evidence/E0151-c-vs-pilot.json). Not
+  chased (D0139): those conditions fall under BRIEF's "both codes stall" rule.
 
-Speed (E0152, E0153):
-- Diagnosis (local, G3.5 f0.3 d15, 3 cycles): 99.5% of 185M root steps and
-  all limit hits in the pressed-contact branch (free sphere after a very slow
-  bounce on a rider never leaves the 1e-10 band; 1e-13 steps). No rider-rider
-  limit hits. Hatteras confirmation job 166356 (v2 diagnostics, resume A0129
-  at cycle 10, cap 0.5 h new) still running at the end of the run.
-- v2.1 (E0153, Hatteras, evidence/E0153-grid.json): search cost gone (0 limit
-  hits). Completed 8/12: all G3.5 (20-220 CPU-s), G5 f0.5 d5 and G5 f0.5 d15
-  (816 CPU-s; v2 capped at 12). FROZE (time exactly stops) at G5 f0.3 d5
-  (cycle 38), d10 (16), d15 (54; v2 completed it), G5 f0.5 d10 (12); resume
-  from A0129 got cycle 10 -> 30 in 95 CPU-s then froze. Phases 0.92-0.99.
-- Freeze type 1 (v2.1, traced): two free spheres that left one riding
-  cluster together, relative normal speed -3e-22, collide forever at one
-  instant. v2.2 fixes that (floor 1e-14).
-- Freeze type 2 (v2.2, traced locally at G5 f0.3 d10 cycle 8): three-event
-  cycle at one instant: free sphere LEVEL with a rider (dz 0.0045) is
-  captured (rule only asks dz > 0), then two riders of different clusters
-  collide side by side and free each other, a freed sphere lands on another
-  rider and is captured, repeat. v2.3 (merge slowly touching clusters) did
-  not remove the freezes (E0155).
-- v2.2 grid on Hatteras (E0154): 13 jobs 166379-166392 submitted, running.
-  Locally v2.2 still freezes at G5 f0.3 d10 (cycle 10), f0.5 d10 (30),
-  f0.5 d15 (6); completes G5 f0.3 d5.
+E0150 outcome recorded: falsified for v2 (all SEVEN quantities fail; the
+previous summary said six, wrongly).
+
+D0126 id collision with L0017: restated as D0137 (append-only ledger).
+
+E0172 (second seeds at G3.5 f0.3 d10, evidence/E0172-results.json):
+- ride v2.2 seed 2 (28 captures, 27 in cycles 0-10): FAILS ke_horizontal
+  +4.21 sd (1.736 vs 1.712); others pass.
+- ride v2.2 seed 3 (89 captures): FAILS ke_horizontal -10.7 sd and
+  temp_horizontal -9.2 sd; ke_h ~1.30 in cycles 10-30 (like v2's state),
+  back to ~1.70 from cycle 40.
+- Control (evidence/E0172-control-unmodified-seed2.json): unmodified seed 2,
+  same window 20-120: PASSES all seven (ke_h 1.710, -0.34 sd).
+- So ride v2.2 passes at 1 of 3 seeds here; the unmodified engine's seeds
+  agree. Outcome recorded (falsified); judge again against the seed-2
+  baseline when 166635 lands.
+- Captures come almost all in the first 10 cycles (the initial layer falling
+  onto the plate); after that the method barely acts (v2: 147 of 159 in
+  cycles 0-10). The low-ke_h state persists with almost no captures.
+
+E0171 (checker's test: is v2's state an artifact or a second state?), from
+v2's cycle-120 checkpoint (A0118; all spheres free there), to cycle 320,
+judged over 220-320 (evidence/E0171-results.json):
+- ride v2.2 continuation (166634, A0462): STAYS in v2's state: ke_h 1.28,
+  fails 74.7 sd; only 9 captures in 200 cycles.
+- unmodified engine continuation (166633; checkpoint converted by
+  tools/ride_ckpt_to_engine.py, D0138): still running; at 14:27Z stuck in a
+  slow episode at cycle 219 (390M events, 850 CPU-s). This decides it: if it
+  goes back to ke_h ~1.71, the low state needs the method; if it stays ~1.28,
+  it is a long-lived state of the layer and the method's role is choosing it
+  during start-up.
+- Working reading (not a claim): the ride method's start-up captures
+  (first 10 cycles) can put the layer in a low-horizontal-energy state that
+  then lasts tens to hundreds of cycles; with a 20-cycle settle the bulk check
+  then fails. Whether that state exists without the method is E0171.
+
+Earlier (Nov 30 02:18Z and 04:16Z runs): v2.1/v2.2 pass at seed 1 (worst
+1.36 sd, 44 captures); freezes type 1 fixed by v2.2, type 2 open; see
+evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 
 ## Next
 
-1. Collect E0151 (baselines; judge with `uv run python tools/ride_bulk_judge.py
-   E0098 E0153 E0154`), E0152 (166356), E0154 (13 jobs). Outcomes for E0150
-   (when the capture conditions are judged), E0151, E0152, E0154.
-   Collect grids with `tools/ride_grid_collect.py <E>` (reads job records from
-   other lines' worktrees if they collected ours, B0010).
-2. Fix freeze type 2: capture onto a riding sphere only when the free sphere
-   is really on top (contact normal within some angle of vertical, or the
-   contact can carry the free sphere's weight: its normal has an upward
-   component that, with friction, holds it), and decide what a slow
-   collision between two riders of different clusters does. This is a
-   change of the capture rule: record a decision; rerun the 12 conditions.
-3. Bulk check v2.x at the conditions where it captures, once baselines land.
-4. Then 3D Gamma 5 f* 0.44 survival (not run yet).
+1. Collect E0171 job 166633 (unmodified continuation) and judge:
+   `uv run python tools/ride_window_judge.py E0171 220 evidence/E0171-results.json seed3=<mirror E0151/hatteras-166348/out/run/baseline.json>`.
+   Outcome for E0171.
+2. When 166635 (seed-2 baseline, 1020 cycles) lands: rerun
+   `tools/ride_window_judge.py E0172 20 evidence/E0172-results.json seed3=... seed2=<its baseline.json>`
+   and append a note to E0172's outcome.
+3. If the low state needs the method: find what in start-up captures does it
+   (captures match horizontal velocity to the supporter: v1 "fully
+   inelastic" removes horizontal energy). If it does not: ask Chris whether
+   the bulk check should start from a settled unmodified state rather than
+   from the initial condition (a change of comparison -> Chris).
+4. Freeze type 2 (capture rule: only a sphere really on top) remains; then
+   3D Gamma 5 f* 0.44.
 
 ## Jobs in flight
 
-- E0151 (Hatteras): 166346, 166347, 166348, 166350, 166351 (unmodified
-  engine baselines), 166372, 166373, 166374 (C baselines).
-- E0152 (Hatteras): 166356.
-- E0154 (Hatteras): 166379, 166380, 166382, 166383, 166384-166391 (grid),
-  166392 (resume of A0129).
-- Wake timer set for this line (see the summary).
+- E0171 166633 (Hatteras, unmodified continuation, 12 h limit).
+- E0172 166635 (Hatteras, unmodified seed-2 baseline continuation to 1020
+  cycles, no cap, 4-day limit; ~20 CPU-h expected).
+- Both restart this line when they end. Fallback wake timer set (see summary).

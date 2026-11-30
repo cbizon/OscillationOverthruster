@@ -1,0 +1,63 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0014",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run did what Chris asked: both pinned figures exist, they are drawn by a committed script from recorded data, and every count and amplitude I checked matches the evidence. But one scientific statement it now repeats everywhere is wrong. The 'stripes at f* 0.74' above Gamma about 4 (in the line's state, the headline, PROGRAM.md and the phase diagram) are not stripes. The layer there is two flat regions whose heights swap every drive cycle, with one sharp step between them that runs across the box: a kink, not a striped pattern. Separately, the hysteresis figure says the box-scale structure it leaves out is '4 to 9 times' the pattern's height variation. That ratio is for variance; in height it is about 2 to 3 times.",
+ "findings": [
+  {
+   "title": "The 'stripes' at f* 0.74 above Gamma about 4 are a single kink across the box, not a stripe pattern.",
+   "detail": "Above Gamma 4 at f* 0.74, the classifier labels 119 steps 'stripes', and every one of them has its dominant wavelength at 100 sphere diameters, the whole box (pattern shapes for every step, E0169). The classifier's band runs from an eighth of the box up to the whole box, so a single box-wide mode counts as a pattern. I fetched one step (f* 0.74, Gamma 5.5 on the way up), checked its checksum against the manifest, and reran the classifier: it reproduces 'stripes', wavelength 100 D, 94% of the power in one mode. The height map averaged along that mode shows two flat plateaus, about 1 D above the mean on one side of the box and about 1 to 2 D below it on the other. They are joined by a sharp step a few cells wide, and the sign flips from one drive cycle to the next and returns after two cycles. That is the flat, period-doubled state with a kink between regions moving out of phase, not stripes. The same box-wavelength mode is dominant in 58 to 82 of the 'mixed' steps above Gamma 4 at each of f* 0.27 to 0.44, in 16 'stripes' steps at f* 0.50, and in the first patterned steps at f* 0.57 (Gamma 3.95 and 4.0). The phase diagram's legend and notes don't warn about this. The line's state, the headline, the summary's result for the shape labelling and PROGRAM.md all say 'stripes at 0.74'. The real short-wavelength amplitude does rise there, from 0.07 D at Gamma 4.5 to 0.95 D at Gamma 6. So something besides the kink may be forming at higher Gamma, but the label doesn't show what.",
+   "action": "Recompute the shape label with the box-scale modes excluded (wavelengths of a third of the box and shorter, the same band the hysteresis figure's amplitude uses), or mark steps whose dominant wavelength is half the box or more as 'kink / box-scale' on the phase diagram. Redraw the figure. Correct the line's state and PROGRAM.md to stop saying 'stripes at f* 0.74', and check what the short-wavelength structure at f* 0.74, Gamma 5 to 7 actually is. All of this uses stored data and is one session's work."
+  },
+  {
+   "title": "The hysteresis figure and the summary overstate the left-out box-scale structure: '4 to 9 times' is a variance ratio, about 2 to 3 times in height.",
+   "detail": "The evidence records the median of A_all squared over A squared, from Gamma 5 up: 4.0 at f* 0.50 to 9.1 at f* 0.27. The plotted amplitude is a height in sphere diameters, and the median of A_all over A for the same steps is 2.0 to 3.0. The figure's note says 'the height variation including it is about 4 to 9 times the pattern's', which a reader will take as heights. The summary says 'box-scale structure carries about 4 to 9 times the height variation of the pattern', which is wrong twice over: the ratio is of variances, and it is the total including the pattern, not the box-scale part alone. The decision record for the figure (D0132) correctly calls it a variance ratio.",
+   "action": "Change the figure's note to 'about 2 to 3 times the pattern's amplitude (4 to 9 times its variance)' and redraw. Use the same wording in the line's records from now on."
+  },
+  {
+   "title": "The shape-labelling experiment was registered after most of its labels already existed.",
+   "detail": "The registration of the shape labelling (E0169) is stamped 05:55. The label files for f* 0.27 to 0.65 were written between 05:50 and 05:55, including the windows its predictions (b) and (c) are about. The registration and the outcome were committed together at 06:03. Prediction (b) failed anyway and the run reports that honestly, so nothing was gained by the order. Still, nothing shows the predictions were written before the data.",
+   "action": "Append the registration, and commit it, before starting the run, even for a short analysis on stored data."
+  },
+  {
+   "title": "The recorded end time is later than the run's last commit and later than this review started.",
+   "detail": "run_conditions.ended says 06:14:00Z. The run's last commit is at 06:03:48Z, and this check started at 06:06Z. The end time was evidently estimated ahead of time, not measured.",
+   "action": "Record 'ended' from the clock when the summary is written."
+  },
+  {
+   "title": "The per-step input checksums in the evidence are copied from the manifest, not computed from the files the classifier read.",
+   "detail": "tools/l0014_shape_collect.py fills fields_sha256 from ledger/manifests/A0057-2.tsv. Tonight another line cleared the shared download folder mid-run, so a truncated input was a real risk. The count check (213 labels a loop) would catch a missing step, but not a corrupt one. The one file I fetched matched its manifest checksum and gave the same label, so I have no sign of a problem.",
+   "action": "Have the labelling script hash each fields.npz as it reads it and compare with the manifest, failing on a mismatch."
+  }
+ ],
+ "checked": [
+  "Rerunning tools/l0014_pinned.py on evidence/E0169-results.json reproduces both pinned SVGs byte for byte.",
+  "All 80 label files in the labelling artifact (A0413) match the size and SHA-256 recorded in the evidence.",
+  "The amplitudes A and A_all for all 2130 steps in E0169's evidence are identical to those in the fast-pass evidence (E0060).",
+  "Rerunning the unchanged classifier on one fetched step (f* 0.74, Gamma 5.5, way up) reproduces its recorded label, band variance and wavelength.",
+  "Prediction counts in the outcome match the evidence: 19 of 19 and 17 of 17 'mixed' at f* 0.50; no patterned step below Gamma 3.5 at f* 0.57 to 0.84; squares lead the clear labels below Gamma 3 at f* 0.27 (6 of 24 up, 8 of 26 down) and 0.30 (5 of 23, 5 of 25).",
+  "The onset values in the line's state (way up first patterned at Gamma 1.95 at f* 0.27 to 2.5 at f* 0.44; way-down gaps of 0.1 to 0.15 at f* 0.30 to 0.38, at least 0.25 at f* 0.27, none at 0.44) match the evidence, with the onset defined as amplitude at least 0.5 D.",
+  "Every one of the 2130 steps has outcome 'completed', so the figure's statement that none failed or was stopped holds.",
+  "The phase diagram states the engine, box size, N, layer depth, seed count and the date of the newest data, as the pinned description asks.",
+  "The session proposed and changed no claims, and every statement is qualified as one seed at the fast rate, not a physical result.",
+  "Free disk is 71 GB (floor 40), the data folder is about 1 GB (ceiling 15), tmp/ is empty, and no jobs are listed as running.",
+  "ps and pmset do not exist on this Linux machine, as the run says, so its CPU figure (1.2 hours, 8 processes for about 9 minutes) is an upper bound, not a measurement."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Generate the pinned artifacts.",
+   "verdict": "answered",
+   "finding": "Copied word for word. Both pinned items Chris described exist as committed SVGs drawn from recorded data by a committed script, and they regenerate exactly. To mark the phase diagram by pattern, the run labelled every stored step (E0169). That was needed for the figure, not unasked work. The three registered predictions were a small extra. The content has a flaw: above Gamma about 4, the shape marks largely describe a box-wide kink, not a pattern, and the f* 0.74 column shows that kink as 'stripes' (first finding). Chris's most recent pinned entry for this line lists only the hysteresis diagrams. The run kept the phase diagram too, which follows the Nov 25 entry and seems right, but Chris may want to confirm."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 05:43 when the service started it, did all its work on stored data in about 20 minutes, and left nothing running. Another line clearing the shared download folder cost a few minutes but did not limit the science.",
+  "discrepancies": [
+   "'ended' is recorded as 06:14Z, after the last commit (06:03:48Z) and after this review began (06:06Z).",
+   "cores_available is given as 36. budgets.yaml describes a 14-core Mac, but this run was on a Linux host, and the start-of-run load average was not recorded, so this can't be checked.",
+   "Sleep and wake could not be checked: pmset does not exist here, as the run says."
+  ]
+ }
+}
