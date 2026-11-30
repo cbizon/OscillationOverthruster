@@ -468,10 +468,32 @@ Started by Chris (service start). Summary: `sessions/2026-11-30-L0014.json`.
   step for step with the earlier onset survey (E0144). Without friction, in
   25-cycle steps, no pattern forms below Gamma about 4 at f* 0.50 and
   above, so no high-frequency stripes; higher up there are squares at
-  f* 0.57 and stripes at 0.74. Most patterned steps are labelled 'mixed'.
+  f* 0.57, and what this label called stripes at 0.74 is a kink (corrected
+  in the next run, E0186). Most patterned steps are labelled 'mixed'.
 - Near onset the way down stays patterned 0.1 to 0.15 in Gamma below the
   way up at f* 0.30 to 0.38 and to the bottom of the loop at 0.27; one seed
   at the fast rate, so possibly ramp lag (L0017 tests it).
+
+### L0014 (fast pass, friction off), Chris's answer of Nov 30: f/2 and f/4 on the diagram, images, kinks, the missing subharmonic flat (ran Nov 30 17:42Z)
+
+Started by Chris (service start). Summary: `sessions/2026-11-30-L0014-2.json`.
+
+- Every stored step now has a period label (repeats every cycle, every two
+  (f/2), every four (f/4), or unsteady) for the pattern and for the
+  box-scale structure, plus a kink label (E0186). The pinned phase diagram
+  shows them in three panels, and a new pinned figure shows eight
+  representative height maps over four cycles.
+- Without friction, patterns repeat every two cycles below Gamma about 4.5,
+  and every four cycles from Gamma 4.3 to 5.15 at f* 0.57 to 0.84; at
+  f* 0.27 to 0.44 above Gamma 4.5 they are unsteady.
+- A subharmonic flat layer exists at f* 0.50 to 0.84 between Gamma about
+  3.8 and 5.15 (uniform at 0.65 and 0.84, split by a kink at 0.74; the
+  earlier 'stripes at 0.74' were that kink). At f* 0.27 to 0.44 patterns
+  persist through that range, so there is no flat stage.
+- Matched with the friction baseline where both run (to Gamma 4.05 to 4.4),
+  friction makes patterns stronger, not weaker (E0187), so missing
+  dissipation does not explain the missing flat stage there. One seed,
+  25-cycle steps.
 
 ### L0020 (grapenuts), Chris's instruction of Nov 29: tune stiffness and kick step until every check passes (ran Nov 30 03:11Z)
 
@@ -2370,9 +2392,11 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
-- **Fast pass, friction off (L0014, Nov 30 05:43Z run):** nothing
-  running; both pinned figures drawn. Waiting for Chris: close the line, or
-  keep it for redrawing with a better pattern measure.
+- **Fast pass, friction off (L0014, Nov 30 17:42Z run):** nothing
+  running; phase diagram redrawn with period and kink labels, images
+  pinned. Waiting for Chris: are the figures what was wanted, and close the
+  line? Remaining physics needs new runs in other lines (a slow loop through
+  the flat window, L0017; friction above Gamma 4.4).
 - **Nudge fast pass (L0015, Nov 26 09:01Z run):** nothing running. Waiting
   for Chris: a bigger step cap from Gamma 4.6 to 5.0, or a short cost probe
   from the saved 4.6 state (new experiment); what "per run" means; whether
