@@ -22,6 +22,7 @@ too large to fetch.
 """
 import importlib.util
 import json
+import re
 import shutil
 import stat
 import sys
@@ -52,6 +53,16 @@ def main():
         for path in destination.rglob("*"):
             if path.is_file():
                 path.chmod(path.stat().st_mode | stat.S_IWUSR)
+        # The stored main.h was already configured once, so DENSIFY is
+        # commented out there; configure() expects the port's active line and
+        # comments it out itself.  Restore the port's line first.
+        header = destination / "main.h"
+        text = header.read_text()
+        text, count = re.subn(r"^//#define[ \t]+DENSIFY\b(.*)$", r"#define DENSIFY\1",
+                              text, count=1, flags=re.MULTILINE)
+        if count != 1:
+            raise ValueError("stored main.h has no commented DENSIFY line")
+        header.write_text(text)
         hashes = dict(pilot["source_hashes"])
         hashes["stored_src_tree"] = cb.tree_sha256(destination)
         hashes["stored_src_from"] = str(src)
