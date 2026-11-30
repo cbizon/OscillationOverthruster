@@ -19,7 +19,7 @@ L0018 are still running.
   (nudge f* 0.33 to 0.84 from the E0089 continuation folders only) and D0131
   (patterned at band variance >= 0.15 D^2; counts also at 0.5).
 - Nov 30 14:54Z: one-job submit timed out twice (B0013); split per model
-  (D0144). Baseline part became Hatteras job 166747.
+  (D0151, first recorded under the duplicated id D0144). Baseline part became Hatteras job 166747.
 - Nov 30 16:06Z (service, job 166747 ended): baseline part collected
   (artifact A0529, 10 loops, 481 steps), friction-off halves too (jobs
   166779, 166780; onset at 0.15 D^2: Gamma 1.9-2.3 at f* 0.27-0.44, 4.0-5.4
