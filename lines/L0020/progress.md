@@ -44,7 +44,7 @@ Results (seed 1 unless said):
   quantities fail), PASSES at k 1e8 n80 (worst 1.1 sd). KE series: the
   stiff runs settle at ~1.25, engine and k1e8 at ~1.75. Unknown whether this
   is the setting or a seed-chosen pattern state (baseline is one engine
-  seed, A0302). E0166 tests it (seeds 2, 3 at both stiff settings).
+  seed, A0302). E0172 tests it (seeds 2, 3 at both stiff settings).
 - Otherwise every finished run survives 120 cycles with no slow episode
   (22 runs across three settings) and passes bulk where a baseline exists.
 - Candidate passing setting: **k 1e8, n 80** (k 1e7 failed bulk at Gamma
@@ -59,9 +59,9 @@ Results (seed 1 unless said):
 ## Plan (decide alone; don't ask Chris between steps)
 
 1. Collect E0160/E0161 seed 1 (Gamma 5 d10/d15 and 3D, all three settings);
-   rerun `tools/tune_judge.py E0160 E0161 E0166 E0168 --out
+   rerun `tools/tune_judge.py E0160 E0161 E0172 E0168 --out
    evidence/E0160-E0161-judge.json` (rename fine) and `tools/tune_tables.py`.
-2. E0166: if seeds 2, 3 of the stiff settings also fail at G3.5 f0.3 d10,
+2. E0172: if seeds 2, 3 of the stiff settings also fail at G3.5 f0.3 d10,
    stiff settings fail bulk -> the passing setting is k 1e8 n80 (if its
    seeds 2, 3 pass). If they pass, it is a pattern-state lottery: ask L0019
    / propose more engine seeds at that condition.
@@ -100,7 +100,7 @@ Results (seed 1 unless said):
   (G3.5 f0.3 d5,10,15; f0.5 ...; G5 ...; 3D), seed 2 then seed 3: 166492,
   166493, 166494, 166495, 166496, 166497, 166499, 166500, 166502, 166504,
   166505, 166506, 166507 | 166508, 166510, 166512 ... 166522.
-- E0166 (seed check, G3.5 f0.3 d10): 166488, 166489 (k1e10 n320 seeds 2, 3),
+- E0172 (seed check, G3.5 f0.3 d10): 166488, 166489 (k1e10 n320 seeds 2, 3),
   166490, 166491 (k1e9 n80 seeds 2, 3).
 - E0168 (k 1e8, seed 1, full grid): n40 = 13 jobs 166523 to 166536 in grid
   order (--max-cpu-hours 60); n20 = 13 jobs 166537 to 166549, without a cap
@@ -110,6 +110,7 @@ Results (seed 1 unless said):
   own default is 40). Older jobs carry 12 or 60: if one stops on its cap
   (outcome cpu_budget), continue it from its checkpoint (--resume, --input
   the artifact) without a cap; don't restart.
-- **B0011:** E0166 id collides with L0009's E0166 (registered 7 min after
-  ours). Ours stays; don't touch L0009's runs/E0166/.
+- **B0011 (resolved Nov 30):** this experiment was first registered as E0166, the
+  number L0009 also registered; it is E0172 now. Its four jobs' folders on
+  Hatteras keep E0166 in their paths.
 - Timer: `program wake` set for 09:02Z Nov 30.
