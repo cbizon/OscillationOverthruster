@@ -4,7 +4,9 @@ budgets:
   # Simulation CPU time, measured from the runs, not estimated.
   cpu_hours:
     - {max: 10000, per: week, where: [local, hatteras]}
-    - {max: 100, per: run, where: [local, hatteras]}
+    # Per run on the Mac only. A Hatteras job runs until it answers its
+    # question; the weekly limit above is what bounds it.
+    - {max: 100, per: run, where: [local]}
   # Includes simulations left running by earlier sessions. The Mac has 14
   # cores; 10 leaves room for Chris's own work.
   concurrent_cores:
