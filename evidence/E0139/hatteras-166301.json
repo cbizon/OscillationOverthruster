@@ -1,0 +1,53 @@
+{
+  "host": "hatteras",
+  "job_id": "166301",
+  "experiment_id": "E0139",
+  "line_id": "L0009",
+  "commit": "26ac10eaddadc09d97964c4cb70a61ca9c7ee165",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0009",
+      "commit": "26ac10eaddadc09d97964c4cb70a61ca9c7ee165",
+      "branch": "line/L0009"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0009",
+      "commit": "74624b34dd56928ed86b1227dcd09f5ec798af33",
+      "branch": "method/rest"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "daeff9b8f7b81a43d5473db5f0aada81e8a203e0",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0240",
+      "path": "out/run/cur.pkl"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "set -u; C=$PWD; O=$ROBOROBO_OUT; E=$(cd ../engine && pwd); git -C $E rev-parse HEAD > $O/engine_commit.txt; IN=$(find $ROBOROBO_IN -name cur.pkl | head -1); echo \"input=$IN\" > $O/setup.txt; cd $E; NUMBA_CACHE_DIR=$O/nb PYTHONPATH=$E uv run --project $C python scripts/rest_plate/run_on.py $IN 22.36 0.01 100800 $O/run 3600 300 > $O/run_on_stdout.txt 2>&1; echo \"rc=$?\" >> $O/setup.txt; rm -rf $O/nb",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0009"
+  ],
+  "sbatch": {
+    "time": "30:00:00",
+    "mem": "4G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0139/20261129T235102Z",
+  "submitted_at": "2026-11-29T23:51:02Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:05:32",
+  "cpu_hours": 0.092,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0139/hatteras-166301",
+  "ended_at": "2026-11-29T23:58:32Z",
+  "artifact_id": "A0244",
+  "record": "evidence/E0139/hatteras-166301.json"
+}
