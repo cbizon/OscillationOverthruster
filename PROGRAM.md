@@ -308,6 +308,17 @@ The five options in `notes/contact-options.md`.
   tools/l0013_phase_diagram.py. Line purpose written (it had none).
 - Next: collect E0167, draw the diagram, judge nudge against baseline
   labels; then amplitude against Gamma for the three models side by side.
+### L0013 (phase diagrams), timer: is the pattern survey job on Hatteras? (ran Nov 30 14:54Z)
+
+- Current state: the survey (E0167) never became a job: the single submit
+  copies about 5 GB of inputs on Hatteras and runs past the service's
+  30-minute limit per call, twice (blocker B0013). It is now split per
+  contact model (D0144): the baseline part runs as Hatteras job 166747;
+  the nudge part and the friction-off part (in two halves) are being
+  submitted one after another in the background.
+- Next: a timer restarts the line at about 16:58Z to confirm the three
+  other jobs exist, then collect all four, merge, draw the pinned diagram
+  and judge E0167.
 ### L0016 (baseline fast pass), Chris's instruction of Nov 29: the phase diagram (ran Nov 30 05:44Z)
 
 Started by Chris. Summary: `sessions/2026-11-30-L0016.json`.

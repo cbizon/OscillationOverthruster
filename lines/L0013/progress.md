@@ -10,6 +10,9 @@ L0018 are still running.
 
 ## What's done
 
+- Nov 30 14:54Z run (timer): no E0167 job existed; resubmitted, timed out
+  again; split per model (see Jobs in flight).
+
 - Nov 13 to 18: plan, pilots, recorder, amplitude; fast passes started
   (see `evidence/phase-diagram-plan.md`, PROGRAM.md RQ2).
 - Nov 30 (first run of this line on its own): all three fast passes stored
@@ -30,26 +33,30 @@ L0018 are still running.
 
 ## Jobs in flight
 
-- E0167 survey job: the second submit (started 05:00Z, inputs A0057, A0068,
-  A0061:nudge-3d-f0.27, A0061:nudge-3d-f0.30 and the eight E0089 folders) was
-  still copying inputs on Hatteras when the Nov 30 run ended at about 05:32Z,
-  so no job id is known. FIRST THING next run: `program jobs` and look for an
-  E0167 job (or `~/Projects/experiments/sequel-data/jobs/hatteras-*.json`
-  naming E0167). If none exists and no submit is running, resubmit the same
-  command (in sessions/2026-11-29-L0013.json and the commit history), run
-  in the background with a 2-hour limit, or split it into three jobs, one per
-  model, so each copy is smaller. Expected under 2 CPU-hours. A timer
-  restarts the line at about 07:58Z Nov 30.
-  The first submit attempt (04:40Z) was stopped by the agent tool's
-  10-minute background limit while Hatteras copied the 6 GB of inputs; no
-  job was created, but a partly filled run folder for E0167 may be left on
-  Hatteras (the agent may not delete there).
+- E0167 survey, split per contact model (decision D0144, blocker B0013:
+  the one-job submit copies ~5 GB on Hatteras and runs past the service's
+  30-minute per-call limit; it failed that way at 05:00Z and 14:55Z Nov 30,
+  no job created). Copy speed seen: 0.7 GB in about 7 minutes.
+  - baseline: Hatteras job 166747 (submitted 15:43Z Nov 30, input A0068),
+    writes out/E0167-survey-baseline.json.
+  - nudge (inputs A0061:nudge-3d-f0.27, :nudge-3d-f0.30 and the eight E0089
+    folders), then friction off in two halves (A0057:mu0-3d-fF, f* 0.27-0.44
+    and 0.50-0.84): submitted one after another by the detached script
+    ~/Projects/experiments/sequel-data/logs/E0167-submit-chain.sh, started
+    ~15:44Z; logs E0167-submit-{nudge,mu0-a,mu0-b}.log in the same folder,
+    E0167-submit-chain.done when all three calls returned. Outputs
+    E0167-survey-nudge.json, -mu0-a.json, -mu0-b.json.
+  - FIRST THING next run: `program jobs`; read the three submit logs. Any
+    part without a job: resubmit it alone (commands in the chain script).
+    If a half still times out, split further by frequency.
+  - Timer set for about 16:58Z Nov 30.
 
 ## Next
 
-1. `program jobs`; the survey JSON lands in
-   `~/Projects/experiments/sequel-data/mirror/E0167/hatteras-<job>/out/E0167-survey.json`.
-   Copy it to `evidence/E0167-results.json` (record path, size, SHA-256).
+1. `program jobs`; the four survey JSONs land in
+   `~/Projects/experiments/sequel-data/mirror/E0167/hatteras-<job>/out/`.
+   Merge them (same format, disjoint model/f* keys) into
+   `evidence/E0167-results.json` (record each source path, size, SHA-256).
 2. Draw the pinned diagram from it; commit `lines/L0013/pinned/phase-diagram.svg`.
 3. Judge E0167 against its three predictions (counts at 0.15 and at 0.5 D^2)
    and write the outcome. Check by eye a handful of steps where nudge and
