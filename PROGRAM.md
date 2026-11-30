@@ -310,7 +310,7 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   standard deviations), while stiffness 1e8 with 80 kicks passes there and at
   every other condition with a baseline. Seeds 2 and 3 of the stiff settings
   at that condition are running, to tell a setting effect from a
-  seed-chosen state (E0172).
+  seed-chosen state (E0173).
 - Energy: the referee's 1e-8 per cycle is out of reach (depth-15 layers
   would need about 1e5 to 3e6 kicks per contact time, hundreds to hundreds of
   thousands of CPU-hours a run; evidence/E0158-results.json). As Chris
@@ -2298,7 +2298,7 @@ Earlier items (before Nov 18) are in the git history of this file.
   passing setting (`lines/L0020/progress.md`).
 - **Grapenuts (L0020), from the Nov 30 04:34Z run:** collect seed 1 at the
   Gamma 5 deep conditions and 3D (E0160, E0161), the seed check at Gamma 3.5,
-  f\* 0.3, depth 10 (E0172), seeds 2 and 3 at stiffness 1e8 with 80 kicks
+  f\* 0.3, depth 10 (E0173), seeds 2 and 3 at stiffness 1e8 with 80 kicks
   (E0161) and the back-off to 40 and 20 kicks (E0168); rejudge and rebuild
   `lines/L0020/pinned/tuning-tables.md`; then the 3D 60,000-sphere
   conditions Chris asked for after the survival case
