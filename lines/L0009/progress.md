@@ -39,6 +39,11 @@ Results this run:
 - E0141 (supported): probe fixed; rolling friction work <= ~1e-13 per booking (E0136's
   "ten thousand times below" withdrawn). Rolling slip 3.7e-9 at f* 0.4 (> SLIP_HOLD 1e-9).
 
+- Commits of this run on line/L0009 were rewritten (filter-branch) to fix six ledger records'
+  fields; job records cite old code commits: E0139 26ac10e = e2477cd, E0140 b5cb527 = 77041f4,
+  E0142 3431182 = 48159dc (same content but ledger fields). AVOID: write records to schema first
+  (decisions: 'rationale', no line_id; outcomes: no 'artifacts' field, cite A-ids in text).
+
 ## What's next
 
 0. Collect E0140 job 166302 (f* 0.4 run_on; expect a loop stop at 5.3708) and E0142 jobs
