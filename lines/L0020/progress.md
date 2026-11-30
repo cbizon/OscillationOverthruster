@@ -6,102 +6,100 @@ Evaluation means both having the checker look at it, but also building a
 phase diagram, comparing energies to baseline, etc."
 
 **Current instruction: `lines/L0020/instruction.md`, entry of 2026-11-29
-21:56 (Chris).** Tune only the spring stiffness and the kicks per contact time
-until grapenuts passes all checks at every grid condition (survival 120
-cycles, bulk vs baseline, energy), then back off to the cheapest passing
-setting; report physics and cost tables per setting. Don't check in between
-steps; keep going across runs. Three seeds for any setting reported as
-passing.
+21:56 (Chris), plus Chris's two answers of 23:19 and 23:21.** Tune only the
+spring stiffness and the kicks per contact time until grapenuts passes all
+checks at every grid condition (survival 120 cycles, bulk vs baseline,
+energy), then back off to the cheapest passing setting; report physics and
+cost tables per setting. Don't check in between steps; keep going across
+runs. Three seeds for any setting reported as passing.
+- Answer 23:19: the "no net gain" energy rule is not applied literally; "If it
+  passes bulk physics then we're good" (D0128: energy reported, not a gate).
+- Answer 23:21: "the 3D case" = first the 3D survival case (Gamma 5, f* 0.44,
+  N 2400, L 20), then the 3D 60,000-sphere bulk conditions. **Not started:**
+  do the 60k after a 2D/3D-2400 passing setting exists (check
+  referee/README.md for the 60k conditions; cost first with a short pilot).
 
-## State (Nov 30, 03:11Z run, started by the service; summary sessions/2026-11-29-L0020.json)
+## State (Nov 30, 04:34Z run; summary sessions/2026-11-29-L0020-2.json)
 
 Code: clone `~/Projects/experiments/sequel-data/grapenuts`, branch **tune**
-(8ae75b5 = contact-energy + `scripts/isolated_collision.py`; engine 486d8eb
-unchanged). Local worktree `sequel-data/worktrees/grapenuts-ce` is on branch
-tune. The audit already counts springs' dissipation
-(`scripts/sequel_long_contact.py`, `energy_residual_rel`), so the
-instruction's first energy step was already in place (D0121).
+(8ae75b5; engine 486d8eb unchanged). Local worktree
+`sequel-data/worktrees/grapenuts-ce` on branch tune. Grid summaries already
+carry the per-contact diagnostic (`soft.contacts_gained` etc.).
 
-Tools (sequel repo, this branch): `tools/tune_collect.py` (survival, net and
-single-cycle residual, overlap, CPU/cycle from run folders),
-`tools/tune_judge.py` (bulk judge of Hatteras jobs against baselines; baseline
-map inside; checked: reproduces E0100's verdicts), `tools/tune_submit_grid.sh
-E K N "SEEDS" MAXH` (13-condition grid), `tools/tune_plot.py` (pinned plot),
-`tools/tune_iso_fit.py`.
+Tools (this branch): `tools/tune_judge.py E... --out` (bulk judge of all
+ended jobs, baseline map inside), `tools/tune_tables.py JUDGE... --out
+lines/L0020/pinned/tuning-tables.md` (the per-setting tables, pinned),
+`tools/tune_scaling.py` (energy/cost power-law fits, extrapolation to 1e-8),
+`tools/tune_collect.py`, `tools/tune_plot.py` (pinned SVG),
+`tools/tune_submit_grid.sh E K N "SEEDS" MAXH`.
 
-Results so far:
-- **E0156 (done)**: isolated spring collision always gains energy against
-  the books; ~1/n^2 in kicks n; stiffness-independent head-on; at n = 1280
-  still 3e-7 to 7e-6 (slow pair flattens above 160). 1e-8 for one collision
-  needs ~1e4 kicks.
-- **E0157 (done)**: 2D depth-5 layers, k 1e7-1e9 x n 20-320: error falls with
-  both knobs (stiffer = fewer springs). Net is a loss at k = 1e7, a small gain
-  at Gamma 3.5 f* 0.5 for k >= 1e8 at coarse steps.
-- **E0159 (local, partly done)**: Gamma 3.5 f* 0.5 d5 meets 1e-8 per cycle at
-  k = 1e10, n >= 1280 (range -7.6e-9..+2.1e-9). Gamma 5 f* 0.3 d5 doesn't:
-  k 1e10 n 1280 worst -9.8e-8; k 1e9 n 1280 a cycle at -3.7e-7. Still running:
-  Gamma 5 f* 0.3 at k1e10 n1280/2560, k1e9 n1280/n2560.
-- **E0158 (Hatteras, running)**: deep (depth 15, f* 0.3, Gamma 3.5 and 5),
-  k 1e8/1e9/1e10 x n 80/320/1280, 15 cycles. First: at n = 80 net -2.5e-5
-  to -1.4e-4 (100x shallow), 31-78 CPU s/cycle. k = 1e10 survives 15 cycles
-  at Gamma 3.5 d15.
-- **E0160 (Hatteras, running)**: full grid at k = 1e10, n = 320, seed 1, 120
-  cycles, max 12 CPU-h each. Seeds 2, 3 to submit once seed-1 costs known
-  (keep each run's spending < 100 CPU-h).
-
-Baselines: sequel engine on Hatteras at Gamma 3.5 f* 0.3 d5 (A0142), f* 0.5 d5
-(A0143), f* 0.5 d10 (A0146), f* 0.3 d10 (A0302, L0019's E0151 seed 3).
-L0019 (E0151) is building the others (Gamma 5 f* 0.5 d5 other seeds, Gamma
-3.5 f* 0.5 d15 engine, C code at Gamma 3.5 d15 and Gamma 5 f* 0.5 d5; its C
-jobs failed so far). Use theirs; don't duplicate. Baseline CPU s/cycle on
-Hatteras (sequel engine): 0.059, 0.045, 0.318, 2.29 at those four.
+Results (seed 1 unless said):
+- Energy: 1e-8 out of reach. Deep layers (E0158, depth 15, 80 and 320
+  kicks) extrapolate to 1e5..2.6e6 kicks, ~200..750,000 CPU-h per run
+  (`evidence/E0158-results.json`; 1280-kick jobs still running). Shallow
+  Gamma 5 f* 0.3 at k 1e10: no fall with the step (worst cycle 1.8e-7,
+  5.6e-7, 1.9e-7 at 320/1280/2560; E0159 done, falsified).
+- **Bulk surprise:** Gamma 3.5 f* 0.3 depth 10 FAILS at k 1e10 n320 and at
+  k 1e9 n80 (horizontal KE 1.26 vs baseline 1.71, -78 block sd; all 7
+  quantities fail), PASSES at k 1e8 n80 (worst 1.1 sd). KE series: the
+  stiff runs settle at ~1.25, engine and k1e8 at ~1.75. Unknown whether this
+  is the setting or a seed-chosen pattern state (baseline is one engine
+  seed, A0302). E0166 tests it (seeds 2, 3 at both stiff settings).
+- Otherwise every finished run survives 120 cycles with no slow episode
+  (22 runs across three settings) and passes bulk where a baseline exists.
+- Candidate passing setting: **k 1e8, n 80** (k 1e7 failed bulk at Gamma
+  3.5 f* 0.5 d10 in E0100, so 1e8 is the stiffness floor).
+- Cost at G3.5 d5: grapenuts 0.15-0.30 CPU-s/cycle vs engine 0.045-0.059;
+  d10: 3.4-13.4 vs 0.32 (f0.5) and 2.29 (f0.3).
+- Baselines: engine A0142, A0143, A0146, A0302 only. L0019's C-code runs at
+  Gamma 3.5 d15 (both f*) and Gamma 5 f* 0.5 d5 all crashed (findroot
+  assertion) in three seeds each (A0360-A0362): no baseline there.
+  Gamma 5 f* 0.3 d5 also has none yet.
 
 ## Plan (decide alone; don't ask Chris between steps)
 
-1. Collect E0158/E0159. Fit single-cycle and net error vs n at each k, deep
-   and shallow; cost vs n. If 1e-8 per cycle is out of reach at Gamma 5 f* 0.3
-   and deep layers at affordable cost (expected), the energy check becomes the
-   fallback: no net gain over a run at any condition, error shrinking with
-   step. Write that scaling in the summary (what n, k and CPU 1e-8 would need).
-2. E0160 seed 1: survival + bulk (tune_judge) + energy. If it passes where
-   judged, submit seeds 2, 3. If survival fails at k = 1e10 (stiff springs
-   approach the hard engine), step k down.
-3. Back off: grid at lower n and k (e.g. k 1e9 n 80, k 1e8 n 80, k 1e8 n 20)
-   until a check fails; cheapest passing = last passing. Note the fallback
-   energy check may fail at stiff k on the shallow Gamma 3.5 f* 0.5 condition
-   (net gain), while bulk needs k >= 1e8 (k 1e7 fails at Gamma 3.5 f* 0.5 d10;
-   k 1e6 fails badly at Gamma 3.5 f* 0.3 d10).
-4. Tables per setting (condition x check, bulk vs baseline, energy net and
-   range, max overlap, CPU s/cycle vs baseline), then the cost statement.
+1. Collect E0160/E0161 seed 1 (Gamma 5 d10/d15 and 3D, all three settings);
+   rerun `tools/tune_judge.py E0160 E0161 E0166 E0168 --out
+   evidence/E0160-E0161-judge.json` (rename fine) and `tools/tune_tables.py`.
+2. E0166: if seeds 2, 3 of the stiff settings also fail at G3.5 f0.3 d10,
+   stiff settings fail bulk -> the passing setting is k 1e8 n80 (if its
+   seeds 2, 3 pass). If they pass, it is a pattern-state lottery: ask L0019
+   / propose more engine seeds at that condition.
+3. E0161 seeds 2, 3 at k 1e8 n80 full grid (submitted this run) -> the
+   "setting that passes".
+4. E0168 back-off at k 1e8: n 40 and n 20, seed 1, full grid. Cheapest
+   passing = lowest n that passes; then its seeds 2, 3 (under E0168).
+5. Then the 3D 60k bulk conditions (Chris's 23:21 answer), pilot first.
+6. Final: tables per setting (pinned), cost statement (cheapest vs stiffest
+   vs baseline), energy scaling.
 
 ## Notes
 
 - `uv run` in the sequel worktree rewrites `uv.lock`; `git checkout uv.lock`
   before commits.
-- Local timings are on a shared container with up to 9 runs at once (nice
-  10): planning only. Cost comparisons use Hatteras CPU from summaries.
-- No `caffeinate`, `uptime`, `pmset`, `ps`, `pgrep` on this Linux container;
-  local jobs started with `nohup nice -n 10`; pids from /proc.
-- E0159 runner: `runs/E0159/run_one.sh` skips runs whose folder exists unless
-  RESUME=1 is set.
+- Background processes on this container don't outlive the session
+  (E0159's last run was killed at cycle 25; resumed and finished this run).
+  Run anything long on Hatteras.
+- No `caffeinate`, `uptime`, `pmset`, `ps`, `pgrep` here; /proc only.
+- `program submit` takes ~15 s per job; a 52-job batch outlasts a 10-minute
+  tool call, so check the submit logs for the count.
 
-## Jobs
+## Jobs (Hatteras)
 
-- Local: E0159 (xargs pid 1658; three Gamma 5 runs left) in
-  `sequel-data/runs/E0159/`; entry in `runs/active.jsonl`. Remove it when
-  collected.
-- Hatteras E0158 (deep scaling, 15 cycles): 166393-166410; three done
-  (Gamma 3.5, 80 kicks, k 1e8/1e9/1e10).
-- Hatteras E0160 (k 1e10, n 320, seed 1): done 166411 (G3.5 f0.3 d5) and
-  166414 (G3.5 f0.5 d5), both pass bulk. Running 166412, 166413, 166415,
-  166416, 166417, 166420 (12 CPU-h cap); 166435 (G5 f0.3 d15), 166441 (G5
-  f0.5 d15), 166431 (G5 f0.3 d10) with 60 h cap; 166455 (G5 f0.5 d10) and
-  166457 (3D) resubmitted single-threaded (D0124). 166418/19/21/22/23
-  cancelled (D0123); 166439, 166443 failed at start-up (D0124).
-- Hatteras E0161 seed 1: k 1e9 n 80 = 166424-166438 range in grid order
-  (166424, 166427, 166434 done; the rest running); k 1e8 n 80 = 166442 (G3.5
-  f0.3 d10, original, running) + resubmitted 166458, 166460-166470;
-  166459 cancelled as a duplicate of 166442; originals 166440, 166444-166454
-  failed at start-up (OpenBLAS, D0124).
-- Early judge of the finished runs: `evidence/E0160-E0161-early-judge.json`.
-- Timer: `program wake` set for 07:40Z Nov 30.
+- E0158 (deep scaling, 15 cycles): running 166394, 166395, 166397, 166398,
+  166400, 166401, 166404, 166407, 166410 (the 320- and 1280-kick ones).
+- E0160 (k 1e10 n320, seed 1): running 166413 (G3.5 f0.3 d15), 166416 (G3.5
+  f0.5 d15), 166431 (G5 f0.3 d10), 166435 (G5 f0.3 d15), 166455 (G5 f0.5
+  d10), 166457 (3D), 166487 (G5 f0.5 d15, resubmitted this run: 166441 had
+  failed at start-up and was never resubmitted).
+- E0161 seed 1: k 1e9 n80 running 166432, 166433, 166436, 166437, 166438
+  (G5 d10/d15, 3D); k 1e8 n80 running 166460 (G3.5 f0.3 d15), 166465,
+  166466, 166468, 166469, 166470 (G5 d10/d15, 3D). 166459 was cancelled (a
+  duplicate); ignore its partial output.
+- E0161 seeds 2, 3 at k 1e8 n80, full grid: 26 jobs submitted this run (ids
+  in `sequel-data/tmp` logs are gone; see `program jobs` / evidence/E0161).
+- E0166 (seed check, G3.5 f0.3 d10): 166488, 166489 (k1e10 n320 seeds 2, 3),
+  166490, 166491 (k1e9 n80 seeds 2, 3).
+- E0168 (k 1e8 n40 and n20, seed 1, full grid): submitted this run; see
+  summary for how many went through.
+- Timer: see summary (program wake).
