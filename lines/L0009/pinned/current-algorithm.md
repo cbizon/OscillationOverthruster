@@ -1,7 +1,7 @@
 # Resting-contact method (line L0009): the current algorithm
 
-As built on branch `method/rest` (worktree `sequel-data/worktrees/rest`), as of the
-2026-11-29 06:14Z run of line L0009 (method/rest 604866a: a sliding contact counts as come to rest when its slip falls to 1e-10, the slip floor, and a rolling contact counts as slipping only above 1e-9, D0107 to D0109, tested in E0132 to E0134; before it 20a39a8: the touch that makes a new stack from a live one keeps the contacts that were rolling there rolling, removing their slip with tangential impulses, D0106, tested in E0131; before it 828dc7b: two stacks whose spheres touch below v_rest join into one stack, D0105, tested in E0129; before it dbc0f59: the check of pairs inside a stack ignores crossings within the touch search's round-off floor, D0104, tested in E0126; before it 39e28e3: spheres detached by a pulling contact at a stack's start stay in it as members with no contact, D0103, tested in E0122; contacts carried over rolling keep rolling at a new stack's start, D0101, and a touch on a stack sphere is reported where the gap actually crosses the search floor, D0102, both tested in E0120 and E0121; pairs inside a stack checked, D0100; direct force-matrix build, E0117; earlier versions tested in E0108 to E0116). Source: `granular/edmd.py`, `granular/sim.py`,
+As built on branch `method/rest` (worktree `sequel-data/worktrees/rest`), commit 74624b3,
+as of the 2026-11-30 00:00Z run of line L0009. Source: `granular/edmd.py`, `granular/sim.py`,
 `granular/stack.py`, `granular/rest_kernel.py` on that branch; design in
 `lines/L0009/design.md`; decisions D0073 to D0085 and later ones in
 `ledger/decisions.jsonl`. Units: sphere diameter D, gravity g, sphere mass.
@@ -116,6 +116,7 @@ end of a stack's stored span:
             as the engine's wall collision); one restitution-0 touch over the
             whole stack removes the approach, as at a join
         else: break the stack; the wall hit is an ordinary collision
+        (the wall gap, too, counts from a negative start gap: start-gap rule)
     elif two spheres of the stack with no contact between them touch (D0100,
             2026-11-27; span cut at the crossing, found by bisection):
         if they approach slower than v_rest: a rolling contact between them
@@ -123,7 +124,9 @@ end of a stack's stored span:
             the approach, as at a join
         else: break the stack; the two collide by the ordinary collision at once
     elif a stack sphere with no plate contact reached the plate (D0093;
-            span cut at the crossing, found by bisection):
+            span cut at the crossing, found by bisection; a sphere already
+            below the plate by round-off at the span's start counts from
+            that start gap, the start-gap rule as for walls and pairs, D0113):
         break the stack; that sphere is handed back by the capture rule at
         once: RIDER if its approach is below v_rest and the plate pushes,
         else FREE and the plate hit is an ordinary event (D0096; acted once
@@ -180,7 +183,9 @@ How the event loop sees a stack (compiled code):
 span: the stack is integrated in Python from now to the earliest of
       the run's stop time, a contact opening, a stack sphere about to leave its
       cell, reaching a side wall or the plate it has no contact with (exact
-      crossing), or a full store (2048 pieces)
+      crossing), or a full store (2048 pieces per span)
+the store of stack motions has no limit on stack size or on the number of
+      stacks: it widens and gains room as needed, its contents copied (D0114)
 each integrator step is stored as a quartic polynomial in time per sphere
 other spheres search for their first contact with a stack sphere by
       conservative advancement on the stored polynomials: steps that provably
@@ -203,8 +208,8 @@ a contact found, or the span's end, hands control back to Python
 | Contact searches against riders | built, tested against brute force |
 | Moving stacks, integrated offline | built, tested; books close to 3e-13 |
 | Event loop stops at a slow touch on a rider and builds the stack | built, tested |
-| Stacks fed back into the event loop (spans, searches, join, break, split) | built 2026-11-26; no 2D stall layer completes its first cycle (7.45) yet. Furthest on 2026-11-27: seed 2, f* 0.3 to 6.59 (E0109, E0111, E0116; stopped by the 900 s CPU cap); seed 1, f* 0.3 to 5.92, then a same-instant loop at 5.9205 (E0116, traced in E0118; at fde8612 at 5.9205062, E0121); seed 1, f* 0.4 completes 5.28, then a same-instant loop at 5.2816 (E0110; at fde8612 at 5.2815952, E0121); with D0103 (39e28e3) it completes 5.29 from a snapshot at 5.2816 (E0122) |
-| Same-instant loop after a dropped join contact | open. 2026-11-28 (E0119 to E0121): not a round-off approach and not a singular force matrix. At the joined stack's start another contact slides with a small slip (1.5e-7 at f* 0.4, 3.4e-5 in seed 1); with it sliding the joining contact pulls (push -0.41, -0.079), with it rolling it would push (+0.43, +0.37). The sliding contact sticks soon after, but the joining sphere has already been handed back free, past the search floor, and touches again at once. Fixed on the way: the slip test switching drifted rolling contacts to sliding (D0101), the start-instant modes (D0101), the touch reported at the start of the round-off zone (D0102). Undone joins now count as join_dropped, not joined. D0103 (2026-11-28) keeps the joining sphere in the stack as a member with no contact: with it the f* 0.4 layer completes the step to 5.29 from the old loop instant (E0122: 31 members kept, 27 joined later, at most 8 calls at one instant); seed 1's step 5.92 to 5.93 had not finished after 19.5 minutes (unknown why). 2026-11-28 07:02Z (E0123 to E0126): with D0103 seed 1 crawls rather than loops: first the kept sphere is rejoined every 4.45e-10 because the pair check was cut by gap round-off (fixed by D0104, which removes that chatter), then two neighbouring stacks [84, 93] and [92, 94] are broken by a 93-94 touch and rebuilt every 1e-14 time units (with D0104 for 1380 calls to the 900 s cap). f* 0.4 completes 5.29 and then crawls the same way near 5.292 |
+| Stacks fed back into the event loop (spans, searches, join, break, split) | built; no 2D test layer completes its first drive cycle yet. Furthest, on Hatteras: f* 0.4 from 5.31 to 5.37 (about 25,000 CPU s per unit of simulated time, stacks up to 15 spheres, E0137); seed 2 to 6.58 (about 285 CPU s per unit time from 6.34, E0139); seed 1 to 5.9228 (E0135). Each stops in the join loop below |
+| Same-instant loop after a dropped join contact | open, and now the one obstacle met by all three 2D test layers (seed 1 at 5.9228, f* 0.4 at 5.3708, seed 2 at 6.5885; traced on Hatteras, E0139 and E0140). A slow touch joins two groups into one stack; at its start the new contact needs a pulling force (push -0.11 to -0.14) and is dropped; the parts restart separately; the same touch is found again at the same instant. Each time the joined stack has several sliding contacts. Locally the f* 0.4 case meets the same refusal (same push) but moves on: whether the parts touch again is decided at round-off. Candidate change: choose all contacts at a stack start at once (a complementarity solve) and make sure a dropped joining contact really separates. The plate-cut loop (a stack cut by the plate at its own first instant, seed 2 at 6.3463) is fixed by the start-gap rule (D0113, E0138) |
 | Pairs inside a stack with no contact between them | checked since 2026-11-27 (D0100); E0115 found two such spheres overlapping by 4.6e-5 when their stack broke (E0113's error); in E0116 the check acted once (a join) |
 | Plate check for stack spheres without a plate contact | built (D0093); acted twice in E0108 and stopped the plate penetration; the landing on the plate (D0096) acted once in E0109 |
 | Side walls as stack contacts | built 2026-11-27 (D0098); in E0111 seed 1 it acted 5 times (2 joins) and the layer passed the side-wall loop at 5.918 |
