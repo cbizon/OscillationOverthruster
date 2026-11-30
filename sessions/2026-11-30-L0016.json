@@ -1,0 +1,74 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0016",
+ "instruction": "lines/L0016/instruction.md",
+ "answers": [
+  {
+   "asked": "generate the phase diagram artifact.",
+   "status": "answered",
+   "answer": "Done: lines/L0016/pinned/phase-diagram.svg, drawn by tools/l0016_phase_diagram.py from recorded data. It shows Gamma against f* for every step the baseline fast pass ran (the unmodified engine with friction, ten frequencies), each step marked by the pattern shape seen there and how strong it is, and each step that did not finish marked by why it stopped. The engine, box size, layer depth and date of the newest data are on the figure.",
+   "departures": "The baseline runs had no per-step pattern labels, so I labelled all 462 completed steps first, on Hatteras next to the data (E0170), with the program's existing shape tool unchanged. 'Pattern seen' is that automatic label plus the band variance (filled mark at 0.5 D^2 or more, the threshold L0017 uses), not a reading by eye (D0133). The label is strict: it calls patterns that are still forming 'mixed', and it does not measure wavelengths shorter than 12.5 D. The figure says both."
+  }
+ ],
+ "headline": "Chris asked for this line's phase diagram. It is now pinned: every step of the ten baseline loops is labelled by pattern shape, and the figure is drawn from that table. With friction, one seed and 25 unsettled cycles a step, the unmodified engine shows strong patterns only at f* 0.30 to 0.38 (squares low on the way down, stripes above them and on the way up). At f* 0.44 to 0.84 the layer is at most weakly patterned.",
+ "experiments": [
+  {
+   "experiment_id": "E0170",
+   "question": "What pattern does the layer show at each step of the baseline fast pass, so that the phase diagram can mark every condition by it?",
+   "what_was_done": "A short job on Hatteras read the stored height fields of every step of the ten baseline loops where the data now live. Over each step's last 25 cycles it computed the shape label (squares, stripes, hexagons, mixed or flat) and the band variance, a measure of how strongly patterned the surface is. The phase diagram was drawn from the resulting table.",
+   "result": "All 462 finished steps were labelled, with no errors. Between Gamma 2.2 and 3.0, every finished step at f* 0.30 is patterned (21 of 21). At f* 0.33 it is two thirds (18 of 27), at f* 0.38 one third (9 of 27), and at f* 0.44 to 0.84 none, out of 25 to 34 steps at each frequency. Among patterned steps the pattern is squares low on the way down at f* 0.30 and 0.33, and stripes above them and on the way up. The dominant wavelength shortens from 33 sphere diameters at f* 0.30 to 20 at f* 0.44. Two of the three pre-registered expectations failed. I had expected most steps from Gamma 2.2 to 3.0 to be patterned at every frequency. I had also expected a shorter wavelength at f* 0.84 than at 0.30, but f* 0.84 has no real pattern to compare.",
+   "takeaway": "The baseline diagram has strong patterns only at low frequency. At f* 0.44 and above, the steps are too short and unsettled, or the patterns too weak, for this measure to see much. Comparing it with the nudge and friction-off diagrams should use the same tool and threshold. One seed, so this is not a physical result.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Is the figure what you wanted: pattern shown as an automatic shape label with filled or hollow marks for strong or weak, rather than only an amplitude colour as on L0015's diagram?",
+   "why_it_matters": "It decides how the comparison figures with L0015 and the friction-off pass are drawn.",
+   "default_if_unanswered": "Keep this style and leave L0015's figure to its own line."
+  },
+  {
+   "question": "Close this line, or extend it with the side-by-side comparison with L0015's nudge diagram or a second seed?",
+   "why_it_matters": "The line's data and figure are complete; closing a line you opened is your call.",
+   "default_if_unanswered": "Leave it open and idle, with no new runs."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Draw one comparison figure, the baseline, the nudge (L0015) and friction off at the same frequencies, all labelled by the same shape tool and threshold",
+   "rationale": "The three diagrams use different pattern measures today, so they cannot be compared by eye."
+  },
+  {
+   "direction": "Check the high-frequency steps (f* 0.57 to 0.84) for patterns with wavelengths shorter than 12.5 D, which the shape tool does not measure",
+   "rationale": "Near f* 0.84 the expected wavelength is close to that limit, so 'weak' there may partly reflect the measure, not the layer."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 655.8,
+   "limit": 10000
+  },
+  "disk_gb": {
+   "spent": 1.0,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T05:44:00Z",
+  "actual_start": "2026-11-30T05:44:31Z",
+  "ended": "2026-11-30T06:04:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.008,
+  "cores_available": 34.7,
+  "disk_free_gb": {
+   "start": 71,
+   "end": 71
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. The machine has no fonts or cairo library, so figure previews used resvg with matplotlib's bundled fonts. Other lines' scratch files in sequel-data/tmp were left alone because those lines may still be running."
+ }
+}

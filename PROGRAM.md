@@ -298,6 +298,21 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0016 (baseline fast pass), Chris's instruction of Nov 29: the phase diagram (ran Nov 30 05:44Z)
+
+Started by Chris. Summary: `sessions/2026-11-30-L0016.json`.
+
+- The pinned phase diagram is drawn: `lines/L0016/pinned/phase-diagram.svg`
+  (script `tools/l0016_phase_diagram.py`). It covers all 462 completed steps
+  of the ten baseline loops (E0073) plus the 19 steps that did not finish.
+  Each step's pattern was labelled by script on Hatteras (E0170).
+- One seed, 25 unsettled cycles a step. Strong patterns only at f\* 0.30 to
+  0.38: squares low on the way down, stripes above them and on the way up.
+  At f\* 0.44 to 0.84 the layer is at most weakly patterned between Gamma 2.2
+  and about 4.1. Patterns shorter than 12.5 D are not measured.
+- Next: waiting for Chris on whether the figure is right and whether to
+  close the line.
+
 ### L0020 (grapenuts), Chris's instruction of Nov 29: tune stiffness and kick step until every check passes (ran Nov 30 03:11Z)
 
 Started by Chris (service start). Summary: `sessions/2026-11-29-L0020.json`.
