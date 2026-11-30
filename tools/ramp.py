@@ -16,7 +16,8 @@ OUTDIR/step-KKK-gG (survival, audit, bulk quantities, final checkpoint).
 Nothing in the engine or the referee is changed: only the checkpoint's
 recorded Gamma and cycle number are rewritten.
 
-Resumable: steps whose summary says 'completed' are skipped.  Stops at the
+Resumable: steps whose summary says 'completed' are skipped; a step left "running" by a killed job
+is resumed from its last checkpoint.  Stops at the
 first step that does not complete; with --turn-on-stop a step of the down
 branch that does not complete is the engine's floor: the remaining steps at
 or below the last completed Gamma are skipped and the ramp goes on upward
@@ -150,7 +151,9 @@ for k, g in enumerate(gammas):
         raise SystemExit("total CPU cap reached before step %d (Gamma %s): %.2f h" % (k, g, spent / 3600))
     if floor is not None and g <= floor + 1e-9:
         continue                # below or at the floor: skipped after a stop
-    if s is not None and "outcome" in s:
+    if s is not None and "outcome" in s and s["outcome"] != "running":
+        # "running": the job was killed inside this step (e.g. a Slurm time limit); it is
+        # resumed below from the step's last whole-cycle checkpoint (--checkpoint-every)
         if a.turn_on_stop and last is not None and floor is None and g < gammas[last]:
             floor = gammas[last]
             continue
