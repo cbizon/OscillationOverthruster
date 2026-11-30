@@ -25,3 +25,13 @@ You asked:
 Answer:
 
 one panel would work much better.
+
+## 2026-11-30 18:56:11, Chris, from the dashboard
+
+You asked:
+
+> Should this line now close? Its loops are done and its figures show what the stored data can say. The open physics (does friction give a flat layer above Gamma 4.4? is the flat window without friction there after a slower ramp?) needs new runs that belong to other lines.
+
+Answer:
+
+close it
