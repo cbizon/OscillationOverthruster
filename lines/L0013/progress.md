@@ -10,60 +10,63 @@ L0018 are still running.
 
 ## What's done
 
-- Nov 30 14:54Z run (timer): no E0167 job existed; resubmitted, timed out
-  again; split per model (see Jobs in flight).
-
 - Nov 13 to 18: plan, pilots, recorder, amplitude; fast passes started
   (see `evidence/phase-diagram-plan.md`, PROGRAM.md RQ2).
-- Nov 30 (first run of this line on its own): all three fast passes stored
-  height snapshots (`fields.npz`) at every step, including the nudge and
-  baseline passes (L0015's diagram says otherwise: wrong, 585 and 481 files
-  are in the manifests). Registered E0167: the pattern label
-  (tools/pattern_shape.py, unchanged) at every step of the three passes, as
-  one Hatteras job next to the data (tools/l0013_phase_survey.py). Decisions
-  D0130 (nudge loops at f* 0.33 to 0.84 read from the E0089 continuation
-  folders only) and D0131 (patterned at band variance >= 0.15 D^2 as
-  registered; counts also reported at 0.5, L0017's settled-loop threshold).
-- Drawing script for the pinned phase diagram: tools/l0013_phase_diagram.py
-  SURVEY_JSON lines/L0013/pinned/phase-diagram.svg --date YYYY-MM-DD.
-  Three panels (one per model), Gamma up, f* across; left of each column
-  the way down, right the way up; mark = pattern label, grey dot = not
-  patterned, cross = stopped step.
-- Frozen tests 74/74 at the start of the Nov 30 run.
+- Nov 30 04:35Z: all three fast passes stored height snapshots
+  (`fields.npz`) at every step. Registered E0167: the pattern label
+  (tools/pattern_shape.py, unchanged) at every step of the three passes, on
+  Hatteras next to the data (tools/l0013_phase_survey.py). Decisions D0130
+  (nudge f* 0.33 to 0.84 from the E0089 continuation folders only) and D0131
+  (patterned at band variance >= 0.15 D^2; counts also at 0.5).
+- Nov 30 14:54Z: one-job submit timed out twice (B0013); split per model
+  (D0144). Baseline part became Hatteras job 166747.
+- Nov 30 16:06Z (service, job 166747 ended): baseline part collected
+  (artifact A0529, 10 loops, 481 steps), friction-off halves too (jobs
+  166779, 166780; onset at 0.15 D^2: Gamma 1.9-2.3 at f* 0.27-0.44, 4.0-5.4
+  at 0.50-0.84, so prediction (iii) holds at both thresholds). Partial counts in
+  `evidence/E0167-results.json` (tools/l0013_survey_summary.py). Baseline
+  way-up onset at 0.15 D^2: Gamma 2.55 (f* 0.30, 0.33), 2.65, 2.75, 2.85
+  (0.50), 2.9 (0.57, 0.65), 3.0 (0.74), 3.15 (0.84); f* 0.27 broke on its
+  first step. So prediction (i) already fails for baseline at f* 0.74 and
+  0.84; not judged until all parts are in. Pinned diagram drawn with the
+  baseline panel only (others marked "not surveyed yet").
+- The detached submit chain of the 14:54Z run died when that run ended (no
+  process left, the nudge log stops after uv's install lines): background
+  processes do NOT outlive a run here. Submit calls must finish inside a run.
+- Running three submits at once raced on pushing the same commit to
+  Hatteras ("cannot lock ref ... reference already exists"): the second and
+  third failed before any copy. Stagger them by a minute.
+- Drawing: tools/l0013_phase_diagram.py SURVEY_JSON OUT.svg --date D, where
+  SURVEY_JSON is the `--loops` output of tools/l0013_survey_summary.py.
+- L0016 drew its own baseline diagram from a separate labelling (E0170);
+  compare once E0167 is complete.
 
 ## Jobs in flight
 
-- E0167 survey, split per contact model (decision D0144, blocker B0013:
-  the one-job submit copies ~5 GB on Hatteras and runs past the service's
-  30-minute per-call limit; it failed that way at 05:00Z and 14:55Z Nov 30,
-  no job created). Copy speed seen: 0.7 GB in about 7 minutes.
-  - baseline: Hatteras job 166747 (submitted 15:43Z Nov 30, input A0068),
-    writes out/E0167-survey-baseline.json.
-  - nudge (inputs A0061:nudge-3d-f0.27, :nudge-3d-f0.30 and the eight E0089
-    folders), then friction off in two halves (A0057:mu0-3d-fF, f* 0.27-0.44
-    and 0.50-0.84): submitted one after another by the detached script
-    ~/Projects/experiments/sequel-data/logs/E0167-submit-chain.sh, started
-    ~15:44Z; logs E0167-submit-{nudge,mu0-a,mu0-b}.log in the same folder,
-    E0167-submit-chain.done when all three calls returned. Outputs
-    E0167-survey-nudge.json, -mu0-a.json, -mu0-b.json.
-  - FIRST THING next run: `program jobs`; read the three submit logs. Any
-    part without a job: resubmit it alone (commands in the chain script).
-    If a half still times out, split further by frequency.
-  - Timer set for about 16:58Z Nov 30.
+- E0167 parts collected: baseline job 166747 (A0529), friction off f* 0.27-0.44
+  job 166779 (A0558), f* 0.50-0.84 job 166780 (A0559). Merged in
+  `evidence/E0167-results.json`; pinned diagram drawn from the three.
+- E0167 nudge part: NO JOB. Its submit (started 16:07Z Nov 30, in parallel
+  with the two friction-off ones) timed out at 16:38Z; no job at 16:40Z.
+  The friction-off jobs were created by the service after their clients had
+  been stopped, so a nudge job may still appear: FIRST `program jobs`. If
+  none, resubmit it alone, inside the run, in the foreground:
+  `~/Projects/experiments/sequel-data/logs/E0167-submit-part.sh nudge`
+  (about 1.1 GB of inputs; never run two submits at the same time).
+- Timer: about 18:09Z Nov 30.
 
 ## Next
 
-1. `program jobs`; the four survey JSONs land in
+1. `program jobs`; survey JSONs land in
    `~/Projects/experiments/sequel-data/mirror/E0167/hatteras-<job>/out/`.
-   Merge them (same format, disjoint model/f* keys) into
-   `evidence/E0167-results.json` (record each source path, size, SHA-256).
-2. Draw the pinned diagram from it; commit `lines/L0013/pinned/phase-diagram.svg`.
-3. Judge E0167 against its three predictions (counts at 0.15 and at 0.5 D^2)
-   and write the outcome. Check by eye a handful of steps where nudge and
-   baseline labels disagree (program fetch the two fields.npz, run
-   tools/pattern_shape.py --png-dir).
-4. Then: the cross-model comparison of amplitude against Gamma at the nine
-   frequencies where all three models ran (L0016's stated next step).
+   `python3 tools/l0013_survey_summary.py --loops tmp/E0167-merged.json <all four JSONs>`
+   and the same without --loops to `evidence/E0167-results.json`.
+2. Redraw `lines/L0013/pinned/phase-diagram.svg` from the merged file; commit.
+3. Judge E0167 (predictions i to iii, both thresholds; the counts are in
+   the results file) and write the outcome. Check by eye a few steps where
+   nudge and baseline labels disagree.
+4. Then: amplitude against Gamma for the three models side by side at the
+   nine frequencies where all three ran.
 
 ## The E0167 submit command (as run at 05:00Z Nov 30)
 
