@@ -369,6 +369,21 @@ Started by Chris. Summary: `sessions/2026-11-29-L0018.json`.
   zero at run time (D0118, as L0017's D0115): same model, trajectories not
   bit-identical.
 
+### L0017 (slow loops), two more quench runs collected (ran Nov 30 10:16Z)
+
+Started by the service (quench jobs 166476 and 166477 ended). Summary:
+`sessions/2026-11-30-L0017-3.json`.
+
+- Quench-from-pattern test at f* 0.27 (E0162), four of five runs: a square
+  pattern settled at Gamma 2.2 and dropped straight to a lower Gamma goes
+  flat within 25 cycles at 1.7 (amplitude over the last 100 cycles 0.03 D),
+  keeps patches of squares with defects at 1.8 (0.93), and survives intact at
+  1.85 and 1.9 (1.52, 1.63). Evidence `evidence/E0162-interim.json`,
+  snapshots `evidence/E0162-snapshots.png`. Not judged: the settled way up
+  of the f* 0.27 loop (E0147) is readable only when that job ends (about
+  Dec 4); the 1.95 run is still going.
+- Pinned amplitude plot now shows the quench runs on the f* 0.27 panel.
+
 ### L0017 (slow loops), two quench runs collected (ran Nov 30 09:10Z)
 
 Started by the service (quench jobs 166478 and 166479 ended). Summary:

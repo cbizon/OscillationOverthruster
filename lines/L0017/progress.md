@@ -41,18 +41,26 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
   - The classifier treats a step as "patterned" from a band variance of
     0.05 D^2, which is too low. Real onset is near 0.5. Use 0.5 for the
     settled loops and say so.
-- **E0162 partial** (collected Nov 30 about 09:15Z, the 1.85 and 1.9 runs, jobs
-  166478 and 166479, artifacts A0455 and A0454; tools/l0017_quench.py ->
-  evidence/E0162-interim.json). Both settled at the minimum: 250 cycles at
-  2.2, then 200 at the target. At 2.2: squares, wavelength 33 D, last-100
-  amplitude 1.63 and 1.62. After the drop: still squares, wavelength 33 D,
-  amplitude 1.52 (1.85) and 1.63 (1.9), band variance 5.2 and 6.0 D^2
-  (fast pass way up: 0.07 and 0.61; way down 3.7 and 4.3). The amplitude
-  after the drop is remarkably steady: 25-cycle blocks within 0.006 of each
-  other over the last 100 cycles (0.32 at 2.2). Look at the snapshots
-  before trusting that. Cost only 35 to 43 CPU-s a cycle (cluster nodes
-  faster than E0147's, and fewer events at higher Gamma). Not yet judged:
-  needs E0147's settled way up at 1.85 and 1.9.
+- **E0162, four of five runs** (Nov 30; 1.85 and 1.9 collected about 09:15Z,
+  jobs 166478/166479, A0455/A0454; 1.7 and 1.8 collected about 10:20Z, jobs
+  166476/166477, A0456/A0458). tools/l0017_quench.py over all four ->
+  evidence/E0162-interim.json; tools/l0017_quench_snapshots.py ->
+  evidence/E0162-snapshots.png/.json. Each settles a square pattern at 2.2
+  (amplitude last 100 cycles 1.62 to 1.70, wavelength 33 D) then drops:
+  | target | seed | cycles | A last 100 | band var | shape | snapshot |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 1.7 | 11 | 200 | 0.027 | 0.03 | (flat) | flat by cycle 25 (block 2 amplitude 0.034) |
+  | 1.8 | 12 | 300 | 0.93 | 2.69 | mixed | patches of squares with defects; last 25-cycle block 0.81 |
+  | 1.85 | 13 | 200 | 1.52 | 5.24 | squares | perfect square lattice, unchanged |
+  | 1.9 | 14 | 200 | 1.63 | 5.97 | squares | same |
+  Fast pass (E0144) band variance up/down: 1.7 0.03/0.70, 1.8 0.05/3.27,
+  1.85 0.07/3.73, 1.9 0.61/4.34. All settled by the rule; no slow episodes,
+  worst energy residual 3.5e-13. The steady amplitude at 1.85/1.9 is a
+  standing square pattern locked at half the drive frequency (checker
+  verified). Wording rule from the checker: say "the square pattern survives
+  the drop", not "points to hysteresis", until E0147's way up is there; 1.85
+  is the only one of these Gammas below the patterned threshold on the fast
+  pass's way up.
 - Pinned: `amplitude-vs-gamma.svg` (tools/l0017_amplitude_plot.py, redraw
   after each collection) and `pattern-by-frequency.svg`
   (tools/l0017_pattern_figure.py, needs the fetched A0057 fields).
@@ -71,7 +79,7 @@ chaotically.
 | E0145 | 0.38 | 166323 | 1.7 to 2.3 and back, step 0.05 (25 steps) | 95 CPU-h total and 20 CPU-h per step |
 | E0146 | 0.33 | 166324 | 1.6 to 2.2 and back, step 0.05 (25 steps) | 95 CPU-h total and 20 CPU-h per step |
 | E0147 | 0.27 | 166325 | 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2 and back (17 steps) | 95 CPU-h total and 20 CPU-h per step |
-| E0162 | 0.27 | 166476 (1.7, seed 11), 166477 (1.8, seed 12), 166480 (1.95, seed 15) still running; 166478 (1.85) and 166479 (1.9) collected | quench test: 2.2 then the target | none (60 per step) |
+| E0162 | 0.27 | 166480 (1.95, seed 15) still running (200 cycles of its 1.95 step at 10:01Z); 1.7, 1.8, 1.85, 1.9 collected | quench test: 2.2 then the target | none (60 per step) |
 | E0163 | 0.30 | 166481 | 1.6 to 2.2 and back, step 0.05 (25 steps) | none (60 per step) |
 
 E0145 to E0147 were submitted Nov 30 01:45Z from commit 2959c0d; E0162 and
@@ -83,7 +91,21 @@ Nov 30 08:10Z (evidence/E0145-E0147-check-20261130.json): all three RUNNING
 6:23 h, first step finished and second under way in each; fields_kept =
 4 x cycles + 1 at every step; audits clean (worst 1.7e-13); 50 to 58, 79 to
 88 and 111 CPU-s a cycle at f* 0.38, 0.33, 0.27. No new timer set: job ends
-restart the line (E0162 first, about 17 h after 04:14Z).
+restart the line.
+
+Status at Nov 30 10:20Z (mirror step logs; a step counts as finished only
+once the next step's folder exists): E0145 (0.38) finished 1.7 and 1.75, on
+1.8; E0146 (0.33) finished 1.6, 150 cycles into 1.65; E0147 (0.27) finished
+1.6, 100 cycles into 1.7 (about 81 CPU-s a cycle); E0163 (0.30) finished 1.6,
+50 cycles into 1.65.
+
+**The loops' step amplitudes are not in the mirror.** `program jobs` copies
+only *.json, *.log etc.; ramp.jsonl (with amplitude_mean_last100) and the
+npz files are not copied, and a running job is not an artifact, so it can't
+be fetched. E0147's way-up values for the quench comparison are readable only
+when the job ends: at its 95 CPU-h total cap, about Dec 4 01:45Z. Then fetch
+it, run settle_loop_gap.py on the finished steps, judge E0162, and continue
+the loop (see below).
 
 **Per-step cap (D0134).** E0145 to E0147 also stop a step at 20 CPU-hours:
 about 1300, 850 and 650 cycles at f* 0.38, 0.33, 0.27, not 3000. E0162 and
@@ -114,12 +136,18 @@ zlib scan in tmp (Greek symbols lost).
 
 ## Next
 
-1. On collection of the other E0162 runs: `program fetch`, then
-   `uv run python tools/l0017_quench.py evidence/E0162-results.json DIRS...`
-   over all five fetched job folders (tmp/fetch/A..../<stamp>). Compare each
-   target's last-100 amplitude with E0147's way-up value at the same Gamma
-   when E0147 gets there (it was still on its 1.7 step at Nov 30 09:10Z;
-   1.85 and 1.9 are its 4th and 5th steps). Then write the E0162 outcome and
+1. On collection of the 1.95 run (job 166480): `program fetch A....:out/loop`
+   for it and A0454, A0455, A0456, A0458. The fetch lands at
+   tmp/fetch/<A>/out/loop/loop; the tool wants JOBDIR/out/loop, so make
+   tmp/q/<stamp>/out -> symlink loop to it (stamps in the "artifacts" map of
+   evidence/E0162-interim.json; 166480 is 20261130T041514Z). Then
+   `uv run python tools/l0017_quench.py evidence/E0162-interim.json DIRS...`
+   (results.json only once E0147's comparison exists) and redraw the pinned
+   amplitude plot (it reads the quench points from that file). The tool
+   rewrites the file, so add back the "artifacts", "snapshots" and "made"
+   keys. Compare each target's last-100 amplitude with E0147's way-up value
+   at the same Gamma when E0147 ends (about Dec 4; 1.7, 1.8, 1.85, 1.9, 1.95
+   are its 2nd to 6th steps). Then write the E0162 outcome and
    judge against its registration. Look at the post-drop height snapshots
    (the amplitude is suspiciously steady).
 2. On collection of the loops: `program fetch`, tools/settle_loop_gap.py
