@@ -14,6 +14,7 @@ tools/ride_bulk_judge.py; captures from counters.json when present.
 """
 import hashlib
 import json
+import shlex
 import sys
 from pathlib import Path
 
@@ -21,6 +22,14 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ride_bulk_judge import DATA, HERE, fetch, load_bulk  # noqa: E402
+
+
+def engine_arg(cmd):
+    """The argument after --engine in the job's command, exactly (None if absent).
+    "." is this repository's own engine (unmodified); "../engine" is a method
+    branch checked out beside it."""
+    toks = shlex.split(cmd.split(";")[-1])
+    return toks[toks.index("--engine") + 1] if "--engine" in toks else None
 
 
 def main():
@@ -42,7 +51,7 @@ def main():
         summ = json.loads((mirror / "summary.json").read_text())
         row = dict(job=f.stem, artifact=rec["artifact_id"], state=rec.get("state"),
                    engine=rec["trees"].get("engine", rec["trees"]["code"])["commit"][:7],
-                   unmodified="--engine ." in cmd, outcome=summ.get("outcome"),
+                   unmodified=engine_arg(cmd) == ".", outcome=summ.get("outcome"),
                    cycles_completed=summ.get("cycles_completed"),
                    worst_energy_residual=summ.get("worst_energy_residual"),
                    energy_gains=summ.get("energy_gains"),

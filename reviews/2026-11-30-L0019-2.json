@@ -1,0 +1,47 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This run's account can be trusted. It was a five-minute run with no instruction, started to answer the last review, and it answered every open challenge. It corrected the seed-2 wording, added the later-window figure, fixed the mislabelled evidence, recorded the time corrections, turned the widened 'both codes stall' rule into a proposal (D0144), and opened a blocker on the in-place ledger repair (B0012). Chris must know one thing beyond the run's own two questions. Both Hatteras jobs this line is waiting on, the unmodified continuation (E0171) and the seed-2 baseline (E0172), have not completed a cycle since at least 14:34. The summary says only 'still running', and gives no plan for the case where they never finish.",
+ "findings": [
+  {
+   "title": "Both jobs the line is waiting on have made no progress for at least 35 minutes, and the summary just calls them 'still running'",
+   "detail": "From the mirrored progress files, the unmodified engine's continuation from version 2's state (Hatteras 166633) is at cycle 219 of 320. The unmodified seed-2 baseline (Hatteras 166635) is at cycle 134 of 1020. The last review found both at exactly these cycles at 14:34, and the files were refreshed at 15:08 and 15:09 with the same numbers. Both are inside a slow episode, which is the stall this program studies. The audits so far are clean: 219 cycles pass with no energy gains. The seed-2 baseline still has almost nine hundred cycles to go, and it ran without a cycle cap on purpose. It may not end for a long time, or at all, and the line's next step, judging ride seed 2 against its own seed's baseline, depends on it. The summary and the line note say each job's 'end restarts the line', with no fallback.",
+  "action": "In the next run, report each job's cycle count and how long it has sat at that count. Say what the line will do if a job hasn't advanced by a set date: judge from the cycles that did complete, ask Chris, or resubmit with a different seed. The seed-2 baseline's first 134 cycles may already be enough to compare against ride seed 2 over cycles 20 to 120, once its quantities can be fetched."
+ },
+ {
+   "title": "The cycles 40 to 120 figure was computed for the ride seeds but not for the unmodified control seed",
+   "detail": "The new later-window file (evidence/E0172-late-window.json) recomputes both ride seeds over cycles 40 to 120. The unmodified second seed, which passed at -0.34 standard deviations over cycles 20 to 120, gets no such figure. Its evidence file has no 10-cycle bins, so I couldn't compute it either. The figure is offered as a diagnosis, not as a pass or fail, so nothing is wrong yet. But CLAUDE.md requires a changed comparison window to be applied to the baseline side too. It also matters for the reading: 'seed 2 is +4.9 after cycle 40' means more if the control seed stays near zero over the same window.",
+  "action": "Whenever the later window is used again, compute it for the unmodified control seed as well, from its quantity file."
+ },
+ {
+   "title": "The recorded end time is a minute before the run's own commit",
+   "detail": "run_conditions gives 'ended' as 15:12:54. The run's commit is stamped 15:13:54, and its merge from main 15:14:17. That is much smaller than last run's eight-minute gap, and the new records' 'at' times (15:11) now come before the commit, as decision D0143 promised. Still, 'ended' should be the last thing the run did.",
+  "action": "Take 'ended' from date -u after the final commit and merge."
+ }
+ ],
+ "checked": [
+  "No instruction existed for this run (it was started for the checker's challenges), so `answers` is correctly empty, and no time went to work nobody asked for.",
+  "The seed-2 wording is fixed. The new line state says ride seed 2 failed about 1.4% high with no low-energy spell, and seed 3 failed on a low spell that ends by about cycle 40.",
+  "Recomputed from the ten-cycle bins in evidence/E0172-results.json: over cycles 40 to 120, ride seed 2 averages 1.740 (+4.95 standard deviations) and seed 3 averages 1.704 (-1.39), as reported.",
+  "The checksums recorded in the later-window file match evidence/E0172-results.json and the baseline file in the mirror.",
+  "The label fix in tools/ride_window_judge.py now compares the argument after --engine exactly. The regenerated E0171 and E0172 results files differ from the old ones only in that label, now false for all three ride runs.",
+  "The experiment id clash from the last review is resolved: line L0020 renumbered its experiment to E0173, and the mirror and evidence folders for E0172 now hold only this line's three jobs.",
+  "Decision D0144 records the widened 'both codes stall' rule as proposed, supersedes D0139, and gives the right evidence against it: overlap failures, and a C build that doesn't match the Mac pilot. The summary puts the matching question to Chris, with a sensible default.",
+  "Blocker B0012 states the in-place ledger repair plainly. It says the side branch must stay while the two jobs run from it, and gives the default of appending corrections from now on.",
+  "Decision D0143 records the commit times of the E0171 and E0172 registrations (14:07:50, before their jobs were submitted at about 14:08), and says the old 'at' stamps were written by hand.",
+  "The run made no claims and changed none, and the line state now claims no more than the evidence shows.",
+  "program check passes. One approval was made in the last day (approved/20261130T043920821399Z, Nov 30 04:39), and Chris should confirm it was theirs. CPU budget is at 636 of 10,000 hours this week (6%).",
+  "Machine: 65 GB free (floor 40), sequel-data is 1.0 GB (limit 15), and no local jobs are in active.jsonl. The files now in sequel-data/tmp were written by line L0020's concurrent run (its drafts and submit logs, some written after this run ended), not by this line. Nothing stray was found in /tmp or the home directory, consistent with the disclosed, deleted /tmp copy."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A five-minute run started 19 seconds after it was scheduled. It answered every open challenge, needed no new computation beyond seconds of analysis, and left the line correctly waiting on two Hatteras jobs and two questions to Chris. The machine did not limit the science. The waiting comes from slow episodes in the jobs themselves.",
+  "discrepancies": [
+   "'ended' (15:12:54) is a minute before the run's commit (15:13:54).",
+   "Sleep and wake still can't be checked, because pmset doesn't exist on this Linux machine. The run disclosed this, and now explains how it measured cores_available (40 cores less the load average, from /proc/loadavg)."
+  ]
+ }
+}
