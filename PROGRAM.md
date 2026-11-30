@@ -369,6 +369,20 @@ Started by Chris. Summary: `sessions/2026-11-29-L0018.json`.
   zero at run time (D0118, as L0017's D0115): same model, trajectories not
   bit-identical.
 
+### L0017 (slow loops), timer check of the three lower-frequency loops (ran Nov 30 08:08Z)
+
+Started by the service (this line's timer). Summary: `sessions/2026-11-30-L0017.json`.
+
+- All three loops (f* 0.38, 0.33, 0.27) are running and storing height
+  snapshots: four kept per cycle plus the first, at every finished step
+  (1001 after 250 cycles at f* 0.38). Energy audits clean (worst 1.7e-13).
+- Progress after 6.4 hours: each loop has finished its first step and is
+  on its second (of 25, 25 and 17). Measured cost: 50 to 58, 79 to 88, and
+  111 CPU-seconds a cycle. The two lower-frequency loops will still hit
+  their old cap and need continuing. Evidence:
+  `evidence/E0145-E0147-check-20261130.json`.
+- The quench test and the f* 0.30 loop are running too. Nothing else to do.
+
 ### L0017 (slow loops), Chris's answers of Nov 29: Moon check, nudge for friction, no CPU stops (ran Nov 30 04:09Z)
 
 Started by Chris (service start). Summary: `sessions/2026-11-29-L0017-2.json`.

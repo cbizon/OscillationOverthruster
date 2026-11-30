@@ -66,7 +66,12 @@ E0145 to E0147 were submitted Nov 30 01:45Z from commit 2959c0d; E0162 and
 E0163 Nov 30 04:14Z from adee3fe. All have a 5-day wall limit, store height
 snapshots (SEQUEL_FIELD_FRAMES=0,8,16,24) and keep checkpoints from Gamma
 1.5 to 2.5. The snapshot check is done: at Nov 30 04:10Z every first step
-had `fields_kept` > 0 (401 at 100 cycles for E0145).
+had `fields_kept` > 0 (401 at 100 cycles for E0145). Rechecked by timer at
+Nov 30 08:10Z (evidence/E0145-E0147-check-20261130.json): all three RUNNING
+6:23 h, first step finished and second under way in each; fields_kept =
+4 x cycles + 1 at every step; audits clean (worst 1.7e-13); 50 to 58, 79 to
+88 and 111 CPU-s a cycle at f* 0.38, 0.33, 0.27. No new timer set: job ends
+restart the line (E0162 first, about 17 h after 04:14Z).
 
 Measured speed on Hatteras (first step): E0145 58 CPU-s a cycle, E0146 95,
 E0147 120. The registrations assumed about 80 at f* 0.27. **Consequence:**
