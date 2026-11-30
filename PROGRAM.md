@@ -914,6 +914,35 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
 
+### Bulk check and faster search, Nov 29 instruction (L0019)
+
+Session summary: `sessions/2026-11-29-L0019.json`. Instruction:
+`lines/L0019/instruction.md` (Chris: do the bulk checks, make it faster,
+estimate what closing the line takes).
+
+- **Bulk check (E0150): passes where judged, but tests nothing yet.** At the
+  three conditions with an unmodified-engine baseline (Gamma 3.5 f\* 0.3
+  depth 5, f\* 0.5 depths 5 and 10) ride passes all seven quantities (worst
+  1.51 sd), but it captured no sphere there, so those runs are the
+  unmodified engine. Baselines for the conditions where ride captures
+  (8 to 1153 captures in 120 cycles) are running on Hatteras (E0151;
+  unmodified engine with other seeds, and the 1998 C code built from the
+  pilots' stored source, D0119).
+- **Search cost removed, real stall exposed.** The slow search was a free
+  sphere crawling through a very slow bounce on a riding sphere in steps of
+  about 1e-13 (99.2% of 25 billion steps on Hatteras, E0152). Version 2.1
+  steps by the largest amount keeping overlap below 1e-8 D (D0118): no limit
+  hits, but at Gamma 5 simulated time then stops outright (frozen time)
+  late in the cycle at four conditions (E0153). Traced: spheres captured and
+  knocked free over and over at one instant. Versions 2.2 (no collisions
+  slower than 1e-14, D0120; E0154) and 2.3 (merge slowly touching clusters;
+  E0155) did not remove them. Best count stays eight of twelve 2D
+  conditions (v2 and v2.1; v2.2 seven).
+- **Estimate to close:** three to five runs and 50 to 150 Hatteras
+  CPU-hours if the capture rule change (capture only spheres truly resting
+  on top) stops the Gamma 5 loops; otherwise the rigid-cluster design needs
+  rethinking (question to Chris in the summary).
+
 ### Last Gamma 5 jobs collected, Nov 24 (L0019)
 
 Session summary: `sessions/2026-11-24-L0019.json`. No instruction; started

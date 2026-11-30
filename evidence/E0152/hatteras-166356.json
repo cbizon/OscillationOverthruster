@@ -1,0 +1,54 @@
+{
+  "host": "hatteras",
+  "job_id": "166356",
+  "experiment_id": "E0152",
+  "line_id": "L0019",
+  "commit": "981295a7056e77c35562ed12b412f27763d15a71",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0019",
+      "commit": "981295a7056e77c35562ed12b412f27763d15a71",
+      "branch": "line/L0019"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0019",
+      "commit": "9426c8aebff4d01aa57fd848915edddba253c2bc",
+      "branch": null
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "daeff9b8f7b81a43d5473db5f0aada81e8a203e0",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0129",
+      "path": "out/run"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "R=$(dirname \"$(find \"$ROBOROBO_IN\" -name checkpoint.npz | head -1)\"); cp -r \"$R\" \"$ROBOROBO_OUT/run\"; ls \"$ROBOROBO_OUT/run\"; SEQUEL_V_CAPTURE=1e-4 uv run python tools/lc_counters.py --engine ../engine --dim 2 --gamma 5 --fstar 0.5 --N 1000 --L 100 --depth 10 --seed 1 --cycles 120 --max-cpu-hours 2.5 --resume --outdir \"$ROBOROBO_OUT/run\"",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0019"
+  ],
+  "sbatch": {
+    "time": "2:00:00",
+    "mem": "4G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0152/20261130T023003Z",
+  "submitted_at": "2026-11-30T02:30:03Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:29:42",
+  "cpu_hours": 0.495,
+  "nodes": "compute-6-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0152/hatteras-166356",
+  "synced_at": "2026-11-30T02:54:28Z",
+  "ended_at": "2026-11-30T03:01:40Z",
+  "artifact_id": "A0297",
+  "record": "evidence/E0152/hatteras-166356.json"
+}

@@ -1,0 +1,126 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0019",
+ "instruction": "lines/L0019/instruction.md",
+ "answers": [
+  {
+   "asked": "So - do the bulk checks",
+   "status": "partly",
+   "answer": "Done where a baseline exists, but those checks don't test the ride method yet. At the three conditions with a baseline (Gamma 3.5: f* 0.3 depth 5, f* 0.5 depths 5 and 10) the ride runs pass all seven quantities (worst 0.95, 1.51 and 0.96 standard deviations against a limit of 3.62). But the ride method captured no sphere in those runs, so they followed the unmodified engine exactly and the passes say nothing about the method. The method acts at five completed conditions (Gamma 3.5 f* 0.3 depths 10 and 15, f* 0.5 depth 15; Gamma 5 f* 0.5 depth 5 and f* 0.3 depth 15), and even there rarely: 8 to 1153 captures in 120 cycles. Baselines for the first four are running on Hatteras now (the unmodified engine with other seeds where seed 1 failed, and the 1998 C code for the deep layers). Gamma 5 f* 0.3 depth 15 has no baseline from either code.",
+   "departures": "The C code is built from the patched source that its Nov 5 pilot runs stored, not from the benchmark repository, which is only on the Mac (decision D0119). Its first three jobs failed in setup and were resubmitted. One seed per condition, as before."
+  },
+  {
+   "asked": "And we need to make it faster",
+   "status": "partly",
+   "answer": "The slow part is gone, but the method doesn't yet survive more conditions, because a real stall was hiding under the slow search. Cause: after a very slow bounce on a riding sphere, a free sphere never gets more than 1e-10 of a diameter away. The search crossed that whole tiny flight in steps of about 1e-13 time units: 99.2% of 25 billion search steps on Hatteras, and every limit hit. Version 2.1 instead takes the largest step that provably keeps the two spheres from overlapping by more than 1e-8 of a diameter (half the overlap the engine already allows). Search steps fell 270-fold, and from the stuck checkpoint it got from cycle 10 to 30 in 95 CPU-seconds, where version 2 needed hours for 4 cycles. Physics tradeoff: such a contact may be found late, with the spheres overlapping by up to 1e-8 diameters; nothing else changes. The bulk check of version 2.1 is still to come. But at Gamma 5, simulated time now stops outright at four conditions, late in the cycle: a few spheres are captured and knocked free over and over at a single instant. Two further changes (version 2.2: ignore approach speeds below 1e-14; version 2.3: merge clusters that touch slowly) removed one kind of loop but not the other. Best count is still eight of twelve 2D conditions.",
+   "departures": "Making it faster changed which conditions complete. Version 2.1 completes Gamma 5 f* 0.5 depth 15 (version 2 hit its cap there) but freezes at Gamma 5 f* 0.3 depth 15 (version 2 completed it). method/ride now holds version 2.2, which completes seven. The version 2.3 trial was run locally before it was registered; the registration says so."
+  },
+  {
+   "asked": "Come back with an estimate of what it will take to close the line, or just complete the runs.",
+   "status": "answered",
+   "answer": "Estimate: three to five more runs of this line and about 50 to 150 CPU-hours on Hatteras, if no new kind of failure turns up. (1) Change the capture rule so that a sphere is captured onto a riding one only when it really rests on top (the loops start with a sphere level with a riding one, 0.005 diameters higher, being captured), and decide what happens when two riding clusters touch slowly. Then rerun the twelve 2D conditions: one to two runs, about 25 CPU-hours each. (2) Bulk check at the conditions where the method acts, against the baselines now running, plus a second seed where it fails narrowly: one run, about 10 CPU-hours. (3) The 3D Gamma 5 f* 0.44 survival case and then 3D bulk at N = 60000: one or two runs, 20 to 100 CPU-hours. The risk is that the Gamma 5 freezes are a family, not one bug: three different loops have appeared in this one run. If the capture-rule change doesn't stop them, I'd recommend asking whether ride's rigid clusters are the right design, rather than patching each loop.",
+   "departures": "An estimate, not completed runs: the runs can't complete until the Gamma 5 freezes are fixed."
+  }
+ ],
+ "headline": "Chris asked for the bulk checks, a faster ride method and an estimate to close the line. The bulk checks so far pass but test nothing, because the ride method never captured a sphere at the three conditions that had baselines; baselines for the conditions where it acts are running. Speeding up the slow contact search worked, but it uncovered a real stall at Gamma 5, where simulated time stops in loops of capture and knock-off; the best versions still complete eight of twelve 2D conditions.",
+ "experiments": [
+  {
+   "experiment_id": "E0150",
+   "question": "Does the ride method change the bulk physics where a baseline exists?",
+   "what_was_done": "Measured the seven bulk quantities of the ride runs over cycles 20 to 120 and judged them against the unmodified engine's 1020-cycle baselines at the three conditions that had one.",
+   "result": "All pass, worst 1.51 standard deviations, but those runs had no captures at all, so they are the unmodified engine.",
+   "takeaway": "The bulk check has not yet tested the ride method; it has to be done at the conditions where the method captures spheres."
+  },
+  {
+   "experiment_id": "E0151",
+   "question": "Can baselines be made for the conditions where the ride method acts?",
+   "what_was_done": "Submitted eight Hatteras jobs: the unmodified engine with seeds 2 and 3 at Gamma 3.5 f* 0.3 depth 10 and Gamma 5 f* 0.5 depth 5, seed 1 at Gamma 3.5 f* 0.5 depth 15, and the 1998 C code at Gamma 3.5 depth 15 (both frequencies) and Gamma 5 f* 0.5 depth 5, each 1020 cycles, with the block baseline computed in the job.",
+   "result": "Running at the end of the run (the first C attempts failed in setup and were fixed and resubmitted).",
+   "takeaway": "To be judged next run."
+  },
+  {
+   "experiment_id": "E0152",
+   "question": "Where does the slow contact search spend its time?",
+   "what_was_done": "Added counters, without changing the motion (checked identical), and ran the search locally and from the stuck checkpoint on Hatteras.",
+   "result": "99.2 to 99.5 percent of all search steps, and every limit hit, are in one branch: a free sphere touching a riding sphere after a very slow bounce, stepping about 1e-13 time units at a time. None between two riding spheres.",
+   "takeaway": "The cost is one numerical branch, not the riding clusters themselves."
+  },
+  {
+   "experiment_id": "E0153",
+   "question": "Does a faster step in that branch let the ride method finish the Gamma 5 conditions?",
+   "what_was_done": "Version 2.1 takes the largest step that keeps any overlap below 1e-8 of a diameter; reran all twelve 2D conditions and the stuck checkpoint on Hatteras.",
+   "result": "Search cost gone; eight of twelve complete (now including Gamma 5 f* 0.5 depth 15); four Gamma 5 conditions freeze, with time stopping completely, at plate phase 0.92 to 0.99.",
+   "takeaway": "The slow search had been hiding a real stall."
+  },
+  {
+   "experiment_id": "E0154",
+   "question": "Does ignoring approach speeds below 1e-14 remove the freezes?",
+   "what_was_done": "Traced one freeze locally: two spheres that left a riding cluster together, relative speed 1e-22, colliding forever at one instant. Version 2.2 does not count such an approach as a collision; reran the grid on Hatteras.",
+   "result": "Seven of twelve complete; five Gamma 5 conditions freeze. A second kind of loop remains: a sphere level with a riding one is captured, two riding spheres of different clusters collide and free each other, and so on, all at one instant.",
+   "takeaway": "The remaining stalls come from the capture and knock-off rules, not from numerics."
+  },
+  {
+   "experiment_id": "E0155",
+   "question": "Does merging two slowly touching riding clusters remove the remaining loop?",
+   "what_was_done": "Local trial (version 2.3) at three freezing Gamma 5 conditions; registered after it ran.",
+   "result": "All three still freeze, two at the same cycles as before.",
+   "takeaway": "Not adopted; the capture rule itself (what counts as resting on top) is the next thing to change."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The Gamma 5 stalls now come from the ride method's own rules: a sphere level with a riding sphere gets captured as if it were resting on top of it, and riding clusters knock each other free. The next step is to capture only spheres that really rest on top (contact direction within some angle of vertical). That angle would be a new constant. Is it acceptable if I show the results don't depend on it, or would you rather I first try a version without one (for instance, a contact must be able to carry the sphere's weight with friction)?",
+   "why_it_matters": "Acceptance bar item 3 rules out tuned constants that the results depend on; the choice decides how the next version is built.",
+   "default_if_unanswered": "Try the version without a new constant first (capture only when the contact, with the paper's friction coefficient, can hold the sphere's weight), and fall back to an angle only if that fails, reporting the angle's effect."
+  },
+  {
+   "question": "The C-code baselines are built from the source the Nov 5 pilot runs stored, because the benchmark repository the referee's script builds from is only on your Mac. Is that acceptable as the C baseline, or should the benchmark repository be copied to Hatteras?",
+   "why_it_matters": "Deep-layer bulk checks at Gamma 3.5 depend on the C code, and the referee's script names a path that doesn't exist on this machine.",
+   "default_if_unanswered": "Use the stored source (same patched code, recorded hashes) and say so in every comparison."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Change the ride capture rule so that only a sphere really resting on a riding sphere is captured, and make a slow collision between two riding clusters not release them; rerun the twelve 2D conditions.",
+   "rationale": "Every traced Gamma 5 freeze in versions 2.2 and 2.3 begins with a near-level capture or a cluster-cluster knock-off at one instant."
+  },
+  {
+   "direction": "Judge the bulk check at the five conditions where the ride method captures spheres, as soon as the running baselines finish, for versions 2 and 2.1.",
+   "rationale": "Only those conditions test whether the method changes the physics; the Gamma 3.5 runs with zero captures are the unmodified engine."
+  },
+  {
+   "direction": "Fix the program's job collection so a line's run records only that line's jobs (blocker B0010).",
+   "rationale": "Another line's run recorded three of this line's jobs in its own worktree; merging could give one job two artifact ids."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 654.8,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0009",
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T02:18:00Z",
+  "actual_start": "2026-11-30T02:18:04Z",
+  "ended": "2026-11-30T03:07:00Z",
+  "interruptions": [],
+  "cpu_hours": 2.4,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 72,
+   "end": 72
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0151",
+    "reason": "1020-cycle baselines take minutes to several hours on Hatteras; collected by the next run (wake timer set for 6 hours)"
+   }
+  ],
+  "limits_hit": "Hatteras jobs with 4 GB died at start-up with memory errors before the engine ran (four jobs); reran with 8 GB. This machine has no C compiler and no copy of the 1998 benchmark repository, so the C baselines are built on Hatteras from stored source. pmset is not available on this Linux machine, so sleep and wake could not be checked; the session ran without visible gaps. CPU this run: about 2.4 hours (Hatteras 0.51 + 0.75 + 0.86 for the search profile and the two grid reruns, local pilot runs 0.29 measured); the bulk baselines (E0151) are still running and may use up to about 30 more. Weekly CPU 654.8 of 10000 hours (summed from outcome records since Nov 23); no budget passed 50%."
+ }
+}

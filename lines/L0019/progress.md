@@ -125,83 +125,104 @@ so pairs within the cluster are skipped.
 
 ## Branch
 
-`method/ride`, worktree at `sequel-data/worktrees/ride`.
-
-On Nov 23 the program ran on a Linux container where the Mac's branches
-don't exist and the git remote is unreachable. The branch was recreated
-from main (whose engine hasn't changed since the branch was cut), with v1's
-`granular/` copied from the engine checkout in the Hatteras run folder of
-A0098 (`program fetch A0098:engine/granular`).
-
-Commits on this machine's `method/ride`:
-- 4d6c4e0: ride v1, recovered (same files as the Mac's 0600773)
-- 3380eb3: ride v2, sphere-on-sphere capture (D0059), capture booking (D0060)
-- 06be1f7: root-search iteration limit re-predicts (D0061), counter C_ROOTLIM
-- 7ae3349: plate captures booked once (3380eb3/06be1f7 booked them twice,
-  D0063 corrects D0060); after_unstick capture snap booked in EN_SNAP.
-  Motion identical to 06be1f7 (E0096).
-
-The Mac's af09367/0600773 may still exist there; if both machines' branches
-meet, this one descends from main 11e1590, not from af09367.
+`method/ride`, worktree at `sequel-data/worktrees/ride`. Current head
+f1c7ff1 (v2.2). Commits on this machine:
+- 4d6c4e0 v1 recovered; 3380eb3 v2 sphere capture; 06be1f7 root-search
+  limit re-predicts; 7ae3349 capture booking fixed (the v2 that E0098 ran).
+- 9426c8a diagnostic counters only (C_ROOTIT, C_ROOTIT_PRESS,
+  C_ROOTLIM_PRESS, C_ROOTLIM_RR, C_ROOTLIM_SAMECL, C_ROOTCALL_RR; NCOUNT 26;
+  checkpoints with fewer counters load). Motion identical to 7ae3349
+  (E0152 local).
+- 3b09560 v2.1: pressed-contact step (D0118, PRESS_MARGIN 1e-8).
+- f1c7ff1 v2.2: ordinary pair search ignores approaches slower than
+  STUCK_VN_MIN 1e-14 (D0120).
+- Side branch `method/ride-merge-trial` e7067c5 (v2.3 trial, merging slowly
+  touching clusters): did not help (E0155), not adopted.
 
 ## How to test locally
 
-The worktree can't `uv run` on its own (its research-programs path is
-relative). Run frozen tests from inside the worktree with main's env:
+Frozen tests from inside the worktree with main's env:
 `cd worktrees/ride && uv run --project ~/Projects/experiments/sequel python -c
 "import sys; sys.path.insert(0,'.'); import pytest; sys.exit(pytest.main(['-q','referee/tests']))"`.
-PYTHONPATH does not override the editable install. The referee's summary
-doesn't report ride counters; read `sim.cnt` (C_CAPTURE, C_SCAPTURE,
-C_RELEASE, C_CASCADE, C_ROOTLIM) from a direct `Simulation` run.
-Hatteras commands must use `--outdir $ROBOROBO_OUT/run`.
+Ride runs: `SEQUEL_V_CAPTURE=1e-4 uv run python tools/lc_counters.py --engine
+<worktree> --dim 2 ... --outdir <new dir>` (outdir must not exist).
+Find a freeze and its events: `tools/ride_freeze_trace.py` (same args, writes
+freeze_trace.json). Compare engine versions with a `git worktree add
+--detach` of the old commit (lc_counters needs a git checkout).
+This Linux machine and Hatteras follow different trajectories; a local
+freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
+`OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1` (4 GB jobs died at start-up).
+Never edit tracked files while `program submit` is running in the
+background: it refuses a dirty tree.
 
-## Status (Nov 24, all E0098 jobs collected)
+## Status (Nov 30 run)
 
-E0098 (ride v2 7ae3349, 120 cycles, seed 1, 2 CPU-h cap, Hatteras) is
-finished and its outcome written (supported; D0067 says how a cap stop is
-read). Evidence: `evidence/E0098-results.json` (per-cycle counters of the
-capped runs and of A0115 inside).
+Chris (Nov 29): do the bulk checks, make the code faster, explain any
+physics tradeoff, estimate what closing the line takes.
 
-- Completed 120 cycles, audit clean every cycle, no slow episodes: all six
-  Gamma 3.5 conditions, G5 f0.3 d15 (A0115), G5 f0.5 d5 (A0116). The
-  unmodified engine does not complete G3.5 f0.3 d15 (time freezes in cycle 1)
-  or G5 f0.3 d15. At G3.5 f0.5 d15 it DOES complete, slowly (2.9 CPU-h vs
-  ride's 188 CPU-s); don't call that one a stall (checker, Nov 23 run 3).
-- Stopped at the CPU cap (audit clean in every completed cycle):
-  G5 f0.3 d5 after 52 (A0127), G5 f0.3 d10 after 48 (A0128), G5 f0.5 d10
-  after 14 (A0129), G5 f0.5 d15 after 12 (A0130). E0094 twins identical.
-- Why: the unfinished last cycle of each holds 74-99% of all the run's
-  C_ROOTLIM hits (6.4-8.7 million, each 10000 iterations of
-  `stuck_pair_root`), plus thousands to 259000 captures (churn: captured,
-  knocked off, recaptured). Events per CPU-s 1700-11000 vs 72000-490000 in
-  completed runs; root calls per event unchanged (~1.8), so each call got
-  far more expensive. Tiny plate collisions zero everywhere. G5 f0.3 d5's
-  stuck cycle sits at phase 0.940-0.943 (unmodified engine overlapped there
-  in cycle 49) and does have tiny pair collisions (up to 25714 per episode).
-  Not yet shown: how many steps non-limit root calls take (no counter), and
-  which pairs (rider-rider, rider-free) hit the limit.
-- Cumulative counters exist per cycle in each artifact's
-  `out/run/counters_by_cycle.jsonl` (fetch it: `program fetch A0129:out/run/counters_by_cycle.jsonl`);
-  checkpoints every 10 cycles in `out/run/checkpoint.npz`.
-- Hatteras and this machine don't follow the same trajectory (unexplained);
-  reproduce a Hatteras slow-down from its checkpoint (`--input`), not by
-  rerunning.
+Bulk check (E0150, tools/ride_bulk_judge.py, evidence/E0150-results.json):
+- Judged so far only where a baseline existed (E0100's unmodified 1020-cycle
+  runs): Gamma 3.5 f* 0.3 d5, f* 0.5 d5, f* 0.5 d10. All pass (worst 0.95,
+  1.51, 0.96 sd) but the ride runs there had ZERO captures, so they are the
+  unmodified engine: these passes test nothing about the method.
+- Where v2 captured at all (120 cycles, Hatteras): G3.5 f0.3 d10 159,
+  G3.5 f0.3 d15 510, G3.5 f0.5 d15 19, G5 f0.5 d5 8, G5 f0.3 d15 1153
+  (plate + sphere captures). With v_capture 1e-4 the method acts rarely at
+  Gamma 3.5.
+- Baselines for those (E0151, Hatteras): unmodified engine seeds 2, 3 at
+  G3.5 f0.3 d10 (166346, 166348) and G5 f0.5 d5 (166347, 166350); unmodified
+  seed 1 at G3.5 f0.5 d15 (166351, 8 h cap); C code from the pilot's stored
+  source (tools/c_baseline_src.py, D0119) at G3.5 f0.3 d15 (166372), G3.5
+  f0.5 d15 (166373), G5 f0.5 d5 (166374). First C attempt (166352/53/55)
+  failed in configure (stored main.h already had DENSIFY commented; fixed).
+  Each job writes baseline.json next to the data. G5 f0.3 d15: no baseline
+  from either code.
+
+Speed (E0152, E0153):
+- Diagnosis (local, G3.5 f0.3 d15, 3 cycles): 99.5% of 185M root steps and
+  all limit hits in the pressed-contact branch (free sphere after a very slow
+  bounce on a rider never leaves the 1e-10 band; 1e-13 steps). No rider-rider
+  limit hits. Hatteras confirmation job 166356 (v2 diagnostics, resume A0129
+  at cycle 10, cap 0.5 h new) still running at the end of the run.
+- v2.1 (E0153, Hatteras, evidence/E0153-grid.json): search cost gone (0 limit
+  hits). Completed 8/12: all G3.5 (20-220 CPU-s), G5 f0.5 d5 and G5 f0.5 d15
+  (816 CPU-s; v2 capped at 12). FROZE (time exactly stops) at G5 f0.3 d5
+  (cycle 38), d10 (16), d15 (54; v2 completed it), G5 f0.5 d10 (12); resume
+  from A0129 got cycle 10 -> 30 in 95 CPU-s then froze. Phases 0.92-0.99.
+- Freeze type 1 (v2.1, traced): two free spheres that left one riding
+  cluster together, relative normal speed -3e-22, collide forever at one
+  instant. v2.2 fixes that (floor 1e-14).
+- Freeze type 2 (v2.2, traced locally at G5 f0.3 d10 cycle 8): three-event
+  cycle at one instant: free sphere LEVEL with a rider (dz 0.0045) is
+  captured (rule only asks dz > 0), then two riders of different clusters
+  collide side by side and free each other, a freed sphere lands on another
+  rider and is captured, repeat. v2.3 (merge slowly touching clusters) did
+  not remove the freezes (E0155).
+- v2.2 grid on Hatteras (E0154): 13 jobs 166379-166392 submitted, running.
+  Locally v2.2 still freezes at G5 f0.3 d10 (cycle 10), f0.5 d10 (30),
+  f0.5 d15 (6); completes G5 f0.3 d5.
 
 ## Next
 
-1. Wait for Chris (questions in `sessions/2026-11-24-L0019.json`): root
-   search first, or bulk check at the eight completed conditions first.
-2. Root search: add counters (total iterations, limit hits by pair kind:
-   riding-riding, riding-free) on method/ride, check the frozen tests and
-   that motion is unchanged, then run cycle 11 of G5 f0.5 d10 from A0129's
-   checkpoint on Hatteras (`--input A0129:out/run/checkpoint.npz`, copy into
-   the outdir, `--resume`). Likely fix: replace the fixed-safe-step search
-   with a bracketing step on the sinusoid, or stop predicting pairs inside
-   one rigid riding cluster (design says these should be skipped; check
-   they are).
-3. Bulk check (not asked yet) where the unmodified engine runs.
-4. Run `program check` before every commit (D0065).
+1. Collect E0151 (baselines; judge with `uv run python tools/ride_bulk_judge.py
+   E0098 E0153 E0154`), E0152 (166356), E0154 (13 jobs). Outcomes for E0150
+   (when the capture conditions are judged), E0151, E0152, E0154.
+   Collect grids with `tools/ride_grid_collect.py <E>` (reads job records from
+   other lines' worktrees if they collected ours, B0010).
+2. Fix freeze type 2: capture onto a riding sphere only when the free sphere
+   is really on top (contact normal within some angle of vertical, or the
+   contact can carry the free sphere's weight: its normal has an upward
+   component that, with friction, holds it), and decide what a slow
+   collision between two riders of different clusters does. This is a
+   change of the capture rule: record a decision; rerun the 12 conditions.
+3. Bulk check v2.x at the conditions where it captures, once baselines land.
+4. Then 3D Gamma 5 f* 0.44 survival (not run yet).
 
 ## Jobs in flight
 
-None. All E0094 and E0098 jobs collected (A0115-A0130).
+- E0151 (Hatteras): 166346, 166347, 166348, 166350, 166351 (unmodified
+  engine baselines), 166372, 166373, 166374 (C baselines).
+- E0152 (Hatteras): 166356.
+- E0154 (Hatteras): 166379, 166380, 166382, 166383, 166384-166391 (grid),
+  166392 (resume of A0129).
+- Wake timer set for this line (see the summary).

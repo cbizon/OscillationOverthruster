@@ -17,7 +17,15 @@ KEYS = ["C_EVENTS", "C_PP", "C_TINYPP", "C_CAPTURE", "C_SCAPTURE", "C_RELEASE", 
 
 def main(experiment):
     rows = []
-    for f in sorted((HERE / "evidence" / experiment).glob("hatteras-*.json")):
+    # job records are written by whichever line's run collected the job; a
+    # run of another line (another worktree) may have recorded some of ours,
+    # so read those (read-only) when this worktree has none
+    found = {f.name: f for f in (HERE / "evidence" / experiment).glob("hatteras-*.json")}
+    for other in sorted(HERE.parent.glob(HERE.name.split(".")[0] + ".L*")):
+        for f in (other / "evidence" / experiment).glob("hatteras-*.json"):
+            found.setdefault(f.name, f)
+    for name in sorted(found):
+        f = found[name]
         rec = json.loads(f.read_text())
         cmd = rec["command"][2]
         arg = lambda n: re.search(rf"--{n} (\S+)", cmd).group(1)
@@ -25,7 +33,8 @@ def main(experiment):
         row = dict(job=f.stem, artifact=rec.get("artifact_id"), state=rec.get("state"),
                    engine_commit=rec["trees"].get("engine", {}).get("commit"),
                    gamma=float(arg("gamma")), f_star=float(arg("fstar")), depth=float(arg("depth")),
-                   resumed="--resume" in cmd, cpu_hours_job=rec.get("cpu_hours"))
+                   resumed="--resume" in cmd, cpu_hours_job=rec.get("cpu_hours"),
+                   record=str(f.relative_to(HERE.parent)))
         if rec.get("state") == "FAILED":
             row["note"] = "job failed before the engine ran; a resumed job's mirror holds only its copied input"
         elif (run / "summary.json").exists():
