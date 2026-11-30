@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "166788",
+  "experiment_id": "E0182",
+  "line_id": "L0009",
+  "commit": "20a95d9ace50328276f824f3a909875b41b50637",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0009",
+      "commit": "20a95d9ace50328276f824f3a909875b41b50637",
+      "branch": "line/L0009"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0009",
+      "commit": "f9f31cf8a7c86b24e3d31d3ecf57de6478c77642",
+      "branch": "method/rest"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "8c74980dc2ee8a11877c407c2ab2ee28d199f725",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "set -u; C=$PWD; O=$ROBOROBO_OUT; E=$(cd ../engine && pwd); git -C $E rev-parse HEAD > $O/engine_commit.txt; cd $E; export NUMBA_CACHE_DIR=$O/nb PYTHONPATH=$E; mkdir -p $O/run; uv run --project $C python scripts/rest_plate/run_on.py new:1:0.4 200 0.01 86400 $O/run 3600 300 > $O/run/stdout.txt 2>&1; echo rc=$? > $O/run/rc.txt",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0009"
+  ],
+  "sbatch": {
+    "time": "30:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0182/20261130T163626Z",
+  "submitted_at": "2026-11-30T16:36:26Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:10:46",
+  "cpu_hours": 0.179,
+  "nodes": "compute-6-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0182/hatteras-166788",
+  "synced_at": "2026-11-30T16:41:49Z",
+  "ended_at": "2026-11-30T16:50:26Z",
+  "artifact_id": "A0575",
+  "record": "evidence/E0182/hatteras-166788.json"
+}
