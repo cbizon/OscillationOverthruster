@@ -1,0 +1,56 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0009",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This service run can be trusted. Every number I checked matches its trace file or the job log, the trace files match their checksums, and the run answered nearly all of my previous review's challenges. The most important new result holds: the f* 0.4 stop starts when a rebuilt 8-sphere stack starts sphere 20 moving upward at 1.09e-5 relative to the plate while still counting it as resting there, and the gap then grows linearly to 4.1e-9. Two things Chris should know. First, the three-layer experiment is recorded as 'supported' only because nothing crashed and the old loops did not recur; the predicted kind of stop was wrong for two of the three layers. Second, the ledger's outcome for the local runs still says the final code took seed 2 to t = 6.5. The correction is only in that experiment's evidence file, not in the three-layer outcome as the summary says.",
+ "findings": [
+  {
+   "title": "The three-layer experiment is recorded as 'supported', though its predicted stop was wrong for two of the three layers.",
+   "detail": "The registration of the three-layer run from time zero (E0182) predicted two things. The old loops would not recur, and the first stop would be an overlap at a stack span end or stack touch projection, or the seed 2 rider-slip loop, not a crash. Its falsification clause names only a crash or a return of the old loops, and neither happened, so 'supported' follows the letter of the registration. But f* 0.4 stopped on a hand-back after a stack start gave a sphere the wrong velocity, and seed 2 stalled on two side-by-side riders the stack builder refuses. Neither is a listed kind. The outcome text and the evidence say this ('held for one layer of three'). Still, on the map the status reads as if the method behaved as expected, when all three layers stop before their first drive cycle on three different defects.",
+  "action": "No new outcome is possible (one per experiment). In the line state or the next note, say plainly that only the narrow test passed and the predicted stop kind failed for f* 0.4 and seed 2. In future registrations, put the predicted stop kind into the falsification clause if it is meant to be tested."
+ },
+  {
+   "title": "The ledger's outcome for the local runs still overstates how far the final code ran, and the summary says a correction is in a place where it is not.",
+   "detail": "The summary says the correction for the local runs (E0181) is 'written into that experiment's evidence file and into the three-layer experiment's outcome'. The evidence file does carry a clear correction: the final code only ran short continuations, seed 2 from t = 6.43 to 6.5. But the three-layer outcome record (E0182) does not mention the local runs' wrong sentence. It notes only that the jobs ran a newer engine commit than registered. So the ledger record Chris sees on the map for the local runs still says 'With f9f31cf: seed 2 completes 6.5', with nothing in the ledger pointing to the correction. Program check refuses a second outcome, so this cannot be fixed by appending one.",
+  "action": "Append a ledger record the map shows next to the local-runs experiment, such as a line note or a decision that 'affects' it, quoting the wrong sentence and pointing to the correction in its evidence file. Correct the summary's wording in the next run's summary."
+ },
+  {
+   "title": "The account of seed 2 says the fallback collision 'lifts both off the plate'. The trace shows they are only relabelled free, and does not show what turns them back toward each other.",
+   "detail": "In the replay of seed 2's second burst (calls 100 and 2999), the plate gaps before and after each fallback collision are 5.6e-17 and 0, and both spheres keep the plate's vertical velocity. The contact is nearly horizontal (89.92 degrees from vertical). Nothing is lifted: the riders' mode changes from riding to free, and the plate captures them again one event later. The pair separates at 0.9998 of the closing speed, then closes again at 0.726 of it after the capture. So the capture reverses their relative horizontal velocity. The capture code applies a friction impulse with tangential restitution, which can do this, but the run does not show which part of the capture does it. The question to Chris assumes the fix is a stack of two side-by-side riders. Whether the capture's friction impulse at a near-zero approach speed is right is a separate question that is not asked.",
+  "action": "Reword 'lifts both off the plate' in the line state and progress notes as 'frees both (they stay on the plate)'. Before designing the two-rider stack, record for a few cycles each sphere's horizontal velocity and spin before and after its capture. That shows whether the closing comes from the friction impulse at capture, and whether that impulse is physical when the vertical approach speed is about zero."
+ },
+  {
+   "title": "Three challenges from earlier reviews are deferred, and the summary does not say so.",
+   "detail": "The progress notes list as deferred the untraced 2.1e-12 overlap of spheres 41 and 42 at f* 0.4 (from the local runs, older build), the store-widening script, and the corrective record for the f* 0.4 cost rate (E0137). The summary's headline says the run 'answered the checker's open challenges' and does not mention the three deferrals. CLAUDE.md asks every open challenge to be answered, narrowed or withdrawn, and the summary is what Chris reads.",
+  "action": "In the next summary, list each deferred item with a reason, or withdraw it."
+ }
+ ],
+ "checked": [
+  "The f* 0.4 plate-gap trace supports the account. Sphere 20's plate gap stays within 2.1e-14 in every stack where it has a plate contact until t = 5.3320607. At that instant the old stack had it at 3.9e-15 with relative vertical speed 1.1e-15, and the new 8-sphere stack starts it at 1.094e-5 upward with its plate contact still listed.",
+  "The f* 0.4 gap then grows linearly: 1.2e-9, 2.4e-9 and 6.8e-9 at 1.1e-4, 2.2e-4 and 6.2e-4 after the rebuild all give a rate of 1.094e-5. The gap at the break is 4.135e-9, equal to 1.094e-5 times 3.78e-4.",
+  "Seed 2's job log shows the step from t = 6.36 to 6.37 using the whole 3,600-second step limit (CPU 478 to 4,078 seconds). It is a stall; the 24-hour cap was not reached.",
+  "The burst sizes are 1,177,468 and 407,437 calls. The engine counts 1,584,907 fallback collisions in all.",
+  "In the replay, the stack builder refuses pair 54-60 with 'both spheres riding: side-by-side stacks not built yet' in all 3,000 calls. Restitution at the first call is 0.9998, and the call-to-call closing-speed ratio holds at 0.726 for the first nine cycles.",
+  "In seed 2's replay, time advances about 1.1e-14 per call once the closing speed reaches round-off (from about call 83 to 100).",
+  "Seed 1's count is now '32 cycles (57 stack pieces)', with about 1.0e-15 overlap growth per cycle, consistent across the line state, progress notes, outcome and evidence.",
+  "A new decision (D0162) supersedes the old box-wide overlap threshold (D0147) and describes the per-gap rule the engine uses.",
+  "The three-layer outcome names the engine commit the jobs actually ran.",
+  "All seven trace files match the checksums in the evidence file. The seed 2 log in the mirror has the recorded size.",
+  "The outcome's 1.398 cluster CPU hours is the sum of the three job records.",
+  "The weekly CPU figure (735.9 hours) now matches program check (737.3 hours a few minutes later).",
+  "No engine code changed on the method branch since the jobs' commit. The new commits are three diagnostic probes and a fix to the stop label in the run script.",
+  "No claims were proposed or changed. The one experiment worked on belongs to L0009.",
+  "Program check passes. The only approval in the last day is Chris's of 04:39.",
+  "sequel-data is 1.9 GB of the 15 GB limit. Free disk is 60 GB against the 40 GB floor.",
+  "tmp/ is empty, active.jsonl is empty, and nothing from this run was found outside the program folders."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The service started the run 19 seconds after its slot, and it committed after about 22 minutes. In that time it collected the last job, wrote the experiment's outcome, and replayed two saved states locally (about 0.2 CPU hours) to answer the previous review. The machine did not limit the science. Nothing is left running; the line now waits on Chris's three design questions. Sleep cannot be checked on this Linux worker (no pmset), as the summary says, and the load average (about 4.5 of 40 cores) matches its account.",
+  "discrepancies": [
+   "The evidence file's 'collected_at' (19:25:00) and the summary's 'ended' (19:25) are later than the run's commit (19:23:54). This is minor and within about a minute."
+  ]
+ }
+}
