@@ -1,0 +1,91 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0021",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "This run was started by the line's own timer to give the engine Moon, Swift and Swinney's boundaries. The engine now has a version with no side walls (a sphere leaving one side re-enters at the other) and boxes of any width by length, on a separate branch. It matches a brute-force check and leaves walled boxes unchanged to the last bit. Moon's frictionless onset loop is now running in their long narrow box exactly as they ran it, 60 cycles a step, three random starts. No result yet.",
+ "experiments": [
+  {
+   "experiment_id": "E0189",
+   "question": "Can the engine run Moon's boxes (periodic sides, and a long narrow box 200 by 10 diameters) correctly, without changing anything for the walled square boxes every other line uses?",
+   "what_was_done": "On a separate branch, the engine gained a y width different from the x width and a switch for periodic sides. A sphere crossing a periodic side re-enters at the other one, neighbour searches look across the side, and collisions use the nearest copy of the partner. Checks: the frozen referee tests and the repository's tests on the branch; new tests comparing the engine, event by event, with a slow reference that tries every pair through every copy across the sides, in two periodic boxes and one walled rectangular box; a two-sphere collision through the side; the energy bookkeeping; restart from a checkpoint; the same walled runs with the old and the new engine compared bit for bit; a timing comparison; and a short run of Moon's 8900-sphere 200 by 10 box through the full run tools.",
+   "result": "Everything judged passed. The frozen tests pass (74). In the reference comparisons, the engine and the reference counted the same collisions (for example 68 sphere-sphere and 31 plate collisions in the smallest periodic box, where spheres crossed the sides 32 times), with positions agreeing to better than a billionth of a diameter. Walled boxes, in 3D and in 2D, gave identical positions, velocities, spins, event counts and energy terms with the old and new engine. The energy books close to about one part in a hundred million million. The new engine is about 8% slower per cycle in a walled box (1.45 against 1.56 CPU-seconds a cycle for 2400 spheres). Moon's box runs at about 1.25 CPU-seconds a cycle without friction, with no wall hits, and the run tools record a height profile along the box. One test file of the repository (the planar-layer tests) did not finish in 12 minutes, but it did not finish on the unchanged engine either.",
+   "takeaway": "Moon's geometry can now be run as they ran it. The branch is for this line's runs only. Merging it would need Chris, and the 8% slowdown would need a look first.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0190",
+   "question": "With Moon's own loop (frictionless spheres in their 200 by 10 box with periodic sides, f* 0.3, Gamma stepped by 0.1 from 2.8 down to 1.5 and back up, 60 cycles at each step), does this engine show the hysteresis they report, the pattern appearing near Gamma 1.95 on the way up and vanishing near 1.7 on the way down?",
+   "what_was_done": "Registered the rule for judging before running. The cut-off is half the pattern amplitude at Gamma 2.8. The onset on each branch is where the amplitude of the last 20 cycles of a step crosses it. Moon's result counts as reproduced if the gap between the two onsets is at least 0.2 in two of three random starts, and as not reproduced if it is 0.1 or less. Submitted three runs to Hatteras with the new engine branch.",
+   "result": "Running since 20:25 UTC. After 16 minutes the first run was at its eighth step of 27, so each run should take about an hour. Its early output shows the periodic 10-wide box in use, friction off, no wall hits and finite amplitudes.",
+   "takeaway": "No answer yet. This is the baseline for Chris's question: the next step runs the same loop letting every step settle (200 to 3000 cycles) to see whether the hysteresis survives slower loops.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "pytest has left temporary folders from several lines' runs in your home folder (~/.tmp/pytest-of-roborobo, about 58 MB at the checker's last count). They are outside the program's folders, so I may not delete them. Shall I leave them for you to clear?",
+   "why_it_matters": "They are outside the program's folders and grow with every run that uses pytest's default location. This line now always points pytest at its own scratch folder, so it adds no more.",
+   "default_if_unanswered": "Leave them alone; this line keeps using its own scratch folder for tests."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Once the 60-cycle loop is collected: the same frictionless onset loop with each step running until settled (at least 200 and up to 3000 cycles), three random starts, Hatteras.",
+   "rationale": "This is the direct test of Chris's suspicion that Moon's hysteresis comes from loops that are too fast. The 60-cycle loop gives the baseline in the same engine and box, so a difference can be blamed on step length alone."
+  },
+  {
+   "direction": "If the jump test (Gamma 3.0, f* 0.27, no friction) ends in squares, repeat it with periodic sides and starting from a flat layer at a different f*, so that both remaining differences from Moon are removed.",
+   "rationale": "The checker pointed out that the jump test differs from Moon in its starting state as well as in its side walls; the new engine branch removes the walls."
+  },
+  {
+   "direction": "Look at why the repository's planar-layer test file takes more than 12 minutes (likely its elastic, perfectly rough test), on the main engine.",
+   "rationale": "It made the repository tests unusable as a quick check in this run on both the unchanged and the new engine; it belongs to whichever line owns the main engine's tests, not to this one."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 736.3,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T19:29:00Z",
+  "actual_start": "2026-11-30T20:06:27Z",
+  "ended": "2026-11-30T20:47:00Z",
+  "interruptions": [
+   {
+    "start": "2026-11-30T19:29:00Z",
+    "end": "2026-11-30T20:06:27Z",
+    "cause": "The line's timer was set for 19:29 UTC; the service started the run at 20:06 UTC. The reason is not visible from inside the run (probably another line running)."
+   },
+   {
+    "start": "2026-11-30T20:12:00Z",
+    "end": "2026-11-30T20:32:00Z",
+    "cause": "A run of the repository's whole test folder was stopped by the tool's 20-minute background limit before it finished; it was rerun file by file, which showed one file (planar-layer tests) to be the slow one, on the unchanged engine too."
+   }
+  ],
+  "cpu_hours": 0.75,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 61,
+   "end": 60
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0188",
+    "reason": "Three two-day Hatteras jobs (166900 to 166902) by design; about 1.5 hours in, still settling the flat layer. A timer on Dec 1 07:09 UTC follows them."
+   },
+   {
+    "experiment_id": "E0190",
+    "reason": "Three Hatteras jobs (166910 to 166912) of about an hour each, submitted at 20:25 UTC; a timer at 22:30 UTC collects them."
+   }
+  ],
+  "limits_hit": "none. Local CPU, summed from the commands' own timings: the two stopped planar-test runs about 1350 CPU-seconds, the first stopped whole-folder test run up to about 1200, frozen and other tests about 150, engine checks and smoke runs about 150, so about 0.75 CPU-hours. cores_available is from /proc/loadavg at the start (load about 4.7 on 40 cores); uptime, ps and pmset do not exist on this Linux machine, so sleep and wake could not be checked."
+ }
+}

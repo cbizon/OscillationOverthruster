@@ -1,0 +1,188 @@
+{
+ "experiment_id": "E0189",
+ "line_id": "L0021",
+ "branch": "method/periodic-box",
+ "commit": "525065f",
+ "host": "local (Linux, 40 cores; load about 4.5)",
+ "frozen_referee_tests_on_branch": {
+  "passed": 74,
+  "failed": 0,
+  "seconds": 47.6
+ },
+ "new_tests_tests_test_periodic_py": {
+  "passed": 8,
+  "failed": 0,
+  "seconds": 24.3
+ },
+ "all_pairs_reference_comparison": [
+  {
+   "N": 20,
+   "Lx": 4.2,
+   "Ly": 6.3,
+   "periodic": true,
+   "t_end": 8.0,
+   "cells_xy": [
+    4,
+    6
+   ],
+   "reference_counts_pair_wall_plate": [
+    68,
+    0,
+    31
+   ],
+   "engine_counts": [
+    68,
+    0,
+    31
+   ],
+   "reference_side_crossings": 32,
+   "max_position_diff": 1.7e-10,
+   "max_velocity_diff": 2.21e-10
+  },
+  {
+   "N": 60,
+   "Lx": 7.0,
+   "Ly": 3.5,
+   "periodic": true,
+   "t_end": 5.0,
+   "cells_xy": [
+    6,
+    3
+   ],
+   "reference_counts_pair_wall_plate": [
+    564,
+    0,
+    82
+   ],
+   "engine_counts": [
+    564,
+    0,
+    82
+   ],
+   "reference_side_crossings": 42,
+   "max_position_diff": 3.98e-11,
+   "max_velocity_diff": 3.86e-10
+  },
+  {
+   "N": 40,
+   "Lx": 6.0,
+   "Ly": 4.0,
+   "periodic": false,
+   "t_end": 6.0,
+   "cells_xy": [
+    5,
+    3
+   ],
+   "reference_counts_pair_wall_plate": [
+    394,
+    148,
+    97
+   ],
+   "engine_counts": [
+    394,
+    148,
+    97
+   ],
+   "reference_side_crossings": 0,
+   "max_position_diff": 1.01e-09,
+   "max_velocity_diff": 3.4e-09
+  }
+ ],
+ "bit_identity_walls_main_vs_branch": [
+  {
+   "case": "3D N 600 L 10 Gamma 3.0 f* 0.44 depth 5.42 seed 5, 5 cycles",
+   "identical_positions_velocities_spins_counters_energy_terms": true,
+   "events": 787659,
+   "wall_hits": 65085
+  },
+  {
+   "case": "2D N 300 L 60 Gamma 3.0 f* 0.44 seed 5, 5 cycles",
+   "identical_positions_velocities_spins_counters_energy_terms": true,
+   "events": 67145,
+   "wall_hits": 524
+  }
+ ],
+ "timing_walls_main_vs_branch": {
+  "case": "3D N 2400 L 20 Gamma 3.0 f* 0.44 seed 5, 8 cycles, run one after another, same events (4257616)",
+  "cpu_s_per_cycle_main": [
+   1.4088,
+   1.4869
+  ],
+  "cpu_s_per_cycle_branch": [
+   1.5439,
+   1.583
+  ],
+  "slowdown_fraction_mean": 0.08
+ },
+ "moon_box_smoke_engine": {
+  "case": "3D N 8900, 200 x 10 periodic, Gamma 2.8, f* 0.3, depth 4.0, friction 0.5, 10 cycles",
+  "cells": [
+   197,
+   9,
+   64
+  ],
+  "cpu_s_per_cycle": 1.86,
+  "counters": {
+   "C_PP": 4588825,
+   "C_WALL": 0,
+   "C_PLATE": 581799,
+   "C_CELL": 1115403,
+   "C_EVENTS": 7021048
+  },
+  "worst_relative_energy_residual_per_cycle": 1.38e-14,
+  "min_gap": 7.6e-08,
+  "cell_or_queue_errors": 0
+ },
+ "moon_box_smoke_tool_chain": {
+  "case": "settle_ramp -> field_recorder -> referee long_contact, SEQUEL_MU=0 SEQUEL_BOX_Y=10 SEQUEL_PERIODIC=1, N 8900, L 200, depth 4.02, f* 0.3, Gamma 2.8 then 2.7, 4 cycles each",
+  "steps": [
+   {
+    "gamma": 2.8,
+    "cycles": 4,
+    "cpu_seconds": 5.05,
+    "worst_energy_residual": 2.9e-16
+   },
+   {
+    "gamma": 2.7,
+    "cycles": 4,
+    "cpu_seconds": 5.21,
+    "worst_energy_residual": 1.8e-15
+   }
+  ],
+  "fields_npz": {
+   "Ly": 10.0,
+   "periodic": 1,
+   "bins_along_x": 100,
+   "modes": 25
+  },
+  "counters_json": {
+   "box_width_y": 10.0,
+   "periodic": true,
+   "mu": 0.0,
+   "C_WALL": 0
+  },
+  "blocks_json_step_2.7": {
+   "amplitude": [
+    0.197894,
+    0.331694
+   ],
+   "thickness": [
+    2.850811,
+    2.87885
+   ]
+  }
+ },
+ "verdict": "All judged items pass: frozen tests pass; walled boxes give results identical bit for bit to main; periodic and rectangular boxes agree with the all-pairs reference (equal event counts, states within 1e-8) with crossings through the sides and no wall hits; energy audit closes to 1e-14; checkpoint restart is bit-exact (test). Cost: about 8% slower per cycle in walled boxes.",
+ "outputs_kept": "none (scratch in sequel-data/tmp, removed)",
+ "repository_tests_on_branch": {
+  "test_energy_audit": "6 passed",
+  "test_energy_accumulators": "1 passed, 1 skipped",
+  "test_bulk": "11 passed",
+  "test_long_contact": "4 passed",
+  "test_edmd": "66 passed",
+  "test_reference": "3 passed",
+  "test_plate_root": "5 passed",
+  "test_planar": "first test passed; stopped after 725 s (712 CPU-s) still running. The same file on main (this line's branch, unchanged engine) had used 631 CPU-s at the same moment without finishing, so the slowness is not from the periodic-box change; see main_test_planar."
+ },
+ "main_test_planar": "Same file on the unchanged engine (this line's branch, granular/ identical to main): first test passed, then still running when stopped by a 900-second time limit. The slow test is pre-existing, not caused by the periodic-box change."
+}

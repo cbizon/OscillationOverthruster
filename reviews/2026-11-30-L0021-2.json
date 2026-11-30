@@ -1,0 +1,59 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0021",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted: it made no claims, and the engine check it reports holds where I could rerun it. Its new tests pass, and walled boxes give identical results bit for bit at settings the run did not try. Chris should know one thing. With friction switched on (the engine's default), the new periodic-sides engine stalled in three of five short runs I made at Moon's loop settings, while walled boxes at the same settings never stalled. This does not touch tonight's frictionless loop, which is running cleanly, but it must be explained before the branch is used for any run with friction.",
+ "findings": [
+  {
+   "title": "With friction on, the periodic-sides engine stalled in three of five short runs; walled boxes at the same settings never did",
+   "detail": "I ran the branch's own check tool with the engine's default friction (0.5) in a narrow periodic box 20 by 5 diameters, 560 to 640 spheres, at Moon's loop settings (f* 0.3, Gamma 2.8, layer depth 4.02), two cycles each. Three of five periodic runs (580, 600 and 640 spheres) did not finish in 60 to 400 seconds. All five walled runs at the same sizes finished in about one second, and so did periodic runs at f* 0.44 or at depth 5.42. In the 580-sphere case, simulated time stops advancing early in the second cycle while about 2250 events, two thirds of them plate collisions, pile up in each millionth of a cycle. That looks like the plate-rider stall this program studies, not an endless loop in the new side-crossing code: there are no cell crossings in the burst. I did not find out whether the stuck spheres sit across a periodic side. With five runs each, three stalls against none is not proof that periodic sides cause stalls (a chance result is still possible), but the run's checks used friction in only one ten-cycle smoke run. Tonight's loop (E0190) runs without friction, and its first seven steps show no slow episodes and energy residuals around one part in a hundred million million, so it is not affected.",
+  "action": "Before any run with friction on the periodic-box branch (for example Moon's frictional onset loop), repeat this comparison with ten or more seeds per geometry. Find the spheres in the stalled burst and check whether any pair meets through a periodic side. Say in the line's state that the branch is checked without friction only, until that is done. My script is sequel-data/checker/L0021-2/probe3.py."
+ },
+  {
+   "title": "The loop's pattern amplitude is not the quantity Moon measured, and no decision records the difference",
+   "detail": "Moon's Fig. 1 amplitude is the largest Fourier mode of the layer's upper surface, taken at one strobed phase (container at its middle position, moving up), averaged over ten frames. The loop (E0190) instead uses this program's noise-corrected variance of the height profile in modes three and up, from two frames per cycle over the last 20 cycles. The registration states its own measure, so nothing is hidden, and with a threshold set at half the Gamma 2.8 value either measure should find the same onsets if the pattern clearly comes and goes. But a reasonable scientist could choose differently, and the onset Gammas the result will be compared with come from Moon's measure. Early output already shows the amplitude at Gamma 2.2 still at about 95% of its Gamma 2.8 value, so where the threshold is crossed will depend on how the measure treats a weak, drifting pattern.",
+  "action": "Record the choice of amplitude as a decision for this experiment (E0190). When collecting it, also report the largest single mode of the height profile at one fixed phase, nearer Moon's measure, and say whether the onsets move."
+ },
+  {
+   "title": "Two registrations and three decisions were rewritten after the jobs had started",
+   "detail": "The loop and engine-check registrations (E0190, E0189) and decisions D0163 to D0165 were first committed at 20:25:07. The loop's jobs were submitted at 20:25:16. At 20:46 the end-of-run commit replaced those five lines: field names were changed to fit the schema ('falsified_by' to 'falsified_if', 'reasoning' to 'rationale'), and 'Line L0021 (…)' was added in front of each decision's text. I compared every field: the hypothesis, method, judging rule and falsification text did not change. The records had not reached main yet, so this is close to what the rules allow. Still, the ledger is meant to be append-only, and a registration edited after its jobs started can't be told apart from a changed prediction without this comparison.",
+  "action": "Fix schema problems in records before submitting the jobs that depend on them (run program check before program submit). If a record already used by a running job must be corrected, append a correcting record instead of rewriting it."
+ },
+  {
+   "title": "Some engine checks ran before their registration was written",
+   "detail": "The engine-check registration (E0189) is stamped 20:21:58. The summary's own interruptions list says the whole-folder repository test run, which is check one of that registration, started at 20:12. The code being checked was committed at 20:24. Every check was pass or fail against fixed tests, so the order makes little difference here, but it is not pre-registration.",
+  "action": "Register an engine check before running any of its checks, even when the checks are only tests."
+ },
+  {
+   "title": "The summary's 'better than a billionth of a diameter' is slightly too strong for the walled reference case",
+   "detail": "The evidence gives the largest position difference from the brute-force reference as 1.7e-10 and 4e-11 in the two periodic boxes, but 1.01e-9 in the walled rectangular box (velocities up to 3.4e-9). The registered tolerance was one part in a hundred million (1e-8), which all three cases pass by a wide margin. So the result stands, but the sentence overstates it slightly.",
+  "action": "Write 'within about a billionth of a diameter' or give the registered tolerance."
+ }
+ ],
+ "checked": [
+  "This run had no instruction (the line's timer started it), so there were no 'Asked' items; the empty answers list is right, and no time went to unasked work beyond the line's own plan.",
+  "The run proposed and changed no claims; the line has no open challenges or claims.",
+  "All six of my previous review's points were answered. The pinned table and the line's state now say Moon's run lengths are not stated. They name the jump test's starting state as a second difference. The smoke-test numbers are in an evidence file, with the empty amplitude explained. The question's default no longer runs before Chris can answer. pytest wrote nothing to the home folder in this run.",
+  "I reran the branch's new periodic tests: all eight pass.",
+  "Walled boxes are identical bit for bit between main and the branch at settings the run did not use (800 spheres, box 12, Gamma 2.5, f* 0.3, three cycles): positions, velocities, spins, counters and energy terms.",
+  "A periodic box at f* 0.44, Gamma 3.0 records zero wall hits and closes the energy books to about two parts in a hundred million million.",
+  "The loop's three Hatteras jobs run exactly the registered command: seeds 31 to 33, 8900 spheres, 200 by 10, periodic, no friction, depth 4.02, f* 0.3, 27 steps from 2.8 down to 1.5 and back, exactly 60 cycles each, engine from the branch commit the evidence names.",
+  "The loop's registration was committed nine seconds before its jobs were submitted, and its judging rule and falsification were fixed then.",
+  "The summary's progress statement holds: at the last mirror (20:44) each run was at its seventh or eighth step, about two and a half minutes a step (about an hour a run), with zero wall hits, zero slow episodes and finite amplitudes.",
+  "The evidence backs every number in the summary: 74 frozen tests, 68 sphere and 31 plate collisions with 32 side crossings, 8% slowdown (1.45 against 1.56 CPU-seconds a cycle), about 1.25 to 1.3 CPU-seconds a cycle for Moon's box without friction, energy residual about one part in a hundred million million.",
+  "Moon's frictionless loop conditions in the registration (2.8 down to 1.5 and back, step 0.1, 40 cycles to settle plus 20 measured) match the conditions recorded from the paper in the earlier run's evidence, which my previous review checked against the paper.",
+  "program check passes. The weekly CPU budget is at 7% (737 of 10000 hours). The one approval in the last day (04:39) predates this run.",
+  "Disk is 60 GB free (floor 40), and sequel-data is 2.1 GB (ceiling 15). sequel-data/tmp is empty, and no new files appeared in the home folder's pytest area or in /tmp from this run."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A forty-minute run, started thirty-seven minutes after its timer, that built and checked the engine change and put three one-hour jobs on Hatteras. About twenty minutes went to a test file that hangs on the unchanged engine too. The machine did not limit the science.",
+  "discrepancies": [
+   "The summary says the run ended at 20:47; its last commits were at 20:46:56 and 20:47:39, consistent.",
+   "Sleep and wake could not be checked: pmset does not exist on this Linux machine, as the summary says.",
+   "The 37-minute late start is put down to another line running. Line L0009's run and its review were committing on main until about 20:20, which fits, but I could not confirm the runner's queue."
+  ]
+ }
+}
