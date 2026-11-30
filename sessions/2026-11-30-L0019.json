@@ -1,0 +1,95 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0019",
+ "instruction": "none: started by the service for job, timer",
+ "answers": [],
+ "headline": "Started because the six jobs meant to provide bulk-check baselines ended. None gave a baseline: the unmodified engine hit its CPU cap or sphere overlaps, and the 1998 C code aborted in its own root search every time, so Gamma 3.5, f* 0.3, depth 10 is still the only condition where the ride method captures spheres and can be judged. There, two new ride seeds fail on horizontal kinetic energy (+4.2 and -10.7 standard deviations) while a second seed of the unmodified engine passes. The method acts almost only in the first ten cycles, and the failing runs linger in a lower-energy state. Whether that state exists without the method is being tested by a run still in progress.",
+ "experiments": [
+  {
+   "experiment_id": "E0151",
+   "question": "Can the unmodified engine (other seeds) or the 1998 C code provide 1020-cycle baselines at the conditions where the ride method captures spheres?",
+   "what_was_done": "Collected three unmodified-engine jobs and three C-code jobs (the C ones rebuilt after the compile fix); compared the C output at Gamma 5, f* 0.5, depth 5 with the Mac pilot of Nov 5.",
+   "result": "No baseline. The unmodified engine's seed 2 at Gamma 3.5, f* 0.3, depth 10 stopped at its three CPU-hour cap after 134 cycles (78 slow episodes, clean energy audit), and it is now being continued without a cap. The two other unmodified runs hit sphere overlaps, in cycle 68 and in cycle 1. The C code compiled and ran, but all nine attempts stopped on its root-search assertion, after between one and 69 cycles, except one that reached 579. The Mac pilot had completed its 30 cycles at all three conditions. The Hatteras C output differs from the pilot's from the first records it writes.",
+   "takeaway": "At the conditions where ride captures, apart from Gamma 3.5, f* 0.3, depth 10, both codes stall. The program's rule for that case (compare methods with each other, the energy audit, smoothness across conditions) applies. The Hatteras C build does not reproduce the Mac build, and this was not investigated further.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0150",
+   "question": "Does the ride method leave bulk physics unchanged where a baseline exists? (Outcome recorded this run, as the checker asked.)",
+   "what_was_done": "Recorded the outcome from results already in hand.",
+   "result": "Falsified for the registered original version 2, which fails all seven quantities, not six as the last summary said. Versions 2.1 and 2.2 passed at seed 1.",
+   "takeaway": "See the second-seed experiment below: the seed-1 pass did not hold at other seeds.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0172",
+   "question": "Does ride version 2.2 pass the bulk check at Gamma 3.5, f* 0.3, depth 10 for other initial conditions?",
+   "what_was_done": "Ran ride 2.2 at seeds 2 and 3 for 120 cycles on Hatteras and judged cycles 20 to 120 against the seed-3 unmodified baseline. As a control, judged the unmodified engine's seed 2 over the same window. The uncapped seed-2 baseline is still running.",
+   "result": "Seed 2 failed on horizontal kinetic energy (1.736 against 1.712, 4.2 standard deviations above, where the limit is 3.62). Seed 3 failed on horizontal kinetic energy (10.7 standard deviations below) and horizontal temperature: it stayed near 1.30 for cycles 10 to 30, then returned to about 1.70. The unmodified seed 2 passed all seven (1.710, 0.3 standard deviations). Nearly all captures happened in the first ten cycles, and energy audits were clean.",
+   "takeaway": "Ride 2.2 now passes at one of three seeds at the only judgeable condition, and the unmodified engine's seeds agree with each other there. The method seems to act during the start-up collapse and leave the layer, for a while, in a state with less horizontal energy.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0171",
+   "question": "The checker's challenge: is version 2's low-energy state at Gamma 3.5, f* 0.3, depth 10 caused by the method, or is it a second state the layer can settle in?",
+   "what_was_done": "Both continuations start from version 2's state at cycle 120, when every sphere is free, and run to cycle 320. One continues with ride 2.2. The other continues with the unmodified engine, after converting the checkpoint to the engine's format; a local pilot showed this works with a clean audit. Cycles 220 to 320 are judged.",
+   "result": "Ride 2.2 stays in the low state: horizontal kinetic energy 1.28, 75 standard deviations below the baseline, with only nine captures in 200 cycles. The unmodified-engine continuation is still running: at the end of this run it was in a slow episode at cycle 219.",
+   "takeaway": "Not answered yet. The few captures after start-up already suggest the state lasts without the method acting much. The unmodified run will decide.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "At Gamma 3.5, f* 0.3, depth 10, the ride method's runs that fail the bulk check differ from the unmodified engine mainly in the first tens of cycles, after the start-up collapse. If the unmodified engine also stays in that lower-energy state when started from it, should the bulk check start the method from an already settled state of the unmodified engine (so that it tests the method's effect on a settled layer), rather than from the initial condition with a 20-cycle settle?",
+   "why_it_matters": "It decides whether these failures count against the method. Changing how the comparison starts is a change to the comparison, which is yours to make.",
+   "default_if_unanswered": "Keep the current rule (start from the initial condition, settle 20 cycles) and report the failures as failures."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Once the unmodified continuation lands: if the low state needs the method, find which start-up captures cause it. The likely cause is the capture matching the falling sphere's horizontal velocity to its supporter's, which removes horizontal energy. Try a capture that keeps tangential velocity (the planned sliding version).",
+   "rationale": "This is the one failure mode seen at the only judgeable condition, and the fully inelastic capture is a design choice, not something the paper's model requires."
+  },
+  {
+   "direction": "Run more C-code seeds at Gamma 3.5, f* 0.5, depth 15 (one attempt reached 579 cycles, and each attempt takes minutes) to get a second judgeable condition.",
+   "rationale": "It is cheap. With only one judgeable condition, the bulk check rests on one point."
+  },
+  {
+   "direction": "Return to the capture rule for the Gamma 5 freezes (capture only a sphere that really rests on top of another).",
+   "rationale": "Survival at Gamma 5 is the other half of acceptance, and it has been waiting on the bulk check."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 635.0,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T14:01:30Z",
+  "actual_start": "2026-11-30T14:01:56Z",
+  "ended": "2026-11-30T14:40:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.06,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 68,
+   "end": 65
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0171",
+    "reason": "The unmodified-engine continuation (Hatteras 166633) was in a slow episode at cycle 219 when the run ended. Its end will restart the line."
+   },
+   {
+    "experiment_id": "E0172",
+    "reason": "The seed-2 unmodified baseline is continuing to 1020 cycles without a cap (Hatteras 166635), expected to need about 20 CPU-hours."
+   }
+  ],
+  "limits_hit": "None from the machine. Sleep and wake could not be checked: this Linux machine has no pmset. Local CPU was a few minutes of pilots and analysis. One slip: a scratch file was written to /tmp by mistake and deleted at once. I also folded this run's two unpushed commits into one, to correct a schema error in two of my outcome records (D0140, D0141). The first commit stays on branch line/L0019-submitted-1b74491 because jobs ran from it."
+ }
+}

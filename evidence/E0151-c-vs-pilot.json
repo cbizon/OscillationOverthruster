@@ -1,0 +1,50 @@
+{
+ "question": "Does the Hatteras C build (hatteras 166475, A0362, -DHUGE=0x1.fffffep+127f, D0137) reproduce the Nov 5 Mac pilot (A0002 pilot/g5-f0.5-d5/seed-16532) at Gamma 5 f* 0.5 depth 5, seed 16532?",
+ "files": {
+  "base.stats": {
+   "pilot": {
+    "artifact": "A0002",
+    "path": "pilot/g5-f0.5-d5/seed-16532/run/base.stats",
+    "bytes": 100048,
+    "sha256": "1cce4606a60a22d701a5b379a8f079472f13698399b7b67c5912b00625eac12e"
+   },
+   "hatteras": {
+    "artifact": "A0362",
+    "path": "out/run/seed-16532/run/base.stats",
+    "bytes": 202904,
+    "sha256": "1774c8bb11ed583608c7e2d78fcb30e2b5b2bbcddf72c7791ae070861905fc11"
+   },
+   "first_differing_byte": 96,
+   "common_bytes": 100048,
+   "fraction_float32_equal": 0.3690628498320806,
+   "first_float_relative_diff_over_1e-3": 24,
+   "position_of_that_float_in_pilot_file": 0.0009595394210778827
+  },
+  "base.tracks": {
+   "pilot": {
+    "artifact": "A0002",
+    "path": "pilot/g5-f0.5-d5/seed-16532/run/base.tracks",
+    "bytes": 38480,
+    "sha256": "19b03cdaeb2687f618d27c66251b647d0693e284f2ecbb3f448ef8237538ac10"
+   },
+   "hatteras": {
+    "artifact": "A0362",
+    "path": "out/run/seed-16532/run/base.tracks",
+    "bytes": 78040,
+    "sha256": "ca69052e881502f422c63095bd15bea288415195a5060da0514d733f725d18f0"
+   },
+   "first_differing_byte": 1280,
+   "common_bytes": 38480,
+   "fraction_float32_equal": 0.033783783783783786,
+   "first_float_relative_diff_over_1e-3": 330,
+   "position_of_that_float_in_pilot_file": 0.034303534303534305
+  }
+ },
+ "pilot_cycles_completed": {
+  "g3.5-f0.3-d15": 30.0,
+  "g3.5-f0.5-d15": 30.0,
+  "g5-f0.5-d5": 30.0
+ },
+ "pilot_note": "The pilot ran 30 cycles at each condition with seed 16532 and completed (A0002 pilot/<condition>/summary.json). On Hatteras seed 16532 aborted at 6.9 cycles at Gamma 3.5 f* 0.3 depth 15 and passed 30 cycles at the other two.",
+ "reading": "No cycle-1 match. base.tracks agrees for its first 320 numbers and differs by more than 0.1% from the 331st (about 3% into the pilot's 30-cycle file, so within the first cycle or two); base.stats differs from its 25th number, at the very start. A difference that early in base.stats is hard to explain by chaotic growth of a last-bit difference alone and points to a build or platform difference (CPU, compiler, flags, the HUGE value, or what base.stats records). Not settled here (D0139)."
+}
