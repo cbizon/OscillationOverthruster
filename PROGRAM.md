@@ -298,6 +298,22 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0021 (checking Moon et al. 2004): periodic box built, Moon's onset loop running (ran Nov 30 20:06Z)
+
+Started by the service (timer). Summary: `sessions/2026-11-30-L0021-2.json`.
+
+- Periodic sides and boxes of any width by length are on branch
+  `method/periodic-box` (E0189): same events as an all-pairs reference in
+  periodic and rectangular boxes, walled boxes bit-identical to `main`,
+  frozen tests pass; about 8% slower per cycle with walls
+  (`evidence/E0189-results.json`).
+- Moon's frictionless onset loop runs as they ran it: 8900 spheres,
+  200 D by 10 D, periodic sides, f\* 0.3, Gamma 2.8 to 1.5 and back,
+  60 cycles a step, three seeds (E0190, Hatteras, about an hour each).
+- Checker's points answered: Moon's jump-run lengths are not stated (only
+  the last frame shown); the jump test's starting state is a second
+  difference from Moon (pinned table updated).
+
 ### L0021 (checking Moon et al. 2004): conditions read, squares jump test running (ran Nov 30 19:00Z)
 
 Started by Chris (Start). Summary: `sessions/2026-11-30-L0021.json`.
@@ -2421,6 +2437,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Moon check (L0021, Nov 30 20:06Z run):** onset loop at 60 cycles a
+  step running (E0190); wake timer 22:30Z to collect it and start the
+  settle-then-step loop. Jump test (E0188) still running.
 - **Moon check (L0021, Nov 30 19:00Z run):** squares jump test running
   (E0188, three Hatteras jobs, about two days). Next: periodic sides and a
   long narrow box on a branch, then Moon's onset loop as they ran it and
