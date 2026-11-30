@@ -1,0 +1,74 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0021",
+ "instruction": "none: started by the service for start",
+ "answers": [],
+ "headline": "First run of the line checking Moon, Swift and Swinney (2004), started without new instructions. Their exact conditions are now read from the paper's figures: the claim that frictionless grains make only stripes rests on runs shown to 80 cycles in the squares case, and they used a box without side walls where this engine has walls. Their squares test is now running with this engine for 3000 cycles in three random starts; no result yet.",
+ "experiments": [
+  {
+   "experiment_id": "E0188",
+   "question": "If the layer Moon et al. used (65500 frictionless spheres in a box 100 diameters wide) is shaken flat and then jumped to Gamma 3.0 at f* 0.27, where grains with friction make squares, does this engine end up with squares or with stripes when the run is 3000 cycles long instead of the 80 cycles they show?",
+   "what_was_done": "Read Moon et al.'s conditions from the rendered pages of the paper, confirmed the collision rule and its constants are the same as this engine's, gave the stepping tool an option to run the last Gamma for a fixed number of cycles and to write the pattern amplitude every 50 cycles, checked it on a small layer, and submitted three runs to Hatteras with different random starts: settle flat at Gamma 1.5, then jump to Gamma 3.0 for 3000 cycles, friction off, height maps four times a cycle.",
+   "result": "Running since 19:06 UTC; about two days each. The small check showed the new option acts (the final Gamma ran its fixed 12 cycles while the earlier one stopped at its limit of 8) and the energy bookkeeping closed to about one part in a million billion.",
+   "takeaway": "No answer yet. One difference from Moon remains in this test: this engine's box has solid side walls (frictionless here), theirs repeats periodically sideways. They report that walls made no difference in a related case; if this run gives squares, it will be repeated without walls before anything is concluded.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Moon et al. used a box with no side walls (a sphere leaving one side comes back through the other); this engine has solid walls and only square boxes. Shall I add a wall-free box, and a long narrow one (200 by 10 diameters) for their onset loop, on a separate branch, with walls kept as the default?",
+   "why_it_matters": "Their onset loop cannot be repeated as they ran it without the long narrow box, and walls in a square box a few wavelengths across might favour squares, which is the very thing in dispute.",
+   "default_if_unanswered": "Build it on a branch at the next run (a timer is set for Nov 30 19:29 UTC), check that the existing engine tests still pass with walls, test the new box against a brute-force check, and use it only for this line's runs."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Moon's frictionless onset loop in their long narrow box, first exactly as they ran it (60 cycles a step, Gamma 2.8 down to 1.5 and back), then with the settle-then-step loop, three random starts each.",
+   "rationale": "This is the direct test of Chris's suspicion that their hysteresis comes from steps that are too short; it needs the wall-free box first."
+  },
+  {
+   "direction": "If the jump test gives squares with walls, repeat it without side walls, and also at Moon's hexagon conditions (Gamma 4.0, f* 0.40).",
+   "rationale": "Removes the one known setting difference before saying their stripes-only result does not hold."
+  },
+  {
+   "direction": "The same onset loop with friction using the nudge contact method.",
+   "rationale": "Moon report hysteresis with friction too; this connects to the friction-and-hysteresis line (L0022) once Chris makes it active."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 735.9,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T19:00:00Z",
+  "actual_start": "2026-11-30T19:00:02Z",
+  "ended": "2026-11-30T19:11:06Z",
+  "interruptions": [
+   {
+    "start": "2026-11-30T19:01:00Z",
+    "end": "2026-11-30T19:02:00Z",
+    "cause": "The scratch folder sequel-data/tmp/fetch was emptied by another line's run while this run was reading the paper from it (the shared-scratch problem in blocker B0014); the paper was fetched again into a folder named for this line, costing about a minute."
+   }
+  ],
+  "cpu_hours": 0.03,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 60,
+   "end": 60
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0188",
+    "reason": "Three Hatteras jobs (166900, 166901, 166902) of about two days each by design; a later run of this line collects them."
+   }
+  ],
+  "limits_hit": "none. Local CPU is the frozen tests (50 s) and a 28 CPU-second smoke test, from their own timings; uptime and ps are not available here, so cores_available is from /proc/loadavg (load 4 of 40 cores). Sleep could not be checked: pmset does not exist on this machine (Linux)."
+ }
+}
