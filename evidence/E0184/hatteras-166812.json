@@ -1,0 +1,44 @@
+{
+  "host": "hatteras",
+  "job_id": "166812",
+  "experiment_id": "E0184",
+  "line_id": "L0020",
+  "commit": "cc6cf6641583bf78ae36dda91145e9abfcbc6d0b",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0020",
+      "commit": "cc6cf6641583bf78ae36dda91145e9abfcbc6d0b",
+      "branch": "line/L0020"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "5736d1302137021135603df12eedb07a97382977",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "for s in 2 3 4 5 6 7; do uv run python referee/long_contact.py --engine . --dim 2 --gamma 3.5 --fstar 0.5 --N 500 --L 100 --depth 5 --seed $s --cycles 120 --max-cpu-hours 3 --outdir \"$ROBOROBO_OUT/run_s$s\"; done",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0020"
+  ],
+  "sbatch": {
+    "time": "6:00:00",
+    "mem": "4G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0184/20261130T172417Z",
+  "submitted_at": "2026-11-30T17:24:17Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:02:51",
+  "cpu_hours": 0.048,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0184/hatteras-166812",
+  "synced_at": "2026-11-30T17:27:29Z",
+  "ended_at": "2026-11-30T17:35:23Z",
+  "artifact_id": "A0587",
+  "record": "evidence/E0184/hatteras-166812.json"
+}

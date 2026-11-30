@@ -1,0 +1,80 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0009",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because two of the three layers run from time zero on Hatteras had ended. Both stopped early on the round-off overlap check, at seed 1 t = 5.904 and f* 0.4 t = 5.332, before the instants where the old loops happened, and both stops are traced to the step that made the overlap. At seed 1 a stack is repeatedly built, cut at a side wall and rebuilt, and its overlap creeps up. At f* 0.4 a stack break drops a sphere 4e-9 onto the plate beside a neighbour. The third layer, seed 2, is still running but is stuck repeating one collision between two plate riders.",
+ "experiments": [
+  {
+   "experiment_id": "E0182",
+   "question": "With every touch booked at zero gap and any overlap beyond round-off stopping the run, how far do the three 2D test layers get from time zero, and what stops them?",
+   "what_was_done": "Collected the two finished cluster jobs (seed 1 and seed 1 at f* 0.4), read their logs, and replayed each from its last saved state on this machine with probes that record every stack stretch, the overlaps at each stack break, and how far each sphere handed back to the plate is moved. Read the still-running seed 2 log as copied at 17:08.",
+   "result": "Seed 1 stopped at t = 5.904 after 168 CPU seconds. The overlap of spheres 92 and 94 was 1.7319e-14, just above the 1.7317e-14 threshold. Sphere 92 sits against the right wall touching 94. Their two-sphere stack is built, cut at the wall 1.6e-13 later, broken and rebuilt, 57 times in a row. The overlap measured at each cut rises steadily from -1.5e-14 (a gap) by about 1.1e-15 per cycle. f* 0.4 stopped at t = 5.332 after 581 CPU seconds, with spheres 20 and 29 overlapping by 3.1e-11, about four thousand times the threshold. The stack integration left them apart (gap 2.8e-14) at the instant a hit broke their 8-sphere stack. But sphere 20, which the stack counted as resting on the plate, was 4.1e-9 above it. Handing it back to the plate moved it down by that much and into 29. In both runs no pulling contact dropped at a join was followed by a sliding contact stopping within 1e-9 (6 and 112 such drops). Seed 2 has reached t = 6.365 and repeats an ordinary collision of two plate riders side by side, about every 1e-14 in time. A first burst of 407 thousand such collisions at t = 6.33 ended by itself; the second had 487 thousand by the time of the log copy.",
+   "takeaway": "The new booking removed the old loops and made both stops traceable. The remaining stops come from three mechanisms outside booking: a build-cut-rebuild cycle at a wall, which adds round-off each cycle; the move onto the plate when a stack breaks; and riders side by side colliding without end. The experiment's outcome waits for seed 2."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "At f* 0.4, when a stack breaks, a sphere the stack counts as resting on the plate can be 4e-9 above it, and moving it onto the plate pushed it 3e-11 into its neighbour. Should a sphere that far above the plate be handed back as free instead of placed on the plate, or should the move also take its neighbours into account?",
+   "why_it_matters": "This made the f* 0.4 stop, and any stack that breaks next to a touching neighbour can do the same.",
+   "default_if_unanswered": "Change nothing in the engine; next run, find out why the sphere was 4e-9 off the plate inside the stack and report it."
+  },
+  {
+   "question": "At seed 1 a sphere pinned between a side wall and a neighbour goes round a build, wall cut, break, rebuild cycle 57 times in 5e-12 of time, and its overlap with the neighbour grows by about 1e-15 per cycle. Should the stack keep the wall as one of its contacts instead of being cut there?",
+   "why_it_matters": "Each cycle adds round-off, so any sphere resting against a side wall inside a stack will end in an overlap stop.",
+   "default_if_unanswered": "Change nothing; report the cycle with the outcome of the three-layer runs."
+  },
+  {
+   "question": "Seed 2 repeats an ordinary collision of two plate riders side by side about every 1e-14 in time, and the run may sit there until its 24-hour cap. Should I cancel that job now, or let it run to the cap as you set it?",
+   "why_it_matters": "It costs up to 24 core-hours on Hatteras for a result that is already clear, but the first such burst ended by itself after about 400 CPU seconds, so it may still go on.",
+   "default_if_unanswered": "Let it run to the cap you set, and collect it when it ends."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Trace why a sphere held on the plate inside a stack is 4e-9 off the plate at a break: either a contact about to open, or the plate constraint drifting over the stretch.",
+   "rationale": "It decides whether the f* 0.4 stop is a hand-back rule or an integration accuracy problem."
+  },
+  {
+   "direction": "Count repeated collisions of the same pair whose time advances only by round-off, alongside the existing same-instant detector.",
+   "rationale": "Seed 1's wall cycle and seed 2's rider bursts both slip past the 300-calls-at-one-instant detector because time advances by 1e-13 or 1e-14 per call."
+  }
+ ],
+ "budget": {
+  "cpu_hours_local_this_run": {
+   "spent": 0.19,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 2.0,
+   "limit": 15
+  },
+  "cpu_hours_week": {
+   "spent": 2.55,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T17:11:00Z",
+  "actual_start": "2026-11-30T17:11:56Z",
+  "ended": "2026-11-30T17:32:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.19,
+  "cores_available": 40,
+  "disk_free_gb": {
+   "start": 65,
+   "end": 65
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0182",
+    "reason": "Seed 2 (Hatteras job 166786) is still running, inside a burst of repeated rider collisions; it ends at the latest at its 24 h CPU cap."
+   }
+  ],
+  "limits_hit": "none. (The machine has no ps, so local CPU is bounded by the wall time of four single-core replays, about 11 minutes, rather than read from the processes.)"
+ }
+}

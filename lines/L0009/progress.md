@@ -1,6 +1,46 @@
 # L0009 Option four — progress
 
-## Current state (after the Nov 30 16:03Z run, summary sessions/2026-11-30-L0009.json)
+## Current state (after the Nov 30 17:12Z run, summary sessions/2026-11-30-L0009-2.json)
+
+Started by the service: E0182 jobs 166783 (seed 1, A0565) and 166788 (f* 0.4, A0575) ended.
+Engine unchanged (method/rest f9f31cf); diag probes added on method/rest at 58d5a22:
+scripts/rest_plate/diag/finish_probe.py, handback_probe.py. Evidence: evidence/E0182-results.json,
+traces in evidence/E0182/trace/. E0182 has NO outcome yet (seed 2 still running).
+
+- Seed 1: overlap stop t 5.904301844777537, pair 92-94 depth 1.7319e-14 (threshold 1.7317e-14),
+  168 CPU s. Creeping wall cycle: 92 at the right wall (gap 2.8e-15), stack 92-94(+93) built, span
+  cut at the wall 1.63e-13 later, broken, rebuilt; 57 spans, 90 calls; overlap rises ~1.1e-15/cycle
+  from -1.47e-14. Not caught by the same-instant loop detector (time advances).
+- f* 0.4: overlap stop t 5.33243872337518, pair 20-29 depth 3.097e-11, 581 CPU s. Last call
+  _on_stack_hit 30-37 broke the 8-sphere stack. Stack state at te has 20-29 apart (2.79e-14);
+  _stack_break -> _hand_back(20, on_plate=True) snaps z down 4.135e-9 (20 was ABOVE the plate
+  although it has a plate contact in the stack) -> 3.1e-11 into 29. Open: why 20 is 4e-9 off the
+  plate inside the stack (contact about to open? plate constraint drift?).
+- Seed 2 (166786, RUNNING): 54-60 side-by-side riders -> _on_stack_event ValueError -> ordinary
+  collision fallback, repeated every ~1.1e-14 in time. Burst 1 t 6.33055-6.33103, 407437 calls,
+  ended by itself after ~403 CPU s; burst 2 from 6.364646, 487144 calls at mirror 17:08Z (1823 CPU s).
+  Left running (Chris set the 24 h cap).
+- Pull lines: 6 (seed 1) + 112 (f* 0.4), none with a sliding contact stopping within 1e-9.
+- Book counts seed 1: 1402 / 0 / 163 / 11; f* 0.4: 4390 / 1 / 202 / 13 (before / at contact by
+  velocity / by acceleration / opening stepped).
+
+## What's next
+
+0. Collect seed 2 (job end restarts the line; fallback timer 480 min set at 16:43Z). Then write
+   E0182 outcome (judged_by items all in evidence/E0182-results.json).
+1. Chris to answer (questions in sessions/2026-11-30-L0009-2.json): wall-cut cycle, hand-back
+   snap, rider-rider repeated collisions. No engine change before that.
+2. Older: trace f* 0.4 41-42 (E0181, maybe the same hand-back snap); Chris's answers on base-engine
+   free-free/wall booking and the pinned-trajectory test.
+
+## Jobs in flight
+
+- Hatteras 166786 (seed 2, E0182), submitted 16:35Z, Slurm 30 h, run_on.py new:2:0.3 200 0.01 86400
+  out/run 3600 300. Mirror: sequel-data/mirror/E0182/hatteras-166786/out/run/run_on.log (large, 160 MB).
+- No local jobs.
+
+
+## Earlier: state after the Nov 30 16:03Z run, summary sessions/2026-11-30-L0009.json)
 
 **Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip f9f31cf.**
 Chris's Nov 30 08:53 instruction (zero-gap booking everywhere, no negative start gaps, round-off
