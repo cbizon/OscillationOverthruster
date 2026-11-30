@@ -298,6 +298,22 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0018 (wider box), Chris's answer of Nov 29: resume the cancelled friction-off loops (ran Nov 30 02:17Z)
+
+Started by Chris. Summary: `sessions/2026-11-29-L0018.json`.
+
+- The seven width-200 friction-off loops cancelled on Nov 26 at about 101
+  CPU-hours each (f\* 0.57 to 0.27, D0094) were resumed on Hatteras as E0149
+  (jobs 166343, 166344, 166345, 166349, 166354, 166357, 166359), each from
+  its cancelled run folder (A0204 to A0210), with no total CPU cap (Chris:
+  ignore the caps) and the loop's own 4 CPU-hour per-step cap unchanged
+  (D0117). About 400 more CPU-hours in all (checker's pricing of the
+  remaining steps). B0009 resolved.
+- The frictionless engine branch (method/mu0-unmodified) is gone from the
+  repository, so the resumed loops run main's engine with friction set to
+  zero at run time (D0118, as L0017's D0115): same model, trajectories not
+  bit-identical.
+
 ### L0017 (slow loops), Chris's instruction of Nov 29: lower frequencies and the pattern that forms (ran Nov 30 01:27Z)
 
 Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
@@ -1983,6 +1999,10 @@ These are findings, not edits; the referee is his.
 - **With friction working**: rerun the E0084 bulk check at Gamma 3.5,
   f\* 0.3, depth 10 with friction on (the mu=0 test shows the hold method
   passes).
+- **Width-200 friction-off loops resumed** (E0149, L0018, Nov 30): seven
+  Hatteras jobs finishing the loops cancelled Nov 26; f\* 0.57 should end
+  in about a day, f\* 0.27 in about six. Then the E0074 results over all
+  ten loops.
 - **Width-200 passes running** (E0074-E0076, L0018): 30 loops on Hatteras
   (jobs 164665-164694), submitted Nov 21. As of Nov 26, all ten E0076
   (baseline) and all ten E0075 (nudge) loops and two E0074 (friction off)
