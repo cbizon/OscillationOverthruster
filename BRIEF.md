@@ -45,6 +45,21 @@ before using them. In short:
   the 3D N = 2400 case about 1 s per cycle. 3D at N = 60000 is not measured
   yet.
 
+## Hatteras jobs run until they answer the question
+
+- Don't give a Hatteras job a CPU cap (`--max-cpu-hours`, a per-step cap, a
+  CPU-seconds cap). A job that stops itself before it has answered its
+  question has wasted what it spent, and the question is still open.
+- Give it checkpoints and a Slurm time limit long enough to finish, with
+  room to spare. If it does run out of time, continue it from its last
+  checkpoint; don't start it again.
+- A job stops early only on a non-physical state or frozen time, or
+  because the weekly CPU budget in `budgets.yaml` is nearly spent. Being
+  slow is recorded, not stopped.
+- Jobs already running with a cap: when one stops on its cap, continue it
+  from its checkpoint without one.
+- Short checks on the Mac keep their limits (`budgets.yaml`).
+
 ## Comparisons
 
 - Settle 20 cycles, measure 100; baselines are 10 blocks of 100 cycles
