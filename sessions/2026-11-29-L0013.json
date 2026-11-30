@@ -3,7 +3,7 @@
  "line_id": "L0013",
  "instruction": "none: started by the service for start",
  "answers": [],
- "headline": "This line had never run on its own and its pinned phase diagram, asked for by Chris on Nov 25, had not been drawn. All three 3D fast passes (friction off, nudge, unmodified engine with friction) turn out to have kept height snapshots at every step, so the pattern at each step can be labelled for all three models; one Hatteras job to do that was submitted. No result yet: the diagram is drawn when the job returns.",
+ "headline": "This line had never run on its own and its pinned phase diagram, asked for by Chris on Nov 25, had not been drawn. All three 3D fast passes (friction off, nudge, unmodified engine with friction) turn out to have kept height snapshots at every step, so the pattern at each step can be labelled for all three models; one Hatteras job to do that was submitted. No result yet: the diagram is drawn when the job returns. Two decision records written this run (D0130, D0131) were rewritten in place minutes later, before leaving the branch, because they carried fields the schema does not allow; content unchanged.",
  "experiments": [
   {
    "experiment_id": "E0167",
@@ -33,8 +33,7 @@
  "budget": {
   "cpu_hours": {
    "spent": 655.1,
-   "limit": 10000,
-   "note": "7% of the weekly limit; this run used under 0.05 CPU-hours on the Mac, the job is expected to use under 2."
+   "limit": 10000
   }
  },
  "open_blockers": [
@@ -43,10 +42,18 @@
  "run_conditions": {
   "scheduled_start": "2026-11-30T04:35:00Z",
   "actual_start": "2026-11-30T04:35:51Z",
-  "ended": "2026-11-30T05:28:27Z",
+  "ended": "2026-11-30T05:33:00Z",
   "interruptions": [
-   "The first submit of the survey job ran from about 04:40 to 05:00 and was stopped by the agent tool's ten-minute background limit while Hatteras copied the inputs; resubmitted at 05:00 with a two-hour limit. Sleep could not be checked: pmset does not exist on this Linux machine; the clock showed no gap.",
-   "The second submit was still waiting on the remote input copy (about 32 minutes) when the run ended; left running."
+   {
+    "start": "2026-11-30T04:50:00Z",
+    "end": "2026-11-30T05:00:00Z",
+    "cause": "The first submit of the survey job (from about 04:40) was stopped by the agent tool's ten-minute background limit while Hatteras copied the inputs; no job was created. Sleep could not be checked: pmset does not exist on this Linux machine; the clock showed no gap."
+   },
+   {
+    "start": "2026-11-30T05:00:00Z",
+    "end": "2026-11-30T05:32:00Z",
+    "cause": "The second submit was still waiting on the remote input copy when the run ended; left running."
+   }
   ],
   "cpu_hours": 0.03,
   "cores_available": 35.4,
