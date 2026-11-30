@@ -298,6 +298,21 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0021 (checking Moon et al. 2004): conditions read, squares jump test running (ran Nov 30 19:00Z)
+
+Started by Chris (Start). Summary: `sessions/2026-11-30-L0021.json`.
+
+- Moon, Swift and Swinney's "only stripes without friction" rests on jump
+  tests shown to 80 cycles (squares case, Gamma 3.0, f\* 0.27) and at most
+  198 cycles; their onset loop used 60 cycles a step
+  (`evidence/E0188-moon-conditions.json`).
+- Same collision model as this engine; different boundaries: they used
+  periodic sides, this engine has solid side walls (D0161).
+- Their squares jump test runs with this engine for 3000 cycles, three seeds,
+  no friction, side walls (E0188, Hatteras, about two days).
+- Their onset loop needs periodic sides and a 200 D by 10 D box; to be built
+  on a branch next.
+
 ### L0020 (grapenuts), tuning: single-seed bulk failures look like scatter; depth 15 has two states too (ran Nov 30 17:10Z)
 
 Started by the service (32 jobs ended). Summary: `sessions/2026-11-30-L0020-3.json`.
@@ -2406,6 +2421,10 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Moon check (L0021, Nov 30 19:00Z run):** squares jump test running
+  (E0188, three Hatteras jobs, about two days). Next: periodic sides and a
+  long narrow box on a branch, then Moon's onset loop as they ran it and
+  settled.
 - **Fast pass, friction off (L0014, Nov 30 05:43Z run):** nothing
   running; both pinned figures drawn. Waiting for Chris: close the line, or
   keep it for redrawing with a better pattern measure.

@@ -45,6 +45,12 @@ ap.add_argument("--min-cycles", type=int, default=200)
 ap.add_argument("--max-cycles", type=int, default=3000)
 ap.add_argument("--max-cpu-hours-per-step", type=float, default=20.0)
 ap.add_argument("--max-cpu-hours-total", type=float, default=None)
+ap.add_argument("--fixed-cycles-last", type=int, default=None,
+                help="run the last Gamma for exactly this many cycles (no settling rule); "
+                     "for jump tests (L0021)")
+ap.add_argument("--blocks-json", action="store_true",
+                help="after every chunk write the step's 50-cycle block amplitudes and "
+                     "thicknesses to <step>/blocks.json, so a running job can be followed")
 ap.add_argument("--keep-checkpoints-every", type=float, default=None,
                 help="keep a completed step's checkpoint if its Gamma is a multiple of this")
 ap.add_argument("--keep-checkpoints-range", default=None,
@@ -227,8 +233,11 @@ for k, g in enumerate(gammas):
     if s is not None and s.get("cycles_completed"):
         cycles_run = s["cycles_completed"]
 
-    while cycles_run < a.max_cycles:
-        target = min(cycles_run + a.block_cycles, a.max_cycles)
+    step_min, step_max = a.min_cycles, a.max_cycles
+    if a.fixed_cycles_last is not None and k == len(gammas) - 1:
+        step_min = step_max = a.fixed_cycles_last
+    while cycles_run < step_max:
+        target = min(cycles_run + a.block_cycles, step_max)
         if k == 0 and cycles_run == 0:
             # First step, first chunk: not a resume (no checkpoint yet)
             cmd = [sys.executable, str(TOOLS / "field_recorder.py"),
@@ -255,7 +264,14 @@ for k, g in enumerate(gammas):
             # Physical failure, frozen time, or CPU budget
             break
 
-        if cycles_run >= a.min_cycles:
+        if a.blocks_json and cycles_run >= a.block_cycles:
+            ab, tb, nc = block_values(k, cycles_run)
+            (d / "blocks.json").write_text(json.dumps(dict(
+                gamma=g, cycles=cycles_run, block_cycles=a.block_cycles,
+                amplitude=[round(float(x), 6) for x in ab],
+                thickness=[round(float(x), 6) for x in tb])) + "\n")
+
+        if cycles_run >= step_min:
             amp_blocks, thick_blocks, n_complete = block_values(k, cycles_run)
             settled, settle_detail = check_settled(amp_blocks, thick_blocks)
             if settled:
@@ -289,7 +305,7 @@ for k, g in enumerate(gammas):
         raise SystemExit("step %d (Gamma %s) ended as %s"
                          % (k, g, s.get("outcome") if s else "unknown"))
 
-    if not settled and cycles_run >= a.max_cycles:
+    if not settled and cycles_run >= step_max:
         print("step %d (Gamma %s): unsettled after %d cycles" % (k, g, cycles_run))
 
     prune(last)

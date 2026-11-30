@@ -1,0 +1,63 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0021",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It made no claims and had no instruction to answer, so there was nothing to grade, and what it reports holds. I checked Moon, Swift and Swinney's conditions against the paper's own pages and they are read correctly. The jump test running on Hatteras is set up as registered, and I reran the new fixed-length option myself to confirm it works. Chris should know two things. First, the summary and pinned table call side walls the only remaining difference from Moon's test, but the run also starts from a different flat state and changes only Gamma, where Moon changed both Gamma and f*. Second, the pinned table and the line's note say Moon's 'only stripes' rests on runs of 80 to 200 cycles. The paper only shows frames up to those times and never says how long the runs were.",
+ "findings": [
+  {
+   "title": "The summary calls side walls the one remaining difference from Moon's jump test, but there are at least two more",
+   "detail": "The experiment's takeaway says 'One difference from Moon remains in this test: this engine's box has solid side walls.' Moon's Fig. 4 caption, which I read on the rendered page, says the layer was first shaken at an unstated flat condition, then 'Gamma and f* were switched'. This run settles the layer at Gamma 1.5 with f* already at 0.27 and then switches Gamma only (decision D0160). The run's own decision says whether the starting state matters 'is not tested here'. The layer depth that sets f* is also 5.92 diameters here against Moon's 'about 6' (D0159), a 1.4% difference. Both choices are recorded as decisions, so nothing is hidden. But the summary sentence Chris reads leaves them out.",
+   "action": "In the next summary, and in the pinned table's 'Differences' list, name the starting protocol (flat at Gamma 1.5 and the same f*, switching Gamma only) as a difference alongside the side walls. If the jump test gives squares, the repeat with periodic sides should also start from a flat state at a different f*, so this difference is removed too."
+  },
+  {
+   "title": "The pinned table and the line's note say Moon's runs lasted 80 to 200 cycles; the paper only shows frames up to those times",
+   "detail": "The line state is worded correctly: 'jump tests shown to 80 cycles'. But the note says 'their only stripes without friction evidence is runs of 80 to 200 cycles', and the pinned protocol table (difference 1) says 'Moon's evidence for only stripes is runs of 80 to 200 cycles.' Moon's text and caption never say how long any jump run lasted. The last frames are at 80, 132 and 198 cycles (checked on the page). Their text also adds that 'in larger containers this pattern becomes similar to' the disordered ones of Fig. 3, so their result is 'unstable stripe-like or disordered', not simply stripes. Chris's suspicion that the runs were too short is plausible, but the paper does not show it.",
+   "action": "Rewrite difference 1 in lines/L0021/pinned/moon-protocols.md as 'frames shown up to 80 to 198 cycles; run length not stated'. Say the same in the next note."
+  },
+  {
+   "title": "The smoke-test numbers in the summary are in no evidence file",
+   "detail": "The summary says the last Gamma ran its fixed 12 cycles while the first step stopped at 8, and that the energy bookkeeping closed to about one part in a million billion. No file in evidence/ or the ledger holds these numbers. I reran an equivalent test: 1000 spheres, box 13 wide, no friction, Gamma 1.5 then 3.0, at most 8 cycles, fixed last step of 12. The first step stopped at 8 cycles and the last ran exactly 12. The worst energy residuals were about four and two parts in a thousand million million. So the summary's numbers are right but unbacked. In that small box the per-block pattern amplitude in blocks.json comes out as NaN, because the height spectrum has only two modes and the amplitude band starts at the third. So the run's smoke test never exercised the amplitude part of the new progress output. It should work in the 100-wide box, but the first real check will be the Hatteras mirror.",
+   "action": "Add the smoke test's ramp output (cycles per step, worst energy residual) to an evidence file for this experiment (E0188). At the next run, confirm that blocks.json in the mirror holds finite amplitudes once the Gamma 3.0 step has passed 50 cycles."
+  },
+  {
+   "title": "Ledger timestamps are later than the commits that contain them",
+   "detail": "The jump-test registration (E0188) and decisions D0159 and D0160 are stamped 19:20Z, but they were committed at 19:06:15Z. The jobs were submitted at 19:06:24Z, so registration did come first, by nine seconds. Read as stamped, though, the ledger shows the experiment registered fourteen minutes after its jobs started. Decision D0161 is stamped 19:10Z but was committed at 19:09Z. The line records are stamped 19:15Z, after the summary's end time of 19:11Z and the 19:13Z commit that holds them.",
+   "action": "Stamp records with the actual clock time (date -u) when writing them, not a planned time."
+  },
+  {
+   "title": "The one question to Chris had a default set to run eighteen minutes after the run ended",
+   "detail": "The question asks whether to build periodic sides and a long narrow box. Its default is to build them at a timer set for 19:29Z, eighteen minutes after the run ended, long before Chris can read the summary. Engine work on a branch is within the agent's autonomy (DIRECTION.md), so building it is not a breach. But a question whose default runs before anyone can answer it is really an announcement.",
+   "action": "When the agent means to act without waiting, report it as a decision, not a question. Keep questions for choices the agent will hold until Chris replies."
+  },
+  {
+   "title": "The frozen tests wrote about 58 MB of temporary files outside the program's folders",
+   "detail": "pytest's default temporary folder, ~/.tmp/pytest-of-roborobo/pytest-30, was created at 19:02Z, when this run ran the frozen tests. Earlier runs left pytest-28 and pytest-29 there too, 58 MB in all. This is a small breach of 'write nothing anywhere else', and it recurs across lines.",
+   "action": "Run the frozen tests with --basetemp under sequel-data/tmp/<line>-pytest and remove it afterwards. Propose to Chris that the old pytest folders be cleared, since they are outside the agent's folders."
+  }
+ ],
+ "checked": [
+  "No instruction file for this line tonight (the service started it), so there are no 'Asked' items; the summary's empty answers list is right.",
+  "The run proposed or changed no claims, and this line has no earlier review or open challenge.",
+  "The paper the run read is the arXiv copy whose size and checksum it recorded (653658 bytes); I downloaded it again and they match.",
+  "Moon's Fig. 4 conditions match the run's record: 65500 frictionless spheres in a 100-diameter box; squares case Gamma 3.0, f* 0.27, last frame 80 cycles; stripes case Gamma 3.0, f* 0.44, last frame 132; hexagons case Gamma 4.0, f* 0.40, last frame 198.",
+  "Moon used periodic sides in all their geometries ('there are no sidewalls in any of our simulations'), and their side-wall rerun was of the Fig. 3 square-melting case, as the run's decision D0161 says.",
+  "Moon's onset loop is 40 cycles to settle plus ten frames strobed at f/2 (20 cycles), so 60 cycles a step, as the line's state says.",
+  "Restitution law and constants are the same in both codes: Moon's e = max[e0, 1-(1-e0)(vn/sqrt(g sigma))^(3/4)] with e0 0.7 is identical to the engine's piecewise form with EPS 0.7, ALPHA 0.75, V0 1.",
+  "All three Hatteras jobs run commit 7222990 with exactly the registered command: seeds 21 to 23, 65500 spheres, box 100, depth 5.92, f* 0.27, Gamma 1.5 then 3.0, fixed 3000-cycle last step, no friction, four height snapshots a cycle. All three were running at 19:18Z.",
+  "The engine code (granular/) the jobs run is identical to main's; only tools/settle_ramp.py differs. Without the new options its behaviour is unchanged (the new code only acts when those options are given).",
+  "The new fixed-length option acts: in my rerun the first step stopped at its 8-cycle limit and the last ran exactly its fixed 12 cycles, with energy residuals of a few parts in a thousand million million.",
+  "Cost fits the wall limit even in the worst case: if the flat step at Gamma 1.5 never settles and runs all 3000 cycles, about 6000 cycles at 50 CPU-seconds each is about 83 hours, under the 5-day job limit.",
+  "program check passes. The weekly CPU budget is at 7% (736 of 10000 hours), matching the summary. The one approval in the last day (04:39Z) predates this run.",
+  "Disk: 60 GB free (floor 40) and sequel-data at 2.0 GB (ceiling 15), as recorded. No scratch folder of this line is left in sequel-data/tmp; the files there belong to line L0009's run, which is still going."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A short run (about eleven to thirteen minutes) that started on time, read the paper, made and tested a small tool change, and put the three planned two-day jobs on Hatteras. The machine did not limit the science; the only lost time was about a minute when another line's run emptied the shared scratch folder (blocker B0014).",
+  "discrepancies": [
+   "The summary gives an end time of 19:11:06Z, but the run's last commit was at 19:13:32Z and its line records are stamped 19:15Z and 19:20Z.",
+   "Sleep and wake could not be checked: pmset does not exist on this Linux machine, as the summary says. The recorded 36 free cores, from a load of 4 on 40, is plausible but I could not confirm it after the fact."
+  ]
+ }
+}
