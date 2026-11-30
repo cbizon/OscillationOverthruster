@@ -25,3 +25,7 @@ You asked:
 Answer:
 
 start with nudge, but we might replace it later
+
+## 2026-11-29 22:36:11, Chris, from the dashboard
+
+do not stop for cpu limits - keep going I want results not "I stopped even though the cluster was empty and you're not ready for the results"
