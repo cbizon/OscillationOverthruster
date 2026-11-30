@@ -1,0 +1,54 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0021",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. I recomputed the registered verdict for Moon's 60-cycle frictionless onset loop from the raw step data: widths 0.1, 0.2 and 0.0, so 'not reproduced' under the rule fixed before the runs. Every data checksum matches, and all 81 steps finished cleanly. Chris should know two things. First, the headline's 'gone at 1.8 down, back at 1.9 up in all three runs' uses a criterion chosen after seeing the data. Second, the measure closest to Moon's, put through the registered rule, formally comes out 'reproduced' (widths 0, 0.7, 0.7). The run explains that correctly as dips far above the onset, but never says the word. The 'wavelength memory' in the line's state rests on steps that had not settled.",
+ "findings": [
+  {
+   "title": "The Moon-like measure under the registered rule says 'reproduced', and the summary and line state never say so in those words",
+   "detail": "The evidence file's verdict for the Moon-like amplitude (strongest single wave at Moon's strobe phase, last 20 cycles) is 'reproduced', with widths 0, 0.7 and 0.7. The summary gives the widths, and the outcome record calls them a reading of 'the wavelength change, not an onset'. I checked that reading against the step table, and it is right. In the two wide runs (seeds 32 and 33), the way up crosses the threshold at Gamma 2.0 and then dips just under it at 2.6 (0.45 and 0.48 against thresholds of 0.50). The onset itself, judged by when the amplitude rises well above its flat-layer level, is at 1.9 or 2.0. So the 0.7 has nothing to do with Moon's 0.25-wide loop near 1.7 to 1.95. But the account presents 'not reproduced' as the result. It never states that the measure closest to Moon's own gives the opposite formal verdict under the same rule. A reader of the line's state alone would not know this.",
+  "action": "In the line's state or the next summary, say plainly: 'with the Moon-like amplitude the registered rule gives \"reproduced\" (widths 0, 0.7, 0.7), from dips at Gamma 2.6 on the way up, not from the onset.' Do the same when the settled loop (E0191) is judged, which reports both measures."
+ },
+  {
+   "title": "The headline's 'in all three runs, at most one step wide' comes from a criterion chosen after seeing the data",
+   "detail": "The registered onsets are 1.9, 2.0 and 2.0 going down and 2.0, 2.2 and 2.0 going up, so seed 32's width is 0.2. The cleaner statement in the headline and the line's first bullet ('gone at 1.8 going down, back at 1.9 going up, in every seed') uses the 'five times the Gamma 1.5 amplitude' count. That count was added to the analysis script in the collection commit, after the data were in. The run labels it 'descriptive, not registered' in the outcome record, and it does not change the verdict: two of three registered widths are at most 0.1 either way. The headline and state do not label it.",
+  "action": "When the registered rule and a post-hoc reading differ, lead with the registered result and mark the other as added after the data. The settled loop's registration already includes the five-times count as a descriptive measure, so for that experiment both are pre-registered."
+ },
+  {
+   "title": "The 'wavelength memory' on the way back up is stated as a fact, but it comes from unsettled 60-cycle steps and the details are looser than written",
+   "detail": "The line's state says two of three seeds came back up into a pattern with '7 waves along the box instead of 8 or 9, at about 60% of the amplitude', which it calls a history effect in wavelength. In the step table, seed 33 ends at Gamma 2.8 with 6 waves by the Moon-like measure, not 7. At seed 32's Gamma 2.1 dip, the strongest wave is the box-length mode 1, which points to a disordered layer rather than a clean 7-wave pattern. The amplitude ratios at 2.8 are 70% and 56%. The 20-cycle blocks within those steps still swing a lot: seed 32 at 2.6 falls from 0.82 to 0.50 within the step. That fits the run's own statement that the loop is not settled, so this may be a transient of fast stepping, not a memory.",
+  "action": "Reword the state bullet as an observation from a loop that was not settled at those steps ('ended in 6 or 7 waves at 55 to 70% of the amplitude'). Let the settled loop (E0191) say whether it persists before calling it a history effect."
+ },
+  {
+   "title": "The settled loop's registration and two decisions carry a time that had not yet happened when they were committed",
+   "detail": "The settled-loop registration (E0191) and the two amplitude and window decisions (D0166, D0167) are stamped 22:20 UTC. They were committed at 22:03:19, three seconds before the first job was submitted (22:03:22). Git shows the order was right, and the run disclosed the slip in its summary and progress file. Read alone, though, the ledger shows a registration stamped seventeen minutes after its jobs started.",
+  "action": "Append a short correcting record (or a line note) stating the true commit time, so the ledger shows the order without needing git. Take timestamps from the clock when writing records."
+ }
+ ],
+ "checked": [
+  "This run had no instruction (the line's timer started it), so the empty answers list is right. All its time went to the line's own plan: collecting the 60-cycle loop and starting the settled one.",
+  "No claims were proposed or changed, and the line has no open claims or challenges.",
+  "Recomputed by hand from the step amplitudes: the registered thresholds, onsets and widths (0.1, 0.2, 0.0) and the 'not reproduced' verdict match the evidence file and the registered rule.",
+  "The judging script was committed with the settled loop's registration before collection. The only change at collection added the descriptive five-times count and did not touch the registered rule.",
+  "All 81 step data files cited by the evidence (27 steps for each of three seeds) match the SHA-256 in the artifact manifests, and every step's block amplitudes match the mirrored blocks.json files.",
+  "All 81 steps completed 60 cycles on the recorded engine commit, with no slow episodes, no energy gains and no audit failures. The worst energy residual is about one part in a million million.",
+  "Gamma 2.8 amplitude is 19 to 30 times the Gamma 1.5 amplitude, as stated, so the threshold is meaningful.",
+  "The pattern is gone by Gamma 1.8 on the way down in every seed by both measures (amplitude 0.06 to 0.11, against flat-layer levels of 0.03 to 0.07). So the summary's 'vanishes higher than Moon's 1.7' holds.",
+  "The 1.9 step on the way up was still growing in every seed (0.06 to 0.25, 0.12 to 0.35, 0.09 to 0.29), as reported.",
+  "The settled loop's three Hatteras jobs run exactly the registered command (seeds 41 to 43, same 27 steps, 50-cycle blocks, 200 to 3000 cycles a step, same engine commit as the 60-cycle loop) and are running. The data needed for its registered 20-cycle window are recorded at 32 phases a cycle, so the window can be computed as planned.",
+  "My previous review's points were answered. The amplitude choice is recorded as a decision and the Moon-like measure is reported. The state says the periodic branch is checked without friction only, and 'next' repeats the stall comparison before any run with friction. Ledger records were only appended this time, not rewritten. The new experiment was registered before its jobs.",
+  "The CPU-cost figures hold: 4.5 CPU-hours collected for the loop, and 3.2 CPU-seconds a cycle (1.46 hours for 1620 cycles), giving a worst case of about 72 hours a seed.",
+  "program check passes. The weekly CPU budget is at 7% (740 of 10000 hours). The only approval in the last day (04:39) predates this run.",
+  "Disk is 59 GB free (floor 40), sequel-data is 2.0 GB (ceiling 15), and sequel-data/tmp is empty. Nothing new outside the program folders except the usual tool caches."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A seventeen-minute run that started on time. It waited about nine minutes for the last 60-cycle job to end, then collected and judged the loop, pinned its plot, and started the settled loop on Hatteras. Nothing on the machine limited the science.",
+  "discrepancies": [
+   "Start (21:57:03) and end (22:14) agree with the commits (first at 21:57:42, last at 22:13:46).",
+   "Sleep and wake could not be checked: pmset does not exist on this Linux machine, as the summary says. The load average is now about 7 on 40 cores, consistent with the 35 cores recorded as available."
+  ]
+ }
+}

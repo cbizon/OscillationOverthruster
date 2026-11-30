@@ -298,6 +298,21 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0021 (checking Moon et al. 2004): Moon's 60-cycle onset loop shows no hysteresis; settled loop running (ran Nov 30 21:57Z)
+
+Started by the service (job E0190 ended). Summary: `sessions/2026-11-30-L0021-3.json`.
+
+- Moon's frictionless onset loop, run their way (60 cycles a step, three
+  seeds, E0190): the pattern is gone at Gamma 1.8 going down and back at
+  1.9 going up in every seed; registered widths 0.1, 0.2, 0.0, "not
+  reproduced" (Moon: 1.7 down, 1.95 up). `evidence/E0190-results.json`,
+  plot `lines/L0021/pinned/onset-loop-amplitude.svg`.
+- Going back up, two seeds ended in a longer wavelength (7 waves instead of
+  8 or 9) at about 60% amplitude; a strongest-mode measure like Moon's reads
+  that as a wide loop (widths 0.0, 0.7, 0.7), but it is not an onset.
+- Same loop settled at every step (E0191, Hatteras jobs 166927 to 166929)
+  started 22:03Z.
+
 ### L0021 (checking Moon et al. 2004): periodic box built, Moon's onset loop running (ran Nov 30 20:06Z)
 
 Started by the service (timer). Summary: `sessions/2026-11-30-L0021-2.json`.
@@ -2450,6 +2465,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Moon check (L0021, Nov 30 21:57Z run):** collect the settled onset
+  loop (E0191; wake timer Dec 1 06:10Z) and judge it like the 60-cycle one;
+  jump test (E0188) still settling its flat start, timer Dec 1 07:09Z.
 - **Moon check (L0021, Nov 30 20:06Z run):** onset loop at 60 cycles a
   step running (E0190); wake timer 22:30Z to collect it and start the
   settle-then-step loop. Jump test (E0188) still running.

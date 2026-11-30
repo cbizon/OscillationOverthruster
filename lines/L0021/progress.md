@@ -52,44 +52,64 @@ Nov 30 17:42Z. No line instruction file yet.
 - Submitting: from the line worktree, `--tree engine=method/periodic-box`,
   command `uv run python ../engine/tools/settle_ramp.py ../engine $ROBOROBO_OUT/loop ...`.
 
+## E0190 result (collected Nov 30 22:06Z)
+
+- Moon's frictionless onset loop, 60 cycles a step, seeds 31-33, artifacts
+  A0668 (31), A0667 (32), A0666 (33). `evidence/E0190-results.json`, made by
+  `tools/l0021_e0190_loop.py OUT 31=DIR 32=DIR 33=DIR` (DIR = fetched
+  `out/loop/loop`; note the doubled `loop/loop` in the fetched folder).
+  Plot: `tools/l0021_loop_plot.py lines/L0021/pinned/onset-loop-amplitude.svg`
+  (reads the evidence only).
+- Registered rule: widths 0.1/0.2/0.0 -> not reproduced (outcome falsified).
+  Onsets down 1.9/2.0/2.0, up 2.0/2.2/2.0. Five-times-floor check: present
+  at 1.9, gone at 1.8 down; back at 1.9 up, all seeds.
+- Moon-like amplitude (strongest mode at phase 0 = plate mid-height going
+  up, D0166) gives 0.0/0.7/0.7 by the same rule: an artefact of the up
+  branch above 2.0 ending in mode 7 (vs 8-9 down) at ~60% amplitude, which
+  pulls the threshold and hovers near it. Wavelength history effect is a
+  separate finding (proposed direction).
+- 1.9 going up still growing through 60 cycles in all seeds.
+- E0190 cpu: 1.658 + 1.458 + 1.399 = 4.5 CPU-h (~3.2 CPU-s/cycle on Hatteras).
+
 ## Jobs in flight (Hatteras)
 
 | experiment | job | what | started | expected end |
 | --- | --- | --- | --- | --- |
-| E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, fields 4/cycle, main engine (walls) | Nov 30 19:06Z, commit 7222990 | ~Dec 2 |
-| E0190 | 166910 (seed 31), 166911 (32), 166912 (33) | Moon onset loop as they ran it: periodic 200x10, N 8900, depth 4.02, f* 0.3, SEQUEL_MU=0, Gamma 2.8..1.5..2.8 step 0.1 (27 steps), exactly 60 cycles a step, blocks of 20 cycles, fields frames 0,16 | Nov 30 20:25Z, commit f49379a + branch 525065f | ~Nov 30 21:30-22:00Z |
+| E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, main engine (walls) | Nov 30 19:06Z | ~Dec 2 (2-day Slurm limit: may need continuing) |
+| E0191 | 166927 (seed 41), 166928 (42), 166929 (43) | same onset loop settled at every step: settle_ramp default rule, 50-cycle blocks, min 200 max 3000 cycles a step, --max-cpu-hours-per-step 500, branch method/periodic-box 525065f, line commit 83c49d3 | Nov 30 22:03Z | 5-24 h a seed; worst case 72 h > 2-day limit, then continue from checkpoint |
 
-E0188 output: `$ROBOROBO_OUT/jump/step-000-g1.5`, `step-001-g3.0`; progress
-in mirror `out/jump/step-001-g3.0/blocks.json`. At 20:30Z still in step 0
-(about 1h20 in).
-E0190 output: `$ROBOROBO_OUT/loop/step-NNN-gX.X/` with blocks.json (three
-20-cycle blocks a step; the last block is Moon's measured 20 cycles),
-`loop/ramp.jsonl`. Both use the default per-step guard of 20 CPU-h in
-settle_ramp (never binds: a step is ~75 CPU-s).
+E0188: at 22:00Z still in step 0 (settling at 1.5, ~3 h in); output
+`$ROBOROBO_OUT/jump/step-000-g1.5`, `step-001-g3.0`.
+E0191: output `$ROBOROBO_OUT/loop/step-NNN-gX.X/` (blocks.json has 50-cycle
+blocks). Judge by D0167: last 20 cycles of each step, computed from
+fields.npz spec (the script's `blocks` field reads blocks.json, which for
+E0191 is 50-cycle blocks: adapt `steps()` to compute the last-20-cycle
+corrected amplitude from spec with settle_ramp's formula, and report the
+last 100 cycles too). Also report unsettled steps (summary.json).
+
+Note: E0191's registration and D0166-D0167 carry `at` 22:20Z by mistake;
+committed 22:03:19Z (commit 83c49d3), before submission at 22:03:22Z.
 
 ## Timers
 
-- Nov 30 22:30Z: collect E0190.
+- Dec 1 06:10Z: follow E0191.
 - Dec 1 07:09Z: follow E0188.
 
 ## Next
 
-1. Collect E0190 (`program jobs`), compute per step the mean amplitude of
-   the last 20-cycle block, apply the registered rule (threshold = half the
-   mean of the Gamma 2.8 amplitudes at loop start and end; onset up / down;
-   width >= 0.2 in 2 of 3 seeds = reproduced, <= 0.1 = not; amplitude at
-   2.8 must be >= 4x that at 1.5 or the threshold is meaningless). Write a
-   small committed script and an evidence file; a pinned plot of amplitude
-   against Gamma (down and up branches, three seeds) is the natural pinned
-   item for this line.
-2. Register and submit the settle-then-step version of the same loop
-   (min 200, max 3000 cycles a step, 50-cycle blocks, three seeds,
-   settle_ramp default rule), Hatteras, no CPU cap (pass
-   --max-cpu-hours-per-step 500). Worst case ~27 x 3000 x 1.25 s = 28 CPU-h
-   a seed.
-3. E0188: confirm blocks.json has finite amplitudes once Gamma 3.0 passes
+1. E0191: collect when done (program jobs); if a seed hits the 2-day limit,
+   continue it with --input from its last checkpoint. Judge as registered;
+   compare with E0190 on the same window; redraw the pinned plot with both
+   loops (add the settled loop as a second row or panel).
+2. E0188: confirm blocks.json has finite amplitudes once Gamma 3.0 passes
    50 cycles (checker's request); when done, label last 500 cycles with
    tools/pattern_shape.py, pictures at 80, 500, 1000, 2000, 3000. If squares:
    repeat with periodic sides and from a flat state at a different f*.
+3. Before any frictional run on the periodic branch: repeat the checker's
+   stall comparison (sequel-data/checker/L0021-2/probe3.py) with >= 10 seeds
+   per geometry; find whether stuck pairs meet through a periodic side.
 4. Later: the frictional onset loop (3.5 -> 2.1 -> 3.5) needs the nudge
    contact method (friction stalls without it); belongs with L0022.
+5. A physical claim ("Moon's frictionless hysteresis is not reproduced")
+   needs a second contact method or insensitivity shown, plus the settled
+   loop; not proposed yet.

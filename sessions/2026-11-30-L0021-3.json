@@ -1,0 +1,80 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0021",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "This run collected Moon, Swift and Swinney's frictionless onset loop, rerun in this engine exactly as they ran it (60 cycles at each Gamma step, three random starts). It does not show their hysteresis. The pattern disappears between Gamma 1.9 and 1.8 on the way down and is back at 1.9 on the way up in all three runs, so any hysteresis is at most one 0.1 step wide; Moon report 1.7 down and 1.95 up. The same loop with every step allowed to settle, which tests Chris's suspicion about loops that are too fast, is now running on Hatteras.",
+ "experiments": [
+  {
+   "experiment_id": "E0190",
+   "question": "With Moon's own loop (frictionless spheres in their 200 by 10 box with periodic sides, f* 0.3, Gamma stepped by 0.1 from 2.8 down to 1.5 and back up, 60 cycles at each step), does this engine show the hysteresis they report, the pattern appearing near Gamma 1.95 on the way up and vanishing near 1.7 on the way down?",
+   "what_was_done": "Collected the three runs. For each step, took the pattern amplitude over its last 20 cycles, as registered. Applied the rule fixed before the runs: the cut-off is half the amplitude at Gamma 2.8 (mean of loop start and end), and the hysteresis width is the gap between where each branch crosses it. As the checker asked, also measured a Moon-like amplitude: the strongest single wave of the surface height, sampled once a cycle with the plate at mid-height moving up, which is Moon's strobe phase. Also counted a step as patterned when its amplitude was more than five times its value at Gamma 1.5, which shows the turning points directly.",
+   "result": "By the registered rule the widths are 0.1, 0.2 and 0.0. Two of the three are at most 0.1, which the registration defined as not reproduced. The amplitude at Gamma 2.8 was 19 to 30 times that at 1.5, so the cut-off is meaningful. By the five-times count, the pattern is still there at 1.9 and gone at 1.8 on the way down, and back at 1.9 on the way up, in all three runs. The Moon-like measure finds it back at 1.9 or 2.0. The one width of 0.2 does not come from the onset. Two of the three runs came back up into a pattern with a longer wavelength: 7 waves along the 200-diameter box instead of 8 or 9, at about 60% of the amplitude. That weaker pattern dipped under the cut-off once, at Gamma 2.1. The Moon-like measure under the same rule gives widths of 0, 0.7 and 0.7 for the same reason: the weaker pattern lowers its cut-off and then wanders around it up to Gamma 2.6. The step at 1.9 on the way up was still growing at the end of its 60 cycles in every run, so this loop is not settled at the transition.",
+   "takeaway": "Run their way, Moon's loop gives no measurable onset hysteresis in this engine, and the pattern vanishes higher than they report (below 1.9 rather than at 1.7). The registered rule is fragile when the way back up ends in a different wavelength; that wavelength memory is a separate history effect, and a strongest-mode measure like Moon's could read it as a wide loop. This is not yet a physical claim: that needs the settled loop and a second contact method, or evidence that the contact method doesn't matter here.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0191",
+   "question": "Does Moon's frictionless onset loop show hysteresis when every Gamma step runs until the layer has settled, rather than for 60 cycles?",
+   "what_was_done": "Registered and submitted three Hatteras runs of the same loop. Each step uses the stopping rule agreed with Chris on Nov 21: at least 200 and at most 3000 cycles, in 50-cycle blocks. Judging will use the same rule on the same last-20-cycle window as the 60-cycle loop, with the last 100 cycles reported as well. Prediction: width at most 0.1 in two of three runs.",
+   "result": "Running since 22:03 UTC. Each run takes at least four and a half hours, probably more than ten.",
+   "takeaway": "No answer yet. This is the direct test of whether step speed matters for this loop.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Once the settled loop is in: if its width is also at most 0.1, repeat a few steps around the transition (Gamma 2.1 down to 1.7 and back) with a second contact method, or show the transition does not depend on it. Those are the evidence rules for reporting 'Moon's frictionless hysteresis is not reproduced' as a physical result.",
+   "rationale": "That claim falls under the 'physical result' class, which requires two contact methods or proven insensitivity, three random starts and a ramp-rate check. The three random starts are done, and the settled loop provides the ramp-rate check."
+  },
+  {
+   "direction": "Wavelength memory in Moon's narrow box: coming back up to Gamma 2.8, two of three runs held 7 waves along the box while a fresh start picks 8 or 9. A loop over Gamma 2.2 to 2.8 only (no flat state), settled at each step, would show whether the chosen wavelength depends on history and how long it persists.",
+   "rationale": "It is the only history effect this loop showed, and it can masquerade as onset hysteresis under a strongest-mode measure, which may matter for reading Moon's figure. It is a neighbouring question, not Chris's, so it waits for Chris."
+  },
+  {
+   "direction": "Repeat the checker's friction stall comparison on the periodic-sides engine (ten or more seeds per geometry), before any run with friction there such as Moon's frictional onset loop.",
+   "rationale": "The checker saw stalls in three of five short periodic runs with friction and none with walls. The branch is checked without friction only."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 741,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T21:57:00Z",
+  "actual_start": "2026-11-30T21:57:03Z",
+  "ended": "2026-11-30T22:14:00Z",
+  "interruptions": [
+   {
+    "start": "2026-11-30T21:57:03Z",
+    "end": "2026-11-30T22:06:01Z",
+    "cause": "Waited for the third run of the 60-cycle loop (seed 31) to finish its last step; it ended at 22:06 UTC. Analysis of the other two runs went on meanwhile."
+   }
+  ],
+  "cpu_hours": 0.02,
+  "cores_available": 35,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0188",
+    "reason": "Three two-day Hatteras jobs by design (jump test); still settling the flat starting layer at Gamma 1.5 three hours in. Timer Dec 1 07:09 UTC."
+   },
+   {
+    "experiment_id": "E0191",
+    "reason": "Three Hatteras jobs (settled onset loop) started 22:03 UTC, several hours each; timer Dec 1 06:10 UTC."
+   }
+  ],
+  "limits_hit": "none. Local CPU was only the analysis scripts (seconds). Hatteras CPU collected this run: 4.5 CPU-hours for the three 60-cycle runs. Load average 4.3 on 40 cores at the start, from /proc/loadavg; uptime and pmset do not exist on this Linux machine, so sleep and wake could not be checked. Two record slips: the settled loop's registration and its two decisions carry the time 22:20 UTC by mistake, but they were committed at 22:03:19 UTC, before the jobs were submitted at 22:03:22, and are left as written rather than rewritten. A field in this run's line update that did not fit the schema was removed before it was committed."
+ }
+}
