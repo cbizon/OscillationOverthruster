@@ -1,0 +1,64 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0013",
+ "instruction": "none: started by the service for start",
+ "answers": [],
+ "headline": "This line had never run on its own and its pinned phase diagram, asked for by Chris on Nov 25, had not been drawn. All three 3D fast passes (friction off, nudge, unmodified engine with friction) turn out to have kept height snapshots at every step, so the pattern at each step can be labelled for all three models; one Hatteras job to do that was submitted. No result yet: the diagram is drawn when the job returns.",
+ "experiments": [
+  {
+   "experiment_id": "E0167",
+   "question": "What pattern does the layer show at each driving strength and frequency in each of the three fast passes, and do the nudge method and the unmodified engine with friction show the same pattern where both run?",
+   "what_was_done": "Wrote a survey that labels every stored step of a loop with the existing pattern shape label (squares, stripes, hexagons, shape not clear, flat), taking directions and stop reasons from each loop's step log, and tested it on three steps of the baseline loop at f* 0.44. Pre-registered three predictions (both friction models patterned below Gamma 3 at every frequency from 0.30 up; at least 70 percent agreement between nudge and baseline labels where both are patterned; no friction-off pattern below Gamma 3.5 at f* 0.50 and up). Submitted it as one job on Hatteras, next to the six gigabytes of snapshots.",
+   "result": "Not yet: the job was being submitted when this run ended. The first submit attempt was stopped by the agent tool's ten-minute limit while Hatteras copied the inputs, and no job was created; the second was started with a longer limit and trimmed inputs.",
+   "takeaway": "The phase diagram can show pattern type, not only amplitude, for all three models, which the nudge line's own diagram said was impossible (it said the nudge pass kept spectra only; the snapshots are in its records). Drawing script ready.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "After the pattern survey, compare pattern amplitude against Gamma for the three models at the nine frequencies where all three ran (Gamma 1.7 to about 4), on one figure per frequency.",
+   "rationale": "This is the direct test of whether the contact model changes the physics below the wall at Gamma 4.4, which the program's rule for physical results needs (two contact methods)."
+  },
+  {
+   "direction": "Correct the nudge line's (L0015) diagram text, which says the nudge pass kept no height snapshots; it kept them at every step.",
+   "rationale": "The wrong statement led to a question to Chris (whether amplitude alone suffices) that the data can answer; L0015 owns that file."
+  },
+  {
+   "direction": "Draw the same pattern diagram for the settled loops of L0017 when they end, with the same labels and both thresholds.",
+   "rationale": "The fast-pass gap between way down and way up includes ramp lag; the settled loops show what of it survives."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 655.1,
+   "limit": 10000,
+   "note": "7% of the weekly limit; this run used under 0.05 CPU-hours on the Mac, the job is expected to use under 2."
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T04:35:00Z",
+  "actual_start": "2026-11-30T04:35:51Z",
+  "ended": "",
+  "interruptions": [
+   "The first submit of the survey job ran from about 04:40 to 05:00 and was stopped by the agent tool's ten-minute background limit while Hatteras copied the inputs; resubmitted at 05:00 with a two-hour limit. Sleep could not be checked: pmset does not exist on this Linux machine; the clock showed no gap."
+  ],
+  "cpu_hours": 0.03,
+  "cores_available": 35.4,
+  "disk_free_gb": {
+   "start": 71,
+   "end": 71
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0167",
+    "reason": "Submitted to Hatteras at the end of the run; a later run collects it (its end restarts the line, and a timer is set)."
+   }
+  ],
+  "limits_hit": "none in the science; the submit's input copy on Hatteras outlasted the tool's ten-minute background limit once."
+ }
+}
