@@ -1,0 +1,59 @@
+{
+ "note": "Traces run on the unchanged engine (method/rest 962cc60) before the build, from the E0182 checkpoints, with probes on method/rest ab878b3 (diagnostic only).",
+ "item1_turnback_seed2": {
+  "file": "evidence/E0192/trace/s2_turnback.json",
+  "command": "PYTHONPATH=. python scripts/rest_plate/diag/turnback_probe.py s2.pkl 6.37 out.json 600 6.3646 54 60 40 (s2.pkl = A0616:out/run/cur.pkl, t 6.36)",
+  "geometry": "54 behind (lower x), 60 ahead, both moving +x at about 2.43e-3; centre line 0.08 degrees from horizontal",
+  "each_fallback_collision": "exchanges their x velocities (restitution about 1), e.g. 54 2.484e-3 -> 2.437e-3, 60 2.437e-3 -> 2.484e-3 at 6.3646456; both stay on the plate (gap 0) and become free, then are recaptured (2 captures per cycle)",
+  "between_collisions": "x acceleration of 60 = -1.052 and of 54 = +0.620, the same in every cycle while the interval shrinks from 4.9e-5 to 6e-8 (so a steady force, not an impulse at capture). 60 spins backwards (w_y -0.045, contact-point slip +0.024 on the plate) and slides: plate friction 0.5 x push decelerates it. 54, after taking 60's slower speed, slips backwards about 1e-4 and is pushed forward by plate friction until it rolls (mean 0.62).",
+  "answer": "Plate friction on each rider turns them back together: sphere 60 slides on its back-spin and is braked at 1.05; sphere 54 is pushed forward at 0.62 on average after each exchange. Not the capture impulse."
+ },
+ "item3_wall_seed1": {
+  "files": [
+   "evidence/E0192/trace/s1_wall.json",
+   "evidence/E0192/trace/s1_calls.json"
+  ],
+  "command": "wall_probe.py s1.pkl 5.9044 out 600 5.90 92 6 and calls_probe.py s1.pkl 5.9044 out 380 5.90412 92 (s1.pkl = A0565:out/run/cur.pkl, t 5.90)",
+  "sequence": [
+   "5.9043018448125633: sphere 80 hits 83 above the rest speed; the 6-sphere stack holding 92 (with its wall contact) is broken; 92 becomes a rider with x velocity 1.5e-18",
+   "in the engine before the next handler call: 4 ordinary sphere collisions, 2 riders freed, 1 capture, 1 plate event; 92 ends with x velocity +0.00985 towards the right wall (gap 2.8e-15) and spin w_y +0.0182",
+   "5.9043018448131122: slow touch 92-94 builds the stack 92 (rider) + 94 with contacts 92-plate and 94-92 only; no wall contact although 92 is 2.8e-15 from the wall; 92 keeps 0.00985 into the wall",
+   "+9.9e-14: 93 joins on 94; the touch over the stack raises 92's speed into the wall to 0.01085",
+   "+1.6e-13: the span is cut at the wall; _on_wall compares 92's speed towards the wall, 0.01085, with the rest speed 0.01: above it, so the stack is broken (wall_broken) instead of joined",
+   "same instant: 92-94 touch rebuilds the stack before the engine's wall collision is processed; 92 still moves into the wall at 0.01085; cut at the wall 1.6e-13 later; repeat"
+  ],
+  "answer": "The wall touch broke the stack because 92 reached the wall faster than the rest speed (0.01085 > 0.01): the speed came from ordinary collisions after the 80-83 break (0.00985) plus the join touch of 93 (+0.001), neither of which knew about the wall since it was not a contact. The engine's ordinary wall collision never ran because the same-instant 92-94 touch rebuilt the stack first."
+ },
+ "item4_lift_fstar04": {
+  "file": "evidence/E0192/trace/f4_lift_parts.json",
+  "command": "PYTHONPATH=. python scripts/rest_plate/diag/lift_parts.py f4.pkl 5.3320607055097 20 out.json 900 (replay to 5.34 as the original; f4.pkl = A0575:out/run/cur.pkl, t 5.33)",
+  "touch": "8 joins the 7-sphere stack [14,15,11,20,29,34,30] on sphere 14 at t 5.3320607055097105; held rolling contacts 15-14, 20-14, 34-29 get tangential rows",
+  "sphere20_vz_change": 1.0939358249514594e-05,
+  "sphere20_vz_minus_plate_after": 1.0939358250583453e-05,
+  "parts_vertical": [
+   {
+    "contact": "20-14",
+    "label": "roll",
+    "row": "normal",
+    "impulse": 4.003846568202187e-05,
+    "dvz_of_20": -2.7489133566625524e-05
+   },
+   {
+    "contact": "20-14",
+    "label": "roll",
+    "row": "tangential",
+    "impulse": -5.433108408964961e-05,
+    "dvz_of_20": 3.813148479356189e-05
+   },
+   {
+    "contact": "20-29",
+    "label": "slide",
+    "row": "normal",
+    "impulse": 4.0353185119797134e-05,
+    "dvz_of_20": 2.970070225782303e-07
+   }
+  ],
+  "plate_contact_of_20": "no impulse (its row is an inequality; it was not closing and the projection never made it closing, so it stayed inactive while 20 moved up)",
+  "answer": "The 1.09e-5 upward velocity comes from the tangential impulse that keeps the rolling 20-14 contact rolling (+3.81e-5 upward on 20; it removes a slip of only 1.0e-10 but the impulse is large), partly cancelled by the normal impulse at 20-14 (-2.75e-5); the 20-29 normal impulse adds +3.0e-7; the plate contact carries nothing. Nothing changed in the touch."
+ }
+}

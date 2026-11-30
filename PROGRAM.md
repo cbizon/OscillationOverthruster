@@ -876,6 +876,23 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, Chris's instruction of Nov 30 18:10: side-by-side riders, one opening rule, contacts at a stack's start (ran Nov 30 23:20Z)
+
+Started by Chris. Summary: `sessions/2026-11-30-L0009-4.json`.
+
+- Current state: built on the method branch: two riders touching side by side become one moving
+  stack; one opening rule decides every contact opening (a contact comes apart only if its gap
+  already grows, or would accelerate open with it removed; otherwise it stays with zero push);
+  every pair already at zero gap is offered as a contact at every stack start. From the saved
+  states (E0192), seed 2 passes both its old stops (6.3648 and 6.5885), and seed 1 passes its wall
+  cycle but stops at 5.9107 on a new 5e-8 overlap after a join's touch. f* 0.4 is still running.
+  The rule kept no contact at zero push so far: every tested contact opened. Traces: plate
+  friction turns seed 2's riders back together; seed 1's wall break came from a speed into the
+  wall above the rest speed; f* 0.4's upward lift comes from the sideways impulse that keeps a
+  rolling contact rolling.
+- Next: collect the two running replays (timer set); trace seed 1's new overlap. No from-zero
+  Hatteras runs until Chris has seen the results.
+
 ### L0009, service run for the last of the three layers from time zero (ran Nov 30 19:02Z)
 
 Started by the service: seed 2's Hatteras job ended. Summary: `sessions/2026-11-30-L0009-3.json`.

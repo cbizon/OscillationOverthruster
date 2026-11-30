@@ -1,0 +1,219 @@
+{
+ "experiment_id": "E0192",
+ "code": "method/rest b2025b9 (built on ab878b3; ab878b3 alone was run for a few minutes and stopped because a third pull path still dropped contacts the old way; those runs were deleted and rerun)",
+ "inputs": {
+  "seed1": "A0565:out/run/cur.pkl (t 5.90)",
+  "seed2": "A0616:out/run/cur.pkl (t 6.36)",
+  "fstar04": "A0575:out/run/cur.pkl (t 5.33)"
+ },
+ "artifact": "A0670 (runs/E0192, recorded at start; to be recorded again when the running parts are collected)",
+ "acting_check": {
+  "file": "evidence/E0192/acting_compare.json",
+  "method": "calls_probe.py on the same pickle with method/rest 962cc60 (unchanged) and b2025b9, same stop time, handler calls compared (name, time, pair, counters other than the new ones)",
+  "seed1": "window 5.90-5.9044: first behavioural difference at call 26, the 92-94 stack build at 5.904301844813112: the new code adds sphere 92's wall contact as a start candidate and its touch brings 92's speed into the wall from 0.00985 to 0 (old: no wall contact, 0.00985 kept). The opening rule first ran at call 10 (5.900970370075087) with the same outcome as the old drop. In the window: opening tests 6 (all opened), start candidates 2 (both walls), candidate touches 2",
+  "seed2": "window 6.36-6.3647: first difference at call 22, the 54-60 touch at 6.364645596012374: old fallback collision, new side-by-side stack built (side_built 1)",
+  "fstar04": "window 5.33-5.3321: no difference in 55 calls; the opening rule ran 6 times and opened each contact, the old outcome"
+ },
+ "seed1": {
+  "stopped_by": "overlap",
+  "report": {
+   "found_by": "scan after handler",
+   "kind": "pair",
+   "who": [
+    92,
+    94
+   ],
+   "depth": 5.0021977449077326e-08,
+   "threshold": 1.7317213930527793e-14,
+   "t": 5.910714750721651,
+   "ovl_factor": 8.881784197001252e-16,
+   "scan_at_t": {
+    "pair": [
+     5.0021977449077326e-08,
+     [
+      92,
+      94
+     ],
+     1.7317213930527793e-14
+    ],
+    "plate": [
+     -0.0,
+     74,
+     1.5780062966232984e-14
+    ],
+    "wall": [
+     -9.904745492672618e-07,
+     [
+      98,
+      "0hi"
+     ],
+     1.7763568394002505e-14
+    ]
+   },
+   "last_call": {
+    "name": "_on_span_end",
+    "t": 5.910714750721651,
+    "i": 84,
+    "j": -1,
+    "moved": {
+     "broken": 1,
+     "sphere_time": 0.00037915568263002797,
+     "plate_landed": 1
+    }
+   },
+   "book_counts": {
+    "before_contact": 1474,
+    "at_contact_velocity": 0,
+    "at_contact_acceleration": 79,
+    "at_contact_opening_stepped": 11
+   }
+  },
+  "cpu_s": 35.230601948,
+  "new_paths": {
+   "built": 112,
+   "joined": 81,
+   "broken": 111,
+   "split": 2,
+   "largest": 6,
+   "pull_opened": 9,
+   "pull_dropped": 9,
+   "open_tests": 10,
+   "open_by_rule": 10,
+   "start_candidates": 3,
+   "start_candidates_w": 3,
+   "start_candidate_touches": 1
+  },
+  "open_rule_log": [
+   [
+    5.903941061298031,
+    6,
+    true,
+    3.1703872086439986e-17,
+    0.46333313681156096
+   ],
+   [
+    5.910277070625091,
+    2,
+    true,
+    -1.5351459608356964e-17,
+    0.2979813776736088
+   ],
+   [
+    5.910609334735901,
+    2,
+    true,
+    -1.7484986163967112e-17,
+    4.9876398528045466e-05
+   ],
+   [
+    5.910619961800993,
+    2,
+    true,
+    -1.7109865128260545e-17,
+    0.2979593328099357
+   ]
+  ],
+  "passed": "the 5.9043 wall cycle (no wall_broken cycle; reached 5.9107)",
+  "pull_lines": [
+   {
+    "t": 5.903941061298031,
+    "dropped": [
+     86,
+     94
+    ],
+    "sliding_stopped_within_1e9": []
+   },
+   {
+    "t": 5.910277070625091,
+    "dropped": [
+     94,
+     93
+    ],
+    "sliding_stopped_within_1e9": []
+   },
+   {
+    "t": 5.910609334735901,
+    "dropped": [
+     92,
+     94
+    ],
+    "sliding_stopped_within_1e9": []
+   },
+   {
+    "t": 5.910619961800993,
+    "dropped": [
+     93,
+     94
+    ],
+    "sliding_stopped_within_1e9": []
+   }
+  ],
+  "trace": {
+   "files": [
+    "evidence/E0192/trace/s1_stop_spans.json",
+    "evidence/E0192/trace/s1_stop_calls_92.json",
+    "evidence/E0192/trace/s1_stop_calls_94.json"
+   ],
+   "sequence": [
+    "5.910609334735901: 92 joins the stack [84,93,94] on 94; the new 92-94 contact is tested by the opening rule (gap velocity -1.7e-17, gap acceleration without it +4.99e-5 > 0): it opens; the stack starts with 92 and 94 as members with no contact (D0103)",
+    "5.910619961800993: inner cut 93-94; their touch over the stack changes 94's x velocity from -0.008874 to -0.008004; 93-94 tested by the rule (gap acceleration +0.298): opens. 92-94 now starts the span at about zero gap but closing at -5.3e-4 (from the S velocities: 92 (-0.005449, 0.626019), 94 (-0.008004, 0.620299), normal 94->92 (0.8754, -0.4834)); 92-94 was not added as a start candidate (no start_candidates counted in that call) and is not a row of the touch",
+    "span 5.910619961800993 -> 5.910714750721651 (contacts 93-plate, 84-93 only): the check of pairs inside the stack does not cut 92-94; their centre distance falls by 5.0022e-8 (1.006882282504 -> 1.006882232482)",
+    "5.910714750721651: span ends at the plate (92 lands, plate_landed), stack broken; the overlap scan finds 92-94 at 5.0022e-8 > threshold 1.73e-14 and stops the run"
+   ],
+   "open": "why 92-94 (zero gap, closing) was neither a start candidate nor cut by the pair check at the piece start: not traced yet"
+  }
+ },
+ "seed2": {
+  "to_6_5": {
+   "stopped_by": "completed",
+   "cpu_s": 46.730474844999996,
+   "new_paths": {
+    "built": 62,
+    "joined": 31,
+    "broken": 62,
+    "split": 0,
+    "largest": 5,
+    "pull_dropped": 2,
+    "side_built": 1,
+    "open_tests": 1,
+    "open_by_rule": 1
+   },
+   "open_rule_log": [
+    [
+     6.486126407255579,
+     2,
+     true,
+     -5.654293953420228e-18,
+     0.06555043326213549
+    ]
+   ],
+   "pull_lines": [
+    {
+     "t": 6.486126407255579,
+     "dropped": [
+      22,
+      27
+     ],
+     "sliding_stopped_within_1e9": []
+    }
+   ]
+  },
+  "passed": "the 6.3648 side-by-side stall (54-60 built as one stack at 6.364645596012374) and, in the continuation, 6.5885 (the old join loop)",
+  "continuation": "runs/E0192/s2b from 6.50 to 7.4535 (end of the first drive cycle), cap 1200 CPU s, RUNNING at the end of this run (at 6.59 after 17 CPU s)"
+ },
+ "fstar04": {
+  "status": "RUNNING at the end of this run (cap 1500 CPU s, to 5.40); at 5.3318 after about 50 CPU s"
+ },
+ "files": [
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0192/s1/run_on.log",
+   "bytes": 12710,
+   "sha256": "0ca0207cd5238b003cffab21ce4cd07b90884799e22f42df49929a1f0eb1610b"
+  },
+  {
+   "path": "~/Projects/experiments/sequel-data/runs/E0192/s2/run_on.log",
+   "bytes": 23655,
+   "sha256": "611734c49a7a8a4ece10b29794fbe6894daedf872829d6498657627af4a85faa"
+  }
+ ]
+}
