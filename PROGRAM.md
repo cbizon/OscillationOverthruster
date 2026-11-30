@@ -407,6 +407,17 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   ran past the service's 30-minute call limit (blocker B0013).
 - Next: a timer restarts the line at about 18:09Z to collect or resubmit
   the nudge part alone, then judge E0167.
+### L0013 (phase diagrams), timer: is the nudge survey job on Hatteras? (ran Nov 30 17:13Z)
+
+- Current state: the checker's challenges are answered. The unmodified
+  engine's f\* 0.30 loop never goes flat, so it is reported as patterned
+  throughout, not as an onset; the pinned diagram is down to 235 KB; the
+  split decision is restated as D0151 (D0144 was a duplicate id). The nudge
+  part of the pattern survey (E0167) still has no job: alone, its submit
+  ran past the 30-minute limit (B0013). A smaller submit of the eight nudge
+  loops stored only on Hatteras was still running when the run ended.
+- Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
+  0.30 nudge loops, the merge, the redrawn diagram and the judgement.
 ### L0016 (baseline fast pass), Chris's instruction of Nov 29: the phase diagram (ran Nov 30 05:44Z)
 
 Started by Chris. Summary: `sessions/2026-11-30-L0016.json`.

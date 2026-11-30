@@ -1,0 +1,84 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0013",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to collect or resubmit the nudge part of the pattern survey (the pattern label at every Gamma step of the three fast passes, E0167). The nudge part still has no job: submitted alone, its call again ran past the service's 30-minute limit, and a smaller submit of the eight nudge loops stored only on Hatteras had not returned when the run ended. The checker's challenges are answered: the unmodified engine's loop at f* 0.30 never goes flat, so it is now reported as patterned throughout rather than as an onset.",
+ "experiments": [
+  {
+   "experiment_id": "E0167",
+   "question": "What pattern does the layer show at every Gamma step of the three fast passes (friction off, nudge, unmodified engine with friction), and do nudge and the unmodified engine agree on it?",
+   "what_was_done": "Submitted the nudge part of the survey alone, with no other submit running. When its call timed out without a job, submitted a smaller part on its own: the eight nudge loops whose stored data exist only on Hatteras. Changed the summary script so that a loop counts as forming a pattern only after it has had a flat step, and so that it records each loop's path (where it starts and where it turns). Recounted the two models already in. Redrew the pinned diagram at less than half its former size.",
+   "result": "No nudge job exists yet. The whole nudge part (about 1.04 GB of input), submitted alone, timed out after 31 minutes, although the 0.7 GB baseline part had gone through in 8 minutes. The smaller part (about 0.92 GB) had run 11 minutes without returning when the run ended. Recount for the unmodified engine with friction, at the 0.15 square sphere diameter threshold: six of the nine loops from f* 0.30 to 0.84 form a pattern below Gamma 3.0 (onsets 2.55 at f* 0.33 up to 2.9 at f* 0.65). The f* 0.30 loop is patterned at every step, and f* 0.74 and 0.84 form one only at 3.0 and 3.15. At the 0.5 threshold, two loops form a pattern below 3.0, f* 0.30 is patterned throughout, and six do not. Friction off is unchanged.",
+   "takeaway": "The survey still cannot be judged without the nudge part. Nobody has yet found out why its submit is slow: it is not size alone, and not other submits running at the same time."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The nudge part of the pattern survey cannot be submitted: even alone, at about 1 GB of input already on Hatteras, the submit call runs past the service's 30-minute limit and no job appears. Can the per-call limit be raised, or can a job read recorded data in place on Hatteras without the copy?",
+   "why_it_matters": "It is the only missing part of the survey, and the comparison of nudge with the unmodified engine is what the survey is for.",
+   "default_if_unanswered": "At the 18:36Z timer, if the smaller submit made a job, submit the remaining two nudge loops alone. If it made none, stop resubmitting and wait for an answer."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Finish the survey with the nudge part, then judge it, first checking that each nudge loop starts and turns where the baseline loop at the same f* does.",
+   "rationale": "The checker pointed out that the unmodified engine's loops start patterned at Gamma 3.0 and go down first, while friction-off loops start flat and go up first. An onset comparison only means something between loops with the same history."
+  },
+  {
+   "direction": "Compare this survey's baseline labels with L0016's own labelling of the same loops (E0170).",
+   "rationale": "The two should agree step for step; any difference points to a labelling problem."
+  },
+  {
+   "direction": "Give each line its own scratch subfolder and empty only that one.",
+   "rationale": "Emptying the shared scratch folder at the end of a run deleted another line's running test files (B0014)."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 707.0,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T17:13:00Z",
+  "actual_start": "2026-11-30T17:13:46Z",
+  "ended": "2026-11-30T18:02:00Z",
+  "interruptions": [
+   {
+    "start": "2026-11-30T17:14:41Z",
+    "end": "2026-11-30T17:45:42Z",
+    "cause": "Waited on the nudge submit call, which timed out at the service's 30-minute limit without creating a job. The checker's fixes were done during the wait."
+   },
+   {
+    "start": "2026-11-30T17:46:27Z",
+    "end": "2026-11-30T18:02:00Z",
+    "cause": "The smaller submit (the eight nudge loops stored only on Hatteras) had not returned when the run ended. Sleep could not be checked because pmset does not exist on this Linux machine."
+   },
+   {
+    "start": "2026-11-30T18:00:00Z",
+    "end": "2026-11-30T18:00:00Z",
+    "cause": "My mistake: emptying the shared scratch folder at the end of the run also deleted files of a ramp test that L0015 was running in it at the time (blocker B0014). The test process kept writing, but what it had written before may be lost."
+   }
+  ],
+  "cpu_hours": 0.02,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 65,
+   "end": 65
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0167",
+    "reason": "The nudge part has no Hatteras job. A smaller submit was still running at the end of the run, and the f* 0.27 and 0.30 nudge loops are not submitted. A timer restarts the line at about 18:36Z."
+   }
+  ],
+  "limits_hit": "The service's 30-minute limit per submit call: the nudge part of the survey, submitted alone, ran past it and has no job."
+ }
+}
