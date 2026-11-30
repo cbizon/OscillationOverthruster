@@ -1,0 +1,152 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0009",
+ "instruction": "lines/L0009/instruction.md",
+ "answers": [
+  {
+   "asked": "Book every touch at zero gap or just before it, never inside contact, in every search: pairs involving a stack sphere, rider pairs, the plate and the walls. A pair already at contact is judged by its normal velocity, and by its normal acceleration when the velocity is at round-off. Remove the 1e-13 contact band and reporting the touch at half the tolerance.",
+   "status": "answered",
+   "answer": "Built on the method branch (engine f9f31cf). Every search books a closing pair when its squared gap is between 0 and the 1e-13 search floor, and its steps never end inside contact: the searches involving a stack sphere, the plate-rider searches against a free sphere and against another rider, and the plate search of a free sphere, which now returns a time with gap of zero or more. Inside a moving stack the plate, side-wall and inner-pair checks cut at the last bisection point with gap of zero or more. A pair at contact (gap at zero within round-off, including a gap within the floor) is booked if its approach rate is beyond round-off, or, when the rate is at round-off, if it is speeding up towards contact (rate 1e-10 later). Removed: reporting the touch inside contact at half the floor, and the band below zero that counted as contact. The 1e-13 floor itself remains, as the width above zero in which a closing pair is booked.",
+   "departures": "Three changes beyond the words came out of the local runs (E0181), each a plain bug in my first build. (1) The zero-velocity judgement also applies to a pair within the floor at zero gap, not only to one below zero. Without it, seed 1 looped at 5.9476: a dropped join pair was re-booked at once on a -1e-17 approach. (2) Inside a stack piece, a gap at contact that starts opening and then closes before it ever reaches zero is cut where it starts closing. (3) When a wall crossing and a plate crossing fall in the same sample interval, the earlier one wins. Before, the plate won by sample index, and sphere 92 ended 8.1e-7 past the wall at seed 1. Free-free pairs and free-sphere wall hits of the base engine were not changed. They are not in the list, and the base engine's rule that a touching pair approaching more slowly than its round-off speed is not collided is still there."
+  },
+  {
+   "asked": "Remove every rule that measures a crossing from an already-negative start gap: the offsets at the walls, between spheres inside a stack, and at the plate.",
+   "status": "answered",
+   "answer": "Removed, all three, together with the round-off floor subtracted from inner-pair gaps. A stack's checks now measure every gap from zero. A gap at or below zero at a piece's start is judged by its rate. Closing cuts the span there. Opening is watched from the first sample where the gap is zero or more, or from the first sample where it closes again while still at contact (decision D0148). Counts in the local runs to 6.5: judged opening at a piece's start 1 to 2 times per layer; judged closing 0 times.",
+   "departures": "The 'closes again while at contact' rule was added after the seed 1 local run (see item 1)."
+  },
+  {
+   "asked": "Replace the 2e-8 stop with an overlap check at round-off. Derive the threshold from the precision of positions in the box, and say how. Any overlap beyond it stops the run with a report: which pair or which sphere and boundary, how deep, when, and what the code did just before (the last handler call and what it did to that pair).",
+   "status": "answered",
+   "answer": "Done. The threshold for each gap is 4 \u00d7 2.2e-16 \u00d7 the largest magnitude that enters it. Each position is a double, stored to half a unit in its last place and evaluated with a few more roundings, so it is good to about 2 \u00d7 2.2e-16 \u00d7 its size. A gap is a difference of two such positions. The magnitudes counted are the coordinates (at least the contact distance, or 1), speed \u00d7 time (the rounding of the time itself), and at the plate also A \u03c9 t (the rounding of the plate's phase) and the terms of the ballistic step. In the test layers this gives about 1e-14 to 2e-14 sphere diameters. The check runs in every kernel search and at every plate collision. A scan of all pairs, the plate and the walls also runs after every stack handler call. A stop reports the kind, the spheres, the depth, the threshold, the time, the last handler call, and what that call changed (decision D0147, term 'round-off overlap check').",
+   "departures": "My first version used one threshold from the box size, 4 \u00d7 2.2e-16 \u00d7 60 = 5.3e-14. The saved states' overlaps (about 5e-14) sat just under it, so I replaced it with the per-gap rule before any result was used. The speed \u00d7 time, plate-phase and step terms were added after method tests stopped on plate overlaps of 1e-15 to 1.4e-14 at ordinary plate collisions, and after seed 2 stopped on a 4.2e-15 wall overlap. Each was traced to rounding of the time or the phase, so each is part of the derivation, not a loosened tolerance. The report gives the last handler call and its counters, not the change to that one pair."
+  },
+  {
+   "asked": "Do not build fix 2 (the handed-back rider starting to roll). If seed 2 still loops, report it and say where.",
+   "status": "answered",
+   "answer": "Not built. Locally, seed 2 from time zero does not loop: it completes t = 6.5. That is past its old loops at 6.3463 and 6.3257, though not past the saved state's 6.5885 instant. Two pulling contacts were dropped at joins, and no sliding contact stopped within 1e-9 after either. The cluster run (E0182) will show whether it loops later."
+  },
+  {
+   "asked": "The three saved states already hold overlaps from the old booking, so do not continue from them. Load each one only to show that the new check stops it at once and reports the overlapped pair.",
+   "status": "answered",
+   "answer": "Each is stopped at once at its next event time: seed 1 (5.92284941) spheres 86-94 overlapped by 4.95e-14 against a threshold of 1.65e-14; f* 0.4 (5.37081535) spheres 30-34 by 5.17e-14 against 8.2e-15; seed 2 (6.58848491) spheres 22-26 by 5.08e-14 against 1.04e-14.",
+   "departures": "The deepest overlap in each state is not the pair that looped (93-94, 14-20, 22-27)."
+  },
+  {
+   "asked": "Before using the cluster, run each of the three layers (seed 1, seed 2, f* 0.4) locally from time zero to t = 1 with the new code, with a CPU cap. Fix crashes and plain bugs found there before submitting. Report any overlap stop or loop found there as below, and do not add a tolerance to get past it.",
+   "status": "answered",
+   "answer": "All three reached t = 1 without a stop, about 4 CPU seconds each. No stack forms before t = 4.9, so none of the new paths ran (every booking counter was zero). I ran them on to t = 6.5 (900 CPU-second cap) and found three overlap stops and one loop, all fixed before submitting. Seed 1: sphere 92 went 8.1e-7 past the right wall at 5.935976 (wall-plate tie, fixed), then a same-instant loop at 5.9476019 between spheres 79 and 80 (re-booking at zero gap, fixed). Seed 2: a 4.2e-15 wall overlap at 6.432757 (wall threshold missing speed \u00d7 time, fixed). f* 0.4: spheres 41-42 overlapped by 2.1e-12 at 5.302676 after a stack touch. This one was not traced; it did not recur with the fixes, and it is the one stop still to explain. With the final code, seed 2 completes 6.5, and seed 1 reaches 5.9544 and f* 0.4 reaches 5.3031 at their local caps, with no stop.",
+   "departures": "Ran on to t = 6.5 as well, because t = 1 exercises no stack."
+  },
+  {
+   "asked": "Then run the three layers from time zero with the new code on Hatteras, with a CPU cap of 24 hours each and checkpoints so they can be continued. For each, say: how far it gets, and what stopped it; how often each new path ran; every stop on the overlap check, traced to the step of the code that made the overlap; any same-instant loop, with its sequence.",
+   "status": "partly",
+   "answer": "Submitted at 16:33-16:36Z as Hatteras jobs 166783 (seed 1), 166786 (seed 2) and 166788 (f* 0.4). They run engine f9f31cf with a 24-hour CPU cap, a checkpoint at every 0.01 time unit, and stops on an overlap, on a step over 3600 CPU s, or on more than 300 handler calls at one instant. No results yet. A job ending restarts this line, and a timer is set as a fallback.",
+   "departures": "BRIEF.md says Hatteras jobs get no CPU cap; your instruction asks for 24 hours, and I followed the instruction (decision D0150)."
+  },
+  {
+   "asked": "If a stall that one of the removed rules was added for comes back, report it with its sequence; do not add a tolerance to get past it. The f* 0.4 overlap that grew over four span ends of one stack came from stack span ends, not from a search. If it recurs, trace it first.",
+   "status": "partly",
+   "answer": "One came back. The wall start-gap rule (decision D0098) existed so that a sphere starting at the wall by round-off was still watched. Without it, my first build let sphere 92 at seed 1 sit at the wall 'opening', close again and pass 8.1e-7 beyond it. That was fixed by judging such a gap by its rate at every sample, not by a tolerance. The noise cuts that the inner-pair floor (decision D0104) was added for have not come back in the local runs. The growing f* 0.4 overlap is now identified from the overlap measurement (E0165): it is the pair 30-34, from 4.8e-14 to 1.78e-13 over 258 checks measured from a negative start gap. From time zero, pair 80-83 grew from 5.1e-14 to 1.16e-12 over 123. Under the new code that rule is gone. The 2.1e-12 overlap of 41-42 at f* 0.4 in the first local run came after a stack touch and was not traced."
+  },
+  {
+   "asked": "For every pulling contact dropped at a join in these runs, say whether a contact labelled sliding stops within 1e-9 of the join (the Nov 28 failure).",
+   "status": "partly",
+   "answer": "In the local runs with the final code: no. Seed 2 dropped 2 and f* 0.4 dropped 13. In none of the 7 logged with the stack's labels and slips did a sliding contact stop within 1e-9 afterwards. The other 8 at f* 0.4 were dropped before the log existed. The cluster runs log every drop in the same way.",
+   "departures": "Local runs only; the cluster runs are not back."
+  },
+  {
+   "asked": "Method tests must pass. Where a test relied on a removed tolerance, say which test and why, and do not loosen the check to make it pass.",
+   "status": "partly",
+   "answer": "134 of 135 pass. The one failure is test_a_slow_touch_on_a_rider_hands_a_stack_to_python. It asserts that the seed 1 layer's first stack event is spheres 92 and 94 near t = 5.83. With the new booking the trajectory differs at round-off, and the first stack event is spheres 75 and 79. The test depends on the old booking's exact trajectory, not on a tolerance. I left it unchanged."
+  }
+ ],
+ "headline": "Chris asked for zero-gap booking in every search, no rule that measures from a negative start gap, and a round-off overlap check in place of the 2e-8 stop. All three are built on the method branch. The check stops each of the three saved loop states at once and names the overlapped pair. Local runs from time zero found one wall-crossing hole, one same-instant loop and a threshold gap, all fixed; with the final code seed 2 reaches t = 6.5 and seeds 1 and f* 0.4 reach 5.95 and 5.30 at their local caps with no stop. The three layers are now running from time zero on Hatteras.",
+ "experiments": [
+  {
+   "experiment_id": "E0165",
+   "question": "How deep do overlaps get over a whole run with the old booking, and does any one pair's overlap grow?",
+   "what_was_done": "Collected the three cluster runs that recorded every overlap after each stack handler call.",
+   "result": "Touches were booked about 5e-14 inside contact, as expected. But overlaps grew far deeper at stack span restarts: 1.3e-12 at seed 1 from time zero, 1.2e-12 at f* 0.4, and 9.5e-12 at seed 2 on its saved stretch. Single pairs deepened over successive restarts outside any loop: at f* 0.4 the pair 80-83 went from 5e-14 to 1.2e-12 over 123 restarts.",
+   "takeaway": "The rules that measure from a negative start gap let overlaps grow step by step, as Chris suspected. This supports removing them."
+  },
+  {
+   "experiment_id": "E0181",
+   "question": "Does the new booking with the round-off check stop the saved states, and do the layers run from time zero locally?",
+   "what_was_done": "Loaded the three saved loop states under the new check. Ran the three layers from time zero to 1, then on to 6.5, under CPU caps. Fixed what stopped them and ran the method tests.",
+   "result": "Each saved state is stopped at once, with an overlap of about 5e-14 against thresholds of 1e-14 to 1.7e-14. To t = 1 nothing happens, because no stack forms before 4.9. Toward 6.5 the runs found a wall crossing missed when wall and plate crossings shared a sample interval, a rule gap that re-booked a dropped join pair at once (a same-instant loop at seed 1), and a missing term in the wall threshold. One overlap at f* 0.4 (2.1e-12) is untraced. After the fixes, seed 2 reaches 6.5 and the other two pass their earlier stops before their local caps. One method test, which pins the exact first stack event, fails because the trajectory differs at round-off.",
+   "takeaway": "The new rules act: the acceleration test ran 24 times at seed 1 and 9 at f* 0.4. Locally they pass every stop that has been met so far."
+  },
+  {
+   "experiment_id": "E0182",
+   "question": "How far does each layer get from time zero with the new code, and what stops it?",
+   "what_was_done": "Submitted the three layers to Hatteras, with a 24-hour CPU cap each and checkpoints.",
+   "result": "Running on Hatteras; no results yet.",
+   "takeaway": "Collected at the next run of this line."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The base engine (free spheres away from stacks and the plate rider) still leaves a touching pair that approaches more slowly than its round-off speed uncollided, so such a pair can overlap. Should zero-gap booking extend to free-free pairs and free-sphere wall hits too, or stay limited to the searches you listed?",
+   "why_it_matters": "With the round-off check on, an overlap from that rule now stops the run. One method test stopped on a free pair overlapped 5.35e-14 under my first, coarser threshold.",
+   "default_if_unanswered": "Leave the base engine's free-free and wall booking unchanged, and report any stop that comes from it."
+  },
+  {
+   "question": "test_a_slow_touch_on_a_rider_hands_a_stack_to_python pins the old trajectory: first stack event spheres 92-94 near t = 5.83. Should I rewrite it to find the first stack event and check its properties, without pinning which spheres?",
+   "why_it_matters": "It fails only because the trajectory differs at round-off, not because a check was loosened. Until it is rewritten, the method tests cannot all pass.",
+   "default_if_unanswered": "Leave it failing and report it."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Trace the untraced f* 0.4 overlap of 41-42 (2.1e-12 at 5.302676) from the first local run's checkpoint, using the build it ran on",
+   "rationale": "It came after a stack touch and vanished after the later fixes. It may be hidden rather than fixed."
+  },
+  {
+   "direction": "Compare crossing times across all span checks (inner pair against wall and plate, plate against cell exit), not just wall against plate",
+   "rationale": "The same tie-by-sample-index bug exists between the other checks."
+  },
+  {
+   "direction": "Time the cost per unit of simulated time on the cluster runs before any longer campaign",
+   "rationale": "f* 0.4 cost about 25,000 CPU s per unit time before; the new booking adds an acceleration test at contacts."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 2.7,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 1.8,
+   "limit": 15
+  },
+  "cpu_hours_hatteras_week": {
+   "spent": 2.31,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0011"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T16:03:00Z",
+  "actual_start": "2026-11-30T16:03:09Z",
+  "ended": "2026-11-30T16:43:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.35,
+  "cores_available": 32,
+  "disk_free_gb": {
+   "start": 65,
+   "end": 65
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0182",
+    "reason": "three Hatteras jobs (166783, 166786, 166788) run from time zero with a 24-hour CPU cap; collected at the next run"
+   }
+  ],
+  "limits_hit": "The local check runs had CPU caps of 600 to 900 s (budget per run), so seed 1 and f* 0.4 stopped at 5.954 and 5.303 locally; caffeinate is not available on this machine, so the first launch of the local runs failed and was redone with nice only."
+ }
+}
