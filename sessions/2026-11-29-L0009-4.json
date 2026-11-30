@@ -1,0 +1,141 @@
+{
+  "date": "2026-11-29",
+  "line_id": "L0009",
+  "instruction": "lines/L0009/instruction.md",
+  "answers": [
+    {
+      "asked": "They should clearly be allowed to grow as needed.  I can't see any value to a limit- it's not physical, we're talking about 16 balls, we're not trying to run in a microprocessor.",
+      "status": "answered",
+      "answer": "Done. Stacks now grow as large as they need, and the number of moving stacks has no limit either (decision D0114). The memory that holds the stacks' computed motion widens, and gains room for more stacks, whenever a stack needs it. Widening it in the middle of a run leaves the run unchanged to the last digit (E0138: sphere states, spins, modes and every counter identical). The largest stack seen since then has 15 spheres (f* 0.4).",
+      "departures": "None. I read the entry as an instruction rather than a question. I also removed the fixed limit on how many stacks can exist at once (8), which the entry did not mention, for the same reason."
+    },
+    {
+      "asked": "Seed 2 reaches 6.34 cheaply (17 CPU seconds per unit time) and then hits a same-instant loop at 6.3463: a two-sphere stack built at the plate is cut by the plate at its own first instant, broken, and built again. This seems like a fatal flaw in the algorithm.  Is it?  If so, what do we need to change to make it work?",
+      "status": "partly",
+      "answer": "No, that loop was not fatal. One check was missing its round-off allowance, and with the allowance added seed 2 passes 6.3463, both here and on Hatteras. Sphere 54 was free, sitting on the plate at a gap of minus 4e-16 and moving away from it at 0.015, which is above the rest speed of 0.01, so it was correctly not captured. It touched the rider beside it slowly, and that touch built a stack. The check that ends a stack when a sphere reaches the plate counted 54's round-off overlap as a crossing at the stack's first instant. The side-wall check and the check between spheres inside a stack already measure from the starting gap when that gap is negative; the plate check now does the same (the start-gap rule, decision D0113). There is a real weakness, though, and it is one step further on. After the fix, seed 2 ran on to 6.58 and then stopped in a different same-instant loop. The other two layers (seed 1 at 5.9228, f* 0.4 at 5.3708) stop in that same kind of loop. A slow touch joins two groups into one stack. The force calculation then finds that the new contact would have to pull (push about minus 0.11 to minus 0.14), so that contact is dropped. The two parts restart separately, and the same touch is found again at the same instant. This is a flaw in how the method decides which contacts hold: it drops one pulling contact at a time and restarts. It is not a flaw of the event-driven approach. What I think needs to change: (1) choose all of a stack's contacts at its start in one step, by solving the standard small problem of which contacts push and which separate (a complementarity solve). (2) Make sure a contact that is dropped really opens, so the same touch cannot come back at the same instant. Before building that, one thing has to be settled: is the re-touch round-off overlap, or a genuine inconsistency caused by the sliding contacts present in every case? When the f* 0.4 case is run here, it meets the same refusal (same push, minus 0.14256) but moves on, so round-off decides whether the touch recurs. Hatteras pickles taken just before each loop are being made now (E0142) so the loops can be replayed and tested here.",
+      "departures": "The plate fix answers the loop that was asked about. For the follow-on join loop I give a diagnosis and a proposed change, but I have not built or tested the change, so this item is 'partly'."
+    }
+  ],
+  "headline": "Seed 2's plate loop was a missing round-off allowance in one check, not a fatal flaw. With it fixed (decision D0113) seed 2 runs on to 6.58 on Hatteras, and stacks may now grow without limit, as Chris asked (D0114). All three 2D test layers now stop in one remaining kind of same-instant loop: a slow touch joins two groups, the new contact would have to pull, it is dropped, and the same touch comes back. Fixing that needs a change in how contacts are chosen at a stack's start, which I propose but have not built. Separately, the friction-work probe now agrees with the engine (it had been using the wrong contact modes), and rolling contacts add at most about 1e-13 of energy.",
+  "experiments": [
+    {
+      "experiment_id": "E0137",
+      "question": "With room for 16 spheres per stack, does the f* 0.4 layer run on from 5.31 to the end of its first drive cycle (5.59)?",
+      "what_was_done": "A single-core Hatteras job ran the layer on from its last saved state at 5.31.",
+      "result": "It got from 5.31 to 5.37. The simulation cost about 25,000 CPU seconds per unit of simulated time, between 13,000 and 43,000 per hundredth. It then stopped in a same-instant loop at 5.3708, where a touch between two stacks keeps joining them and undoing the join. Stacks of 9 to 15 spheres formed, so the larger store was used. No touch gained energy beyond round-off (largest 3e-15).",
+      "takeaway": "Falsified: the layer did not reach 5.59. The store limit is gone, and the obstacle is now the join loop. This layer is also expensive: at this rate one drive cycle would take on the order of 40 CPU hours. Note: the ledger outcome I wrote says 'about 22,000, rising from 17,000 to 30,000'. The evidence file gives the correct figures, 24,950 on average and 13,350 to 43,222 per hundredth."
+    },
+    {
+      "experiment_id": "E0138",
+      "question": "Is seed 2's loop at 6.3463 caused by the plate check lacking the round-off allowance that the wall and pair checks have, and does adding it let the run continue? Does growing the store mid-run change anything?",
+      "what_was_done": "I added the start-gap rule to the plate check and replayed seed 2 here from its Hatteras state at 6.34 to 6.40. I compared its handler calls with the Hatteras run. I also ran from the same state twice to 6.37, once widening the store to 40 spheres and doubling its stack slots partway through.",
+      "result": "The first 12 handler calls after 6.34 are identical to the Hatteras run. The 13th, the stack built when sphere 54 touches rider 60, is exactly where the old run cut the stack at the plate and the new one does not. The run then reached 6.40 in 23 CPU seconds. Widening the store left everything identical.",
+      "takeaway": "Supported. The loop asked about came from the plate check alone, and the fix acts only there."
+    },
+    {
+      "experiment_id": "E0139",
+      "question": "With the plate fix, does seed 2 run on past the end of its first drive cycle (7.45) on Hatteras?",
+      "what_was_done": "A Hatteras job ran seed 2 from 6.34.",
+      "result": "It passed 6.3463 and ran to 6.58 at about 285 CPU seconds per unit of simulated time. It then stopped in a same-instant loop at 6.5885: a free sphere joins a three-sphere stack, a contact of the joined stack would pull, the join is undone, and the touch repeats.",
+      "takeaway": "Falsified for the full cycle. The plate fix works on Hatteras too, and seed 2 now stops at the same kind of join loop as the other two layers."
+    },
+    {
+      "experiment_id": "E0140",
+      "question": "Are the loops of seed 1 (5.9228) and f* 0.4 (5.3708), which occur only on Hatteras, both caused by a dropped pulling contact in a join?",
+      "what_was_done": "Hatteras jobs ran each layer to just before its loop and logged every handler call from there, including why each stack start was refused.",
+      "result": "Seed 1: nine identical calls. Two stacks (2 and 3 spheres) touch, and the joined 5-sphere stack would need a pulling force of minus 0.11 at the new contact. That contact is dropped, both parts restart, and the touch is found again. f* 0.4 shows the same pattern with a pull of minus 0.14. Both joined stacks have several sliding contacts. Seed 1's run-on part failed at start-up on a store-size check in the run script (fixed). The f* 0.4 job is still running.",
+      "takeaway": "Supported so far: one mechanism behind both. Whether round-off or sliding friction makes the parts touch again is not yet known."
+    },
+    {
+      "experiment_id": "E0141",
+      "question": "Why did the friction-work probe disagree with the engine's own friction bookkeeping by 1 to 2.5% (the checker's open point), and once that is fixed, how much energy can rolling contacts put in?",
+      "what_was_done": "I found that the probe rebuilt states partway through each stored piece of motion using the contact modes from the end of the booking instead of that piece's own modes. I fixed that and reran both earlier cases.",
+      "result": "The probe now matches the engine's booked friction to 2e-12 (seed 1) and 1.5e-10 (f* 0.4) of the total, against 1% and 2.5% before. The rolling contacts' friction work is net plus 5e-14 and plus 4e-14. Its positive part is 1.2e-13 and 1.8e-13 over the whole stretch, and at most 1e-13 in any one booking, while the stacks' kinetic energies are 1 to 10. Rolling slip reached 3.7e-9 at f* 0.4, above the 1e-9 hold tolerance.",
+      "takeaway": "Supported. Energy put in by rolling contacts is at most about 1e-13 per stretch of motion, 5 to 10 times below the 1e-12 used for touches. Last run's comparison ('ten thousand times below') is withdrawn: it was wrong by about three orders of magnitude, as the checker said."
+    },
+    {
+      "experiment_id": "E0142",
+      "question": "Can the three join loops be replayed here from Hatteras states taken just before them?",
+      "what_was_done": "Three Hatteras jobs save the simulation just before each loop, stepping the run in the same hundredths as the original runs. Seed 1's job then runs on with the fixed run script.",
+      "result": "Running. Seed 1's snapshot reached the loop instant exactly and its probe shows the loop again. The other two are starting.",
+      "takeaway": "Pending. The next run of this line replays the pickles here."
+    }
+  ],
+  "claims_changed": [],
+  "questions": [
+    {
+      "question": "For the remaining loop (a joining contact that would pull is dropped, then the same touch comes back), I propose choosing all of a stack's contacts at its start in one step by a complementarity solve, and making sure a dropped contact really separates. The simpler alternative is to treat such a touch as an ordinary collision with the paper's restitution, which separates the pair but brings back collisions between nearly resting spheres. Which do you prefer?",
+      "why_it_matters": "This loop now stops all three test layers. The complementarity solve is a larger change, but it stays within resting contacts; the collision fallback is quick but reintroduces the slow-collision behaviour the method exists to remove.",
+      "default_if_unanswered": "First replay the Hatteras pickles here to see whether round-off or sliding friction makes the parts touch again. If it is friction, build the complementarity solve. If it is round-off overlap, extend the start-gap rule to the pair after the split."
+    },
+    {
+      "question": "The f* 0.4 layer costs about 25,000 CPU seconds per unit of simulated time while stacks of up to 15 spheres move, which puts one drive cycle at roughly 40 CPU hours. Is that acceptable for now, while correctness is the aim, or should cost work come first?",
+      "why_it_matters": "The line closes as failed if stack cost cannot come near event-driven cost. Seed 2 costs about 285 CPU seconds per unit time, so the cost depends strongly on the layer.",
+      "default_if_unanswered": "Correctness first: no cost work until a layer completes a cycle, but record the CPU per unit time of every run."
+    }
+  ],
+  "proposed_directions": [
+    {
+      "direction": "Replay the three Hatteras join loops here, measure what makes the parts touch again (overlap below the round-off floor, or sliding friction making the contact choice inconsistent), then replace the one-contact-at-a-time dropping at stack starts with a complementarity solve over all contacts.",
+      "rationale": "Every remaining stop of all three layers is this loop, and the earlier loops on this line (Nov 28) were variants of it."
+    },
+    {
+      "direction": "Add a progress guard: if the same pair is handled twice at one instant with the state unchanged, treat the touch as an ordinary collision, and count how often this happens.",
+      "rationale": "A safety net while the contact choice is reworked. It turns any loop into a counted, visible event instead of a stopped run. It is not a fix in itself."
+    },
+    {
+      "direction": "Profile the f* 0.4 layer's stack integration at 15-sphere stacks.",
+      "rationale": "At about 25,000 CPU seconds per unit time, cost will soon matter for the line's closing condition."
+    }
+  ],
+  "budget": {
+    "cpu_hours": {
+      "spent": 1.4,
+      "limit": 100
+    },
+    "disk_gb": {
+      "spent": 1.0,
+      "limit": 15
+    }
+  },
+  "open_blockers": [
+    "B0001",
+    "B0002",
+    "B0003",
+    "B0004",
+    "B0005",
+    "B0006"
+  ],
+  "decisions_needing_you": [
+    "D0105",
+    "D0106",
+    "D0107",
+    "D0108",
+    "D0109",
+    "D0113",
+    "D0114"
+  ],
+  "run_conditions": {
+    "scheduled_start": "2026-11-29T23:42:00Z",
+    "actual_start": "2026-11-29T23:42:41Z",
+    "ended": "2026-11-30T00:20:00Z",
+    "interruptions": [],
+    "cpu_hours": 1.4,
+    "cores_available": 36,
+    "disk_free_gb": {
+      "start": 72,
+      "end": 72
+    },
+    "unfinished_runs": [
+      {
+        "experiment_id": "E0140",
+        "reason": "Hatteras job 166302 (f* 0.4 run-on after the probe) is still running. It is expected to stop at the join loop within about 30 minutes; ending it starts this line."
+      },
+      {
+        "experiment_id": "E0142",
+        "reason": "Hatteras jobs 166304 to 166306 (pickles at the three loops; seed 1 then runs on) are running. Ending them starts this line."
+      }
+    ],
+    "limits_hit": "None from the machine. The local runs of the f* 0.4 and seed 1 loops take a different path at round-off from Hatteras's, so those loops can be studied only from Hatteras states. The full method test suite (including the main engine's slow reference tests) had not finished after about 20 minutes, so I stopped it and ran only the four rest-method test files (57 pass). pmset, uptime and ps don't exist on this Linux worker, so sleep can't be checked; the file times show no gap. Disclosure: my two decision records D0113 and D0114 used wrong field names ('reasoning', 'line_id') and failed program check; I corrected those two lines in place before the end of this run (same content, field renamed), rather than leave the check failing."
+  }
+}

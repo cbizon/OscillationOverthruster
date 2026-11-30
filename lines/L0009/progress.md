@@ -1,6 +1,69 @@
 # L0009 Option four — progress
 
-## Current state (after the Nov 29 07:55Z timer run, summary sessions/2026-11-29-L0009-3.json)
+## Current state (after the Nov 29 23:42Z run, summary sessions/2026-11-29-L0009-4.json)
+
+**Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip 115b903
+(engine code 74624b3).**
+- 74624b3 = D0113: plate check of a stack span measured from a negative start gap
+  (`poff` in `_stack_span`), as walls (D0098) and inner pairs (D0100). Fixed seed 2's plate loop.
+- 74624b3 = D0114: `_ensure_store(nb)` widens SEGF (copy, width doubles), `_free_slot` doubles
+  slots when full; the two-stack join no longer checks size. STACK_MAXB 16 / STACK_SLOTS 8 are
+  only starting sizes. Counter `store_grown`.
+- 98c8896: `diag/roll_work.py` fixed (segment modes while rebuilding states; per-segment check
+  `max_seg_err`). Now agrees with the booked column to 1e-10 rel.
+- e600a70: `diag/loop_probe.py snap.pkl n_calls cpu_cap` (per handler call: counters, refused
+  starts with reason, contact set given to `_start_kept`).
+- 115b903: run_on.py widens an old store via `_ensure_store` (safe mid-span); `snap_at.py`
+  takes optional dt (steps as run_on.py does; NEEDED to reach a loop many steps in).
+- Method tests: run ONLY the rest files with a basetemp inside sequel-data (full suite hangs in
+  main's slow reference tests and writes pytest temp outside the program):
+  `PYTHONPATH=. python -m pytest -q -p no:cacheprovider --basetemp=$D/tmp/pytest tests/test_rest.py
+  tests/test_rest_engine.py tests/test_rest_kernel.py tests/test_stack.py` -> 57 pass, 19 s.
+- RUN PYTHON WITH `/Users/bizon/Projects/experiments/sequel.L0009/.venv/bin/python`; ALWAYS a CPU cap.
+- No pkill/ps here: find pids through /proc/*/cmdline, and don't match your own shell.
+
+Results this run:
+- E0137 (falsified): f* 0.4 5.31 -> 5.37 on Hatteras (mean 24,950 CPU s / unit time; the ledger
+  outcome text says ~22,000, wrong, corrected in evidence), loop at 5.370815348342263 (14-20 stack
+  touch, join dropped). Largest stack 15.
+- E0138 (supported): seed 2 replay from A0240 passes 6.3462809871 (call 12 after 6.34 differs:
+  no plate cut), reaches 6.40 in 23 CPU s. Store widening mid-run bit-identical.
+- E0139 (falsified): seed 2 Hatteras 6.34 -> 6.58 (285 CPU s / unit), then loop at
+  6.588484909318842: free 27 joins stack with 25, contact pulls, join_dropped, 300 calls.
+- E0140 (partial): Hatteras loop probes. Seed 1 at 5.92284941094384: 5-sphere two-stack join
+  [84,93,92,94,86], contact 6 (93-94) pulls N=-0.110757, start_kept -> parts 2 + 3 restart, same
+  touch again (9 identical calls). f* 0.4 at 5.370815348342263: 8-sphere join, contact 7/8 pulls
+  N=-0.14256, parts 5 + 3. Locally (A0241 -> 5.3708153554960525) the same refusal and N, but the
+  next event is later: round-off decides the re-touch. Seed 1's run_on part failed (store check;
+  fixed in 115b903). Job 166302 (f* 0.4 run_on) still running -> outcome next run.
+- E0141 (supported): probe fixed; rolling friction work <= ~1e-13 per booking (E0136's
+  "ten thousand times below" withdrawn). Rolling slip 3.7e-9 at f* 0.4 (> SLIP_HOLD 1e-9).
+
+## What's next
+
+0. Collect E0140 job 166302 (f* 0.4 run_on; expect a loop stop at 5.3708) and E0142 jobs
+   166304 (seed 1: snap + probe + run_on, cap 20 h), 166305 (f* 0.4 snap), 166306 (seed 2 snap,
+   dt 0.01 from 6.34). Each leaves out/loop.pkl (Hatteras state just before the loop):
+   `program fetch A0xxx:out/loop.pkl`, then locally
+   `diag/loop_probe.py loop.pkl 6 300` — does it loop here? Write E0142's outcome.
+1. At the loop: after the pulling contact is dropped and parts restart, what is the pair's gap
+   (overlap vs the search floor 1e-13 squared distance) and relative normal velocity and
+   acceleration of the separate parts? If the separate parts accelerate INTO each other while the
+   joined stack says the contact pulls -> inconsistent contact choice (sliding friction) ->
+   complementarity solve over all contacts at a start (asked Chris; default build it). If overlap
+   below the floor -> start-gap rule for the pair after the split.
+2. Then rerun all three layers on Hatteras from their last states (A0241 5.37, A0244 seed 2,
+   seed 1 from E0142's run).
+3. Open to Chris: fix choice for the join loop; cost (25,000 CPU s/unit at f* 0.4); D0105-D0109.
+
+## Jobs in flight
+
+- Hatteras 166302 (E0140, f* 0.4: probe done, run_on from A0241 5.37, cap 90000 s).
+- Hatteras 166304, 166305, 166306 (E0142: pickles at the three join loops; 166304 then runs seed 1
+  on, cap 72000 s). Job ends restart this line; a fallback timer is set (240 min).
+- No local jobs (active.jsonl has no L0009 entries).
+
+## Older state (after the Nov 29 07:55Z timer run, summary sessions/2026-11-29-L0009-3.json)
 
 **Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip f52dada.**
 - 54f6b10 = D0112: `sim.STACK_MAXB = 16` (was 8; segment store 32 MB). Also D0111 (Coulomb-time

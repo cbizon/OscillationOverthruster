@@ -474,6 +474,23 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, Chris's instruction of Nov 29: is seed 2's plate loop fatal? Stacks grow as needed (ran Nov 29 23:42Z)
+
+Started by a finished job and Chris's instruction. Summary: `sessions/2026-11-29-L0009-4.json`.
+
+- Current state: seed 2's plate loop at 6.3463 was not fatal. The plate check lacked the
+  round-off allowance that the wall and pair checks have (the start-gap rule, D0113), and with
+  it seed 2 runs on to 6.58 on Hatteras (E0138, E0139). Stacks now grow without limit, as Chris
+  asked (D0114; widening the store mid-run is bit-identical). All three 2D test layers now stop
+  in one kind of same-instant loop: a slow touch joins two groups, the new contact would have
+  to pull and is dropped, and the touch comes back at the same instant. This happens for seed 1
+  at 5.9228, f* 0.4 at 5.3708 (after 5.31 to 5.37 at about 25,000 CPU s per unit time), and
+  seed 2 at 6.5885 (E0137, E0139, E0140). The friction-work probe now agrees with the engine;
+  rolling contacts add at most about 1e-13 (E0141).
+- Next: replay the three loops here from Hatteras pickles (E0142, running). Then choose all of
+  a stack's contacts at once at its start (a complementarity solve), unless Chris prefers
+  treating such touches as ordinary collisions.
+
 ### L0009, timer run: run on with the slip floor; f* 0.4 stops on the stack store size, seeds 1 and 2 hit same-instant loops (ran Nov 29 07:55Z)
 
 Started by the line's timer; no instruction. Summary: `sessions/2026-11-29-L0009-3.json`.
