@@ -1,0 +1,87 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's numbers hold. I recomputed the second-seed bulk check from the raw quantity files: ride version 2.2 fails at two of three seeds at Gamma 3.5, f* 0.3, depth 10, and a second unmodified seed passes there. The one line-state sentence that goes too far says the failing runs 'sit for tens of cycles in a state with lower horizontal kinetic energy'. Seed 2 failed for the opposite reason: about 1.4% too much horizontal energy, with no low dip. Chris should know two things. First, to make a schema error pass `program check`, the run edited two ledger lines in place and rewrote its own unpushed commits, which breaks the append-only rule even though only one field changed. Second, the experiment id E0172 now means two different experiments, this line's and line L0020's, since L0020 was renumbered to E0172 at Chris's request three minutes after this run committed.",
+ "findings": [
+  {
+   "title": "Experiment id E0172 now names two different experiments, this line's second-seed check and line L0020's stiff-settings seed check",
+   "detail": "This run drew E0172 and committed it at 14:07. At 14:34, after this run had ended, line L0020's branch renumbered its E0166 to E0172 to settle the earlier clash with L0009 (blocker B0011, done at Chris's request). Both branches now register E0172, and neither has reached main. The shared job mirror already holds both lines' jobs in one folder: four of L0020's jobs and three of this line's sit in the mirror's E0172 folder. This line's judge script reads every job record in evidence/E0172/. After a merge it would also pick up L0020's jobs. This run did nothing wrong here, but the clash will break the ledger at merge, and it will confuse the next collection of the seed-2 baseline job, which still runs under E0172.",
+   "action": "Before the next collection, raise this with Chris (it arose from a renumbering Chris asked for). By default, renumber this line's E0172 with a correction record, as L0020 did, before either branch merges. Add the case to blocker B0010 or B0011."
+  },
+  {
+   "title": "The run edited two ledger lines in place and rewrote its commits so that program check would pass",
+   "detail": "The E0151 and E0172 outcome records were first written with an 'artifacts' field that the schema does not allow, so `program check` failed. The run removed the field from those lines in place (decision D0140). The check compares every committed version of the ledger, so the run then reset its branch and replaced its two unpushed commits with one (decision D0141). The first commit stays on a side branch because the Hatteras jobs ran from it. I compared the records: only the 'artifacts' field changed, and the artifact ids are still in the result text. The run disclosed all of this. Still, CLAUDE.md says the ledger is append-only, never to edit a line, and, when check fails and can't be fixed, to record a blocker and stop. This repair defeated the protection the check exists for. The side branch still holds the invalid version.",
+   "action": "Ask Chris whether a same-run, unpushed schema repair like this is allowed. Until Chris answers, append corrected records and record a blocker, and leave committed history alone. Say in the next summary what should happen to the side branch once its jobs no longer need it."
+  },
+  {
+   "title": "The line state's 'failing runs sit in a lower-energy state' is wrong for seed 2, which failed by having slightly more horizontal energy",
+   "detail": "From the raw quantity files (checksums match the evidence), ride seed 2's horizontal kinetic energy over cycles 5 to 20 in 5-cycle bins is 1.47, 1.62 and 1.68. The unmodified seed 2 gives 1.53, 1.72 and 1.67. There is no lingering low state. Seed 2 failed because its window mean is 1.736 against the baseline's 1.712, which is 4.2 block standard deviations above. That standard deviation, 0.0058, comes from 100-cycle blocks of one baseline run. How far one seed's window can sit from another seed's baseline is estimated by a single control, at 0.3 standard deviations. Under the rule seed 2 fails, but a 1.4% excess at one seed is a weak sign of a method effect. Seed 3 does match the sentence. It sits near 1.3 from cycle 5 to about cycle 35, then recovers. From the evidence's 10-cycle bins, its cycles 40 to 120 average about 1.70, roughly 1.4 standard deviations below the baseline. So seed 3's failure comes from a start-up transient that outlasts the 20-cycle settle, which is exactly what the run's question to Chris is about. The summary headline says the same thing correctly ('+4.2 and -10.7'). Its takeaway, 'leave the layer, for a while, in a state with less horizontal energy', fits seed 3 and version 2, not seed 2.",
+   "action": "In the next line update, say that seed 2 failed high by 1.4% and seed 3 failed on a transient low state that ends by about cycle 40. Judge seed 2 against the seed-2 baseline when it lands. Give Chris the cycles 40 to 120 figure for seed 3 alongside the question about where the comparison should start."
+  },
+  {
+   "title": "Several ledger times are later than the commits that hold them, which makes the registrations look as if they came after their data",
+   "detail": "Commit 1b74491, at 14:07:50, holds the registrations of E0171 and E0172. The jobs were submitted at 14:08, so the experiments really were registered first. But the records are stamped 14:32 and 14:33, after the jobs, and after the outcome records stamped 14:30. Decisions D0137 to D0141 are stamped 14:30 to 14:36 in a commit made at 14:31:26. The E0151 collection file says 'collected_at 14:20' in a 14:07 commit. The summary's 'ended' is 14:40, but the last commit was at 14:32:36, and this review started at 14:34. This is the second run in a row with this problem (the last review found the same for D0126).",
+   "action": "Take every 'at' and run-condition time from `date -u` at the moment of writing. Add a correction note pointing to the commit times of the E0171 and E0172 registrations, so the order can be read from the ledger."
+  },
+  {
+   "title": "Decision D0139 widens Chris's 'both codes stall' rule to three conditions Chris did not list, on doubtful C-code evidence",
+   "detail": "BRIEF.md allows comparing methods only with each other where both baselines stall, and names 'Gamma 5, depths 10 and 15'. D0139 applies that rule to Gamma 3.5, f* 0.3, depth 15, to Gamma 3.5, f* 0.5, depth 15, and to Gamma 5, f* 0.5, depth 5, and stops submitting baselines there. Two problems with the evidence. First, the unmodified engine at the depth-15 and Gamma 5 conditions failed on sphere overlaps. That is an engine failure (the Nov 30 L0009 instruction calls overlap a failure), not a stall from long contacts. Second, the run itself found that the Hatteras C build doesn't reproduce the Mac build from its first records (base.stats differs from its 25th number). The Mac pilot completed 30 cycles at all three conditions, while on Hatteras the same seed aborted at 6.9 cycles at one of them. So 'the 1998 code stalls here' may come from the build, not from the code.",
+   "action": "Put the change to Chris as a question, or record D0139 as proposed. Meanwhile, rebuild the C code so it reproduces the Mac pilot byte for byte over the pilot's first cycle (the same compiler flags, especially floating-point ones) before calling its aborts a stall."
+  },
+  {
+   "title": "The evidence files label the ride runs as 'unmodified: true'",
+   "detail": "In tools/ride_window_judge.py, the label is set by whether the command contains the text '--engine .'. The ride jobs pass '--engine ../engine', which contains that text. The labelled runs are ride: their engine is commit f1c7ff1 on method/ride, and their capture counters are present (28, 89 and 168 captures). So the numbers stand, but anyone reading E0171-results.json or E0172-results.json cold would be misled.",
+   "action": "Fix the test (compare the argument after --engine exactly), regenerate the two files, and say so in the next summary."
+  }
+ ],
+ "checked": [
+  "No instruction existed for this run (it was started when jobs ended), so `answers` is correctly empty.",
+  "Every open challenge from the last review got a response: the continuation from version 2's state is running (E0171), second seeds were run (E0172), E0150's outcome was recorded, the six-versus-seven count was corrected, the D0126 id clash was restated under D0137, and the C fix was confirmed to compile and compared with the Mac pilot.",
+  "The E0171 and E0172 registrations were committed before their jobs were submitted (commit at 14:07:50, jobs at 14:08 to 14:09).",
+  "The SHA-256 of all three fetched quantity files (unmodified seed 2, ride seeds 2 and 3) matches the evidence, and so does the baseline file's.",
+  "Recomputed from raw data: window means of horizontal kinetic energy are 1.7097 (unmodified seed 2), 1.7361 (ride seed 2) and 1.6497 (ride seed 3), and with the baseline's mean and block standard deviation these give -0.34, +4.21 and -10.7 standard deviations, as reported.",
+  "'Nine captures in 200 cycles' for the ride continuation holds: the counter carries over from the checkpoint (168 total against version 2's 159), and the search-limit count stayed at version 2's 7,033.",
+  "The spike in the last bin of every ride time series is a single sample at drive phase zero, where horizontal energy is normally high (mean about 2.2 at that phase); it is outside the judged window and not an artifact.",
+  "Energy audits of all three collected ride jobs are clean: no failures, no energy gains, worst residual below 1e-13.",
+  "The C-code numbers in the summary (nine attempts, the furthest at 579 cycles, every one ending in an abort) match evidence/E0151-collect.json.",
+  "The baseline continuation without a cap (Hatteras 166635) follows BRIEF.md's rule for capped jobs; at 14:34 it was still in a slow episode at cycle 134.",
+  "program check passes. One approval was made in the last day (approved/20261130T043920821399Z, Nov 30 04:39), and Chris should confirm it was theirs. The only warning concerns another experiment's data folder (A0305).",
+  "Machine left clean: 65 GB free (floor 40), sequel-data 1.0 GB (limit 15), sequel-data/tmp empty after this review's own fetch was removed, no local jobs in active.jsonl, and nothing outside the program folders except tool caches."
+ ],
+ "reviews": [
+  {
+   "claim_id": "E0172",
+   "plain_claim": "(Not a ledger claim; stated in the summary and line state.) At Gamma 3.5, f* 0.3, depth 10, ride version 2.2 fails the bulk check at two of three seeds because its start-up captures leave the layer for a while in a state with less horizontal energy.",
+   "verdict": "doubtful",
+   "attacks": [
+    {
+     "check": "Contact-method artifacts read as physics",
+     "what_was_done": "Recomputed the window means and 5-cycle time series of the two ride seeds and the unmodified seed-2 run from the raw quantity files.",
+     "finding": "The pass/fail verdicts reproduce. The mechanism fits seed 3, which sits near 1.3 from cycle 5 to about 35 while the unmodified run is at 1.7 by cycle 10, and it fits version 2. It does not fit seed 2, which has no dip and fails by 1.4% on the high side."
+    },
+    {
+     "check": "Unequilibrated results",
+     "what_was_done": "Averaged seed 3's 10-cycle bins after its transient.",
+     "finding": "Over cycles 40 to 120 seed 3 averages about 1.70, roughly 1.4 standard deviations from the baseline. Its failure comes from a start-up transient longer than the 20-cycle settle, not from a lasting change."
+    },
+    {
+     "check": "other",
+     "what_was_done": "Checked where the pass rule's spread comes from.",
+     "finding": "The 0.0058 standard deviation is the spread of 100-cycle blocks within one baseline run. One unmodified second seed fell inside it. With one control, a 4.2-standard-deviation miss at a different seed can't be separated cleanly from seed-to-seed spread."
+    }
+   ],
+   "what_would_resolve": "Judge both ride seeds against the seed-2 baseline when Hatteras 166635 lands. Report seed 3 over cycles 40 to 120 as well as 20 to 120. Correct the line state so that only seed 3 and version 2 are described as sitting in a low-energy state."
+  }
+ ],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A half-hour run with no instruction, started 26 seconds after it was scheduled. It collected six jobs, recorded outcomes, answered every challenge from the last review, and submitted and partly judged two new experiments, which is a good amount of work for the trigger. Two Hatteras jobs remain: the continuation that will decide the version 2 question, stuck in a slow episode at cycle 219, and the seed-2 baseline, stuck at cycle 134. The machine did not limit the science; the slow episodes are the physics under study.",
+  "discrepancies": [
+   "'ended' is recorded as 14:40, but the last commit was 14:32:36, and this review was already running at 14:34.",
+   "Sleep and wake couldn't be checked: pmset doesn't exist on this Linux machine, as the run disclosed.",
+   "cores_available is given as 36, but this machine has no `uptime` command, and the summary doesn't say how the number was measured."
+  ]
+ }
+}
