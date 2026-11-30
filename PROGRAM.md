@@ -298,6 +298,16 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0013 (phase diagrams), no new instruction: pattern at every step of the three fast passes (ran Nov 30 04:35Z)
+
+- Current state: all three 3D fast passes (friction off, nudge, unmodified
+  engine with friction) kept height snapshots at every step, the nudge and
+  baseline passes included. One Hatteras job labels the pattern at every
+  step of all three (E0167, tools/l0013_phase_survey.py); the pinned diagram
+  `lines/L0013/pinned/phase-diagram.svg` is drawn from it by
+  tools/l0013_phase_diagram.py. Line purpose written (it had none).
+- Next: collect E0167, draw the diagram, judge nudge against baseline
+  labels; then amplitude against Gamma for the three models side by side.
 ### L0016 (baseline fast pass), Chris's instruction of Nov 29: the phase diagram (ran Nov 30 05:44Z)
 
 Started by Chris. Summary: `sessions/2026-11-30-L0016.json`.
