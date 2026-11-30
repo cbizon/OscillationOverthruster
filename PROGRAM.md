@@ -783,6 +783,19 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, service run for the first two finished jobs of the three layers from time zero (ran Nov 30 17:12Z)
+
+Started by the service: two Hatteras jobs ended. Summary: `sessions/2026-11-30-L0009-2.json`.
+
+- Current state: from time zero (E0182), seed 1 stops at t = 5.904 and f* 0.4 at t = 5.332 on the
+  round-off overlap check (T0069), before the old loop instants and without a crash. Seed 1: a sphere
+  pinned between the right wall and a neighbour is rebuilt into a stack and cut at the wall 57 times,
+  and the pair's overlap grows about 1e-15 per cycle until it passes the threshold. f* 0.4: a stack
+  break puts a sphere that was 4e-9 above the plate onto it, pushing it 3e-11 into its neighbour.
+  Seed 2 is still running, repeating one collision of two side-by-side plate riders.
+- Next: collect seed 2 (job 166786) and write E0182's outcome; Chris to say how to treat the three
+  mechanisms.
+
 ### L0009, Chris's instruction of Nov 30 08:53: zero-gap booking and a round-off overlap check (ran Nov 30 16:03Z)
 
 Started by Chris and three finished cluster jobs. Summary: `sessions/2026-11-30-L0009.json`.
