@@ -92,6 +92,22 @@ def judge(st, key):
                 width=width)
 
 
+def present_5x(st, key):
+    """Descriptive, not registered for E0190: a step 'has a pattern' when its
+    amplitude exceeds five times the amplitude at Gamma 1.5.  Returns the
+    last Gamma with a pattern on the way down (before the first step without)
+    and the first Gamma with a pattern on the way up."""
+    i_min = min(range(len(st)), key=lambda i: st[i]["gamma"])
+    floor = st[i_min][key]
+    down_last = None
+    for s in st[:i_min + 1]:
+        if s[key] <= 5 * floor:
+            break
+        down_last = s["gamma"]
+    up_first = next((s["gamma"] for s in st[i_min:] if s[key] > 5 * floor), None)
+    return dict(floor_a15=round(floor, 4), down_last_present=down_last, up_first_present=up_first)
+
+
 def verdict(widths):
     w = [x for x in widths if x is not None]
     if sum(x >= 0.2 - 1e-9 for x in w) >= 2:
@@ -110,7 +126,9 @@ def main():
         seeds[seed] = dict(dir=d, steps=st,
                            registered=judge(st, "A"),
                            moon_like_20=judge(st, "moon20"),
-                           moon_like_10=judge(st, "moon10"))
+                           moon_like_10=judge(st, "moon10"),
+                           descriptive_5x={m: present_5x(st, k) for m, k in
+                                           (("registered", "A"), ("moon_like_20", "moon20"))})
     res = dict(experiment_id="E0190", script="tools/l0021_e0190_loop.py", seeds=seeds,
                verdict={m: dict(widths={s: seeds[s][m]["width"] for s in seeds},
                                 verdict=verdict([seeds[s][m]["width"] for s in seeds]))

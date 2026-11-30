@@ -92,7 +92,7 @@ def main():
          f'rerun in this engine: 60 cycles a step (E0190)</text>',
          f'<text x="20" y="44" font-size="11" fill="{MUTED}">8900 spheres, 200 x 10 diameters, periodic sides, no friction, '
          f'f* 0.3, depth 4.02; Gamma 2.8 down to 1.5 and back up in steps of 0.1. Each point: last 20 cycles of a step. '
-         f'Data: evidence/E0190-results.json.</text>']
+         f'Data: evidence/E0190-results.json (runs of Nov 30, 2026).</text>']
     s += panel(X0S[0], "A", "Registered amplitude (all phases, modes 3 and up)", amax)
     s += panel(X0S[1], "moon20", "Moon-like amplitude (strongest mode, strobe phase)", amax)
     ly = H - 34
