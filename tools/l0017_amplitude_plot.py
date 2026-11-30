@@ -9,7 +9,10 @@ solid line with filled dots, the way down a dashed line with open dots.
 Every loop is read over the same window: the last 100 cycles of each step
 (the whole step for the 100-cycle loop; for the 25-cycle loop, the whole step,
 which is all it has).  Panels for loops that are still running or have no
-data yet say so.
+data yet say so.  The f* 0.27 panel also shows the quench test (E0162):
+separate runs that settle a square pattern at Gamma 2.2 and then drop straight
+to one Gamma and settle again, drawn as diamonds at that Gamma (last 100
+cycles after the drop).
 """
 import json
 import sys
@@ -60,19 +63,31 @@ def new_series(fstar, exp):
     return [("settle-then-step (last 100)", COL["settle"], up, dn)], note
 
 
+def quench_points():
+    """(Gamma, A_last100) after the drop, from the quench test evidence."""
+    d = load("E0162-results.json") or load("E0162-interim.json")
+    if not d:
+        return []
+    return sorted((st["gamma"], st["A_last100"]) for j in d["jobs"]
+                  for st in j["steps"] if st["step"] > 0)
+
+
+QCOL = "#b8860b"
+
 PANELS = [
     dict(title="f* 0.44, no friction, N 60000, box 100 D, depth 5.42 D, seed 1",
          series=f044_series, note=""),
     dict(title="f* 0.38, no friction, same layer, seed 1", fstar=0.38, exp="E0145"),
     dict(title="f* 0.33, no friction, same layer, seed 1", fstar=0.33, exp="E0146"),
-    dict(title="f* 0.27, no friction, same layer, seed 1", fstar=0.27, exp="E0147"),
+    dict(title="f* 0.27, no friction, same layer, seed 1 (quench runs: seeds 11 to 15)",
+         fstar=0.27, exp="E0147", quench=True),
 ]
 
 
 def svg(out):
     W, PH, PW = 760, 300, 640
     x0, gx0, gx1 = 80, 1.55, 2.65
-    ymax = 1.6
+    ymax = 1.9
     H = 70 + len(PANELS) * (PH + 60) + 40
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
          f'font-family="Helvetica,Arial,sans-serif" font-size="12">',
@@ -90,7 +105,8 @@ def svg(out):
             series, note = p["series"](), p["note"]
         else:
             series, note = new_series(p["fstar"], p["exp"])
-        ys = [a for _, _, u, d in series for _, a in u + d]
+        qp = quench_points() if p.get("quench") else []
+        ys = [a for _, _, u, d in series for _, a in u + d] + [a for _, a in qp]
         ym = max(0.7, min(ymax, (max(ys) if ys else 0.7) * 1.1))
 
         def X(g):
@@ -125,8 +141,19 @@ def svg(out):
             ly = top + 34 + j * 15
             s.append(f'<line x1="{x0 + 10}" y1="{ly - 4}" x2="{x0 + 30}" y2="{ly - 4}" stroke="{c}" stroke-width="2"/>')
             s.append(f'<text x="{x0 + 36}" y="{ly}">{lab}</text>')
+        if qp:
+            for g, a in qp:
+                cx, cy = X(g), Y(a)
+                s.append(f'<polygon points="{cx:.1f},{cy - 5:.1f} {cx + 5:.1f},{cy:.1f} {cx:.1f},{cy + 5:.1f} {cx - 5:.1f},{cy:.1f}" '
+                         f'fill="{QCOL}" stroke="#333" stroke-width="0.6"/>')
+            ly = top + 34 + len(series) * 15
+            s.append(f'<polygon points="{x0 + 20},{ly - 9} {x0 + 25},{ly - 4} {x0 + 20},{ly + 1} {x0 + 15},{ly - 4}" fill="{QCOL}"/>')
+            s.append(f'<text x="{x0 + 36}" y="{ly}">quench: square pattern settled at Gamma 2.2, dropped to this Gamma, '
+                     'settled again (last 100 cycles)</text>')
+            note = note and note + " (diamonds: quench runs)"
         if note:
-            s.append(f'<text x="{x0 + PW / 2}" y="{top + PH / 2}" text-anchor="middle" fill="#666">{note}</text>')
+            ny = top + PH - 34 if qp else top + PH / 2
+            s.append(f'<text x="{x0 + PW / 2}" y="{ny}" text-anchor="middle" fill="#666">{note}</text>')
     s.append("</svg>")
     Path(out).write_text("\n".join(s) + "\n")
 
