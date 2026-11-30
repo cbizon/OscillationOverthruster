@@ -63,9 +63,9 @@ def new_series(fstar, exp):
 PANELS = [
     dict(title="f* 0.44, no friction, N 60000, box 100 D, depth 5.42 D, seed 1",
          series=f044_series, note=""),
-    dict(title="f* 0.38, no friction, same layer, seed 1", fstar=0.38, exp="E0144"),
-    dict(title="f* 0.33, no friction, same layer, seed 1", fstar=0.33, exp="E0145"),
-    dict(title="f* 0.27, no friction, same layer, seed 1", fstar=0.27, exp="E0146"),
+    dict(title="f* 0.38, no friction, same layer, seed 1", fstar=0.38, exp="E0145"),
+    dict(title="f* 0.33, no friction, same layer, seed 1", fstar=0.33, exp="E0146"),
+    dict(title="f* 0.27, no friction, same layer, seed 1", fstar=0.27, exp="E0147"),
 ]
 
 

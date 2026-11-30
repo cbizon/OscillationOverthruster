@@ -1,0 +1,126 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0017",
+ "instruction": "lines/L0017/instruction.md",
+ "answers": [
+  {
+   "asked": "Instead run at some lower frequencies.",
+   "status": "partly",
+   "answer": "Started, not finished. Three settle-then-step loops without friction are running on Hatteras, at f* 0.38, 0.33 and 0.27. They use the same layer, seed and stopping rule as the f* 0.44 loop, with Gamma ranges placed around each frequency's onset. Each takes about 2 to 4 days and is capped at 95 CPU-hours. There is no answer on hysteresis at these frequencies yet.",
+   "departures": "One seed per frequency (you said more seeds won't matter). The frequencies are my choice: 0.38, 0.33 and 0.27, spanning stripes to squares (0.30 left out for cost). At f* 0.27 the Gamma steps are 0.1 away from onset and 0.05 near it (1.6, 1.7, 1.8, 1.85 ... 2.0, 2.1, 2.2). A 0.05 grid throughout would have cost about 140 CPU-hours, over the 100 per-run limit. The engine is main's with friction set to zero at run time. The old frictionless branch is gone from the repository. A pilot matched it to round-off, then the two diverge chaotically, as any two runs do."
+  },
+  {
+   "asked": "And determine the pattern that forms.",
+   "status": "partly",
+   "answer": "From the existing 25-cycles-a-step fast pass without friction: squares at f* 0.27 and 0.30, squares and stripes competing at 0.33, stripes at 0.38 and 0.44. The square lattice is about 3 wavelengths across the box (33 D) and sits turned 45 degrees in it. The settled loops store height snapshots, so the settled pattern at each frequency will be read when they finish. The pinned figure 'Pattern by frequency' shows the maps.",
+   "departures": "The answer so far comes from unsettled 25-cycle steps of the earlier fast pass, not from the new loops. My registered automatic shape label was stricter than the pictures. On the way up it called most steps 'mixed', so that prediction is recorded as falsified. The pattern statement above is from looking at the maps, and the label counts are in the evidence."
+  },
+  {
+   "asked": "Assuming that we don't find any hysteresis at the lower frequencies and assuming that the patterns are square like (they many not make full squares due to the small box and 0 friction), then open a new line.  The hypothesis is that hysteresis depends on friction.",
+   "status": "not_answered",
+   "answer": "Not opened yet. The patterns are square-like at f* 0.27 and 0.30, but whether there is hysteresis there is what the running loops will show. In the unsettled fast pass, the way down at f* 0.27 stayed square down to Gamma 1.75 while the way up formed squares only at about 1.9. I will open the line, as proposed, when the loops come back with no hysteresis. On the difficulty you named: Moon, Swift and Swinney (Phys. Rev. E 69, 031301, 2004) report that frictionless simulations give only stripes, with onset about 30% lower than with friction. This engine without friction makes clear squares at low frequency, so here the conflict is about the squares themselves, before any question of hysteresis.",
+   "departures": "Read as conditional: open the line only after the lower-frequency loops show no hysteresis."
+  }
+ ],
+ "headline": "Chris asked for slow loops at lower frequencies and the pattern that forms. Three settle-then-step loops without friction (f* 0.38, 0.33, 0.27) are now running on Hatteras, results in 2 to 4 days. From the earlier fast pass, the frictionless layer forms squares at f* 0.27 to 0.30 and stripes at 0.38 to 0.44, unlike the stripes-only result of Moon et al. (2004). Whether these frequencies show hysteresis is not known yet, so the friction line is not opened. Budget: the week is at 7%; the three loops are capped at 95 CPU-hours each (at most 9% of the week).",
+ "experiments": [
+  {
+   "experiment_id": "E0144",
+   "question": "What pattern forms near onset without friction at frequencies below f* 0.44?",
+   "what_was_done": "The stored height maps of the earlier fast pass (twenty-five cycles a step, one seed, the paper's layer) were fetched for every step from Gamma 1.7 to 2.6 on both branches at five frequencies: 190 steps. A new tool takes the two-dimensional spectrum of each map and labels its shape as squares, stripes, hexagons or mixed. It was checked first on made-up squares, stripes and hexagons. The maps were also put side by side to look at.",
+   "result": "By eye: square lattices at f* 0.27 and most patterned steps at 0.30, squares and stripes competing at 0.33, stripes at 0.38 and 0.44. The wavelength grows from 20 to 33 diameters as the frequency falls. The automatic label was stricter. On the way down it agreed (squares in 7 of 11 patterned steps at 0.27, stripes in 7 of 7 at 0.38 and 0.44). On the way up it called most steps mixed (squares in 4 of 9 at 0.27, stripes in 0 of 7 at 0.44, where a labyrinth of stripe pieces was still forming). So the registered prediction is falsified on the way up. Before registering, I had looked at twelve of the maps to build the tool, and the registration says so.",
+   "takeaway": "Without friction, this engine makes squares at low frequency and stripes at higher frequency, with the change between f* 0.30 and 0.38, as in experiments. That differs from Moon et al. (2004), who found only stripes without friction. One seed and unsettled steps; the settled loops will repeat this."
+  },
+  {
+   "experiment_id": "E0145",
+   "question": "Is there hysteresis at onset at f* 0.38 when each step is allowed to settle, and what pattern forms?",
+   "what_was_done": "Submitted to Hatteras (job 166323): Gamma 1.7 to 2.3 and back in steps of 0.05, same stopping rule as at f* 0.44, height snapshots stored.",
+   "result": "Running on Hatteras since Nov 30 01:45Z; no steps collected yet.",
+   "takeaway": "Nothing can be read until the loop's steps are collected, in 2 to 4 days."
+  },
+  {
+   "experiment_id": "E0146",
+   "question": "The same at f* 0.33, where squares and stripes compete.",
+   "what_was_done": "Submitted to Hatteras (job 166324): Gamma 1.6 to 2.2 and back in steps of 0.05.",
+   "result": "Running on Hatteras since Nov 30 01:45Z; no steps collected yet.",
+   "takeaway": "Nothing can be read until the loop's steps are collected, in 2 to 4 days."
+  },
+  {
+   "experiment_id": "E0147",
+   "question": "The same at f* 0.27, where the pattern is squares.",
+   "what_was_done": "Submitted to Hatteras (job 166325): Gamma 1.6 to 2.2 and back, steps of 0.1 away from onset and 0.05 from 1.8 to 2.0, to keep it under 95 CPU-hours. A three-cycle pilot here showed a cycle at Gamma 1.6 costs almost three times one at f* 0.44.",
+   "result": "Running on Hatteras since Nov 30 01:45Z; no steps collected yet.",
+   "takeaway": "Nothing can be read until the loop's steps are collected, in 2 to 4 days."
+  },
+  {
+   "experiment_id": "E0069",
+   "question": "The checker's point of Nov 24: did the line compare the settled loop and the 400-cycles-a-step loop over different windows?",
+   "what_was_done": "The 400-cycles-a-step loop at f* 0.44 was re-read over the last 100 cycles of each step, the same window as the settled loop, from its stored spectra (tools/l0017_last100.py, evidence/E0069-last100.json). Its whole-step values reproduce the earlier evidence exactly.",
+   "result": "Over the same window, the gap is 0.039 D at Gamma 2.2 and 0.069 at 2.25 at 400 cycles a step, against 0.021 and 0.048 settled. Both differences are within the amplitude's wandering. The line's state now compares like with like, and the pinned amplitude plot draws every loop over the last 100 cycles. A slip found on the way: the earlier outcome said the largest whole-step gap at 400 cycles was 0.103 at Gamma 2.2; it is 0.103 at 2.25 (0.101 at 2.2).",
+   "takeaway": "The checker was right. Settling changed the gap at f* 0.44 only by about the wandering, so 'the ramp being too fast' was too strong. 'No hysteresis beyond the wandering, at both rates' is what the data support. Housekeeping: two decision records written this run (D0115, D0116) first had their alternatives as text instead of a list. They were corrected seconds later by amending that one unpushed commit, before anything used them. The frozen tests passed (74, evidence/E0145-frozen-tests.txt), with pytest's temporary files kept inside sequel-data. The web tool kept a copy of the Moon et al. PDF in Claude's own tool folder, outside the program folders; I did not write it there."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The friction line needs an engine with friction that survives near onset at low frequency. The unmodified engine with friction stalls in long contacts. When the line opens, should its loops use the nudge, or wait for one of the newer contact methods?",
+   "why_it_matters": "It decides whether the friction line can start as soon as these loops finish, and which contact method its result depends on.",
+   "default_if_unanswered": "Propose the line with the nudge engine (the only one with completed 3D loops) and say that a second method is needed before any claim."
+  },
+  {
+   "question": "Moon et al. (2004) found only stripes without friction, but this engine makes clear squares at f* 0.27 without friction. Do you want this difference examined (for example their layer depth and frequencies, or a check with the C code) before the friction line is built on it?",
+   "why_it_matters": "If frictionless squares here are an artifact of this model's other settings, the friction hypothesis would be tested against the wrong baseline.",
+   "default_if_unanswered": "Nothing extra. I note it in the friction line's purpose and keep going."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "When the loops return: read the gap over the last 100 cycles and the settled pattern shape at each Gamma, and open the friction line if there is no hysteresis at the square-pattern frequencies.",
+   "rationale": "This is Chris's plan and the loops are built for it."
+  },
+  {
+   "direction": "Compare frictionless squares here with Moon et al.'s setup: their depth, frequency range and restitution, against the paper's layer used here.",
+   "rationale": "It resolves the difficulty Chris named before effort goes into the friction line."
+  },
+  {
+   "direction": "Re-read the fast pass's f* 0.27 gap (way down patterned at 1.75, way up only at 1.9) over a settle-then-step loop with a second seed, if the first loop shows a gap.",
+   "rationale": "At f* 0.44 most of the fast-pass gap closed on settling; f* 0.27 would need the same check before anything is called hysteresis."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 652.6,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0009"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T01:27:00Z",
+  "actual_start": "2026-11-30T01:27:45Z",
+  "ended": "2026-11-30T02:20:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.15,
+  "cores_available": 33.2,
+  "disk_free_gb": {
+   "start": 72,
+   "end": 72
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0145",
+    "reason": "Running on Hatteras (job 166323), 2 to 4 days; a later run collects it (timer set for Nov 30 07:59Z)."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "Running on Hatteras (job 166324), 2 to 4 days; a later run collects it (timer set for Nov 30 07:59Z)."
+   },
+   {
+    "experiment_id": "E0147",
+    "reason": "Running on Hatteras (job 166325), 2 to 4 days; a later run collects it (timer set for Nov 30 07:59Z)."
+   }
+  ],
+  "limits_hit": "The per-run limit of 100 CPU-hours made the f* 0.27 loop use a coarser Gamma grid away from onset and left f* 0.30 out. The machine itself did not limit anything. Sleep could not be checked: pmset does not exist on this Linux machine, and the clock showed no gap. Two background helpers (a fetch loop and a wait loop) were stopped by the tool's 10-minute limit and rerun, and the first pilot attempts failed on leftover output folders and were rerun; these cost minutes, not science."
+ }
+}

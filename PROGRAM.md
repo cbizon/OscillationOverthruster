@@ -298,6 +298,28 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0017 (slow loops), Chris's instruction of Nov 29: lower frequencies and the pattern that forms (ran Nov 30 01:27Z)
+
+Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
+
+- Current state: three settle-then-step loops without friction are running on Hatteras, at
+  f* 0.38, 0.33 and 0.27 (E0145, E0146, E0147; 60 to 95 CPU-hours each, 2 to 4 days). They
+  store height snapshots so the pattern can be read. They run the engine on main with friction
+  set to zero at run time, because the old frictionless branch is gone from the repository
+  (D0115). A pilot matched the old branch to round-off.
+- Pattern, from the existing 25-cycle fast pass (E0144): without friction the layer forms
+  squares at f* 0.27 and 0.30, squares and stripes competing at 0.33, and stripes at 0.38 and
+  0.44. The wavelength grows from 20 D to 33 D as f* falls. This differs from Moon, Swift and
+  Swinney (2004), who found only stripes without friction. The registered labels were
+  stricter than the pictures and the prediction was falsified on the way up. Pinned:
+  `lines/L0017/pinned/pattern-by-frequency.svg`.
+- f* 0.44 re-read over the last 100 cycles of each step (the checker's point): the gap at
+  Gamma 2.2 is 0.039 D at 400 cycles a step against 0.021 settled, and at 2.25 it is 0.069
+  against 0.048. Both differences are within the wandering. Pinned:
+  `lines/L0017/pinned/amplitude-vs-gamma.svg`.
+- Next: collect the loops. The friction line Chris described opens once they show no
+  hysteresis at the square-pattern frequencies.
+
 ### L0015 (nudge fast pass): budget-guard timer moot; checker's Nov 26 wording points fixed (ran Nov 26 09:01Z)
 
 Started by the service for the D0072 budget-guard timers (cancel any E0089
