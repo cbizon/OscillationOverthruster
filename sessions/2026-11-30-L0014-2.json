@@ -1,0 +1,100 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0014",
+ "instruction": "lines/L0014/instruction.md",
+ "answers": [
+  {
+   "asked": "I need to see the temporal (f/2, f/4) pattern on the diagram.",
+   "status": "answered",
+   "answer": "Done: the pinned phase diagram (lines/L0014/pinned/phase-diagram.svg) now has three panels for every one of the 2130 steps: what the layer does (pattern shape, kink, or flat), how often the pattern repeats (f, f/2, f/4, or unsteady with the way it leans), and how often the box-scale structure repeats. What it shows: below Gamma about 4.5 the patterns repeat every two cycles (f/2) wherever they are clear: 89 to 100% of patterned steps below Gamma 3 at f* 0.30 to 0.44, but only 43% at f* 0.27, where the rest are unsteady. Above Gamma 4.3 to 5.15, patterns at f* 0.57 to 0.84 repeat every four cycles (f/4), and briefly at 0.50. At f* 0.27 to 0.44 above Gamma about 4.5, patterns are unsteady (no period holds half the variation).",
+   "departures": "The period is measured at one quarter-cycle moment (where the pattern is strongest) over the last 8 of each step's 25 cycles (D0154), so a pattern still changing at the end of a step reads as unsteady. Unsteady steps are drawn in a light tint of the period they lean to, a display choice made after seeing the data (D0156); the counts above use the strict label."
+  },
+  {
+   "asked": "I also want to see some representative images.",
+   "status": "answered",
+   "answer": "Done: a new pinned figure, lines/L0014/pinned/representative-images.png, shows eight height maps, each over four consecutive drive cycles so the period can be seen: squares and stripes repeating every two cycles near onset, an unclear 'mixed' step at f* 0.27, a kink in a flat layer, a flat layer with no kink that lands every other cycle, a kink with a pattern on top (the f* 0.74 case), a pattern repeating every four cycles, and an unsteady step at high Gamma and low frequency. Each row gives the conditions, the labels and the correlation of the pattern with cycle n.",
+   "departures": "The examples are picked by fixed rules written into tools/l0014_images.py (for each kind, the step that scores highest on a stated measure), not by eye. I added this as a third pinned item of the line."
+  },
+  {
+   "asked": "It sounds like some things are actually  kinks and I'm confused by regions where it's unclear.",
+   "status": "answered",
+   "answer": "Yes, kinks are real, and they now have their own label. At f* 0.50 and above, above Gamma about 4, 193 of the 197 steps where the whole-box wavelength was strongest are kinks: two flat halves of the layer that land on alternate cycles, joined by a sharp step. The 'stripes' at f* 0.74 were such a kink, with a pattern repeating every four cycles on top of it from Gamma about 4.85. The unclear regions are three different things. (1) At f* 0.27 to 0.33 above Gamma about 4, the large-scale structure does not repeat at all (239 of 245 such steps are unsteady): not kinks. (2) Near onset at f* 0.27 and 0.30, many steps are patterns with a long wavelength (33 to 50 sphere diameters), now labelled 'long-wave'. (3) Most 'mixed' steps are patterns with a clear period but no clean shape.",
+   "departures": "The kink label needs the box-scale structure to carry at least half the height variation, to repeat every two cycles, and to have the whole-box wavelength strongest. The last condition was added after seeing that the low-frequency 'kinks' were long-wave patterns (D0155, D0157)."
+  },
+  {
+   "asked": "I also really don't understand why we don't have a subharmonic flat happening.   It's possible that without friction, the dissipation is not enough to damp patterns.",
+   "status": "partly",
+   "answer": "A subharmonic flat layer does happen without friction, but only at f* 0.50 to 0.84, in a narrow window from Gamma about 3.8 to 5.15. It is uniform at f* 0.65 and 0.84 (whole layer landing every other cycle, no pattern; 14 steps up and 23 down at f* 0.84) and split by a kink at f* 0.74. The earlier labels hid it: they looked at one moment of the cycle and did not measure the whole layer's motion. At f* 0.27 to 0.44 there is no flat window, because the pattern that formed below Gamma 4 is still there when the whole layer starts landing every other cycle (Gamma 3.95 to 4.6). On dissipation: where the runs with and without friction overlap (up to Gamma 4.05 to 4.4), the data go against it. With friction the patterns are stronger, not weaker: 1.4 to 3.2 times the variation at f* 0.30 to 0.44, and at f* 0.50 to 0.84 a weak pattern repeating every two cycles forms from Gamma 2.75 to 3.1, where the layer without friction stays flat. Whether friction would give a flat layer above Gamma 4.4 cannot be tested yet: no run with friction gets there.",
+   "departures": "To test the friction idea I ran the same labels on the stored baseline fast pass with friction (L0016's data). That is an analysis of stored data, not a new simulation. That pass reaches only Gamma 4.05 to 4.4 on the way up, and it reached its way up after first going down from Gamma 3.0, while the run without friction started at 1.7."
+  }
+ ],
+ "headline": "Chris asked to see f/2 and f/4 on the phase diagram, representative images, what the kinks and unclear regions are, and why there is no subharmonic flat layer. Every stored step now has a period label and a kink label, drawn in a three-panel phase diagram and a new figure of eight height maps. Without friction the patterns repeat every two cycles below Gamma about 4.5 and every four cycles above 4.3 to 5.15 at the higher frequencies. A subharmonic flat layer does exist at f* 0.50 to 0.84 between Gamma about 3.8 and 5.15, and the f* 0.74 'stripes' were a kink in it. Up to Gamma 4.4, the most the runs with friction reach, friction makes patterns stronger, not weaker.",
+ "experiments": [
+  {
+   "experiment_id": "E0186",
+   "question": "How often does the pattern repeat (every one, two or four drive cycles) at each step of the friction-off fast pass, where are there kinks, and is there a flat layer landing every other cycle?",
+   "what_was_done": "All 2130 stored steps were fetched one loop at a time and checked against their recorded checksums. For each step, the height map was split into the pattern (wavelengths a third of the box and shorter) and box-scale structure (longer). Over the last 8 cycles, each part was split into what repeats every cycle, every two cycles and every four cycles. The whole layer's centre-of-mass motion was split the same way. The shape label was recomputed on the pattern part only. Four predictions were registered and committed before the run.",
+   "result": "Below Gamma 3, the pattern repeats every two cycles at 89 to 100% of patterned steps at f* 0.30 to 0.44, but only 43% at f* 0.27 (prediction failed there). Patterns repeating every four cycles appear from Gamma 4.3 to 5.15 at f* 0.57 to 0.84 (59 steps each above Gamma 5.5 at 0.65 to 0.84). Of the steps the old labels called patterned with a whole-box wavelength above Gamma 4, 193 of 197 at f* 0.50 and up are kinks, while 239 of 245 at f* 0.27 to 0.33 are large-scale structure that does not repeat. Overall only 248 of 591 are kinks, so that prediction failed as worded. The whole layer lands every other cycle at 1010 of 2130 steps, from Gamma 3.8 to 4.6 upward at every frequency except f* 0.74, where a kink splits the layer and the two halves' motions cancel. A uniform flat layer landing every other cycle is found at f* 0.50 to 0.84 between Gamma 3.8 and 5.15.",
+   "takeaway": "The temporal structure Chris asked for is now on the diagram. The fast pass without friction shows the classic sequence at high frequency: flat, then a flat layer landing every other cycle (with or without kinks), then patterns repeating every four cycles. At low frequency it goes from patterns repeating every two cycles to unsteady ones, with no flat stage between. One seed, 25 cycles a step: a description of this run, not a physical result.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0187",
+   "question": "Does friction damp patterns, as Chris suggested, where the runs with and without friction can be compared?",
+   "what_was_done": "The same labels were computed on all 481 stored steps of the baseline fast pass with friction (same box, depth, frequencies and 25-cycle steps). Each step was matched with the step without friction at the same frequency, Gamma and direction. Three predictions, assuming friction damps patterns, were registered and committed before the run.",
+   "result": "On the way up from Gamma 3.5 at f* 0.30 to 0.44, the pattern is weaker with friction at only 4 of 59 matched steps; its height variation is 1.4 to 3.2 times that without friction. With friction, the whole layer starts landing every other cycle earlier, at Gamma 3.7 to 4.25 against 4.0 to 4.55. At f* 0.50 to 0.84, friction gives a weak pattern repeating every two cycles from Gamma 2.75 to 3.1, and the layer stays patterned when it starts landing every other cycle (none of 36 such steps is flat). Without friction the layer is flat there. The runs with friction stop at Gamma 4.05 to 4.4.",
+   "takeaway": "Within the range both runs reach, missing friction does not leave patterns undamped. If anything, friction makes patterns form more readily. It does not explain the missing flat stage at low frequency, and above Gamma 4.4 there is nothing with friction to compare. One seed, and the two runs reached each Gamma by different routes.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The phase diagram now shows, in three panels, the pattern or kink, how often the pattern repeats, and how often the box-scale structure repeats; the images show eight examples over four cycles. Is this what you wanted to see, or would one combined panel (shape as the mark, period as its colour) read better?",
+   "why_it_matters": "The diagram is this line's main output, and three panels side by side are wide.",
+   "default_if_unanswered": "Keep the three panels."
+  },
+  {
+   "question": "Should this line now close? Its loops are done and its figures show what the stored data can say. The open physics (does friction give a flat layer above Gamma 4.4? is the flat window without friction there after a slower ramp?) needs new runs that belong to other lines.",
+   "why_it_matters": "Closing a line you opened is your call; nothing more is planned here.",
+   "default_if_unanswered": "Leave it active with nothing running; redraw only if asked."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Run a short hold, or a slower ramp, without friction at f* 0.65 and 0.84 from Gamma 3.6 to 5.4, to see whether the subharmonic flat window (Gamma about 3.8 to 5.15) and its kinks survive when each step settles.",
+   "rationale": "This is the state Chris asked about, and in 25-cycle steps it could be partly lag. A slow loop at two frequencies is cheap compared with the full pass. It belongs with the slow loops (L0017)."
+  },
+  {
+   "direction": "To test friction's part above Gamma 4.4, the runs with friction must get past where they stop (4.05 to 4.6). Once a contact method survives there, run the same period labels on it at f* 0.30 to 0.84.",
+   "rationale": "Up to 4.4, friction makes patterns stronger. Whether it gives a flat layer between the f/2 and f/4 patterns is only answerable above that. That is the contact-method lines' work, and L0022 (proposed) for friction."
+  },
+  {
+   "direction": "Use the period labels (tools/l0014_period.py) for the other fast passes' phase diagrams (L0013, L0016).",
+   "rationale": "It runs in about 1 minute a loop on stored data, and the shape-only label calls kinks stripes there too."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 710.2,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T17:42:00Z",
+  "actual_start": "2026-11-30T17:42:06Z",
+  "ended": "2026-11-30T18:12:00Z",
+  "interruptions": [],
+  "cpu_hours": 1.9,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 61,
+   "end": 61
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. CPU time is an upper bound from wall time (8 processes: about 6.5 minutes for the friction-off labels, about 7.5 minutes over two passes for the friction baseline), since ps is not available here. The first pass over the friction baseline lost the chunks holding steps that had stopped early, so the tool was fixed to mark those steps and the pass was run again in full. Sleep could not be checked: pmset does not exist on this machine (Linux)."
+ }
+}
