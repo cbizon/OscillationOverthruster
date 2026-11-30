@@ -19,6 +19,6 @@ fi
 for seed in $SEEDS; do
   for c in "${conds[@]}"; do
     $P submit --host hatteras --experiment "$E" --time "$TIME" --mem 4G --cpus 1 --tree "$TREE" -- \
-      bash -c "B=\$PWD/referee/bulk.py; cd ../grapenuts && uv run python scripts/sequel_long_contact.py --bulk \$B $c --seed $seed --mode tc --stiffness $K --steps-per-contact $S --cycles 120 --checkpoint-every 5 --max-cpu-hours $MAXH --outdir \"\$ROBOROBO_OUT/run\"" 2>&1 | tail -1
+      bash -c "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1; B=\$PWD/referee/bulk.py; cd ../grapenuts && uv run python scripts/sequel_long_contact.py --bulk \$B $c --seed $seed --mode tc --stiffness $K --steps-per-contact $S --cycles 120 --checkpoint-every 5 --max-cpu-hours $MAXH --outdir \"\$ROBOROBO_OUT/run\"" 2>&1 | tail -1
   done
 done

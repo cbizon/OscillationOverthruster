@@ -298,6 +298,28 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0020 (grapenuts), Chris's instruction of Nov 29: tune stiffness and kick step until every check passes (ran Nov 30 03:11Z)
+
+Started by Chris (service start). Summary: `sessions/2026-11-29-L0020.json`.
+
+- One isolated spring collision always gains a little energy against the
+  books once the springs' dissipation is counted: about 2e-3 of throughput at
+  grapenuts' default 20 kicks per contact time, falling roughly as the square
+  of the step, and the same at every stiffness for head-on collisions
+  (E0156). At 1280 kicks it is still 3e-7 to 7e-6, so meeting the referee's
+  1e-8 per collision would need about 10,000 kicks.
+- In 2D depth-5 layers the error falls with both settings, since stiffer
+  springs also make fewer touches into springs (E0157, E0159). Gamma 3.5,
+  f\* 0.5 meets 1e-8 in every cycle at stiffness 1e10 with 1280 kicks.
+  Gamma 5, f\* 0.3 does not: its worst cycle there is -1e-7. First deep-layer
+  results (depth 15, 80 kicks) are about 100 times worse and cost 31 to 78
+  CPU-seconds per cycle (E0158, running).
+- On Hatteras: the deep scaling runs (E0158), the full grid at stiffness 1e10
+  with 320 kicks, seed 1 (E0160), and two backed-off settings, stiffness 1e9
+  and 1e8 at 80 kicks, seed 1 (E0161). Next run: collect them, decide the
+  energy check (1e-8 or the fallback Chris gave), judge bulk with
+  `tools/tune_judge.py`, add seeds 2 and 3 where seed 1 passes.
+
 ### L0018 (wider box), Chris's answer of Nov 29: resume the cancelled friction-off loops (ran Nov 30 02:17Z)
 
 Started by Chris. Summary: `sessions/2026-11-29-L0018.json`.
@@ -2029,3 +2051,10 @@ These are findings, not edits; the referee is his.
   by `method/held-contact`; kept, not deleted.
 
 Earlier items (before Nov 18) are in the git history of this file.
+- **Grapenuts (L0020), from the Nov 30 03:11Z run:** collect the deep
+  scaling runs (E0158), the last shallow runs (E0159), and the grid runs at
+  stiffness 1e10 with 320 kicks (E0160) and at stiffness 1e9 and 1e8 with 80
+  kicks (E0161). Decide the energy check (1e-8 looks out of reach, so
+  probably Chris's fallback), judge bulk physics with `tools/tune_judge.py`,
+  add seeds 2 and 3 where seed 1 passes, and back off toward the cheapest
+  passing setting (`lines/L0020/progress.md`).
