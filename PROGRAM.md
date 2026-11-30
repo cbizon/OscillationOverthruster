@@ -298,6 +298,33 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0020 (grapenuts), tuning: the depth-10 failure is a two-state condition (ran Nov 30 15:01Z)
+
+Started by the service (jobs ended, timers). Summary: `sessions/2026-11-30-L0020.json`.
+
+- 93 grapenuts runs collected over five settings of spring stiffness and
+  kicks per contact time; every one completed 120 cycles with no slowdown,
+  the Gamma 5 deep layers and the 3D 2400-sphere case included.
+- Bulk physics: every setting passes, in every seed, at the three
+  conditions whose baseline is a single state. At Gamma 3.5, f\* 0.3,
+  depth 10 the layer has two lasting states. The seed, not the setting,
+  decides which one a run reaches: two of eleven runs settle near the
+  baseline's 1.71 horizontal kinetic energy and nine in the calm state
+  (T0066) near 1.27, where sequel's own engine also stays (L0019). The
+  stiff settings' failure there was a seed effect (E0173 falsified). Such
+  failures are reported, not counted against a setting (D0142), until ten
+  more fresh starts of each code show whether grapenuts reaches the calm
+  state more often than sequel's engine (E0175).
+- Stiffness 1e8 with 80 kicks passes with three seeds (apart from the
+  two-state condition). The cheapest candidate is 1e8 with 20 kicks (one
+  seed): 5.0 CPU-hours per grid seed, against 14.5 at 80 kicks and over 21
+  at 1e10 with 320 kicks. Per cycle, it costs 1.1 to 4.9 times sequel's engine
+  where the engine runs.
+- Running on Hatteras: seeds 2 and 3 at 20 kicks (E0168); a back-off to 10
+  and 5 kicks and to stiffness 3e7 (E0174); the two-state count (E0175);
+  60,000-sphere 3D cost pilots for grapenuts (E0176) and sequel's engine
+  (E0177). Tables: `lines/L0020/pinned/tuning-tables.md`.
+
 ### L0020 (grapenuts), tuning continued: first grid verdicts (ran Nov 30 04:34Z)
 
 Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`.
@@ -2331,4 +2358,11 @@ Earlier items (before Nov 18) are in the git history of this file.
   (E0161) and the back-off to 40 and 20 kicks (E0168); rejudge and rebuild
   `lines/L0020/pinned/tuning-tables.md`; then the 3D 60,000-sphere
   conditions Chris asked for after the survival case
+  (`lines/L0020/progress.md`).
+- **Grapenuts (L0020), from the Nov 30 15:01Z run:** collect seeds 2 and 3
+  at stiffness 1e8 with 20 kicks (E0168), the back-off to 10 and 5 kicks and
+  to stiffness 3e7 (E0174), the two-state count at Gamma 3.5, f\* 0.3, depth
+  10 (E0175) and the 60,000-sphere 3D cost pilots (E0176, E0177); rejudge,
+  rebuild `lines/L0020/pinned/tuning-tables.md`, then seeds 2 and 3 of the
+  lowest passing setting and the full 60,000-sphere runs
   (`lines/L0020/progress.md`).
