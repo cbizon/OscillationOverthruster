@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-30",
+  "line_id": "L0018",
+  "instruction": "none: started by the service for job",
+  "answers": [],
+  "headline": "The service started this run because the first of the seven resumed friction-off loops in the wider box (f* 0.57) ended. It finished all 213 steps with no stop, as the same loop did at the paper's width, with friction zero in every resumed step and no step near its CPU cap; the other six are still running with no stop so far.",
+  "experiments": [
+    {
+      "experiment_id": "E0149",
+      "question": "Do the seven friction-off loops at twice the paper's box width, cancelled part-way, complete their remaining steps as the other three did and as all ten did in the paper's box?",
+      "what_was_done": "Collected the first loop to end (f* 0.57) from the cluster's copy of its step summaries with a new collector script, and checked it four ways: friction zero in every resumed step, the cost of the first resumed step against the step before the cancel, the CPU total, and each step's CPU use against its 4 CPU-hour cap. Looked at how far the six still-running loops have got.",
+      "result": "The f* 0.57 loop is complete: all 213 steps finished their 25 cycles, with no stop, no energy-audit failure and no slow stretch. Its last thirteen steps (Gamma 2.3 down to 1.7) ran with friction zero; the costliest took 0.95 CPU-hours against the 4-hour cap, and the whole loop took 110.1 CPU-hours (101.1 before the cancel, 9.0 after). A step costs about 10 times the same step at the paper's width going up and 8 times going down; the resumed low-Gamma steps cost about 12 times. The six other loops have finished 11 to 23 more steps each, all completed, the costliest 0.89 CPU-hours (evidence/E0149-results.json).",
+      "takeaway": "Four of the ten friction-off loops at width 200 are now complete and all four behave like width 100: no step stopped anywhere in Gamma 1.7 to 7.0 and back. The resume with the main engine works. The full answer waits for the remaining six, the last in about six days."
+    }
+  ],
+  "claims_changed": [],
+  "questions": [],
+  "proposed_directions": [
+    {
+      "direction": "When all ten friction-off loops are collected, measure where the pattern appears at both widths for all three width-200 passes (the experiments' registered test) as one Hatteras job next to the data.",
+      "rationale": "All three passes are registered on pattern onset, not on how far a loop reaches; with the friction-off loops complete, that test can be applied to every model at once."
+    },
+    {
+      "direction": "Have program next-id hand out decision ids that cannot collide between lines running at the same time.",
+      "rationale": "The id D0118 was given to two different decisions on Nov 30 (this line's engine substitution at 02:20Z and another line's riding-pair rule at 02:40Z); references to it are ambiguous until one is renumbered. Recorded in D0136 for this line."
+    }
+  ],
+  "budget": {
+    "cpu_hours_week": {
+      "spent": 656.991,
+      "limit": 10000
+    },
+    "cpu_hours_per_run": {
+      "spent": 0.0,
+      "limit": 100
+    }
+  },
+  "open_blockers": [
+    "B0010"
+  ],
+  "run_conditions": {
+    "scheduled_start": "2026-11-30T11:27:38Z",
+    "actual_start": "2026-11-30T11:27:38Z",
+    "ended": "2026-11-30T11:32:21Z",
+    "interruptions": [],
+    "cpu_hours": 0.0,
+    "cores_available": 36.9,
+    "disk_free_gb": {
+      "start": 70,
+      "end": 70
+    },
+    "unfinished_runs": [
+      {
+        "experiment_id": "E0149",
+        "reason": "Six resumed friction-off loops still running on Hatteras (jobs 166344, 166345, 166349, 166354, 166357, 166359), started by the Nov 29 run; f* 0.50 should end in about 9 hours, f* 0.27 in about six days. A job ending starts this line again."
+      }
+    ],
+    "limits_hit": "none. This run started no jobs and used no local CPU; the job it collected (166343, started by the previous run) used 8.96 CPU-hours on Hatteras, and that loop now totals 110.1 CPU-hours, past the 100 CPU-hour per-run limit as Chris allowed. Weekly CPU 657 of 10000 (7%). Host is Linux: pmset is unavailable, so sleep was not measured; cores_available is 40 minus the load average from /proc/loadavg."
+  }
+}

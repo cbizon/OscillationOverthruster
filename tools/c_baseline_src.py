@@ -25,9 +25,11 @@ import json
 import re
 import shutil
 import stat
+import subprocess
 import sys
 from pathlib import Path
 
+HUGE_FLAG = "-DHUGE=0x1.fffffep+127f"
 HERE = Path(__file__).resolve().parent.parent
 
 
@@ -64,11 +66,30 @@ def main():
             raise ValueError("stored main.h has no commented DENSIFY line")
         header.write_text(text)
         hashes = dict(pilot["source_hashes"])
+        hashes["huge_compile_flag"] = HUGE_FLAG
         hashes["stored_src_tree"] = cb.tree_sha256(destination)
         hashes["stored_src_from"] = str(src)
         return hashes
 
     cb.materialize_source = materialize_source
+
+    # The 1998 code uses the old SVID constant HUGE as "no event".  The pilot
+    # was built with Apple clang, whose math.h defines HUGE as MAXFLOAT (the
+    # largest float, 0x1.fffffep+127f); glibc's math.h does not define it in
+    # C++ mode, so g++ on Hatteras fails.  Build with HUGE set to the pilot's
+    # value on the command line (D0126); the source stays as stored.
+    def compile_source(source: Path):
+        executable = source / "grains"
+        built = subprocess.run(["g++", "-w", "-O2", "-std=gnu++17", HUGE_FLAG,
+                                *cb.SOURCE_FILES, "-lm", "-o", str(executable)],
+                               cwd=source, text=True, capture_output=True)
+        if built.returncode != 0:
+            raise RuntimeError(f"C compile failed:\n{built.stdout}{built.stderr}")
+        compiler = subprocess.run(["g++", "--version"], check=True,
+                                  capture_output=True, text=True).stdout.splitlines()[0]
+        return executable, compiler
+
+    cb.compile_source = compile_source
     cb.main(argv)
 
     outdir = Path(argv[argv.index("--outdir") + 1]).expanduser().resolve()

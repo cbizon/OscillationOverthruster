@@ -1,0 +1,54 @@
+{
+  "host": "hatteras",
+  "job_id": "166501",
+  "experiment_id": "E0165",
+  "line_id": "L0009",
+  "commit": "8308da07b5f6e23ef0343cddadf4162b6bdf9679",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0009",
+      "commit": "8308da07b5f6e23ef0343cddadf4162b6bdf9679",
+      "branch": "line/L0009"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0009",
+      "commit": "e0a53ac03f40c0a945960dc7a5a43481d8ac1ba5",
+      "branch": "method/rest"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "92f9d0bc533dfbb23312ba1620cf76a585ee6f50",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0241",
+      "path": "out/run/cur.pkl"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "set -u; C=$PWD; O=$ROBOROBO_OUT; E=$(cd ../engine && pwd); git -C $E rev-parse HEAD > $O/engine_commit.txt; IN=$(find $ROBOROBO_IN -name \"*.pkl\" | head -1); echo \"input=$IN\" > $O/setup.txt; cd $E; export NUMBA_CACHE_DIR=$O/nb PYTHONPATH=$E; mkdir -p $O/seg $O/zero; uv run --project $C python scripts/rest_plate/diag/overlap_watch.py $IN 5.38 0.01 3600 $O/seg 3600 300 > $O/seg/stdout.txt 2>&1; echo \"seg rc=$?\" >> $O/setup.txt; uv run --project $C python scripts/rest_plate/diag/overlap_watch.py new:1:0.4 5.38 0.01 86400 $O/zero 3600 300 > $O/zero/stdout.txt 2>&1; echo \"zero rc=$?\" >> $O/setup.txt",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0009"
+  ],
+  "sbatch": {
+    "time": "30:00:00",
+    "mem": "4G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0165/20261130T044322Z",
+  "submitted_at": "2026-11-30T04:43:22Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "01:06:12",
+  "cpu_hours": 1.103,
+  "nodes": "compute-6-2",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0165/hatteras-166501",
+  "synced_at": "2026-11-30T05:40:01Z",
+  "ended_at": "2026-11-30T06:47:46Z",
+  "artifact_id": "A0426",
+  "record": "evidence/E0165/hatteras-166501.json"
+}

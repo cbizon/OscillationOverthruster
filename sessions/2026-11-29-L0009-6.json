@@ -1,0 +1,132 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0009",
+ "instruction": "lines/L0009/instruction.md",
+ "answers": [
+  {
+   "asked": "Is the pull at seed 1 and f* 0.4 right? Test it independently of the push calculation. From each saved state (E0142), treat the touching pair (93-94 at seed 1, 14-20 at f* 0.4) as an ordinary collision with no join, and follow both stacks forward for 1e-5. Does the pair separate and stay apart, or come back and press within that time? Give the gap, normal velocity and normal acceleration of the pair at 1e-8, 1e-7, 1e-6 and 1e-5. Also follow the state the code actually produces (contact dropped, parts restarted) out to 1e-5, since the last run stopped at 1e-6.",
+   "status": "answered",
+   "answer": "Yes, the pull is right at both. Treated as an ordinary collision with no join, the pair separates and stays apart for 1e-5. Seed 1 (93-94): one collision bounces the pair apart at +9.2e-4, but the two stacks' own corrections at their other contacts send 93 back at 1.8e-4. Repeating collision and correction converges in 26 rounds to a round-off approach. The pair then opens under +0.114: gap, normal velocity and normal acceleration are -4.7e-14, +1.1e-9, +0.114 at 1e-8; -4.6e-14, +1.1e-8, +0.114 at 1e-7; +8e-15, +1.1e-7, +0.114 at 1e-6; +5.6e-12, +1.1e-6, +0.114 at 1e-5. f* 0.4 (14-20): the looping touch approaches at only 6.5e-17, so the collision changes nothing and the pair opens under +0.062: -4.4e-14, +6.2e-10 at 1e-8; -4.4e-14, +6.2e-9 at 1e-7; -1.3e-14, +6.2e-8 at 1e-6; +3.1e-12, +6.2e-7 at 1e-5. The code's own state (contact dropped, parts restarted) gives the same motion to 1e-5, with no label change. Both pairs stay overlapped for about 1e-6 (seed 1) and 1.2e-6 (f* 0.4) while opening.",
+   "departures": "At f* 0.4 the saved state is at a re-touch with a round-off approach, so the ordinary-collision check reduces to the parts' own forces; the first real touch of 14 and 20 is not in the saved state. 'Ordinary collision' was taken as the engine's two-sphere collision rule followed by each stack removing the approach it created at its own contacts, repeated until nothing approaches. A single collision without repetition leaves seed 1's pair closing at 1.8e-4."
+  },
+  {
+   "asked": "Where exactly is a touch booked? The pinned file says where the squared-gap measure reaches -0.5e-13, but the restarted pairs sit near -1e-13. Which is it, and why the difference?",
+   "status": "answered",
+   "answer": "Between -1e-13 and -0.5e-13 in the squared-gap measure, in practice near -1e-13. The search reports a touch at the first point where the measure is at or below -0.5e-13, but it moves towards contact by steps sized so the measure cannot fall below -1e-13 in the worst case, and for a steady approach a step lands just above -1e-13. That is why restarts sit at -0.88e-13 to -1.03e-13. Seed 2's -1.03e-13 is deeper because its loop creeps 1e-14 forward every few calls while the pair keeps closing. The pinned file and the term are corrected.",
+   "departures": "Answered from the code and the existing measurements (E0143, E0166); no separate experiment."
+  },
+  {
+   "asked": "How deep do overlaps get? For each of the three layers, over the whole run up to its loop: the deepest overlap of any pair of spheres, and of any sphere with the plate or a wall, with when it happened and which pair. How many times did a check measure a crossing from an already-negative start gap, and what was the deepest such start gap? Does the overlap of any one pair get deeper over successive restarts? Show the numbers.",
+   "status": "partly",
+   "answer": "Not yet for the whole runs: the measurement is running on the cluster (three jobs, one per layer). Each logs every overlap after every stack event, every booked touch, and every check measured from a negative start gap, per pair across restarts. It covers the stretch from each layer's last saved state to its loop, then the whole layer from time zero with today's engine. From the saved states only (local trial runs): in the three loops the deepest pair overlap is 5.1e-14 to 5.3e-14, the plate 2.2e-16 to 7.8e-15, the walls 2.6e-14 (seed 1) or none. At seed 2 the looping pair's overlap deepens from 5.1e-14 to 5.3e-14 over 300 re-touches. At f* 0.4, once the loop is passed, one stack ending four spans in a row with cuts inside the stack takes an overlap from 5.1e-14 to 7.4e-14, 9.6e-14 and 1.2e-13. So yes, an overlap can deepen over successive restarts.",
+   "departures": "'The whole run up to its loop': the layers reached their loops through several engine versions, which cannot be replayed as one run. The cluster jobs measure the last stretch with today's engine, which is the path that looped, and the whole layer from time zero with today's engine, which may not reach the same loop."
+  },
+  {
+   "asked": "Why are touches booked inside contact at all? List each rule that accepts or creates an overlap (the 1e-13 contact band, the round-off rule, reporting the touch at half the tolerance, the start-gap offsets at the wall, inside a stack and at the plate), and for each say what failure it was added to fix and whether that failure is still fixed today.",
+   "status": "answered",
+   "answer": "Every one of them was added to stop a specific stall; none removes an overlap. The 2e-8 stop and the 1e-13 contact band (Nov 25: a capture left a pair overlapped by 5e-14 and the old limit stopped the run) still hold. The round-off rule (Nov 26: seed 1's dropped pair re-touched at a 7e-18 approach) passed that instant, but the same kind of loop is back at all three current loops. Reporting at half the floor (Nov 28: a touch booked 6e-7 before the real crossing while a contact was still sliding) is not fixed: the loops moved, and today's three run through this rule. The start-gap offsets at a wall (Nov 27), inside a stack (Nov 27, plus an extra round-off floor Nov 28) and at the plate (Nov 29) fixed their failures, which have not recurred. But each measures a crossing from an already-negative gap, which lets an overlap deepen at each restart. The table is in the pinned file.",
+   "departures": "The table was compiled from the code and the decision and experiment records by a helper agent and spot-checked against the decision texts; no new runs."
+  },
+  {
+   "asked": "What happens if touches are booked at zero gap or just before it, never inside, and a pair already at contact is judged by its normal velocity, and by its normal acceleration when the velocity is at round-off? Build this as a trial on the method branch and run it from the three saved states only, not the full layers. For each: where the first call differs from the current code, how often the new path ran, whether the loop is gone, and what the deepest overlap is afterwards. Say plainly what breaks, in particular whether the Nov 28 failure (the join landing while a contact is still labelled sliding for less than 1e-9) comes back, and where.",
+   "status": "answered",
+   "answer": "Built as a switched-off trial in the stack-pair search and run from the three saved states. Seed 1: the loop is gone. The first difference is the second call (the code re-touches 93-94 at the same instant; the trial goes on to another join at 5.923844), and the run reaches 5.93 in 80 calls. New paths: 102 touches booked before contact, 18 overlapped pairs booked by velocity, 5 by acceleration, 28 steps past an opening pair. Deepest overlap afterwards 5.1e-14, as at the start. f* 0.4: the loop is gone, with the first difference also at the second call. 125 calls to 5.37395 before the CPU cap (359 / 4 / 16 / 26 on the new paths), but an overlap grew to 1.2e-13 over four restarts of one stack (not through the trial's search). Seed 2: still loops at 6.588484909318842, and this is the Nov 28 failure: the overlapped pair is judged closing by its acceleration (598 times) because the rider slides on its 1e-10 leftover slip while 27-on-22 is labelled sliding on a dying 4.2e-9 slip. The loop no longer creeps or deepens the overlap.",
+   "departures": "The rule was changed only in the search for pairs involving a stack sphere (all three loops go through it), not in the rider searches or the plate and wall checks (decision D0129). The f* 0.4 trial stopped on its CPU cap (840 s) at 5.37395, short of its step's end at 5.38. The current-code baselines were stopped at 300 same-instant calls (seed 1, seed 2) or 30 (f* 0.4)."
+  },
+  {
+   "asked": "Given 1 to 5: what do you now propose, and which step of each pinned sequence does it change? Do not build it; I want to read the answers first.",
+   "status": "answered",
+   "answer": "Three things, none built. (1) Book every touch at zero gap or just before it, in every search, and drop reporting at half the floor. This changes step 1 (the pair starts at zero gap) and step 5 (an opening overlapped pair is not re-touched), and it removes the seed 1 and f* 0.4 loops on the trial. (2) For seed 2, the held fix 2: a sphere handed back to ride the plate with slip at or below the slip floor starts rolling. This changes step 4 at seed 2, so the pair opens until 27-on-22 rolls 1.09e-9 later and then joins with a push of +0.76 (step 3). Rule 1 alone leaves seed 2 looping. (3) Stack restarts measure crossings from zero or from the start gap without an extra floor, so an overlap can only stay or shrink. This changes the start-gap offsets, not the sequences. I'd choose which offset only after the cluster overlap measurement.",
+   "departures": "No departure from what was asked."
+  },
+  {
+   "asked": "Update the pinned sequences file with anything this changes, including the checker's point that at seed 1 and f* 0.4 the pair stays overlapped for about 1e-6 while it opens.",
+   "status": "answered",
+   "answer": "Updated: lines/L0009/pinned/join-loop-sequences.md. It now says the pairs at seed 1 and f* 0.4 stay overlapped for about 1e-6 and 1.2e-6 while opening and are followed to 1e-5, and it corrects where a touch is booked. It adds the ordinary-collision check, the table of rules that accept an overlap, the trial and the proposal.",
+   "departures": "No departure from what was asked."
+  }
+ ],
+ "headline": "Chris asked whether the pull at the join loops is right, where touches are booked, how deep overlaps get, and what booking touches at zero gap would do. At seed 1 and f* 0.4 the pull is right: without the join the touching spheres separate and stay apart for 1e-5. A switched-off trial that books touches at zero gap removes those two loops from the saved states. Seed 2 still loops through the Nov 28 failure (a dying slip labelled sliding), and at f* 0.4 an overlap doubled over four restarts of one stack. Overlap depth over whole runs is still running on the cluster.",
+ "experiments": [
+  {
+   "experiment_id": "E0164",
+   "question": "Is the pull that starts the seed 1 and f* 0.4 loops right, judged without the join's push calculation?",
+   "what_was_done": "From each saved state, the touching pair was treated as an ordinary two-sphere collision, then each stack corrected its own contacts, repeated until nothing approached. Both stacks were followed for a hundred-thousandth of a time unit. The code's own state was followed as well.",
+   "result": "Seed 1 needed 26 rounds of collision and correction before the pair stopped approaching. It then opened and was apart from about a millionth of a time unit on, as in the code's own state. At f* 0.4 the touch was already a round-off re-touch, and the pair opened under its own forces. At seed 2 the pair presses together.",
+   "takeaway": "At seed 1 and f* 0.4 the dropped contact really should be dropped. The loop is a booking problem, not a force problem."
+  },
+  {
+   "experiment_id": "E0165",
+   "question": "How deep do overlaps get over each layer's run, and does any pair deepen over restarts?",
+   "what_was_done": "Three cluster jobs run the layers with a logger of every overlap, booked touch and negative start gap: the last stretch before each loop, then each whole layer from time zero with today's engine.",
+   "result": "Running; not collected.",
+   "takeaway": "Not known yet; the jobs end within about a day and their ends restart this line."
+  },
+  {
+   "experiment_id": "E0166",
+   "question": "What does booking touches at zero gap, never inside, do at the three loops?",
+   "what_was_done": "Built the rule as a switched-off trial in the stack-pair search. Ran each saved state with it off and on, and compared every event handled.",
+   "result": "The seed 1 and f* 0.4 loops are gone: both runs differ from the current code at the second event, and seed 1 reaches the end of its step. Seed 2 still loops, because the sphere handed back to ride the plate slides on a leftover slip, so the overlapped pair looks like it is closing. At f* 0.4 an overlap doubled to 1.2e-13 over four restarts of one stack.",
+   "takeaway": "Zero-gap booking fixes the round-off re-touch. Seed 2 also needs the handed-back rider to start rolling, and stack restarts can still deepen overlaps."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Should I build zero-gap booking in every search, together with the held fix 2 (a sphere handed back to ride the plate with slip below the slip floor starts rolling), and rerun the three layers?",
+   "why_it_matters": "On the trial, zero-gap booking alone removes two of the three loops, and seed 2 needs fix 2 as well.",
+   "default_if_unanswered": "Wait: you asked to read the answers before anything is built."
+  },
+  {
+   "question": "Should a stack restart be allowed to measure crossings from a negative start gap at all, or always from zero (an overlapped pair is then cut at once and must open)?",
+   "why_it_matters": "At f* 0.4 an overlap doubled over four restarts this way; it is the deepening you were worried about.",
+   "default_if_unanswered": "Wait for the cluster overlap measurement and report it."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Zero-gap booking in every search, plus fix 2, then rerun the three layers from their saved states on the cluster",
+   "rationale": "It removes the seed 1 and f* 0.4 loops on the trial and addresses seed 2's mechanism."
+  },
+  {
+   "direction": "Restart checks that cannot deepen an overlap",
+   "rationale": "Measured doubling at f* 0.4; once touches are booked at zero gap, the round-off these checks tolerate should mostly be gone."
+  },
+  {
+   "direction": "Profile the f* 0.4 layer's cost (about 7 CPU seconds per event)",
+   "rationale": "Even without loops, a cycle at this cost is days of CPU."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 0.7,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 1.1,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T04:33:00Z",
+  "actual_start": "2026-11-30T04:33:46Z",
+  "ended": "2026-11-30T05:24:28Z",
+  "interruptions": [],
+  "cpu_hours": 0.7,
+  "cores_available": 35,
+  "disk_free_gb": {
+   "start": 71,
+   "end": 71
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0165",
+    "reason": "Three cluster jobs (166498, 166501, 166503) measuring overlap depth; the from-zero parts take up to 24 CPU hours each."
+   }
+  ],
+  "limits_hit": "The f* 0.4 trial run was capped at 840 CPU seconds and stopped at 5.37395, short of its step's end (about 7 CPU seconds per event in that layer). CPU: 0.59 hours measured for the trial runs; about 0.1 hours, not measured, for the ordinary-collision probes; cluster jobs not yet counted. Notes: pmset does not exist on this Linux worker, so sleep could not be checked (no gap in file times). One job submission was refused by a permission check because its script contained rm, and was resubmitted without it. program fetch/record emptied tmp/fetch while two local f* 0.4 runs were starting; they failed at load and were rerun from a fresh fetch. Record fix: decision D0129's 'alternatives' was first written as text instead of a list, which failed program check; this run's own unpushed record commit was redone with that field as a list (no earlier commit was touched)."
+ }
+}

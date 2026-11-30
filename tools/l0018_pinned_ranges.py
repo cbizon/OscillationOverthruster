@@ -87,14 +87,25 @@ for row in n["summary_table"]:
 L.append("")
 L.append("## Friction off (E0074 at width 200, E0060 at width 100), Gamma 1.7 to 7.0 and back")
 L.append("")
-L.append("Width 100 completed all 213 steps at every f*. No step stopped at width 200 either; seven loops were cancelled "
-         "when they passed the 100 CPU-hour per-run limit (decision D0094), so they end at their last completed step.")
+p = R / "evidence" / "E0149-results.json"
+res = {l["f_star"]: l for l in json.load(open(p))["loops"]} if p.exists() else {}
+L.append("Width 100 completed all 213 steps at every f*. No step has stopped at width 200 either. Seven width-200 loops were "
+         "cancelled when they passed the 100 CPU-hour per-run limit and are being run to the end from their last completed "
+         "step (E0149, friction set to zero at run time in the main engine); a row says \"running again\" until its loop is collected.")
 L.append("")
 L.append("| f* | width 200 | last completed step (Gamma, leg) | CPU-hours | cost a step, width 200 over width 100 (median up) |")
 L.append("|---|---|---|---|---|")
 for t in z["summary_table"]:
+    r = res.get(t["fstar"])
+    if r:
+        last = max(r["steps"], key=lambda s: s["step"])
+        w = ("all %d steps (finished after resuming)" % r["steps_planned"]) if r["complete"] else \
+            "%d of %d steps, %s" % (r["steps_completed"], r["steps_planned"], "stopped" if r["stops"] else "cut short")
+        L.append("| %s | %s | %s (%s) | %.1f | %.1f |" % (t["fstar"], w, last["gamma"], last["leg"],
+                 r["check3_cpu_hours"]["loop_total"], r["cost_ratio_up_leg_median"]))
+        continue
     w = "all %d steps" % t["steps_planned"] if t["steps_completed"] == t["steps_planned"] else \
-        "%d of %d steps, cancelled, no stop" % (t["steps_completed"], t["steps_planned"])
+        "%d of %d steps, cancelled with no stop; running again" % (t["steps_completed"], t["steps_planned"])
     L.append("| %s | %s | %s (%s) | %.1f | %.1f |" % (t["fstar"], w, t["last_completed"]["gamma"],
              t["last_completed"]["leg"], t["job_cpu_hours"], t["cost_ratio_median"]["up"]))
 L.append("")

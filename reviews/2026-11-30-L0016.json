@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "line_id": "L0016",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "Chris's one item, the phase diagram, was answered as asked: the pinned figure exists, a committed script regenerates it exactly from the recorded step table, and that table matches the cluster output's checksum. The figure can be trusted, but the line's state and the session headline describe it wrongly in one place: they say the layer is at most weakly patterned at f* 0.44 and above, when at f* 0.44 fifteen steps in a row on the way up (Gamma 3.25 to 3.95) are patterned, most of them stripes, and the figure shows them. The account of where squares and stripes sit is also looser than the data, because at f* 0.30 squares appear on the way up as well as the way down.",
+  "findings": [
+    {
+      "title": "The line's state and the headline say f* 0.44 to 0.84 is at most weakly patterned, but f* 0.44 has fifteen patterned steps",
+      "detail": "The baseline line (L0016) state reads 'weak or none at f* 0.44 to 0.84 between Gamma 2.2 and about 4.1', and the headline says 'At f* 0.44 to 0.84 the layer is at most weakly patterned.' The step table from the labelling job (E0170) shows f* 0.44 patterned (band variance at least 0.5 D^2) at every step on the way up from Gamma 3.25 to 3.95, fifteen in a row, nine labelled stripes at a 20-diameter wavelength, with band variance rising to 2.1 D^2. At f* 0.50 five steps from Gamma 3.7 to 3.9 are patterned, and at f* 0.84 three from 4.1 to 4.2. The session's own outcome record lists these counts; the 'none at f* 0.44 to 0.84' number holds only for the Gamma 2.2 to 3.0 window, and the state and headline dropped that qualifier. The figure itself is right.",
+      "action": "Append a line update whose state says strong patterns appear at f* 0.30 to 0.38 across the loop, at f* 0.44 on the way up from Gamma 3.25 to 3.95 (mostly stripes, 20 D), and only briefly near the top at f* 0.50 and 0.84; none between Gamma 2.2 and 3.0 above f* 0.38."
+    },
+    {
+      "title": "'Squares low on the way down, stripes above them and on the way up' misdescribes f* 0.30",
+      "detail": "At f* 0.30 the way down runs only from Gamma 3.0 to 2.5, and the way back up shows squares again at Gamma 2.6 to 3.0 (eight steps), with stripes only above about 3.1. So squares are on both branches at the same Gamma there, not a down-branch feature. At f* 0.33 squares appear on the way down at Gamma 2.65 to 2.85 and on the way up at 2.95 to 3.25. The wording in the headline, the state, the line note and the progress file suggests a down/up difference in shape that the data do not show at f* 0.30.",
+      "action": "Reword to: squares at Gamma about 2.6 to 3.0 on both branches at f* 0.30 (and 2.65 to 3.25 at f* 0.33), stripes above them."
+    },
+    {
+      "title": "The shape label uses 24 of the last 25 cycles in most steps, not 25 as stated",
+      "detail": "In the step table 362 of the 462 labelled steps record 24 cycles used and 100 record 25. This comes from the shape tool's selection of one quarter of the drive cycle from the stored height fields; the figure, the term definition and the summary all say 'last 25 cycles'. It does not change any conclusion.",
+      "action": "Say 'the last 24 to 25 cycles' where it matters, or leave as is and note it in the progress file."
+    },
+    {
+      "title": "The drawing decision says it was fixed before the step table was read, but it was recorded after the job finished",
+      "detail": "The decision on how the figure marks patterns (D0133) is timestamped 06:00, after the job ended at 05:58, while saying it was 'fixed before the step table was read'. The 0.5 D^2 threshold was in the registration (05:48, committed before the job), so the main choice was fixed in advance; the hollow/filled and 0.002 D^2 flat boundaries were not. Low impact for a drawing choice.",
+      "action": "Record drawing choices before the job returns, or don't claim they were."
+    }
+  ],
+  "checked": [
+    "The answer's 'asked' text is Chris's instruction word for word.",
+    "The pinned figure regenerates byte-for-byte (apart from metadata) from the committed script and the step table.",
+    "The step table's SHA-256 matches the cluster artifact's manifest (A0414) and the mirrored copy.",
+    "Counts hold: 462 labelled steps, 19 unfinished, 143 patterned overall; window fractions 21 of 21, 18 of 27 and 9 of 27 at f* 0.30, 0.33 and 0.38, and zero at f* 0.44 to 0.84.",
+    "The registration (with the 0.5 D^2 threshold and three expectations) was committed before the job was submitted, and the outcome honestly reports two of the three expectations falsified.",
+    "The figure states engine, box size, layer depth and newest-data date, marks unfinished steps by reason, and states the 12.5 D wavelength limit and one-seed, unsettled caveats, as the pinned item asks.",
+    "The band variance term's definition (wavelengths from the box width down to an eighth of it) matches the shape tool's code.",
+    "No claims were proposed or changed, and the previous review of this line left no open challenges.",
+    "program check passes; the one approval in the last day is signed by Chris and predates the session.",
+    "sequel-data is 1.0 GB of the 15 GB limit, the scratch folder is empty, nothing is left in active.jsonl, and no stray files from this session were found outside the program folders."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "generate the phase diagram artifact.",
+      "verdict": "answered",
+      "finding": "The pinned file lines/L0016/pinned/phase-diagram.svg exists, follows the pinned item's description (Gamma against f*, every step marked by pattern, unfinished steps by why, engine/box/depth/date stated), and is drawn by a committed script from recorded data. Labelling the 462 steps first was a necessary step, not side work; the whole session went to this item. The only problems are in the prose describing the figure (see findings)."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A twenty-minute run (05:44 to 06:04) whose only compute was a thirty-second cluster job; the recorded 0.008 CPU-hours, 71 GB free disk and empty unfinished list match the job record and the machine. Nothing was limited by the machine.",
+    "discrepancies": [
+      "pmset is not available on this machine (Linux), so sleep and wake could not be checked; the commit times show no gap.",
+      "The summary says other lines' scratch files were left in sequel-data/tmp; it is empty now, so they were cleaned by their own runs."
+    ]
+  }
+}

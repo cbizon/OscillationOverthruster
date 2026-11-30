@@ -1,0 +1,84 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's numbers can be trusted. The current ride versions really do pass the bulk check at Gamma 3.5, f* 0.3, depth 10 (worst quantity 1.36 standard deviations from the baseline). Original version 2 really does settle into a clearly different state there, and fails on all seven quantities, not the six the summary says. What doesn't follow yet is the run's reading that version 2 'was changing the physics' and that its results elsewhere 'should not be trusted'. One seed of each run can't tell a method error from the layer settling into a second, physically allowed pattern state, and this program studies exactly that kind of hysteresis. The line state and note repeat that reading; one continuation run would settle it. Also, a decision id (D0126) collides with a different decision that line L0017 made at the same time on its own branch. The two will clash when both are merged.",
+ "findings": [
+  {
+   "title": "The conclusion that version 2 'was changing the physics' rests on one seed and has a plausible physical alternative that was not tested",
+   "detail": "Version 2 and version 2.1 started from the same seed-1 state. Within the first ten cycles they diverged: mean horizontal kinetic energy over cycles 0 to 10 was 0.52 for version 2 against 0.78 for version 2.1. From about cycle 20 on, version 2 holds horizontal kinetic energy near 1.27 and a layer 8.7 diameters thick. Version 2.1 and the unmodified-engine baseline (seed 3) hold about 1.71 and 8.0 (evidence/E0150-g3.5-f0.3-d10-timeseries.json). A mechanism exists: version 2 hit the riding-pair search's iteration limit 7,033 times at this condition and version 2.1 never did (E0098 and E0153 evidence). But a vibrated layer in a box 100 diameters wide can settle into more than one pattern, for example standing waves of different wavelength, and those differ in their bulk averages. One run of each code can't separate 'the method put the layer in a wrong state' from 'the layer picked another allowed state'. The session summary goes further than the data in two places: 'version 2 results at other conditions should not be trusted' and 'the Nov 29 change to the contact search also fixed a physics error'. The line note and PROGRAM.md say the same. The line state itself only says version 2 'settled in a clearly different state', and that holds.",
+   "action": "Continue the unmodified engine from version 2's cycle-120 checkpoint (in artifact A0118) for about 200 cycles, and do the same with version 2.1. If the unmodified engine moves back to horizontal kinetic energy near 1.71, version 2 was holding the layer in a wrong state. If it stays near 1.27, this is a second physical state and the comparison didn't test the method. Until then, reword the note and PROGRAM.md to 'version 2 settled in a different state' without 'fixed a physics error'."
+  },
+  {
+   "title": "The one passing comparison is weak: one seed, and the method acted 44 times in 120 cycles",
+   "detail": "Versions 2.1 and 2.2 produced byte-identical quantities at this condition (same checksum), so this is one run, not two. The baseline is a single seed-3 run. The baseline itself spent about 1,850 of its 2,336 CPU-seconds in 18 slow episodes, all inside cycle 559, with up to 445,000 tiny plate collisions in one episode, and then recovered. So long-lasting contacts are present at this condition in the unmodified engine too. The baseline's block mean for cycles 520 to 620 is normal (15.43 centre-of-mass height), so the episode didn't distort the baseline. The summary is candid that this is 'one condition, one seed'. It is still not yet evidence for acceptance criterion 1.",
+   "action": "Keep the run's own proposed direction: a second seed for both ride and the baseline at this condition, and judge every condition where ride captures spheres once the remaining baselines land."
+  },
+  {
+   "title": "Decision id D0126 was also used by line L0017 for a different decision at the same time",
+   "detail": "On this branch, D0126 (written at about 04:12) is the C-code compile fix, defining HUGE. On line L0017's branch, D0126 (committed at 04:14) is the quench test at f* 0.27. Main has neither yet. Both lines ran concurrently and drew the next id from their own worktrees. This is the same kind of shared-state clash as open blocker B0010. Separately, this run's D0126 carries the time stamp 04:30Z, later than the commit that contains it (04:12:54). The run disclosed that in its summary.",
+   "action": "Before or at the merge to main, record a decision that renumbers one of the two (or ask Chris how concurrent lines should draw ids), and add this case to blocker B0010."
+  },
+  {
+   "title": "The summary says version 2 fails six of seven quantities; the evidence shows all seven fail",
+   "detail": "In evidence/E0150-results.json, every quantity of version 2's comparison at Gamma 3.5, f* 0.3, depth 10 has passes = false. The smallest miss is the vertical granular temperature at 9.4 standard deviations, against a limit of 3.62. The error understates the failure and changes no conclusion.",
+   "action": "Correct the count in the next summary or progress note."
+  },
+  {
+   "title": "Experiment E0150's falsification condition is already met, but no outcome was recorded",
+   "detail": "The registration says it is falsified if 'any of the seven quantities fails at any judged condition'. Version 2's runs, the ones registered under E0150, now fail at Gamma 3.5, f* 0.3, depth 10. The registration allows judging later baselines under it, so keeping it open is defensible. Still, the ledger shows no outcome, while the summary and line state already report the result.",
+   "action": "Record an outcome for E0150 at its next run: falsified for version 2, with version 2.1/2.2 passing at the judged conditions and the rest pending baselines. Alternatively, record a decision explaining why the outcome waits."
+  },
+  {
+   "title": "The C-baseline compile fix has not yet been shown to work",
+   "detail": "The run had no C compiler locally. The resubmitted jobs (Hatteras 166473 to 166475) were still pending when last recorded. The defined value matches Apple's MAXFLOAT, the largest float, which is what the November pilots were built with. The stored source is unchanged, and the flag is recorded with the job's source hashes. The run said all of this plainly.",
+   "action": "At the next run, confirm the three jobs compiled and ran. If they did, also check that the cycle-1 output of the Gamma 5, f* 0.5, depth 5 job matches the Nov 5 Mac pilot at the same seed, as far as the pilot goes."
+  }
+ ],
+ "checked": [
+  "Every bulk number in the summary (1.36 standard deviations worst for version 2.1, 44 and 159 captures, horizontal kinetic energy 1.27 against 1.71, 76 standard deviations, about 0.7 diameters thicker) matches evidence/E0150-results.json.",
+  "The baseline means and standard deviations used in the judge match the baseline.json the Hatteras job wrote (mirror of job 166348).",
+  "The checksums of the three ride quantity files in the time-series evidence match their artifact manifests (A0118, A0269, A0295); versions 2.1 and 2.2 are byte-identical at this condition, as stated.",
+  "The baseline job completed 1020 cycles with no audit failures, worst energy residual 2e-12, and no energy gains.",
+  "Seed 2 of the unmodified engine at Gamma 5, f* 0.5, depth 5 ended as a physical failure at cycle 28, as stated.",
+  "The three failed C jobs show the HUGE compile error in their Slurm logs; the fix adds only a compiler flag and leaves the stored source unchanged.",
+  "Judging the version 2.1 and 2.2 runs with E0150's tool was registered in advance (in the E0153 and E0154 registrations).",
+  "The line state no longer repeats the previous review's overstatement about Gamma 3.5, f* 0.5, depth 15.",
+  "program check passes; the last approval is from Nov 24, none in the last day; the only warning is an L0020 artifact still being written.",
+  "Disk: 72 GB free (floor 40), sequel-data 1.0 GB (limit 15), sequel-data/tmp empty, nothing written outside the program folders beyond tool caches."
+ ],
+ "reviews": [
+  {
+   "claim_id": "E0150",
+   "plain_claim": "(Not proposed as a claim; stated in the summary, line note and PROGRAM.md.) At Gamma 3.5, f* 0.3, depth 10, the current ride versions leave bulk physics unchanged, while original version 2 changed it, so the faster contact search fixed a physics error and version 2's other results should not be trusted.",
+   "verdict": "doubtful",
+   "attacks": [
+    {
+     "check": "Contact-method artifacts read as physics",
+     "what_was_done": "Read the twelve-bin time series of all three ride runs and the baseline's block means, and compared the root-search limit hits of version 2 and version 2.1 at this condition.",
+     "finding": "The two versions diverge within ten cycles from the same seed, and version 2 then holds steady in its own state. The limit hits (7,033 against none) give a mechanism. But a second pattern state of the layer would look the same in these bulk averages, and only one seed of each run exists. The data can't yet say which it is."
+    },
+    {
+     "check": "Unequilibrated results",
+     "what_was_done": "Checked whether version 2's difference could be a slow start.",
+     "finding": "It isn't: from cycle 20 to 120 the bins stay near 1.27 horizontal kinetic energy. The run's 'different steady state, not a slow start' holds."
+    },
+    {
+     "check": "Easy cases only",
+     "what_was_done": "Counted how often the method acted in the passing run.",
+     "finding": "44 captures in 120 cycles, at one condition. Of the four judged conditions, this is the only one where the method acts at all, so the pass is real but thin."
+    }
+   ],
+   "what_would_resolve": "Continue the unmodified engine and version 2.1 from version 2's cycle-120 checkpoint (A0118) for about 200 cycles each and see whether they leave version 2's state. Add a second seed of ride version 2.2 and of the baseline at this condition."
+  }
+ ],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A nine-minute service-started run with no instruction: it collected one finished baseline, judged it, and fixed and resubmitted the failed C builds, which is about the right amount of work for the trigger. It started 35 seconds after scheduling and ended at 04:19, with the last commit at 04:18. Nothing was run locally beyond a few minutes of analysis. The science waits on six Hatteras jobs: three unmodified-engine baselines running and three C baselines pending. The machine did not limit the science, except that the C fix could not be compiled locally before submission.",
+  "discrepancies": [
+   "The run recorded cpu_hours as 0 for a few minutes of local analysis; negligible, and disclosed.",
+   "Sleep and wake could not be checked (no pmset on this machine), as the run disclosed."
+  ]
+ }
+}
