@@ -96,10 +96,20 @@ Results (seed 1 unless said):
   (G5 d10/d15, 3D); k 1e8 n80 running 166460 (G3.5 f0.3 d15), 166465,
   166466, 166468, 166469, 166470 (G5 d10/d15, 3D). 166459 was cancelled (a
   duplicate); ignore its partial output.
-- E0161 seeds 2, 3 at k 1e8 n80, full grid: 26 jobs submitted this run (ids
-  in `sequel-data/tmp` logs are gone; see `program jobs` / evidence/E0161).
+- E0161 seeds 2, 3 at k 1e8 n80, full grid (cap 60): 26 jobs in grid order
+  (G3.5 f0.3 d5,10,15; f0.5 ...; G5 ...; 3D), seed 2 then seed 3: 166492,
+  166493, 166494, 166495, 166496, 166497, 166499, 166500, 166502, 166504,
+  166505, 166506, 166507 | 166508, 166510, 166512 ... 166522.
 - E0166 (seed check, G3.5 f0.3 d10): 166488, 166489 (k1e10 n320 seeds 2, 3),
   166490, 166491 (k1e9 n80 seeds 2, 3).
-- E0168 (k 1e8 n40 and n20, seed 1, full grid): submitted this run; see
-  summary for how many went through.
-- Timer: see summary (program wake).
+- E0168 (k 1e8, seed 1, full grid): n40 = 13 jobs 166523 to 166536 in grid
+  order (--max-cpu-hours 60); n20 = 13 jobs 166537 to 166549, without a cap
+  (1e9), submitted at the end of the run (check `program jobs` that all 13 exist).
+- **CPU caps (BRIEF.md, Nov 30):** new Hatteras jobs get no cap
+  (`tools/tune_submit_grid.sh` now passes --max-cpu-hours 1e9; grapenuts'
+  own default is 40). Older jobs carry 12 or 60: if one stops on its cap
+  (outcome cpu_budget), continue it from its checkpoint (--resume, --input
+  the artifact) without a cap; don't restart.
+- **B0011:** E0166 id collides with L0009's E0166 (registered 7 min after
+  ours). Ours stays; don't touch L0009's runs/E0166/.
+- Timer: `program wake` set for 09:02Z Nov 30.
