@@ -165,6 +165,10 @@ def analyse(d, man, key):
         v = S.var(axis=(1, 2)).mean()
         if best is None or v > best[1]:
             best = (p, v)
+    if best is None:   # step stopped before W cycles: nothing to label
+        out["too_short"] = True
+        out["cycles"] = int(len(np.unique(cyc)))
+        return out, None, None
     p, _ = best
     G, S, B = res[p]
     for nm, Y in (("short", S), ("box", B)):
@@ -196,6 +200,9 @@ def main(argv):
             continue
         r, g, s = analyse(Path(p), man, f"{prefix}/{lab}")
         res[lab] = r
+        if g is None:
+            print(lab, "too short", r["cycles"], flush=True)
+            continue
         snaps[f"{lab}__full"] = g
         snaps[f"{lab}__short"] = s
         print(lab, r["short_period"], r["box_period"], r["shape_short"], r["box_fraction"],
