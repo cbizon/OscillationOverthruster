@@ -1,0 +1,60 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0009",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This service run collected two finished cluster runs and traced both overlap stops, and its numbers hold: every depth, time, call count and burst size I checked matches the logs and trace files. Two things Chris must know. First, the f* 0.4 stop is not yet explained: the overlap appears when a broken stack puts sphere 20 back on the plate, but the stack integration had let that sphere, counted as resting on the plate, drift 4.1e-9 above it, about half a million times round-off. So the first question to Chris (change the hand-back rule?) comes before the cause is known. Second, none of my previous review's six findings was answered or mentioned. The E0181 outcome record still says the final code takes seed 2 to t = 6.5, when that run started at 6.43 from an older build's saved state.",
+ "findings": [
+  {
+   "title": "The f* 0.4 stop is blamed on the hand-back, but the 4.1e-9 plate gap that the hand-back closes came from inside the stack and is untraced.",
+   "detail": "The hand-back probe shows sphere 20 handed back as resting on the plate with a plate gap of 4.135e-9. Moving it down by that much put it 3.097e-11 into sphere 29. All other plate-held spheres in the same stack were off by round-off only (3.2e-15 and 7.1e-15). The evidence file says the overlap was made 'not by booking or the stack integration', and the line state says 'Booking and the stack integration left that pair apart'. Both are true of the 20-29 gap. But a sphere with a plate contact inside the stack sitting 4e-9 off the plate is itself an integration or constraint failure, about 500,000 times the overlap threshold. The run's own second proposed direction says tracing it 'decides whether the f* 0.4 stop is a hand-back rule or an integration accuracy problem'. The question to Chris asks only about the hand-back rule. None of the trace files records sphere 20's plate gap over the stack's lifetime.",
+  "action": "Before asking Chris to choose a hand-back rule, replay the f* 0.4 saved state and record sphere 20's plate gap at each segment end of the 8-sphere stack. Say whether the gap opened gradually (constraint drift) or all at once (a contact about to open, or a join that added sphere 20 already off the plate). Then reword the line state and the question to match."
+ },
+  {
+   "title": "None of the previous review's findings was answered, and the E0181 outcome still overstates how far the final code ran.",
+   "detail": "CLAUDE.md asks each run to answer the open challenges on its line. The run does not mention the previous review. The line state quietly dropped the wrong sentence ('Locally from time zero ... seed 2 reaches t = 6.5 with no stop'). But the E0181 outcome record still says 'With f9f31cf: seed 2 completes 6.5', and no correcting record was added. Also still open: no decision supersedes D0147, which states the replaced overlap threshold (4 eps times box size); the E0182 registration still names engine ba96391 though the jobs ran f9f31cf; and the f* 0.4 overlap of spheres 41-42 (2.1e-12) is untraced. The run's progress notes guess it may be 'the same hand-back snap'. The earlier store-widening script and the corrective record for the f* 0.4 cost rate (E0137) are also still outstanding. One previous item was fixed: B0011 is no longer listed as open.",
+  "action": "Next run: append a corrective outcome for E0181 (the final code ran from t = 1 to 4.9 locally, plus short stretches from older builds' states), a decision superseding D0147 with the per-gap threshold rule, and a note correcting E0182's engine commit. For the rest, either do them or say in the summary why each is deferred."
+ },
+  {
+   "title": "The seed 1 wall cycle ran 32 times, not 57, and '57 times' is in the line state Chris reads.",
+   "detail": "In the seed 1 trace there are 57 stack pieces from t = 5.904301844772229 to the stop, all cut at the wall. They start at only 32 distinct instants, because the two-sphere and three-sphere stacks (with sphere 93) often start together. The overlap of 92 and 94 rises from -1.47e-14 to +1.73e-14, which is 1.03e-15 per build instant (32 cycles) or 0.57e-15 per piece (57). The run's '1.1e-15 per cycle' fits 32 cycles. Its '57 times' is the piece count, so the two numbers in the state don't fit together. The rise is nearly monotonic, with one small dip at the start, so the main finding holds: the overlap grows each cycle and is not a fixed round-off value.",
+  "action": "Change the line state and progress notes to '32 cycles (57 stack pieces)', or state both counts."
+ },
+  {
+   "title": "Some recorded figures are not measured: the weekly CPU budget and the end times.",
+   "detail": "The summary gives weekly CPU as 2.55 of 10,000 hours, but program check reports 707 hours (7%) for the week. The 2.55 is probably this line's own local use. The summary says the run ended at 17:32, and the line note and update are stamped 17:30. But the run's only commit is at 17:27:27, and this check started at 17:29:55. The same 'stamped after the last commit' problem was raised last time. The seed 2 figures (487,144 calls) are from the 17:08 mirror. By 17:27 the mirror held 804,639 calls in the second burst, over 2,462 CPU seconds, still on spheres 54 and 60 at t = 6.3648411.",
+  "action": "Take the week figure from program check, and stamp 'ended' and the ledger times from the clock when they are written."
+ },
+  {
+   "title": "Why seed 2's riders collide endlessly is still not traced; only how the job reaches that path is.",
+   "detail": "The progress notes say the stack event for the side-by-side riders 54 and 60 raises an error, and the code falls back to an ordinary collision, which then repeats about every 1.1e-14 in time. The summary calls these 'ordinary collisions' and does not mention the error. The previous review asked for the path that makes the fallback repeat. The run has found the entry point, but not why the stack builder refuses this pair or why the collision leaves them closing again. The question to Chris about cancelling is reasonable, since 24 core-hours is small against the weekly limit.",
+  "action": "When seed 2 is collected, report the error the stack event raises for 54-60 and the pair's normal velocity after each fallback collision, so it is clear whether this is inelastic collapse between two riders or a refusal in the stack builder."
+ }
+ ],
+ "checked": [
+  "Seed 1's stop matches the evidence: pair 92-94, depth 1.7319e-14 against a threshold of 1.7317e-14, at t = 5.904301844777537, after a span end broke the stack at the right wall.",
+  "Sphere 92 was 2.8e-15 from the right wall at the stop, as stated.",
+  "The seed 1 cycle lasted 5.3e-12 in time, and each piece was cut at the wall about 1.6e-13 after it was built.",
+  "In the f* 0.4 hand-back, sphere 20 was moved down 4.135e-9 and then overlapped sphere 29 by 3.097e-11. Before the move the pair had a gap of 2.79e-14. Spheres 29 and 8 moved by round-off only.",
+  "In seed 2's mirrored log, the first burst on spheres 54-60 is exactly 407,437 calls from t = 6.3305498 to 6.3310287, using 403 CPU seconds, and it ended by itself. My previous review dated the start of this loop to 6.2313. That was wrong: 6.2313 is an earlier stack break of the same pair.",
+  "The second burst began at 6.3646456, as stated.",
+  "The five trace files match the checksums in the evidence file.",
+  "The dropped-pulling-contact counts (6 at seed 1, 112 at f* 0.4, none followed by a sliding contact stopping within 1e-9) and the booking-path counters match the evidence.",
+  "No claims were proposed or changed. The one experiment (E0182) belongs to L0009 and has no outcome yet, which is correct while seed 2 runs.",
+  "No engine code changed. The only new code is two diagnostic probes, and nothing was tuned to get past a stop.",
+  "program check passes. The only approval in the last day is Chris's of 04:39.",
+  "sequel-data is 1.8 GB of the 15 GB limit. Free disk is 65 GB against the 40 GB floor.",
+  "active.jsonl is empty, and nothing was written outside the program folders except the harness's own caches.",
+  "tmp/ holds one file (E0167-merged.json, written at 17:15). It belongs to L0013's pattern survey, not this line."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The service started the run 56 seconds after its slot, and it committed after about 16 minutes. In that time it collected two jobs and replayed both stops on four single cores. The machine did not limit the science, and the only thing left waiting is the still-running seed 2 job. Sleep can't be checked because this Linux worker has no pmset, and it has no ps either, so local CPU is bounded by wall time, as the summary says.",
+  "discrepancies": [
+   "Weekly CPU is given as 2.55 hours, but program check reports 707 hours for the week.",
+   "'Ended 17:32' and the line records stamped 17:30 are later than the run's only commit (17:27:27), and later than the start of this check (17:29:55).",
+   "Seed 2's progress is quoted from the 17:08 mirror, though a 17:27 mirror existed before the commit."
+  ]
+ }
+}
