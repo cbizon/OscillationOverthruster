@@ -196,6 +196,13 @@ there is what Chris sees. Schema: `~/Projects/experiments/research-programs/sche
 
 ## While working
 
+- **Every id comes from `program next-id`.** One call per id, or
+  `program next-id E --count 3` for several. Never add one to an id you
+  were given: other lines run at the same time as you, and the next number
+  may already be theirs. `program check` refuses, in your run, any id your
+  line wasn't handed; if it does, take a fresh id and renumber what this
+  run wrote (records that haven't reached `main` may be corrected).
+
 - **Pre-register.** Before running an experiment, get an id with
   `uv run --project ~/Projects/experiments/research-programs program next-id E` and append a
   `registration` to `ledger/experiments.jsonl`: the hypothesis, the method,
