@@ -554,6 +554,19 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, Chris's instruction of Nov 29 23:09: overlaps at the join loops, and a zero-gap booking trial (ran Nov 30 04:33Z)
+
+Started by Chris. Summary: `sessions/2026-11-29-L0009-6.json`.
+
+- Current state: at seed 1 and f* 0.4 the pull is right. Without the join the touching pair
+  separates and stays apart for 1e-5 (E0164). Touches are booked near -1e-13 in the squared-gap
+  measure, about 5e-14 inside contact. A switched-off trial that books touches at zero gap
+  (T0064, E0166) removes the seed 1 and f* 0.4 loops from the saved states. Seed 2 still loops
+  (a rider sliding on a leftover slip, the Nov 28 failure). At f* 0.4 an overlap doubled to
+  1.2e-13 over four restarts of one stack. Answers and proposal:
+  `lines/L0009/pinned/join-loop-sequences.md`.
+- Next: waiting for Chris. Overlap depth over the three runs is running on the cluster (E0165).
+
 ### L0009, Chris's instruction of Nov 29 20:03: the exact event sequence at the three join loops (ran Nov 30 01:05Z)
 
 Started by four finished cluster jobs and Chris. Summary: `sessions/2026-11-29-L0009-5.json`.
