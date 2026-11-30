@@ -121,6 +121,11 @@ the cancel; (3) cpu_hours of the E0149 job record + E0074's 101.1 = loop
 total. A loop cut by its wall time is resumed the same way from its E0149
 artifact (input A0xxx:out/loop).
 
+Resume check done Nov 30 (evidence/E0149-resume-check.json): f* 0.57 step 200
+(Gamma 2.3, the interrupted step) completed 25/25 cycles, mu 0.0, no audit
+failures, 68.9 CPU-s a cycle vs 83.1 at step 199 (0.83 times). Checks (1) and
+(2) above still to do for the other six loops at collection.
+
 E0074 jobs 164668 to 164674 cancelled Nov 26 (artifacts A0204 to A0210);
 164667 (f* 0.65) completed (A0203).
 
