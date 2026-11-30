@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-30",
+  "line_id": "L0013",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted: it was a timer run with no instruction and no claims, it found the pattern survey (E0167) had never become a job, showed why (the one-job submit outlasts the service's 30-minute call limit), and split it into four smaller jobs without changing what is measured. Two things for Chris: the line's state on the map still says the survey 'has been submitted to Hatteras', which was not true when written and is only a quarter true now; and the run's decision to split the survey reuses the id D0144, which the ride line (L0019) had already given to a different, still-open proposal to Chris, so the two records collide once the branches merge.",
+  "findings": [
+    {
+      "title": "The line's state on the program map still says the survey has been submitted, which is not so.",
+      "detail": "The last state record for the phase-diagram line (L0013), written Nov 30 05:18Z, says 'A survey labelling every step of all three passes ... (E0167) has been submitted to Hatteras'. No job was created by that submit, nor by this run's resubmit; only the baseline quarter became a job (Hatteras job 166747) at about 15:43Z. This run appended a note that tells the true story but no state update, so the state field Chris reads first is still wrong.",
+      "action": "At the next run, append an update whose state says which survey parts exist as jobs and which finished, with next and closes_when."
+    },
+    {
+      "title": "The decision to split the survey reuses the id D0144, already taken by a different open proposal from the ride line.",
+      "detail": "On main, D0144 (15:11Z, by L0019) is a proposal to Chris replacing D0139 about conditions where both codes stall. This run appended its own D0144 (15:37Z, the per-model split) on the line branch; after merging main into the line branch, ledger/decisions.jsonl holds two unrelated records with that id. program check passed anyway. PROGRAM.md and lines/L0013/progress.md cite D0144 for the split, and the dashboard will link that id to either record. Likely the same shared-state race between lines running at once that blocker B0010 describes for jobs.",
+      "action": "Take a fresh id with program next-id D, append the split decision under it (saying it restates the record mistakenly numbered D0144 at 15:37Z), and cite the new id in PROGRAM.md and progress.md; add the id collision to the blocker about lines sharing state so the tool gets fixed."
+    },
+    {
+      "title": "Whether the other three survey parts were ever submitted is not yet known.",
+      "detail": "The nudge part and the two friction-off halves are submitted one after another by a detached script started at 15:43Z. At 15:55Z its log had no 'submitted' line, no completion marker existed and no second E0167 job record had appeared. From the inputs' recorded sizes (nudge about 1.0 GB, friction-off halves about 1.7 and 1.6 GB) and the copy speed seen for the baseline part (0.7 GB in about seven and a half minutes), each call should finish well inside 30 minutes, all three by about 16:30Z. But the first submit attempt this night died with the agent tool's background limit, and the checker cannot see from here whether the script survived the end of the session.",
+      "action": "As progress.md already plans for the 16:58Z timer: run program jobs, read the three submit logs, and resubmit alone any part that has no job."
+    },
+    {
+      "title": "One baseline step that never ran a cycle carries a pattern label.",
+      "detail": "The baseline part already finished (48 seconds; artifact A0529). Its f* 0.27 loop has a single step, Gamma 3.0, outcome 'physical_failure' with zero cycles, yet the survey labels it 'mixed' from one stored snapshot. Not this run's error, and the outcome is kept in the record, but a diagram that colours by label would show a failure as a pattern.",
+      "action": "When drawing the pinned diagram, mark failed or stopped steps by their outcome first, and exclude steps with no completed cycles from the prediction counts."
+    }
+  ],
+  "checked": [
+    "The single-job submit's log ends in a client timeout after 30 minutes (14:55:46Z to 15:26:55Z), and no E0167 job record existed before 166747.",
+    "The stated sizes hold: baseline input 0.70 GB, friction-off input 3.24 GB, about 5 GB in all with the nudge inputs.",
+    "The split jobs use the same survey script and pattern labeller: neither changed between the baseline job's commit and the line branch's head, and each job's input paths match the original one-job command.",
+    "Baseline job 166747 completed with exit code zero, labelled every stored step at all ten frequencies, and has a job record and artifact on main.",
+    "No claims were proposed or changed, and the line had no earlier review with open challenges.",
+    "The answers list is empty, correctly: the run was started by the line's timer, not by an instruction.",
+    "program check passes; the one approval in the last day (Nov 30 04:39Z) carries Chris's name as tagger and predates this run.",
+    "The data folder is about 1 GB against a 15 GB limit, 65 GB of disk is free against a 40 GB floor, the scratch folder is empty and the list of local running jobs is empty.",
+    "Nothing was written outside the two program folders except the usual tool caches (uv, the agent harness, pytest)."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "strained",
+    "assessment": "The run started on schedule (14:54Z), committed at 15:49Z, and lost about forty minutes of its hour waiting on a submit that the service's 30-minute call limit was bound to cut off; the useful work (splitting and submitting the baseline part) fit in the last quarter-hour, and the rest of the survey was left to a background script and the next timer run.",
+    "discrepancies": [
+      "The recorded wait ends at 15:35Z, but the failed submit's log stopped at 15:26:55Z; about eight minutes passed before the agent acted on the failure.",
+      "progress.md gives the baseline job's submit time as 15:43Z; the job record shows the call started 15:35:32Z and the job existed by 15:43Z. Same event, described two ways.",
+      "Sleep and the core count could not be checked by either the run or the checker: pmset and uptime do not exist on this Linux machine."
+    ]
+  }
+}

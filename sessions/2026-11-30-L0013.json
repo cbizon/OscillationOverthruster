@@ -1,0 +1,69 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0013",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to check that the pattern survey job (E0167) had been created on Hatteras. It had not, and resubmitting it as one job failed the same way: copying its five gigabytes of inputs on Hatteras outlasts the service's 30-minute limit per call. The survey is now split by contact model; the baseline part is running (Hatteras job 166747) and the other three parts are being submitted in the background. No science result this run.",
+ "experiments": [
+  {
+   "question": "What pattern does each step of the three fast passes (friction off, nudge, unmodified engine with friction) show, for the line's pinned phase diagram?",
+   "what_was_done": "Found no survey job on Hatteras and no submit still running. Resubmitted the single job; after 30 minutes the call to the service timed out and no job was created. Split the work into one job per contact model, with the largest (friction off, about 3.2 gigabytes) in two halves by frequency. The baseline part (0.7 gigabytes of inputs) was created as a job after about seven minutes of copying; the nudge part and the two friction-off halves are being submitted one after another by a background script.",
+   "experiment_id": "E0167",
+   "result": "One of four parts is running; the others were still being submitted when the run ended.",
+   "takeaway": "Nothing yet about patterns. Splitting does not change what is measured: each step is labelled on its own, with the same script and thresholds."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Submitting a job whose inputs total more than about 3 gigabytes fails here because the copy on Hatteras outlasts the service's 30-minute limit per call. Should that limit be raised, or should jobs be allowed to read recorded data in place on Hatteras without copying it?",
+   "why_it_matters": "Every survey over the full fast passes (and any later one over the slow loops) hits this; splitting works but multiplies submits and merging.",
+   "default_if_unanswered": "Keep splitting jobs so each copies under about 2 gigabytes."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Collect the four survey parts, merge them, draw the pinned phase diagram and judge the survey's three predictions.",
+   "rationale": "This is the line's stated next step and what Chris asked for on Nov 25."
+  },
+  {
+   "direction": "Then compare amplitude against Gamma for the three contact models at the nine frequencies where all three ran.",
+   "rationale": "The baseline line's stated next step; uses data already recorded."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 635.0,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T14:54:00Z",
+  "actual_start": "2026-11-30T14:54:16Z",
+  "ended": "2026-11-30T15:48:00Z",
+  "interruptions": [
+   {
+    "start": "2026-11-30T14:55:46Z",
+    "end": "2026-11-30T15:35:05Z",
+    "cause": "Waited on the single-job submit, which ended in a client timeout after the service's 30-minute limit (no job created). Sleep could not be checked: pmset does not exist on this Linux machine."
+   }
+  ],
+  "cpu_hours": 0.0,
+  "cores_available": 35,
+  "disk_free_gb": {
+   "start": 65,
+   "end": 65
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0167",
+    "reason": "Baseline part running as Hatteras job 166747; the nudge part and two friction-off parts were still being submitted, one after another, by a background script when the run ended."
+   }
+  ],
+  "limits_hit": "The service's 30-minute per-call limit stopped the survey from being submitted as one job; it was split into four."
+ }
+}
