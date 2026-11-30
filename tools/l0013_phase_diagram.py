@@ -84,6 +84,10 @@ def main(survey, out, date):
          f'tools/pattern_shape.py). Newest data {date}.</text>',
          f'<text x="{PX0}" y="94" font-size="13" fill="{MUTED}">In each column: left marks the way '
          'down, right marks the way up, centre the first step of the loop.</text>']
+    absent = [t for m, t, _ in MODELS if not any(k[0] == m for k in loops)]
+    if absent:
+        s.append(f'<text x="{PX0}" y="112" font-size="13" fill="#b4302a">Not surveyed yet (labelling '
+                 f'jobs still to run): {", ".join(absent)}.</text>')
     count = {}
     for i, (m, title, sub) in enumerate(MODELS):
         x0 = PX0 + i * (PW + GAP)

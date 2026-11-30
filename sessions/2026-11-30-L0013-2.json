@@ -1,0 +1,63 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0013",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the baseline part of the pattern survey (the pattern label at every Gamma step of the three fast passes, E0167) finished. The baseline and both friction-off parts are now collected; the nudge part never became a job because its submit call hit the service's 30-minute limit. Without the nudge part E0167 is not judged, but two of its counts are in: the unmodified engine with friction first forms a pattern on the way up at Gamma 2.55 to 2.85 for f* 0.30 to 0.50 and only at 3.0 and 3.15 at f* 0.74 and 0.84, and without friction no step at f* 0.50 to 0.84 is patterned below Gamma 3.5, as predicted.",
+ "experiments": [
+  {
+   "experiment_id": "E0167",
+   "question": "What pattern does the layer show at every Gamma step of the three fast passes (friction off, nudge, unmodified engine with friction), and do nudge and the unmodified engine agree on it?",
+   "what_was_done": "Collected the baseline part (unmodified engine with friction, ten loops, 481 steps). Resubmitted the nudge part and the two halves of the friction-off part, which the previous run's background chain never submitted because it died when that run ended. The two friction-off halves ran (1065 steps each). The nudge submit timed out without a job. Merged the parts with a new script and redrew the pinned phase diagram with the nudge panel marked as not surveyed yet.",
+   "result": "Unmodified engine with friction, counting a step as patterned when its band variance is at least 0.15 square sphere diameters: on the way up the first patterned step is at Gamma 2.55 (f* 0.30 and 0.33), 2.65 (0.38), 2.75 (0.44), 2.85 (0.50), 2.9 (0.57 and 0.65), 3.0 (0.74) and 3.15 (0.84); the f* 0.27 loop broke on its first step. At the stricter 0.5 threshold the onset is later or absent at f* 0.44 and above. Friction off: onset at Gamma 1.9 to 2.3 for f* 0.27 to 0.44 and at 4.0 to 5.4 for f* 0.50 to 0.84, so no patterned step at f* 0.50 to 0.84 below Gamma 3.5 at either threshold. Most patterned steps carry the label 'patterned, shape not clear' in both models.",
+   "takeaway": "The friction-off prediction holds. The prediction that both friction models form a pattern below Gamma 3.0 at every f* from 0.30 to 0.84 already fails for the unmodified engine at f* 0.74 and 0.84 (onset at 3.0 and 3.15). The nudge comparison, which is the point of the survey, waits for the nudge part. Nothing is judged yet."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Finish the survey with the nudge part alone, then judge it.",
+   "rationale": "It is the only missing part, about 1.1 GB of input; alone, a submit of that size should finish inside the 30-minute call limit (the 0.7 GB baseline part took 8 minutes)."
+  },
+  {
+   "direction": "Compare this survey's baseline labels with L0016's own labelling of the same loops.",
+   "rationale": "L0016 drew a baseline phase diagram from a separate labelling (E0170); the two should agree step for step, and any difference shows a labelling problem."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 635.0,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T16:06:00Z",
+  "actual_start": "2026-11-30T16:06:23Z",
+  "ended": "2026-11-30T16:50:00Z",
+  "interruptions": [
+   {
+    "start": "2026-11-30T16:08:00Z",
+    "end": "2026-11-30T16:38:12Z",
+    "cause": "Waited on three survey submit calls run in parallel; they shared copy bandwidth and none returned inside the service's 30-minute limit. I stopped the two friction-off clients at 16:29Z (the service created their jobs anyway); the nudge call timed out at 16:38Z with no job. Sleep could not be checked: pmset does not exist on this Linux machine."
+   }
+  ],
+  "cpu_hours": 0.035,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 65,
+   "end": 65
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0167",
+    "reason": "The nudge part has no Hatteras job: its submit timed out. A timer restarts the line at about 18:09Z to collect it if the service created it late, or to resubmit it alone."
+   }
+  ],
+  "limits_hit": "The service's 30-minute limit per submit call: three parallel submits of 1.1 to 1.7 GB of inputs each all ran past it, and the nudge part has no job."
+ }
+}
