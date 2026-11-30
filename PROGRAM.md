@@ -751,6 +751,19 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, Chris's instruction of Nov 30 08:53: zero-gap booking and a round-off overlap check (ran Nov 30 16:03Z)
+
+Started by Chris and three finished cluster jobs. Summary: `sessions/2026-11-30-L0009.json`.
+
+- Current state: built on the method branch. Every touch is booked at zero gap or just before
+  it (zero-gap booking, T0064), no check is measured from a negative start gap, and any overlap
+  beyond round-off stops the run with a report (round-off overlap check, T0069). The three saved
+  loop states are each stopped at once (E0181). The old booking let single overlaps grow over
+  successive restarts to about 1e-12 (E0165). Locally from time zero, after three fixes the runs
+  found, seed 2 reaches t = 6.5 with no stop, and seed 1 and f* 0.4 pass their earlier stops
+  before their CPU caps. One method test fails: it pins the old trajectory's first stack event.
+- Next: collect the three layers from time zero on Hatteras (E0182, jobs 166783, 166786, 166788).
+
 ### L0009, Chris's instruction of Nov 29 23:09: overlaps at the join loops, and a zero-gap booking trial (ran Nov 30 04:33Z)
 
 Started by Chris. Summary: `sessions/2026-11-29-L0009-6.json`.

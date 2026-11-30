@@ -1,5 +1,66 @@
 # L0009 Option four — progress
 
+## Current state (after the Nov 30 16:03Z run, summary sessions/2026-11-30-L0009.json)
+
+**Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip f9f31cf.**
+Chris's Nov 30 08:53 instruction (zero-gap booking everywhere, no negative start gaps, round-off
+overlap check, local t=1 runs, then three layers from zero on Hatteras, 24 h CPU cap) is BUILT:
+- edmd.py: P layout NP_FLOAT=28: P_OVL=18 (= 4 eps; threshold per gap = P_OVL x max magnitude:
+  coords, contact distance, speed*t, plate A om t, ballistic step terms), P_BK=19..22 booking-path
+  counters (before contact / at contact by velocity / by acceleration / opening stepped on),
+  P_OVR=23..27 overlap report (kind 1 pair 2 plate 3 wall, i, j, depth, t). first_contact_any:
+  book at 0 <= hv <= 1e-13 closing; at contact (hv < 0, or hv within floor with |dd| <= 1e-13)
+  judged by dd, then acceleration (dd 1e-10 later). Rider searches (rest_kernel) same, statuses
+  0/5/6 and 3 = overlap; edmd.rider_status maps/counts. plate_gap_root returns a time with gap >= 0
+  (plate_nonneg). Free-free and free-wall booking of the base engine UNCHANGED (question to Chris).
+- sim.py: OverlapStop(report); Simulation._set_ovl() (also widens old pickles' P),
+  book_counts(), overlap_scan(t), _overlap_stop(t); run_to scans after EVERY handler call and
+  sets self.last_call. Span checks: no poff / wall off / pair off / D0104 floor; _watch_from
+  judges a gap <= 0 at a piece start by rate (closing -> cut at once; opening -> watched from first
+  sample >= 0, or from first sample where it closes again while < 0). Wall vs plate crossing in
+  the same sample interval: earlier bisected crossing wins (stat wall_plate_ties).
+  _note_pull/_note_roll: every pulling contact dropped at a stack start logged with labels/slips,
+  and sliding contacts stopping within 1e-9 after it (run_on writes {"kind":"pull"} lines).
+- Scripts: run_on.py logs 'book', 'pull' lines, stops 'overlap' with report; diag/overlap_load.py
+  (saved state -> scan + run); diag/span_trace.py (spans holding given spheres). book0_probe.py
+  removed (trial is now the code).
+- Method tests: 134 pass, 1 fails: test_a_slow_touch_on_a_rider_hands_a_stack_to_python pins the
+  old first stack event (92-94 near 5.83; now 75-79). Left unchanged (question to Chris).
+  Command: PYTHONPATH=. python -m pytest -q -p no:cacheprovider --basetemp=$D/tmp/pytest
+  tests/test_rest.py tests/test_rest_engine.py tests/test_rest_kernel.py tests/test_stack.py
+  tests/test_plate_root.py tests/test_edmd.py tests/test_planar.py  (~60 s)
+- No caffeinate on this machine: launch local jobs with setsid nohup nice -n 10.
+- RUN PYTHON WITH `/Users/bizon/Projects/experiments/sequel.L0009/.venv/bin/python`; ALWAYS a CPU cap.
+
+Results this run:
+- E0165 collected (falsified): old booking let single overlaps grow over restarts to ~1e-12
+  (f* 0.4 pair 80-83 5e-14 -> 1.16e-12 over 123; saved stretch pair 30-34 -> 1.78e-13; seed 2
+  54-60 9.5e-12). evidence/E0165-results.json.
+- E0181 (supported): saved states stopped at once (86-94 4.95e-14, 30-34 5.17e-14, 22-26 5.08e-14).
+  To t=1 nothing happens (no stacks before 4.9). To 6.5 found: seed 1 wall 92 8.1e-7 at 5.935976
+  (wall/plate tie, fixed), seed 1 loop 79-80 at 5.9476019 (zero-gap re-booking, fixed), seed 2 wall
+  4.2e-15 (threshold term, fixed), f* 0.4 pair 41-42 2.1e-12 at 5.302676 (UNTRACED, gone after
+  fixes; first local run's checkpoint: runs/E0181/far_f04/prev.pkl at 5.29, built with ba96391).
+  Final code: seed 2 completes 6.5; seed 1 5.9544, f* 0.4 5.3031 at local caps, no stop.
+
+## What's next
+
+0. Collect E0182 (job ends restart the line; fallback timer set 480 min): per layer how far,
+   stopped_by, 'book' counters and stats (span_at_contact_*, wall_plate_ties), overlap report
+   traced (diag/span_trace.py from the job's cur.pkl via program fetch), loop sequence, 'pull'
+   lines (sliding_stopped_within_1e9). Write E0182 outcome + evidence.
+1. Trace the f* 0.4 41-42 overlap (above). Compare crossing times between inner-pair, wall,
+   plate and cell checks generally (only wall vs plate fixed).
+2. Chris's answers: base-engine free-free/wall booking; the pinned-trajectory test.
+
+## Jobs in flight
+
+- Hatteras 166783 (seed 1), 166786 (seed 2), 166788 (f* 0.4), E0182, submitted 16:33-16:36Z,
+  Slurm 30 h, run_on.py new:SEED:FSTAR 200 0.01 86400 out/run 3600 300; outputs out/run/run_on.log,
+  cur.pkl, prev.pkl. Mirror: sequel-data/mirror/E0182/hatteras-<job>/out/run/run_on.log.
+- No local jobs (active.jsonl empty).
+
+
 ## Current state (after the Nov 30 04:33Z run, summary sessions/2026-11-29-L0009-6.json)
 
 **Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`.** Engine
