@@ -1,0 +1,134 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0020",
+ "instruction": "lines/L0020/instruction.md",
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "status": "partly",
+   "answer": "Not yet confirmed, but there is a candidate: stiffness 1e8 with 80 kicks per contact time. On seed 1 it completed 120 cycles with no slowdown at the eight conditions that have finished, and it passes bulk physics at all four conditions that have a baseline. The stiffer settings tried (1e10 with 320 kicks, 1e9 with 80) survive too, but both fail bulk physics badly at Gamma 3.5, f* 0.3, depth 10: horizontal kinetic energy settles at 1.26 against the engine's 1.71, 78 block standard deviations off, with all seven quantities outside the limit. Chris's guess that a stiffer spring is needed does not hold at this condition. Still to come: the Gamma 5 conditions at depths 10 and 15 and the 3D case at all three settings, and seeds 2 and 3.",
+   "departures": "The energy check is not used as pass or fail. The referee's 1e-8 is out of reach (see below), and Chris answered that the 'no net gain' rule is not to be applied literally: 'If it passes bulk physics then we're good' (D0128). The energy error is reported beside every run. The 3D case is the 2400-sphere survival case for now; Chris's answer asks for the 60,000-sphere conditions next, and they are not started. Seeds 2 and 3 of the candidate were started before its seed-1 grid was complete, to save a night. Bulk physics can't be judged at the Gamma 3.5 depth-15 and Gamma 5 conditions: sequel's engine stalls there, and the 1998 C code crashed in every seed L0019 tried at Gamma 3.5 depth 15 and Gamma 5, f* 0.5, depth 5."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "status": "not_answered",
+   "answer": "Not yet. Stiffness 1e8 is the floor, because stiffness 1e7 failed bulk physics at Gamma 3.5, f* 0.5, depth 10 in an earlier run. So the back-off is in the step: the full grid at stiffness 1e8 with 40 kicks and with 20 kicks (seed 1) was submitted this run. Backing off barely saves anything in shallow layers: at depth 5 the three settings cost within 1.5 times of each other per cycle.",
+   "departures": "The order changed from 'confirm stiff, then relax': at the one condition that separates the settings, the stiff settings fail and the softer one passes, so the back-off starts from stiffness 1e8 with 80 kicks."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "status": "partly",
+   "answer": "Tables per setting are in lines/L0020/pinned/tuning-tables.md (seed 1 so far). Against sequel's engine on Hatteras, stiffness 1e8 with 80 kicks costs 0.30 against 0.059 CPU-seconds per cycle (5 times) at Gamma 3.5, f* 0.3, depth 5; 0.18 against 0.045 (4 times) at f* 0.5, depth 5; 4.9 against 0.32 (15 times) at f* 0.5, depth 10; and 8.4 against 2.3 (3.7 times) at f* 0.3, depth 10. Its largest overlap is 0.0005 to 0.0014 sphere diameters. Its energy error over a run is a net loss of 7e-7 to 2e-4 of the energy flow, except for a net gain of 7e-7 at Gamma 3.5, f* 0.5, depth 5. In single cycles the error ranges from -2e-4 to +3e-5. There is no cheapest passing setting yet, so the statement of what it costs against the stiffest setting and the baseline is still to come.",
+   "departures": "One seed only. Baseline CPU figures are from sequel's engine runs on Hatteras. The 1998 C code has no Hatteras timing at any grid condition."
+  }
+ ],
+ "headline": "Continued tuning grapenuts' spring stiffness and kicks per contact time. On seed 1, every finished run survived 120 cycles, at 22 conditions across three settings. Stiffness 1e8 with 80 kicks passes bulk physics everywhere a baseline exists, but the two stiffer settings fail at Gamma 3.5, f* 0.3, depth 10, so stiffer is not better there. The referee's 1e-8 energy limit is out of reach, at an estimated 1e5 to 3e6 kicks per contact time in deep layers. Seeds 2 and 3, a seed check of the failure, and a back-off to fewer kicks are running on Hatteras.",
+ "experiments": [
+  {
+   "experiment_id": "E0160",
+   "question": "Does grapenuts at stiffness 1e10 with 320 kicks per contact time survive 120 cycles and match the baselines' bulk physics at all grid conditions?",
+   "what_was_done": "Collected the finished seed-1 runs (6 of 13 conditions). Judged them against sequel's engine with the referee's bulk rule.",
+   "result": "All six completed 120 cycles with no slowdown. Bulk physics passes at three of the four conditions with a baseline. It fails at Gamma 3.5, f* 0.3, depth 10: horizontal kinetic energy is 1.26 against 1.71, 78 block standard deviations off, and the layer is thicker and sits lower. The energy error is a net loss of 7e-9 to 1.2e-6 of the energy flow, except a gain of 6e-9 at Gamma 3.5, f* 0.5, depth 5. Cost is 0.15 to 20 CPU-seconds per cycle. One condition (Gamma 5, f* 0.5, depth 15) had failed at start-up and had never been resubmitted. It was resubmitted this run.",
+   "takeaway": "The stiffest setting does not pass bulk physics at every condition, so it cannot be the passing setting unless the failure turns out to depend on the seed."
+  },
+  {
+   "experiment_id": "E0161",
+   "question": "Do the backed-off settings, stiffness 1e9 and 1e8 each with 80 kicks, still pass?",
+   "what_was_done": "Collected the finished seed-1 runs: 8 conditions at each setting. Judged them as above. Submitted seeds 2 and 3 at stiffness 1e8 with 80 kicks over the full grid.",
+   "result": "All 16 survived 120 cycles. Stiffness 1e9 fails at Gamma 3.5, f* 0.3, depth 10, the same way as stiffness 1e10 and by the same amount. Stiffness 1e8 passes there (worst quantity 1.1 standard deviations) and at the other three conditions with a baseline (worst 3.0, against a 3.62 limit). Deep layers lose 2e-5 to 2e-4 of the energy flow over a run. Contacts that end with more energy than they started with: 1 to 2 in 1,000 in Gamma 3.5 depth-5 layers, about 1 in 100 in deeper Gamma 3.5 layers, and up to 7 in 100 at Gamma 5, f* 0.3.",
+   "takeaway": "Stiffness 1e8 with 80 kicks is the candidate passing setting. Its seeds 2 and 3 are running."
+  },
+  {
+   "experiment_id": "E0158",
+   "question": "How do the energy error and the cost scale with the step in depth-15 layers?",
+   "what_was_done": "Fitted power laws to the finished 15-cycle runs at 80 and 320 kicks, for three stiffnesses at Gamma 3.5 and Gamma 5. Wrote the evidence file the checker asked for. The 1280-kick runs are still going.",
+   "result": "The net error falls roughly in proportion to the step (exponents 0.9 to 1.2), and the cost rises about in proportion to the kicks. Extrapolated, a net error of 1e-8 would need about 1e5 to 2.6e6 kicks per contact time. A 120-cycle run would then cost from about 230 CPU-hours (Gamma 3.5, stiffness 1e10) to hundreds of thousands (Gamma 5, stiffness 1e9).",
+   "takeaway": "The referee's 1e-8 is out of reach. The fit rests on two step sizes until the 1280-kick runs finish."
+  },
+  {
+   "experiment_id": "E0159",
+   "question": "Do the stiffest, finest settings bring every cycle of a shallow layer below 1e-8?",
+   "what_was_done": "Resumed the run that the end of the last session had killed at cycle 25 (Gamma 5, f* 0.3, stiffness 1e10, 2560 kicks) from its checkpoint, finished it, and wrote the outcome and evidence.",
+   "result": "No. At Gamma 5, f* 0.3, stiffness 1e10, the worst cycle is 1.8e-7, 5.6e-7 and 1.9e-7 at 320, 1280 and 2560 kicks: it does not fall with the step. At Gamma 3.5, f* 0.5, stiffness 1e10, every cycle is within 7.6e-9 at 1280 and 2560 kicks.",
+   "takeaway": "Hypothesis falsified. At Gamma 5, f* 0.3 the error has a floor that a finer step does not remove."
+  },
+  {
+   "experiment_id": "E0173",
+   "question": "Is the stiff settings' bulk failure at Gamma 3.5, f* 0.3, depth 10 caused by the setting, or by the seed (a different pattern state)?",
+   "what_was_done": "Registered and submitted seeds 2 and 3 at stiffness 1e10 with 320 kicks and at stiffness 1e9 with 80 kicks: four Hatteras jobs.",
+   "result": "Still running on Hatteras at the end of this run; no results yet.",
+   "takeaway": "If the new seeds also settle near 1.26, the stiff settings fail. If they settle near 1.71, the single-seed baseline isn't enough to judge this condition."
+  },
+  {
+   "experiment_id": "E0168",
+   "question": "Does stiffness 1e8 still pass with fewer kicks per contact time (40 and 20)?",
+   "what_was_done": "Registered it and submitted the full grid at seed 1 for both step sizes: 26 Hatteras jobs. The 40-kick jobs carry a 60 CPU-hour cap. The 20-kick jobs have no cap, following Chris's new rule for Hatteras jobs.",
+   "result": "Still running on Hatteras at the end of this run; no results yet.",
+   "takeaway": "This finds the cheapest passing step."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Run two more seeds of sequel's unmodified engine at Gamma 3.5, f* 0.3, depth 10 (L0019 owns the baselines).",
+   "rationale": "The baseline at the one condition that separates the settings is a single engine seed. If the layer can settle in two states, one seed of the baseline can't tell a setting effect from chance."
+  },
+  {
+   "direction": "Find out why the 1998 C code aborts with a root-finding assertion at Gamma 3.5 depth 15 and Gamma 5, f* 0.5, depth 5 (L0019's runs), or accept that these conditions have no baseline.",
+   "rationale": "Without a baseline at those conditions, bulk physics there can't be judged for any contact method, grapenuts included."
+  },
+  {
+   "direction": "Coordinate experiment, decision and blocker ids across lines that run at the same time.",
+   "rationale": "L0009 and L0020 both registered E0166 tonight (blocker B0011)."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 655.96,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.06,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0011"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T04:34:00Z",
+  "actual_start": "2026-11-30T04:34:47Z",
+  "ended": "2026-11-30T05:05:36Z",
+  "interruptions": [],
+  "cpu_hours": 1.75,
+  "cores_available": 33.3,
+  "disk_free_gb": {
+   "start": 71,
+   "end": 71
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0158",
+    "reason": "Depth-15 scaling runs at 320 and 1280 kicks are still on Hatteras."
+   },
+   {
+    "experiment_id": "E0160",
+    "reason": "Seven conditions of the stiffest setting are still running on Hatteras: Gamma 3.5 at depth 15, Gamma 5 at depths 10 and 15, and 3D. One of them, Gamma 5, f* 0.5, depth 15 (job 166487), was resubmitted this run."
+   },
+   {
+    "experiment_id": "E0161",
+    "reason": "Seed 1 of the Gamma 5 deep conditions and 3D at both settings; seeds 2 and 3 at stiffness 1e8 with 80 kicks, full grid (26 jobs)."
+   },
+   {
+    "experiment_id": "E0173",
+    "reason": "Seed check at Gamma 3.5, f* 0.3, depth 10: four jobs, about half an hour each."
+   },
+   {
+    "experiment_id": "E0168",
+    "reason": "Back-off to 40 and 20 kicks at stiffness 1e8, full grid at seed 1: 26 jobs."
+   }
+  ],
+  "limits_hit": "none. This Linux container has no pmset or uptime, so sleep was not measured. cores_available is 40 minus the 1-minute load average from /proc/loadavg. CPU hours: 1.69 from the two Hatteras jobs collected at the start (job records) plus about 0.06 local (five cycles of the resumed run at its 46 CPU-seconds per cycle). Chris's new rule of Nov 30 (no CPU cap on Hatteras jobs) was approved during this run. The 40-kick back-off jobs, the seed-2 and seed-3 jobs and earlier jobs still carry caps of 12 or 60 CPU-hours. All are expected to finish well under their caps. Any job that stops on its cap will be continued from its checkpoint without one. Budget: Under 50% of the weekly budget. Jobs submitted this run (4 + 26 + 26, plus one resubmission) are estimated at about 45 CPU-hours more on Hatteras."
+ }
+}

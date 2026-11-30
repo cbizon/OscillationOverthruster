@@ -155,6 +155,29 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
+## Status (Nov 30, 15:08Z run: checker's challenges only)
+
+No new experiments; jobs 166633 and 166635 still running at 15:10Z.
+- Seed wording fixed in the line state: ride seed 2 fails HIGH (+4.21 sd over
+  20-120, +4.95 sd over 40-120; no low spell); seed 3's low spell ends by
+  cycle ~40, then -1.39 sd over 40-120 (evidence/E0172-late-window.json,
+  tools/ride_late_window.py). Note: the sd is the within-run block spread of
+  one baseline; seed-to-seed spread is estimated by one control only.
+- tools/ride_window_judge.py: 'unmodified' label now from the exact
+  argument after --engine; E0171/E0172 results regenerated, only that label
+  changed (D0143, which also corrects the hand-written record times).
+- D0139 withdrawn as 'made'; D0144 (proposed) asks Chris whether the three
+  conditions may count as "both codes stall". Until then: "no baseline yet",
+  no further baseline submissions there.
+- B0012 (open, Chris): was the last run's in-place repair of two outcome
+  lines plus history rewrite (D0140/D0141) allowed? From now on: append
+  corrections, never rewrite committed history. Keep branch
+  line/L0019-submitted-1b74491 (job records of 166633-166637 point to it).
+- E0172 now unique: L0020's clash renumbered to E0173 (B0011 resolved by
+  Chris); mirror/E0172 holds only this line's jobs.
+- Rule for myself: every 'at' and run-condition time from `date -u` when
+  written.
+
 ## Status (Nov 30, 14:00Z run)
 
 Started by the service: E0151 jobs ended. No new instruction.
@@ -217,7 +240,8 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 1. Collect E0171 job 166633 (unmodified continuation) and judge:
    `uv run python tools/ride_window_judge.py E0171 220 evidence/E0171-results.json seed3=<mirror E0151/hatteras-166348/out/run/baseline.json>`.
    Outcome for E0171.
-2. When 166635 (seed-2 baseline, 1020 cycles) lands: rerun
+2. When 166635 (seed-2 baseline, 1020 cycles) lands: judge seed 2 against
+   ITS OWN baseline (checker's request), rerun
    `tools/ride_window_judge.py E0172 20 evidence/E0172-results.json seed3=... seed2=<its baseline.json>`
    and append a note to E0172's outcome.
 3. If the low state needs the method: find what in start-up captures does it
@@ -225,7 +249,9 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
    inelastic" removes horizontal energy). If it does not: ask Chris whether
    the bulk check should start from a settled unmodified state rather than
    from the initial condition (a change of comparison -> Chris).
-4. Freeze type 2 (capture rule: only a sphere really on top) remains; then
+4. Watch for Chris's answers on D0144 (both-codes-stall widening) and
+   B0012 (in-place ledger repair); apply them.
+5. Freeze type 2 (capture rule: only a sphere really on top) remains; then
    3D Gamma 5 f* 0.44.
 
 ## Jobs in flight

@@ -298,6 +298,29 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0020 (grapenuts), tuning continued: first grid verdicts (ran Nov 30 04:34Z)
+
+Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`.
+
+- Seed 1 has finished at 22 grid conditions across three settings
+  (stiffness 1e10 with 320 kicks per contact time, 1e9 with 80, 1e8 with 80).
+  Every one completed 120 cycles with no slowdown.
+- Bulk physics: at Gamma 3.5, f\* 0.3, depth 10 both stiff settings fail
+  badly (horizontal kinetic energy 1.26 against the engine's 1.71, 78 block
+  standard deviations), while stiffness 1e8 with 80 kicks passes there and at
+  every other condition with a baseline. Seeds 2 and 3 of the stiff settings
+  at that condition are running, to tell a setting effect from a
+  seed-chosen state (E0173).
+- Energy: the referee's 1e-8 per cycle is out of reach (depth-15 layers
+  would need about 1e5 to 3e6 kicks per contact time, hundreds to hundreds of
+  thousands of CPU-hours a run; evidence/E0158-results.json). As Chris
+  answered, the energy error is reported beside each run, not used as a gate
+  (D0128).
+- Running: seeds 2 and 3 at stiffness 1e8 with 80 kicks over the full grid
+  (E0161), and the back-off to 40 and 20 kicks at stiffness 1e8 (E0168).
+  Tables per setting: `lines/L0020/pinned/tuning-tables.md`.
+- The 1998 C code crashed in every seed at Gamma 3.5 depth 15 and Gamma 5,
+  f\* 0.5, depth 5 (L0019's runs), so those conditions have no baseline.
 ### L0013 (phase diagrams), no new instruction: pattern at every step of the three fast passes (ran Nov 30 04:35Z)
 
 - Current state: all three 3D fast passes (friction off, nudge, unmodified
@@ -1103,6 +1126,24 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   container), and a read-only Hatteras job (E0095, D0062) found no copy
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
+
+### Checker's challenges answered, Nov 30 15:08Z (L0019)
+
+Session summary: `sessions/2026-11-30-L0019-2.json`. No instruction; started
+by the service for the checker's open challenges. No new experiments; both
+Hatteras jobs (E0171, E0172) still running.
+
+- **Seed wording corrected:** ride seed 2 failed by running about 1.4% high
+  in horizontal kinetic energy, with no low-energy spell; seed 3's low spell
+  ends by about cycle 40, after which it sits 1.4 sd below the baseline
+  (`evidence/E0172-late-window.json`).
+- **"Both codes stall" widening withdrawn:** put to Chris as a proposal
+  (D0144, replaces D0139); those conditions are "no baseline yet".
+- **In-place ledger repair of the last run:** put to Chris (blocker B0012).
+- **Judge mislabel fixed:** ride runs are no longer labelled "unmodified" in
+  the E0171 and E0172 result files; nothing else changed. Record times
+  corrected by D0143.
+- The E0172 id clash with L0020 is gone: L0020's experiment is now E0173.
 
 ### Baselines collected, ride fails at two new seeds, Nov 30 14:00Z (L0019)
 
@@ -2284,3 +2325,10 @@ Earlier items (before Nov 18) are in the git history of this file.
   probably Chris's fallback), judge bulk physics with `tools/tune_judge.py`,
   add seeds 2 and 3 where seed 1 passes, and back off toward the cheapest
   passing setting (`lines/L0020/progress.md`).
+- **Grapenuts (L0020), from the Nov 30 04:34Z run:** collect seed 1 at the
+  Gamma 5 deep conditions and 3D (E0160, E0161), the seed check at Gamma 3.5,
+  f\* 0.3, depth 10 (E0173), seeds 2 and 3 at stiffness 1e8 with 80 kicks
+  (E0161) and the back-off to 40 and 20 kicks (E0168); rejudge and rebuild
+  `lines/L0020/pinned/tuning-tables.md`; then the 3D 60,000-sphere
+  conditions Chris asked for after the survival case
+  (`lines/L0020/progress.md`).

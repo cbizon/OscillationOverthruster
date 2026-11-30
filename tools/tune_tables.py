@@ -1,0 +1,111 @@
+"""L0020 tuning: one table per grapenuts setting, from the bulk judge output.
+
+Reads one or more judge files written by tools/tune_judge.py and writes a
+Markdown page with, for each (stiffness, kicks per contact time) setting and
+each grid condition and seed: survival, bulk verdict against the baseline,
+the quantity furthest from the baseline, the energy error (net over the run
+and the range of single cycles, both signs, as a fraction of the booked
+throughput with the springs' dissipation counted), the share of whole
+contacts that gained energy, the largest overlap, and CPU seconds per cycle
+beside the baseline's (sequel's engine on Hatteras, from its own run summary).
+
+    uv run python tools/tune_tables.py evidence/E0160-E0161-judge.json [...] --out lines/L0020/pinned/tuning-tables.md
+"""
+
+import argparse
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+MIRROR = Path("~/Projects/experiments/sequel-data/mirror").expanduser()
+HERE = Path(__file__).resolve().parent.parent
+GRID = [(g, f, d) for g in (3.5, 5.0) for f in (0.3, 0.5) for d in (5.0, 10.0, 15.0)] + [(5.0, 0.44, 5.42)]
+NAMES = dict(zcm="centre-of-mass height", thickness="layer thickness", ke_vertical="vertical kinetic energy",
+             ke_horizontal="horizontal kinetic energy", temp_vertical="vertical temperature",
+             temp_horizontal="horizontal temperature", plate_contact="plate-contact fraction")
+
+
+def baseline_cpu(artifact):
+    for rec in (HERE / "evidence").glob("*/hatteras-*.json"):
+        r = json.loads(rec.read_text())
+        if r.get("artifact_id") == artifact:
+            s = Path(r["mirror"]) / "out" / "run" / "summary.json"
+            if s.exists():
+                d = json.loads(s.read_text())
+                return d["cpu_seconds"] / d["cycles_completed"]
+    return None
+
+
+def contacts(path):
+    s = json.loads((Path(path) / "summary.json").read_text())["soft"]
+    closed = s.get("contacts_closed") or 0
+    return (s.get("contacts_gained", 0) / closed if closed else None), s.get("contact_gain_sum"), s.get("contact_gross_sum")
+
+
+def fmt(x, spec="%.1e"):
+    return "–" if x is None else spec % x
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("judges", nargs="+", type=Path)
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args()
+    rows = []
+    for j in args.judges:
+        rows += [r for r in json.loads(j.read_text())["rows"] if r.get("run") and r.get("state") == "COMPLETED"]
+    cpu_cache = {}
+    settings = sorted({(r["stiffness"], r["steps"]) for r in rows}, reverse=True)
+    out = ["# Grapenuts tuning: results per setting", "",
+           f"Updated {datetime.now(timezone.utc):%Y-%m-%d %H:%M}Z from {', '.join(str(j) for j in args.judges)}, "
+           "drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it "
+           "become springs applied as small kicks. Only two of its settings change here: the spring stiffness "
+           "and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; "
+           "2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.",
+           "",
+           "Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **bulk** = the referee's "
+           "rule (each quantity's 100-cycle mean, cycles 20 to 120, within 3.62 block standard deviations of a "
+           "10-block baseline) against sequel's unmodified engine; 'no baseline yet' where no run of sequel's engine "
+           "or of the 1998 C code has completed the condition. **worst** = the bulk quantity furthest from the baseline, in "
+           "block standard deviations, with grapenuts' and the baseline's means. **net** and **cycles** = energy "
+           "error (energy change minus all booked energy flows, springs' dissipation counted) as a fraction of the "
+           "booked throughput: summed over the run, and the smallest and largest single cycle; negative is a loss. "
+           "**gaining contacts** = share of whole spring contacts that ended with more energy than they started "
+           "with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts "
+           "then the baseline engine at the same condition on Hatteras.", ""]
+    for k, n in settings:
+        out += [f"## Stiffness {k:.0e}, {n:.0f} kicks per contact time", "",
+                "| condition | seed | survived | bulk | worst | net | cycles | gaining contacts | overlap | CPU s/cycle (grapenuts / baseline) |",
+                "|---|---|---|---|---|---|---|---|---|---|"]
+        sel = [r for r in rows if (r["stiffness"], r["steps"]) == (k, n)]
+        for g, f, d in GRID:
+            for r in sorted((r for r in sel if (r["cond"]["gamma"], r["cond"]["f_star"], r["cond"]["depth"]) == (g, f, d)),
+                            key=lambda r: r["seed"]):
+                ru = r["run"]
+                cond = f"Gamma {g:g}, f* {f:g}, " + ("3D" if r["dim"] == 3 else f"depth {d:g}")
+                surv = f"{ru['cycles']}/120 ({ru['slow_episodes']})" + ("" if ru["outcome"] == "completed" else f" {ru['outcome']}")
+                base = r.get("baseline")
+                if ru["outcome"] != "completed":
+                    bulk, worst = "not yet", ""
+                elif r.get("bulk_passes") is None:
+                    bulk, worst = "no baseline yet", ""
+                else:
+                    bulk = "pass" if r["bulk_passes"] else "**fail**"
+                    q, v = max(r["quantities"].items(), key=lambda kv: abs(kv[1]["sigmas"]))
+                    worst = f"{NAMES[q]} {v['sigmas']:+.1f} ({v['candidate_mean']:.3g} vs {v['baseline_mean']:.3g})"
+                share, _, _ = contacts(ru["path"])
+                bcpu = None
+                if base:
+                    a = base["artifact"]
+                    cpu_cache.setdefault(a, baseline_cpu(a))
+                    bcpu = cpu_cache[a]
+                out.append(f"| {cond} | {r['seed']} | {surv} | {bulk} | {worst} | {fmt(ru['net_residual'], '%+.1e')} | "
+                           f"{fmt(ru['cycle_min'], '%+.1e')} to {fmt(ru['cycle_max'], '%+.1e')} | {fmt(share, '%.2g')} | "
+                           f"{fmt(ru['max_overlap'], '%.1e')} | {ru['cpu_per_cycle']:.3g} / {fmt(bcpu, '%.3g')} |")
+        out.append("")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text("\n".join(out) + "\n")
+
+
+if __name__ == "__main__":
+    main()
