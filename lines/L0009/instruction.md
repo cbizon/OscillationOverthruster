@@ -92,3 +92,27 @@ Then answer plainly:
 - In each loop, what is the physically right outcome of the touch: do the two stay in contact and press, or separate?
 
 Write the three sequences as a pinned file for this line, in plain words with the numbers, so I can read it cold. Propose a fix only after the sequences are written, and say for each proposed fix which step of the sequence it changes.
+
+## 2026-11-29 23:09, Chris, from a discussion
+
+I read the join-loop sequences. Do not build fix 1 (measuring the dropped pair's next touch from its restart gap), and hold fix 2 for now. Fix 1 adds one more place where an overlap is allowed to get deeper, and I think the overlap itself is the problem.
+
+My understanding now: at seed 1 and f* 0.4 the pull is probably right, and the pair should separate. The loop comes from two things together: every touch is booked slightly inside contact, so the pair restarts overlapped, and the search then decides "closing" from the sign of a velocity that is zero to round-off. At seed 2 the pull comes from a contact with a 4e-9 slip being treated as fully sliding.
+
+I am worried about the overlap. Once two spheres overlap, nothing in the code removes it; it only goes away if the pair separates on its own. And since Nov 27 several checks measure a crossing from a start gap that is already negative, so an overlap can get deeper at each restart. The only backstop is the 2e-8 check, which stops the run.
+
+Answer these, in order:
+
+1. Is the pull at seed 1 and f* 0.4 right? Test it independently of the push calculation. From each saved state (E0142), treat the touching pair (93-94 at seed 1, 14-20 at f* 0.4) as an ordinary collision with no join, and follow both stacks forward for 1e-5. Does the pair separate and stay apart, or come back and press within that time? Give the gap, normal velocity and normal acceleration of the pair at 1e-8, 1e-7, 1e-6 and 1e-5. Also follow the state the code actually produces (contact dropped, parts restarted) out to 1e-5, since the last run stopped at 1e-6.
+
+2. Where exactly is a touch booked? The pinned file says where the squared-gap measure reaches -0.5e-13, but the restarted pairs sit near -1e-13. Which is it, and why the difference?
+
+3. How deep do overlaps get? For each of the three layers, over the whole run up to its loop: the deepest overlap of any pair of spheres, and of any sphere with the plate or a wall, with when it happened and which pair. How many times did a check measure a crossing from an already-negative start gap, and what was the deepest such start gap? Does the overlap of any one pair get deeper over successive restarts? Show the numbers.
+
+4. Why are touches booked inside contact at all? List each rule that accepts or creates an overlap (the 1e-13 contact band, the round-off rule, reporting the touch at half the tolerance, the start-gap offsets at the wall, inside a stack and at the plate), and for each say what failure it was added to fix and whether that failure is still fixed today.
+
+5. What happens if touches are booked at zero gap or just before it, never inside, and a pair already at contact is judged by its normal velocity, and by its normal acceleration when the velocity is at round-off? Build this as a trial on the method branch and run it from the three saved states only, not the full layers. For each: where the first call differs from the current code, how often the new path ran, whether the loop is gone, and what the deepest overlap is afterwards. Say plainly what breaks, in particular whether the Nov 28 failure (the join landing while a contact is still labelled sliding for less than 1e-9) comes back, and where.
+
+6. Given 1 to 5: what do you now propose, and which step of each pinned sequence does it change? Do not build it; I want to read the answers first.
+
+Update the pinned sequences file with anything this changes, including the checker's point that at seed 1 and f* 0.4 the pair stays overlapped for about 1e-6 while it opens.

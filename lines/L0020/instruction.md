@@ -22,3 +22,23 @@ Details:
 - Before the layer runs, measure the energy error of an isolated two-ball spring collision at the settings you use, so the layer error has something to be compared against.
 - What I want to see at the end is one table per setting worth showing: each condition, pass or fail on each check, the bulk quantities against the baseline, the energy error, the largest overlap, and CPU seconds per cycle next to the baseline's. Then a short statement of what the cheapest passing setting costs relative to the stiffest one and to the baseline.
 - If no setting passes, say which check fails, at which conditions, and how it trends with each knob.
+
+## 2026-11-29 23:19:52, Chris, from the dashboard
+
+You asked:
+
+> For the fallback energy check, 'no net gain over a run at any condition': should a net gain far smaller than the cycle-to-cycle error count as a fail? At the stiff settings, shallow Gamma 3.5 layers end runs with net gains of 2e-10 to 4e-8 of the energy flow, against single cycles of plus or minus 1e-8 to 3e-7.
+
+Answer:
+
+I don't understand where that rule came from.  Don't apply it literally.  If it passes bulk physics then we're good.
+
+## 2026-11-29 23:21:16, Chris, from the dashboard
+
+You asked:
+
+> Is 'the 3D case' the Gamma 5, f* 0.44 survival case (2400 spheres, width 20), as I assumed, or do you also want the 3D bulk conditions with 60,000 spheres?
+
+Answer:
+
+first the survival case, then the 60k
