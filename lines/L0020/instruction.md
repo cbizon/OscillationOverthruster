@@ -32,3 +32,13 @@ You asked:
 Answer:
 
 I don't understand where that rule came from.  Don't apply it literally.  If it passes bulk physics then we're good.
+
+## 2026-11-29 23:21:16, Chris, from the dashboard
+
+You asked:
+
+> Is 'the 3D case' the Gamma 5, f* 0.44 survival case (2400 spheres, width 20), as I assumed, or do you also want the 3D bulk conditions with 60,000 spheres?
+
+Answer:
+
+first the survival case, then the 60k
