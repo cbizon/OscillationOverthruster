@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-29",
+  "line_id": "L0009",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account of the three join loops can be trusted. All six Asked items were answered as worded. Every number I checked is in the evidence, every checksum matches, and the engine code supports the mechanism given for seed 2. Chris should know two things. First, the pair 'really separates' at seed 1 and f* 0.4 only in the sense that it starts moving apart. The two spheres stay overlapped by about 4e-14 for roughly a millionth of a time unit, which is exactly the window fix 1 has to handle. Second, the line's own experiment was registered after its data existed, and the line again ignored most of my previous review's open points.",
+  "findings": [
+    {
+      "title": "The probe experiment was registered after its data existed, and its registration is timestamped after its own outcome.",
+      "detail": "The probe's outputs on disk are from 01:11:01 to 01:11:12. The probe script was committed on the method branch at 01:12:01, a minute after it ran, so the data came from an uncommitted version. The artifact (A0250) was recorded at 01:12:30. The registration of the event-sequence experiment (E0143) went into git in the same single commit as its outcome, at 01:18:09. Its 'at' says 01:27, which is after its own outcome ('at' 01:22) and nine minutes after the run's last commit. Nothing shows the hypothesis and judging criteria were fixed before the results were seen. The criteria (a), (b) and (c) match the evidence file's 'judgement' block key for key. Two things soften this. The registered hypothesis (all three loops are the Nov 28 failure) came out falsified for two of three loops, so it was not tailored to succeed. And the experiment is a measurement Chris asked for, not a claim.",
+      "action": "Commit the registration, and the probe script, before running the probe, as earlier runs did. Take every 'at' from the clock (date -u) when the record is written. This is the fifth review in a row to raise invented 'at' times."
+    },
+    {
+      "title": "At seed 1 and f* 0.4 the pair starts moving apart at once but stays overlapped for about a millionth of a time unit.",
+      "detail": "The evidence follows the pair after the drop. Relative normal velocity turns opening within 1e-14 and grows steadily, with acceleration +0.114 at seed 1 and +0.062 at f* 0.4. The gap itself stays at -4.4e-14 to -4.8e-14 through 1e-8. At seed 1 it is back above zero (+1.1e-14) only at 1e-6. At f* 0.4 it is still -1.3e-14 at 1e-6, and it would reach zero at about 1.2e-6. The pinned file and the summary say '1e-14 later the pair is already opening' and 'the pair really opens and never closes again'. The first is true of the velocity, not of the gap. The second goes beyond a window that ends at 1e-6. The diagnosis still holds: the search books a touch for a pair that is below its floor and approaching at 1e-17 to 1e-16. But fix 1 must keep the restarted pair from being re-touched for the whole of that window, about a million times longer than the 1e-14 the text suggests.",
+      "action": "In the pinned file, say the overlap persists until about 1e-6 (seed 1) or 1.2e-6 (f* 0.4), and drop 'never'. Or follow the pair to 1e-5 and report it. When fix 1 is built, show on the two saved states that no re-touch of that pair is booked before the gap crosses zero, and count how often the new path runs."
+    },
+    {
+      "title": "The seed 2 mechanism (the plate rider sliding on its 1e-10 leftover slip) is inferred, not measured.",
+      "detail": "The evidence shows the engine's own view of the pair closing from the restart: rate of change of the squared gap -2.3e-16 at the restart, -1.0e-12 one picosecond later, which implies a closing acceleration of about 0.5. The probe's single-stack view, in which sphere 25 rolls, opens instead. I read the plate-ride code. A rider with any nonzero slip slides with full friction until the slip reaches zero, here for about 6e-11. That fits a closing acceleration of order mu times g. So the account is right in substance. But no record holds the rider's starting slip, its labelled mode or its roll time. Fix 2 rests on this.",
+      "action": "When fix 2 is built, log the rider's starting slip and roll time at seed 2's hand-over. Show the engine's view of the pair then matches the probe's opening view until 27-on-22 rolls, about 1.09e-9 later."
+    },
+    {
+      "title": "Four of my previous review's six actions were neither done nor answered.",
+      "detail": "Answered: the answer now says this join loop has stopped the line since Nov 27 through five fixes. The registered hypothesis started from the Nov 28 cause of a sliding-versus-rolling label disagreement, as I asked, and found it holds only for seed 2. There was no history rewrite this run, and open_blockers is now correct. Not addressed and not mentioned: the 'at' times (still invented, finding one above), the uncommitted store-widening script and its missing test, the counter for the plate and wall start-gap offset, and a corrective record for the misreported cost rate of the f* 0.4 run-on (E0137). CLAUDE.md asks that every open challenge on the line be answered in the session. The run took 13 minutes of its hour, so time was not the limit.",
+      "action": "Next run, either do these three code and record items or say in the summary why each is deferred."
+    },
+    {
+      "title": "Small inaccuracies in the definitions and numbers that Chris reads.",
+      "detail": "The search floor term and the pinned file say a touch is booked where the squared-gap measure reaches -0.5e-13. All four restarts sit at -0.88e-13 to -1.03e-13, which is near the full tolerance of 1e-13, not half of it. Either the booking level or the description is off. The ledger outcome says every pushing labelling at seed 1 and f* 0.4 rolls a contact slipping at '0.002 to 0.04'. At seed 1 the all-rolling labelling also rolls the side-wall contact slipping at 0.66, and the single switches that push have slips of 0.0019 to 0.008, or the new contact's own 0.04. None of this changes a conclusion.",
+      "action": "Check where the search really books a touch (half or full RIDER_GAP_TOL), and correct the term T0054 by appending an updated term record."
+    }
+  ],
+  "checked": [
+    "Every file of the probe's data (A0250) matches the size and checksum in the evidence and the manifest.",
+    "Each pull, push-under-other-labels value, gap, velocity, acceleration and search-view number quoted in the answers and the pinned file appears in the event-sequence evidence.",
+    "Seed 2's 27-on-22 contact rolls 1.09e-9 after the restart (6.588484910409646 against 6.588484909318842), after which the pair's acceleration is -0.73 closing. With that contact rolling, the new contact pushes at +0.76.",
+    "At seed 1 and f* 0.4 every contact that switched to rolling makes the new contact push has a measured slip of at least 0.0019, so the 'separate' outcome is the self-consistent one. With the contact dropped, the pair opens and no other contact changes label within 1e-6.",
+    "The plate-ride code slides a rider whenever its starting slip is nonzero, which supports the seed 2 re-touch account.",
+    "Cluster CPU of 0.71 hours is the sum of the four job records (0.526, 0.102, 0.049, 0.035). The 330 calls and 1550 CPU seconds of the f* 0.4 run-on and seed 1's 308 looping calls are in the evidence.",
+    "Every experiment of the run belongs to L0009, and the line note and state match the evidence, apart from the wording in finding two.",
+    "No history rewrite this run. The only line-branch commit is the run's record commit, and the probe script is on the method branch.",
+    "program check passes. The latest approval is from Nov 24, so none in the last day.",
+    "sequel-data is 947 MB of the 15 GB limit, free disk is 72 GB against the 40 GB floor, tmp/ is empty, and active.jsonl is empty. Nothing new was written outside the program's folders apart from the agent tool's own session files, and pytest's default folder is unchanged since the previous run."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "I don't understand the join loop that now stops all three layers. Two things touch, the new contact \"pulls\" and is dropped, and then they touch again at the same instant. Something nonphysical is going on. Before building any fix (no complementarity solve, no collision fallback yet), give me the exact sequence of events at each of the three loops: seed 1 at 5.9228, f* 0.4 at 5.3708, seed 2 at 6.5885. Use the states saved just before each loop (E0142).",
+      "verdict": "answered",
+      "finding": "Copied word for word. It used the saved cluster states, built no fix, and gave all five numbered steps for each loop in the pinned file: the touch, the contacts with labels and the rule behind each, pushes under other labellings, the pair followed to 1e-6, and the search's view. The one step 4 caveat is in finding two: 'opens' means the velocity, and the overlap lasts about 1e-6."
+    },
+    {
+      "asked": "Is this the same failure as the one traced on Nov 28 (a contact with a tiny slip labelled sliding makes the new contact pull; it sticks a moment later and the pair closes; the re-touch is booked at the original instant)? Yes or no for each of the three loops, with the numbers that show it.",
+      "verdict": "answered",
+      "finding": "Copied word for word. No, no, yes, each with the numbers, all of which are in the evidence. It corrects my previous review's assumption that all three were the Nov 28 failure."
+    },
+    {
+      "asked": "If yes: why did the slip floor and the other fixes since Nov 28 not prevent it here?",
+      "verdict": "answered",
+      "finding": "Copied word for word. For seed 2, the slip of 4.2e-9 is above both the 1e-9 rolling threshold and the 1e-10 slip floor, and the plate rider does not share the stack's slip floor. The second part is consistent with the code but was not measured (finding three)."
+    },
+    {
+      "asked": "If no: what is the sequence instead?",
+      "verdict": "answered",
+      "finding": "Copied word for word. The search counts a pair that is overlapped below its floor and approaching at a round-off rate as a new touch. The evidence supports it."
+    },
+    {
+      "asked": "In each loop, what is the physically right outcome of the touch: do the two stay in contact and press, or separate?",
+      "verdict": "answered",
+      "finding": "Copied word for word. Separate, separate, press. 'Physically right' is honestly limited, in its departure, to consistency with measured slips and the pair's own motion. That is the right test for Coulomb contacts. Not checked against an independent solver."
+    },
+    {
+      "asked": "Write the three sequences as a pinned file for this line, in plain words with the numbers, so I can read it cold. Propose a fix only after the sequences are written, and say for each proposed fix which step of the sequence it changes.",
+      "verdict": "answered",
+      "finding": "Copied word for word. The pinned file exists, is listed in the line's pinned items, and defines its terms. Three fixes are proposed, each tied to a step, and none was built. No time went to work no item asked for."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started at 01:05:21, 21 seconds after its scheduled time, and made its single commit at 01:18:09, 13 minutes in all. The machine did not limit the science: the probe needed about a minute of local CPU, and the cluster jobs had finished before the run. CPU of 0.71 cluster hours matches the job records. The local 0.1 hours is a stated upper bound, not a measurement. Sleep can't be checked because pmset doesn't exist on this Linux worker, and the file times show no gap. Nothing is left running. The line is waiting on Chris's answer about fixes 1 and 2.",
+    "discrepancies": [
+      "Ledger 'at' times run from 01:20 to 01:27, after the run's last commit at 01:18:09. The probe experiment's registration (01:27) is later than its outcome (01:22).",
+      "The local CPU figure is an upper bound from the probes' caps, as the summary says, not a measured value."
+    ]
+  }
+}
