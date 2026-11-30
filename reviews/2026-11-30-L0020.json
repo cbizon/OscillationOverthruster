@@ -1,0 +1,79 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The numbers the run reports are right: every cost, bulk margin, energy range and overlap I recomputed from the judge output matches. Item 1 is not answered as Chris worded it. Every setting fails Chris's bulk check at Gamma 3.5, f* 0.3, depth 10 in at least one seed, and the run excused that with its own decision (D0142) rather than asking Chris, yet the answer still opens with 'Yes'. Chris should also know that the test meant to settle that condition had mostly finished before the run ended, and the summary calls it 'no results yet'. Its finished runs support the line's reading: sequel's own engine also lands in the calm state from a fresh start, in two of the four runs that got going. But six of the engine's ten fresh starts never got past the first cycle, so that test will be much weaker than registered.",
+ "findings": [
+  {
+   "title": "The answer to item 1 opens with 'Yes', though by Chris's check no setting passes yet",
+   "detail": "Chris's check is that bulk physics agrees with the baseline at every condition that has one, in three seeds. At Gamma 3.5, f* 0.3, depth 10 there is a baseline, and every setting fails it in at least one seed. Stiffness 1e8 with 80 kicks passes seed 1 and fails seeds 2 and 3, by 74.5 and 76.2 block standard deviations against a limit of 3.62. The run's decision not to count these 'calm state' failures (D0142) is recorded as made, not proposed. It changes the check Chris wrote, which decides whether item 1 is answered, so it is Chris's call. The reasoning behind it is sound, and the departure is disclosed. The fault is the lead word, and a rule change made without asking. The line's state is worded more carefully ('passes with three seeds apart from that condition').",
+   "action": "Start the item-1 answer with 'Not yet, as the check reads: every setting fails at Gamma 3.5, f* 0.3, depth 10 in some seeds, because that condition has two lasting states.' Re-record D0142 as proposed, and ask Chris whether a run that lands in the calm state should count as a fail, giving the state counts below."
+  },
+  {
+   "title": "Most of the jobs the summary calls 'still running, no results yet' had finished and been recorded before the run ended",
+   "detail": "Between 15:21Z and 15:41Z the service committed records showing these jobs had ended: 16 of the 20 two-state test jobs (E0175), 22 of the 39 back-off jobs (E0174), 13 of the 26 jobs for seeds 2 and 3 at 20 kicks (E0168), and one 60,000-sphere pilot each for grapenuts and sequel's engine (E0176, E0177). The summary was committed at 15:41:53Z and says none of these has results. I read the two-state runs myself, as mean horizontal kinetic energy over cycles 20 to 120. Grapenuts at stiffness 1e8 with 20 kicks landed in the calm state (1.27 to 1.28) in six of ten fresh starts: seeds 4, 6, 7, 8, 10 and 11. The other four (seeds 5, 9, 12, 13) landed in the baseline's state (1.72 to 1.74). Sequel's unmodified engine landed in the calm state in two of its four completed runs (seeds 7 and 8, at 1.26 and 1.27) and in the baseline's state in two (seeds 5 and 6, at 1.71). Counting earlier runs, grapenuts is calm in 15 of 21 and the engine in 2 of 6. Fisher's two-sided test gives p = 0.15. With the 20-kick runs alone it is 7 of 11 against 2 of 6, p = 0.33. So the data in hand support the line's reading that the condition has two states the physics itself can reach. When the run wrote 'sequel's own engine holds the calm state', its only support was an engine run continued from a checkpoint of another line's method (L0019's ride method, E0171); now there is direct support. The pilots also came in: at Gamma 6, f* 0.84, grapenuts costs 111 CPU-seconds per cycle against 16.7 for the engine, and the Gamma 3, f* 0.44 grapenuts pilot was at about 1,000 CPU-seconds per cycle after two cycles.",
+   "action": "Collect these jobs at the start of the next run. Judge the two-state test as registered, and write its outcome with the counts above. Replace 'no results yet' in the line's next note with the result."
+  },
+  {
+   "title": "Six of the engine's ten fresh starts at the two-state condition never finished their first cycle",
+   "detail": "In the two-state test (E0175), sequel's unmodified engine finished 120 cycles only for seeds 5 to 8. Seed 10 crashed in cycle 1 with 'non-physical state: sphere pair overlaps'. Seed 12 stopped as 'time frozen in cycle 1' after four slow episodes. Seeds 4, 9, 11 and 13 were still in cycle 1 at the last mirror, after 15 to 30 CPU-minutes of hundreds of millions of tiny plate and pair collisions. The registration planned twelve engine counts, ten new and two earlier. At most six will exist, so the Fisher test will be weak, and it cannot pass its own falsification test ('at most one of twelve').",
+   "action": "Cancel the four stuck engine jobs with a reason. Register a replacement that gets engine counts some other way, such as a settled start or another seed range, or state the test's actual size. Record the engine's cycle-1 failures at this condition for L0019, which owns the baselines."
+  },
+  {
+   "title": "Record times are still typed by hand, and some are later than the commits that hold them",
+   "detail": "The four new registrations (E0174 to E0177) are stamped 15:12:00Z. They were committed at 15:07:04Z, and their jobs started from 15:09Z. The outcomes and D0142 say 15:30:00Z, and the line's update and note say 15:45:00Z, though the run's last commit was at 15:41:56Z. The registrations were committed before their jobs, so nothing was registered after the fact. But the times on record are wrong, after my last review raised the same problem.",
+   "action": "Take every 'at' from the clock (date -u) at the moment of writing. If a later record needs it, note the true times in a correction decision."
+  },
+  {
+   "title": "Chris asked how the result moves with the two knobs where both codes stall, and the summary doesn't show it",
+   "detail": "For conditions where neither sequel's engine nor the 1998 C code completes (Gamma 3.5 depth 15, and the Gamma 5 conditions), Chris asked to 'say so and show how the result moves with the two knobs'. The summary says bulk can't be judged there. The pinned tables list each setting's runs separately, but nothing compares the bulk means across settings at those conditions.",
+   "action": "Add a table to the pinned tuning tables for each of those conditions: rows are settings, columns are the seven bulk means, with the seed-to-seed spread where three seeds exist."
+  },
+  {
+   "title": "The judge evidence cites mirrored run folders by path only, without size or checksum",
+   "detail": "evidence/E0160-E0161-judge.json is the source of nearly every number in the summary. Each row points to a run folder under sequel-data/mirror and an artifact id, but records no size or SHA-256 for the summary, audit and quantities files it read. The file itself matches the checksum quoted in evidence/E0173-results.json.",
+   "action": "Have tools/tune_judge.py record path, size and SHA-256 for each input file it reads."
+  }
+ ],
+ "checked": [
+  "Each 'asked' entry is Chris's item from lines/L0020/instruction.md word for word, and all the work served those items.",
+  "The 93 collected runs (13 + 13 + 39 + 15 + 13 over five settings) all completed 120 cycles with zero slow episodes, by the judge output.",
+  "Bulk at the three conditions with a one-state baseline passes for every setting and seed, worst 3.03 block standard deviations against 3.62.",
+  "The seed-check numbers hold: stiffness 1e10 with 320 kicks passes seed 2 at -3.26 (horizontal kinetic energy 1.69 against 1.71) and fails seed 3 at -75.0; stiffness 1e9 with 80 kicks fails seeds 2 and 3.",
+  "Cost per cycle at stiffness 1e8 with 20 kicks (0.19, 0.14, 1.55, 2.45 CPU-seconds) and per grid seed (5.0, 7.9, 14.5 and 21.4 CPU-hours) match the judge output, as does the 16.4 against 279 at Gamma 5, f* 0.3, depth 10.",
+  "Energy ranges (net -1.2e-3 to +8.8e-6 at 20 kicks, -2.6e-4 to +7.4e-7 at 80, -7.3e-6 to +6.3e-9 at stiffness 1e10) and largest overlaps (1.9e-3 and 1.4e-4 diameters) match.",
+  "My previous review's challenges were answered: the failed stiff-setting job was resubmitted, the energy-scaling runs have evidence files and outcomes, and the tables now report the share of contacts that gain energy.",
+  "Only stiffness and kicks per contact time vary across the tuning runs; the grapenuts commit is the same in every row.",
+  "evidence/E0160-E0161-judge.json matches the checksum quoted for it.",
+  "program check passes; the one approval in the last day (04:39Z Nov 30) is before this run.",
+  "Disk: 65 GB free (floor 40), sequel-data 1.1 GB (ceiling 15), tmp/ empty after I removed my own fetches, no stale active.jsonl entries.",
+  "Nothing was written outside the program folders during the run except tool caches and pytest folders."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "Partly, and the 'Yes' overstates it. Survival is settled: every setting completes every condition. Bulk passes everywhere with a one-state baseline. At Gamma 3.5, f* 0.3, depth 10 every setting fails in some seeds, and the run's own decision (D0142), not Chris, sets those failures aside. Finished data, not yet collected by the run, support that decision: the engine also lands in the calm state from fresh starts. The 60,000-sphere 3D conditions are not judged."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "Under way, as the summary says. Stiffness 1e8 with 20 kicks has one seed. Its seeds 2 and 3 and a further back-off (to 10 and 5 kicks, and to stiffness 3e7) were half finished at the run's end. Every finished back-off run so far completed 120 cycles with no slowdown, judged on survival only."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The cost and physics comparisons given are correct and in the form Chris asked for (pinned per-setting tables plus an overview). They are provisional until the cheapest setting has three seeds and the 3D 60,000-sphere runs exist. The trend with the knobs where both codes stall is not shown."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 15:01:39Z on schedule and committed at 15:41:56Z, 40 minutes, with all heavy work on Hatteras, so the machine did not limit the science. What it lost was bookkeeping: it ended without collecting jobs that had finished during the run.",
+  "discrepancies": [
+   "Jobs listed as running with no results had ended: 16 of 20 two-state jobs, 22 of 39 back-off jobs, 13 of 26 seed-2-and-3 jobs, and two of five 3D pilots.",
+   "Line records are stamped 15:45:00Z, after the run's last commit at 15:41:56Z; registrations are stamped 15:12:00Z, after their 15:07Z commit.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}
