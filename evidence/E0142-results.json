@@ -1,0 +1,73 @@
+{
+ "experiment_id": "E0142",
+ "line_id": "L0009",
+ "snapshots": {
+  "seed 1 (A0246)": "snapshot at 5.92284941094384 _on_stack_hit, snap CPU 35.7 s",
+  "f* 0.4 (A0247)": "snapshot at 5.370815348342263 _on_stack_hit, snap CPU 117.0 s",
+  "seed 2 (A0248)": "snapshot at 6.588484909318842 _on_span_end, snap CPU 92.1 s"
+ },
+ "local_replay_loop_probe_12_calls": {
+  "seed 1": "all 12 calls _on_stack_hit 93-94 at 5.92284941094384, stacks_join_dropped + pull_dropped each call",
+  "f* 0.4": "call 1 _on_stack_hit 22-25 at 5.370815348342263 (join, old contact 14-20 pulls); calls 2-12 _on_stack_hit 14-20 at the same instant, join dropped each call",
+  "seed 2": "call 1 _on_span_end split at 6.588484909318842; calls 2-12 _on_stack_hit 25-27, join dropped each call; event time creeps 6.588484909318842 -> ...852 -> ...861 -> ...871 (steps of 1e-14) over the calls"
+ },
+ "seed1_run_on_166304": {
+  "kind": "end",
+  "stopped_by": "same-instant loop",
+  "loop_n": 300,
+  "t_event": 5.92284941094384,
+  "cycle": 0,
+  "step_target": 5.93,
+  "cpu": 299.675952681,
+  "calls": 308,
+  "stats": {
+   "built": 45,
+   "joined": 29,
+   "broken": 42,
+   "split": 3,
+   "spans": 694,
+   "segments": 17653,
+   "sphere_time": 0.07305088334657572,
+   "python_cpu_s": 531.7375039460001,
+   "fallback_collisions": 2,
+   "start_refused": 5,
+   "ends": {
+    "stop": 664,
+    "wall": 11,
+    "open": 12,
+    "plate": 3,
+    "inner": 4
+   },
+   "largest": 5,
+   "touch_max_gain": 6.593537445805659e-17,
+   "touch_impulse_contacts": 1888,
+   "wall_cuts": 11,
+   "pull_opened": 9,
+   "wall_joined": 8,
+   "pull_dropped": 306,
+   "plate_cuts": 3,
+   "plate_landed": 2,
+   "inner_cuts": 4,
+   "inner_joined": 3,
+   "held_kept": 10,
+   "refused_why": {
+    "stack start: conditions violated [1]": 1,
+    "stack start: conditions violated [1, 3]": 3,
+    "stack start: conditions violated [1, 3, 7]": 1
+   },
+   "kept_members": 4,
+   "stacks_joined": 1,
+   "store_grown": 1,
+   "held_projected": 304,
+   "floor_rolled": 305,
+   "floor_slip_max": 9.999999905445676e-11,
+   "stacks_join_dropped": 300
+  }
+ },
+ "job_cpu_hours": {
+  "166304": 0.102,
+  "166305": 0.049,
+  "166306": 0.035
+ },
+ "replay_logs": "sequel-data/tmp/lp (scratch, not kept); rerun: diag/loop_probe.py loop.pkl 12 400"
+}

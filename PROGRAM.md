@@ -474,6 +474,21 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, Chris's instruction of Nov 29 20:03: the exact event sequence at the three join loops (ran Nov 30 01:05Z)
+
+Started by four finished cluster jobs and Chris. Summary: `sessions/2026-11-29-L0009-5.json`.
+
+- Current state: the sequences are written in `lines/L0009/pinned/join-loop-sequences.md`, from
+  cluster states that replay each loop here (E0142, E0143). At seed 1 (5.9228) and f* 0.4
+  (5.3708) the new contact really slides and pulls, and the touching pair really separates. The
+  loop is the pair search booking a touch at once, because the pair restarts overlapped at the
+  search floor and closing at a round-off rate. At seed 2 (6.5885) a contact sliding at 4.2e-9
+  makes the new contact pull until it rolls 1.09e-9 later. The re-touch comes at once because
+  the sphere handed back to ride the plate slides on a 1e-10 leftover slip. No fix was built.
+- Next: waiting for Chris. Default: build two fixes, then run the three layers on. Fix 1 measures
+  the dropped pair's next touch from its restart gap. Fix 2 starts a handed-back rider rolling
+  when its slip is below the slip floor.
+
 ### L0009, Chris's instruction of Nov 29: is seed 2's plate loop fatal? Stacks grow as needed (ran Nov 29 23:42Z)
 
 Started by a finished job and Chris's instruction. Summary: `sessions/2026-11-29-L0009-4.json`.

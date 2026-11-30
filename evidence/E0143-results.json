@@ -1,0 +1,1254 @@
+{
+ "experiment_id": "E0143",
+ "line_id": "L0009",
+ "engine_commit": "method/rest 115b903 (probe script 44cc876)",
+ "inputs": [
+  "A0246:out/loop.pkl",
+  "A0247:out/loop.pkl",
+  "A0248:out/loop.pkl"
+ ],
+ "judgement": {
+  "a_new_contact_pushes_under_another_labelling": {
+   "seed 1": true,
+   "f* 0.4": true,
+   "seed 2": true
+  },
+  "b_pair_stops_opening_within_1e-6": {
+   "seed 1": false,
+   "f* 0.4": false,
+   "seed 2": true
+  },
+  "c_restart_hv_below_half_floor_and_closing_in_kernel_view": {
+   "seed 1": true,
+   "f* 0.4": true,
+   "seed 2": true
+  }
+ },
+ "notes": [
+  "vn = n.(v_a - v_b), n from b to a: positive = opening. approach = -vn.",
+  "after_drop follows the kept contact set as ONE stack object (parts uncoupled) with stack.evolve; in seed 2 the code hands sphere 25 back as a plate rider (mode 1), whose closed-form motion differs: the kernel view shows the pair closing from the restart (dd -2.26e-16 at 0, -1.25e-14 at 1e-14, -1.00e-12 at 1e-12).",
+  "search_from_restart_state uses the joined stack state y0; search_kernel_view uses the kernel body_state after the handler call (what the queue actually sees)."
+ ],
+ "loops": {
+  "seed 1 at 5.92284941094384": {
+   "source": "A0246.json",
+   "refusal": "stack start: contact 6 pulls (N = -0.110757)",
+   "touch": {
+    "spheres": [
+     93,
+     94
+    ],
+    "bodies": [
+     1,
+     3
+    ],
+    "stack_sizes": 5,
+    "gap": -4.729550084903167e-14,
+    "approach_after_projection": 5.845193448228072e-18,
+    "approach_before_projection": 0.0009263106436768846,
+    "members": [
+     84,
+     93,
+     92,
+     94,
+     86
+    ]
+   },
+   "contacts": [
+    {
+     "k": 0,
+     "spheres": [
+      93,
+      "plate"
+     ],
+     "slip": 7.318533788671496e-33,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "carried over rolling (held, no slip test)",
+     "N": 6.102875651774876,
+     "held": true
+    },
+    {
+     "k": 1,
+     "spheres": [
+      84,
+      93
+     ],
+     "slip": 0.007967458630477642,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 3.118561311658385,
+     "held": false
+    },
+    {
+     "k": 2,
+     "spheres": [
+      92,
+      "plate"
+     ],
+     "slip": 7.820362399265722e-19,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "carried over rolling (held, no slip test)",
+     "N": 5.837302679202937,
+     "held": true
+    },
+    {
+     "k": 3,
+     "spheres": [
+      94,
+      92
+     ],
+     "slip": 0.000848947546668265,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 2.721393791015381,
+     "held": false
+    },
+    {
+     "k": 4,
+     "spheres": [
+      92,
+      "Wall(0, -1)"
+     ],
+     "slip": 0.6566717105233586,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 0.7284557120417643,
+     "held": false
+    },
+    {
+     "k": 5,
+     "spheres": [
+      86,
+      94
+     ],
+     "slip": 0.013587309726795874,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 1.2999264797014831,
+     "held": false
+    },
+    {
+     "k": 6,
+     "spheres": [
+      93,
+      94
+     ],
+     "slip": 0.04253369065185265,
+     "label_before": "roll",
+     "label": "slide",
+     "why": "slip test: slip 0.0425 above SLIP_HOLD 1e-09",
+     "N": -0.11075673892925224,
+     "held": false
+    }
+   ],
+   "push_new_contact": {
+    "all rolling": 2.231217378206898,
+    "contact 1 rolling": 1.6757570789325302,
+    "contact 3 rolling": -0.1454530865033572,
+    "contact 4 rolling": -0.1806150883026707,
+    "contact 5 rolling": -0.2023790137425699,
+    "contact 6 rolling": 0.6738816644190235,
+    "chosen": -0.11075673892925224
+   },
+   "after_drop": [
+    {
+     "dt": 0.0,
+     "gap": -4.729550084903167e-14,
+     "vn": -5.845193448228072e-18,
+     "hv": -9.481304630298837e-14,
+     "dd": -1.2475853906128407e-17,
+     "acc_n": 0.11388667416684164,
+     "labels": [
+      "roll",
+      "slide",
+      "roll",
+      "slide",
+      "slide",
+      "slide"
+     ],
+     "switched_at_restart": []
+    },
+    {
+     "dt": 1e-12,
+     "t_reached": "5.92284941094484",
+     "event": "None",
+     "acc_n": 0.11388667416690727,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "slide",
+      "roll",
+      "slide",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.729550084903167e-14,
+     "vn": 1.138888519803692e-13,
+     "hv": -9.50350909079134e-14,
+     "dd": 2.2889981597049685e-13
+    },
+    {
+     "dt": 1e-10,
+     "t_reached": "5.92284941104384",
+     "event": "None",
+     "acc_n": 0.11388667417309628,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "slide",
+      "roll",
+      "slide",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.75175454539567e-14,
+     "vn": 1.138866056678384e-11,
+     "hv": -9.525713551283843e-14,
+     "dd": 2.28895838998421e-11
+    },
+    {
+     "dt": 1e-09,
+     "t_reached": "5.92284941194384",
+     "event": "None",
+     "acc_n": 0.11388667422940385,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "slide",
+      "roll",
+      "slide",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.729550084903167e-14,
+     "vn": 1.138866606016311e-10,
+     "hv": -9.481304630298837e-14,
+     "dd": 2.2889595163085943e-10
+    },
+    {
+     "dt": 1e-08,
+     "t_reached": "5.92284942094384",
+     "event": "None",
+     "acc_n": 0.11388667479252607,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "slide",
+      "roll",
+      "slide",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.773959005888173e-14,
+     "vn": 1.1388667322701436e-09,
+     "hv": -9.592326932761353e-14,
+     "dd": 2.288959764070893e-09
+    },
+    {
+     "dt": 1e-06,
+     "t_reached": "5.92285041094384",
+     "event": "None",
+     "acc_n": 0.11388673673492795,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "slide",
+      "roll",
+      "slide",
+      "slide",
+      "slide"
+     ],
+     "gap": 1.1102230246251565e-14,
+     "vn": 1.1388670547168972e-07,
+     "hv": 2.220446049250313e-14,
+     "dd": 2.2889604131721286e-07
+    }
+   ],
+   "search_from_restart_state": {
+    "RIDER_GAP_TOL": 1e-13,
+    "hv_at_restart": -9.481304630298837e-14,
+    "hv_below_half_floor": true,
+    "dd_at_restart": -1.2475853906128407e-17,
+    "closing": true,
+    "queue_t_a": "5.92284941094384",
+    "queue_t_b": "5.92284941094384",
+    "queue_type_a": 5,
+    "queue_partner_a": -1,
+    "after_call": [
+     "_on_stack_hit",
+     "5.92284941094384",
+     93,
+     94
+    ]
+   },
+   "search_kernel_view": {
+    "mode_a": 2,
+    "mode_b": 2,
+    "tau=0": {
+     "ok": true,
+     "hv": -9.481304630298837e-14,
+     "dd": -1.2475853906128407e-17
+    },
+    "tau=1e-14": {
+     "ok": true,
+     "hv": -9.481304630298837e-14,
+     "dd": 2.0908655202557345e-15
+    },
+    "tau=1e-12": {
+     "ok": true,
+     "hv": -9.50350909079134e-14,
+     "dd": 2.288963465235449e-13
+    },
+    "first_contact_any": [
+     0.0,
+     0
+    ]
+   }
+  },
+  "f* 0.4 at 5.370815348342263 (the looping join, second pulling start)": {
+   "source": "A0247-loop.json",
+   "refusal": "stack start: contact 8 pulls (N = -0.14256)",
+   "touch": {
+    "spheres": [
+     14,
+     20
+    ],
+    "bodies": [
+     3,
+     5
+    ],
+    "stack_sizes": 8,
+    "gap": -4.39648317751562e-14,
+    "approach_after_projection": 6.324928844139754e-17,
+    "approach_before_projection": 6.541769278636855e-17,
+    "members": [
+     8,
+     9,
+     10,
+     14,
+     15,
+     20,
+     25,
+     22
+    ]
+   },
+   "contacts": [
+    {
+     "k": 0,
+     "spheres": [
+      8,
+      "plate"
+     ],
+     "slip": 4.391120273202898e-32,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "carried over rolling (held, no slip test)",
+     "N": 4.672733872131474,
+     "held": true
+    },
+    {
+     "k": 1,
+     "spheres": [
+      9,
+      8
+     ],
+     "slip": 8.445686218926317e-17,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "carried over rolling (held, no slip test)",
+     "N": 1.4396654641664277,
+     "held": true
+    },
+    {
+     "k": 2,
+     "spheres": [
+      10,
+      9
+     ],
+     "slip": 0.002076742269734835,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 0.46668679695957455,
+     "held": false
+    },
+    {
+     "k": 3,
+     "spheres": [
+      14,
+      8
+     ],
+     "slip": 0.0034368621827970823,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 1.6706795629646152,
+     "held": false
+    },
+    {
+     "k": 4,
+     "spheres": [
+      15,
+      14
+     ],
+     "slip": 0.04077739304366444,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 0.5495410751994156,
+     "held": false
+    },
+    {
+     "k": 5,
+     "spheres": [
+      20,
+      "plate"
+     ],
+     "slip": 4.336808689942018e-19,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "carried over rolling (held, no slip test)",
+     "N": 5.532660306999049,
+     "held": true
+    },
+    {
+     "k": 6,
+     "spheres": [
+      25,
+      20
+     ],
+     "slip": 0.0018627769891478084,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 3.7349451618171146,
+     "held": false
+    },
+    {
+     "k": 7,
+     "spheres": [
+      22,
+      25
+     ],
+     "slip": 0.022617320635544093,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 1.908251591063313,
+     "held": false
+    },
+    {
+     "k": 8,
+     "spheres": [
+      14,
+      20
+     ],
+     "slip": 0.017800010287055384,
+     "label_before": "roll",
+     "label": "slide",
+     "why": "slip test: slip 0.0178 above SLIP_HOLD 1e-09",
+     "N": -0.1425598103406324,
+     "held": false
+    }
+   ],
+   "push_new_contact": {
+    "all rolling": 1.8500416184666597,
+    "contact 2 rolling": -0.2102401064666426,
+    "contact 3 rolling": 0.1343034025870816,
+    "contact 4 rolling": -1.1354463403223187,
+    "contact 6 rolling": 1.683506990405605,
+    "contact 7 rolling": -0.1358321829687851,
+    "contact 8 rolling": 0.685793885016721,
+    "chosen": -0.1425598103406324
+   },
+   "after_drop": [
+    {
+     "dt": 0.0,
+     "gap": -4.39648317751562e-14,
+     "vn": -6.324928844139754e-17,
+     "hv": -8.79296635503124e-14,
+     "dd": -1.26389537320598e-16,
+     "acc_n": 0.06228054292370582,
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "switched_at_restart": []
+    },
+    {
+     "dt": 1e-12,
+     "t_reached": "5.370815348343263",
+     "event": "None",
+     "acc_n": 0.06228054292373622,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.374278717023117e-14,
+     "vn": 6.229828812355782e-14,
+     "hv": -8.770761894538737e-14,
+     "dd": 1.2479721681967503e-13
+    },
+    {
+     "dt": 1e-10,
+     "t_reached": "5.370815348442263",
+     "event": "None",
+     "acc_n": 0.062280542926580154,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.39648317751562e-14,
+     "vn": 6.227995682406204e-12,
+     "hv": -8.815170815523743e-14,
+     "dd": 1.2476061095383204e-11
+    },
+    {
+     "dt": 1e-09,
+     "t_reached": "5.370815349342263",
+     "event": "None",
+     "acc_n": 0.06228054295245417,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.374278717023117e-14,
+     "vn": 6.228053641901765e-11,
+     "hv": -8.748557434046234e-14,
+     "dd": 1.2476176951427773e-10
+    },
+    {
+     "dt": 1e-08,
+     "t_reached": "5.370815358342263",
+     "event": "None",
+     "acc_n": 0.06228054321116772,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.39648317751562e-14,
+     "vn": 6.228052880492644e-10,
+     "hv": -8.79296635503124e-14,
+     "dd": 1.2476175353487294e-09
+    },
+    {
+     "dt": 1e-06,
+     "t_reached": "5.370816348342263",
+     "event": "None",
+     "acc_n": 0.062280571659905914,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "gap": -1.2878587085651816e-14,
+     "vn": 6.228055721441119e-08,
+     "hv": -2.5757174171303632e-14,
+     "dd": 1.247618105152868e-07
+    }
+   ],
+   "search_from_restart_state": {
+    "RIDER_GAP_TOL": 1e-13,
+    "hv_at_restart": -8.79296635503124e-14,
+    "hv_below_half_floor": true,
+    "dd_at_restart": -1.26389537320598e-16,
+    "closing": true,
+    "queue_t_a": "5.370815348342263",
+    "queue_t_b": "5.370815348342263",
+    "queue_type_a": 5,
+    "queue_partner_a": -1,
+    "after_call": [
+     "_on_stack_hit",
+     "5.370815348342263",
+     14,
+     20
+    ]
+   },
+   "search_kernel_view": {
+    "mode_a": 2,
+    "mode_b": 2,
+    "tau=0": {
+     "ok": true,
+     "hv": -8.79296635503124e-14,
+     "dd": -4.3722853692617156e-16
+    },
+    "tau=1e-14": {
+     "ok": true,
+     "hv": -8.79296635503124e-14,
+     "dd": 9.05813307426209e-16
+    },
+    "tau=1e-12": {
+     "ok": true,
+     "hv": -8.770761894538737e-14,
+     "dd": 1.2479548209619905e-13
+    },
+    "first_contact_any": [
+     0.0,
+     0
+    ]
+   }
+  },
+  "f* 0.4 first pulling start (join 22-25, old contact 14-20 dropped)": {
+   "source": "A0247.json",
+   "refusal": "stack start: contact 7 pulls (N = -0.14256)",
+   "touch": {
+    "spheres": [
+     14,
+     20
+    ],
+    "bodies": [
+     3,
+     5
+    ],
+    "stack_sizes": 8,
+    "gap": -4.39648317751562e-14,
+    "approach_after_projection": 6.541769278636855e-17,
+    "approach_before_projection": 5.006320147995994e-17,
+    "members": [
+     8,
+     9,
+     10,
+     14,
+     15,
+     20,
+     25,
+     22
+    ]
+   },
+   "contacts": [
+    {
+     "k": 0,
+     "spheres": [
+      8,
+      "plate"
+     ],
+     "slip": 1.7347439705029198e-18,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "carried over rolling (held, no slip test)",
+     "N": 4.672733872131475,
+     "held": true
+    },
+    {
+     "k": 1,
+     "spheres": [
+      9,
+      8
+     ],
+     "slip": 1.0971658229398546e-16,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "carried over rolling (held, no slip test)",
+     "N": 1.4396654641664277,
+     "held": true
+    },
+    {
+     "k": 2,
+     "spheres": [
+      10,
+      9
+     ],
+     "slip": 0.0020767422697348546,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 0.46668679695957466,
+     "held": false
+    },
+    {
+     "k": 3,
+     "spheres": [
+      14,
+      8
+     ],
+     "slip": 0.003436862182797087,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 1.670679562964615,
+     "held": false
+    },
+    {
+     "k": 4,
+     "spheres": [
+      15,
+      14
+     ],
+     "slip": 0.04077739304366443,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 0.5495410751994155,
+     "held": false
+    },
+    {
+     "k": 5,
+     "spheres": [
+      20,
+      "plate"
+     ],
+     "slip": 4.336808689942018e-19,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "carried over rolling (held, no slip test)",
+     "N": 5.532660306999048,
+     "held": true
+    },
+    {
+     "k": 6,
+     "spheres": [
+      25,
+      20
+     ],
+     "slip": 0.0018627769891478377,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 3.7349451618171146,
+     "held": false
+    },
+    {
+     "k": 7,
+     "spheres": [
+      14,
+      20
+     ],
+     "slip": 0.017800010287055374,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": -0.14255981034063286,
+     "held": false
+    },
+    {
+     "k": 8,
+     "spheres": [
+      22,
+      25
+     ],
+     "slip": 0.022617320635544093,
+     "label_before": "roll",
+     "label": "slide",
+     "why": "slip test: slip 0.0226 above SLIP_HOLD 1e-09",
+     "N": 1.908251591063313,
+     "held": false
+    }
+   ],
+   "push_new_contact": {
+    "all rolling": 1.8500416184666595,
+    "contact 2 rolling": -0.21024010646664312,
+    "contact 3 rolling": 0.13430340258708162,
+    "contact 4 rolling": -1.1354463403223212,
+    "contact 6 rolling": 1.6835069904056041,
+    "contact 7 rolling": 0.6857938850167209,
+    "contact 8 rolling": -0.13583218296878566,
+    "chosen": -0.14255981034063286
+   },
+   "after_drop": [
+    {
+     "dt": 0.0,
+     "gap": -4.39648317751562e-14,
+     "vn": -6.541769278636855e-17,
+     "hv": -8.79296635503124e-14,
+     "dd": -1.3159370774852842e-16,
+     "acc_n": 0.06228054292370598,
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "switched_at_restart": []
+    },
+    {
+     "dt": 1e-12,
+     "t_reached": "5.370815348343263",
+     "event": "None",
+     "acc_n": 0.062280542923736276,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.374278717023117e-14,
+     "vn": 6.229568603834386e-14,
+     "hv": -8.770761894538737e-14,
+     "dd": 1.247920126492471e-13
+    },
+    {
+     "dt": 1e-10,
+     "t_reached": "5.370815348442263",
+     "event": "None",
+     "acc_n": 0.062280542926580154,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.39648317751562e-14,
+     "vn": 6.22799308032099e-12,
+     "hv": -8.815170815523743e-14,
+     "dd": 1.2476055891212776e-11
+    },
+    {
+     "dt": 1e-09,
+     "t_reached": "5.370815349342263",
+     "event": "None",
+     "acc_n": 0.062280542952454006,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.374278717023117e-14,
+     "vn": 6.22805342506133e-11,
+     "hv": -8.748557434046234e-14,
+     "dd": 1.2476176517746904e-10
+    },
+    {
+     "dt": 1e-08,
+     "t_reached": "5.370815358342263",
+     "event": "None",
+     "acc_n": 0.062280543211167945,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "gap": -4.39648317751562e-14,
+     "vn": 6.228052854471791e-10,
+     "hv": -8.79296635503124e-14,
+     "dd": 1.247617530144559e-09
+    },
+    {
+     "dt": 1e-06,
+     "t_reached": "5.370816348342263",
+     "event": "None",
+     "acc_n": 0.06228057165990719,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "roll",
+      "slide",
+      "slide",
+      "slide",
+      "roll",
+      "slide",
+      "slide"
+     ],
+     "gap": -1.2878587085651816e-14,
+     "vn": 6.22805572118091e-08,
+     "hv": -2.5757174171303632e-14,
+     "dd": 1.2476181051008262e-07
+    }
+   ],
+   "search_from_restart_state": {
+    "RIDER_GAP_TOL": 1e-13,
+    "hv_at_restart": -8.79296635503124e-14,
+    "hv_below_half_floor": true,
+    "dd_at_restart": -1.3159370774852842e-16,
+    "closing": true,
+    "queue_t_a": "5.370815348342263",
+    "queue_t_b": "5.370815348342263",
+    "queue_type_a": 5,
+    "queue_partner_a": -1,
+    "after_call": [
+     "_on_stack_hit",
+     "5.370815348342263",
+     22,
+     25
+    ]
+   },
+   "search_kernel_view": {
+    "mode_a": 2,
+    "mode_b": 2,
+    "tau=0": {
+     "ok": true,
+     "hv": -8.79296635503124e-14,
+     "dd": -4.42432707354102e-16
+    },
+    "tau=1e-14": {
+     "ok": true,
+     "hv": -8.79296635503124e-14,
+     "dd": 9.006091369982786e-16
+    },
+    "tau=1e-12": {
+     "ok": true,
+     "hv": -8.770761894538737e-14,
+     "dd": 1.247920126492471e-13
+    },
+    "first_contact_any": [
+     0.0,
+     0
+    ]
+   }
+  },
+  "seed 2 at 6.588484909318842": {
+   "source": "A0248.json",
+   "refusal": "stack start: contact 3 pulls (N = -0.0688429)",
+   "touch": {
+    "spheres": [
+     25,
+     27
+    ],
+    "bodies": [
+     3,
+     1
+    ],
+    "stack_sizes": 4,
+    "gap": -5.10702591327572e-14,
+    "approach_after_projection": -7.890650062818283e-17,
+    "approach_before_projection": 4.086091664729253e-16,
+    "members": [
+     22,
+     27,
+     26,
+     25
+    ]
+   },
+   "contacts": [
+    {
+     "k": 0,
+     "spheres": [
+      22,
+      "plate"
+     ],
+     "slip": 1.4123388206937613e-28,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "carried over rolling (held, no slip test)",
+     "N": 6.49664678467081,
+     "held": true
+    },
+    {
+     "k": 1,
+     "spheres": [
+      27,
+      22
+     ],
+     "slip": 4.231426724639998e-09,
+     "label_before": "slide",
+     "label": "slide",
+     "why": "carried over sliding from the live stack it came from",
+     "N": 2.3448327205478727,
+     "held": false
+    },
+    {
+     "k": 2,
+     "spheres": [
+      26,
+      22
+     ],
+     "slip": 4.223571931036244e-17,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "carried over rolling (held, no slip test)",
+     "N": 1.444737406063553,
+     "held": true
+    },
+    {
+     "k": 3,
+     "spheres": [
+      25,
+      27
+     ],
+     "slip": 0.02596156241863501,
+     "label_before": "roll",
+     "label": "slide",
+     "why": "slip test: slip 0.026 above SLIP_HOLD 1e-09",
+     "N": -0.06884286656380517,
+     "held": false
+    },
+    {
+     "k": 4,
+     "spheres": [
+      25,
+      "plate"
+     ],
+     "slip": 1.0000009847965785e-10,
+     "label_before": "roll",
+     "label": "roll",
+     "why": "rolling, slip 1e-10 below SLIP_HOLD",
+     "N": 2.334774223775272,
+     "held": false
+    }
+   ],
+   "push_new_contact": {
+    "all rolling": 1.1802415114529647,
+    "contact 1 rolling": 0.7605525895285025,
+    "contact 3 rolling": 0.8701811853971637,
+    "chosen": -0.06884286656380517
+   },
+   "after_drop": [
+    {
+     "dt": 0.0,
+     "gap": -5.10702591327572e-14,
+     "vn": 7.890650062818283e-17,
+     "hv": -1.028066520802895e-13,
+     "dd": 1.5865810344830798e-16,
+     "acc_n": 0.09920401683171869,
+     "labels": [
+      "roll",
+      "slide",
+      "roll",
+      "roll"
+     ],
+     "switched_at_restart": []
+    },
+    {
+     "dt": 1e-12,
+     "t_reached": "6.588484909319842",
+     "event": "None",
+     "acc_n": 0.09920401699487216,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "slide",
+      "roll",
+      "roll"
+     ],
+     "gap": -5.062616992290714e-14,
+     "vn": 9.928439222754587e-14,
+     "hv": -1.021405182655144e-13,
+     "dd": 2.0008437902271951e-13
+    },
+    {
+     "dt": 1e-10,
+     "t_reached": "6.588484909418842",
+     "event": "None",
+     "acc_n": 0.09920401694008155,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "slide",
+      "roll",
+      "roll"
+     ],
+     "gap": -5.10702591327572e-14,
+     "vn": 9.92036767704596e-12,
+     "hv": -1.0302869668521453e-13,
+     "dd": 1.9992158995155574e-11
+    },
+    {
+     "dt": 1e-09,
+     "t_reached": "6.588484910318842",
+     "event": "None",
+     "acc_n": 0.09920401745942273,
+     "mode_changes": [],
+     "labels": [
+      "roll",
+      "slide",
+      "roll",
+      "roll"
+     ],
+     "gap": -5.062616992290714e-14,
+     "vn": 9.920408494616516e-11,
+     "hv": -1.021405182655144e-13,
+     "dd": 1.999224005630043e-10
+    },
+    {
+     "dt": 1e-08,
+     "t_reached": "6.588484919318842",
+     "event": "None",
+     "acc_n": -0.7303020482882543,
+     "mode_changes": [
+      [
+       "6.588484910409646",
+       1,
+       "roll"
+      ]
+     ],
+     "labels": [
+      "roll",
+      "roll",
+      "roll",
+      "roll"
+     ],
+     "gap": -5.084821452783217e-14,
+     "vn": -6.398192173250826e-09,
+     "hv": -1.0258460747536446e-13,
+     "dd": -1.2894045012963585e-08
+    },
+    {
+     "dt": 1e-06,
+     "t_reached": "6.588485909318842",
+     "event": "None",
+     "acc_n": -0.7303016345325989,
+     "mode_changes": [
+      [
+       "6.588484910409646",
+       1,
+       "roll"
+      ]
+     ],
+     "labels": [
+      "roll",
+      "roll",
+      "roll",
+      "roll"
+     ],
+     "gap": -4.150013666048835e-13,
+     "vn": -7.293970150249414e-07,
+     "hv": -8.362199821476679e-13,
+     "dd": -1.4699273933523776e-06
+    }
+   ],
+   "search_from_restart_state": {
+    "RIDER_GAP_TOL": 1e-13,
+    "hv_at_restart": -1.028066520802895e-13,
+    "hv_below_half_floor": true,
+    "dd_at_restart": 1.5865810344830798e-16,
+    "closing": false,
+    "queue_t_a": "6.588484909318842",
+    "queue_t_b": "6.588484909318842",
+    "queue_type_a": 5,
+    "queue_partner_a": -1,
+    "after_call": [
+     "_on_stack_hit",
+     "6.588484909318842",
+     25,
+     27
+    ]
+   },
+   "search_kernel_view": {
+    "mode_a": 1,
+    "mode_b": 2,
+    "tau=0": {
+     "ok": true,
+     "hv": -1.028066520802895e-13,
+     "dd": -2.259525072423474e-16
+    },
+    "tau=1e-14": {
+     "ok": true,
+     "hv": -1.0613732115416497e-13,
+     "dd": -1.252332086333584e-14
+    },
+    "tau=1e-12": {
+     "ok": true,
+     "hv": -1.0591527654923993e-13,
+     "dd": -1.0046326635473329e-12
+    },
+    "first_contact_any": [
+     0.0,
+     0
+    ]
+   }
+  }
+ },
+ "files": [
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0143/A0246.json",
+   "size": 5682,
+   "sha256": "4d12a9c3515bedb07cd0e8357879a2946631fffb3c39111cc6d078a35c718392"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0143/A0246.log",
+   "size": 5683,
+   "sha256": "8caec8c72c7d9f17676ee32b3f528e27904dad78f4f305617fa0ce57ef0b207d"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0143/A0247-loop.json",
+   "size": 6437,
+   "sha256": "a4a4b130f1efdafdcd7f36121f484ce741e73bb647bee5743ac43fe00dce1826"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0143/A0247-loop.log",
+   "size": 6001,
+   "sha256": "0154a8c447a07eeae7745dbc8d6b0c7c0d77cb6e57cab0347d4b7cf99e0afa8d"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0143/A0247.json",
+   "size": 6379,
+   "sha256": "c44bdf8fd24a0d5c65620726aa92ef59cc0c08502a67bc3ab4851b6a59c28223"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0143/A0247.log",
+   "size": 6001,
+   "sha256": "84848924e74775409041aba405ed453053b9a48a7f088be63cf72d02b8e9b11e"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0143/A0248.json",
+   "size": 5061,
+   "sha256": "2c00cde17e141dcc7d6261f813c60864ff8879a9fb44799dc5bd3a8285cd3500"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0143/A0248.log",
+   "size": 5062,
+   "sha256": "398ff7d9e1456d50d7735f4a6855e95c13a10ba90544fd19f2d790e5a312b55b"
+  }
+ ]
+}

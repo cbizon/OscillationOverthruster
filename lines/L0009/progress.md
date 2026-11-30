@@ -1,5 +1,53 @@
 # L0009 Option four — progress
 
+## Current state (after the Nov 30 01:05Z run, summary sessions/2026-11-29-L0009-5.json)
+
+**Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip 44cc876
+(engine code unchanged since 74624b3; 44cc876 adds `diag/join_seq.py`).**
+- Chris's line instruction of Nov 29 20:03 (exact sequence at the three join loops, NO fix before
+  the sequences) is answered: `lines/L0009/pinned/join-loop-sequences.md`. No fix built.
+- `diag/join_seq.py snap.pkl out.json cpu_cap [skip]`: at the first stack start whose
+  consistent_modes finds a pulling contact (skip passes over earlier ones): touch, contacts with
+  slip / label / rule, N under chosen labels and other labellings, pair motion after the drop
+  (evolve of the kept set), and the kernel's own view (body_state hv, dd at 0, 1e-14, 1e-12;
+  first_contact_any). ~10-60 CPU s per loop. f* 0.4 needs skip 1 (first start is the 22-25 join).
+- Loop pickles (local copies were in tmp/fetch, removed): `program fetch A0246:out/loop.pkl`
+  (seed 1), `A0247:out/loop.pkl` (f* 0.4), `A0248:out/loop.pkl` (seed 2). All three loop locally.
+- RUN PYTHON WITH `/Users/bizon/Projects/experiments/sequel.L0009/.venv/bin/python`; ALWAYS a CPU cap.
+- Method tests: only the rest files, basetemp in sequel-data (see older state below), 57 pass.
+
+Results this run:
+- E0140 (supported): job 166302, f* 0.4 run on from A0241 looped at 5.370815348342263 (14-20,
+  330 calls, 1550 CPU s).
+- E0142 (supported): pickles at all three loop instants; local replay loops 12/12 calls. Seed 1's
+  run on (166304) looped again at 5.92284941094384. Correction: seed 2's rider is 25, 27 in stack.
+- E0143 (falsified as registered: Nov 28 sequence only for seed 2):
+  - seed 1 / f* 0.4: new contact slides on a REAL slip (0.0425 / 0.0178), N -0.111 / -0.143; pair
+    opens (acc +0.114 / +0.062, no label change to 1e-6). Kernel: hv -9.5e-14 / -8.8e-14 (< -5e-14)
+    and dd -1.2e-17 / -4.4e-16 at the restart (round-off left by the touch projection) ->
+    first_contact_any returns (0, contact). dd > 0 already 1e-14 later.
+  - seed 2: 27-on-22 sliding at 4.2e-9 (> SLIP_HOLD) -> new contact N -0.069; with 27-22 rolling
+    +0.76. Pair opens (+0.099) until 27-22 rolls at 6.588484910409646 (+1.09e-9), then -0.73.
+    25 is handed back as RIDER; ride_setup slides on its 1.0e-10 plate slip (un > 0 -> sliding
+    until RP_TROLL): kernel dd -2.3e-16, -1.25e-14 (1e-14), -1.0e-12 (1e-12) -> touch at once.
+
+## What's next
+
+0. Read Chris's reply. Default (asked in the summary): build on method/rest
+   - fix 1: after a pull-drop split, the dropped pair's touch is measured from its restart gap
+     (offset as D0100/D0113, applied between the two parts / part and rider / part and free), or
+     at least no zero-delay touch for a round-off approach. Where in code: first_contact_any's
+     `hv <= -0.5*RIDER_GAP_TOL and dd < 0` return, or an offset table for cross-stack pairs.
+   - fix 2: `_hand_back` to a rider with plate slip <= SLIP_ROLL starts the ride rolling (slip
+     zeroed, as the stack's slip floor), so rider and stack agree.
+   - Show each acts on the three pickles (where the first call differs; how often the path ran),
+     method tests, then rerun the three layers on Hatteras from the pickles / last states.
+1. Open to Chris: cost (25,000 CPU s/unit at f* 0.4); D0105-D0109.
+
+## Jobs in flight
+
+None. No local jobs (active.jsonl has no L0009 entries). No timer set (waiting for Chris).
+
 ## Current state (after the Nov 29 23:42Z run, summary sessions/2026-11-29-L0009-4.json)
 
 **Branch `method/rest`, worktree `~/Projects/experiments/sequel-data/worktrees/rest`, tip 115b903

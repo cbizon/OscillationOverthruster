@@ -1,0 +1,110 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0009",
+ "instruction": "none: started by the service for job, start",
+ "answers": [
+  {
+   "asked": "I don't understand the join loop that now stops all three layers. Two things touch, the new contact \"pulls\" and is dropped, and then they touch again at the same instant. Something nonphysical is going on. Before building any fix (no complementarity solve, no collision fallback yet), give me the exact sequence of events at each of the three loops: seed 1 at 5.9228, f* 0.4 at 5.3708, seed 2 at 6.5885. Use the states saved just before each loop (E0142).",
+   "status": "answered",
+   "answer": "Done. The three sequences are written step by step in lines/L0009/pinned/join-loop-sequences.md, from the Hatteras states saved just before each loop (E0142). All three loops repeat locally from those states. In short: at seed 1 and f* 0.4 the two spheres really separate, and the loop is the pair search counting a leftover round-off approach (1e-17 to 1e-16) of an already-overlapped pair as a new touch. At seed 2 the pair really does close again, 1.09e-9 later, when a contact sliding on a slip of 4.2e-9 stops slipping. The search books that re-touch at the same instant because the sphere handed back to ride the plate slides on its 1e-10 leftover plate slip, which the stack had counted as rolling. No fix was built.",
+   "departures": "The prompt said this run had no new instruction; the line's own instruction file had this new entry from Chris (Nov 29 20:03), added after the last summary, and the progress notes pointed at the same work, so I answered it. For f* 0.4, the first call at 5.3708 joins at a different touch (spheres 22-25) and drops an old contact (14-20); the loop proper is 14-20 touching again. The pinned sequence describes the looping join, and the evidence keeps both."
+  },
+  {
+   "asked": "Is this the same failure as the one traced on Nov 28 (a contact with a tiny slip labelled sliding makes the new contact pull; it sticks a moment later and the pair closes; the re-touch is booked at the original instant)? Yes or no for each of the three loops, with the numbers that show it.",
+   "status": "answered",
+   "answer": "Seed 1: no. Every contact involved slides on a real slip (0.0008 to 0.66). The new contact itself slides at 0.0425 and would have to pull (push -0.111). After it is dropped the pair opens, with relative normal acceleration +0.114 and no contact changing label within 1e-6. f* 0.4: no. Same picture: the new contact slides at 0.0178, push -0.143, the pair opens at +0.062 with no label change within 1e-6. Seed 2: yes. Contact 27-on-22 slides at only 4.2e-9 and the new contact pulls (-0.069). With 27-on-22 rolling it pushes (+0.76). 27-on-22 rolls 1.09e-9 later, the pair's acceleration turns from +0.099 (opening) to -0.73 (closing), and the re-touch is booked at the original instant."
+  },
+  {
+   "asked": "If yes: why did the slip floor and the other fixes since Nov 28 not prevent it here?",
+   "status": "answered",
+   "answer": "For seed 2: the slip floor rolls a contact only when its slip falls to 1e-10, and the rolling threshold lets a contact roll only below 1e-9. 27-on-22 slips at 4.2e-9, four times the threshold. That is a real slip dying out under friction, not round-off, so both rules correctly leave it sliding. Separately, the plate rider's closed-form motion does not share the stack's slip floor: sphere 25 carries 1.0e-10 of plate slip, which the stack counted as rolling, and the rider slides on it with full friction. That closes the pair at once instead of 1.09e-9 later. This join loop has been the line's recurring obstacle since Nov 27, through five fixes (the held-contact, kept-member and two-stack-join decisions among them)."
+  },
+  {
+   "asked": "If no: what is the sequence instead?",
+   "status": "answered",
+   "answer": "Seed 1 and f* 0.4: the touch is booked where the squared gap reaches the search floor, so the pair starts about 4.5e-14 overlapped. The touch projection leaves a round-off approach of 6e-18 (seed 1) or 6e-17 (f* 0.4). The new contact really slides and really pulls, so it is dropped, and the parts restart. Their real motion opens the pair. But at the restart instant the search sees the pair still below the floor (hv -9.5e-14 and -8.8e-14, against -0.5e-13) and closing at the round-off rate (-1.2e-17 and -4.4e-16), so it reports a touch at zero delay. 1e-14 later the pair is already opening."
+  },
+  {
+   "asked": "In each loop, what is the physically right outcome of the touch: do the two stay in contact and press, or separate?",
+   "status": "answered",
+   "answer": "Seed 1: separate. f* 0.4: separate. Seed 2: stay in contact and press. The 4.2e-9 slip dies within 1.1e-9, the contact then pushes (+0.76), and the pair closes anyway.",
+   "departures": "'Physically right' here means: consistent with the measured slips (a contact slipping at 0.002 or more cannot be rolling) and with the pair's own motion followed forward. Not tested against an independent solver."
+  },
+  {
+   "asked": "Write the three sequences as a pinned file for this line, in plain words with the numbers, so I can read it cold. Propose a fix only after the sequences are written, and say for each proposed fix which step of the sequence it changes.",
+   "status": "answered",
+   "answer": "Written: lines/L0009/pinned/join-loop-sequences.md. Three proposed fixes; none built. (1) Changes step 5, all loops: after a pulling contact is dropped, measure that pair's next touch from its gap at the restart, as is already done inside stacks and at the plate. It then re-touches only if the gap really closes, or the pair approaches faster than round-off. (2) Changes step 4, seed 2: a sphere handed back to ride the plate with plate slip at or below the slip floor starts its ride rolling, as the stack treated it. (3) Changes steps 3-4, seed 2: no new code. With (1) and (2) the pair closes for real 1.09e-9 later, and the join there has a positive push (+0.76). On this evidence the complementarity solve is not needed for these three loops."
+  }
+ ],
+ "headline": "Chris asked for the exact event sequence at the three join loops before any fix. The sequences are written in lines/L0009/pinned/join-loop-sequences.md, from Hatteras states that replay each loop locally. At seed 1 and f* 0.4 the touching spheres really separate, and the loop is the pair search treating an already-overlapped pair's round-off approach as a new touch. Only seed 2 repeats the Nov 28 failure: a contact sliding on a tiny but real slip makes the new contact pull, then sticks 1.09e-9 later and the pair closes. There, a plate rider that slides on its leftover 1e-10 slip makes the re-touch come at the same instant.",
+ "experiments": [
+  {
+   "experiment_id": "E0140",
+   "question": "Does the f* 0.4 run, continued on the cluster from its last saved state, pass the join loop at 5.3708?",
+   "what_was_done": "Collected the finished cluster run.",
+   "result": "It stopped in the same loop at the same instant after 330 repeated calls (1550 CPU seconds): two stacks touching at spheres 14 and 20, joined, a contact dropped, the touch again.",
+   "takeaway": "This confirms the loop mechanism recorded for this experiment: a dropped pulling contact in a two-stack join. Supported."
+  },
+  {
+   "experiment_id": "E0142",
+   "question": "Do states saved on the cluster just before each of the three loops repeat the loop on this computer?",
+   "what_was_done": "Three cluster jobs saved the states. Locally, the first twelve event calls from each were replayed.",
+   "result": "All three saved at the loop instants, and all three loop locally: seed 1 twelve of twelve calls at the same touch, f* 0.4 the same after one first join, seed 2 the same with the event time creeping forward by about 1e-14 per few calls. Seed 1's continued cluster run looped again at 5.9228.",
+   "takeaway": "The loops can now be studied here, call by call. Supported. This also corrects an earlier record: at seed 2 the plate rider is sphere 25 and sphere 27 is in the stack."
+  },
+  {
+   "experiment_id": "E0143",
+   "question": "At each loop: what touches, how is each contact labelled and why, would the new contact push under other labels, does the pair really open after the split, and why is the re-touch booked at the same instant?",
+   "what_was_done": "A probe stopped at the first stack start with a pulling contact. It measured every contact's slip, label and push, recomputed the push under other labellings, followed the pair's motion from 1e-12 to 1e-6 later, and read what the pair search itself sees at the restart.",
+   "result": "In all three the new contact slides (slip 0.018 to 0.043) and pulls. In seed 1 and f* 0.4 the pair then opens steadily, and the only labellings that make the contact push contradict measured slips. The same-instant re-touch comes from the search: the pair restarts below the search floor and closing at a round-off rate. In seed 2 the pair opens for 1.09e-9 until a contact sliding at 4.2e-9 rolls, then closes; the search sees it closing at once because sphere 25, handed back as a plate rider, slides on its 1e-10 leftover plate slip.",
+   "takeaway": "Two different causes, neither a reason to abandon the event-driven design. The registered hypothesis (all three the Nov 28 failure) is falsified: it holds for seed 2 only."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Shall I build fixes 1 and 2 from the pinned sequences (the dropped pair's next touch measured from its restart gap; a sphere handed to the plate with leftover slip below the slip floor starts rolling), and rerun all three layers on the cluster from their saved states?",
+   "why_it_matters": "Each fix targets one measured step of the sequence, and together they cover all three loops. You asked that no fix be built before you had read the sequences.",
+   "default_if_unanswered": "If no answer by the next run, I build fixes 1 and 2 on the method branch. I show where each first changes a run (on the three saved states), run the method tests, then rerun the three layers on the cluster."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Build fixes 1 and 2, check on the three saved states that each acts at its step (seed 1 and f* 0.4 separate, seed 2 joins 1.09e-9 later), then run the three layers on.",
+   "rationale": "They change only the steps measured to go wrong, and the states to test them on are already here."
+  },
+  {
+   "direction": "Make the plate rider and the moving stack share one slip floor and one rolling threshold everywhere a sphere passes between them.",
+   "rationale": "Seed 2 shows the two models disagreeing on a 1e-10 slip, enough to decide whether a pair closes. The same mismatch may sit behind other hand-overs."
+  },
+  {
+   "direction": "Keep the complementarity solve in reserve.",
+   "rationale": "On this evidence the three loops do not need it. It stays the fallback if contacts sliding on small but real slips keep producing pulls that a moment's wait resolves."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 0.8,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 1.0,
+   "limit": 15
+  }
+ },
+ "open_blockers": [],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T01:05:00Z",
+  "actual_start": "2026-11-30T01:05:21Z",
+  "ended": "2026-11-30T01:18:09Z",
+  "interruptions": [],
+  "cpu_hours": 0.8,
+  "cores_available": 32,
+  "disk_free_gb": {
+   "start": 72,
+   "end": 72
+  },
+  "unfinished_runs": [],
+  "limits_hit": "None from the machine. CPU: 0.71 CPU hours from the four cluster jobs collected this run (job records; they ran before this run started), plus local probes of at most 0.1 CPU hours. The local figure is an upper bound from the probes' CPU caps, not measured: the processes had ended before I read their times."
+ }
+}
