@@ -87,14 +87,21 @@ Hatteras (sequel engine): 0.059, 0.045, 0.318, 2.29 at those four.
 
 ## Jobs
 
-- Local: E0159 (xargs pid 1658 and a second runner over grid2.txt), in
-  `sequel-data/runs/E0159/`; in `runs/active.jsonl`. E0157 finished (remove
-  its active.jsonl entry: done this run).
-- Hatteras: E0158 jobs 166393-166410 (18; 15 cycles, max 4 CPU-h each).
-  E0160 seed 1 (k 1e10, n 320): 166411-166417 and 166420 (12 CPU-h cap);
-  166418, 166419, 166421, 166422, 166423 cancelled (D0123) and resubmitted
-  as 166431 (G5 f0.3 d10), 166435 (G5 f0.3 d15), 166439 (G5 f0.5 d10),
-  166441 (G5 f0.5 d15), 166443 (3D) with a 60 CPU-h cap.
-  E0161 seed 1: k 1e9 n 80 and k 1e8 n 80, 26 jobs 166424-166454 (minus the
-  five above), submit order = grid order (k 1e9 first), 12 CPU-h cap.
-- Timer: `program wake` set for 240 min after this run (07:40Z Nov 30).
+- Local: E0159 (xargs pid 1658; three Gamma 5 runs left) in
+  `sequel-data/runs/E0159/`; entry in `runs/active.jsonl`. Remove it when
+  collected.
+- Hatteras E0158 (deep scaling, 15 cycles): 166393-166410; three done
+  (Gamma 3.5, 80 kicks, k 1e8/1e9/1e10).
+- Hatteras E0160 (k 1e10, n 320, seed 1): done 166411 (G3.5 f0.3 d5) and
+  166414 (G3.5 f0.5 d5), both pass bulk. Running 166412, 166413, 166415,
+  166416, 166417, 166420 (12 CPU-h cap); 166435 (G5 f0.3 d15), 166441 (G5
+  f0.5 d15), 166431 (G5 f0.3 d10) with 60 h cap; 166455 (G5 f0.5 d10) and
+  166457 (3D) resubmitted single-threaded (D0124). 166418/19/21/22/23
+  cancelled (D0123); 166439, 166443 failed at start-up (D0124).
+- Hatteras E0161 seed 1: k 1e9 n 80 = 166424-166438 range in grid order
+  (166424, 166427, 166434 done; the rest running); k 1e8 n 80 = 166442 (G3.5
+  f0.3 d10, original, running) + resubmitted 166458, 166460-166470;
+  166459 cancelled as a duplicate of 166442; originals 166440, 166444-166454
+  failed at start-up (OpenBLAS, D0124).
+- Early judge of the finished runs: `evidence/E0160-E0161-early-judge.json`.
+- Timer: `program wake` set for 07:40Z Nov 30.
