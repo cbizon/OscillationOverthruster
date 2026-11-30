@@ -46,20 +46,23 @@ L0018 are still running.
 - E0167 parts collected: baseline job 166747 (A0529), friction off f* 0.27-0.44
   job 166779 (A0558), f* 0.50-0.84 job 166780 (A0559). Merged in
   `evidence/E0167-results.json`; pinned diagram drawn from the three.
-- E0167 nudge part: NO JOB. Its submit (started 16:07Z Nov 30, in parallel
-  with the two friction-off ones) timed out at 16:38Z; no job at 16:40Z.
-  The friction-off jobs were created by the service after their clients had
-  been stopped, so a nudge job may still appear: FIRST `program jobs`. If
-  none, resubmit it alone, inside the run, in the foreground:
-  `~/Projects/experiments/sequel-data/logs/E0167-submit-part.sh nudge`
-  (about 1.1 GB of inputs; never run two submits at the same time).
-- Timer: about 18:09Z Nov 30.
+- E0167 nudge: NO JOB yet. Nov 30 17:14Z the whole nudge part, submitted
+  alone, timed out at 17:45Z with no job (log E0167-submit-nudge-3.log).
+  Then split it in `sequel-data/logs/E0167-submit-part.sh`:
+  `nudge-h` = the eight E0089 folders (Hatteras only, 0.92 GB), submitted
+  alone at 17:46Z, still running at 17:58Z when the run ended (the client
+  probably dies with the run; log E0167-submit-nudge-h.log);
+  `nudge-l` = f* 0.27, 0.30 (A0061 sub-folders) NOT submitted.
+- Timer: about 18:36Z Nov 30. FIRST `program jobs`. If a nudge-h job
+  exists: submit `nudge-l` alone, in the foreground. If none: the per-call
+  limit is the problem whatever the input; ask Chris (B0013), and don't
+  keep resubmitting.
 
 ## Next
 
-1. `program jobs`; survey JSONs land in
+1. Scratch: use and empty ONLY `~/Projects/experiments/sequel-data/tmp/l0013/` (other lines run tests in tmp/; emptying all of it deleted L0015's files, B0014). `program jobs`; survey JSONs land in
    `~/Projects/experiments/sequel-data/mirror/E0167/hatteras-<job>/out/`.
-   `python3 tools/l0013_survey_summary.py --loops tmp/E0167-merged.json <all four JSONs>`
+   `python3 tools/l0013_survey_summary.py --loops ~/Projects/experiments/sequel-data/tmp/l0013/E0167-merged.json <all JSONs>`
    and the same without --loops to `evidence/E0167-results.json`.
 2. Redraw `lines/L0013/pinned/phase-diagram.svg` from the merged file; commit.
 3. Judge E0167 (predictions i to iii, both thresholds; the counts are in
