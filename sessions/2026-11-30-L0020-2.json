@@ -1,0 +1,170 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0020",
+ "instruction": "none: started by the service for job",
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "status": "partly",
+   "answer": "Not yet, as the check reads: every setting fails the bulk check at Gamma 3.5, f* 0.3, depth 10 in some seeds, because that condition has two lasting states and the baseline sits in one of them. Sequel's own engine also lands in the other ('calm') state from a fresh start (2 of the 4 engine starts that got going), so whether those runs should count as failures is now a question for Chris. Apart from that condition, stiffness 1e8 with 20 kicks per contact time passes with three seeds: all 149 finished tuning runs (eight settings) completed 120 cycles with no slowdown, and every run at 10 kicks or more passes bulk physics at the three conditions with a one-state baseline. But at Gamma 3.5, f* 0.3, depth 15, where no baseline exists, the result moves with the kicks: every run at 20 kicks or fewer settles hotter and thinner than the stiff settings. The 60,000-sphere 3D conditions have only 10-cycle pilots so far.",
+   "departures": "The check at the two-state condition is reported both ways (as written: no setting passes; with calm-state runs set aside: 1e8 with 20 kicks passes). Setting those runs aside had been recorded as the line's own decision (D0142); it is now recorded as proposed (D0145) and asked."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "status": "partly",
+   "answer": "Not settled. On seed 1, the bulk check against the baselines finds the edge between 10 and 5 kicks: stiffness 1e8 with 10 kicks passes, stiffness 3e7 with 20 kicks passes all four conditions with a baseline, and stiffness 1e8 with 5 kicks fails at Gamma 3.5, f* 0.5, depth 5 (vertical temperature 4.5 block standard deviations above the baseline, limit 3.62). But at Gamma 3.5, f* 0.3, depth 15 (no baseline), 20, 10 and 5 kicks all give horizontal kinetic energy 2.94 to 2.96 against 1.93 to 1.96 for five of the six runs at 40 kicks or more or stiffer. If more seeds (now running) confirm that split, the cheapest setting that agrees with the stiff ones is 40 kicks, not 20; seeds 2 and 3 at 40 kicks were submitted so it can be named with three seeds.",
+   "departures": "Part of the planned back-off (seeds 2 and 3 at 10 kicks and at stiffness 3e7 with 20 kicks, and stiffness 3e7 with 10 kicks) is registered but not yet submitted: job submission slowed to minutes per job, and the depth-15 test went first."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "status": "partly",
+   "answer": "Provisional, in lines/L0020/pinned/tuning-tables.md, which now also has one table per condition with no baseline, showing how the bulk means move with the two knobs. CPU hours for one seed of the whole 2D grid plus the small 3D case: stiffness 1e10 with 320 kicks 21.4 (two conditions still running), 1e8 with 80 kicks 14.5, 1e8 with 40 kicks 7.9, 1e8 with 20 kicks 5.0. At the four conditions with a baseline, 1e8 with 20 kicks costs 0.14 to 2.45 CPU-seconds per cycle and 40 kicks 0.16 to 4.1, against sequel's engine's 0.045 to 2.29. At 60,000 spheres in 3D, grapenuts at 1e8 with 20 kicks costs 111 CPU-seconds per cycle at Gamma 6, f* 0.84 against 16.7 for sequel's engine, and 354 at Gamma 3, f* 0.44, where sequel's engine failed in its first cycle.",
+   "departures": "None: the comparisons are in the form asked, but provisional until the cheapest setting is settled and the 60,000-sphere runs finish."
+  }
+ ],
+ "headline": "This run collected 72 finished Hatteras jobs. Sequel's own engine, started fresh, also lands in the calm state at Gamma 3.5, f* 0.3, depth 10, and the two codes agree in that state, so whether calm-state runs fail the check is now asked of Chris. Backing off on seed 1 finds the bulk check's edge between 10 and 5 kicks, but at a condition with no baseline (Gamma 3.5, f* 0.3, depth 15) every run at 20 kicks or fewer settles in a hotter, thinner layer than the stiff settings, so 20 kicks may not be converged; more seeds are running to tell kicks from seed.",
+ "experiments": [
+  {
+   "experiment_id": "E0175",
+   "question": "At Gamma 3.5, f* 0.3, depth 10, does sequel's own engine also reach the calm state from a fresh start, and as often as grapenuts?",
+   "what_was_done": "Ten fresh starts of each code, seeds 4 to 13, 120 cycles; each run's state read from its mean horizontal kinetic energy over cycles 20 to 120. Four engine runs still stuck in their first cycle after about 55 minutes were cancelled.",
+   "result": "Grapenuts (stiffness 1e8, 20 kicks) reached the calm state in 6 of 10 and the baseline state in 4. The engine reached the calm state in 2 and the baseline state in 2; its other six starts never finished the first cycle (one overlap failure, one frozen time, four stuck). Counting the earlier fresh starts, grapenuts is calm in 13 of 19 and the engine in 2 of 6 (Fisher's two-sided test p = 0.18). In the calm state, every bulk mean of the engine's two runs is within 2.2 seed-to-seed standard deviations of grapenuts' six.",
+   "takeaway": "The calm state belongs to the physics, not to grapenuts: the unmodified engine reaches it too and looks the same there. With 6 engine counts instead of the 12 planned, the test can only say that no difference in how often each code reaches it is detectable."
+  },
+  {
+   "experiment_id": "E0174",
+   "question": "How far can the kicks per contact time and the stiffness be lowered before grapenuts fails a check?",
+   "what_was_done": "Seed 1 of the whole grid at stiffness 1e8 with 10 kicks, 1e8 with 5 kicks, and 3e7 with 20 kicks.",
+   "result": "All 35 finished runs completed 120 cycles with no slowdown. Against the baselines, 10 kicks and stiffness 3e7 pass at the three one-state conditions; 5 kicks fails at Gamma 3.5, f* 0.5, depth 5 (vertical kinetic energy 3.9 and vertical temperature 4.5 block standard deviations high). Stiffness 3e7 landed in the baseline state at the two-state condition and passes there. Four runs are still going.",
+   "takeaway": "Against the baselines, the edge on seed 1 lies between 10 and 5 kicks at stiffness 1e8."
+  },
+  {
+   "experiment_id": "E0168",
+   "question": "Does stiffness 1e8 with 20 kicks pass in seeds 2 and 3 as it did in seed 1?",
+   "what_was_done": "Seeds 2 and 3 of the whole grid at that setting.",
+   "result": "21 of 26 runs finished, all 120 cycles with no slowdown. Both seeds pass bulk at the three one-state conditions (worst 3.01 block standard deviations against 3.62). At the two-state condition seed 2 reached the baseline state (pass) and seed 3 the calm state.",
+   "takeaway": "20 kicks passes the checks that have a baseline, in three seeds. Five deep-layer runs are still going."
+  },
+  {
+   "experiment_id": "E0176",
+   "question": "What do the 60,000-sphere 3D conditions cost grapenuts?",
+   "what_was_done": "Ten-cycle pilots at stiffness 1e8 with 20 kicks at the three 3D conditions.",
+   "result": "Gamma 6, f* 0.84: 111 CPU-seconds per cycle. Gamma 3, f* 0.44: 354 CPU-seconds per cycle. Gamma 5, f* 0.44: 6 cycles done after an hour, about 540 per cycle. No slowdown in any.",
+   "takeaway": "A 120-cycle run costs about 4 to 18 CPU-hours, which is affordable; Gamma 6 has been continued to 120 cycles, the others follow when their pilots end."
+  },
+  {
+   "experiment_id": "E0177",
+   "question": "Can sequel's engine give the 60,000-sphere 3D baselines?",
+   "what_was_done": "Ten-cycle pilots at Gamma 3, f* 0.44 and Gamma 6, f* 0.84.",
+   "result": "Gamma 6 ran 10 cycles at 16.7 CPU-seconds per cycle. Gamma 3 failed in its first cycle with an overlapping sphere pair after 42 CPU-minutes.",
+   "takeaway": "Gamma 6 has an engine baseline within reach (about 5 CPU-hours for 1,020 cycles, now running). At Gamma 3 the engine may not run at all; two more seeds are running, and there is no 3D C code to fall back on."
+  },
+  {
+   "experiment_id": "E0183",
+   "question": "At Gamma 3.5, f* 0.3, depth 15, where there is no baseline, do the kicks or the seed decide the state?",
+   "what_was_done": "Measured the bulk means of every finished run at the conditions with no baseline (new tables in the pinned page). The low-kick runs stood apart at depth 15, so three more seeds each at 20 and 80 kicks were submitted, plus seeds 2 and 3 of the whole grid at 40 kicks.",
+   "result": "So far: at stiffness 1e8, all five runs with 20, 10 or 5 kicks have horizontal kinetic energy 2.94 to 2.96 and thickness 13.3; five of six runs at 40 kicks or more, or stiffer, have 1.93 to 1.96 and 14.8 to 15.1; one 80-kick seed has 2.40, and stiffness 3e7 with 20 kicks has 2.67. The new runs have not finished.",
+   "takeaway": "If the split holds, 20 kicks changes the physics at a condition the baseline check cannot see, and the cheapest setting that agrees with the stiff ones is 40 kicks, at about 1.6 times the cost of 20."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "At Gamma 3.5, f* 0.3, depth 10 a run settles either in the baseline's state or in a calmer one, and sequel's own engine does both from fresh starts (calm in 2 of the 4 engine starts that ran; grapenuts in 6 of 10; the two codes look the same in the calm state). Should a grapenuts run that settles in the calm state count as failing the bulk check?",
+   "why_it_matters": "As the check is written, every setting fails there in some seeds, so no setting can pass; setting those runs aside lets a setting pass.",
+   "default_if_unanswered": "Report both readings, and treat a calm-state run as reaching a real state of the physics, not as a failure, when naming the passing and cheapest settings."
+  },
+  {
+   "question": "Where no baseline exists, should a setting whose bulk results differ from the stiffest settings by more than the seed-to-seed spread count as failing? At Gamma 3.5, f* 0.3, depth 15, 20 kicks and fewer give a hotter, thinner layer (horizontal kinetic energy about 2.95) than 40 kicks and stiffer (about 1.94).",
+   "why_it_matters": "It decides whether the cheapest setting is 20 kicks or 40 kicks (about 1.6 times the cost).",
+   "default_if_unanswered": "If the extra seeds now running confirm the split, name 40 kicks as the cheapest setting that agrees with the stiff ones, and show 20 kicks beside it as the cheapest that passes the baseline checks."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Finish the back-off with the depth-15 test included: if kicks decide the state there, 40 kicks with three seeds is the answer; if seeds do, give 10 kicks or stiffness 3e7 three seeds and back off once more.",
+   "rationale": "Items 2 and 3 both hang on it, and it costs about 20 CPU-hours."
+  },
+  {
+   "direction": "Build a two-state baseline at Gamma 3.5, f* 0.3, depth 10 from engine runs in each state (the engine's calm runs, seeds 7 and 8, continued to 1,020 cycles) and judge each grapenuts run against the state it reached. This belongs with the line that owns the baselines (L0019).",
+   "rationale": "It would turn the calm-state question from a judgment into a test."
+  },
+  {
+   "direction": "For the 60,000-sphere Gamma 3, f* 0.44 condition, if the engine fails in cycle 1 for every seed, compare grapenuts' settings with each other there, as at the 2D conditions with no baseline.",
+   "rationale": "Chris asked for the 3D case; without a baseline, agreement across settings is the only check left."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 704.354,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.08,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T16:04:00Z",
+  "actual_start": "2026-11-30T16:04:30Z",
+  "ended": "2026-11-30T16:51:38Z",
+  "interruptions": [
+   {
+    "start": "2026-11-30T16:16:00Z",
+    "end": "2026-11-30T16:22:00Z",
+    "cause": "Hatteras job submission slowed to about 3 minutes per job; the planned batch was stopped after 9 jobs and resumed later with fewer jobs."
+   },
+   {
+    "start": "2026-11-30T16:38:00Z",
+    "end": "2026-11-30T16:48:00Z",
+    "cause": "The shared scratch folder (sequel-data/tmp) was emptied by another process during this run, deleting this run's drafts; they were rewritten from scratch."
+   }
+  ],
+  "cpu_hours": 0.08,
+  "cores_available": 35.4,
+  "disk_free_gb": {
+   "start": 65,
+   "end": 65
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0160",
+    "reason": "Two Gamma 5 depth-15 runs at stiffness 1e10 with 320 kicks still running."
+   },
+   {
+    "experiment_id": "E0168",
+    "reason": "Five deep-layer runs of seeds 2 and 3 at 20 kicks still running."
+   },
+   {
+    "experiment_id": "E0174",
+    "reason": "Four seed-1 runs still running; five seed-2 runs at 10 kicks submitted; the rest of seeds 2 and 3 not yet submitted."
+   },
+   {
+    "experiment_id": "E0176",
+    "reason": "The Gamma 5 60,000-sphere pilot is still running."
+   },
+   {
+    "experiment_id": "E0178",
+    "reason": "Gamma 6 continuation to 120 cycles running; Gamma 3 and Gamma 5 wait for their pilots."
+   },
+   {
+    "experiment_id": "E0179",
+    "reason": "Engine 60,000-sphere baselines submitted this run."
+   },
+   {
+    "experiment_id": "E0180",
+    "reason": "Registered; not yet submitted."
+   },
+   {
+    "experiment_id": "E0183",
+    "reason": "Depth-15 seed test and 40-kick seeds 2 and 3 submitted this run."
+   }
+  ],
+  "limits_hit": "none on the science. This Linux container has no pmset or uptime, so sleep was not measured; cores_available is 40 minus the 1-minute load average from /proc/loadavg; cpu_hours is this container's cgroup CPU counter (about 290 CPU-seconds, for local judging). Weekly CPU budget under 50%."
+ }
+}

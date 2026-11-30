@@ -298,6 +298,34 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0020 (grapenuts), tuning: the engine reaches the calm state too; 20 kicks differs where there is no baseline (ran Nov 30 16:04Z)
+
+Started by the service (72 jobs ended). Summary: `sessions/2026-11-30-L0020-2.json`.
+
+- 149 tuning runs over eight settings of spring stiffness and kicks per
+  contact time: every one completed 120 cycles with no slowdown.
+- Two-state condition (Gamma 3.5, f\* 0.3, depth 10): from fresh starts,
+  sequel's own engine reaches the calm state (T0066) too, in 2 of its 4
+  starts that got past cycle 1 (grapenuts 6 of 10; p = 0.18 with earlier
+  starts), and the two codes agree in that state (E0175). Whether
+  calm-state runs fail the bulk check is now asked of Chris (D0145, which
+  replaces D0142).
+- Back-off, seed 1 (E0174): against the baselines, stiffness 1e8 with 10
+  kicks and 3e7 with 20 kicks pass, 5 kicks fails (Gamma 3.5, f\* 0.5,
+  depth 5, vertical temperature +4.5 block standard deviations). 20 kicks
+  passes in three seeds (E0168).
+- Where no baseline exists (Gamma 3.5, f\* 0.3, depth 15), every run at
+  20 kicks or fewer settles hotter and thinner (horizontal kinetic energy
+  about 2.95) than 40 kicks and stiffer (about 1.94). More seeds test
+  kicks against seed, and 40 kicks gets three seeds (E0183); if the split
+  holds, the cheapest setting that agrees with the stiff ones is 40 kicks
+  (7.9 CPU-hours per grid seed against 5.0 at 20).
+- 60,000 spheres in 3D: grapenuts at 1e8 with 20 kicks costs 111
+  CPU-seconds per cycle at Gamma 6, f\* 0.84 (engine 16.7) and 354 at
+  Gamma 3, f\* 0.44, where the engine failed its first cycle (E0176,
+  E0177). Continuations to 120 cycles (E0178) and engine baselines (E0179)
+  are running. Tables: `lines/L0020/pinned/tuning-tables.md`.
+
 ### L0020 (grapenuts), tuning: the depth-10 failure is a two-state condition (ran Nov 30 15:01Z)
 
 Started by the service (jobs ended, timers). Summary: `sessions/2026-11-30-L0020.json`.
