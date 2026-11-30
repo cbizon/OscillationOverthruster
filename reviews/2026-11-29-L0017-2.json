@@ -1,0 +1,71 @@
+{
+ "date": "2026-11-29",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It did what Chris's three entries asked: it opened the Moon line and the friction line, both as proposed, and stopped treating CPU limits as a reason to stop. Its reading of Moon et al. (2004) is right on every point that matters, which I checked against the paper's own text. One thing Chris must know: the three running loops also carry an undeclared cap of 20 CPU-hours per Gamma step. At f* 0.27 that ends the whole loop if any one step runs past about 600 cycles. So 'continue without a cap' has to lift two caps, not one, and the f* 0.27 answer may stop early for a reason the line's records don't mention.",
+ "findings": [
+  {
+   "title": "The running loops end entirely if any one step runs past a hidden 20 CPU-hour cap, about 600 cycles at f* 0.27, well short of the registered 3000.",
+   "detail": "tools/settle_ramp.py passes a per-step CPU cap (default 20 CPU-hours) to each step. The referee counts that cap across resumes, so it limits the step's whole length, not one 50-cycle block. When the cap is reached the step ends with outcome 'cpu_budget', and the loop exits with an error. The registrations of the three loops say 'maximum 3000 cycles a step' and do not mention this cap. At the measured speeds (58, 94 and 119 CPU-seconds a cycle at f* 0.38, 0.33 and 0.27, which I confirmed from the first steps' summaries), the cap ends a step at about 1230, 760 and 600 cycles. At f* 0.44 the longest settled step took 400 cycles, but those were the steps just below the top of the way down. Near onset at lower frequency, relaxation is likely to be slower. The new jobs raise the per-step cap to 60 CPU-hours, which decision D0125 calls 'only a guard against a frozen step'. At f* 0.27 that still ends a step at about 1800 cycles, before the registered 3000. That matters most in the quench test, where a pattern decaying slowly after the jump is exactly the case being measured.",
+   "action": "When collecting each loop, read the last line of its ramp.jsonl. If a step ended as 'cpu_budget', report it as unsettled and cut by the cap, not as a settled point. Continue it with both caps lifted: the total cap and a per-step cap of at least 3000 cycles' worth (about 100 CPU-hours at f* 0.27). Record in a decision that the effective step maximum of the running loops was about 600 to 1200 cycles, not 3000."
+ },
+  {
+   "title": "Two details of Moon et al.'s protocol are misread: the measurement spans 20 cycles, not 10, and the frictionless loop range is in the text.",
+   "detail": "The paper says each Gamma step waited 40 cycles and then averaged 'over the next ten f/2-strobed frames'. A pattern at f/2 repeats every two drive cycles, so ten frames cover 20 cycles. A step therefore took about 60 cycles, not the '50' given in the answer, the line note and the pinned table. The paper also gives the loop ranges directly: 3.5 down to 2.1 with friction and 2.8 down to 1.5 without. The pinned table marks the frictionless range 'to confirm'. Its 3D frictionless figure shows states at 160 and 198 cycles, so those runs lasted at least about 200 cycles. That is more than 'not stated', though still short. The paper also tried restitution as low as 0.3 without getting stable patterns. None of this changes the conclusion: their steps were far shorter than this program's settled steps, and they report weak hysteresis both with and without friction (Fig. 1 and its caption). The session's other statements about the paper match its text: box sizes, particle counts, f* 0.3, restitution 0.7, 'an unstable stripelike structure slowly forms', and onset about 30% lower without friction.",
+   "action": "Correct lines/L0021/pinned/moon-protocols.md and the Moon line's state at its next run: 40 cycles plus ten f/2 frames (20 cycles) a step; frictionless loop 2.8 to 1.5; 3D frictionless runs shown to at least about 200 cycles; restitution reduced to 0.3 without stabilising patterns."
+  },
+  {
+   "title": "The four records written at the start carry times eight to eleven minutes after the commit that holds them, and no correcting record was added.",
+   "detail": "Decisions D0125 and D0126 are stamped 04:22Z, and registrations E0162 and E0163 are stamped 04:25Z. Git commits them at 04:14:04Z, and the jobs were submitted at 04:14Z. The order was right: the registrations came before the jobs. The summary admits this under limits_hit. But the ledger itself still shows the registrations as written after submission, and this repeats my Nov 29 finding. Another line handled the same slip with a correction decision (D0122).",
+   "action": "Append a decision recording the true write times (about 04:13Z) for these four records, and take every 'at' from date -u when the record is written."
+  },
+  {
+   "title": "The summary lists the three running loops as three experiments with word-for-word identical text.",
+   "detail": "The f* 0.38, 0.33 and 0.27 loops (E0145, E0146, E0147) each get the same question, method, result and takeaway, so the dashboard shows one paragraph three times. It is cosmetic, but it hides which loop is which: only the f* 0.33 and 0.27 loops are expected to hit the cap.",
+   "action": "In future summaries, give each running experiment its own result line: its frequency, steps done and expected stopping point."
+  }
+ ],
+ "checked": [
+  "Each 'asked' entry is Chris's entry word for word.",
+  "I read Moon, Swift and Swinney (2004) from the arXiv text myself. The quasi-2D layer is 8900 spheres in 200 by 10 diameters at f* 0.3. The onset is 'weakly hysteretic in both cases', with onset about 30% lower without friction. The 3D test used 65500 frictionless spheres in 100 by 100 diameters with restitution 0.7, and found 'an unstable stripelike structure slowly forms'. The answer and the pinned table state all of this correctly.",
+  "The measured costs per cycle quoted (58, 95 and 120 CPU-seconds) match the first steps' summaries on the cluster: 58.4, 94.2 and 119.4.",
+  "The prediction that the f* 0.33 and 0.27 loops will hit their 95 CPU-hour total cap holds. 17 steps of about 250 cycles at 119 CPU-seconds is about 140 CPU-hours.",
+  "The quench test's 17-hour estimate holds: two settled steps of about 250 cycles at 119 CPU-seconds each.",
+  "The first steps of the three running loops have clean energy audits, worst residual 1.6e-14 to 6.2e-14 relative, with no energy gains and no slow episodes.",
+  "The patterned threshold of 0.5 D^2 was recorded as a decision (D0127), as my last review asked. The cluster copies hold no amplitude or band-variance data yet, so it was set before any settled data could be read.",
+  "The line's state now says the pattern is read by eye from unsettled steps, branch by branch, as my last review asked.",
+  "The friction line (L0022) was opened ahead of Chris's condition (no hysteresis found), but it is proposed only, and the summary says so and asks Chris whether to activate it.",
+  "Both new lines have a purpose, closes_when and question source. The new terms (quench test, quasi-2D layer) are defined in plain words, and 'nudge' is already defined.",
+  "Running past the 100 CPU-hour per-run limit of budgets.yaml (the f* 0.30 loop is estimated at 175) follows Chris's explicit 'do not stop for cpu limits' and is recorded as a decision. The week budget is 655 of 10000 CPU-hours, 7%, matching program check.",
+  "No claims were proposed or changed, and none on this line is under an open challenge.",
+  "program check passes. The latest approval is from Nov 24. It notes that an artifact of another line, L0019's grapenuts runs (A0305), is still growing.",
+  "sequel-data is 0.99 GB against the 15 GB ceiling, free disk is 72 GB against the 40 GB floor, and tmp/ is empty. Nothing was written outside the program folders in the session's window apart from Claude's own tool state and the uv cache."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Start a new line checking Moon results - I'm not sure I believe them.  I think that there might be some insufficiently slow loops and things like that.",
+   "verdict": "partly",
+   "finding": "The line is opened (L0021), as proposed because the rules require it, with a purpose, a closing condition and a pinned protocol table. Nothing can run until Chris makes it active, which the answer says. The reading of the paper is correct on every point I could check, and it supports Chris's suspicion: Moon et al. spent about 60 cycles a step (not 50), against this program's 200 to 3000. The first experiments are planned but not registered, as they cannot be on a proposed line."
+  },
+  {
+   "asked": "start with nudge, but we might replace it later",
+   "verdict": "answered",
+   "finding": "The friction line (L0022) names the nudge as its engine and says a result on it alone stays provisional, matching 'we might replace it later'. Opening it before the frictionless loops answer Chris's earlier condition is disclosed and left to Chris to activate."
+  },
+  {
+   "asked": "do not stop for cpu limits - keep going I want results not \"I stopped even though the cluster was empty and you're not ready for the results\"",
+   "verdict": "partly",
+   "finding": "The loop at f* 0.30 that was left out for cost is now running, and so is a one-day quench test at f* 0.27, which serves the asked hysteresis question directly. The total CPU cap is dropped for new jobs, and continuing the capped loops instead of cancelling them is reasonable. But the per-step cap is still in force in all three running loops, at about 600 cycles a step at f* 0.27, and it was not noticed. It can stop those loops for a CPU limit, which is what Chris said not to do. The rest of the session went to the items asked; nothing was spent on unasked work."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 04:09:34, on schedule, and made its last commit at 04:21:25, about twelve minutes later. All its compute is on Hatteras: six new jobs, which were running at the last copy, plus the three loops from the night before. The machine did not limit the science. The cluster's five-day wall limit and the old CPU caps will interrupt the loops at f* 0.27, 0.30 and 0.33, and the run says so.",
+  "discrepancies": [
+   "The ended time is given as 04:20:25, but the final commit is at 04:21:25.",
+   "The records D0125, D0126, E0162 and E0163 are stamped 04:22Z and 04:25Z, after their 04:14:04Z commit. The summary admits this.",
+   "pmset and uptime do not exist on this Linux machine, so sleep and the load average can't be checked. The commit times show no gap."
+  ]
+ }
+}
