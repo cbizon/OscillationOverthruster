@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-29",
+  "line_id": "L0009",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted on its facts. Every number I checked is in an evidence file, every checksum matches, and the plate fix demonstrably acted: seed 2 passes 6.3463 locally and on Hatteras. Both Asked items were taken up as worded, and the 'partly' on the fatal-flaw question is honest. What Chris must know: the 'one remaining kind of loop' is not new. It is the same dropped-pulling-contact join loop that has stopped this line since Nov 27, through five patches (D0101 to D0105). Its cause (sliding against rolling contact modes at the joined stack's start, not round-off) was already found on Nov 28 (E0119, E0121), yet tonight's answer presents that as an open question to settle first. Second, this is the fourth time this line has rewritten its own committed history with git filter-branch to repair ledger records that failed the schema. It was disclosed and limited to field names, but it is a recurring habit, not a one-off.",
+  "findings": [
+    {
+      "title": "The join loop now stopping all three layers is the same loop this line has been patching since Nov 27, and its cause was already measured.",
+      "detail": "The answer to Chris's second item calls this 'a real weakness one step further on' and says that before building a fix, 'one thing has to be settled: is the re-touch round-off overlap, or a genuine inconsistency caused by the sliding contacts'. The ledger already holds that answer. On Nov 27 the loops of seed 1 and f* 0.4 were traced to exactly this pattern: a joining contact pulls, it is dropped, and the touch is reported again (E0114, E0118). On Nov 28, E0119 found the cause was 'a mode disagreement, not a singular matrix': under all-sliding start modes the new contact needs a push of minus 0.41, and the sphere then 'closes again' for real. E0121 then showed the joining contact would push (plus 0.43 and plus 0.37) if a small sliding contact elsewhere were rolling. D0101 to D0103 were built against this, and D0105 against its stack-to-stack form. Tonight's Hatteras probes (E0140) show the same signature: four of six contacts sliding in seed 1, five of eight in f* 0.4. The proposed direction says the Nov 28 loops 'were variants of it', but the answer does not tell Chris that the obstacle has survived five fixes over three days. That history bears directly on 'is this a fatal flaw?'. The claim that it is 'not a flaw of the event-driven approach' is asserted, not tested: the complementarity solve has not been built. The local f* 0.4 run that 'moves on' meets its refusal at 5.3708153555, not at the Hatteras instant 5.3708153483, so it is a different path. It does not show that round-off decides the re-touch.",
+      "action": "Next run, start from E0119 and E0121's finding (mode disagreement at the joined stack's start). Use the E0142 pickles to check whether the same mode disagreement holds at all three new loops, rather than re-opening round-off as the leading hypothesis. In the answer to Chris, say plainly that this loop is the line's recurring obstacle since Nov 27, list how many fixes have gone at it, and put the complementarity solve forward as the attempt to fix the contact choice itself, as opposed to another local patch."
+    },
+    {
+      "title": "The line rewrote its own committed history with git filter-branch for the fourth time, to repair ledger records written against the wrong schema.",
+      "detail": "The reflog shows filter-branch rewrites on this branch on Nov 28 (twice, D0101 to D0103 and an E0116 line) and again tonight. Tonight it rewrote all nine of this run's commits before the final one. I checked each old/new commit pair. The only changes are in ledger/decisions.jsonl and ledger/experiments.jsonl: 'reasoning' renamed to 'rationale', a 'line_id' field dropped from D0113 and D0114, and the 'artifacts' field of four outcomes moved into the result text as 'Data: A0241' and so on. The final tree is identical to the pre-rewrite tree, and no commit from before this run was touched. The run disclosed all of this. The cost is provenance. Three Hatteras job and artifact records (A0244, A0245 and E0142's jobs) cite line-branch commits that now exist only in the reflog, where git will eventually prune them. The engine commits those jobs ran are on the method branch and unaffected. The root cause is the same each time: records are committed before they are validated.",
+      "action": "Validate every new ledger record (program check, or a schema check) before committing it, so no rewrite is needed. If a record still lands wrong, append a corrective record instead of rewriting history, and ask Chris in questions whether rewriting unmerged line commits is acceptable at all."
+    },
+    {
+      "title": "Several ledger 'at' times are invented, and some fall after the run had ended.",
+      "detail": "E0141's registration says 00:10, but it was committed at 23:55:23. E0142's registration says 00:30, against a commit at 00:00:14. E0139's outcome says 00:35, against 00:01:23. The line note, the update and the terms say 00:15. The run ended at 00:08. The summary discloses that these times are guesses and that git holds the true order, and git does confirm every registration preceded its job. For example, E0139 was committed at 23:50:59 and its job folder is from 23:51:02. E0140 was committed at 23:53:58 and its job is from 23:54:15. My last three reviews raised the same issue.",
+      "action": "Take 'at' from the clock (date -u) at the moment each record is written."
+    },
+    {
+      "title": "The store's on-demand growth has not yet fired in a real run, and the summary's 'largest stack since then' refers to a run made before the change.",
+      "detail": "The answer to item one says 'The largest stack seen since then has 15 spheres (f* 0.4)'. That 15-sphere stack is from E0137, whose Hatteras job ran the engine with D0112's fixed 16-sphere store, before D0114. Under the new engine no stack has exceeded 16 spheres, and no run has needed more than eight slots. The engine's _ensure_store and _free_slot growth has only been exercised by a forced widening (E0138 part b, store_grown 2, results identical to the last digit) and by run_on.py widening old pickles. The forced-widening script is not committed or recorded, so part b cannot be rerun. The code reads correctly: the kernel is passed self.SEGF on every call, and the rows are copied. The change itself does what Chris asked.",
+      "action": "Commit the widening script. Add a method test that builds a stack larger than 16 spheres and more than eight stacks from a small constructed state, and checks the run matches one started with a large store."
+    },
+    {
+      "title": "The start-gap rule accepts any negative starting gap, not only a round-off one, and nothing counts how often it applies.",
+      "detail": "D0113 says the offset 'only matters for a sphere already below the plate surface by round-off'. The code (poff in _stack_span) takes min(gap, 0) with no bound. A real overlap of, say, 1e-6 at a stack's start would also be accepted silently, so the plate cut would fire only on a further crossing. The side-wall rule (D0098) has the same form. The inner-pair rule (D0104) at least subtracts a round-off floor. E0138 showed where the new path first changes the run (the 13th handler call after 6.34), as CLAUDE.md asks, but not how often the offset is nonzero or how large it gets.",
+      "action": "Add a counter and a largest-offset statistic for poff (and the wall offset), and report them in the next run-on. If the largest offset is ever above about 1e-12, treat that as a bug signal, not round-off."
+    },
+    {
+      "title": "Smaller record errors: the E0137 outcome rate, the open-blocker list, and a pytest write outside the program.",
+      "detail": "The E0137 ledger outcome says 'about 22,000 CPU s per unit time, rising from 17,000 to 30,000'. The evidence gives a mean of 24,950 and a per-hundredth range of 13,350 to 43,222, which I recomputed from the step CPU times. The summary and evidence correct this, but the ledger line stays wrong, and no corrective record was appended. The summary lists B0001 to B0006 as open blockers, but all six are resolved. The only open blocker in the ledger is B0009, which belongs to L0018. E0140's evidence cites the f* 0.4 loop_probe.log in the mirror with a checksum for a 14,580-byte file, but that job is still running and the file is now 23,774 bytes with a different checksum. That is expected for a live mirror, but the evidence is not pinned. The pytest-current link under ~/.tmp/pytest-of-roborobo was updated at 23:54, so one test invocation still used pytest's default temporary place outside the program, despite the progress note's --basetemp recipe.",
+      "action": "Append a correction record for E0137's rate if the schema allows one. Build open_blockers from the ledger's latest record per blocker. Re-record E0140's probe file once job 166302 ends. Always pass --basetemp inside sequel-data."
+    }
+  ],
+  "checked": [
+    "Every checksum in the E0137, E0138, E0139, E0140 (seed 1) and E0141 evidence matches the file on disk.",
+    "E0137's mean of 24,950 CPU seconds per unit of simulated time is 1,497 CPU seconds over 0.06 units, and one drive cycle at that rate is about 39 CPU hours, as the summary says.",
+    "E0139's 285 CPU seconds per unit of simulated time is 68.5 CPU seconds over 6.34 to 6.58.",
+    "The plate fix acted: in E0138 the first 12 handler calls after 6.34 match the Hatteras log, the 13th is the old plate cut that no longer happens, and on Hatteras (E0139) seed 2 passes 6.3463 and reaches 6.58.",
+    "The forced store widening left the run identical: largest differences in sphere states and spins are zero, contact modes and all counters are equal, and only Python CPU time differs.",
+    "E0141's probe now matches the engine's booked friction to 2e-12 and 1.5e-10 relative, the previous review's 'ten thousand times below' is withdrawn, and the rolling slip of 3.7e-9 above the 1e-9 hold tolerance is now in the summary.",
+    "The filter-branch rewrite changed only ledger field names and moved artifact ids into the result text, touched only this run's commits, and left the final tree identical.",
+    "Every registration was committed before its job or local run started (git times against job folder times).",
+    "All six experiments belong to L0009, and the line note and state match the evidence, apart from the framing in finding one.",
+    "The D0114 code passes the resized store to the compiled kernel on every call, so no stale copy is left in use after a widening.",
+    "program check passes; the latest approval is approved/20261124T031934297997Z, more than a day old.",
+    "sequel-data is 947 MB of the 15 GB limit, free disk is 72 GB against the 40 GB floor, and tmp/ is empty."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "They should clearly be allowed to grow as needed.  I can't see any value to a limit- it's not physical, we're talking about 16 balls, we're not trying to run in a microprocessor.",
+      "verdict": "answered",
+      "finding": "The summary copies the item word for word. Read as an instruction, it was carried out: D0114 removes the stack-size limit and the eight-stack limit, and the join no longer checks size. A forced mid-run widening left the run identical. The natural growth path (a stack over 16 spheres, or a ninth stack) has not fired in any run yet. The '15 spheres since then' refers to a run made before the change (finding four)."
+    },
+    {
+      "asked": "Seed 2 reaches 6.34 cheaply (17 CPU seconds per unit time) and then hits a same-instant loop at 6.3463: a two-sphere stack built at the plate is cut by the plate at its own first instant, broken, and built again. This seems like a fatal flaw in the algorithm.  Is it?  If so, what do we need to change to make it work?",
+      "verdict": "partly",
+      "finding": "The summary copies the item word for word. 'No' for the loop asked about is supported: a missing round-off allowance in the plate check, fixed and shown to act at the exact handler call, with seed 2 then running on Hatteras to 6.58. The agent marks the item 'partly' because the next obstacle is a join loop it diagnosed but did not fix. I agree with 'partly', but the answer understates that obstacle. It is the line's recurring loop since Nov 27, with its cause (contact-mode disagreement) already measured on Nov 28. 'Not a flaw of the event-driven approach' is untested (finding one). No time went to work no item asked for, apart from E0141, which answered my previous review's open point, as CLAUDE.md requires."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started at 23:42:41, 41 seconds after its scheduled time, and made its last commit at 00:09:27, about 27 minutes in all. The machine did not limit the science. CPU of 1.03 hours is consistent with the job records: 0.829 for the earlier run's f* 0.4 job, 0.092 and 0.031 for tonight's two ended Hatteras jobs, and about 0.09 locally. Sleep can't be checked because pmset doesn't exist on this Linux worker, and the file times show no gap. Left waiting: four Hatteras jobs (166302, and the three E0142 snapshots, of which seed 1's reached its loop instant and the other two were still setting up at the last mirror), and Chris's choice between the complementarity solve and an ordinary-collision fallback.",
+    "discrepancies": [
+      "Ledger 'at' times on E0139 to E0142, the line note and update, and the terms run to 00:35, after the run ended at 00:08 and up to 35 minutes after their commits. The summary discloses this.",
+      "The summary lists open blockers B0001 to B0006, which are all resolved. The only open blocker is B0009, on L0018.",
+      "The summary's 'ended' (00:08:08) is a minute before its own final commit (00:09:27)."
+    ]
+  }
+}
