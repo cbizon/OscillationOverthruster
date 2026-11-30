@@ -1,0 +1,86 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to check that the three lower-frequency slow loops are running and storing height snapshots. They are: all three are running cleanly on the cluster, each on its second Gamma step, and every step keeps height snapshots. Nothing needed doing, and there is no new result on hysteresis.",
+ "experiments": [
+  {
+   "experiment_id": "E0145",
+   "question": "Are the three slow loops at f* 0.38, 0.33 and 0.27 still running, and are they storing the height snapshots needed to see which pattern forms?",
+   "what_was_done": "Read the copies of each loop's small files that the cluster mirror keeps: the summary and counters of every step so far.",
+   "result": "Yes for all three. Each has run six hours twenty-three minutes, finished its first Gamma step and is on its second. Every step keeps four height snapshots a cycle plus the starting one (for example one thousand and one after two hundred fifty cycles at f* 0.38). Energy checks are clean, the worst error being about two parts in ten trillion. They cost about fifty to fifty-eight, seventy-nine to eighty-eight, and one hundred eleven CPU-seconds a cycle at f* 0.38, 0.33 and 0.27.",
+   "takeaway": "Nothing to fix. The f* 0.33 and 0.27 loops will still stop at their old CPU cap partway down and will be continued from their output, as planned. No hysteresis result yet."
+  },
+  {
+   "experiment_id": "E0146",
+   "question": "Are the three slow loops at f* 0.38, 0.33 and 0.27 still running, and are they storing the height snapshots needed to see which pattern forms?",
+   "what_was_done": "Read the copies of each loop's small files that the cluster mirror keeps: the summary and counters of every step so far.",
+   "result": "Yes for all three. Each has run six hours twenty-three minutes, finished its first Gamma step and is on its second. Every step keeps four height snapshots a cycle plus the starting one (for example one thousand and one after two hundred fifty cycles at f* 0.38). Energy checks are clean, the worst error being about two parts in ten trillion. They cost about fifty to fifty-eight, seventy-nine to eighty-eight, and one hundred eleven CPU-seconds a cycle at f* 0.38, 0.33 and 0.27.",
+   "takeaway": "Nothing to fix. The f* 0.33 and 0.27 loops will still stop at their old CPU cap partway down and will be continued from their output, as planned. No hysteresis result yet."
+  },
+  {
+   "experiment_id": "E0147",
+   "question": "Are the three slow loops at f* 0.38, 0.33 and 0.27 still running, and are they storing the height snapshots needed to see which pattern forms?",
+   "what_was_done": "Read the copies of each loop's small files that the cluster mirror keeps: the summary and counters of every step so far.",
+   "result": "Yes for all three. Each has run six hours twenty-three minutes, finished its first Gamma step and is on its second. Every step keeps four height snapshots a cycle plus the starting one (for example one thousand and one after two hundred fifty cycles at f* 0.38). Energy checks are clean, the worst error being about two parts in ten trillion. They cost about fifty to fifty-eight, seventy-nine to eighty-eight, and one hundred eleven CPU-seconds a cycle at f* 0.38, 0.33 and 0.27.",
+   "takeaway": "Nothing to fix. The f* 0.33 and 0.27 loops will still stop at their old CPU cap partway down and will be continued from their output, as planned. No hysteresis result yet."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Activate the friction line (L0022) now, so its loop at f* 0.27 with friction runs alongside the frictionless one.",
+   "rationale": "The frictionless loops take most of a week; starting the frictional comparison now saves that time."
+  },
+  {
+   "direction": "Activate the Moon check (L0021) and run their 3D frictionless jump test for thousands of cycles.",
+   "rationale": "It tests directly whether their stripes-only result was a transient."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 656.991,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T08:08:54Z",
+  "actual_start": "2026-11-30T08:08:54Z",
+  "ended": "2026-11-30T08:11:17Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 32,
+  "disk_free_gb": {
+   "start": 71,
+   "end": 71
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0145",
+    "reason": "Running on Hatteras (job 166323); a later run collects it."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "Running on Hatteras (job 166324); will stop at its 95 CPU-hour cap and be continued."
+   },
+   {
+    "experiment_id": "E0147",
+    "reason": "Running on Hatteras (job 166325); will stop at its 95 CPU-hour cap and be continued."
+   },
+   {
+    "experiment_id": "E0162",
+    "reason": "Running on Hatteras (jobs 166476 to 166480), about 17 hours from 04:14Z; a job end restarts the line."
+   },
+   {
+    "experiment_id": "E0163",
+    "reason": "Running on Hatteras (job 166481), about a week."
+   }
+  ],
+  "limits_hit": "none. Sleep could not be checked (pmset and uptime do not exist on this Linux machine); cores from /proc/loadavg (load 7.4 of 40) and the clock showed no gap. Nothing ran locally."
+ }
+}

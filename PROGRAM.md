@@ -298,6 +298,39 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0016 (baseline fast pass), Chris's instruction of Nov 29: the phase diagram (ran Nov 30 05:44Z)
+
+Started by Chris. Summary: `sessions/2026-11-30-L0016.json`.
+
+- The pinned phase diagram is drawn: `lines/L0016/pinned/phase-diagram.svg`
+  (script `tools/l0016_phase_diagram.py`). It covers all 462 completed steps
+  of the ten baseline loops (E0073) plus the 19 steps that did not finish.
+  Each step's pattern was labelled by script on Hatteras (E0170).
+- One seed, 25 unsettled cycles a step. Strong patterns only at f\* 0.30 to
+  0.38: squares low on the way down, stripes above them and on the way up.
+  At f\* 0.44 to 0.84 the layer is at most weakly patterned between Gamma 2.2
+  and about 4.1. Patterns shorter than 12.5 D are not measured.
+- Next: waiting for Chris on whether the figure is right and whether to
+  close the line.
+### L0014 (fast pass, friction off), Chris's instruction of Nov 29: generate the pinned artifacts (ran Nov 30 05:43Z)
+
+Started by Chris (service start). Summary: `sessions/2026-11-30-L0014.json`.
+
+- Both pinned figures drawn from recorded data by `tools/l0014_pinned.py`:
+  `lines/L0014/pinned/phase-diagram.svg` (Gamma against f*, every one of
+  the 2130 steps marked by its pattern shape label) and
+  `lines/L0014/pinned/hysteresis-diagrams.svg` (amplitude going up and
+  down in Gamma, one panel per frequency).
+- For the phase diagram, every step of the ten loops was labelled with the
+  fixed shape classifier (E0169, `evidence/E0169-results.json`); it agrees
+  step for step with the earlier onset survey (E0144). Without friction, in
+  25-cycle steps, no pattern forms below Gamma about 4 at f* 0.50 and
+  above, so no high-frequency stripes; higher up there are squares at
+  f* 0.57 and stripes at 0.74. Most patterned steps are labelled 'mixed'.
+- Near onset the way down stays patterned 0.1 to 0.15 in Gamma below the
+  way up at f* 0.30 to 0.38 and to the bottom of the loop at 0.27; one seed
+  at the fast rate, so possibly ramp lag (L0017 tests it).
+
 ### L0020 (grapenuts), Chris's instruction of Nov 29: tune stiffness and kick step until every check passes (ran Nov 30 03:11Z)
 
 Started by Chris (service start). Summary: `sessions/2026-11-29-L0020.json`.
@@ -335,6 +368,91 @@ Started by Chris. Summary: `sessions/2026-11-29-L0018.json`.
   repository, so the resumed loops run main's engine with friction set to
   zero at run time (D0118, as L0017's D0115): same model, trajectories not
   bit-identical.
+
+### L0018 (wider box), first resumed friction-off loop collected (ran Nov 30 11:27Z)
+
+Started by the service (job 166343 of E0149 ended). Summary:
+`sessions/2026-11-30-L0018.json`.
+
+- Current state: the f\* 0.57 friction-off loop at width 200 is complete:
+  all 213 steps with no stop, as at width 100; its 13 resumed steps ran with
+  friction zero, the costliest at 0.95 CPU-hours (cap 4); 110.1 CPU-hours for
+  the loop (evidence/E0149-results.json, artifact A0459). Four of ten
+  friction-off loops are now complete; six are running with no stop so far.
+- Correction (D0136): steps in these loops have used up to 3.2 CPU-hours,
+  not "about 1" as D0117 said; a step stopped by its 4 CPU-hour cap will be
+  resumed with a larger cap.
+- Next: collect the other six with `tools/collect_e0149.py` as they end
+  (f\* 0.50 in about 9 hours, f\* 0.27 in about six days), regenerate the
+  pinned table, then write the friction-off outcomes and measure pattern
+  onset at both widths.
+
+### L0017 (slow loops), two more quench runs collected (ran Nov 30 10:16Z)
+
+Started by the service (quench jobs 166476 and 166477 ended). Summary:
+`sessions/2026-11-30-L0017-3.json`.
+
+- Quench-from-pattern test at f* 0.27 (E0162), four of five runs: a square
+  pattern settled at Gamma 2.2 and dropped straight to a lower Gamma goes
+  flat within 25 cycles at 1.7 (amplitude over the last 100 cycles 0.03 D),
+  keeps patches of squares with defects at 1.8 (0.93), and survives intact at
+  1.85 and 1.9 (1.52, 1.63). Evidence `evidence/E0162-interim.json`,
+  snapshots `evidence/E0162-snapshots.png`. Not judged: the settled way up
+  of the f* 0.27 loop (E0147) is readable only when that job ends (about
+  Dec 4); the 1.95 run is still going.
+- Pinned amplitude plot now shows the quench runs on the f* 0.27 panel.
+
+### L0017 (slow loops), two quench runs collected (ran Nov 30 09:10Z)
+
+Started by the service (quench jobs 166478 and 166479 ended). Summary:
+`sessions/2026-11-30-L0017-2.json`.
+
+- Quench-from-pattern test at f* 0.27 (E0162), two of five runs: a square
+  pattern settled at Gamma 2.2 and dropped to 1.85 or 1.9 stays square
+  (wavelength 33 D) and nearly as strong (amplitude over the last 100 cycles
+  1.52 and 1.63, against 1.63 and 1.62 at 2.2). On the fast pass's way up
+  those Gammas were flat or barely patterned. Not yet a hysteresis result:
+  the registered comparison is the settled way up of the f* 0.27 loop
+  (E0147), which has not reached those Gammas. Evidence:
+  `evidence/E0162-interim.json`.
+- Checker's challenges answered: per-step CPU cap of the running loops
+  recorded, with the rule that a step cut by it is reported as unsettled and
+  continued (D0134); time stamps corrected (D0135); Moon protocol table in
+  `lines/L0021/pinned/moon-protocols.md` corrected.
+
+### L0017 (slow loops), timer check of the three lower-frequency loops (ran Nov 30 08:08Z)
+
+Started by the service (this line's timer). Summary: `sessions/2026-11-30-L0017.json`.
+
+- All three loops (f* 0.38, 0.33, 0.27) are running and storing height
+  snapshots: four kept per cycle plus the first, at every finished step
+  (1001 after 250 cycles at f* 0.38). Energy audits clean (worst 1.7e-13).
+- Progress after 6.4 hours: each loop has finished its first step and is
+  on its second (of 25, 25 and 17). Measured cost: 50 to 58, 79 to 88, and
+  111 CPU-seconds a cycle. The two lower-frequency loops will still hit
+  their old cap and need continuing. Evidence:
+  `evidence/E0145-E0147-check-20261130.json`.
+- The quench test and the f* 0.30 loop are running too. Nothing else to do.
+
+### L0017 (slow loops), Chris's answers of Nov 29: Moon check, nudge for friction, no CPU stops (ran Nov 30 04:09Z)
+
+Started by Chris (service start). Summary: `sessions/2026-11-29-L0017-2.json`.
+
+- Two lines opened as proposed (they run once Chris activates them):
+  checking Moon et al. 2004 (L0021) and friction and hysteresis, starting
+  with the nudge (L0022).
+- No CPU stop for this line's loops any more (D0125). The f* 0.30 loop left
+  out for cost is running (E0163), and so is a quench test at f* 0.27:
+  squares made at Gamma 2.2, then dropped straight to 1.7, 1.8, 1.85, 1.9
+  or 1.95 (E0162, five jobs, about a day; D0126).
+- The loops at f* 0.33 and 0.27 run at 95 and 120 CPU-seconds a cycle (80
+  was assumed). They will stop at their old 95 CPU-hour cap partway down and
+  will be continued from their output.
+- Moon et al. (2004): their onset loop is in a nearly two-dimensional box,
+  with 50 cycles a step, and is weakly hysteretic both with and without
+  friction. Their "stripes only without friction" comes from 3D jumps with
+  65500 spheres in a box 100 D wide. Table:
+  `lines/L0021/pinned/moon-protocols.md`.
 
 ### L0017 (slow loops), Chris's instruction of Nov 29: lower frequencies and the pattern that forms (ran Nov 30 01:27Z)
 
@@ -533,6 +651,19 @@ with no code and no runs: `lines/L0009/design.md`.
   - the paper's restitution of 0.4 on frozen spheres, its periodic check
     and its energy return are dropped.
 - Five choices for Chris end the design.
+
+### L0009, Chris's instruction of Nov 29 23:09: overlaps at the join loops, and a zero-gap booking trial (ran Nov 30 04:33Z)
+
+Started by Chris. Summary: `sessions/2026-11-29-L0009-6.json`.
+
+- Current state: at seed 1 and f* 0.4 the pull is right. Without the join the touching pair
+  separates and stays apart for 1e-5 (E0164). Touches are booked near -1e-13 in the squared-gap
+  measure, about 5e-14 inside contact. A switched-off trial that books touches at zero gap
+  (T0064, E0166) removes the seed 1 and f* 0.4 loops from the saved states. Seed 2 still loops
+  (a rider sliding on a leftover slip, the Nov 28 failure). At f* 0.4 an overlap doubled to
+  1.2e-13 over four restarts of one stack. Answers and proposal:
+  `lines/L0009/pinned/join-loop-sequences.md`.
+- Next: waiting for Chris. Overlap depth over the three runs is running on the cluster (E0165).
 
 ### L0009, Chris's instruction of Nov 29 20:03: the exact event sequence at the three join loops (ran Nov 30 01:05Z)
 
@@ -2032,6 +2163,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, friction off (L0014, Nov 30 05:43Z run):** nothing
+  running; both pinned figures drawn. Waiting for Chris: close the line, or
+  keep it for redrawing with a better pattern measure.
 - **Nudge fast pass (L0015, Nov 26 09:01Z run):** nothing running. Waiting
   for Chris: a bigger step cap from Gamma 4.6 to 5.0, or a short cost probe
   from the saved 4.6 state (new experiment); what "per run" means; whether
@@ -2086,9 +2220,11 @@ These are findings, not edits; the referee is his.
   (jobs 164655-164662), f\* 0.33 to 0.84, 48 CPU-hour per step guard.
   The inelastic ball model (E0088) predicts cost peaks near Gamma 4.6
   and drops by 5.0.
-- **Slow loops (L0017):** E0090 collected (see Current state). Waiting for
-  Chris: more seeds of the settle-then-step loop at f\* 0.44 with a stricter
-  stopping rule, a second f\*, or stop. No jobs running.
+- **Slow loops (L0017):** collect the quench test at f\* 0.27 (E0162, about
+  a day) and compare it with the way up of the f\* 0.27 loop; continue the
+  f\* 0.33 and 0.27 loops (E0146, E0147) from their output when they stop at
+  their old cap; the f\* 0.30 loop (E0163) runs about a week. Proposed lines
+  L0021 (Moon check) and L0022 (friction and hysteresis) wait for Chris.
 - **Ride v2 (L0019)**: E0098 is collected (eight of twelve completed; four
   Gamma 5 runs at the CPU cap, time in the riding-pair root search). Next,
   if Chris agrees: count root-search steps from the A0129 checkpoint on

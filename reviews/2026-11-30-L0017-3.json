@@ -1,0 +1,49 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account of the two new quench runs can be trusted: every number matches the evidence and the cluster data, and no claim was made. A square pattern dropped from Gamma 2.2 to 1.7 really does go flat, and the 1.85 and 1.9 runs keep a clean square lattice. Chris should know two things. First, the Gamma 1.8 result, 'patches of squares that survive', is not a settled end state: the pattern amplitude was falling fast over the last twenty cycles, so the pattern may still be dying. Second, the line's state now wrongly says 1.85 is the only one of these Gammas that was flat on the fast pass going up. 1.7 and 1.8 were flat too.",
+ "findings": [
+  {
+   "title": "At Gamma 1.8 the dropped pattern was still fading when the run stopped, so 'survives in part to 1.8' is not established.",
+   "detail": "The step passed the settling rule (D0056) at 300 cycles. That rule compares two 100-cycle windows, and both were dominated by a plateau near 0.97 sphere diameters. I recomputed the amplitude in 10-cycle blocks over the last 100 cycles from the run's fields file (checksum matches the evidence). It sat between 0.93 and 1.01 until cycle 280, then fell to 0.81 and 0.74 in the last two blocks. The last 50-cycle block was 0.88, against 0.97 for the two before it. The summary reports the drop of the last 25-cycle block to 0.81, so it is not hidden. But the line state and the headline call 1.8 an end state ('weakens to patches', 'keeps only patches'). One seed, still decaying, could just as well be a pattern on its way to flat, as at 1.7. This matters for the registered judgement, which needs survival at two or more neighbouring Gammas.",
+   "action": "In the line state, call the 1.8 outcome unresolved ('patches of squares, amplitude still falling when the run stopped'). Continue that run from its checkpoint (A0458), or repeat it with another seed, for at least another 200 cycles before it counts towards the quench judgement."
+  },
+  {
+   "title": "The line state says 1.85 is the only one of these Gammas below the patterned threshold on the fast pass going up; 1.7 and 1.8 were also below it.",
+   "detail": "The sentence is 'On the fast pass's way up, 1.85 is the only one of these Gammas that was below the patterned threshold; 1.9 was just above it.' The state lists 1.7, 1.8, 1.85 and 1.9. The fast-pass band variances on the way up in the run's own evidence are 0.03, 0.05, 0.07 and 0.61 square diameters, against the 0.5 threshold. So three of the four were below it. The wording came from my previous review, which spoke only of 1.85 and 1.9, and it was carried over without being updated. The session summary's own takeaway is worded correctly, and so is progress.md.",
+   "action": "Rewrite the sentence: 'on the fast pass's way up, 1.7, 1.8 and 1.85 were below the patterned threshold and 1.9 just above it.'"
+  },
+  {
+   "title": "The interim evidence file is stamped as made at 10:40Z, seventeen minutes after the run ended.",
+   "detail": "The 'made' field of the E0162 interim evidence says 2026-11-30T10:40Z. The commit that added it is at 10:19:08Z, and the run ended at 10:23:04Z. The numbers are not affected, but a time stamp in the future undermines the records' timeline. The previous challenge about 'ended' is answered: it now equals the summary commit time, and limits_hit says what it means.",
+   "action": "Correct the 'made' time when the file is next rewritten, after the 1.95 run is collected, taking it from date -u."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the run was started because two quench jobs ended. There are no Asked items, so the empty answers list is right, and none of the run went to unasked work.",
+  "Every number in the summary for the two new runs (seeds 11 and 12) matches the evidence file. These are 200 and 300 cycles after the drop, amplitude 0.03 and 0.93 over the last 100 cycles, band variance 0.03 and 2.7, and amplitude 1.62 to 1.70 at Gamma 2.2 across all four runs. The worst energy residual is 3.5 parts in ten trillion.",
+  "The fetched fields and quantities files for both new runs have the SHA-256 values recorded in the evidence. Their step summaries record Gamma 1.7 and 1.8, f* 0.27, seeds 11 and 12, and zero slow episodes, audit failures and energy gains. The counters record friction mu = 0. So the drops happened as described, in the friction-free model, and never slowed down.",
+  "The 1.7 run is genuinely flat. Recomputed in 50-cycle blocks, the amplitude is 0.31 in the first block, then between 0.025 and 0.03, and every 10-cycle block of the last 100 cycles is under 0.05. The snapshot grid shows a featureless layer from cycle 50 on.",
+  "The snapshot grid matches the summary's description: flat at 1.7, squares with defects at 1.8, and a clean, unchanged square lattice at 1.85 and 1.9.",
+  "My three previous challenges were answered. Loop steps are now counted as finished only once the next step's folder exists. The mirror confirms each status: the f* 0.38 loop has finished 1.7 and 1.75 and is on 1.8, the 0.33 loop is 150 cycles into 1.65, the 0.27 loop is 100 cycles into 1.7, and the 0.30 loop is 50 cycles into 1.65. 'Points to hysteresis' is gone from the state. 'ended' is labelled.",
+  "The run says the loops' step amplitudes can't be read until their jobs end. That is right: the mirror holds step logs and summaries but no ramp.jsonl, and the step summaries carry no amplitude. The f* 0.27 loop runs on one core (22,251 CPU-seconds in 22,379 wall-seconds for its first step), so its 95 CPU-hour cap falls on about Dec 4, as stated.",
+  "The fifth quench run (Gamma 1.95) had finished 200 cycles of its target step, as the summary says.",
+  "The quench registration is respected. No outcome was written and no claim made, and the summary says the registered comparison does not exist yet.",
+  "The pinned amplitude plot was redrawn by its committed script from the evidence file, adding the quench points to the f* 0.27 panel.",
+  "No claims were proposed or changed, and none on this line is under an open challenge.",
+  "program check passes apart from my own scratch folder, which I removed. The only approval in the last day is the one at 04:39Z on Nov 30 that I reported before. Another line's run folder (A0305) still needs re-recording.",
+  "sequel-data is about 1.1 GB against the 15 GB ceiling, and free disk is 70 GB against the 40 GB floor. tmp/ was empty after the run (I removed my own fetch). Nothing was written outside the program folders in the run's window.",
+  "The weekly CPU budget is 657 of 10000 hours (7%), matching program check."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 10:16Z, as the second quench job was recorded, and committed its summary at 10:23:04Z. In seven minutes it collected and analysed both runs, redrew the pinned plot and answered the open challenges. Nothing ran locally, and the machine did not limit the science. The fifth quench run and the four loops carry on, on the cluster.",
+  "discrepancies": [
+   "The evidence file's 'made' time (10:40Z) is after the run ended.",
+   "pmset and uptime don't exist on this Linux machine, so sleep can't be checked, as the run says. The commit times show no gap."
+  ]
+ }
+}

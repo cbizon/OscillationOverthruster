@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-30",
+  "line_id": "L0018",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. The first of the seven resumed friction-off loops in the wider box (f* 0.57) is complete: all 213 steps finished their 25 cycles with no stop, and its last 13 steps ran with friction zero on the main engine. Every number in the summary matches the evidence file, and that file matches the copied step files byte for byte. The open points from my previous review are answered, except for one small error in the correcting decision (see findings). Six loops are still running, and none has stopped so far.",
+  "findings": [
+    {
+      "title": "The correcting decision says each loop's costliest step was its first, but for f* 0.84 and 0.74 it was the last.",
+      "detail": "Decision D0136 corrects the old 'about 1 CPU-hour' figure. It gives the costliest step in each width-200 friction-off loop as 0.87 to 3.21 CPU-hours, and those numbers are right (evidence/E0074-results.json). It then says the costliest was 'in every loop the first step, Gamma 1.7 going up'. For f* 0.84 (0.865 CPU-hours) and f* 0.74 (0.951), the costliest step is the last one: Gamma 1.7 going down. This does not change the rule D0136 sets. It does support the risk my previous review raised: the last low-Gamma steps going down can cost as much as the first step going up.",
+      "action": "No new run is needed. If the line's records cite this sentence again, say 'the first or last step (Gamma 1.7)'."
+    },
+    {
+      "title": "The pinned working-ranges table does not list the file its f* 0.57 friction-off row now comes from.",
+      "detail": "lines/L0018/pinned/working-ranges.md says it was 'Updated 2026-11-30 from evidence/E0076, E0075 and E0074 results'. The f* 0.57 friction-off row (all 213 steps, 110.1 CPU-hours) comes from evidence/E0149-results.json, which tools/l0018_pinned_ranges.py reads, but the header leaves that file out. A reader checking the row against the files it names would not find 110.1.",
+      "action": "Add evidence/E0149-results.json to the sources line the script writes, the next time the table is regenerated."
+    }
+  ],
+  "checked": [
+    "No item was asked: the service started this run when a job ended. The work was collecting that job and answering my previous review, so nothing went to unasked work.",
+    "All 213 step summaries in the evidence file match the copied cluster files by SHA-256. All 213 completed 25 of 25 cycles, with no energy gains, no audit failures and no slow stretches, so the loop finished without ever slowing down.",
+    "All 13 resumed steps (Gamma 2.3 down to 1.7) record the main engine, mu 0 and the friction override set to 0. The 200 earlier steps record the frictionless branch.",
+    "The first resumed step cost 68.9 CPU-seconds a cycle, against 83.1 for the step before the cancel. That ratio of 0.83 is inside the registered factor of 1.5.",
+    "The costliest resumed step (Gamma 1.7 down) used 0.954 CPU-hours, and the costliest step in the loop used 1.235 (the first step), both against the 4 CPU-hour cap. Every step's cap is 4.",
+    "The loop's CPU total is right: 101.147 CPU-hours before the cancel plus 8.96 for the resume job, 110.1 in all. The cluster job record gives 8.96, a completed state and exit code 0.",
+    "The cost ratios hold: the f* 0.57 loop's median cost is 10.1 times width 100 going up, 8.2 going down, and 11.9 on the resumed steps. In the line's state, '9.8 to 10.1' going up matches all four finished loops.",
+    "The resumed steps' higher cost (about 12 times width 100, against 7 to 8 on the same leg in the other finished loops) is not caused by the engine swap. It starts one step before the resume, at Gamma 2.35 (13.0 times), while that step still ran on the frictionless branch.",
+    "The six running loops have finished 11 to 23 resumed steps each, all completed and with no slow stretches. The costliest used 0.889 CPU-hours, at f* 0.27. This matches the summary and the progress table.",
+    "My previous review's findings are answered. A new decision corrects the false step-cost figure and sets a rule to resume any step stopped by its cap (D0136). The progress file records that E0149's outcome must name the main engine with friction set to zero, not the registered branch. The decision-id clash on D0118 is recorded and shows up twice in the ledger, as the summary says.",
+    "No claims were proposed or changed, and none are open on this line. The open blocker listed (B0010, about the shared job mirror) belongs to another line's run and is listed correctly.",
+    "The line's state and note for 'Wider or deeper box' (L0018) say what the evidence says.",
+    "program check passes. It reports one approval in the last day (Nov 30 04:39Z, before this run). It also reports a changed data folder belonging to another line's experiment (E0159), which is not this run's.",
+    "sequel-data is 1.0 gigabyte against a 15-gigabyte ceiling. Free disk is 70 gigabytes against a 40-gigabyte floor, and sequel-data/tmp/ is empty. Nothing was written outside the program's folders apart from tool caches."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A five-minute collection run, from 11:27 to 11:32Z. It started when the job ended (11:24Z), collected and checked that job, wrote one decision, and updated the table, the progress file and the line. It started no jobs and used no local CPU, so cpu_hours of 0.0 is right. What is left waits on the six Hatteras jobs: f* 0.50 is due in about nine hours, and f* 0.27 in about six days. The machine did not limit the science. The load average (about 3 to 6) fits the recorded 36.9 of 40 cores available, and free disk (70 gigabytes) matches the record.",
+    "discrepancies": [
+      "The ledger records and the commit are stamped 11:33Z, a minute after the recorded end of 11:32:21Z. This is trivial."
+    ]
+  }
+}
