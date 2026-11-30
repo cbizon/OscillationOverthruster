@@ -90,9 +90,9 @@ def main(out):
     add(f'<rect width="{W}" height="{H}" fill="{SURF}"/>')
     add(f'<text x="{X0}" y="34" font-size="20" fill="{INK}" font-weight="bold">'
         'L0016 phase diagram: unmodified engine with friction, fast pass</text>')
-    add(f'<text x="{X0}" y="58" font-size="13" fill="{MUTED}">Engine: main {", ".join(sorted(commits))}, '
-        'no long-contact method. Box 100 x 100 sphere diameters (D), '
-        f'N {st0["particle_count"]}, layer depth {st0["depth"]} D, one seed.</text>')
+    add(f'<text x="{X0}" y="58" font-size="13" fill="{MUTED}">Engine: main, no long-contact method '
+        f'({len(commits)} commits, engine code identical). Box 100 x 100 sphere diameters (D), '
+        f'N {st0["particle_count"]}, depth {st0["depth"]} D.</text>')
     add(f'<text x="{X0}" y="78" font-size="13" fill="{MUTED}">Each loop: Gamma 3.0 (50 cycles), down in '
         'steps of 0.05 (25 cycles each) until a step did not finish, then up until a step did not finish.</text>')
     add(f'<text x="{X0}" y="98" font-size="13" fill="{MUTED}">Runs E0073, Mac, Nov 18-20 2026 (newest data '
@@ -142,8 +142,10 @@ def main(out):
             add(marker(kind, x + off, y, c, bv >= PATTERNED, tip))
             counts[stp["shape"] + (" patterned" if bv >= PATTERNED else " weak")] += 1
         if not any(x_["outcome"] == "completed" for x_ in lp["steps"]):
-            add(f'<text x="{x:.1f}" y="{gy(3.0) - 12:.1f}" font-size="10" fill="{MUTED}" '
-                'text-anchor="middle">first step failed</text>')
+            add(f'<text x="{x:.1f}" y="{gy(3.0) - 22:.1f}" font-size="10" fill="{MUTED}" '
+                'text-anchor="middle">first step</text>')
+            add(f'<text x="{x:.1f}" y="{gy(3.0) - 10:.1f}" font-size="10" fill="{MUTED}" '
+                'text-anchor="middle">failed</text>')
 
     lx, ly = 728, 140
     add(f'<text x="{lx}" y="{ly}" font-size="13" fill="{INK}" font-weight="bold">Pattern seen</text>')
@@ -183,7 +185,9 @@ def main(out):
               "cycles, not settled. The automatic",
               "label is strict: a pattern still",
               "forming, or one the box's integer",
-              "wavelengths cannot fit, is 'mixed'."]:
+              "wavelengths cannot fit, is 'mixed'.",
+              "Wavelengths shorter than 12.5 D (an",
+              "eighth of the box) are not measured."]:
         add(f'<text x="{lx}" y="{y}" font-size="11.5" fill="{MUTED}">{t}</text>')
         y += 15
     add("</svg>")
