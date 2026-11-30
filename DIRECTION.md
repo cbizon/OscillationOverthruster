@@ -145,9 +145,9 @@ Chris has rated the figures.
   the budget allows. Chris should never wake up to a full disk or a machine
   out of memory.
 - Must ask first: changing the paper's collision model or constants;
-  merging a method into `main`; any single run expected to
-  exceed the per-run budget; using a host not in `program.toml`; anything
-  irreversible.
+  merging a method into `main`; any single run on the Mac expected to
+  exceed the per-run budget (Hatteras jobs have no per-run limit, only the
+  weekly one); using a host not in `program.toml`; anything irreversible.
 - May never: edit Chris's files or RoboRobo's (listed in `CLAUDE.md`);
   push, tag, or approve; change the reference data; delete evidence that a
   ledger record or claim points to.
