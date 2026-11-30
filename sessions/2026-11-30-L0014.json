@@ -1,0 +1,75 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0014",
+ "instruction": "lines/L0014/instruction.md",
+ "answers": [
+  {
+   "asked": "Generate the pinned artifacts.",
+   "status": "answered",
+   "answer": "Done: both pinned items of this line are drawn and committed. lines/L0014/pinned/phase-diagram.svg shows driving strength (Gamma) against frequency (f*) for every one of the 2130 steps of the ten friction-off loops, each marked by the pattern shape seen there (squares, stripes, hexagons, mixed, barely patterned or flat), way down and way up side by side; no step failed or was stopped. lines/L0014/pinned/hysteresis-diagrams.svg shows the pattern amplitude going up and coming down in Gamma, one panel per frequency, all ten on one scale.",
+   "departures": "To mark each condition by its pattern, every step was labelled afresh with the fixed shape classifier (pattern shapes for every step, E0169), a small analysis run on stored data, not new simulation. 'Each relevant frequency' was read as all ten loops this line ran (D0132). The hysteresis panels draw the pattern amplitude over wavelengths of a third of the box and shorter; the larger box-scale structure is not drawn but its size is stated on the figure (D0132). The shape label is the classifier's strict label, drawn as computed, which undercounts squares and stripes near onset (D0131). Neither figure shows whether the pattern repeats every two or every four drive cycles."
+  }
+ ],
+ "headline": "Chris asked for this line's two pinned figures; both are drawn from recorded data. To mark the phase diagram by pattern, all 2130 steps of the friction-off fast pass were labelled by shape. Without friction, in 25-cycle steps, no pattern forms below Gamma about 4 at f* 0.50 and above, so the stripes expected there are absent; higher up there are squares at f* 0.57 and stripes at 0.74.",
+ "experiments": [
+  {
+   "experiment_id": "E0169",
+   "question": "What pattern shape does each step of the ten friction-off fast-pass loops show, so the phase diagram can mark every condition by its pattern?",
+   "what_was_done": "The stored layer-height snapshots of every step (2130 steps, all ten frequencies, Gamma 1.7 to 7.0 and back) were fetched one loop at a time from the cluster and run through the same fixed shape classifier used before for the onset region at the five lowest frequencies. Nothing was tuned. Three predictions were registered: the earlier labels are reproduced; stripes dominate at the five highest frequencies between onset and Gamma 3.5; squares lead at the two lowest frequencies below Gamma 3.",
+   "result": "The 190 steps labelled before get identical labels. Squares lead among the clear shapes below Gamma 3 at f* 0.27 and 0.30, as predicted, though 'mixed' is the most common label there. The stripes prediction fails: at f* 0.50 every patterned step up to Gamma 3.5 is 'mixed', and at f* 0.57 to 0.84 nothing is patterned below Gamma about 4 (amplitude about 0.15 sphere diameters or less). Above that every frequency patterns, from Gamma about 4.3 at f* 0.50 to 5.5 at f* 0.84: squares on both branches at f* 0.57, stripes at f* 0.74, mostly mixed elsewhere. Near onset the way down stays patterned 0.1 to 0.15 in Gamma below the way up at f* 0.30 to 0.38, and at f* 0.27 to the bottom of the loop; none at f* 0.44. From Gamma 5 up at f* 0.50 and below, box-scale structure carries about 4 to 9 times the height variation of the pattern.",
+   "takeaway": "The phase diagram now marks every condition by its pattern. Without friction, the high-frequency stripes of the frictional model do not appear in this fast pass below Gamma about 4; with one seed and unsettled 25-cycle steps that is a description of this run, not a physical result. The strict shape label calls most patterned steps 'mixed', so the diagram shows clear squares and stripes only where they are unambiguous.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "This line's ten loops are complete and both pinned figures are drawn. Should it be closed, or kept open to redraw its figures when a better pattern measure exists (one that tells patterns repeating every two drive cycles from every four, or a less strict shape label)?",
+   "why_it_matters": "Closing a line Chris opened is Chris's call; the line has nothing else to run.",
+   "default_if_unanswered": "Leave it active with nothing running; redraw the figures only if Chris asks."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Check, with a slower settle-then-step loop or a few longer holds, whether stripes really fail to form without friction at f* 0.57 to 0.84 between Gamma 2.5 and 4 (no pattern at all in the fast pass), and whether the same happens with friction.",
+   "rationale": "This is the main new feature of the friction-off phase diagram and differs from what the paper's frictional model shows; 25 cycles a step may simply be too short for weak stripes to grow. It belongs to L0017 or L0022 (proposed), not this line."
+  },
+  {
+   "direction": "Add a period label (pattern repeating every two against every four drive cycles) to the shape classifier, from the four snapshots per cycle already stored.",
+   "rationale": "Above Gamma about 4 the phase diagram cannot say which regime it shows, and the 1998 paper's diagram is organised by that; it needs no new simulation."
+  },
+  {
+   "direction": "Make program fetch write to a per-line folder, or not clear what another line fetched.",
+   "rationale": "Tonight another line's fetch cleared this line's fetched data mid-run; the script had to move each copy out at once. A RoboRobo change, for Chris to pass on."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 657.0,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T05:43:00Z",
+  "actual_start": "2026-11-30T05:43:21Z",
+  "ended": "2026-11-30T06:14:00Z",
+  "interruptions": [
+   {
+    "start": "2026-11-30T05:46:00Z",
+    "end": "2026-11-30T05:48:00Z",
+    "cause": "Another line running at the same time fetched into the shared tmp/fetch folder and cleared this line's fetched loop data during the first attempts; the script was changed to move each copy out at once."
+   }
+  ],
+  "cpu_hours": 1.2,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 71,
+   "end": 71
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. Sleep could not be checked: pmset does not exist on this machine (Linux). CPU time is an upper bound (8 classifier processes for about 9 minutes of wall time), not measured per process: ps is not available here."
+ }
+}

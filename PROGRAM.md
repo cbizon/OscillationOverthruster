@@ -298,6 +298,25 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0014 (fast pass, friction off), Chris's instruction of Nov 29: generate the pinned artifacts (ran Nov 30 05:43Z)
+
+Started by Chris (service start). Summary: `sessions/2026-11-30-L0014.json`.
+
+- Both pinned figures drawn from recorded data by `tools/l0014_pinned.py`:
+  `lines/L0014/pinned/phase-diagram.svg` (Gamma against f*, every one of
+  the 2130 steps marked by its pattern shape label) and
+  `lines/L0014/pinned/hysteresis-diagrams.svg` (amplitude going up and
+  down in Gamma, one panel per frequency).
+- For the phase diagram, every step of the ten loops was labelled with the
+  fixed shape classifier (E0169, `evidence/E0169-results.json`); it agrees
+  step for step with the earlier onset survey (E0144). Without friction, in
+  25-cycle steps, no pattern forms below Gamma about 4 at f* 0.50 and
+  above, so no high-frequency stripes; higher up there are squares at
+  f* 0.57 and stripes at 0.74. Most patterned steps are labelled 'mixed'.
+- Near onset the way down stays patterned 0.1 to 0.15 in Gamma below the
+  way up at f* 0.30 to 0.38 and to the bottom of the loop at 0.27; one seed
+  at the fast rate, so possibly ramp lag (L0017 tests it).
+
 ### L0020 (grapenuts), Chris's instruction of Nov 29: tune stiffness and kick step until every check passes (ran Nov 30 03:11Z)
 
 Started by Chris (service start). Summary: `sessions/2026-11-29-L0020.json`.
@@ -2046,6 +2065,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, friction off (L0014, Nov 30 05:43Z run):** nothing
+  running; both pinned figures drawn. Waiting for Chris: close the line, or
+  keep it for redrawing with a better pattern measure.
 - **Nudge fast pass (L0015, Nov 26 09:01Z run):** nothing running. Waiting
   for Chris: a bigger step cap from Gamma 4.6 to 5.0, or a short cost probe
   from the saved 4.6 state (new experiment); what "per run" means; whether
