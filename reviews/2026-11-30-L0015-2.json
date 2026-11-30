@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-30",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted on the runs. All ten nudge loops are running on Hatteras with no CPU cap and a checkpoint after every cycle. The rerun at f* 0.44 reproduces the capped run's first cycle to the byte. My own test shows a job killed partway through a step resumes to the same final state, bit for bit. Neither item was finished, and the summary says so. But the patterns Chris asked to see are not on the diagram, and the reason is understated. The labels the line waits for come from L0013's pattern survey, and that survey's nudge part has failed to submit three times (an open blocker, B0013). The summary says only that it 'had not run' and lists no open blockers. The line could submit that labelling itself: the same inputs went up without trouble for tonight's loops.",
+  "findings": [
+    {
+      "title": "The patterns Chris asked to see wait on another line's job that keeps failing to submit, and the summary does not say so",
+      "detail": "The pattern labels for every nudge step run so far are meant to come from the nudge part of L0013's pattern survey (E0167). That part has no job. Blocker B0013, updated at 17:57Z during this run, records three failed submits: twice with every part together, then at 17:14Z with the nudge part alone, 1.04 GB, timing out after 30 minutes. A smaller 0.92 GB retry was still pending. The summary calls this 'had not run', puts no blocker in open_blockers, and the line's state says the drawing comes 'as soon as they exist'. Meanwhile this run submitted ten jobs whose inputs were the same loop artifacts (A0177, A0180, A0200, A0194, A0176, A0184, A0183, A0181, A0061), each in 1 to 11 minutes. So a labelling job owned by this line is feasible. Chris's Nov 30 words were 'Show the patterns on the phase diagrams'.",
+      "action": "Next run: if L0013's nudge survey still has no job, register and submit this line's own labelling of the existing nudge steps. Use tools/l0013_phase_survey.py, one job per loop artifact, like tonight's submits. Draw lines/L0015/pinned/phase-diagram.svg with tools/l0015_pattern_diagram.py from the result. Either way, list the L0013 survey blocker (B0013) in the summary's open_blockers while the diagram depends on it."
+    },
+    {
+      "title": "The answer says hysteresis is 'labelled provisional on the figure', but the figure Chris sees still has no such label",
+      "detail": "The pinned figure is lines/L0015/pinned/phase-diagram.svg. It was last changed on Nov 26 and still shows pattern amplitude, with no provisional label. The words 'is lag behind the ramp, so it is provisional, not yet hysteresis' exist only in the new drawing tool (tools/l0015_pattern_diagram.py, lines 139 to 140), which has not drawn the pinned file yet. I ran that tool on L0013's baseline survey and it works: 481 marks and 68 pattern-change ticks. The line's state is accurate ('The pinned diagram still shows pattern amplitude'). Only the first answer's departures sentence overstates.",
+      "action": "Word it as 'will be labelled provisional' until the pinned file is redrawn."
+    },
+    {
+      "title": "The plan's per-cycle cost is low by more than half, so the 'three weeks or more' for the slowest two loops is on the short side",
+      "detail": "The E0185 registration's method says one expensive cycle at f* 0.44 and 0.50 near Gamma 4.6 costs 'about 25 CPU-hours'. The capped f* 0.44 run (job 164657) spent 172,809 CPU-seconds, which is 48.0 hours. That covers one cheap cycle of 636 events per particle plus about 0.81 of an expensive cycle, so an expensive cycle costs at least about 59 CPU-hours. The summary itself says 'more than 48'. A 25-cycle step has 12 or 13 expensive cycles, so it costs about 700 to 770 CPU-hours: 30 days or more on one core, before any later step. The question to Chris says 'three weeks or more', which is not wrong but understates it. The weekly-budget reasoning (at most 1,680 CPU-hours a week for ten one-core jobs) is unaffected.",
+      "action": "When putting the question to Chris again, give the at-least-a-month figure for one step at Gamma 4.6 at f* 0.44 and 0.50, with the arithmetic."
+    },
+    {
+      "title": "The registration was edited in place after its first result existed",
+      "detail": "The E0185 registration line in ledger/experiments.jsonl was rewritten at 18:29Z. The commit message reads 'cost note moved into the method (schema)'. The start-check evidence had been committed at 17:58Z. The diff only moves the cost note text from cost_estimate.note into the method and changes nothing in the hypothesis, the judging or the falsification. It had not reached main. So no harm was done, but the ledger rule is append-only once results exist.",
+      "action": "No change needed now. For a schema fix after results exist, append a superseding record or ask, rather than rewriting the line."
+    }
+  ],
+  "checked": [
+    "program check passes. The latest approval is approved/20261130T043920821399Z, made in the last day, before this run started; it is not this line's doing.",
+    "All ten E0185 jobs exist and are RUNNING. Each job record's f* matches the summary's job list. Every command carries --max-cpu-hours-per-step 1000000 and --checkpoint-every 1.",
+    "The first rerun cycle at Gamma 4.6, f* 0.44, is byte-identical to the capped run's: both audit.json files have SHA-256 fd24e206…, as evidence/E0185/start-check.json records. Its summary shows outcome 'running' after cycle 1, so the per-cycle checkpoint path ran.",
+    "Checkpointing every cycle cannot change the trajectory. When no checkpoint is due, the referee calls rebuild(sort=True) at cycle end (referee/long_contact.py, around line 297), and save_checkpoint calls the same rebuild before writing (nudge engine, granular/sim.py line 331). A small 2D ramp of mine (N 600, 20 cycles) gave byte-identical audit.json with and without --checkpoint-every 1.",
+    "Resuming a step a killed job left 'running' works. I killed my 2D ramp at 13 of 20 cycles into its second step and reran ramp.py. The step's audit, final checkpoint (every array) and bulk-quantity series were identical to an uninterrupted run. This stands in for the session's own test, whose files were deleted mid-run when another line emptied the shared scratch folder (B0014).",
+    "A slow episode cannot suppress a checkpoint at cycle end: advance_to closes any open episode before it returns at a phase boundary.",
+    "continue_loop.sh removes only steps with a non-completed ramp.jsonl row. A Slurm-killed step writes no row, so it is kept and resumed, as progress.md says.",
+    "The line's note and state agree with the evidence: loops restarted at Gamma 4.55 or 4.6 (f* 0.33 to 0.84), 4.35 (f* 0.30) and from scratch (f* 0.27); the pinned diagram still shows amplitude; the cost of more than 48 CPU-hours per expensive cycle.",
+    "No claims were proposed or changed, and no claim is open on this line.",
+    "Housekeeping: sequel-data is 1.9 GB against a 15 GB ceiling and free disk is 61 GB against a 40 GB floor. tmp/ is empty, and runs/active.jsonl is empty; cluster jobs are tracked by program jobs. No new pytest folder was made, and nothing was written outside the allowed folders apart from the harness's own files. My scratch under sequel-data/checker/l0015 is removed."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "So the phase diagram should show pattern type and transitions. Hysteresis is ok, but we should understand it as provisional, but possibly a step artifact.  Complete the phase diagram.",
+      "verdict": "partly",
+      "finding": "The summary's `asked` copies the Nov 29 instruction from its third sentence on. It leaves out the first two sentences (the hysteresis is not interesting; only patterns matter), which are context rather than a separate ask. The diagram is not complete, and the summary says so. The runs that will extend it are running, and a drawing tool for pattern type and transitions is written and works on L0013's baseline survey. The pinned diagram is unchanged and shows no pattern types. Its labels depend on a survey job that has failed to submit three times (finding 1)."
+    },
+    {
+      "asked": "Show the patterns on the phase diagrams and complete the runs, ignore the cpu cap",
+      "verdict": "partly",
+      "finding": "Word for word. 'Complete the runs, ignore the cpu cap': done as far as one run can. Ten uncapped jobs are running, each checkpointed every cycle, and they continue the old loops correctly (first cycle identical; kill-and-resume verified). 'Show the patterns': not done, and the line did not try to produce the labels itself. Almost all of the run went to the asked items. Nothing went to work no item asked for."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started at 17:38:51Z, its first commit is at 17:43Z, and its summary commit at 18:25:41Z: about 47 minutes, within the hour. The submit calls were slow, taking 1 to 11 minutes each, and seven failed at once on an uncommitted change before being redone. Another line emptied the shared scratch folder under the run's resume test. Neither limited the science: all ten loops were submitted by 18:24Z, and I re-did the resume test. The host is Linux, so sleep can't be checked with pmset, and the summary says so. The load average is about 4 on 40 cores, consistent with the 35 cores recorded. The line now waits on the loops, which will take days at most frequencies and a month or more per step at f* 0.44 and 0.50, and on the pattern labels.",
+    "discrepancies": [
+      "ended is given as 18:26:25Z, but the run committed three more fixes, to the summary and the registration, up to 18:29:29Z.",
+      "cpu_hours is 0.0, but the ten Hatteras jobs used about 2.7 CPU-hours before 18:26Z. Their job records show 6.4 CPU-hours at 18:48Z, minus about 22 minutes on each of ten single-core jobs. That cost will be counted when the jobs are collected."
+    ]
+  }
+}
