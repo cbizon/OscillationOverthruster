@@ -43,6 +43,60 @@ def contacts(path):
     return (s.get("contacts_gained", 0) / closed if closed else None), s.get("contact_gain_sum"), s.get("contact_gross_sum")
 
 
+def two_state_text(states):
+    text = ("**Gamma 3.5, f* 0.3, depth 10 has two states.** A run there settles either into the state of the "
+            "baseline (horizontal kinetic energy about 1.71) or into a calmer one (about 1.27, with every bulk "
+            "quantity 10 to 78 block standard deviations off). Which one depends on the seed, at every setting "
+            "tried. A 'fail (calm state)' there says which state the run reached.")
+    if states:
+        d = json.loads(states.read_text())
+        c = d["counts"]
+        f = d["fisher_two_sided"]["registered"]
+        low = d["low_state_bulk_means"]
+        spread = max(abs(v["diff_in_grapenuts_sd"]) for v in low.values())
+        engine_fail = len(d.get("engine_runs_without_count", []))
+        text += (f" From ten fresh starts of each code (seeds 4 to 13, {states}): grapenuts at stiffness 1e8 with 20 "
+                 f"kicks reached the calm state in {c['grapenuts']['low']} and the baseline state in "
+                 f"{c['grapenuts']['high']}; sequel's unmodified engine reached the calm state in "
+                 f"{c['engine']['low']} and the baseline state in {c['engine']['high']}, and its other "
+                 f"{engine_fail} starts never finished their first cycle. With the earlier fresh starts, grapenuts "
+                 f"is calm in {f['grapenuts_low_high'][0]} of {sum(f['grapenuts_low_high'])} and the engine in "
+                 f"{f['engine_low_high'][0]} of {sum(f['engine_low_high'])} (Fisher's exact test, two-sided, "
+                 f"p = {f['p']:.2f}: no detectable difference, with few engine runs). In the calm state the two "
+                 f"codes agree: every bulk mean of the engine's calm runs is within {spread:.1f} standard "
+                 f"deviations of grapenuts' calm runs (seed-to-seed spread).")
+    return text
+
+
+def trend_tables(trend):
+    """One table per condition with no baseline: settings as rows, the seven bulk means as columns."""
+    out = ["## Conditions with no baseline: bulk means by setting", "",
+           "Neither sequel's unmodified engine nor the 1998 C code completes these conditions, so the bulk rule "
+           "cannot be applied. Each row gives the 100-cycle means (cycles 20 to 120) of one setting: the mean over "
+           "its seeds, and in brackets the spread (largest minus smallest) where more than one seed has finished. "
+           "If the physics does not depend on the knobs, the rows agree within the seed spread. Units: heights in "
+           "sphere diameters, energies and temperatures per sphere in the program's units.", ""]
+    keys = list(NAMES)
+    conds = sorted({(r["cond"]["gamma"], r["cond"]["f_star"], r["cond"]["depth"], r["dim"]) for r in trend})
+    for g, f, d, dim in conds:
+        sel = [r for r in trend if (r["cond"]["gamma"], r["cond"]["f_star"], r["cond"]["depth"], r["dim"]) == (g, f, d, dim)]
+        name = f"Gamma {g:g}, f* {f:g}, " + ("3D, 2400 spheres" if dim == 3 else f"depth {d:g}")
+        out += [f"### {name}", "",
+                "| setting | seeds | " + " | ".join(NAMES[k] for k in keys) + " |",
+                "|---|---|" + "---|" * len(keys)]
+        for k, n in sorted({(r["stiffness"], r["steps"]) for r in sel}, reverse=True):
+            rs = [r for r in sel if (r["stiffness"], r["steps"]) == (k, n)]
+            cells = []
+            for q in keys:
+                v = [r["means"][q] for r in rs]
+                m = sum(v) / len(v)
+                cells.append(f"{m:.4g}" + (f" ({max(v) - min(v):.2g})" if len(v) > 1 else ""))
+            out.append(f"| stiffness {k:.0e}, {n:.0f} kicks | {', '.join(str(r['seed']) for r in sorted(rs, key=lambda r: r['seed']))} | "
+                       + " | ".join(cells) + " |")
+        out.append("")
+    return out
+
+
 def fmt(x, spec="%.1e"):
     return "–" if x is None else spec % x
 
@@ -51,6 +105,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("judges", nargs="+", type=Path)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--trend", type=Path, default=None,
+                    help="tools/tune_trend.py output: bulk means at conditions with no baseline")
+    ap.add_argument("--states", type=Path, default=None,
+                    help="tools/tune_states.py output: state counts at the two-state condition")
     args = ap.parse_args()
     rows = []
     for j in args.judges:
@@ -74,12 +132,7 @@ def main():
            "**gaining contacts** = share of whole spring contacts that ended with more energy than they started "
            "with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts "
            "then the baseline engine at the same condition on Hatteras.", "",
-           "**Gamma 3.5, f* 0.3, depth 10 has two states.** A run there settles either into the state of the "
-           "baseline (horizontal kinetic energy about 1.71) or into a calmer one (about 1.27, with every bulk "
-           "quantity 10 to 78 block standard deviations off). Which one depends on the seed, at every setting tried; "
-           "sequel's unmodified engine, started from the calm state, stays in it for 300 cycles. A 'fail (calm "
-           "state)' there says which state the run reached, not that the setting changes the physics. How often "
-           "each code reaches each state is being measured.", "",
+           two_state_text(args.states), "",
            "## Overview", "",
            "| setting | seeds | survived 120 cycles | bulk at the three conditions with a one-state baseline | two-state condition (baseline state / calm state) | CPU hours for one seed of the grid |",
            "|---|---|---|---|---|---|"]
@@ -130,6 +183,8 @@ def main():
                            f"{fmt(ru['cycle_min'], '%+.1e')} to {fmt(ru['cycle_max'], '%+.1e')} | {fmt(share, '%.2g')} | "
                            f"{fmt(ru['max_overlap'], '%.1e')} | {ru['cpu_per_cycle']:.3g} / {fmt(bcpu, '%.3g')} |")
         out.append("")
+    if args.trend:
+        out += trend_tables(json.loads(args.trend.read_text())["rows"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(out) + "\n")
 

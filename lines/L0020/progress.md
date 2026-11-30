@@ -19,84 +19,106 @@ runs. Three seeds for any setting reported as passing.
   3a: N 60000, L 100, depth 5.42; Gamma 3 f* 0.44 and Gamma 6 f* 0.84 bulk,
   Gamma 5 f* 0.44 survival only). Cost pilots submitted Nov 30 15:07Z.
 
-## State (Nov 30, 15:01Z run; summary sessions/2026-11-30-L0020.json)
+## State (Nov 30, 16:04Z run; summary sessions/2026-11-30-L0020-2.json)
 
 Code: clone `~/Projects/experiments/sequel-data/grapenuts`, branch **tune**
-(8ae75b5; engine 486d8eb unchanged). Grid summaries carry the per-contact
-diagnostic (`soft.contacts_gained` etc.).
+(8ae75b5; engine 486d8eb unchanged).
 
-Tools (this branch): `tools/tune_judge.py E... --out` (bulk judge of all
-ended jobs, baseline map inside; reads mirror/<E>/<job>, and E0173's mirror is
-under mirror/E0173), `tools/tune_tables.py JUDGE... --out
-lines/L0020/pinned/tuning-tables.md` (overview + per-setting tables; marks
-the two-state condition), `tools/tune_scaling.py`, `tools/tune_collect.py`,
-`tools/tune_plot.py` (pinned SVG), `tools/tune_submit_grid.sh E K N "SEEDS"`.
+Tools (sequel repo, tools/): `tune_judge.py E... --out` (bulk judge; records
+path/size/SHA-256 of every input), `tune_tables.py JUDGE --trend TREND
+--states STATES --out lines/L0020/pinned/tuning-tables.md` (run from repo
+root), `tune_trend.py JUDGE --out` (bulk means at no-baseline conditions;
+run with `cd tools` or a symlink so it imports tune_judge), `tune_states.py
+E0175 --out` (state per run at the two-state condition), `tune_scaling.py`,
+`tune_collect.py`, `tune_plot.py`, `tune_submit_grid.sh E K N "SEEDS"`.
 
-Results so far (evidence/E0160-E0161-judge.json, pinned tables):
-- Survival: every finished run completes 120 cycles with no slow episode
-  (93 runs over five settings: 1e10/320, 1e9/80, 1e8/80 x3 seeds, 1e8/40,
-  1e8/20). Only 1e10/320 at Gamma 5 depth 15 (both f*) still running.
-- Bulk at the three one-state baseline conditions (G3.5 f0.3 d5, f0.5 d5,
-  f0.5 d10): every setting, every seed passes (worst 3.03 sd).
-- **Two-state condition G3.5 f0.3 d10** (D0142, term T0066 "Calm state"):
-  9 of 11 grapenuts runs (all five settings) settle at horizontal KE
-  1.26-1.28 (calm state), 2 at 1.69/1.72 (baseline state, pass). Seed, not
-  setting (E0173 falsified). Sequel's unmodified engine holds 1.28 for 300
-  cycles once in the calm state (L0019 E0171). Engine fresh starts known:
-  seeds 2, 3 both baseline state. E0175 measures the share of each state
-  in 10 more fresh starts of each code.
-- Energy (D0128, reported only): net -1.2e-3..+8.8e-6 at 1e8/20, falling
-  with kicks; 1e-8 out of reach (E0158).
-- Cost, CPU s/cycle seed 1, 1e8/20 vs engine: G3.5 f0.3 d5 0.19 vs 0.059;
-  f0.5 d5 0.14 vs 0.045; f0.5 d10 1.55 vs 0.32; f0.3 d10 2.45 vs 2.29. vs
-  1e10/320: 1.2x (d5) to 17x (G5 f0.3 d10, 16.4 vs 279) cheaper. Whole grid,
-  one seed: 1e8/20 5.0 CPU-h, 1e8/80 14.5, 1e10/320 >21.4.
-- Cheapest candidate so far: **stiffness 1e8, 20 kicks** (seed 1). k 1e7
-  with 20 kicks failed bulk at G3.5 f0.5 d10 (E0100, seed 1).
+Last judge: evidence/E0168-E0174-judge.json (E0160 E0161 E0173 E0168 E0174);
+trend: evidence/L0020-no-baseline-trend.json; states:
+evidence/E0175-states.json. Rerun judge (+E0183) and trend when jobs are in.
+
+Results so far:
+- Survival: all 149 finished tuning runs, eight settings: 120 cycles, no
+  slow episode.
+- Bulk at the three one-state baseline conditions: every run at 10 kicks or
+  more passes (1e8/20 three seeds, worst 3.01 sd); 1e8/5 seed 1 FAILS at
+  G3.5 f0.5 d5 (vertical T +4.5 sd). 3e7/20 seed 1 passes all four.
+- Two-state condition G3.5 f0.3 d10 (term "Calm state"): E0175 done
+  (outcome written): grapenuts calm 6/10, engine calm 2/4 (6 engine starts
+  never finished cycle 1; 4 cancelled); with earlier starts 13/19 vs 2/6,
+  Fisher p = 0.18; calm-state means agree within 2.2 grapenuts sd. D0142
+  re-recorded as **proposed** (D0145), asked (question 1).
+- **G3.5 f0.3 d15 (no baseline) depends on kicks.** At 1e8, all 5 runs at
+  <=20 kicks: KE_h 2.94-2.96, thickness 13.3; 5 of 6 at >=40 kicks or
+  stiffer: 1.93-1.96, 14.8-15.1 (1e8/80 seed 2: 2.40; 3e7/20: 2.67).
+  E0183 tests it; asked Chris (question 2) whether disagreeing with stiff
+  settings where no baseline exists is a fail. Default: name 40 kicks as
+  cheapest that agrees if split holds. G5 f0.3 d15 scatters at every
+  setting (KE_h 0.39-3.9).
+- Cost, CPU-h per grid seed: 1e10/320 21.4 (11/13), 1e8/80 14.5, 1e8/40
+  7.9, 1e8/20 5.0. Per cycle at baseline conditions: 1e8/20 0.14-2.45,
+  1e8/40 0.16-4.1, engine 0.045-2.29.
+- 60k 3D (1e8/20): G6 111 s/cycle (engine 16.7), G3 354 (engine FAILED
+  cycle 1, seed 1), G5 ~540. E0177 outcome written; E0176 outcome waits for
+  G5 pilot.
 
 ## Plan (decide alone; don't ask Chris between steps)
 
-1. Collect E0168 seeds 2, 3 at 1e8/20 (26 jobs): if they pass -> 1e8/20 is
-   a three-seed passing setting (and 1e8/80 already is, apart from the
-   two-state condition).
-2. Collect E0174 (seed 1, full grid at 1e8/10, 1e8/5, 3e7/20): lowest that
-   passes is the new cheapest candidate -> its seeds 2, 3 under E0174. If all
-   three pass, back off further (e.g. 1e8/2.5? 1e7/40?) under a new id.
-3. E0175: count calm vs baseline state, grapenuts 1e8/20 vs engine, seeds
-   4-13; Fisher test per registration. Decides how the two-state condition
-   enters the verdict (D0142).
-4. 60k: collect E0176 (grapenuts 10 cycles) and E0177 (engine 10 cycles)
-   pilots; if affordable, continue grapenuts to 120 cycles (--resume, --input
-   artifact) and run engine 1,020-cycle baselines at G3 f0.44 and G6 f0.84,
-   under new registrations.
-5. Final: tables per setting (pinned), cost statement (cheapest vs stiffest
-   vs baseline), energy scaling. Then come back to Chris.
+1. Collect E0183: d15 seeds 4-6 at 20 and 80 kicks (kicks vs seed), and
+   40 kicks seeds 2, 3 whole grid. If kicks decide: 40 kicks = cheapest that
+   agrees with the stiff settings (three seeds). If seed decides: continue
+   the back-off (10 kicks / 3e7).
+2. Submit what is registered but unsubmitted (below); priority follows 1.
+3. 60k: continue E0176 G3 (166646) and G5 (166648) to 120 cycles under
+   E0178 when they end (as 166756). Collect E0179; judge E0178 G6 against
+   E0179's 1,020-cycle baseline.
+4. Outcomes still due: E0168 (5 jobs running), E0174, E0176, E0178-E0180,
+   E0183.
+5. Final: tables per setting, cost statement, energy scaling; then Chris.
 
 ## Notes
 
 - `program submit` refuses while the worktree has uncommitted changes; a
-  batch submit in the background breaks if you edit tracked files. Draft in
-  sequel-data/tmp and commit before submitting.
-- `uv run` in the sequel worktree rewrites `uv.lock`; `git checkout uv.lock`
-  before commits.
-- Background processes on this container don't outlive the session; run
-  anything long on Hatteras.
+  batch submit in the background breaks if you edit tracked files.
+  Submission took 20 s to 3 min per job this run.
+- **sequel-data/tmp is shared: another line emptied it mid-run (16:40Z) and
+  deleted all drafts.** Keep drafts in the worktree (uncommitted files block
+  submit, so write them after submitting) or in your memory.
+- `uv run` in the sequel worktree rewrites `uv.lock`; use `uv run --frozen`
+  or `git checkout uv.lock` before commits.
+- Background processes on this container don't outlive the session.
 - No `caffeinate`, `uptime`, `pmset`, `ps`, `pgrep` here; /proc only.
-- `program submit` takes ~15 s per job.
-- The service's renumbering commit (5c13e4c) emptied this file once;
-  restored from 1a4bfef in the Nov 30 15:01Z run.
+- Take ids from `program next-id` right before use; E0181, E0182 went to
+  other lines while this run was drafting.
 
 ## Jobs (Hatteras)
 
-- E0160 (1e10/320, seed 1): running 166435 (G5 f0.3 d15), 166487 (G5 f0.5
-  d15).
-- E0168 seeds 2, 3 at 1e8/20, full grid in grid order (G3.5 f0.3 d5,10,15;
-  f0.5 ...; G5 ...; 3D), seed 2 then seed 3: 166671 to 166705 (26 jobs; the gaps are other lines' jobs).
-- E0174 seed 1, full grid each, in order 1e8/10, 1e8/5, 3e7/20: 166706 to
-  166745 (39 jobs; 166722 is another line's).
-- E0175: seeds 4-13 at G3.5 f0.3 d10, alternating grapenuts 1e8/20 (first of each pair) and engine: 166651 (gn s4), 166652 (engine s4), ... 166670
-  (engine s13).
-- E0176 (grapenuts 60k, 10 cycles): 166646 (G3 f0.44), 166647 (G6 f0.84),
-  166648 (G5 f0.44).
-- E0177 (engine 60k, 10 cycles): 166649 (G3 f0.44), 166650 (G6 f0.84).
-- Timer: `program wake` set Nov 30 ~15:40Z for +6 h (fallback; job ends start the line anyway).
+Running, from earlier runs:
+- E0160 (1e10/320 seed 1): 166435 (G5 f0.3 d15), 166487 (G5 f0.5 d15).
+- E0168 (1e8/20 seeds 2, 3): 166678, 166679, 166682, 166701, 166704.
+- E0174 seed 1: 166714, 166741, 166744, 166745.
+- E0176 (grapenuts 60k pilots): 166646 (G3, 10 cycles done), 166648 (G5).
+- E0175 engine 166652, 166662, 166666, 166670: cancelled this run (stuck in
+  cycle 1).
+
+Submitted this run:
+- E0178 (grapenuts 60k G6 to 120 cycles, resumed from A0487): 166756.
+- E0179 (engine 60k): 166757 (G6 seed 1, resumed from A0465 to 1,020
+  cycles), 166758, 166759 (G3 seeds 2, 3, fresh, 1,020 cycles).
+- E0174 1e8/10 seed 2: 166760 (G3.5 f0.3 d5), 166761 (d10), 166762 (d15),
+  166763 (f0.5 d5), 166764 (f0.5 d10).
+- E0183 d15 test: 166765-166767 (1e8/20 seeds 4, 5, 6), 166768-166770
+  (1e8/80 seeds 4, 5, 6).
+- E0183 1e8/40 whole grid: seed 2 166771, 166773-166778, 166781, 166782,
+  166785, 166787, 166789, 166790; seed 3 166791-166796, 166798-166804 (grid
+  order G3.5 f0.3 d5,10,15; f0.5; G5 ...; 3D). Several short ones already
+  ended (recorded).
+
+Registered, NOT yet submitted:
+- E0174 1e8/10 seed 2: G3.5 f0.5 d15, the six G5 conditions, 3D (8 jobs);
+  seed 3 whole grid (13).
+- E0174 3e7/20 seeds 2, 3 whole grid (26); lower priority if E0183 shows
+  <=20 kicks unconverged at d15.
+- E0180 3e7/10 seed 1 whole grid (13).
+- E0178 G3 and G5 continuations (after 166646, 166648 end).
+
+Timer: one set by the 15:01Z run (~21:40Z); job ends start the line anyway.

@@ -1,0 +1,73 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "Item 2 (the cheapest setting) rests on two signals that runs finished during this run now contradict. At 40 kicks per contact time, seed 2 fails the bulk check at Gamma 3.5, f* 0.5, depth 5, by more than 5 kicks did there (5.05 block standard deviations against 4.53; the limit is 3.62). So the 'edge between 10 and 5 kicks' looks like seed scatter. The first new 20-kick seed at depth 15 landed where the stiff settings land, not in the 'hotter, thinner' layer. The rest of the account holds: every number I recomputed matches, the item-1 answer now honestly says 'not yet', and the calm-state rule is put to Chris as a proposal, as my last review asked. Chris should hold off on question 2 (20 kicks against 40 kicks): the data no longer support either default.",
+ "findings": [
+  {
+   "title": "40 kicks fails the bulk check in one seed, by more than the 5-kick run that was read as the edge",
+   "detail": "The 40-kick seeds 2 and 3 (part of E0183) finished between 16:30Z and 16:48Z, during the run. The run committed six of their job records itself, and another, the failing one, was recorded at 16:42Z. I judged all eleven finished 40-kick runs with the line's own judge (tools/tune_judge.py). At Gamma 3.5, f* 0.5, depth 5, a condition with a one-state baseline, seed 2 fails on vertical temperature at 5.05 block standard deviations. Its seeds 1 and 3 pass, and 40 kicks passes every other condition with a baseline. The 5-kick run that the summary reads as the edge failed the same condition on the same quantity by 4.53. Across the fourteen runs judged there, that quantity ranges from minus 2.4 to plus 5.05 with no order by kicks. So one seed at 5 kicks cannot place an edge between 10 and 5 kicks. The scatter between seeds of a 100-cycle mean appears larger than the baseline's block standard deviation at this 500-sphere condition. Under the check as written, 40 kicks fails in one of three seeds here, and the line's state sentence 'every run at 10 kicks or more passes bulk physics' is no longer true. Both 40-kick seeds also landed in the calm state at the two-state condition (1.26 and 1.27), so 40 kicks is calm in all three seeds there.",
+   "action": "Collect E0183 and rejudge. Correct the line's state. Before naming an edge in kicks, measure the seed-to-seed spread at Gamma 3.5, f* 0.5, depth 5: run three more seeds each at 5 and 20 kicks, which is cheap at about 0.2 CPU-seconds per cycle. Report how often a stiff setting (stiffness 1e10 or 80 kicks) fails there by chance. If stiff settings fail too at that rate, ask Chris whether a single seed beyond 3.62 should count as a fail."
+  },
+  {
+   "title": "The first new depth-15 seed at 20 kicks settled like the stiff settings, against the line's 'hotter, thinner' reading",
+   "detail": "The depth-15 test (E0183) ran seed 4 at stiffness 1e8 with 20 kicks. It finished about 16:50Z, a minute before the run ended, and was recorded at 16:54Z. I measured it with the referee's bulk measure over cycles 20 to 120: horizontal kinetic energy 1.93 and thickness 14.85, the same as the stiff settings (1.93 to 1.96, 14.8 to 15.1). Before it, all three earlier 20-kick seeds were at 2.94 to 2.96. With the 80-kick seed 2 at 2.40, depth 15 looks seed-dependent, like the two-state condition at depth 10, not decided by kicks. Seeds 5 and 6 at 20 kicks have also completed, but they are not yet artifacts, so I could not read them. The registration is falsified if two of the three new 20-kick seeds settle below 2.2, and this is one. The run could not have read this result in time, so that is not its fault. But the line's state, its next step, question 2, and PROGRAM.md all say 20 kicks 'may not be converged' and propose 40 kicks as the default.",
+   "action": "Judge E0183 as registered once seeds 5 and 6 at 20 kicks and seeds 4 to 6 at 80 kicks are in. If the test is falsified, withdraw question 2 and the 40-kick default, and say in the line's state that depth 15 has more than one state."
+  },
+  {
+   "title": "The summary again calls finished jobs 'not finished'",
+   "detail": "The depth-15 experiment says 'the new runs have not finished', and unfinished_runs lists the whole experiment as 'submitted this run'. By the run's end, 12 of the 26 40-kick jobs had completed, all 120 cycles with no slowdown. The run's own final commit contains six of their job records. My last review raised the same pattern. This time the missed jobs held the 40-kick failure above.",
+   "action": "Before writing the summary, list every job record whose experiment the summary mentions, and judge whatever has ended."
+  },
+  {
+   "title": "'Every bulk mean of the engine's two calm runs is within 2.2 standard deviations' holds only for their average",
+   "detail": "The 2.2 figure in evidence/E0175-states.json compares the mean of the engine's two calm-state runs with the six grapenuts runs, in units of the spread between single grapenuts runs. Taken one at a time, engine seed 7's vertical temperature is 2.84 such units low. Measured against the spread expected for an average of two, the largest gap is about 3.0. Both engine runs sit below grapenuts in thickness, vertical kinetic energy and vertical temperature: 3.15 against 3.20, about one and a half percent. That is still under the referee's 3.62 limit, so 'the codes look the same in the calm state' is fair, but loosely put.",
+   "action": "Report each engine run's offset separately, or scale by the spread expected for an average of two, and say that the vertical quantities sit slightly low."
+  },
+  {
+   "title": "Line records are now clock-stamped, but 'ended' is earlier than the run's last commit",
+   "detail": "My last review's challenge on times was answered: the new records carry clock times that match their commits, and a correction decision (D0146) records the old hand-typed ones. But the summary's 'ended' is 16:51:38Z, while the run's final commit was at 16:54:21Z and its merge at 16:54:43Z.",
+   "action": "Stamp 'ended' at the last commit, or amend it to match."
+  }
+ ],
+ "checked": [
+  "Each 'asked' entry is Chris's item from lines/L0020/instruction.md word for word, and all the work served those items. The depth-15 and 60,000-sphere work both feed items 2 and 3.",
+  "My previous review's challenges were answered. The item-1 answer now opens 'Not yet, as the check reads'. The calm-state rule is re-recorded as proposed (D0145) and asked. The two-state test was collected and judged. The stuck engine jobs were cancelled, and the test's real size (6 of 12 engine counts) is stated. Record times were corrected. Pinned tables gained a section on the conditions with no baseline. The judge records input checksums. The one challenge left undone: the engine's cycle-1 failures were not passed on to L0019.",
+  "The two-state counts match evidence/E0175-states.json and the registration: grapenuts calm in 6 of 10 (13 of 19 with the earlier starts the registration names), engine 2 of 4 (2 of 6), Fisher two-sided p = 0.18. My earlier review's 15 of 21 counted more earlier runs than the registration names.",
+  "All 149 finished tuning runs over eight settings completed 120 cycles with no slow episode. Bulk failures against a baseline are all at the two-state condition, apart from 5 kicks at Gamma 3.5, f* 0.5, depth 5 (4.53). Among the runs this session judged, the worst one-state result at 10 kicks or more is 3.03.",
+  "The depth-15 table is right as of the run's data: 20, 10 and 5 kicks at 2.94 to 2.96, five of six stiffer runs at 1.93 to 1.96, one 80-kick seed at 2.40, and stiffness 3e7 at 2.67.",
+  "The 60,000-sphere pilot costs match the mirrored summaries: grapenuts 111 and 354 CPU-seconds per cycle, the engine 16.7 at Gamma 6. The engine's Gamma 3 run ended in cycle 1 on an overlapping pair after 2,525 CPU-seconds.",
+  "Input checksums recorded in the new evidence match the fetched files (spot-checked two).",
+  "No claims were proposed or changed, and none on this line is open.",
+  "program check passes; the one approval in the last day (04:39Z Nov 30) is before this run.",
+  "Disk: 65 GB free (floor 40), sequel-data 1.7 GB (ceiling 15), weekly CPU 707 of 10,000 hours, no stale active.jsonl entries, and nothing written outside the program folders during the run. The tmp/ folder held only my own fetches, which I removed."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "Answered honestly as 'not yet': every setting has calm-state seeds at the two-state condition, and the rule for those runs is now Chris's to set. One sentence no longer holds, 'every run at 10 kicks or more passes bulk physics at the three conditions with a one-state baseline': 40 kicks, seed 2, fails one of them (5.05 against 3.62). That came from data that finished during the run. 20 kicks still passes those three conditions in three seeds."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "Not settled, as the summary says, but both signals it leans on are now in doubt. The 'edge between 10 and 5 kicks' is one 5-kick seed failing by 4.53, and a 40-kick seed fails the same condition by 5.05. The depth-15 split that would make 40 kicks the cheapest is now broken by a 20-kick seed that landed in the stiff state (1.93). Back-off seeds 2 and 3 at 10 kicks and at stiffness 3e7 are still unsubmitted."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The cost and physics comparisons are correct and in the form asked, including the new tables showing how the bulk means move with the knobs where there is no baseline. They stay provisional until the cheapest setting is settled and the 60,000-sphere runs finish."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on schedule at 16:04Z and committed at 16:54Z, about fifty minutes. The heavy work ran on Hatteras, so the machine did not limit the science. Slow job submission and the loss of its drafts cost it time, and it again did not judge jobs that ended while it ran.",
+  "discrepancies": [
+   "'ended' says 16:51:38Z; the run's last commit is 16:54:21Z.",
+   "The depth-15 experiment is listed as 'submitted this run' with no results, but 12 of its 26 40-kick jobs had completed by the run's end.",
+   "The reported loss of drafts in sequel-data/tmp (16:38Z to 16:48Z) fits another line's run ending in that window. L0009 committed its end at 16:43Z, and every run is told to empty the shared tmp folder at its end. Lines running at once share that folder, which is a problem with the program's machinery, not with this line.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}

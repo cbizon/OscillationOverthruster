@@ -38,6 +38,18 @@ BASELINES = {   # (gamma, f*, depth) -> (artifact, folder inside it, source)
 }
 
 
+def file_record(path):
+    """Path (relative to sequel-data where possible), size and SHA-256 of an input file."""
+    import hashlib
+    path = Path(path)
+    try:
+        name = str(path.relative_to(DATA))
+    except ValueError:
+        name = str(path)
+    return dict(path=name, bytes=path.stat().st_size,
+                sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+
+
 def load_bulk():
     spec = importlib.util.spec_from_file_location("bulk", HERE / "referee" / "bulk.py")
     module = importlib.util.module_from_spec(spec)
@@ -86,13 +98,17 @@ def main():
             mirror = DATA / "mirror" / e / j["job"] / "out" / "run"
             if (mirror / "summary.json").exists():
                 row.update(run=summarise(mirror))
+                row["inputs"] = [file_record(f) for f in sorted(mirror.iterdir()) if f.is_file()]
             base = BASELINES.get(j["cond"]) if j["dim"] == 2 else None
             done = row.get("run", {}).get("outcome") == "completed"
             if base and done and j["artifact"]:
                 if j["cond"] not in cache:
-                    cache[j["cond"]] = bulk.baseline(fetch(base[0], base[1]), 20, 100, 10, 2)
-                b = cache[j["cond"]]
-                meas = bulk.measure(fetch(j["artifact"], "out/run"), 20, 100, 2)
+                    bpath = fetch(base[0], base[1])
+                    cache[j["cond"]] = (bulk.baseline(bpath, 20, 100, 10, 2), file_record(bpath))
+                b, brec = cache[j["cond"]]
+                qpath = fetch(j["artifact"], "out/run")
+                row.setdefault("inputs", []).extend([file_record(qpath), brec])
+                meas = bulk.measure(qpath, 20, 100, 2)
                 verdict = bulk.judge(b, meas)
                 row.update(baseline=dict(artifact=base[0], source=base[2], blocks=b["blocks"],
                                          threshold=b["threshold"]),
