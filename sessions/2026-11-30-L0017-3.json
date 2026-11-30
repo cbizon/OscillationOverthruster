@@ -9,8 +9,8 @@
    "experiment_id": "E0162",
    "question": "Without friction at f* 0.27, does a square pattern made at Gamma 2.2 survive a drop straight to a Gamma in the onset window, where the slow way up may be flat?",
    "what_was_done": "Collected the two runs that drop to Gamma 1.7 and 1.8 (seeds 11 and 12) and re-analysed them together with the 1.85 and 1.9 runs collected earlier: pattern amplitude over the last 100 cycles, its spread in 25-cycle blocks, the pattern shape, and a grid of height snapshots at the same drive phase from the first to the last cycle after each drop.",
-   "what_happened": "Each run first settled a square pattern at Gamma 2.2 (amplitude 1.62 to 1.70 sphere diameters, wavelength 33 diameters). Dropped to 1.7, the pattern was gone by cycle 25 and the layer stayed flat (amplitude 0.03 over the last 100 cycles). Dropped to 1.8, it took 300 cycles to meet the settling rule and ended as patches of squares with defects (amplitude 0.93, band variance 2.7 square diameters, labelled mixed; the last 25-cycle block fell to 0.81). Dropped to 1.85 and 1.9, a clean square lattice stays unchanged (1.52 and 1.63). All runs conserved energy to 3.5 parts in ten trillion and had no slow episodes. The run dropping to 1.95 is still going.",
-   "what_it_means": "The square pattern survives a drop down to Gamma 1.85, partly to 1.8, and not to 1.7. On the unsettled fast pass going up, 1.85 was below the patterned threshold and 1.9 just above it, so whether there is a Gamma range where the pattern persists but does not form on the way up depends on the settled way up of the f* 0.27 loop, which is not readable yet. No claim is made."
+   "result": "Each run first settled a square pattern at Gamma 2.2 (amplitude 1.62 to 1.70 sphere diameters, wavelength 33 diameters). Dropped to 1.7, the pattern was gone by cycle 25 and the layer stayed flat (amplitude 0.03 over the last 100 cycles). Dropped to 1.8, it took 300 cycles to meet the settling rule and ended as patches of squares with defects (amplitude 0.93, band variance 2.7 square diameters, labelled mixed; the last 25-cycle block fell to 0.81). Dropped to 1.85 and 1.9, a clean square lattice stays unchanged (1.52 and 1.63). All runs conserved energy to 3.5 parts in ten trillion and had no slow episodes. The run dropping to 1.95 is still going.",
+   "takeaway": "The square pattern survives a drop down to Gamma 1.85, partly to 1.8, and not to 1.7. On the unsettled fast pass going up, 1.85 was below the patterned threshold and 1.9 just above it, so whether there is a Gamma range where the pattern persists but does not form on the way up depends on the settled way up of the f* 0.27 loop, which is not readable yet. No claim is made."
   }
  ],
  "claims_changed": [],
@@ -31,12 +31,46 @@
  ],
  "budget": {
   "cpu_hours": {
-   "spent": null,
+   "spent": 656.991,
    "limit": 10000
   }
  },
  "open_blockers": [
   "B0010"
  ],
- "run_conditions": {}
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T10:16:00Z",
+  "actual_start": "2026-11-30T10:16:06Z",
+  "ended": "2026-11-30T10:23:04Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 70,
+   "end": 70
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0162",
+    "reason": "The fifth quench run (Gamma 1.95, job 166480) is still running on Hatteras; 200 cycles of its 1.95 step were done at 10:01Z. Its end restarts the line."
+   },
+   {
+    "experiment_id": "E0147",
+    "reason": "Running on Hatteras (job 166325): finished Gamma 1.6, 100 cycles into 1.7. Ends at its 95 CPU-hour total cap about Dec 4 and is then continued."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "Running on Hatteras (job 166324): finished Gamma 1.6, 150 cycles into 1.65."
+   },
+   {
+    "experiment_id": "E0145",
+    "reason": "Running on Hatteras (job 166323): finished Gamma 1.7 and 1.75, started 1.8."
+   },
+   {
+    "experiment_id": "E0163",
+    "reason": "Running on Hatteras (job 166481): finished Gamma 1.6, 50 cycles into 1.65."
+   }
+  ],
+  "limits_hit": "none. No jobs started; cpu_hours 0.0 counts jobs started this session (the two collected runs used 5.6 and 6.0 CPU-hours on Hatteras, recorded in their job records). Local work was analysis of four fetched runs (about 26 MB each, deleted), a few CPU-minutes, not measured exactly because ps is not on this machine. pmset and uptime do not exist on this Linux machine, so sleep could not be checked; cores come from /proc/loadavg (load 3.2 of 40 at the start). 'ended' is the time the summary was written, just before the final commit. scheduled_start is the service's start time to the minute (not given exactly in the prompt). Step counts for running loops follow the checker's rule: a step is finished only once the next step's folder exists."
+ }
 }
