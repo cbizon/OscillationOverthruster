@@ -397,6 +397,16 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
 - Next: a timer restarts the line at about 16:58Z to confirm the three
   other jobs exist, then collect all four, merge, draw the pinned diagram
   and judge E0167.
+### L0013 (phase diagrams), service: baseline survey job ended (ran Nov 30 16:06Z)
+
+- Current state: the pattern survey (E0167) is in for the unmodified engine
+  with friction (onset on the way up at Gamma 2.55 to 3.15, rising with f\*)
+  and for friction off (onset at Gamma 1.9 to 2.3 for f\* 0.27 to 0.44, 4.0
+  to 5.4 above). Merged in `evidence/E0167-results.json`; the pinned
+  diagram shows these two models. The nudge part has no job: its submit
+  ran past the service's 30-minute call limit (blocker B0013).
+- Next: a timer restarts the line at about 18:09Z to collect or resubmit
+  the nudge part alone, then judge E0167.
 ### L0016 (baseline fast pass), Chris's instruction of Nov 29: the phase diagram (ran Nov 30 05:44Z)
 
 Started by Chris. Summary: `sessions/2026-11-30-L0016.json`.

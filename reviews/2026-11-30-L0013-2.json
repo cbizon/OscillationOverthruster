@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-30",
+  "line_id": "L0013",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted on its numbers: every onset value and count in the summary comes out the same when I recompute it from the three job outputs, and their checksums match. Two things for Chris. First, for the unmodified engine at f* 0.30 the line's state says the layer 'first forms a pattern on the way up at Gamma 2.55'. That is not an onset: that loop starts patterned at Gamma 3.0, never goes flat on the way down, and 2.55 is simply its first step on the way up. Second, the duplicated decision id from the last review is still not fixed, and this run cited it again in its new blocker record.",
+  "findings": [
+    {
+      "title": "For the unmodified engine at f* 0.30, the reported 'onset at Gamma 2.55' is where the loop turned round, not where a pattern formed.",
+      "detail": "The baseline fast-pass loops (the unmodified engine with friction) start at Gamma 3.0, step down, then step back up. At f* 0.30 the band variance never falls below 0.86 square sphere diameters, more than five times the 0.15 'patterned' threshold, even at the lowest step (Gamma 2.45, which the CPU cap stopped after two cycles). So the first step on the way up, at 2.55, is already patterned because the pattern never went away. The state record and the summary both list f* 0.30 under 'first forms a pattern on the way up at Gamma 2.55'; the same holds at the stricter 0.5 threshold. At f* 0.33 and above the layer does go flat on the way down (band variance 0.006 to 0.026), so those onsets are real up-branch onsets. A second point to keep in mind for the comparison: friction-off loops start flat at Gamma 1.7 and go up first, while baseline loops come up from below after starting patterned at 3.0. Their 'onset on the way up' values were measured under different histories, and these are 25-cycle steps that do not settle ('unequilibrated results' in DIRECTION.md).",
+      "action": "In the results file and the line's state, report f* 0.30 baseline as 'patterned throughout; no flat step', not as an onset at 2.55, and leave it out of prediction (i)'s onset list (it still meets the prediction's literal wording). Before judging prediction (ii), check that the nudge loops follow the same start-at-3.0, down-then-up path as the baseline at each f*; where they don't, say so next to the comparison."
+    },
+    {
+      "title": "The duplicated decision id D0144 from the last review is still unanswered, and this run cited it again.",
+      "detail": "The ledger still holds two different D0144 records: the ride line's open proposal to Chris (15:11Z) and this line's decision to split the survey (15:37Z). The last review asked for the split decision to be restated under a fresh id and the new id cited instead. This run did neither: its new blocker record (B0013, 16:40Z) says 'Split per part (D0144)', and progress.md still cites D0144. The collision was not added to the blocker about lines sharing state (B0010) either. program check passes, so the tool does not catch this.",
+      "action": "Take a fresh id with program next-id D. Append the split decision under it, saying it restates the record wrongly numbered D0144 at 15:37Z. Cite the new id in progress.md and in the next B0013 record, and note the collision against B0010."
+    },
+    {
+      "title": "The pinned phase diagram is over the 500 KB size limit for pinned files.",
+      "detail": "lines/L0013/pinned/phase-diagram.svg is 557 KB after this run's redraw. CLAUDE.md caps a pinned SVG or PNG at 500 KB, and the file will grow once the nudge panel is filled in. In other respects it stands alone: title, date and source, labelled axes, a legend that includes stopped steps, and the nudge panel marked 'Not surveyed yet'. (Each of its ten nudge columns also says 'no data', which a hurried reader could misread as the nudge pass having no snapshots.)",
+      "action": "When redrawing with the nudge panel, make the file smaller (merge marks into fewer paths, round coordinates, or switch to PNG) and keep it under 500 KB. Label empty nudge columns 'not labelled yet' rather than 'no data'."
+    },
+    {
+      "title": "progress.md contradicts itself about what the pinned diagram shows.",
+      "detail": "Under 'What's done' it says 'Pinned diagram drawn with the baseline panel only (others marked \"not surveyed yet\")'. A few lines further down it says the diagram was 'drawn from the three' collected parts. The committed SVG shows both the friction-off and baseline panels. The first sentence is left over from the run's intermediate commit.",
+      "action": "Fix the sentence when progress.md is next rewritten."
+    }
+  ],
+  "checked": [
+    "The three survey outputs in the mirror match the sizes and SHA-256 recorded in the results file (evidence/E0167-results.json).",
+    "Recomputed from the raw outputs: the baseline's 481 steps and the 1065 friction-off steps in each half, every onset value at both thresholds, and the prediction counts (baseline onset below Gamma 3.0 at seven of nine loops at 0.15 and three at 0.5; no friction-off step on the way up below 3.5 at f* 0.50 to 0.84). All agree with the summary.",
+    "The friction-off onsets as stated hold: Gamma 1.9 to 2.3 at f* 0.27 to 0.44, and 4.0 to 5.4 at f* 0.50 to 0.84.",
+    "'Most patterned steps are labelled shape not clear' holds: about two thirds in both models (186 of 290 patterned baseline steps, 1027 of 1531 friction-off).",
+    "The last review's challenge about the failed f* 0.27 baseline step is answered: it carries no label in the counts, and the diagram's legend marks steps that did not complete.",
+    "The last review's challenge about the stale line state is answered: the new state says which survey parts are in and that the nudge part has no job, and it gives next and closes_when.",
+    "The friction-off jobs ran the same survey and labelling code as the baseline job (no change to either script between their commits), from a commit on the line branch.",
+    "The nudge submit's log ends in a client timeout at 16:38:12Z, and no nudge job folder or record exists, as reported.",
+    "The run made no claims and changed none. The answers list is empty, which is correct: the service started this run because a job ended, not from an instruction.",
+    "program check passes. The only approval in the last day (Nov 30 04:39Z) is tagged by Chris and predates this run.",
+    "Housekeeping: the data folder is 1.7 GB against a 15 GB limit, 65 GB of disk is free against a 40 GB floor, the scratch folder is empty, and the local running-jobs list is empty."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "strained",
+    "assessment": "The run started on time (16:06Z) and committed at 16:44Z, but about thirty of its forty minutes went to waiting on three submit calls started together. They shared copy bandwidth, all ran past the service's 30-minute call limit, and the nudge part, the one the model comparison needs, again has no job.",
+    "discrepancies": [
+      "The summary records the end as 16:50Z; the run's own commit is at 16:44Z, and the 16:50Z commit is the service recording another line's job.",
+      "The friction-off jobs were created at 16:07:58Z and 16:08:05Z, right at the start of the wait, and finished in under a minute. Only the nudge call was really waiting on its copy for the whole thirty minutes, not all three as the account suggests.",
+      "The summary's CPU budget figure (635 hours) is lower than program check's figure now (699 hours of 10,000, 7%), probably because jobs from other lines ended after the run. Either way it is well under the 50% mark.",
+      "Sleep and the core count could not be checked by the run or by the checker: pmset and uptime do not exist on this Linux machine."
+    ]
+  }
+}
