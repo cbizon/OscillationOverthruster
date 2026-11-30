@@ -98,6 +98,8 @@ Submitted Nov 30 17:24-17:58Z:
   3e7/10 s1: 9 jobs (166865-166881; G3.5 all six, G5 f0.3 d5,10,15).
   Jobs 166818-166881.
 
+Ended after this run's judging (records came in from main at its end, not yet judged): 166781, 166790 (E0183 40 kicks), 166825, 166838, 166844.
+
 NOT submitted: E0180 3e7/10 s1 G5 f0.5 d5, d10, d15 and 3D (4 jobs).
 
 Timer: one set by the 15:01Z run (~21:40Z); job ends start the line anyway.
