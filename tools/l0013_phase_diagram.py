@@ -15,7 +15,8 @@ the centre).  Each step is one mark:
   - a step that did not complete (CPU cap, frozen time, non-physical state):
     a dark cross, whatever its pattern;
   - a step with no readable height snapshots: an open circle.
-Hovering a mark shows its numbers.
+Hovering a mark (other than a not-patterned dot) shows its Gamma, label
+and band variance.
 """
 import json
 import sys
@@ -36,26 +37,22 @@ def gy(g):
     return PY0 + PH - (g - G_LO) / (G_HI - G_LO) * PH
 
 
+DEFS = (f'<defs>'
+        f'<rect id="squares" x="-2.6" y="-2.6" width="5.2" height="5.2" fill="{COL["squares"]}"/>'
+        f'<rect id="stripes" x="-1.4" y="-3" width="2.8" height="6" fill="{COL["stripes"]}"/>'
+        f'<polygon id="hexagons" points="3,0 1.5,2.6 -1.5,2.6 -3,0 -1.5,-2.6 1.5,-2.6" fill="{COL["hexagons"]}"/>'
+        f'<polygon id="mixed" points="0,-3 3,0 0,3 -3,0" fill="{COL["mixed"]}"/>'
+        f'<circle id="flat" r="1.5" fill="{FLAT}"/>'
+        f'<path id="stopped" d="M-3.5,-3.5L3.5,3.5M-3.5,3.5L3.5,-3.5" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
+        f'<circle id="missing" r="2.6" fill="none" stroke="{INK}" stroke-width="1"/>'
+        '</defs>')
+
+
 def marker(x, y, shape, tip):
-    t = f"<title>{tip}</title>"
-    if shape == "squares":
-        return f'<rect x="{x-2.6:.1f}" y="{y-2.6:.1f}" width="5.2" height="5.2" fill="{COL[shape]}">{t}</rect>'
-    if shape == "stripes":
-        return f'<rect x="{x-1.4:.1f}" y="{y-3:.1f}" width="2.8" height="6" fill="{COL[shape]}">{t}</rect>'
-    if shape == "hexagons":
-        pts = " ".join(f"{x+3*c:.1f},{y+3*s:.1f}" for c, s in
-                       [(1, 0), (.5, .87), (-.5, .87), (-1, 0), (-.5, -.87), (.5, -.87)])
-        return f'<polygon points="{pts}" fill="{COL[shape]}">{t}</polygon>'
-    if shape == "mixed":
-        return (f'<polygon points="{x:.1f},{y-3:.1f} {x+3:.1f},{y:.1f} {x:.1f},{y+3:.1f} {x-3:.1f},{y:.1f}" '
-                f'fill="{COL[shape]}">{t}</polygon>')
-    if shape == "flat":
-        return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.5" fill="{FLAT}">{t}</circle>'
-    if shape == "stopped":
-        return (f'<g stroke="{INK}" stroke-width="1.6" stroke-linecap="round">{t}'
-                f'<line x1="{x-3.5:.1f}" y1="{y-3.5:.1f}" x2="{x+3.5:.1f}" y2="{y+3.5:.1f}"/>'
-                f'<line x1="{x-3.5:.1f}" y1="{y+3.5:.1f}" x2="{x+3.5:.1f}" y2="{y-3.5:.1f}"/></g>')
-    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="none" stroke="{INK}" stroke-width="1">{t}</circle>'
+    """One mark: a reference to a shape defined once in DEFS, with its hover text."""
+    if tip is None:
+        return f'<use href="#{shape}" x="{x:.1f}" y="{y:.1f}"/>'
+    return f'<use href="#{shape}" x="{x:.1f}" y="{y:.1f}"><title>{tip}</title></use>'
 
 
 def kind(r):
@@ -73,7 +70,7 @@ def main(survey, out, date):
     loops = {(lp["model"], round(lp["f_star"], 2)): lp for lp in d["loops"]}
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          'font-family="Helvetica, Arial, DejaVu Sans, sans-serif">',
-         f'<rect width="{W}" height="{H}" fill="#fcfcfb"/>',
+         DEFS, f'<rect width="{W}" height="{H}" fill="#fcfcfb"/>',
          f'<text x="{PX0}" y="34" font-size="20" font-weight="bold" fill="{INK}">'
          'Phase diagram of the 3D fast passes: pattern at every Gamma step, three contact models</text>',
          f'<text x="{PX0}" y="58" font-size="13" fill="{MUTED}">Box 100 x 100 sphere diameters, '
@@ -86,8 +83,8 @@ def main(survey, out, date):
          'down, right marks the way up, centre the first step of the loop.</text>']
     absent = [t for m, t, _ in MODELS if not any(k[0] == m for k in loops)]
     if absent:
-        s.append(f'<text x="{PX0}" y="112" font-size="13" fill="#b4302a">Not surveyed yet (labelling '
-                 f'jobs still to run): {", ".join(absent)}.</text>')
+        s.append(f'<text x="{PX0}" y="112" font-size="13" fill="#b4302a">Not labelled yet (the labelling '
+                 f'job has not run; the pass itself has its snapshots): {", ".join(absent)}.</text>')
     count = {}
     for i, (m, title, sub) in enumerate(MODELS):
         x0 = PX0 + i * (PW + GAP)
@@ -108,15 +105,19 @@ def main(survey, out, date):
             lp = loops.get((m, f))
             if lp is None or not lp["steps"]:
                 s.append(f'<text x="{xc:.1f}" y="{gy(3.0):.1f}" font-size="10" fill="{MUTED}" '
-                         'text-anchor="middle">no data</text>')
+                         'text-anchor="middle">not labelled yet</text>')
                 continue
             for r in lp["steps"]:
                 k = kind(r)
                 count[(m, k)] = count.get((m, k), 0) + 1
                 dx = {"down": -6, "up": 6}.get(r["direction"], 0)
-                tip = (f'{title}, f* {f}, Gamma {r["gamma"]}, {r["direction"]}, step {r["step"]}, '
-                       f'{r["outcome"]}, label {r.get("shape")}, band variance {r.get("band_variance")}, '
-                       f'wavelength {r.get("wavelength")}')
+                bvar = r.get("band_variance")
+                if k == "flat":
+                    tip = None  # keeps the file small; not patterned marks carry no hover text
+                else:
+                    tip = (f'Gamma {r["gamma"]} {r["direction"]}: '
+                           f'{r["outcome"] + ", " if r["outcome"] != "completed" else ""}{r.get("shape")}, '
+                           f'band variance {"-" if bvar is None else round(bvar, 2)}')
                 s.append(marker(xc + dx, gy(r["gamma"]), k, tip))
         s.append(f'<text x="{x0+PW/2:.1f}" y="{PY0+PH+36}" font-size="12" fill="{INK}" '
                  'text-anchor="middle">f* (dimensionless drive frequency)</text>')

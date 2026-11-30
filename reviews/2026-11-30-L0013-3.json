@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-30",
+  "line_id": "L0013",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted on its numbers. Every onset and count comes out the same when I recompute it from the raw survey outputs, whose checksums match, and all four challenges from the last review are answered. One sentence in the line's state goes further than the data: at f* 0.30 the unmodified engine's layer 'never goes flat' only because the engine stopped stepping down at Gamma 2.45. The pattern was fading at every step on the way there, and at the next frequency up the layer goes flat at Gamma 2.4. Also, the blocker's explanation for why the nudge submit is slow rests on a local copy of the input that the ledger says does not exist.",
+  "findings": [
+    {
+      "title": "At f* 0.30 the layer is 'patterned throughout' only because the unmodified engine stopped going down at Gamma 2.45, where the pattern was still fading.",
+      "detail": "On the way down at f* 0.30 the band variance (in square sphere diameters) falls at every step: 1.81 at Gamma 2.6, 1.35 at 2.55, 0.95 at 2.5 and 0.86 at 2.45. That last step hit the CPU cap, and by design the pass then turned and went up from 2.55. The other eight baseline loops went down to between Gamma 2.1 and 2.35 before turning. At the neighbouring f* 0.33, band variance was 0.28 at 2.45, and the layer went flat (below 0.15) at 2.4. So the data say that the f* 0.30 loop had no flat step above Gamma 2.45. They do not say that the layer stays patterned. The new state line 'at f* 0.30 the layer never goes flat (patterned throughout)' reads as a statement about the layer. The headline's 'the unmodified engine's loop at f* 0.30 never goes flat' is the same. The last review asked for the wording 'patterned throughout; no flat step', and the run did what it was asked. This finding adds the reason there is no flat step.",
+      "action": "In the line's state and the results file, change the f* 0.30 baseline sentence to 'no flat step down to Gamma 2.45, where the unmodified engine stopped going down; the pattern was still weakening there, so no onset can be read'. When the comparison is judged, treat this loop as 'not reached' rather than as a loop that stays patterned. Count it with neither side of prediction (i)."
+    },
+    {
+      "title": "The blocker's working guess about the slow nudge submit assumes a local copy of the f* 0.27 and 0.30 nudge data that the ledger says is gone.",
+      "detail": "The new record for the submit blocker (B0013) says two nudge inputs come from A0061, 'which also has a copy on this computer, and may be copied from here'. The ledger shows A0061 was moved to Hatteras on Nov 24. Its original folder (runs/E0065) is not on this computer. Those two sub-folders hold only 0.10 GB of the 1.03 GB. A better lead is a difference the run did not name. The baseline part, which went through in 8 minutes, had one input: one moved data folder of 0.70 GB and 2,958 files. The friction-off parts used sub-folders of one moved data folder. The 'nudge-h' part that was being tried has eight separate job-output folders as inputs (0.92 GB, 3,294 files). So 'nudge-h' does not test the guess: it removes the small part and keeps the part most unlike the submits that worked. Its client log has only a start time. The client ended with the run, and at 18:16Z there was no nudge job in the mirror.",
+      "action": "Correct the blocker: say that A0061 has no local copy, and that the open difference is eight job-output inputs against one moved folder. Next run, test it with the smallest submit that settles it: one nudge job-output folder alone, about 0.11 GB. If even that runs past the call limit, the question to Chris is about job-output inputs, not size."
+    },
+    {
+      "title": "Several of the run's records are timed after the commit that contains them.",
+      "detail": "The restated decision (D0151, 'at 17:20Z') and the note added to the shared-state blocker (B0010, '17:22Z') arrived in a commit made at 17:15:56Z. The scratch-folder blocker (B0014, '18:01Z'), the 'deleted at 18:00Z' interruption and the session end ('18:02Z') arrived in a commit made at 17:59:46Z. In the scratch folder, L0015's test folders have file times from 17:57 to 17:58, so the deletion was probably before 17:58. The last review found the same problem with the end time, so these times are estimates written as measurements.",
+      "action": "Take record times and the session end from `date -u` at the moment of writing, and make the end no earlier than the last commit. In the scratch blocker, say the deletion was before 17:58Z and give L0015 that time to check against."
+    }
+  ],
+  "checked": [
+    "The three survey outputs in the mirror match the sizes and SHA-256 in the results file (evidence/E0167-results.json).",
+    "Recomputed from the raw outputs with the new rule (a pattern counts only after a flat step): every baseline and friction-off onset at both thresholds matches the results file. The baseline loop that forms a pattern below Gamma 3.0 numbers six of nine at the 0.15 threshold and two at 0.5, with f* 0.30 having no flat step at either.",
+    "The state's ranges hold: baseline onsets at Gamma 2.55 to 2.85 for f* 0.33 to 0.50 and 2.9 to 3.15 above, and friction-off onsets at 1.9 to 2.3 and 4.0 to 5.4.",
+    "The last review's four challenges are answered: f* 0.30 is no longer listed as an onset. The pinned diagram is 235 KB, under the 500 KB limit, and its empty nudge columns read 'not labelled yet'. The split decision is restated under a fresh id (D0151), and progress.md and the new blocker record cite it, with the id collision noted on the shared-state blocker (B0010). The self-contradicting sentence in progress.md is gone.",
+    "The new state states the different loop histories (baseline starts patterned at Gamma 3.0 and goes down first; friction off starts flat and goes up first). It also says nothing is a physical result yet.",
+    "The submit times hold: the whole nudge submit ran from 17:14:41Z to 17:45:42Z and timed out, and the baseline submit took about 8 minutes. The input sizes (1.03 GB whole, 0.92 GB for the eight Hatteras-only folders) match the artifact records.",
+    "The run made no claims and changed none, and this line has no claims in the ledger. Its answers list is empty, which is correct for a run started by the timer.",
+    "program check passes. The only approval in the last day (Nov 30 04:39Z) predates this run.",
+    "Housekeeping: the data folder is 1.9 GB against a 15 GB limit, and 61 GB of disk is free against a 40 GB floor. The local running-jobs list is empty. Nothing outside the two program folders was written apart from the uv tool cache.",
+    "The scratch folder is not empty: L0015's two ramp-test folders and the shared fetch folder are in it. This run reported its own deletion of L0015's files openly as a blocker (B0014)."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "strained",
+    "assessment": "The run started on time (17:13Z) and committed at 17:59Z. About 44 of its 46 minutes were spent waiting on two submit calls, and neither produced a job. The run answered the challenges while it waited, but the survey is no further on.",
+    "discrepancies": [
+      "The summary gives the end as 18:02Z and the scratch deletion as 18:00Z. Both are in a commit made at 17:59:46Z.",
+      "The second wait (17:46Z to 18:02Z) ended with the run, not with the call. The client log has no exit line, so the call was cut off, not completed.",
+      "Sleep and the core count could not be checked by the run or by the checker, because pmset, uptime and ps are not on this Linux machine."
+    ]
+  }
+}
