@@ -1,12 +1,13 @@
 """Draw L0014's two pinned figures from recorded data only.
 
   lines/L0014/pinned/phase-diagram.svg
-      Gamma against f* for every step of the fast pass without friction, each
-      step marked by its pattern shape label (evidence/E0169-results.json).
+      Gamma against f* for every step of the fast pass without friction, in
+      three panels: structure (pattern shape or kink), period of the pattern
+      band, period of the box-scale band (evidence/E0186-results.json).
   lines/L0014/pinned/hysteresis-diagrams.svg
       Pattern amplitude against Gamma, way up and way down, one panel per
       frequency (amplitudes from evidence/E0060-results.json, copied into
-      E0169).
+      E0169 and E0186).
 
 usage: python3 tools/l0014_pinned.py lines/L0014/pinned
 """
@@ -54,95 +55,145 @@ def marker(shape, x, y, r, tip):
             f'stroke-width="1">{t}</circle>')
 
 
+PER_COL = {"f": "#6f6e69", "f/2": "#2a78d6", "f/4": "#eb6834"}
+PER_LIGHT = {"f": "#d0cfca", "f/2": "#a9c9ef", "f/4": "#f6c1a6"}
+KINK = "#7b4fc4"
+
+
 def kind(row):
-    if row["shape"] == "flat":
-        return "flat"
-    return row["shape"] if row["patterned"] else "weak"
+    return row["structure"]
+
+
+def struct_marker(k, x, y, r, tip):
+    t = f"<title>{tip}</title>"
+    if k == "kink":
+        pts = (f"{x - r * 1.3:.1f},{y + r * 0.8:.1f} {x - r * 0.2:.1f},{y + r * 0.8:.1f} "
+               f"{x + r * 0.2:.1f},{y - r * 0.8:.1f} {x + r * 1.3:.1f},{y - r * 0.8:.1f}")
+        return f'<polyline points="{pts}" fill="none" stroke="{KINK}" stroke-width="1.8">{t}</polyline>'
+    if k == "long-wave":
+        return (f'<rect x="{x - r * 1.3:.1f}" y="{y - r * 0.9:.1f}" width="{2.6 * r:.1f}" height="{1.8 * r:.1f}" '
+                f'fill="none" stroke="{SHAPE_COL["squares"]}" stroke-width="1.3">{t}</rect>')
+    if k == "box-scale":
+        return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * 0.8:.1f}" fill="none" stroke="{KINK}" '
+                f'stroke-width="1.3">{t}</circle>')
+    return marker(k, x, y, r, tip)
+
+
+def period_cell(per, lean, share, x, y, w, h, tip):
+    t = f"<title>{tip}</title>"
+    if per is None:
+        return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.1" fill="{GRID}">{t}</circle>')
+    if per in PER_COL:
+        c = PER_COL[per]
+    else:
+        c = PER_LIGHT[lean]
+    return (f'<rect x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" '
+            f'fill="{c}">{t}</rect>')
 
 
 def phase_diagram(d, out):
-    W, H = 1060, 900
-    X0, X1, Y0, Y1 = 90, 760, 120, 830
+    PW, GAP = 330, 70
+    X0s = [90 + i * (PW + GAP) for i in range(3)]
+    W, H = X0s[-1] + PW + 40, 1120
+    Y0, Y1 = 150, 900
     G_LO, G_HI = 1.65, 7.05
     F_LO, F_HI = 0.25, 0.92
-
-    def gx(f):
-        return X0 + (math.log(f) - math.log(F_LO)) / (math.log(F_HI) - math.log(F_LO)) * (X1 - X0)
 
     def gy(g):
         return Y1 - (g - G_LO) / (G_HI - G_LO) * (Y1 - Y0)
 
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" {FONT}>',
          f'<rect width="{W}" height="{H}" fill="{SURF}"/>']
-    text(s, X0, 34, "Phase diagram, friction off: pattern shape at every step of the fast pass", 20, bold=True)
-    text(s, X0, 58, "Engine: this program's event-driven code with the friction coefficient set to zero, "
-         "no contact method. Box 100 x 100 sphere diameters (D), N 60000,", 12.5, MUTED)
-    text(s, X0, 76, "layer depth 5.42 D, one seed. Gamma stepped 1.7 to 7.0 and back by 0.05, 25 drive cycles "
-         "per step (no settling). Newest data " + NEWEST + ".", 12.5, MUTED)
-    text(s, X0, 94, "Sources: evidence/E0060-results.json (the loops), evidence/E0169-results.json "
-         "(shape labels, 2026-11-30). Drawn by tools/l0014_pinned.py.", 12.5, MUTED)
-    for g10 in range(20, 71, 5):
-        g = g10 / 10
-        y = gy(g)
-        s.append(f'<line x1="{X0}" x2="{X1}" y1="{y:.1f}" y2="{y:.1f}" stroke="{GRID}"/>')
-        text(s, X0 - 8, y + 4, f"{g:.1f}", 12, MUTED, "end")
-    s.append(f'<line x1="{X0}" x2="{X1}" y1="{Y1}" y2="{Y1}" stroke="{MUTED}"/>')
-    s.append(f'<line x1="{X0}" x2="{X0}" y1="{Y0}" y2="{Y1}" stroke="{MUTED}"/>')
-    text(s, 30, (Y0 + Y1) / 2, "Gamma (peak plate acceleration / g)", 14, rot=-90, anchor="middle")
-    text(s, (X0 + X1) / 2, Y1 + 46, "f* (dimensionless drive frequency, log scale)", 14, anchor="middle")
-    dx, r = 8, 2.9
-    for lp in d["loops"]:
-        f = lp["f_star"]
-        x = gx(f)
-        text(s, x, Y1 + 20, f"{f:.2f}", 12, MUTED, "middle")
-        for row in lp["steps"]:
-            side = -dx if row["branch"] == "down" else dx
-            tip = (f'{row["gamma"]} {row["branch"]}: {row["shape"]}, var {row["band_variance"]}, '
-                   f'A {row["A"]}')
-            s.append(marker(kind(row), x + side, gy(row["gamma"]), r, tip))
-    text(s, gx(0.27) - dx - 2, Y0 - 8, "down", 10, MUTED, "end")
-    text(s, gx(0.27) + dx + 2, Y0 - 8, "up", 10, MUTED, "start")
+    text(s, X0s[0], 34, "Phase diagram, friction off: what the layer does at every step of the fast pass, "
+         "and how often it repeats", 20, bold=True)
+    text(s, X0s[0], 58, "Engine: this program's event-driven code with the friction coefficient set to zero, "
+         "no contact method. Box 100 x 100 sphere diameters (D), N 60000, layer depth 5.42 D, one seed.", 12.5, MUTED)
+    text(s, X0s[0], 76, "Gamma stepped 1.7 to 7.0 and back by 0.05, 25 drive cycles per step (no settling); "
+         "labels from the last 8 cycles of each step. Newest data " + NEWEST + ".", 12.5, MUTED)
+    text(s, X0s[0], 94, "Sources: evidence/E0060-results.json (the loops), evidence/E0186-results.json "
+         "(structure and period labels, 2026-11-30). Drawn by tools/l0014_pinned.py.", 12.5, MUTED)
+    titles = ["A. What the layer does", "B. How often the pattern repeats",
+              "C. How often the box-scale structure repeats"]
+    subs = ["(pattern shape, or kink between regions)", "(wavelengths 33 D and shorter)",
+            "(wavelengths 35 D and longer)"]
+    dx, r = 7, 2.7
+    rowh = (Y1 - Y0) / ((G_HI - G_LO) / 0.05) * 0.92
+    for pi, X0 in enumerate(X0s):
+        X1 = X0 + PW
 
-    lx, ly = 790, 136
-    text(s, lx, ly, "Pattern shape label", 13, bold=True)
-    text(s, lx, ly + 16, "(fixed classifier on the layer's height", 11, MUTED)
-    text(s, lx, ly + 30, "map, one moment per cycle)", 11, MUTED)
-    y = ly + 56
-    for k, lab in [("squares", "squares"), ("stripes", "stripes"), ("hexagons", "hexagons"),
-                   ("mixed", "mixed (none of these clearly)"), ("weak", "barely patterned"),
-                   ("flat", "flat")]:
-        s.append(marker(k, lx + 8, y - 4, 5.5, lab))
-        text(s, lx + 22, y, lab, 12)
-        y += 22
-    y += 8
+        def gx(f, X0=X0, X1=X1):
+            return X0 + 14 + (math.log(f) - math.log(F_LO)) / (math.log(F_HI) - math.log(F_LO)) * (X1 - X0 - 28)
+
+        text(s, X0, 126, titles[pi], 14, bold=True)
+        text(s, X0, 142, subs[pi], 11.5, MUTED)
+        for g10 in range(20, 71, 5):
+            g = g10 / 10
+            y = gy(g)
+            s.append(f'<line x1="{X0}" x2="{X1}" y1="{y:.1f}" y2="{y:.1f}" stroke="{GRID}"/>')
+            text(s, X0 - 6, y + 4, f"{g:.1f}", 11, MUTED, "end")
+        s.append(f'<line x1="{X0}" x2="{X1}" y1="{Y1}" y2="{Y1}" stroke="{MUTED}"/>')
+        s.append(f'<line x1="{X0}" x2="{X0}" y1="{Y0}" y2="{Y1}" stroke="{MUTED}"/>')
+        text(s, X0 - 40, (Y0 + Y1) / 2, "Gamma (peak plate acceleration / g)", 12.5, rot=-90, anchor="middle")
+        text(s, (X0 + X1) / 2, Y1 + 40, "f* (drive frequency, log scale)", 12.5, anchor="middle")
+        for lp in d["loops"]:
+            f = lp["f_star"]
+            x = gx(f)
+            text(s, x, Y1 + 18, f"{f:.2f}".lstrip("0"), 10.5, MUTED, "middle")
+            for row in lp["steps"]:
+                xs = x + (-dx if row["branch"] == "down" else dx)
+                y = gy(row["gamma"])
+                tip = (f'{f} {row["gamma"]} {row["branch"]}: {row["structure"]}; pattern '
+                       f'{row["short_period"]} {row["short_var"]}; box {row["box_period"]} {row["box_var"]}')
+                if pi == 0:
+                    s.append(struct_marker(row["structure"], xs, y, r, tip))
+                elif pi == 1:
+                    per = row["short_period"] if row["short_var"] >= 0.05 else None
+                    lean, sh = max(zip(("f", "f/2", "f/4"), row["short_shares"]), key=lambda t: t[1])
+                    s.append(period_cell(per, lean, sh, xs, y, 6, rowh, tip))
+                else:
+                    per = row["box_period"] if row["box_var"] >= 0.05 else None
+                    lean, sh = max(zip(("f", "f/2", "f/4"), row["box_shares"]), key=lambda t: t[1])
+                    s.append(period_cell(per, lean, sh, xs, y, 6, rowh, tip))
+        text(s, gx(0.27) - dx - 1, Y0 - 2, "down", 9, MUTED, "end")
+        text(s, gx(0.27) + dx + 1, Y0 - 2, "up", 9, MUTED, "start")
+
+    # legends
+    ly = Y1 + 74
+    lx = X0s[0]
+    text(s, lx, ly, "A: structure", 12.5, bold=True)
+    items = [("squares", "squares"), ("stripes", "stripes"), ("hexagons", "hexagons"),
+             ("mixed", "mixed (no clear shape)"), ("kink", "kink: two flat regions out of phase"),
+             ("long-wave", "long-wave pattern (33-50 D)"),
+             ("box-scale", "box-scale, not repeating every 2"),
+             ("weak", "weak (below 0.05 D^2)"), ("flat", "flat (below 0.002 D^2)")]
+    for i, (k, lab) in enumerate(items):
+        xx, yy = lx + (i % 2) * 190, ly + 20 + (i // 2) * 19
+        s.append(struct_marker(k, xx + 6, yy - 4, 4.5, lab))
+        text(s, xx + 18, yy, lab, 11.5)
+    lx = X0s[1]
+    text(s, lx, ly, "B and C: period (drive cycles until it repeats)", 12.5, bold=True)
+    items = [("f", None, "every cycle (f)"), ("f/2", None, "every 2 cycles (f/2)"),
+             ("f/4", None, "every 4 cycles (f/4)"), (None, "f", "unsteady, leaning f"),
+             (None, "f/2", "unsteady, leaning f/2"), (None, "f/4", "unsteady, leaning f/4")]
+    for i, (per, lean, lab) in enumerate(items):
+        xx, yy = lx + (i // 3) * 190, ly + 20 + (i % 3) * 19
+        s.append(period_cell(per if per else "u", lean or "f", 0, xx + 6, yy - 4, 9, 9, lab))
+        text(s, xx + 18, yy, lab, 11.5)
+    s.append(f'<circle cx="{lx + 6}" cy="{ly + 20 + 3 * 19 - 4}" r="1.6" fill="{GRID}"/>')
+    text(s, lx + 18, ly + 20 + 3 * 19, "nothing to label (band below 0.05 D^2)", 11.5)
+    lx = X0s[2]
     notes = [
-        "Each column is one loop. Marks left",
-        "of the frequency are the way down,",
-        "right of it the way up.",
-        "",
-        "Every one of the 2130 steps ran to",
-        "the end: none failed or was stopped.",
-        "",
-        "'Barely patterned': height variance",
-        "at wavelengths L/8 to L below",
-        "0.05 D^2 (labelled, but too weak",
-        "to call). 'Flat': below 0.002 D^2.",
-        "",
-        "Not shown: whether the pattern",
-        "repeats every 2 or every 4 drive",
-        "cycles; the label looks at one",
-        "moment of the cycle only.",
-        "",
-        "The strict label undercounts: by",
-        "eye most 'mixed' steps near onset",
-        "at f* 0.27 and 0.30 are squares",
-        "with defects, and at 0.44 stripes",
-        "still forming. One seed at 25",
-        "cycles a step: not a physical result.",
+        "Each column is one loop: marks left of the",
+        "frequency are the way down, right the way up.",
+        "All 2130 steps ran to the end.",
+        "Period: each band's last 8 cycles, at the",
+        "quarter cycle where the pattern is strongest,",
+        "split into parts repeating every cycle, every",
+        "2 and every 4; a label needs half the variance.",
+        "One seed, 25 cycles a step: not a physical result.",
     ]
-    for t in notes:
-        text(s, lx, y, t, 11.5, MUTED)
-        y += 15
+    for i, t in enumerate(notes):
+        text(s, lx, ly + i * 15, t, 11.5, MUTED)
     s.append("</svg>")
     Path(out).write_text("\n".join(s) + "\n")
 
@@ -213,8 +264,8 @@ def hysteresis(d, out):
         "Amplitude (solid): the pattern's height variation in sphere diameters, from the layer surface's ring spectrum at "
         "wavelengths L/3 and shorter, with the white (random) part removed.",
         "Not drawn: structure at half-box and whole-box wavelengths (50 and 100 D). From Gamma 5 up, at f* 0.50 and below, "
-        "the height variation including it is about 4 to 9 times",
-        "the pattern's (median per loop; evidence/E0169-results.json).",
+        "the height variation including it is about 2 to 3 times",
+        "the pattern's amplitude, 4 to 9 times its variance (median per loop; evidence/E0186-results.json).",
         "Every step of all ten loops ran its 25 cycles: no loop failed or was stopped. 25 cycles a step may be too short for "
         "the layer to settle, so a gap between",
         "the way up and the way down can be lag behind the ramp rather than hysteresis; the slow loops (L0017) test that. "
@@ -227,7 +278,7 @@ def hysteresis(d, out):
 
 
 def main(outdir):
-    d = json.load(open("evidence/E0169-results.json"))
+    d = json.load(open("evidence/E0186-results.json"))
     Path(outdir).mkdir(parents=True, exist_ok=True)
     phase_diagram(d, f"{outdir}/phase-diagram.svg")
     hysteresis(d, f"{outdir}/hysteresis-diagrams.svg")

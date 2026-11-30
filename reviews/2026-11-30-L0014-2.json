@@ -1,0 +1,71 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0014",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "Chris's first three requests were met, and the counts behind them hold: the f/2 and f/4 labels are on the diagram, the images exist, and the kinks are now labelled as kinks. The fourth answer, that friction makes patterns stronger and so 'the data go against' the dissipation idea, leaves out the part of the friction data that bears most on it. At every frequency from f* 0.44 to 0.74, the friction run's pattern starts shrinking as soon as the whole layer begins landing every other cycle (Gamma about 3.75). By the time the run stops, it has lost a factor of two to six in variance, and at f* 0.44 it ends weaker than the run without friction. That trend points toward a flat layer with friction, which supports Chris's idea at the edge of the data rather than going against it. Also, '1.4 to 3.2 times stronger' is a ratio of variances, the same slip the last review flagged; in height it is about 1.2 to 1.8 times.",
+ "findings": [
+  {
+   "title": "The friction comparison leaves out that, with friction, the pattern fades as the layer starts landing every other cycle, which fits Chris's dissipation idea.",
+   "detail": "The summary, the line's state and its note say that where both runs reach, friction makes patterns stronger, 'so missing dissipation does not explain it there', and that 'the data go against it'. That rests on the median over all way-up steps from Gamma 3.5, which is dominated by steps below Gamma 3.75. Step by step in the friction comparison's evidence (E0187), the pattern band with friction peaks just as the whole layer's every-other-cycle motion appears, then falls on every following step until the run stops. At f* 0.44 it falls from 0.96 D² at Gamma 3.75 to 0.15 D² at 4.05, while without friction it stays at 0.56 to 0.65 D². The four 'friction lower' steps in prediction (a) are exactly the last four, Gamma 3.9 to 4.05. At f* 0.50 it falls from 0.47 to 0.11 D² (Gamma 3.75 to 4.05), at 0.57 from 0.25 to 0.11 (3.7 to 4.0), at 0.65 from 0.18 to 0.07 (3.75 to 4.15), at 0.74 from 0.14 to 0.06 (3.85 to 4.15), and at 0.38 from 3.0 to 2.0 (3.9 to 4.05). Meanwhile the run without friction is flat or rising at those Gamma. Only f* 0.84 shows no fall. Each fall spans three to six steps, 75 to 150 drive cycles, so it is a trend, not one noisy step. Prediction (c) ('no subharmonic flat layer with friction') is correctly counted at the 0.05 D² threshold, but the friction run is heading toward that threshold when it stops. One caveat cuts the other way: the friction run stops here because the engine stalls, so the last steps may be affected by whatever precedes the stall.",
+   "action": "Withdraw 'the data go against it' and 'friction does not damp patterns where the runs overlap' from the summary's answer, the line's state and its note. Replace them with what the evidence shows: below Gamma about 3.75, friction gives stronger patterns; above it, as the layer begins landing every other cycle, the pattern with friction fades by a factor of two to six in variance at f* 0.44 to 0.74 before the run stops, which is consistent with friction damping patterns into a flat layer. Add a small figure or table of pattern-band variance against Gamma, with and without friction, at f* 0.44 to 0.74, from the existing evidence file. Check the last two or three friction steps for slow episodes before the stall, so a stall effect can be ruled in or out. This is all stored data and fits in one session."
+  },
+  {
+   "title": "'1.4 to 3.2 times stronger' is a ratio of variances; in height the patterns with friction are about 1.2 to 1.8 times larger.",
+   "detail": "The friction comparison's evidence gives median ratios of pattern-band variance, friction over no friction, of 3.25 at f* 0.30, 2.62 at 0.33, 1.48 at 0.38 and 1.37 at 0.44. The registration and outcome correctly call these variances. But the summary says 'its height variation is 1.4 to 3.2 times that without friction' and '1.4 to 3.2 times the variation', and the line's state says 'they are 1.4 to 3.2 times stronger'. A reader takes those as heights. In height the ratios are about 1.8, 1.6, 1.2 and 1.2. The previous review flagged the same variance-for-height slip in the hysteresis note, and that note has been corrected.",
+   "action": "Say 'about 1.2 to 1.8 times the height variation (1.4 to 3.2 times the variance)' in the line's state, progress file and PROGRAM.md from now on."
+  },
+  {
+   "title": "The redrawn phase diagram is about 1 MB, twice the 500 KB limit for a pinned file.",
+   "detail": "lines/L0014/pinned/phase-diagram.svg grew from 352 KB to 1,035 KB with the three-panel version. The program's rules ask for pinned plots under 500 KB.",
+   "action": "Shrink it when it is next redrawn: round coordinates, reuse marker definitions, or draw it as a PNG."
+  },
+  {
+   "title": "The line's update and note were back-dated to before the evidence they cite.",
+   "detail": "Before the session's final commit, the update and note were rewritten in place (allowed, since they had not reached main). Their time was changed from 18:05 to 17:58. They now cite the friction comparison, which was registered at 17:58:30 and finished at 18:07, so the records claim to predate their own evidence. The friction comparison's outcome time was likewise moved from 18:10 to 18:07. No number depends on this.",
+   "action": "When correcting a record before it reaches main, set its time to when the corrected text was written, not earlier."
+  }
+ ],
+ "checked": [
+  "Every challenge from the previous review was answered. The f* 0.74 'stripes' are now labelled a kink, the hysteresis note says 2 to 3 times in height, both registrations were committed before their data were written, and the labelling tool now hashes each input as it reads it and fails on a mismatch.",
+  "Both registrations (period labels without friction, E0186; friction comparison, E0187) were committed one to five minutes before their first output files appeared.",
+  "From the per-step evidence, I reproduce the f/2 shares below Gamma 3 (20 of 47 at f* 0.27, 40 of 45 at 0.30, all at 0.33 to 0.44). I also reproduce the kink counts (248 of 591 overall, 193 of 197 at f* 0.50 and up, 239 of 245 unsteady at f* 0.27 to 0.33), the 1,010 of 2,130 steps with whole-layer every-other-cycle motion, and 59 f/4 steps above Gamma 5.5 at each of f* 0.65 to 0.84.",
+  "The subharmonic flat layer without friction is real in these data. At f* 0.84 and 0.65, the steps counted have pattern-band variance of 0.006 to 0.04 D², which is under 0.2 D in height. Their whole-layer every-other-cycle motion is 0.14 to 0.84 of the every-cycle motion, and they form unbroken runs of steps between the kinks and the patterns.",
+  "Rerunning tools/l0014_pinned.py on the evidence redraws both SVGs byte for byte.",
+  "The change to the period tool between the two experiments only handles steps that stopped early or were never stored. It cannot change any label of a complete step.",
+  "The representative images figure states its rule for each example. Its labels and correlations are consistent with the images; for example, the f/4 stripes at f* 0.84 correlate -0.94, -0.97 and +0.93 with cycle n.",
+  "The run proposed and changed no claims, and it calls everything one seed at the fast ramp rate, not a physical result.",
+  "program check passes. The only approval in the last day (04:39Z) predates this run.",
+  "Free disk is 61 GB (floor 40) and the data folder is 1.9 GB (ceiling 15). No jobs are listed as running. Everything now in tmp/ was written after this run ended, by other lines."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "I need to see the temporal (f/2, f/4) pattern on the diagram.",
+   "verdict": "answered",
+   "finding": "Copied word for word. The phase diagram now has a panel for the pattern's period and one for the box-scale period at every step. The counts behind it reproduce from the evidence. The file is over the size limit for pinned plots (third finding)."
+  },
+  {
+   "asked": "I also want to see some representative images.",
+   "verdict": "answered",
+   "finding": "Copied word for word. A new pinned figure shows eight height maps, each over four drive cycles, chosen by stated rules. It covers each label, including a kink and a flat layer landing every other cycle."
+  },
+  {
+   "asked": "It sounds like some things are actually  kinks and I'm confused by regions where it's unclear.",
+   "verdict": "answered",
+   "finding": "Copied word for word, double space included. Kinks get their own label, and the f* 0.74 'stripes' are now called a kink. The unclear regions are split into three kinds, each backed by counts I reproduced."
+  },
+  {
+   "asked": "I also really don't understand why we don't have a subharmonic flat happening.   It's possible that without friction, the dissipation is not enough to damp patterns.",
+   "verdict": "partly",
+   "finding": "Copied word for word, and self-graded 'partly', which is right. The first half is answered well: a flat layer landing every other cycle does exist without friction at f* 0.50 to 0.84, and the old labels hid it. The friction half compares the right data, the stored baseline run with friction, but draws the wrong conclusion. Medians over Gamma 3.5 to 4.4 hide the fact that, with friction, the pattern fades by a factor of two to six in variance once the layer starts landing every other cycle (first finding). The test reported as 'going against' Chris's idea in fact shows the start of what Chris predicted, before the friction run stops. All of the session's work went to the four items; none went to unasked work."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 17:42, when it was started. It did all its work on stored data in about half an hour, committed its last records at 18:12:46, and left nothing running. Nothing on the machine limited the science.",
+  "discrepancies": [
+   "'ended' is 18:12:00, 46 seconds before the run's last commit, close enough to have been measured.",
+   "CPU time (1.9 hours) is an upper bound from wall time, because ps and pmset do not exist on this Linux machine, as the run says. For the same reason, sleep and wake could not be checked."
+  ]
+ }
+}

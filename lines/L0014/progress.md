@@ -1,44 +1,69 @@
 # L0014 progress: Fast pass, friction off
 
-Last run: 2026-11-30 05:43-06:10 UTC (service start; instruction
-`lines/L0014/instruction.md`, Chris Nov 29 23:32: "Generate the pinned
-artifacts.").
+Last run: 2026-11-30 17:42-18:12 UTC (service start; instruction
+`lines/L0014/instruction.md`, Chris Nov 30 11:25: show f/2 and f/4 on the
+diagram, representative images, kinks and unclear regions, why no
+subharmonic flat layer). Summary: `sessions/2026-11-30-L0014-2.json`.
 
 ## What this line is
 
 Ten loops in the paper's 3D layer (N 60000, box 100 D, depth 5.42) with
 the engine's friction set to zero, Gamma 1.7 up to 7.0 and back in steps of
 0.05, 25 cycles a step, one seed, at f* 0.27, 0.30, 0.33, 0.38, 0.44, 0.50,
-0.57, 0.65, 0.74, 0.84 (E0060, finished Nov 19, 150 CPU-hours; data in
-artifact A0057, now on Hatteras).
+0.57, 0.65, 0.74, 0.84 (E0060, finished Nov 19; data in artifact A0057, on
+Hatteras).
 
 ## Done
 
 - E0060: all ten loops, 2130 steps, no stall, clean energy audit.
-- E0169 (Nov 30): the fixed pattern shape classifier (tools/pattern_shape.py)
-  run on every step; evidence/E0169-results.json holds the label, band
-  variance, wavelength and amplitudes per step, plus onset by branch and the
-  box-scale variance ratio. Matches E0144's 190 labels exactly. Prediction
-  (b) falsified: no stripes at f* 0.50 and up below Gamma about 4.
-- Pinned figures, both drawn by `tools/l0014_pinned.py lines/L0014/pinned`
-  from evidence/E0169-results.json:
-  - `pinned/phase-diagram.svg`: Gamma against f*, every step marked by its
-    shape label (way down left of each column, way up right).
-  - `pinned/hysteresis-diagrams.svg`: amplitude A against Gamma, way up and
-    way down, one panel per frequency, shared scale. A_all (with box-sized
-    wavelengths) not drawn; the figure says how large it is (D0132).
+- E0169: strict shape label on every step (evidence/E0169-results.json).
+  Its 'stripes' at f* 0.74 above Gamma 4 are a kink (checker, Nov 30);
+  superseded for the diagram by E0186.
+- E0186 (Nov 30 evening): period label (f, f/2, f/4, unsteady) for the
+  pattern band (|k| 3..8) and the box band (|k| < 3), shape on the pattern
+  band, whole-layer centre-of-mass f/2 and f/4, structure label (squares,
+  stripes, hexagons, mixed, kink, long-wave, box-scale, weak, flat; D0155,
+  D0157). Evidence evidence/E0186-results.json; per-step snapshots (last 4
+  cycles, float16) in sequel-data/runs/E0186/period (A0614).
+- E0187: the same labels on the friction baseline fast pass (L0016's
+  E0073, A0068), matched with friction off. Friction makes patterns
+  stronger up to Gamma 4.4; no subharmonic flat layer with friction there.
+  evidence/E0187-results.json, data A0632.
+- Pinned (all in lines/L0014/pinned/):
+  - phase-diagram.svg: three panels (structure; period of pattern band;
+    period of box band). `python3 tools/l0014_pinned.py lines/L0014/pinned`
+    (also redraws hysteresis-diagrams.svg; note now says 2 to 3 times in
+    amplitude, 4 to 9 in variance).
+  - representative-images.png: eight examples by fixed rules,
+    `MPLCONFIGDIR=~/Projects/experiments/sequel-data/tmp/mpl uv run --no-project --with matplotlib --with numpy python tools/l0014_images.py ~/Projects/experiments/sequel-data/runs/E0186/period lines/L0014/pinned/representative-images.png`
+    (needs the A0614 snapshot folder locally).
+
+## Main findings (one seed, 25-cycle steps)
+
+- f/2 patterns below Gamma ~4.5; f/4 from Gamma 4.3-5.15 at f* 0.57-0.84;
+  unsteady at f* 0.27-0.44 above ~4.5.
+- Subharmonic flat layer at f* 0.50-0.84, Gamma ~3.8-5.15 (uniform at 0.65,
+  0.84; with a kink at 0.74). None at f* 0.27-0.44: patterns persist.
+- With friction (to Gamma 4.05-4.4 only): patterns 1.4-3.2x stronger at
+  f* 0.30-0.44; at f* 0.50-0.84 weak f/2 pattern from Gamma 2.75-3.1 where
+  friction off is flat.
 
 ## How to redo the labels
 
-`tools/l0014_shape_all.sh [OUTDIR]` fetches each loop folder of A0057
-(about 300 to 415 MB each; `program fetch` into the shared
-`tmp/fetch/`, which other lines also use and clear, so the script waits for
-the copy and moves it to `tmp/l0014-E0169/` first), runs the classifier in
-8 processes, deletes the copy. About 9 minutes for all ten. Then
-`python3 tools/l0014_shape_collect.py OUTDIR` and the figure script.
+`tools/l0014_period_all.sh OUTDIR [ARTIFACT PREFIX]` (defaults A0057 mu0;
+A0068 main for the baseline) fetches each loop, runs tools/l0014_period.py
+in 8 processes (hashes every input against the manifest), deletes the copy.
+About 1 minute a loop. Then `python3 tools/l0014_period_collect.py OUTDIR`
+(friction off) or `python3 tools/l0014_friction_compare.py OUTDIR`
+(baseline). tools/l0014_period.py was changed after E0186 only to mark steps
+with fewer than 8 cycles instead of failing; E0186's outputs are unaffected.
 
-To look at an SVG here: `uv run --no-project --with resvg-py` with
-`font_dirs` pointed at a DejaVu font folder (no Cairo on this machine).
+Record-keeping note: in this run, before anything reached main, I corrected
+in place the times on the E0186 and E0187 registrations, the D0154 to D0157
+decisions and this run's line records (written ahead of the clock), the
+format of D0154 and D0155, the E0187 cost, and the line state and note once
+the friction comparison was in. No registration's content changed after its
+results existed.
 
 ## Jobs in flight
 
@@ -46,7 +71,7 @@ None.
 
 ## Next
 
-Waiting for Chris: close the line, or keep it to redraw the figures with
-a better pattern measure (period f/2 against f/4, a less strict shape
-label). Hysteresis near onset continues in L0017; friction's part in L0022
-(proposed).
+Waiting for Chris: whether the three-panel diagram and the images are what
+was wanted, and whether to close the line. Physics that remains needs new
+runs elsewhere: a slow loop through the flat window at f* 0.65 and 0.84
+(L0017), and friction above Gamma 4.4 (contact-method lines, L0022 proposed).

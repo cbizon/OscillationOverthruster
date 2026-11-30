@@ -53,7 +53,10 @@ def two_state_text(states):
         c = d["counts"]
         f = d["fisher_two_sided"]["registered"]
         low = d["low_state_bulk_means"]
-        spread = max(abs(v["diff_in_grapenuts_sd"]) for v in low.values())
+        each = {q: [(e - v["grapenuts_mean"]) / v["grapenuts_sd"] for e in v["engine_values"]] for q, v in low.items()}
+        wq = max(each, key=lambda q: max(abs(x) for x in each[q]))
+        worst = max(each[wq], key=abs)
+        rel = max(abs(e - v["grapenuts_mean"]) / v["grapenuts_mean"] for v in low.values() for e in v["engine_values"])
         engine_fail = len(d.get("engine_runs_without_count", []))
         text += (f" From ten fresh starts of each code (seeds 4 to 13, {states}): grapenuts at stiffness 1e8 with 20 "
                  f"kicks reached the calm state in {c['grapenuts']['low']} and the baseline state in "
@@ -63,9 +66,27 @@ def two_state_text(states):
                  f"is calm in {f['grapenuts_low_high'][0]} of {sum(f['grapenuts_low_high'])} and the engine in "
                  f"{f['engine_low_high'][0]} of {sum(f['engine_low_high'])} (Fisher's exact test, two-sided, "
                  f"p = {f['p']:.2f}: no detectable difference, with few engine runs). In the calm state the two "
-                 f"codes agree: every bulk mean of the engine's calm runs is within {spread:.1f} standard "
-                 f"deviations of grapenuts' calm runs (seed-to-seed spread).")
+                 f"codes are close but not identical: taken one run at a time, each bulk mean of the engine's two "
+                 f"calm runs lies within {abs(worst):.1f} grapenuts seed-to-seed standard deviations of grapenuts' "
+                 f"calm runs (largest: {NAMES[wq]}, {worst:+.2f}), and both engine runs sit slightly low in "
+                 f"thickness, vertical kinetic energy and vertical temperature, by at most {100 * rel:.1f} percent "
+                 f"(evidence/E0175-calm-state-per-run.json).")
     return text
+
+
+def scatter_text(rows):
+    """Seed scatter of the bulk offsets at Gamma 3.5, f* 0.5, depth 5, all settings pooled."""
+    import statistics
+    sel = [r for r in rows if r.get("quantities") and r["cond"] == dict(gamma=3.5, f_star=0.5, depth=5.0)]
+    if len(sel) < 3:
+        return ""
+    v = [r["quantities"]["temp_vertical"]["sigmas"] for r in sel]
+    fails = sum(not r["bulk_passes"] for r in sel)
+    return (f"**Single runs scatter more than the rule's limit allows for.** At Gamma 3.5, f* 0.5, depth 5, the "
+            f"vertical-temperature offset of the {len(sel)} runs judged (all settings) has a spread of "
+            f"{statistics.stdev(v):.2f} block standard deviations between runs, with no order by kicks; {fails} of "
+            f"them fail on it. A test with fresh seeds of sequel's own engine beside grapenuts at 5, 20 and 80 kicks "
+            f"(E0184) measures how often a run fails there by chance.")
 
 
 def trend_tables(trend):
@@ -133,6 +154,7 @@ def main():
            "with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts "
            "then the baseline engine at the same condition on Hatteras.", "",
            two_state_text(args.states), "",
+           scatter_text(rows), "",
            "## Overview", "",
            "| setting | seeds | survived 120 cycles | bulk at the three conditions with a one-state baseline | two-state condition (baseline state / calm state) | CPU hours for one seed of the grid |",
            "|---|---|---|---|---|---|"]

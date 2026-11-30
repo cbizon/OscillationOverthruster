@@ -298,6 +298,28 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0020 (grapenuts), tuning: single-seed bulk failures look like scatter; depth 15 has two states too (ran Nov 30 17:10Z)
+
+Started by the service (32 jobs ended). Summary: `sessions/2026-11-30-L0020-3.json`.
+
+- 181 tuning runs over eight settings: every one completed 120 cycles with
+  no slowdown.
+- At Gamma 3.5, f\* 0.5, depth 5, stiffness 1e8 with 40 kicks fails one
+  seed (vertical temperature 5.05 block standard deviations, limit 3.62),
+  more than 5 kicks did (4.53). Across the 15 runs judged there that
+  offset spreads by 2.41 with no order by kicks, so the "edge between 10
+  and 5 kicks" is withdrawn. A test with fresh engine seeds beside
+  grapenuts at 5, 20 and 80 kicks (E0184) is on Hatteras.
+- Depth 15 (Gamma 3.5, f\* 0.3, no baseline) also has two states: 20-kick
+  seed 4 settled like the stiff settings, seeds 5 and 6 hot. 8 of 9 runs at
+  20 kicks or fewer are hot, none of 6 stiffer ones. The question to Chris
+  on it is withdrawn until the 80-kick seeds are in (E0183).
+- 60,000 spheres in 3D: 10-cycle pilots clean at 354 (Gamma 3) and 695
+  (Gamma 5) CPU-seconds per cycle; both continue to 120 cycles (E0178).
+- 57 back-off jobs submitted (10 kicks seeds 2, 3; stiffness 3e7 with 20
+  kicks seeds 2, 3; 3e7 with 10 kicks seed 1); 4 of the last stay
+  unsubmitted (submission slowed to 10 minutes a job).
+
 ### L0020 (grapenuts), tuning: the engine reaches the calm state too; 20 kicks differs where there is no baseline (ran Nov 30 16:04Z)
 
 Started by the service (72 jobs ended). Summary: `sessions/2026-11-30-L0020-2.json`.
@@ -407,6 +429,17 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   ran past the service's 30-minute call limit (blocker B0013).
 - Next: a timer restarts the line at about 18:09Z to collect or resubmit
   the nudge part alone, then judge E0167.
+### L0013 (phase diagrams), timer: is the nudge survey job on Hatteras? (ran Nov 30 17:13Z)
+
+- Current state: the checker's challenges are answered. The unmodified
+  engine's f\* 0.30 loop never goes flat, so it is reported as patterned
+  throughout, not as an onset; the pinned diagram is down to 235 KB; the
+  split decision is restated as D0151 (D0144 was a duplicate id). The nudge
+  part of the pattern survey (E0167) still has no job: alone, its submit
+  ran past the 30-minute limit (B0013). A smaller submit of the eight nudge
+  loops stored only on Hatteras was still running when the run ended.
+- Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
+  0.30 nudge loops, the merge, the redrawn diagram and the judgement.
 ### L0016 (baseline fast pass), Chris's instruction of Nov 29: the phase diagram (ran Nov 30 05:44Z)
 
 Started by Chris. Summary: `sessions/2026-11-30-L0016.json`.
@@ -435,10 +468,32 @@ Started by Chris (service start). Summary: `sessions/2026-11-30-L0014.json`.
   step for step with the earlier onset survey (E0144). Without friction, in
   25-cycle steps, no pattern forms below Gamma about 4 at f* 0.50 and
   above, so no high-frequency stripes; higher up there are squares at
-  f* 0.57 and stripes at 0.74. Most patterned steps are labelled 'mixed'.
+  f* 0.57, and what this label called stripes at 0.74 is a kink (corrected
+  in the next run, E0186). Most patterned steps are labelled 'mixed'.
 - Near onset the way down stays patterned 0.1 to 0.15 in Gamma below the
   way up at f* 0.30 to 0.38 and to the bottom of the loop at 0.27; one seed
   at the fast rate, so possibly ramp lag (L0017 tests it).
+
+### L0014 (fast pass, friction off), Chris's answer of Nov 30: f/2 and f/4 on the diagram, images, kinks, the missing subharmonic flat (ran Nov 30 17:42Z)
+
+Started by Chris (service start). Summary: `sessions/2026-11-30-L0014-2.json`.
+
+- Every stored step now has a period label (repeats every cycle, every two
+  (f/2), every four (f/4), or unsteady) for the pattern and for the
+  box-scale structure, plus a kink label (E0186). The pinned phase diagram
+  shows them in three panels, and a new pinned figure shows eight
+  representative height maps over four cycles.
+- Without friction, patterns repeat every two cycles below Gamma about 4.5,
+  and every four cycles from Gamma 4.3 to 5.15 at f* 0.57 to 0.84; at
+  f* 0.27 to 0.44 above Gamma 4.5 they are unsteady.
+- A subharmonic flat layer exists at f* 0.50 to 0.84 between Gamma about
+  3.8 and 5.15 (uniform at 0.65 and 0.84, split by a kink at 0.74; the
+  earlier 'stripes at 0.74' were that kink). At f* 0.27 to 0.44 patterns
+  persist through that range, so there is no flat stage.
+- Matched with the friction baseline where both run (to Gamma 4.05 to 4.4),
+  friction makes patterns stronger, not weaker (E0187), so missing
+  dissipation does not explain the missing flat stage there. One seed,
+  25-cycle steps.
 
 ### L0020 (grapenuts), Chris's instruction of Nov 29: tune stiffness and kick step until every check passes (ran Nov 30 03:11Z)
 
@@ -2358,6 +2413,15 @@ These are findings, not edits; the referee is his.
   on Hatteras without a cap (E0185). Next: follow them, continue any that
   reach the 7-day limit, draw the pattern-type diagram once L0013's survey
   has labelled the nudge steps.
+- **Fast pass, friction off (L0014, Nov 30 17:42Z run):** nothing
+  running; phase diagram redrawn with period and kink labels, images
+  pinned. Waiting for Chris: are the figures what was wanted, and close the
+  line? Remaining physics needs new runs in other lines (a slow loop through
+  the flat window, L0017; friction above Gamma 4.4).
+- **Nudge fast pass (L0015, Nov 26 09:01Z run):** nothing running. Waiting
+  for Chris: a bigger step cap from Gamma 4.6 to 5.0, or a short cost probe
+  from the saved 4.6 state (new experiment); what "per run" means; whether
+  amplitude without pattern type is enough on the phase diagram.
 - **Nudge (L0001):** waiting for Chris: close now, or after a frozen-test
   run on 16f3334 (needs the nudge branch on this machine, B0008).
 - **Grapenuts (L0020):** collect the rest of E0099 (deep 2D, 3D) and
