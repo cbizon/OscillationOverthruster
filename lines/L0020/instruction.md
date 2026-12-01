@@ -42,3 +42,13 @@ You asked:
 Answer:
 
 first the survival case, then the 60k
+
+## 2026-12-01 16:23:54, Chris, from the dashboard
+
+You asked:
+
+> The bulk check compares one run with the spread of the baseline's blocks. At Gamma 3.5, f* 0.5, depth 5, six fresh seeds of sequel's engine all pass; grapenuts at stiffness 1e10 fails 0 of 6 at 20 kicks and 1 of 6 at 80 and at 320 kicks (one of them by 0.03 over the limit), and its pooled means are within about 0.6 block standard deviations of the engine's. Should a setting fail if any one seed fails, or pass if its fail rate is no higher than the engine's?
+
+Answer:
+
+Don't get legalistic.   Just report what happens.  Don't fail things because of noise.
