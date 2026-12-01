@@ -1382,6 +1382,25 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
 
+### Unmodified continuation timed out in a stall, Dec 1 02:20Z (L0019)
+
+Session summary: `sessions/2026-11-30-L0019-3.json`. No instruction; started
+by the service because the unmodified engine's continuation from version 2's
+low-energy state (E0171) hit its 12-hour limit.
+
+- **The low-energy state lasts without the method** (descriptive, outside the
+  registered window): over the 99 cycles the unmodified engine completed
+  after cycle 120, horizontal kinetic energy stayed at 1.28 against the
+  baseline's 1.71, every ten-cycle bin between 1.24 and 1.33
+  (`evidence/E0171-unmodified-interim.json`).
+- **Then it stalled** in cycle 219: 11.9 CPU-hours advanced the drive phase
+  by 0.002 of a cycle; audit clean.
+- **Continued** from its cycle-210 checkpoint with a 7-day limit as BRIEF
+  says (D0172); if it times out again, the line judges from the completed
+  cycles and asks Chris.
+- The second-seed unmodified baseline (E0172) is healthy, at cycle 512 of
+  1020 (`evidence/E0172-progress.json`).
+
 ### Checker's challenges answered, Nov 30 15:08Z (L0019)
 
 Session summary: `sessions/2026-11-30-L0019-2.json`. No instruction; started

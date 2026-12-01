@@ -1,0 +1,74 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0019",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the unmodified engine's continuation from ride version 2's low-energy state hit its 12-hour limit, stuck in a stall in cycle 219 of 320. Over the 99 cycles it did complete, the layer stayed in that low-energy state (horizontal kinetic energy 1.28 against the baseline's 1.71), so the state lasts without the ride method; this is a descriptive reading outside the registered window of cycles 220 to 320, which a continuation (7-day limit) is now trying to reach.",
+ "experiments": [
+  {
+   "experiment_id": "E0171",
+   "question": "Is ride version 2's low-horizontal-energy state at Gamma 3.5, f* 0.3, depth 10 held by the method, or does the layer stay in it without the method?",
+   "what_was_done": "Collected the unmodified engine's run started from version 2's state at cycle 120 (it timed out after 12 hours), fetched its per-frame bulk quantities and averaged them in ten-cycle bins over the cycles it completed. Checked locally that the run resumes from its last checkpoint, then continued it on Hatteras from that checkpoint with a 7-day limit and no CPU cap.",
+   "result": "The run completed 99 cycles after the switch, then stalled in cycle 219: in 11.9 CPU-hours it advanced only two thousandths of a drive cycle, with no energy gain. Over the 99 completed cycles horizontal kinetic energy averaged 1.28, against 1.71 for the unmodified baseline (75 block standard deviations below), and every ten-cycle bin stayed between 1.24 and 1.33 with no drift back. The other six bulk quantities are also where the ride method's own continuation put them.",
+   "takeaway": "The low-energy state does not need the ride method to last for about a hundred cycles, so the method's part in the failed bulk checks looks like choosing that state during start-up, not holding it. This is not yet the registered test, which asks about cycles 220 to 320; the continuation must first replay the 12 hours up to the stall, because the engine does not save checkpoints during a stall.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0172",
+   "question": "Has the second-seed unmodified baseline job, which the checker saw stuck at cycle 134, made progress?",
+   "what_was_done": "Read its progress file from the mirror. No new computation.",
+   "result": "It is at cycle 512 of 1020 after 15.1 CPU-hours; the cycle-134 stall ended after 3.9 CPU-hours and the longest stall so far took 5.4 CPU-hours. Audit clean. Its limit is 4 days.",
+   "takeaway": "It should finish within its limit; ride seed 2 will then be judged against its own seed's baseline.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "When the continuation lands (or times out again), record the outcome of the low-energy-state test and put to Chris whether the bulk check may start from a settled state of the unmodified engine instead of the initial condition.",
+   "rationale": "If the low-energy state is a long-lived state of the layer that start-up captures merely select, a 20-cycle settle from the initial condition judges the start-up, not the method's effect on settled physics."
+  },
+  {
+   "direction": "Make the referee's run tool able to checkpoint inside a long stall (a change for Chris, since referee/ is Chris's).",
+   "rationale": "A timed-out run inside a stall must replay the whole stall on every continuation, so a stall longer than the job limit can never be passed; here that costs 12 hours per attempt."
+  },
+  {
+   "direction": "Test a capture that keeps tangential velocity (the planned sliding version) at seeds 2 and 3.",
+   "rationale": "Fully inelastic sphere capture removes horizontal energy during start-up, the likely way the method selects the low-energy state."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 740.2,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T02:20:00Z",
+  "actual_start": "2026-12-01T02:20:10Z",
+  "ended": "2026-12-01T02:33:17Z",
+  "interruptions": [],
+  "cpu_hours": 0.003,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0171",
+    "reason": "Hatteras 166950, continuation of the unmodified run from its cycle-210 checkpoint, 7-day limit; its end restarts the line."
+   },
+   {
+    "experiment_id": "E0172",
+    "reason": "Hatteras 166635, second-seed unmodified baseline, at cycle 512 of 1020; its end restarts the line."
+   }
+  ],
+  "limits_hit": "The registered window of the low-energy-state test was not reached because the unmodified engine stalled inside its 12-hour job limit, and the run tool keeps no checkpoint inside a stall, so the continuation must replay it. Sleep and wake not checkable (no pmset on this Linux machine); cores_available is 40 cores (nproc) less the load average of 3.9 from /proc/loadavg. scheduled_start is the minute the run began (the service passed no time); ended is the time written just before the final commit, the run's last action. cpu_hours: a 10-second local resume pilot only; the collected Hatteras job used 12.0 CPU-hours, almost all before this run. One slip: decision D0172 was first appended with a field the schema forbids and was corrected in place seconds later, before any commit. No interruptions: one transient only, the first two 'program fetch' calls printed paths whose files were missing a moment later (the scratch folder was briefly absent, possibly another line emptying it); the third call worked, under a minute lost."
+ }
+}
