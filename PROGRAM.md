@@ -783,6 +783,16 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): nothing new to collect; label count corrected (ran Dec 1 07:37Z)
+
+Started by the service for six pattern-labelling jobs (E0198) that the
+06:35Z run had already collected and drawn. Label count corrected as the
+checker asked: of 589 nudge steps, 251 unpatterned, 20 unreadable, 318
+patterned; among those, mixed 207, stripes 76, squares 35. The ten uncapped
+loops (E0185) are still on the same steps as at 06:40Z
+(`evidence/E0185/progress-20261201b.json`). Summary:
+`sessions/2026-12-01-L0015-2.json`.
+
 ### L0015 (nudge fast pass): pattern-type diagram drawn; loops running cleanly (ran Dec 1 06:35Z)
 
 L0013's nudge survey (E0167) still had no job (B0013), so this line ran the

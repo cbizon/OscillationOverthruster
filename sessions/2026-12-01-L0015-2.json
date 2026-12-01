@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started by the service because six of the nine pattern-labelling jobs for the nudge loops ended; the previous run of this line (06:35Z) had already collected all nine and drawn the pinned phase diagram from them, so there was nothing new to collect. This run only corrected the label count the checker flagged: among the 318 patterned steps 'mixed' is the commonest shape (207); of all 589 steps, 251 are unpatterned and 20 could not be read. The ten uncapped nudge loops are still running and none has finished a new step since 06:40Z.",
+ "experiments": [
+  {
+   "experiment_id": "E0198",
+   "question": "Did the jobs that started this run leave anything to collect?",
+   "what_was_done": "Checked that the six jobs' records and artifacts were already on the line branch and in the label tally used for the pinned diagram, and recounted the labels from that tally.",
+   "result": "All nine labelling jobs were already recorded and used. Recount: 589 steps, 251 unpatterned, 20 unreadable, 318 patterned, of which 207 mixed, 76 stripes and 35 squares; the earlier '206 of 589' was off by one and used the wrong base.",
+   "takeaway": "Nothing to collect. The line's state now gives the count the checker asked for; the diagram is unchanged."
+  },
+  {
+   "experiment_id": "E0185",
+   "question": "Have the ten uncapped nudge loops moved since the last check?",
+   "what_was_done": "Ran the job status command and listed the latest step folder of each loop in the mirror.",
+   "result": "All ten still running; latest steps are the same as at 06:40Z (Gamma 4.55 or 4.6 for f* 0.33 to 0.84, 4.5 for f* 0.30, 2.1 on the first way down for f* 0.27).",
+   "takeaway": "No new steps to label yet; the loops will take days per step above Gamma 4.6."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "When the loops reach the cluster's 7-day limit (about Dec 7), continue each from its checkpoint and label the steps they added with the same survey, then redraw the diagram.",
+   "rationale": "Completes the upper half of the diagram Chris asked for, at the cost of seconds of survey per loop."
+  },
+  {
+   "direction": "Compare collisions per pair of cycles near Gamma 4.5 to 4.6 with the plain engine's loops (L0018) at the same frequencies.",
+   "rationale": "It would tell whether the month-long steps at f* 0.44 and 0.50 are physics or the nudge method."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 687.847,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0008",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T07:37:15Z",
+  "actual_start": "2026-12-01T07:37:15Z",
+  "ended": "2026-12-01T07:41:57Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0185",
+    "reason": "Ten nudge loops on Hatteras without a CPU cap; by design they run days to weeks."
+   }
+  ],
+  "limits_hit": "none. Linux host: no pmset or uptime; cores_available from /proc/loadavg (load 3.7 on 40 cores); sleep could not be checked. No jobs started; local CPU was seconds of reading. Weekly CPU 687.8 of 10,000 CPU-hours (7%). scheduled_start is the time this run noted at its start; the runner's own start time was not given."
+ }
+}
