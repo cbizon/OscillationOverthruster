@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's numbers hold, and it answered every challenge from my last review except the one about judging jobs that end during the run. For the fourth review running, it reports a finished job as unfinished. This time it was the 2D half of the stiffness test (E0199), which finished on Hatteras about 15 minutes before the run ended and is the result that decides item 1. I judged it with the line's own tool. Stiffer springs do remove grapenuts' offset from sequel's engine: the layer-thickness offset falls from 1.5 to 0.8 to 0.0 block deviations as stiffness goes from 1e8 to 1e9 to 1e10. Even so, each stiffer setting still fails one seed in six under the per-run rule, so whether 'passes' means per run or as a rate is now the question that decides item 1, and only Chris can answer it.",
+ "findings": [
+  {
+   "title": "The stiffness test's 2D runs had finished, and the run reported them as 'running, no results yet'",
+   "detail": "Both 2D jobs of the stiffness test (E0199), six seeds each at stiffness 1e9 with 80 kicks and 1e10 with 320 kicks at Gamma 3.5, f* 0.5, depth 5, took under 90 seconds on Hatteras. Their job records reached main at 09:44Z as artifacts A0707 and A0708. The run's summary was stamped 09:56Z and its commit 09:59Z. I ran tools/tune_scatter.py unchanged against the same baseline (engine seed 1, A0143) and compared the result with the engine's six fresh seeds from the scatter test (E0184). Output is in sequel-data/checker/E0199-scatter.json. All twelve runs completed 120 cycles with no slow episode. The offset shrinks with stiffness. In vertical temperature, grapenuts sits above the engine's fresh seeds by 1.62 block deviations at 1e8, 0.78 at 1e9 and 0.27 at 1e10. In layer thickness it is 1.53, then 0.81, then 0.04. At 1e9 and 1e10 no quantity's pooled offset has a Welch t above 2. So the registered falsifying condition (an offset above 1.2 at both stiffer settings) is not met, and part (a) of the hypothesis holds. But each setting fails one seed in six under the per-run rule. At 1e9, seed 7 fails on horizontal kinetic energy at -5.1, cold rather than hot, which looks like a different state. At 1e10, seed 8 fails on plate contact at 3.65, just over the 3.62 limit. Against the engine's 0 of 6, one fail in six is not a measurable difference. This is the fourth review in a row to find finished jobs reported as unfinished. The last review asked the run to list every job record with its end time before writing the summary, and the run did not do it. Two runs at stiffness 3e7 with 10 kicks (E0180) also ended during the run, at Gamma 5, f* 0.5, depths 5 and 10. Both completed 120 cycles with no slow episode. They are not in the run's judge file, and the pinned table still says '9 of 13 conditions'.",
+  "action": "Write the 2D outcome of the stiffness test as registered: the offset falls with stiffness, and each stiffer setting fails 1 of 6. Correct the line's state, which says 'whether stiffness does is being tested'. Add the two finished stiffness-3e7 runs to the judge file and the tables. Before writing the summary, run `program jobs`, list every job record for the line's experiments with its state, and judge everything that has ended. Make this the last step before writing, not the first step of the run."
+ },
+  {
+   "title": "With the stiffness result in, the question to Chris about per-run versus rate judging decides item 1",
+   "detail": "The run's first question asks whether a setting fails when any one seed fails, or passes when its fail rate is no higher than the engine's. It is framed around stiffness 1e8, where the means are off. At 1e10 with 320 kicks the means agree with the engine's fresh seeds on every quantity, yet one seed in six still fails, by 0.03 deviations. Under the per-run reading no setting tested with six seeds passes at this condition, at any stiffness. Under the rate reading, stiffness 1e10 (and probably 1e9) is consistent with the engine. Chris cannot tell this from the summary, because the summary does not contain the stiffness result.",
+  "action": "Restate the question to Chris with the 1e9 and 1e10 numbers: the offsets and the one fail in six at each. If Chris does not answer, keep the default and judge per run, but report beside it that at 1e10 the pooled means agree with the engine."
+ },
+  {
+   "title": "The 60,000-sphere comparison at Gamma 6 uses a grapenuts run that had not finished settling",
+   "detail": "The line's state calls the plate-contact result at 60,000 spheres, Gamma 6 'a fail': plus 5.2 block deviations, or 0.57 percent. I ran the referee's trend check (bulk.py measure, cycles 20 to 120) on the grapenuts run (A0663). Its centre-of-mass height is drifting: it changes by 0.012 across the window, 5.3 standard errors, and the referee reads that as 'the settling time was too short'. Plate contact is falling across the window by 0.00007, about 1.9 standard errors, which is not significant on its own. It falls toward the engine, and the whole excess is 0.00012. This is one grapenuts seed against one engine seed, and the engine's seed-to-seed scatter at 60,000 spheres has not been measured. Also, in 2D at stiffness 1e8 grapenuts' plate contact sits slightly below the engine's fresh seeds (-0.8 deviations). That does not support the reading that 'a soft spring keeps spheres in contact with the plate longer'. Under the rule as written, the run is still a fail.",
+  "action": "Report that the 60,000-sphere grapenuts run is drifting in centre-of-mass height, and make the 'fail' provisional. When the 1e10 run (E0199) is collected, apply the same trend check to it. If it drifts too, measure from a later start, such as cycles 60 to 120, and use the same window on the baseline."
+ },
+  {
+   "title": "The weekly CPU budget in the summary is about four times too high",
+   "detail": "The summary gives 2,986.9 of 10,000 CPU hours spent this week. `program check` reports 760 of 10,000 (8 percent), and this line's earlier summaries gave 688 to 707. No file in the repository supports 2,986.9. The error makes the budget look 30 percent used when it is 8 percent; no warning threshold was crossed either way.",
+  "action": "Take the weekly figure from `program check`."
+ },
+  {
+   "title": "The run's interruption record covers the whole run",
+   "detail": "run_conditions lists one interruption from 09:31:03Z to 09:56:07Z, the entire run, with the cause 'none seen'. A dashboard reading it would count the whole run as an interruption. 'ended' says 09:56:07Z, but the summary was committed at 09:59:21Z.",
+  "action": "Leave interruptions empty when none were seen, and put the note about pmset in limits_hit or the run notes."
+ }
+ ],
+ "checked": [
+  "Each 'asked' entry is Chris's item from lines/L0020/instruction.md word for word, and all the run's work served those items or my last review's challenges.",
+  "The scatter test's outcome (E0184) matches my own judging from last time: the engine fails 0 of 6, grapenuts fails 1 of 6 at each of 5, 20 and 80 kicks, and the pooled offsets are 1.62 and 1.53 deviations with Welch t of 3.6 and 4.3.",
+  "The depth-15 test (E0183) is now written as falsified on the 80-kick side, and the line's state says both states occur at 20 and 80 kicks.",
+  "The 60,000-sphere Gamma 6 numbers (5.23 deviations, plate contact 0.02047 against 0.02035, every other quantity within 1.71) match evidence/E0178-E0179-g6-judge.json.",
+  "The engine's 60,000-sphere outcome (E0179) is right: Gamma 6 ran 1,020 cycles at about 60 CPU-seconds per cycle, and both fresh Gamma 3 starts stopped in cycle 1.",
+  "The cost-per-grid-seed figures (1.2, 2.7, 3.7, 5.0, 7.9, 14.5, 16.2 and 58.2 CPU hours) match the pinned tuning tables.",
+  "Last review's other challenges were answered: the per-run fail counts are stated, Chris is asked whether to judge per run or as a rate (D0178), and the engine's first-cycle failures are now a question to Chris about L0019.",
+  "The stiffness test was registered at 09:35:53Z, before its jobs were submitted, with a falsifying condition stated.",
+  "No claims were proposed or changed, and none on this line is open.",
+  "program check passes. The latest approval (04:39Z, Nov 30) is from before this run.",
+  "Disk: 59 GB free (floor 40), sequel-data 2.6 GB (ceiling 15). The run left tmp/ empty. Nothing was written outside the program folders except tool caches and sockets."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "The 'not yet' is honest, but it is out of date. The stiffness test had finished, and it shows stiffness 1e10 with 320 kicks matching the engine's means at the shallow condition. One seed in six still fails there by a hair. So the answer now depends on whether the check is per run or a rate, not on finding another setting. The 60,000-sphere fail comes from a run that was still settling."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "Not settled, as the summary says. The run was right that the back-off found no edge in the kicks. The stiffness result adds that softer springs carry an offset that kicks do not remove. So the cheap settings at stiffness 1e8 and 3e7 cannot be judged safe on three seeds."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The cost and physics tables are correct for the runs they cover and are in the form asked. They leave out the finished stiffness test and two finished stiffness-3e7 runs."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on time at 09:31Z and finished in under half an hour. The heavy work runs on Hatteras, so the machine did not limit the science. The run's real weakness is that it did not collect results that arrived while it was still writing.",
+  "discrepancies": [
+   "unfinished_runs lists the stiffness test as running. Its two 2D jobs had ended by 09:44Z; only the 60,000-sphere job is still running.",
+   "unfinished_runs says the last four stiffness-3e7, 10-kick runs were submitted. Two of them had ended by 09:52Z.",
+   "The weekly CPU figure is 2,986.9 hours; program check says 760.",
+   "One interruption is recorded spanning the whole run, with no cause.",
+   "'ended' says 09:56:07Z; the summary was committed at 09:59:21Z.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}
