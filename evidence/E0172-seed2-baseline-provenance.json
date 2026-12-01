@@ -1,0 +1,39 @@
+{
+ "experiment_id": "E0172",
+ "line_id": "L0019",
+ "at": "2026-12-01T15:40:48Z",
+ "what": "Provenance correction for evidence/E0172-seed2-baseline.json, answering the checker's review of the Dec 1 11:04Z run. Nothing in that file's numbers changes.",
+ "timestamp_correction": {
+  "file": "evidence/E0172-seed2-baseline.json",
+  "written_at_field": "2026-12-01T11:25:00Z",
+  "fact": "That 'at' value was typed by hand, not read from the clock; the file was committed at 11:14:10Z (commit 062b906), so the real time of writing is at or before 11:14Z. The file is left as committed; this record supersedes its 'at'."
+ },
+ "seed2_baseline_8blocks_rebuilt": {
+  "artifact": "A0775",
+  "path": "runs/E0172/seed2_baseline_8blocks.json",
+  "command": "uv run python referee/bulk.py baseline <A0716:out/run/quantities.npz> --from-cycle 20 --cycles 100 --blocks 8 --period 2 --out <path>",
+  "input": {
+   "artifact": "A0716",
+   "path": "out/run/quantities.npz",
+   "sha256": "6f0f5fce72e514968681f5715548d745061f9d3ecdadd734c92e0a28d70992ba"
+  },
+  "bytes": 2265,
+  "sha256": "0750b48b8372a300155f9f26cf6e1af804d6fee08e4c3a5c24273f0586c3664e",
+  "matches_quoted_sha256": true,
+  "every_block_mean_sd_and_threshold_identical": true,
+  "note": "The scratch paths quoted in the earlier file (tmp/L0019/seed2-baseline-8blocks.json, tmp/fetch/A0716/...) no longer exist; this recorded artifact replaces the first, and the input is A0716."
+ },
+ "reading_corrected": {
+  "ke_horizontal": {
+   "ride_v22_seed2": 1.736,
+   "unmodified_seed2": 1.708,
+   "unmodified_seed3": 1.712,
+   "ride_above_seed2_pct": 1.7,
+   "ride_above_seed3_pct": 1.4,
+   "unmodified_seeds_apart_pct": 0.2,
+   "block_sd_ratio_seed2_over_seed3": 1.74
+  },
+  "statement": "Ride v2.2 seed 2 sits about 1.5% high in horizontal kinetic energy and temperature against BOTH unmodified seeds, which agree with each other to 0.2%. It passes against seed 2's 8-block baseline (+2.82 sd) and fails against seed 3's 10-block baseline (+4.21 sd) only because seed 2's block scatter is 1.74 times seed 3's, a ratio the checker estimates arises by chance about 6% of the time. Whether ride seed 2 fails therefore depends on which run's block scatter is believed. The earlier wording ('the failure looks like seed-to-seed scatter') is withdrawn: not shown.",
+  "source": "numbers from evidence/E0172-seed2-baseline.json and reviews/2026-12-01-L0019.json"
+ }
+}

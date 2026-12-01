@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0019",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by a fallback timer set for two jobs that earlier runs had already collected, so there was nothing new to collect: the unmodified-engine continuation is still stuck in cycle 219 and has its own check-in on Dec 3. The run answered the checker's two challenges. Ride version 2.2 seed 2 sits about 1.5% high in horizontal kinetic energy against both unmodified seeds, and whether that is a failure depends on whose block scatter is believed, so the earlier reading ('looks like scatter') is withdrawn. The 8-block seed-2 baseline was rebuilt identically and recorded.",
+ "experiments": [
+  {
+   "experiment_id": "E0171",
+   "question": "Does the low-horizontal-energy state that ride version 2 settles into persist when the unmodified engine continues from it?",
+   "what_was_done": "Checked the running continuation on the cluster; nothing was started.",
+   "result": "At 15:35Z it had still not passed cycle 219: it is replaying the same slow stretch (phase 0.9617 to 0.9633 so far, short of the 0.9635 the first job reached), with a clean energy audit.",
+   "takeaway": "No new information; the plan for Dec 3 stands (if still in cycle 219, cancel and record the result as inconclusive from the 99 cycles already in hand)."
+  },
+  {
+   "experiment_id": "E0172",
+   "question": "Checker's challenge: is ride seed 2's earlier failure really explained by scatter between seeds, and can the 8-block seed-2 baseline be reproduced from recorded data?",
+   "what_was_done": "Rebuilt the 8-block baseline from the recorded seed-2 trajectory with the program's own bulk tool, recorded it as a data artifact, and wrote a correction file.",
+   "result": "The rebuilt baseline is byte-for-byte the one the evidence quoted (same checksum; every block mean, spread and the 3.97 threshold identical). On the reading: ride seed 2's horizontal kinetic energy is 1.736 against 1.708 and 1.712 for the two unmodified seeds, which agree with each other to 0.2%. Ride seed 2 is 1.7% and 1.4% above them. It passes against seed 2 only because seed 2's blocks scatter 1.74 times as widely as seed 3's.",
+   "takeaway": "Ride seed 2 runs about 1.5% hot against both unmodified seeds. Whether that counts as a failure depends on which run's block scatter is believed, and the two runs' scatters differ by more than is usual (the checker puts it at about 6% by chance). Saying the failure 'looks like scatter' was not supported and is withdrawn. Also corrected: the earlier evidence file's time stamp (11:25Z) was typed, not measured; the file was committed at 11:14Z."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "At Gamma 3.5, f* 0.3, depth 10, may the bulk check for the ride method start from a settled state of the unmodified engine (run it for a while without the method, then switch the method on and compare), instead of starting the method from the initial layer?",
+   "why_it_matters": "Unchanged from the last summary: the unmodified engine stayed in ride version 2's low-energy state for all 99 cycles it ran, so the layer has two lasting states here, and the ride method acts almost only during start-up.",
+   "default_if_unanswered": "Keep the comparison as it is and report the two-state condition separately."
+  },
+  {
+   "question": "Ride seed 2 sits about 1.5% high in horizontal kinetic energy against both unmodified seeds; it fails against seed 3's block scatter and passes against seed 2's, which is 1.7 times wider. Should a third unmodified run (about 24 CPU-hours on the cluster, may end on an overlap) be made, so that its block scatter decides which of the two is typical?",
+   "why_it_matters": "This is now the only thing that decides whether ride version 2.2 at seed 2 runs hot here. The two unmodified seeds agree on the mean but not on the scatter, and the verdict turns on the scatter.",
+   "default_if_unanswered": "No third run; ride seed 2 is reported as 'about 1.5% high, verdict depends on the baseline's scatter', and the line moves on to the Gamma 5 freezes when E0171 is closed."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Close E0171 on Dec 3 as planned and turn to the remaining Gamma 5 freeze (capture only when a sphere is really on top).",
+   "rationale": "The two-state question is answered as far as the cluster allows; the freezes are what keeps the method from the 3D conditions Chris asked about."
+  },
+  {
+   "direction": "If Chris wants seed 2 decided, one third unmodified seed at Gamma 3.5 f* 0.3 depth 10 with the 10-block baseline.",
+   "rationale": "A third block scatter is the only thing that settles whether ride seed 2 fails; nothing local can."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 768.705,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T15:39:00Z",
+  "actual_start": "2026-12-01T15:39:24Z",
+  "ended": "2026-12-01T15:42:57Z",
+  "interruptions": [],
+  "cpu_hours": 0.001,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0171",
+    "reason": "Hatteras 166950, unmodified continuation, still replaying the cycle-219 stall at 15:35Z; check-in and probable cancel on Dec 3 02:29Z (D0181), wake timer set in an earlier run."
+   }
+  ],
+  "limits_hit": "none. scheduled_start is the minute the run began (the service passed no time); cores_available is 40 (nproc) less the load average of about 2 (/proc/loadavg); sleep and wake not checkable (no pmset on this Linux machine); cpu_hours is local analysis only (seconds). Only this run's own fetched file was removed from sequel-data/tmp, since other lines share it (B0014)."
+ }
+}
