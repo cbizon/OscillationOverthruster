@@ -631,6 +631,25 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), last quench run collected, Gamma 1.8 run continued (ran Dec 1 05:08Z)
+
+Started by the service (quench job 166480 ended, and this line's timer).
+Summary: `sessions/2026-12-01-L0017.json`.
+
+- Quench-from-pattern test at f* 0.27 (E0162), all five runs finished: the
+  square pattern dropped from Gamma 2.2 to 1.95 stays a disordered, moving
+  square pattern (amplitude over the last 100 cycles 1.11 D, between 1.03
+  and 1.27 from one 25-cycle block to the next), weaker than the clean,
+  unchanging lattices at 1.85 and 1.9. Evidence `evidence/E0162-interim.json`,
+  snapshots `evidence/E0162-snapshots.png`.
+- Checker's challenge answered: the 1.8 run, still fading when it stopped,
+  is continued 400 more cycles from its last checkpoint (E0196, Hatteras job
+  166967, about 8 CPU-hours); the line state now calls 1.8 unresolved and
+  says correctly that 1.7, 1.8 and 1.85 were below the patterned threshold
+  on the fast pass's way up.
+- Not judged: the settled way up of the f* 0.27 loop (E0147, now on Gamma
+  1.9) is readable only when that job ends, about Dec 4.
+
 ### L0017 (slow loops), two more quench runs collected (ran Nov 30 10:16Z)
 
 Started by the service (quench jobs 166476 and 166477 ended). Summary:
@@ -2615,8 +2634,9 @@ These are findings, not edits; the referee is his.
   (jobs 164655-164662), f\* 0.33 to 0.84, 48 CPU-hour per step guard.
   The inelastic ball model (E0088) predicts cost peaks near Gamma 4.6
   and drops by 5.0.
-- **Slow loops (L0017):** collect the quench test at f\* 0.27 (E0162, about
-  a day) and compare it with the way up of the f\* 0.27 loop; continue the
+- **Slow loops (L0017):** collect the continued Gamma 1.8 quench run (E0196,
+  about 8 hours), then judge the quench test (E0162) against the way up of
+  the f\* 0.27 loop when that job ends (about Dec 4); continue the
   f\* 0.33 and 0.27 loops (E0146, E0147) from their output when they stop at
   their old cap; the f\* 0.30 loop (E0163) runs about a week. Proposed lines
   L0021 (Moon check) and L0022 (friction and hysteresis) wait for Chris.

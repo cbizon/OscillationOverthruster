@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job, timer",
+ "answers": [],
+ "headline": "Started because the last of the five quench runs at f* 0.27 ended (drop from Gamma 2.2 to 1.95), which was also what this line's timer was set for. A square pattern dropped to 1.95 survives as a disordered, moving square pattern, weaker than the clean lattices that survive at 1.85 and 1.9; at 1.7 it dies and at 1.8 the outcome is unresolved, so that run is being continued for 400 more cycles. Whether any of this is hysteresis still depends on the settled way up of the f* 0.27 loop, readable about Dec 4.",
+ "experiments": [
+  {
+   "experiment_id": "E0162",
+   "question": "Without friction at f* 0.27, does a square pattern made at Gamma 2.2 survive a drop straight to a Gamma in the onset window, where the slow way up may be flat?",
+   "what_was_done": "Collected the fifth run (drop to Gamma 1.95, seed 15) and re-analysed all five runs together: pattern amplitude over the last 100 cycles, its values in 25-cycle blocks, pattern shape, and a grid of height snapshots at the same drive phase from the first to the last cycle after each drop.",
+   "result": "The 1.95 run settled its square pattern at Gamma 2.2 in 350 cycles (amplitude 1.66 sphere diameters) and after the drop took 400 cycles to meet the settling rule. It ends as a square pattern with defects that keep moving: amplitude 1.11 over the last 100 cycles, between 1.03 and 1.27 from one 25-cycle block to the next, band variance 4.4 square diameters. That is weaker than at 1.85 and 1.9 (1.52 and 1.63), where the lattice locked into a clean, unchanging state. On the fast pass going up, 1.95 was already clearly patterned. No slow episodes; worst energy residual 4.6 parts in ten trillion.",
+   "takeaway": "The full set: the dropped pattern dies at 1.7, is unresolved at 1.8, and survives at 1.85, 1.9 and 1.95. Since 1.95 was patterned even on the fast way up, the Gammas that can show hysteresis are 1.8 and 1.85 (and 1.9 if the settled way up is flat there). No claim is made; the test is judged when the f* 0.27 loop's way up can be read."
+  },
+  {
+   "experiment_id": "E0196",
+   "question": "Is the patchy square pattern at Gamma 1.8 after the drop an end state, or a pattern on its way to flat? (Checker's challenge.)",
+   "what_was_done": "Submitted a Hatteras job that continues the 1.8 run from its last checkpoint for exactly 400 more cycles, recording block amplitudes as it goes. Registered with the criteria for flat, held, or still unresolved.",
+   "result": "Running (job 166967, started about 05:12Z, about 8 CPU-hours expected). The continuation step had started when this run ended.",
+   "takeaway": "Nothing yet; its end restarts the line."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "When the f* 0.27 loop's job ends (about Dec 4), judge the quench test at 1.8, 1.85 and 1.9 against its settled way up before continuing the loop.",
+   "rationale": "That is the registered test; these are the Gammas where the dropped pattern survives (or may) while the fast pass going up was flat or barely patterned."
+  },
+  {
+   "direction": "If the settled way up is flat at 1.8 and 1.85, repeat the drops to those two Gammas with two more seeds each.",
+   "rationale": "One seed per Gamma so far; a physical result needs at least three initial conditions."
+  },
+  {
+   "direction": "Look at why the surviving pattern at 1.85 and 1.9 locks into an exactly repeating lattice while at 1.95 it keeps moving, with a larger box.",
+   "rationale": "The box holds only three wavelengths each way, so the box may be what lets the lattice lock; a pattern that persists only because it fits the box would be a box artifact, not hysteresis."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 718.09,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T05:08:00Z",
+  "actual_start": "2026-12-01T05:08:20Z",
+  "ended": "2026-12-01T05:15:44Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 31,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0196",
+    "reason": "Running on Hatteras (job 166967): continues the Gamma 1.8 quench run 400 cycles, about 8 hours. Its end restarts the line."
+   },
+   {
+    "experiment_id": "E0147",
+    "reason": "Running on Hatteras (job 166325): finished Gamma 1.6 to 1.85, 150 cycles into 1.9. Ends at its 95 CPU-hour total cap about Dec 4 and is then continued."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "Running on Hatteras (job 166324): finished up to Gamma 1.8, on 1.85."
+   },
+   {
+    "experiment_id": "E0145",
+    "reason": "Running on Hatteras (job 166323): finished up to Gamma 2.1, on 2.15."
+   },
+   {
+    "experiment_id": "E0163",
+    "reason": "Running on Hatteras (job 166481): finished up to Gamma 1.9, 50 cycles into 1.95."
+   }
+  ],
+  "limits_hit": "none. No local simulations; weekly CPU budget at 7%. The fetched quench outputs were removed from the shared scratch folder during the run, apparently by another line's end-of-run cleanup (the problem recorded as blocker B0014), after the analysis was done, so nothing was lost. The job that started this run ended Nov 30 at 12:33Z, about 16.5 hours before the service started the line; no gaps during the run itself (pmset is not available here, this machine runs Linux)."
+ }
+}
