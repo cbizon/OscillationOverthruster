@@ -1,0 +1,114 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0009",
+ "instruction": "lines/L0009/instruction.md",
+ "answers": [
+  {
+   "asked": "1. **Check every handler for the same hand-off.** That means stack hits sphere, stack hits plate, stack hits wall, and any other place where the code breaks a stack, frees spheres, or returns them to the ordinary engine. For each one, report:\n   - whether a collision or touch it has found can be left undone;\n   - what can get ahead of it at the same instant;\n   - whether that has happened in any run so far.",
+   "status": "answered",
+   "answer": "Two handlers could leave a found collision undone, and both did the same hand-off: (1) stack hits wall, when the sphere moves into the wall at or above the rest speed, and (2) stack hits plate, when the sphere that reached the plate is not landed (it is faster than the rest speed, or the plate is not pushing). In both, the code broke the stack and left the hit to the ordinary engine. What can get ahead of it is any event booked for the same instant. In practice that is the slow touch between that sphere and a former stack-mate at zero gap, which the engine returns as a stack event before the wall or plate hit is processed. Has it happened: yes, at the wall in seed 1. With the old code and the stack-start wall contact switched off, 32 wall hits were left to the engine, and 17 were confirmed overtaken by the 92-94 stack build at the same instant, with sphere 92 still moving into the wall at 0.01085. That is the wall cycle. For the plate, I cannot confirm a case from past runs: the logs do not separate plate breaks from wall breaks and fast breaks between two spheres of the stack. In the seed 1 run from time zero on the cluster, 24 of 34 such breaks were followed at the same instant by a handler call on the same sphere, so 24 is an upper bound. Every other handler carries out what it found at once: stack hits sphere (fast: break, then the ordinary collision at once; slow: join with the zero-bounce touch), two stacks touching, two spheres of one stack touching, a rider touch that builds a stack or falls back to an ordinary collision, side-by-side riders, and the splits at an opening contact, which find no collision. One more place changes a sphere when it returns to the engine: the hand-back snap (setting a sphere that had a plate contact exactly onto the plate). It leaves no collision undone, but it is what stops all three layers now (see item 3).",
+   "departures": "The hand-off audit counters only exist from this run, so the 'happened so far' count for past runs is from their call logs, where wall, plate and other fast breaks cannot be told apart."
+  },
+  {
+   "asked": "2. **Fix each case you find, as a bug.** The handler carries out the collision itself, at the instant it was found, with the right restitution. Only after that does anything else get handled. Show that each fix acted: where the first call differs from the current code, and how often the new path ran.",
+   "status": "answered",
+   "answer": "Fixed both. The wall and plate handlers now carry out the hit at the instant found, with the engine's own wall or plate collision (restitution e(v) of the approach speed, the same friction rule). Only after that is anything else handled (D0173). It acted: with the stack-start wall contact off, seed 1 first differs from the old code at handler call 32, at t = 5.904301844772. The old code rebuilt 92-94 with 92 still moving into the wall. The fixed code bounces 92 off the wall (leaving at 0.01074), and the next call is a different stack build at 5.905062. The new path ran once at a wall and once at the plate in that run, and twice at the plate in the run with everything on. In seed 2 and f* 0.4 it never ran from their saved states, so those runs are identical to before, call for call; they test nothing about this fix. Tracing the next stop found a second plain bug, also fixed. Inside a stack's motion, when two of its spheres with no contact between them touched in the same sampling interval as a plate or wall crossing, the plate or wall crossing always won, even when it came later. At seed 1 that let 93 and 94 go 3.1e-7 into each other. Now both crossings are found exactly and the earlier wins. It ran 3 times at seed 1, and the touch between spheres won all 3. Method tests: 134 pass, 1 fails. The failing test is the old pinned-trajectory test, unchanged and failing for the same reason as before (it pins the first stack event of an older build).",
+   "departures": "The second fix (crossings in the same sampling interval) was not asked for by name. It is a bug in the event search found while tracing a stop, which the instruction says to fix in the same run."
+  },
+  {
+   "asked": "3. **Test the fix on seed 1 in two ways.** First, rerun seed 1 from its saved state at t = 5.90 with the stack-start wall contact turned off. Show that the wall cycle is gone because of the fix, not because of the stack-start contact. Then rerun with both in place, and report how far seed 1, seed 2 and f* 0.4 get from their saved states and what stops them, with the same overlap and loop reporting as before.",
+   "status": "answered",
+   "answer": "First test, with the stack-start wall contact off: the wall cycle is gone because of the fix. With the fix off, the same run repeats the cycle (17 wall hits overtaken) and stops at 5.9043 on the overlap check, as on the cluster. With the fix on, 92 bounces off the wall once and the run goes on to 5.9074385. It stops there on spheres 83 and 93, 4.6e-14 apart in overlap (round-off limit 1.6e-14). This is the hand-back snap: when the stack broke at the plate, sphere 93 still had its plate contact, but it was 1.7e-11 above the plate. It was set down onto the plate, and that moved it into 83. Second test, with both in place, from the saved states: seed 1 gets from 5.90 to 5.936227 (it stopped at 5.9107 before; 228 handler calls, 351 CPU seconds). It stops on spheres 93 and 94, 3.0e-14 into each other. They have a contact inside a 10-sphere stack, and its gap drifted from +5e-15 to -3.0e-14 over one stretch of 498 pieces of the stack's motion. That is drift, not a missed event. Seed 2 gets from 6.33 to 6.6157820 and stops on spheres 25 and 36 at 6.0e-12, right after a stack split at an opening contact. That stop is not yet traced. A replay with different step ends instead stopped at 6.36598, where the hand-back snap moved sphere 54 down 3.4e-10 into 60. f* 0.4 is unchanged: 5.3324387, spheres 20 and 29 at 3.1e-11, the hand-back snap of sphere 20 (4.1e-9). No same-instant loop in any run. No contact labelled sliding stopped within 1e-9 of an opened contact (21 opened contacts logged at seed 1).",
+   "departures": "Seed 2's 6.6158 stop is reported but not traced to its step."
+  },
+  {
+   "asked": "Open challenges from the checker's review of the last run (reviews/2026-11-30-L0009-4.json).",
+   "status": "partly",
+   "answer": "From review 2026-11-30-L0009-4. (1) The replays called running had stopped: collected, and the E0192 outcome and evidence are corrected. (2) Item 3 of Nov 30 18:10 should be 'partly': agreed; the sphere-sphere start candidate still has not been seen acting. The seed 1 92-94 stop it was linked to is gone under the tie fix, since seed 1 now passes 5.9107. (3) Opening-rule tests are logged only partly and split by condition: not done this run, carried forward. (4) Stale bookkeeping: entries removed, A0670 recorded again, outcome written. (5) Three challenges deferred from earlier reviews (f* 0.4 41-42 overlap, store-widening script, E0137 cost-rate correction): still deferred. On the 41-42 overlap: the run logs show the stack at 5.3007 was broken at the plate and 41-42 was built again at the same instant, the same pattern as the hand-off. It is likely, not shown, that this was the plate hand-off.",
+   "departures": "Opening-rule logging split by condition, and the three older deferred challenges, are carried forward."
+  }
+ ],
+ "headline": "Chris diagnosed the seed 1 wall cycle as a hand-off bug: the code broke a stack at a wall hit and left that hit to the event engine, and a same-instant touch got ahead of it. Checking every handler found the same hand-off at the wall and at the plate, and nothing else. Both are fixed, and so is a second search bug found while tracing: a plate crossing beat an earlier sphere-sphere touch inside a stack. Seed 1 now passes the wall cycle without the stack-start wall contact, and with everything on it reaches 5.936 instead of 5.911. All three layers still stop on small overlaps. Two of the three traced stops come from the hand-back snap of a sphere lifted off the plate inside its stack; the third (seed 1 with everything on) is a contact gap drifting inside a large stack.",
+ "experiments": [
+  {
+   "experiment_id": "E0192",
+   "question": "With the three new rules from Nov 30 (side-by-side riders, one opening rule, contacts at a stack's start), how far do the test layers get from their saved states?",
+   "what_was_done": "Collected the two replays the last run left running. Both had already stopped before that run ended.",
+   "result": "f* 0.4 stopped exactly as before, at 5.3324 on spheres 20 and 29. The seed 2 continuation passed its old loop at 6.5885 and stopped at 6.6158 on spheres 25 and 36, 6e-12 into each other.",
+   "takeaway": "The new rules removed the side-by-side stall and the old seed 1 wall cycle, but all three layers still stop on overlaps within about a quarter of a time unit."
+  },
+  {
+   "experiment_id": "E0194",
+   "question": "Is the seed 1 wall cycle a hand-off bug, and does carrying out the wall or plate hit in the handler remove it?",
+   "what_was_done": "Built the fix with an on/off switch, plus an audit that logs when a hit left to the engine is overtaken. Replayed seed 1 from 5.90 three ways (fix off with the stack-start wall contact off, fix on with that contact off, both on), and seed 2 and f* 0.4 with both on.",
+   "result": "Fix off: 32 wall hits left to the engine, 17 overtaken by the same rebuild, then the old overlap stop. Fix on: the wall hit is carried out once and the cycle is gone. That run then stopped 3 thousandths of a time unit later on two spheres 3e-7 into each other, which led to the second bug. With both on, and for seed 2 and f* 0.4, nothing changed: the new path never ran from those states.",
+   "takeaway": "The wall cycle was the hand-off bug, and the fix removes it on its own, without the stack-start wall contact."
+  },
+  {
+   "experiment_id": "E0195",
+   "question": "With both bug fixes, how far do seed 1, seed 2 and f* 0.4 get from their saved states, and what stops them?",
+   "what_was_done": "Replayed the three layers locally with both fixes (seed 1 also with the stack-start wall contact off), and traced the seed 1 stops and one seed 2 replay pair by pair through the stack's motion.",
+   "result": "Seed 1 with the wall contact off stops at 5.9074. Seed 1 with everything on stops at 5.9362, about 0.025 later than before. Seed 2 and f* 0.4 stop where they did. The traced stops are a sphere set down onto the plate from slightly above it (by 1.7e-11, 3.4e-10 and 4.1e-9), and one contact gap drifting 3e-14 inside a ten-sphere stack.",
+   "takeaway": "No missed events are left in what was traced. The remaining stops come from two things: a sphere can leave the plate inside a stack while its plate contact stays listed, and a contact's gap can drift slightly over a long stack motion."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "When a stack starts, the zero-bounce touch can leave a sphere moving up off the plate (by 1e-11 to 1e-5 per unit time) while its plate contact still pushes. The opening rule only tests contacts that would pull, so this contact stays listed, and the sphere rises inside the stack. When the stack ends, the sphere is set back down onto the plate, and that pushes it into a neighbour. This is what stops f* 0.4, seed 1 with the wall contact off, and a seed 2 replay. Should a contact whose gap is growing faster than round-off at a stack start open there, as the first part of the opening rule says, even if it still pushes? Or should the sphere stay on the plate?",
+   "why_it_matters": "It decides whether sphere 20 at f* 0.4, and the others, leave the plate or stay on it. Either choice removes the snap that now stops these layers. You said on Nov 30 that this lift could be physical, so I have not changed it.",
+   "default_if_unanswered": "Build nothing for it. Trace seed 2's 6.6158 stop and the gap drift instead."
+  },
+  {
+   "question": "Inside a ten-sphere stack that lives a long time, a contact's gap drifts to -3e-14, twice the round-off limit, because the stack's equations hold the contacts' accelerations at zero, not their positions. Should each stack correct its contact gaps back to zero at the start of every stretch of its motion (a shift of round-off size), or is any such drift a sign of something else to find first?",
+   "why_it_matters": "This is what now stops seed 1 at 5.936. A correction moves spheres by about 1e-14, and that could itself make a new overlap with a neighbour.",
+   "default_if_unanswered": "Measure how fast contact gaps drift in long stacks, build nothing, and report."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Trace seed 2's 6.6158 stop (spheres 25 and 36, after a split at an opening contact) to the step that made it, with the replay stepped exactly as the run is.",
+   "rationale": "It is the only stop of the three layers not yet traced. The one-shot replay showed that the step ends change the trajectory, so the trace has to use the run's own steps."
+  },
+  {
+   "direction": "Measure contact-gap drift in long-lived stacks: the largest gap of any listed contact against the stack's age and number of pieces, in all three layers.",
+   "rationale": "It tells whether drift will stop every long run, which decides the answer to the second question."
+  },
+  {
+   "direction": "Log plate and wall breaks separately in the run logs (the per-call record leaves out several counters).",
+   "rationale": "The audit of past runs could not tell plate breaks from wall breaks; the next audit should not have to guess."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 740.0,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.62,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 2.6,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T04:30:00Z",
+  "actual_start": "2026-12-01T04:30:33Z",
+  "ended": "2026-12-01T05:05:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.62,
+  "cores_available": 30,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. This Linux worker has no pmset, uptime or ps, so sleep could not be checked. Load came from /proc/loadavg (about 5 to 10 of 40 cores were busy). CPU is the sum of the runs' reported CPU seconds plus about 650 s of traces and 300 s of tests."
+ }
+}

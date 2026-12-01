@@ -1,5 +1,48 @@
 # L0009 Option four — progress
 
+## Current state (after the Dec 1 04:30Z service run, summary sessions/2026-11-30-L0009-5.json)
+
+Chris's Nov 30 23:20 instruction (hand-off bug: check every handler, fix, test seed 1 two ways).
+method/rest tip bbd8c23. Worktree ~/Projects/experiments/sequel-data/worktrees/rest.
+
+BUILT:
+- 7aef48e: _boundary_collision(k,t,'wall'|'plate'): _on_wall (fast) and _on_span_end 'plate' (not landed)
+  carry out the hit at once with edmd.collide_wall (engine restitution/friction), counters
+  handoff_done_wall/plate + handoff_log. Switches (attributes, run_on env): handoff_fix
+  (SEQ_HANDOFF_FIX=0 -> old path with audit _handoff_note/_handoff_check: handoff_left_*,
+  handoff_preempted_*), start_wall_candidates (SEQ_WALL_CAND=0). D0173.
+- bbd8c23: _stack_span inner-pair vs plate/wall crossing in the same sample interval: both bisected,
+  earlier wins (counters inner_ties, inner_ties_won). diag/pair_span_trace.py in.pkl t_end a b out.json
+  [fix wallcand]: per span holding both spheres, per segment gap/rate/watch/min, + hand-back snaps.
+- Method tests: 134 pass, 1 fails (the old pinned-trajectory test, unchanged).
+
+AUDIT (evidence/E0194-results.json, evidence/E0194/past_runs_scan.json):
+- hand-offs existed only at the wall (fast) and plate (not landed) span ends; all other handlers carry
+  out their hit/touch at once (stack hit, inner pair, two stacks, rider build/fallback, side-by-side).
+- seed 1 old path (E0194 s1_off): 32 wall hits left to the queue, 17 confirmed pre-empted by 92-94 builds.
+
+RESULTS:
+- E0194 (7aef48e): s1 fix on + wall contact off: wall cycle gone, then 93-94 3.07e-7 at 5.9074385 =
+  the tie bug -> fixed. s1 both on, s2, f4: identical to E0192 (new path never ran).
+- E0195 (bbd8c23): s1 fix on + wall off: stop 5.9074385252 83-93 4.6e-14 = HAND-BACK SNAP (93 had a plate
+  contact but was 1.69e-11 above the plate; snapped down into 83). s1 both on: passed 5.9107 (old stop),
+  see evidence/E0195-results.json for its end. s2: same stop 6.6157820 25-36 6.0e-12 (not traced; a tracer
+  replay to 6.62 in one run_to stopped at 6.36598 on 54-60 4.3e-13, snap of 54 by -3.4e-10 after a fast
+  54-61 hit). f4: same stop 5.3324387 20-29 3.1e-11 (snap 4.1e-9).
+- Trajectories depend on run_to step boundaries (stack pause/restart at step ends): one-shot replay
+  differs from run_on's 0.01 steps.
+
+## What's next
+
+1. Chris's answer on the lift (question in the summary): a contact with positive push whose gap
+   grows with velocity beyond round-off at a stack start (left by the touch's tangential impulses).
+   Default: nothing built; the snap stops all three layers.
+2. No Hatteras runs until Chris has seen these results.
+
+## Jobs in flight
+
+- None (E0195 runs collected in this run). No Hatteras jobs.
+
 ## Current state (after the Nov 30 23:20Z service run, summary sessions/2026-11-30-L0009-4.json)
 
 Chris's Nov 30 18:10 instruction (items 1-5). method/rest tip b24e6d7 (engine b2025b9 = ab878b3 + segment-start

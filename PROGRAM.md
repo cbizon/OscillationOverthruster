@@ -929,6 +929,13 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, Chris's instruction of Nov 30 23:20: the hand-off bug, every handler checked (ran Dec 1 04:30Z)
+
+Started by the service (timers) and Chris. Summary: `sessions/2026-11-30-L0009-5.json`.
+
+- Current state: the wall and plate hits a moving stack finds are now carried out by the handler at once; before, they were left to the engine and a same-instant rebuild could get ahead (the seed 1 wall cycle). No other handler had this. A second search bug (a plate crossing beating an earlier sphere-sphere touch inside a stack) is fixed too. Seed 1 reaches 5.936, seed 2 6.616, f* 0.4 5.332 from their saved states, all stopping on small overlaps; most come from setting a sphere that rose inside its stack back onto the plate (E0194, E0195).
+- Next: Chris to answer whether such a rising plate contact should open, and whether stacks should correct drifting contact gaps. No Hatteras runs from time zero before that.
+
 ### L0009, Chris's instruction of Nov 30 18:10: side-by-side riders, one opening rule, contacts at a stack's start (ran Nov 30 23:20Z)
 
 Started by Chris. Summary: `sessions/2026-11-30-L0009-4.json`.
