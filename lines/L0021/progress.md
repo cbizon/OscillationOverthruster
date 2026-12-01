@@ -54,6 +54,9 @@ Nov 30 17:42Z. No line instruction file yet.
 
 ## E0190 result (collected Nov 30 22:06Z)
 
+(E0191's registration and D0166-D0167 carry `at` 22:20Z by mistake; committed
+22:03:19Z, before submission 22:03:22Z; corrected in the Dec 1 line note.)
+
 - Moon's frictionless onset loop, 60 cycles a step, seeds 31-33, artifacts
   A0668 (31), A0667 (32), A0666 (33). `evidence/E0190-results.json`, made by
   `tools/l0021_e0190_loop.py OUT 31=DIR 32=DIR 33=DIR` (DIR = fetched
@@ -71,38 +74,63 @@ Nov 30 17:42Z. No line instruction file yet.
 - 1.9 going up still growing through 60 cycles in all seeds.
 - E0190 cpu: 1.658 + 1.458 + 1.399 = 4.5 CPU-h (~3.2 CPU-s/cycle on Hatteras).
 
+## E0191 result (collected Dec 1 05:20Z)
+
+- Settled onset loop, seeds 41 (A0678), 42 (A0674), 43 (A0673); all 81 steps
+  settled in 200-650 cycles, none at the 3000 cap, no slow episodes/audit
+  failures; 17.28 CPU-h total. `evidence/E0191-results.json` by
+  `tools/l0021_e0191_loop.py OUT 41=DIR@A0678 42=DIR@A0674 43=DIR@A0673`
+  (DIR = fetched `out/loop/loop`, doubled again). fields.npz checksums match
+  the manifests.
+- Registered (last 20 cycles): widths 0.0/0.2/0.0 -> not reproduced
+  (prediction supported). Last 100: 0.1/0.2/0.3 (formally "reproduced").
+  Moon-like 20 and 10: 0.0/0.0/0.0. Five-times count: present 1.9, gone 1.8
+  down; back at 1.9 up, all seeds, all measures (same as E0190).
+- Gamma 1.9-2.1: intermediate fluctuating state on both branches, 50-cycle
+  blocks 0.35-0.75, strongest Moon-like mode sometimes k=1. The settle rule
+  (two 100-cycle means within 2 block SE, SE from only two blocks) passes
+  these while still moving: weak rule here.
+- Top of loop: all seeds back to mode 8 at 1.05-1.09 (E0190's 6/7-wave end
+  states were a fast-stepping transient).
+- Pinned plot redrawn with both loops (tools/l0021_loop_plot.py reads both
+  evidence files). To look at an SVG: `uv run --no-project --with resvg-py`
+  (no fonts, text missing; cairo is absent).
+
 ## Jobs in flight (Hatteras)
 
-| experiment | job | what | started | expected end |
+| experiment | jobs | what | started | expected end |
 | --- | --- | --- | --- | --- |
-| E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, main engine (walls) | Nov 30 19:06Z | ~Dec 2 (2-day Slurm limit: may need continuing) |
-| E0191 | 166927 (seed 41), 166928 (42), 166929 (43) | same onset loop settled at every step: settle_ramp default rule, 50-cycle blocks, min 200 max 3000 cycles a step, --max-cpu-hours-per-step 500, branch method/periodic-box 525065f, line commit 83c49d3 | Nov 30 22:03Z | 5-24 h a seed; worst case 72 h > 2-day limit, then continue from checkpoint |
+| E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, main engine (walls) | Nov 30 19:06Z | at Dec 1 05:30Z only ~150 cycles of settling at 1.5 after 10 h (~4 min/cycle): 3000 cycles at 3.0 needs several 2-day jobs; continue each from its checkpoint with --input |
+| E0197 | 166968-166985 (see below) | two-start holds: settle at S (1.5 flat / 2.8 pattern), then exactly 3000 cycles at G; periodic branch 525065f, line commit d446c4b, --max-cpu-hours-per-step 1e6 (no cap, D0176) | Dec 1 05:22-05:32Z | ~3 CPU-h each, done ~09:00Z |
 
-E0188: at 22:00Z still in step 0 (settling at 1.5, ~3 h in); output
-`$ROBOROBO_OUT/jump/step-000-g1.5`, `step-001-g3.0`.
-E0191: output `$ROBOROBO_OUT/loop/step-NNN-gX.X/` (blocks.json has 50-cycle
-blocks). Judge by D0167: last 20 cycles of each step, computed from
-fields.npz spec (the script's `blocks` field reads blocks.json, which for
-E0191 is 50-cycle blocks: adapt `steps()` to compute the last-20-cycle
-corrected amplitude from spec with settle_ramp's formula, and report the
-last 100 cycles too). Also report unsettled steps (summary.json).
-
-Note: E0191's registration and D0166-D0167 carry `at` 22:20Z by mistake;
-committed 22:03:19Z (commit 83c49d3), before submission at 22:03:22Z.
+E0197 job map (G, seed, start): 166968 1.9/51/flat, 166969 1.9/51/pattern,
+166970 1.9/52/flat, 166971 1.9/52/pattern, 166972 1.9/53/flat,
+166973 1.9/53/pattern, 166974 2.0/51/flat, 166975 2.0/51/pattern,
+166976 2.0/52/flat, 166977 2.0/52/pattern, 166978 2.0/53/flat,
+166979 2.0/53/pattern, 166980 2.1/51/flat, 166981 2.1/51/pattern,
+166982 2.1/52/flat, 166983 2.1/52/pattern, 166984 2.1/53/flat,
+166985 2.1/53/pattern. Output `$ROBOROBO_OUT/hold/` (fetched: probably
+`out/hold/hold`). Judge: `tools/l0021_e0197_hold.py OUT flat-2.0-51=DIR@A....
+pattern-2.0-51=DIR@A.... ...` (keys start-gamma-seed). Fetch into tmp/fetch
+then copy to a private `tmp/L0021-*` folder at once (other lines empty
+tmp/fetch).
 
 ## Timers
 
-- Dec 1 06:10Z: follow E0191.
+- Dec 1 06:10Z: set earlier to follow E0191 (now collected; nothing to do
+  unless E0197 jobs ended).
 - Dec 1 07:09Z: follow E0188.
+- Dec 1 09:45Z: collect and judge E0197.
 
 ## Next
 
-1. E0191: collect when done (program jobs); if a seed hits the 2-day limit,
-   continue it with --input from its last checkpoint. Judge as registered;
-   compare with E0190 on the same window; redraw the pinned plot with both
-   loops (add the settled loop as a second row or panel).
-2. E0188: confirm blocks.json has finite amplitudes once Gamma 3.0 passes
-   50 cycles (checker's request); when done, label last 500 cycles with
+1. E0197: collect when done (program jobs), judge by the registered rule,
+   write outcome; add the holds to the pinned plot or a second pinned plot
+   (amplitude through the hold, both starts, per Gamma). If "no
+   hysteresis", the onset-loop part of the line has its answer for this
+   engine; the physical claim still needs a second contact method.
+2. E0188: continue from checkpoints at the 2-day limit; confirm finite
+   amplitudes once Gamma 3.0 starts; when done, label last 500 cycles with
    tools/pattern_shape.py, pictures at 80, 500, 1000, 2000, 3000. If squares:
    repeat with periodic sides and from a flat state at a different f*.
 3. Before any frictional run on the periodic branch: repeat the checker's
@@ -111,5 +139,4 @@ committed 22:03:19Z (commit 83c49d3), before submission at 22:03:22Z.
 4. Later: the frictional onset loop (3.5 -> 2.1 -> 3.5) needs the nudge
    contact method (friction stalls without it); belongs with L0022.
 5. A physical claim ("Moon's frictionless hysteresis is not reproduced")
-   needs a second contact method or insensitivity shown, plus the settled
-   loop; not proposed yet.
+   needs a second contact method or insensitivity shown; not proposed yet.
