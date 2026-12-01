@@ -1,34 +1,47 @@
 # L0023 Option four, rolling contacts — progress
 
-## Current state (written by the L0009 run of Dec 1 20:53Z, which opened this line)
+## Current state (after the Dec 1 22:16Z run, the first since Chris made the line active)
 
-The line is PROPOSED. It runs only once Chris makes it active. Nothing of the method is built and no
-experiment is registered in this line.
+- Instruction: `lines/L0023/instruction.md`, one entry (Chris, Dec 1 15:47). No answers yet to
+  the five cases put to Chris in `sessions/2026-12-01-L0009-2.json`; the proposals are used.
+- Asked 1 (small cases): done, E0208, `evidence/E0208-results.json`, artifact A0788
+  (`sequel-data/runs/E0208/case1.json`, `case3.json`). Stored path within round-off of a
+  30-digit mpmath integration, books close to round-off, three-ball cases behave per the rules.
+  These cases are built by hand around the stored path, not found by the engine's search.
+- Asked 2 to 4: not started. They need the method in the event engine.
+- Pinned `lines/L0023/pinned/current-algorithm.md`: up to date (how the path is stored, nine
+  unsettled cases with the choices used). Decisions D0188 to D0191.
 
-- Instruction: lines/L0023/instruction.md (Chris's text of Dec 1 15:47, copied word for word from
-  lines/L0009/instruction.md). Its "Asked" items 1 to 4 are this line's first work.
-- Pinned: lines/L0023/pinned/current-algorithm.md. Rules in order, the general equation of a rolling
-  ball (lower ball's acceleration and spin included), parameters, and five cases the rules do not
-  settle, each with a proposed choice. Three were asked of Chris in sessions/2026-12-01-L0009-2.json
-  (rolling speed after a slow touch; two contacts that do not prop; two stuck balls side by side).
-  Look for Chris's answers before building; defaults are the proposals.
-- Branch: method/roll (commit 00df6d6), worktree ~/Projects/experiments/sequel-data/worktrees/roll,
-  made from main. Holds only the stuck-ball code: capture, closed-form ride, release, searches against
-  a stuck ball, zero-gap booking, round-off overlap check (evidence/E0205-results.json lists what was
-  copied and left; decisions D0184, D0185). A touch on a stuck ball frees it and collides ordinarily:
-  that is the place the new rules 1 to 3 go (granular/edmd.py, run_events, the EV_PP branch).
-- Tests there: 35 stuck-ball tests, 74 frozen tests pass. Run them with this repository's Python and
-  PYTHONPATH=.:tests from the worktree (the worktree's own `uv run` fails); see lines/L0009/progress.md.
-- With the rest speed at zero the branch equals main only up to round-off (zero-gap plate booking), so
-  "the unmodified engine" in the instruction's cost and first-difference comparisons means main.
+## Code (branch method/roll, worktree ~/Projects/experiments/sequel-data/worktrees/roll)
 
-## What's next
+- `granular/roll.py` (Python): `RollPath` (Taylor order 24, stored pieces, lift-off by bisection,
+  `end_reason` liftoff / horizon / lower_path_end), `plate_forcing`, `rolling_forcing` (lower ball
+  rolling: its acceleration and spin series from its own polynomial), `slow_touch` (choice 1).
+- `granular/roll_kernel.py` (numba): row layout R_T0, R_H, R_U, R_G, R_AX, R_WB; `build_plate_path`
+  for a lower ball following the plate. Identical to roll.py (tests/test_roll.py, 3 pass).
+- `tools/roll_small_case1.py`, `tools/roll_small_case3.py`: the E0208 cases. Run with
+  `uv run --project /Users/bizon/Projects/experiments/sequel.L0023 --with mpmath python tools/...`
+  from the worktree.
+- Tests: `PYTHONPATH=.:tests NUMBA_CACHE_DIR=<sequel-data>/tmp/L0023/nc <line worktree>/.venv/bin/python
+  -m pytest -q -p no:cacheprovider tests/test_roll.py` (run `uv sync` in the line worktree first).
 
-1. Small cases first (Asked 1): one ball rolling on a stuck ball, angle against time and lift-off
-   against a separate integration, energy books; then the three three-ball cases.
-2. Then the three 2D test layers on this computer with a CPU cap (Asked 2), counts for Asked 3, and
-   where the known error shows (Asked 4). No Hatteras runs before Chris has seen the small cases.
+## What's next: the engine form (plan)
+
+1. Modes MODE_ROLL and MODE_FROZEN next to MODE_RIDER in `granular/edmd.py`; per-ball row block of
+   stored steps (e.g. 64 rows × NROW), support index, list of balls resting on each ball.
+2. Position-at-time for any mode, and a conservative-advancement search of a rolling ball against
+   free, stuck, rolling and frozen balls, plate, walls and cell faces (like `first_contact_rider_*`).
+3. EV_PP: judge every touch by approach speed (rule 1); slow → roll / freeze (case 1, 6, 7);
+   fast → `collide_pp`, then resolve each support at the same instant (rule 2, case 4).
+4. Lift-off event (EV_REL for a rolling ball), freeze release with the plate, support leaving.
+5. When a ball's path changes, re-integrate every ball resting on it, bottom up (case 7).
+   Forcing of a ball on a sliding stuck ball (a_x from plate friction) still to write.
+6. Energy terms: roll-touch loss, freeze loss, work by a given lower-ball path (D0191).
+7. Counters per rule, plus the Asked 3 counts (slow landing on a rolling ball, frozen ball with a
+   rolling support, frozen ball losing a support) and the friction > 0.5 push count.
+8. Then the three test layers (N 100, L 20, Gamma 2, f* 0.3 seeds 1 and 2, f* 0.4 seed 1) from
+   t = 0 locally with a CPU cap; compare with main for cost per cycle and first difference.
 
 ## Jobs in flight
 
-- None.
+- None. A wake timer restarts the line to start the engine form.

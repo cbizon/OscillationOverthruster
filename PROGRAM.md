@@ -298,6 +298,25 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### Dec 1 findings (L0023, started by the service for Start)
+
+Chris's instruction `lines/L0023/instruction.md` (the rolling-contact
+method, copied from L0009's of Dec 1 15:47). Summary:
+`sessions/2026-12-01-L0023.json`.
+
+- **Rolling state built and checked in the small cases (E0208).** A ball
+  rolling on a stuck ball follows its stored rolling path (T0089) to
+  within round-off of a separate 30-digit integration, lift-off included,
+  and its energy books close to round-off. The three three-ball cases
+  behave as the rules say: landing slowly on a rolling ball, freezing on a
+  second support until the plate releases, a frozen ball losing a support.
+- **The known error is large where it shows:** a ball rolling on a rolling
+  ball would press on it with up to 0.99 of that ball's own push on its
+  support.
+- **Not yet in the event engine,** so the three 2D test layers have not
+  run with the method (Asked 2 to 4 open). Nine cases the rules do not
+  settle are in `lines/L0023/pinned/current-algorithm.md`.
+
 ### Dec 1 findings, second run (L0009, started by the service for Start)
 
 Chris's entry of Dec 1 15:47 in `lines/L0009/instruction.md`: the stack
@@ -2818,6 +2837,10 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Rolling contacts (L0023, Dec 1 run):** put the rolling and frozen
+  states into the event engine on `method/roll`, then run the three 2D
+  test layers locally with a CPU cap (Asked 2 to 4). No Hatteras runs
+  until Chris has seen the small cases.
 - **Moon check (L0021, Dec 1 05:16Z run):** collect the two-start holds
   (E0197, wake timer 09:45Z) and judge them; continue the jump test (E0188)
   from its checkpoints at the 2-day limit (timer 07:09Z).
