@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted: every number about the ended f* 0.27 loop matches the job's own step files, and the checksums hold. Chris should know one thing. The loop froze at Gamma 2.05 on its first step back up, and the run restarted it from Gamma 2.0 straight to 2.1, skipping that step. That choice was not in the instruction, and the program's rules say a job stops on frozen time. The run recorded it as a decision and asked Chris in its questions, so until Chris answers, the f* 0.27 way up starts with a jump twice the normal size.",
+  "findings": [
+    {
+      "title": "The restart skips the frozen Gamma 2.05 step, so the f* 0.27 way up starts from 2.0 with a jump of 0.1 in Gamma, and nobody approved this.",
+      "detail": "The program's rules say a cluster job stops early on frozen time. They allow continuing a job only when it runs out of time. The run recorded its choice to restart from the Gamma 2.0 state and go straight to 2.1 as a decision (D0183) and asked Chris about it, which is the right way to handle it. Its consequences: the f* 0.27 way up now takes a step twice the size of every other loop's step at its first point, and its Gamma 2.1 state comes from a different history than at the other frequencies. The continuation's registered expectation (E0204) says 2.1 should complete because 2.1 and 2.05 completed on the way down. That reasoning is weak, because 2.05 also completed on the way down and then froze on the way up.",
+      "action": "Until Chris answers, mark the f* 0.27 up-branch point at Gamma 2.1 on the diagram as following a double step. Judge whether 2.1 completes as an open test, not as an expected result."
+    },
+    {
+      "title": "The frozen step already falsifies the nudge loops' registered prediction, but no outcome or line statement says so.",
+      "detail": "The uncapped-loops experiment (E0185) is registered as falsified if any step ends with frozen time. The summary's takeaway says this expectation fails at f* 0.27. The line's state mentions only the freeze. It doesn't say the experiment's registered prediction has failed, and no outcome has been recorded, because nine loops are still running.",
+      "action": "When the loops' outcome is written, record it as falsified on the frozen-time condition and cite this frozen step. In the meantime, add one statement to the line's state saying that the 'no step freezes' prediction failed at f* 0.27."
+    },
+    {
+      "title": "The recorded end time is about three minutes earlier than the run's last commits.",
+      "detail": "The summary gives 19:55:37Z as the end. The run's records commit is at 19:58:45Z and its merge of main into the line branch is at 19:59:31Z.",
+      "action": "Take the end time after the last commit."
+    }
+  ],
+  "checked": [
+    "All 22 step results in the evidence file match each step's summary in the job mirror: outcome, cycles, CPU seconds, energy gains (zero) and audit failures (none). The frozen step stopped after 18 whole cycles at drive phase 0.978.",
+    "All 67 mirror files listed in the evidence file match their recorded sizes and SHA-256 checksums.",
+    "The summary's costs follow from the step data: about 0.33 to 0.47 CPU-hours a step from Gamma 2.95 down to 2.35, 4.4 at 2.0, 2.6 for the frozen step, and 25.2 CPU-hours for the job.",
+    "The continuation acted. Its log begins 'removed failed step 21 (Gamma 2.05, outcome frozen_time)', steps 0 to 20 are carried over, and the first new folder is the Gamma 2.1 step. Its Gamma list has 220 entries and goes 2.0, then 2.1.",
+    "Among the job outputs mirrored here, this is the only frozen step in any nudge loop. The earlier frozen steps on record are in unmodified-engine and friction loops at Gamma 4.05, so the note's 'first in any nudge fast-pass loop' holds.",
+    "The nine other loops' latest steps in the mirror (4.6 at most frequencies, 4.55 at one, 4.5 at one) match what the summary and state say.",
+    "No claims were proposed or changed, and none is open on this line. Both experiments belong to this line.",
+    "There were no Asked items (a service start for an ended job). The run went to collecting the job and continuing it under Chris's Nov 30 'complete the runs', not to unasked work.",
+    "The line update keeps the earlier statements word for word and adds or changes only the f* 0.27 statements.",
+    "program check passes. The latest approval is from Nov 30. Weekly CPU is at 774 of 10,000 hours (8 percent).",
+    "Housekeeping: sequel-data is 2.6 GB against a 15 GB ceiling, free disk is 56 GB against a 40 GB floor, tmp/ and runs/active.jsonl are empty, and nothing was written outside the allowed folders except the harness's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A ten-to-thirteen-minute service run with no local computing, so the machine limited nothing. Free disk (56 GB) matches the record. The host is Linux, so sleep can't be checked with pmset, and the summary says so. The line now waits on the f* 0.27 continuation's first step and on the nine loops, which reach the 7-day job limit around Dec 7.",
+    "discrepancies": [
+      "The recorded end, 19:55:37Z, is before the run's last commits at 19:58:45Z and 19:59:31Z."
+    ]
+  }
+}
