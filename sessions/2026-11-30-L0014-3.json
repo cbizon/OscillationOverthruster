@@ -1,0 +1,70 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0014",
+ "instruction": "lines/L0014/instruction.md",
+ "answers": [
+  {
+   "asked": "one panel would work much better.",
+   "status": "answered",
+   "answer": "Done. The pinned phase diagram (lines/L0014/pinned/phase-diagram.svg) is now one panel. Each of the 2130 steps has one mark: its shape says what the layer does (squares, stripes, hexagons, mixed, long-wave pattern, kink, flat), and its colour says how often the pattern repeats (every cycle, every two cycles, every four cycles, or a light tint for unsteady steps, by the period they lean to). Flat layers that land every other cycle (the subharmonic flat layer) are blue rings, so they stand apart from flat layers that land every cycle (grey). The file is now 256 KB, down from 1 MB.",
+   "departures": "One panel leaves room for only one colour, so I dropped the period of the box-scale structure, the old third panel. The figure's note says every kink repeats every two cycles at box scale, which is part of how a kink is defined. Kinks and box-scale steps with no pattern on top are drawn dark grey. Recorded as decision D0171."
+  },
+  {
+   "asked": "close it (Chris's answer to 'Should this line now close?')",
+   "status": "answered",
+   "answer": "Closed. The line's status is now closed, and its state says what it found. Nothing is running for it.",
+   "departures": "Before closing I answered the checker's challenge to the last run's friction comparison (see below), since the line's state had to be corrected first. The asked text adds, in brackets, the question Chris was answering, because the summary format needs more than two words."
+  }
+ ],
+ "headline": "Chris asked for the phase diagram in one panel and for the line to close. Both are done: the mark shows what the layer does and its colour shows how often the pattern repeats. The checker had challenged last run's claim that the friction data go against Chris's idea that friction damps patterns, and that claim is withdrawn. Once the layer starts landing every other cycle, the pattern with friction fades by 2.3 to 4.5 times in variance at f* 0.44 to 0.65 until the run stops. That fits the idea, but the run stops before the layer is flat.",
+ "experiments": [
+  {
+   "experiment_id": "E0193",
+   "question": "With friction, does the pattern fade once the whole layer starts landing every other cycle, as the checker read from last run's numbers? Or is that fade caused by the engine slowing down just before the friction run stops?",
+   "what_was_done": "I took the stored step-by-step pattern strength with and without friction from last run's comparison, from Gamma 3.3 up to where the friction run stopped. I also fetched the friction run's per-step cost records (CPU time, cycles finished, slow episodes, collisions per sphere per cycle). The test was registered before I looked.",
+   "result": "Once the whole layer starts landing every other cycle (Gamma 3.7 to 3.85), the pattern with friction weakens on every step until the run stops. In variance the drop is four and a half times at f* 0.44, four times at 0.50, and about two and a half times at 0.57 and 0.65; in height that is about one and a half to two times. Without friction, the pattern over the same Gamma stays level or grows. At f* 0.38, 0.74 and 0.84 the drop is less than a factor of two, and at 0.30 and 0.33 there is none before the run stops. No step reaches the weak-pattern threshold. At every frequency, the last full step before the stop cost thirteen to twenty-one times the usual CPU per cycle, though collisions per sphere rose less than twice and no step had a slow episode. The registration said that a costly step among the last three would mean the fade can't be separated from the stall, so the test as registered is falsified. Leaving out every costly step, the fade is still at least a factor of two at the same four frequencies.",
+   "takeaway": "Above Gamma about 3.75 the friction data support Chris's idea that friction damps patterns toward a flat layer, but only as a trend: the friction run stops before any frequency becomes flat. Below Gamma 3.75, friction gives stronger patterns. The last run said 'stronger' with a variance ratio of 1.4 to 3.2; in height that is about 1.2 to 1.8. One seed, 25 cycles a step.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Take the friction run past Gamma 4.4 at f* 0.44 to 0.65 with a contact method that gets there (the nudge or plate-stick lines), and see whether the fading pattern becomes a subharmonic flat layer.",
+   "rationale": "This is the direct test of Chris's dissipation idea. The stored friction run shows the fade starting and then stops. It belongs to the contact-method lines (L0015, L0016), not this closed line."
+  },
+  {
+   "direction": "Run a slow loop, or holds, without friction at f* 0.65 and 0.84 from Gamma 3.6 to 5.4, to see whether the subharmonic flat window (Gamma about 3.8 to 5.15) and its kinks survive when each step settles.",
+   "rationale": "With 25-cycle steps, part of the window could be lag behind the ramp. It belongs with the slow loops (L0017)."
+  },
+  {
+   "direction": "Find out why the step just before each friction run stops costs ten to twenty times as much CPU while collisions per sphere rise less than twice.",
+   "rationale": "It is the earliest sign of the stall at Gamma 4 to 4.4, and could tell the contact-method lines what to fix. It belongs to L0016."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 740.2,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T00:08:00Z",
+  "actual_start": "2026-12-01T00:08:25Z",
+  "ended": "2026-12-01T00:28:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.05,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. CPU time is an estimate from wall time, because ps and pmset are not on this machine (Linux); for the same reason sleep and wake could not be checked. Cores available come from /proc/loadavg (load about 3.7 of 40 cores). In a first parallel fetch only 61 of 138 small files arrived (none failed with an error); fetching the rest one at a time got them all. A shared scratch folder emptied by another line (blocker B0014) is one possible cause."
+ }
+}

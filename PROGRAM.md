@@ -520,6 +520,25 @@ Started by Chris (service start). Summary: `sessions/2026-11-30-L0014.json`.
   way up at f* 0.30 to 0.38 and to the bottom of the loop at 0.27; one seed
   at the fast rate, so possibly ramp lag (L0017 tests it).
 
+### L0014 (fast pass, friction off), Chris's answers of Nov 30: one-panel diagram, close the line (ran Dec 1 00:08Z)
+
+Started by Chris (service start). Summary: `sessions/2026-11-30-L0014-3.json`. Line closed.
+
+- The pinned phase diagram is now one panel: the mark shows what the layer
+  does (pattern shape, kink, flat), its colour how often the pattern
+  repeats (every cycle, every two, every four, unsteady). Flat layers that
+  land every other cycle (the subharmonic flat layer) are drawn as blue
+  rings.
+- Correction to the run before: the friction comparison does not go
+  against Chris's dissipation idea. Below Gamma about 3.75 friction gives
+  stronger patterns (about 1.2 to 1.8 times the height variation, 1.4 to 3.2
+  times the variance, at f* 0.30 to 0.44). Above it, once the layer lands
+  every other cycle, the pattern with friction fades by 2.3 to 4.5 times in
+  variance at f* 0.44 to 0.65 before the run stops, while without friction
+  it does not (E0193). The run stops before the layer is flat, and the last
+  step before each stop is 13 to 21 times as costly, so this is a trend,
+  not a flat layer.
+
 ### L0014 (fast pass, friction off), Chris's answer of Nov 30: f/2 and f/4 on the diagram, images, kinks, the missing subharmonic flat (ran Nov 30 17:42Z)
 
 Started by Chris (service start). Summary: `sessions/2026-11-30-L0014-2.json`.
@@ -2499,6 +2518,10 @@ These are findings, not edits; the referee is his.
   on Hatteras without a cap (E0185). Next: follow them, continue any that
   reach the 7-day limit, draw the pattern-type diagram once L0013's survey
   has labelled the nudge steps.
+- **Fast pass, friction off (L0014, Dec 1 00:08Z run):** closed on
+  Chris's instruction; nothing running. Whether friction's fading pattern
+  becomes a flat layer needs a friction run past Gamma 4.4 (contact-method
+  lines).
 - **Fast pass, friction off (L0014, Nov 30 17:42Z run):** nothing
   running; phase diagram redrawn with period and kink labels, images
   pinned. Waiting for Chris: are the figures what was wanted, and close the

@@ -1,0 +1,59 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0014",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "Both of Chris's requests were done as asked: the phase diagram is one panel, with the mark showing what the layer does and the colour showing how often the pattern repeats, and the line is closed. The new friction check is sound and honestly reported, including that its own stall test failed. One sentence in the closed line's state goes further than the data: 'this fits Chris's idea that friction damps patterns'. At f* 0.50 to 0.74, the pattern with friction does fade, but it stays about two to nineteen times stronger in variance than the run without friction at every Gamma both runs reach, except the very last step at f* 0.50. Only at f* 0.44 does friction end with a weaker pattern than no friction. My previous review pushed the line toward this reading, and I put it too strongly there.",
+ "findings": [
+  {
+   "title": "Friction's pattern fades from far above the frictionless level, so it shows friction damping patterns more than no friction only at f* 0.44.",
+   "detail": "The line's state, its note, PROGRAM.md and the summary say that above Gamma about 3.75 the pattern with friction fades 'while without friction it stays level or rises', and that this 'fits Chris's idea that friction damps patterns toward a flat layer'. The fade figures are right (I recompute 4.5, 4.1, 2.4 and 2.3 in variance at f* 0.44, 0.50, 0.57 and 0.65 from the friction check's evidence, E0193). But at f* 0.50 to 0.74 the run without friction is already close to flat at those Gamma, with a pattern-band variance of 0.007 to 0.05 D² from Gamma 3.75 to 3.95, against 0.12 to 0.47 D² with friction. At Gamma 3.75 the ratio, friction over no friction, is 12 at f* 0.50, 15 at 0.57, 19 at 0.65 and 18 at 0.74. At the last step both runs reach it is still 1.7 to 4.2, except f* 0.50 at Gamma 4.05 (0.8). Only at f* 0.44, where the run without friction has no flat window, does friction end below it (0.21 against 0.61 D² at Gamma 4.0; 0.45 against 0.58 at 3.95 if the costly last step is left out). There is also a confound. The fade tracks the whole layer starting to land every other cycle, which with friction begins at Gamma 3.7 to 3.85. Without friction, the whole-layer every-other-cycle part stays below 0.1 until about Gamma 4.0 at these frequencies. So the two runs are compared at the same Gamma but in different whole-layer states. My previous review called the fade 'support for Chris's idea at the edge of the data'. That was too strong for f* 0.50 and above.",
+   "action": "Append one more `update` to the closed line, changing only the sentence on the fade. Suggested wording: 'With friction, the pattern fades by 2.3 to 4.5 times in variance at f* 0.44 to 0.65 once the whole layer starts landing every other cycle, which happens at lower Gamma with friction than without. Only at f* 0.44 does it end weaker than without friction; at f* 0.50 to 0.74 it stays stronger than without friction at almost every Gamma both runs reach. So the stored data neither show nor rule out friction giving a flat layer.' Make the same change in PROGRAM.md. This uses only the existing evidence file."
+  },
+  {
+   "title": "At f* 0.44 the fade starts one step before the registered onset; by the registered rule the fade without costly steps is 1.96, not over two.",
+   "detail": "The registration says to take the peak after the first step where the whole layer's every-other-cycle part is at least 0.1. At f* 0.44 that first step is Gamma 3.8, but the tool takes the peak at 3.75. Measured from 3.8, the ratio is 4.2 rather than 4.5. Leaving out the costly last step, it is 1.96 rather than 2.13. So 'the fade is still at least a factor of two without the costly steps' holds at f* 0.50, 0.57 and 0.65, and only just misses at 0.44. The registered fade judgement (at least three frequencies) is unchanged either way.",
+   "action": "Where the line quotes the costly-step-free fade, say 'about two (1.96 to 3.5)' rather than 'at least a factor of two'. Fix the tool to start the peak search at the first step past the onset, if the tool is used again."
+  },
+  {
+   "title": "The friction check's registration title was rewritten after its result existed, and its time is after the commit holding it.",
+   "detail": "The registration (E0193) was committed at 00:10:33 with the title 'Does the pattern with friction fade before the friction run stops, and is that a stall effect?'. In the commit that added the outcome, at 00:19:42, the existing line was rewritten with a new title, 'Friction run: pattern fade and stall check'. The hypothesis, method and falsification rule are unchanged, and the registration had not yet reached main. Separately, the registration's time is 00:11:30, about a minute after the commit that contains it. Neither affects a number.",
+   "action": "Once results exist, don't rewrite a registration, even its title. Stamp each record with the time it was written."
+  }
+ ],
+ "checked": [
+  "Every challenge from the previous review was answered. 'The data go against it' is withdrawn from the state, note and PROGRAM.md. Variances are now also given as heights (1.2 to 1.8 times). The phase diagram shrank from about 1 MB to 256 KB. The last steps before each stop were checked for slow episodes and cost.",
+  "The friction check's registration was committed about seven minutes before its evidence and figure were written, and it is in this line.",
+  "Its outcome is reported as falsified, as its own stall rule requires: the last complete step before each stop costs 13 to 21 times the usual CPU per cycle. The run says so plainly and does not hide it.",
+  "I fetched two of the friction run's step records (f* 0.44, Gamma 3.7 and 4.0). Their checksums match the evidence. CPU per cycle is 9.5 and 210 seconds, a ratio of 21 against the reference; events per sphere per cycle rose only 1.35 times; there were no slow episodes and no energy gains.",
+  "The friction check's input, the friction comparison's evidence file, matches its recorded checksum.",
+  "No friction step reaches the 0.05 D² weak-pattern threshold. The lowest is 0.077 D², at f* 0.65 and 0.74.",
+  "At f* 0.30 and 0.33 there is no fade, and at f* 0.38, 0.74 and 0.84 it is under two, as the summary says.",
+  "Rerunning the pinned-figure script on the evidence redraws the one-panel phase diagram and the hysteresis diagrams byte for byte. The diagram states its engine, box, depth, data date and sources. Its legend covers every mark and colour, it reports 2130 steps, and it keeps the subharmonic flat layer apart from the flat layer that lands every cycle.",
+  "Dropping the box-scale period panel to fit one panel is recorded as a decision (D0171) and listed under departures.",
+  "The line was closed on Chris's own instruction, with nothing left running. No claims were proposed or changed, and the line has no open claims or blockers.",
+  "program check passes. The only approval in the last day (Nov 30 04:39Z) predates this run. The changed artifact it reports belongs to another line's running job.",
+  "Free disk is 59 GB (floor 40), the data folder is 2.3 GB (ceiling 15), tmp/ is empty, and nothing from this run was written outside the two program folders."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "one panel would work much better.",
+   "verdict": "answered",
+   "finding": "Copied word for word. The pinned phase diagram is now one panel. The mark shows what the layer does, the colour shows how often the pattern repeats, and flat layers landing every other cycle are drawn apart. I redrew it from the evidence and got the same file byte for byte. The box-scale period panel was dropped, which is disclosed and recorded as a decision."
+  },
+  {
+   "asked": "close it (Chris's answer to 'Should this line now close?')",
+   "verdict": "answered",
+   "finding": "Chris's words are 'close it'. The bracketed gloss is needed because the summary format requires at least ten characters, and the run discloses it. The line's status is closed and nothing is running. Before closing, the run spent most of its time answering my previous challenge with a stored-data check (E0193), which the rules require. No unasked work was done. The closing state still holds one overstated sentence (first finding)."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 00:08, when it was started, finished its records by 00:28 (well inside its time), did all of its work on stored data at negligible CPU, and left nothing running. Nothing on the machine limited the science.",
+  "discrepancies": [
+   "'ended' is 00:28:00. The run's last commit was at 00:28:23, which is close enough.",
+   "The CPU time (0.05 hours) is an estimate from wall time, because ps and pmset are not on this Linux machine, as the run says. For the same reason, sleep and wake could not be checked.",
+   "A first parallel fetch got only 61 of 138 files without reporting an error. The run noticed and refetched the rest one at a time, and all 138 checksums are recorded."
+  ]
+ }
+}

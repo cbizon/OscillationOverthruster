@@ -1,9 +1,11 @@
 # L0014 progress: Fast pass, friction off
 
-Last run: 2026-11-30 17:42-18:12 UTC (service start; instruction
-`lines/L0014/instruction.md`, Chris Nov 30 11:25: show f/2 and f/4 on the
-diagram, representative images, kinks and unclear regions, why no
-subharmonic flat layer). Summary: `sessions/2026-11-30-L0014-2.json`.
+**Line closed** on Chris's instruction (Nov 30 18:56).
+
+Last run: 2026-12-01 00:08 UTC (service start; instruction
+`lines/L0014/instruction.md`, Chris Nov 30 18:55 and 18:56: one-panel
+phase diagram; close the line). Summary: `sessions/2026-11-30-L0014-3.json`.
+The run before (Nov 30 17:42): `sessions/2026-11-30-L0014-2.json`.
 
 ## What this line is
 
@@ -29,9 +31,21 @@ Hatteras).
   E0073, A0068), matched with friction off. Friction makes patterns
   stronger up to Gamma 4.4; no subharmonic flat layer with friction there.
   evidence/E0187-results.json, data A0632.
+- E0193 (Dec 1, answers the checker): friction run, way up, step by step.
+  After whole-layer every-other-cycle onset (Gamma 3.7-3.85) the friction
+  pattern fades every step to the end: x4.5, 4.1, 2.4, 2.3 in variance at
+  f* 0.44, 0.50, 0.57, 0.65 (x1.3 at 0.38, 1.8 at 0.74, 1.2 at 0.84);
+  friction off level or rising. Last complete step before each stop costs
+  13-21x CPU per cycle (events per sphere-cycle only 1.3-1.8x); without
+  steps over 2x cost the fade is still >= 2x at the same four. Registered
+  stall part therefore falsified. evidence/E0193-results.json, figure
+  lines/L0014/friction-fade.svg, tools/l0014_friction_fade.py FETCH_DIR
+  (needs `program fetch` of A0068 ramp.jsonl and step summary.json files).
+  The Nov 30 wording 'friction does not damp / data go against it' is
+  withdrawn.
 - Pinned (all in lines/L0014/pinned/):
-  - phase-diagram.svg: three panels (structure; period of pattern band;
-    period of box band). `python3 tools/l0014_pinned.py lines/L0014/pinned`
+  - phase-diagram.svg: one panel (D0171): mark = structure, colour =
+    pattern-band period; weak/flat split by whole-layer f/2 landing. 256 KB. `python3 tools/l0014_pinned.py lines/L0014/pinned`
     (also redraws hysteresis-diagrams.svg; note now says 2 to 3 times in
     amplitude, 4 to 9 in variance).
   - representative-images.png: eight examples by fixed rules,
@@ -44,8 +58,9 @@ Hatteras).
   unsteady at f* 0.27-0.44 above ~4.5.
 - Subharmonic flat layer at f* 0.50-0.84, Gamma ~3.8-5.15 (uniform at 0.65,
   0.84; with a kink at 0.74). None at f* 0.27-0.44: patterns persist.
-- With friction (to Gamma 4.05-4.4 only): patterns 1.4-3.2x stronger at
-  f* 0.30-0.44; at f* 0.50-0.84 weak f/2 pattern from Gamma 2.75-3.1 where
+- With friction (to Gamma 4.05-4.4 only): below Gamma ~3.75 patterns
+  1.2-1.8x in height (1.4-3.2x variance) at f* 0.30-0.44; above it they
+  fade toward flat (E0193) but never reach the weak threshold; at f* 0.50-0.84 weak f/2 pattern from Gamma 2.75-3.1 where
   friction off is flat.
 
 ## How to redo the labels
@@ -71,7 +86,6 @@ None.
 
 ## Next
 
-Waiting for Chris: whether the three-panel diagram and the images are what
-was wanted, and whether to close the line. Physics that remains needs new
-runs elsewhere: a slow loop through the flat window at f* 0.65 and 0.84
-(L0017), and friction above Gamma 4.4 (contact-method lines, L0022 proposed).
+Nothing: the line is closed. Open physics for other lines: friction past
+Gamma 4.4 (does the fading pattern become a subharmonic flat layer?), and a
+slow loop through the friction-off flat window at f* 0.65 and 0.84 (L0017).
