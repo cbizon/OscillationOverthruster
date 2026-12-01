@@ -100,8 +100,8 @@ Nov 30 17:42Z. No line instruction file yet.
 
 | experiment | jobs | what | started | expected end |
 | --- | --- | --- | --- | --- |
-| E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, main engine (walls) | Nov 30 19:06Z | at Dec 1 05:30Z only ~150 cycles of settling at 1.5 after 10 h (~4 min/cycle): 3000 cycles at 3.0 needs several 2-day jobs; continue each from its checkpoint with --input |
-| E0197 | 166968-166985 (see below) | two-start holds: settle at S (1.5 flat / 2.8 pattern), then exactly 3000 cycles at G; periodic branch 525065f, line commit d446c4b, --max-cpu-hours-per-step 1e6 (no cap, D0176) | Dec 1 05:22-05:32Z | ~3 CPU-h each, done ~09:00Z; at 06:26Z 50-1450 of 3000 hold cycles done, 166978 still settling at 1.5 (slow node?), audits clean |
+| E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, main engine (walls) | Nov 30 19:06Z | sbatch limit 5 days (no continuation needed). Settling ~190 s/cycle; Gamma 3.0 ~41 s/cycle. Seed 21 at 3.0 since 05:27Z Dec 1, 150 cycles by 07:10Z, amplitude 1.29-1.36, ends ~Dec 2 16:00Z. Seeds 22, 23 failed the settle rule at 200 cycles (noise-level amplitudes 0.01-0.04), still settling at 07:29Z; each block 2.6 h. Evidence `evidence/E0188-progress-2026-12-01.json` |
+| E0197 | 166968-166985 (see below) | two-start holds: settle at S (1.5 flat / 2.8 pattern), then exactly 3000 cycles at G; periodic branch 525065f, line commit d446c4b, --max-cpu-hours-per-step 1e6 (no cap, D0176) | Dec 1 05:22-05:32Z | ~3 CPU-h each (6300-6450 CPU-s per hold). Ended by 07:29Z: 166975 (A0688), 166977 (A0689), 166979 (A0690), 166981 (A0691), all pattern-start, clean; hold amplitudes at 2.0 drift 0.7 -> 0.35-0.6, at 2.1 stay 0.86 |
 
 E0197 job map (G, seed, start): 166968 1.9/51/flat, 166969 1.9/51/pattern,
 166970 1.9/52/flat, 166971 1.9/52/pattern, 166972 1.9/53/flat,
@@ -117,8 +117,8 @@ tmp/fetch).
 
 ## Timers
 
-- Dec 1 07:09Z: follow E0188.
 - Dec 1 09:45Z: collect and judge E0197.
+- Dec 1 15:32Z: follow E0188 (have seeds 22, 23 left settling?).
 
 ## Checker's Dec 1 review (answered Dec 1 06:27Z in the line state)
 
@@ -137,8 +137,8 @@ tmp/fetch).
    (amplitude through the hold, both starts, per Gamma). If "no
    hysteresis", the onset-loop part of the line has its answer for this
    engine; the physical claim still needs a second contact method.
-2. E0188: continue from checkpoints at the 2-day limit; confirm finite
-   amplitudes once Gamma 3.0 starts; when done, label last 500 cycles with
+2. E0188: runs to the end within its 5-day limit (no continuation); seed 21
+   finite at 3.0 (confirmed); confirm 22, 23 once they reach 3.0; when done, label last 500 cycles with
    tools/pattern_shape.py, pictures at 80, 500, 1000, 2000, 3000. If squares:
    repeat with periodic sides and from a flat state at a different f*.
 3. Before any frictional run on the periodic branch: repeat the checker's

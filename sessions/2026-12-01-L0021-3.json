@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0021",
+ "instruction": "none: started by the service for job, timer",
+ "answers": [],
+ "headline": "This run was started by the timer set to follow Moon's squares jump test and by four of the eighteen onset holds finishing. One of the three jump-test seeds has reached Gamma 3.0 and formed a finite pattern. It runs about four and a half times faster per cycle there than while settling the flat layer, so all three seeds fit inside the five-day job limit and none needs continuing. Nothing was judged: the finished holds wait for their flat-start partners.",
+ "experiments": [
+  {
+   "experiment_id": "E0188",
+   "question": "Does Moon's squares jump test without friction give stripes or squares in this engine over 3000 cycles?",
+   "what_was_done": "Read the block amplitudes, energy audits and timing from the mirrored files of the three running jobs.",
+   "result": "Seed 21 settled at Gamma 1.5 after 200 cycles (about 10 hours, roughly 190 seconds a cycle), jumped to Gamma 3.0 and after 150 cycles holds a pattern of amplitude 1.29 to 1.36 in 50-cycle blocks (the flat layer is about 0.03), at about 41 seconds a cycle; at that rate it ends around Dec 2 16:00 UTC. Seeds 22 and 23 did not pass the settle rule at 200 cycles, because their flat-layer amplitudes are near the noise level and differ from block to block, so they are still settling; each further 50-cycle block costs about 2.6 hours. All audits are clean and there are no slow episodes. The jobs have a five-day limit, which leaves room for about 1400 more settling cycles.",
+   "takeaway": "The earlier forecast that the run would need several continued two-day jobs was wrong: settling was the slow part. Shape labels and pictures come when all seeds end."
+  },
+  {
+   "experiment_id": "E0197",
+   "question": "Is the in-between state near the pattern onset (Gamma 1.9 to 2.1) bistable: does a layer started flat end differently from one started patterned after 3000 cycles?",
+   "what_was_done": "Recorded the four finished jobs and checked that they ran cleanly.",
+   "result": "The four holds that finished all started from the pattern: three at Gamma 2.0 and one at 2.1. Each ran its 3000 cycles with clean audits and no slow episodes. At 2.0 the amplitude drifted down from about 0.7 to between 0.35 and 0.6; at 2.1 it stayed at 0.86.",
+   "takeaway": "No verdict yet: the registered rule compares each hold with its flat-start partner, and those are still running."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Give the settle rule a floor: treat a step as settled once its block amplitudes are all below a few times the flat-layer noise, instead of comparing two noisy 100-cycle means.",
+   "rationale": "Two of three jump-test seeds are spending 2.6 hours per extra block settling a flat layer whose amplitude is pure noise; the rule wastes time without changing what it tests."
+  },
+  {
+   "direction": "If the holds show no bistability, test the onset with a second contact method before proposing a physical claim.",
+   "rationale": "'Moon's frictionless hysteresis is not reproduced' is so far a statement about this engine only."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 688,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T07:29:00Z",
+  "actual_start": "2026-12-01T07:29:06Z",
+  "ended": "2026-12-01T07:36:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0197",
+    "reason": "14 of 18 Hatteras hold jobs still running at 07:29 UTC; wake timer 09:45 UTC, and a job ending starts the line anyway."
+   },
+   {
+    "experiment_id": "E0188",
+    "reason": "Three Hatteras jobs: seed 21 at Gamma 3.0, ends about Dec 2 16:00 UTC; seeds 22 and 23 still settling at Gamma 1.5. Wake timer 15:32 UTC."
+   }
+  ],
+  "limits_hit": "none. Only reading mirrored logs. Load average 2.6 on 40 cores at the start (/proc/loadavg); pmset does not exist on this Linux machine, so sleep and wake could not be checked. sequel-data 2.6 GB (limit 15)."
+ }
+}
