@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the continuation of the Gamma 1.8 quench run finished. The question was whether the patches of squares left after dropping a settled square pattern from Gamma 2.2 to 1.8 (f* 0.27, no friction) would fade or hold. They held: over 400 more cycles the defects healed into a clean, steady square lattice. So the dropped pattern now survives at every target from 1.8 to 1.95 and dies only at 1.7. That is still one seed per Gamma and not yet compared with the settled way up, so it is not called hysteresis. Three small follow-up jobs the checker asked for are running.",
+ "experiments": [
+  {
+   "experiment_id": "E0196",
+   "question": "Does the square pattern dropped from Gamma 2.2 to 1.8 at f* 0.27 without friction fade to flat, or hold, if the run goes on longer? The first run stopped at 300 cycles while its amplitude was falling.",
+   "what_was_done": "Continued that run for exactly 400 more cycles from its last saved state on the cluster, recording the pattern amplitude in 25-cycle blocks and height snapshots. The continuation starts exactly where the old run ended: the first stored height map is identical to the last one.",
+   "result": "The amplitude did not decay. It rose from 0.88 sphere diameters to 1.35 within about 125 cycles and then stayed between 1.376 and 1.383 for the last 275 cycles (1.38 over the last 100 cycles, varying by only 0.006). The snapshots show the defective patches of squares healing into a clean square lattice with the same 33-diameter wavelength as at 1.85 and 1.9. Energy bookkeeping clean, no slowdowns, 6.2 CPU-hours.",
+   "takeaway": "The registered outcome 'held' applies. The earlier dip to 0.74 was a transient while the pattern rearranged, which shows that a run stopped by the settling rule can end mid-rearrangement. A square pattern dropped from Gamma 2.2 now survives at 1.8, 1.85, 1.9 and 1.95 and dies only at 1.7. On the fast up-ramp (25 cycles a step), patterns only appeared around 1.9. Whether the slow, settled way up at these Gammas is flat, which is what would make this hysteresis, is known only when the f* 0.27 loop's job ends, around Dec 4."
+  },
+  {
+   "experiment_id": "E0202",
+   "question": "Is survival of the dropped pattern at Gamma 1.85 a property of the seed? The checker pointed out that each Gamma has one seed.",
+   "what_was_done": "Registered and submitted two new runs (seeds 16 and 17), each settling a pattern at Gamma 2.2 and then dropping to 1.85 for a fixed 400 cycles (about 10 CPU-hours each).",
+   "result": "Running on the cluster.",
+   "takeaway": "Not yet known."
+  },
+  {
+   "experiment_id": "E0203",
+   "question": "Is the weaker, wandering pattern after the drop to 1.95 just a slow transient, as the 1.8 run turned out to be?",
+   "what_was_done": "Registered and submitted a 400-cycle continuation of the 1.95 run from its last saved state (about 6 CPU-hours).",
+   "result": "Running on the cluster.",
+   "takeaway": "Not yet known."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Once the seed repeats are in, run one quench drop to 1.8 or 1.85 in a box whose width is not a whole number of 33-diameter wavelengths (for example 115 diameters).",
+   "rationale": "All quench runs so far fit exactly three wavelengths across the box, and the clean locked lattices could be helped by that fit. A box that frustrates the lattice would show whether survival depends on it before anything is called hysteresis."
+  },
+  {
+   "direction": "Let quench runs that showed slow rearrangement run a fixed long length before they are judged, as the new runs do.",
+   "rationale": "The 1.8 run looked as if it was fading at 300 cycles and then locked in at about 425. Judging on a run stopped by the settling rule risks reading a transient as an outcome."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 768.705,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T11:47:00Z",
+  "actual_start": "2026-12-01T11:47:34Z",
+  "ended": "2026-12-01T11:59:46Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 35,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0202",
+    "reason": "Running on Hatteras (jobs 167121 and 167123): Gamma 1.85 quench repeats with seeds 16 and 17, about 10 CPU-hours each. Their ends restart the line."
+   },
+   {
+    "experiment_id": "E0203",
+    "reason": "Running on Hatteras (job 167125): continues the Gamma 1.95 quench run 400 cycles, about 6 CPU-hours."
+   },
+   {
+    "experiment_id": "E0147",
+    "reason": "Running on Hatteras (job 166325). Ends at its 95 CPU-hour total cap around Dec 4 and is then continued."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "Running on Hatteras (job 166324)."
+   },
+   {
+    "experiment_id": "E0145",
+    "reason": "Running on Hatteras (job 166323)."
+   },
+   {
+    "experiment_id": "E0163",
+    "reason": "Running on Hatteras (job 166481)."
+   }
+  ],
+  "limits_hit": "none. No local simulations. The job that started this run (E0196, 6.16 CPU-hours on Hatteras) ended at 11:24Z, about 23 minutes before the service started the line. pmset is not available (this machine runs Linux), so sleep gaps can't be read; no stalls were seen during the run. Cores available taken from the 40 cores less the load average of about 5. 'ended' is the time of the final commit (set a minute ahead of writing, just before committing)."
+ }
+}

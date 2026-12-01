@@ -63,12 +63,21 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
   the drop", not "points to hysteresis", until E0147's way up is there; 1.85
   and 1.7 and 1.8 were below the patterned threshold on the fast pass's way up,
   1.9 just above it, 1.95 clearly patterned (checker's correction, Dec 1).
-  **1.8 is unresolved**: amplitude 0.93-1.01 until cycle 280, then 0.81, 0.74
-  in 10-cycle blocks (checker). Continued 400 more cycles from its last
-  checkpoint as **E0196** (job 166967, D0174), --gammas 2.2,1.8,1.8
-  --fixed-cycles-last 400 --blocks-json; judged per E0196's registration
-  (flat: A<0.1 and band var<0.5; held: band var>=0.5 and last 25-cycle block
-  within 0.15 of the last-200 mean; else unresolved with decay rate).
+  **1.8 resolved: held (E0196, collected Dec 1 11:50Z, job 166967, A0730,
+  6.16 CPU-h).** Continued 400 cycles from the end of the 300-cycle step (first
+  stored field of the continuation identical to the last of the old step).
+  25-cycle blocks rose 0.88 -> 1.35 by cycle 425 after the drop, then 1.376 to
+  1.383 for the last 275 cycles; last 100 cycles A 1.380, wander 0.006, band
+  var 4.37, squares, psi4 0.996. Snapshots: defects heal into a clean lattice
+  (evidence/E0196-snapshots.png). The 0.74 dip was a transient. Lesson: the
+  settle rule can stop a quench run mid-rearrangement; new quench runs use a
+  fixed 400 cycles after the drop (D0182).
+  The 1.95 range "1.03 to 1.27" is over all 400 cycles after the drop; the
+  last-100 range is 1.04 to 1.25 (checker, Dec 1).
+- Analysis recipe used for E0196 (works): `program fetch A....:out/loop`, make
+  tmp/<X>job/out and symlink out/loop -> tmp/fetch/<A>/out/loop/loop, then
+  `uv run python tools/l0017_quench.py tmp/<X>-quench.json tmp/<X>job` and
+  `tools/l0017_quench_snapshots.py OUT.png OUT.json <loop>/step-00N-g...`.
 - Pinned: `amplitude-vs-gamma.svg` (tools/l0017_amplitude_plot.py, redraw
   after each collection) and `pattern-by-frequency.svg`
   (tools/l0017_pattern_figure.py, needs the fetched A0057 fields).
@@ -87,7 +96,8 @@ chaotically.
 | E0145 | 0.38 | 166323 | 1.7 to 2.3 and back, step 0.05 (25 steps) | 95 CPU-h total and 20 CPU-h per step |
 | E0146 | 0.33 | 166324 | 1.6 to 2.2 and back, step 0.05 (25 steps) | 95 CPU-h total and 20 CPU-h per step |
 | E0147 | 0.27 | 166325 | 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2 and back (17 steps) | 95 CPU-h total and 20 CPU-h per step |
-| E0196 | 0.27 | 166967 (submitted Dec 1 05:12Z from ce946f4, 3-day limit, about 8 CPU-h) | continues E0162's 1.8 run (A0458) 400 cycles | per step 200 CPU-h (guard only) |
+| E0202 | 0.27 | 167121 (seed 16), 167123 (seed 17), submitted Dec 1 11:53Z from fda59cf, 3-day limit, about 10 CPU-h each | 2.2 settled, then 1.85 for a fixed 400 cycles (--blocks-json) | per step 200 CPU-h (guard only) |
+| E0203 | 0.27 | 167125 (submitted Dec 1 11:53Z, input A0460:out/loop) | continues E0162's 1.95 run (seed 15) 400 cycles | per step 200 CPU-h (guard only) |
 | E0163 | 0.30 | 166481 | 1.6 to 2.2 and back, step 0.05 (25 steps) | none (60 per step) |
 
 E0145 to E0147 were submitted Nov 30 01:45Z from commit 2959c0d; E0162 and
@@ -149,20 +159,21 @@ zlib scan in tmp (Greek symbols lost).
 
 ## Next
 
-1. On E0196's end (job 166967, about 8 h after Dec 1 05:12Z): `program
-   fetch A....:out/loop` (it lands at tmp/fetch/<A>/out/loop/loop; tmp/fetch
-   can be emptied by other lines mid-run, so analyse straight after the
-   fetch). Run tools/l0017_quench.py on a JOBDIR with out/loop -> that folder
-   (writes to a scratch json, not over E0162-interim.json), take step 2
-   (the 400 new cycles), snapshots with tools/l0017_quench_snapshots.py on
-   step-002-g1.8, judge per E0196's registration, write the E0196 outcome
-   and evidence/E0196-results.json, and update the 1.8 row in the line state.
+1. When E0202 / E0203 end (job ends restart the line; about 10-12 h after
+   Dec 1 11:53Z): fetch each (`A....:out/loop`), run the recipe above. E0202:
+   judge each seed by its registration (flat / held / unresolved, last 100 of
+   400 cycles) and also report A over cycles 100-200 after the drop (blocks
+   5-8 of A_by_25_cycles) to compare with seed 13 (1.52 over cycles 100-200).
+   Check step 0 at 2.2 settled into squares. E0203: locked if last-100 wander
+   < 0.05 and shape squares. Write outcomes + evidence, update the state's
+   quench statements and the plot (add E0202/E0203 to quench_points in
+   tools/l0017_amplitude_plot.py: several seeds at 1.85 -> draw each).
 2. When E0147 ends (95 CPU-h cap, about Dec 4): fetch it and the five E0162
    artifacts (A0456, A0458, A0455, A0454, A0460; stamps in the "artifacts"
    map of evidence/E0162-interim.json), compare each quench target's
    last-100 amplitude with E0147's way-up value at the same Gamma (1.7, 1.8,
    1.85, 1.9, 1.95 are its 2nd to 6th steps), write E0162's outcome (using
-   E0196 for 1.8), redraw the pinned amplitude plot. The tool rewrites the
+   E0196 for 1.8: held, 1.38; E0202 seeds for 1.85; E0203 for 1.95), redraw the pinned amplitude plot. The tool rewrites the
    interim file, so add back "artifacts", "snapshots", "made", "note_*".
 3. On collection of the loops: `program fetch`, tools/settle_loop_gap.py
    (check its branch assignment handles these Gamma lists), then

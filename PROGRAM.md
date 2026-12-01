@@ -733,6 +733,24 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), Gamma 1.8 quench continuation collected: the pattern held (ran Dec 1 11:47Z)
+
+Started by the service (job 166967 ended). Summary: `sessions/2026-12-01-L0017-2.json`.
+
+- The square pattern dropped from Gamma 2.2 to 1.8 at f* 0.27 (no friction,
+  one seed), continued 400 cycles (E0196), did not fade: its patches of
+  squares healed into a clean, steady square lattice, amplitude 1.38 D over
+  the last 100 cycles (wander 0.006 D). The dip to 0.74 D at the end of the
+  first 300 cycles was a transient. Evidence `evidence/E0196-results.json`,
+  snapshots `evidence/E0196-snapshots.png`.
+- So the dropped square pattern survives at 1.8, 1.85, 1.9 and 1.95 and dies
+  only at 1.7. Still one seed per Gamma; not yet compared with the settled
+  way up (E0147, about Dec 4), so not called hysteresis.
+- Started on Hatteras, as the checker asked: the 1.85 drop with two new seeds
+  (E0202, jobs 167121 and 167123) and 400 more cycles of the 1.95 run (E0203,
+  job 167125), which was weaker than 1.85 and 1.9. Pinned amplitude plot
+  redrawn with the new 1.8 value.
+
 ### L0017 (slow loops), last quench run collected, Gamma 1.8 run continued (ran Dec 1 05:08Z)
 
 Started by the service (quench job 166480 ended, and this line's timer).
