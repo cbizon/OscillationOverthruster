@@ -1,0 +1,363 @@
+{
+ "experiment_id": "E0172",
+ "line_id": "L0019",
+ "at": "2026-12-01T11:25:00Z",
+ "what": "Collection of the seed-2 unmodified-engine baseline job (hatteras 166635) and a descriptive judge of ride v2.2 seeds 2 and 3 against an 8-block baseline built from the part it completed. NOT the registered 10-block judge (D0180).",
+ "job": {
+  "record": "evidence/E0172/hatteras-166635.json",
+  "artifact": "A0716",
+  "state": "FAILED",
+  "cpu_hours_this_job": 20.82,
+  "outcome": "physical_failure",
+  "error": "sphere pair overlaps",
+  "failure_cycle": 842,
+  "failure_phase": 0.006425587645334539,
+  "cycles_completed": 842,
+  "cycles_requested": 1020,
+  "audit_failures": 0,
+  "worst_energy_residual": 1.554708829917869e-11,
+  "energy_gains": 0,
+  "slow_episodes": 234,
+  "slow_episode_cpu_hours_total": 22.388390135306096,
+  "slowest_episode_cpu_hours": 3.2700193589417097,
+  "run_cpu_hours_total_incl_capped_start": 23.73027337040472,
+  "bulk_baseline_step": "failed: bulk.py baseline --blocks 10 needs cycles 20-1020; trajectory ends in cycle 842"
+ },
+ "quantities_npz": {
+  "path": "A0716:out/run/quantities.npz",
+  "bytes": 1942602,
+  "sha256": "6f0f5fce72e514968681f5715548d745061f9d3ecdadd734c92e0a28d70992ba"
+ },
+ "seed2_baseline_8blocks": {
+  "command": "uv run python referee/bulk.py baseline <A0716 quantities.npz> --from-cycle 20 --cycles 100 --blocks 8",
+  "trajectory": "/Users/bizon/Projects/experiments/sequel-data/tmp/fetch/A0716/out/run/quantities.npz",
+  "from_cycle": 20,
+  "cycles_per_block": 100,
+  "period": 2,
+  "blocks": 8,
+  "threshold": 3.97,
+  "quantities": {
+   "zcm": {
+    "block_means": [
+     15.464917521405042,
+     15.474583576217723,
+     15.435639388969394,
+     15.481766361644581,
+     15.41985366491581,
+     15.457042084930162,
+     15.481854692694093,
+     15.461648969323567
+    ],
+    "mean": 15.459663282512548,
+    "sd": 0.02205186654425461
+   },
+   "thickness": {
+    "block_means": [
+     8.041182137503348,
+     7.967978071586814,
+     8.02200560032109,
+     8.073585905304475,
+     8.033570218211343,
+     7.986191462547554,
+     7.956530542720645,
+     8.007290188674594
+    ],
+    "mean": 8.011041765858732,
+    "sd": 0.03947063163522894
+   },
+   "ke_vertical": {
+    "block_means": [
+     5.946737721680654,
+     5.9256930068132405,
+     5.946116941731748,
+     5.950095636773011,
+     5.956669514494727,
+     5.923215112473872,
+     5.930462105468295,
+     5.9466599930738075
+    ],
+    "mean": 5.940706254063669,
+    "sd": 0.012423293499771641
+   },
+   "ke_horizontal": {
+    "block_means": [
+     1.7097019929124742,
+     1.6950406981572335,
+     1.7114503258867604,
+     1.7062408711331232,
+     1.709589499394923,
+     1.72301068422141,
+     1.69176639300592,
+     1.714178068491168
+    ],
+    "mean": 1.7076223166503766,
+    "sd": 0.010101231077459706
+   },
+   "temp_vertical": {
+    "block_means": [
+     2.888838098512672,
+     2.8501302472841745,
+     2.910423256054752,
+     2.9141337440718837,
+     2.9094030375225786,
+     2.867668313640229,
+     2.8820195562878257,
+     2.87647052229281
+    ],
+    "mean": 2.8873858469583658,
+    "sd": 0.022859009315297746
+   },
+   "temp_horizontal": {
+    "block_means": [
+     1.602961837064978,
+     1.5894083498386533,
+     1.6039019492590614,
+     1.6049103673603071,
+     1.6056789636741002,
+     1.6181259727653616,
+     1.5880592771025368,
+     1.6116924356813067
+    ],
+    "mean": 1.6030923940932882,
+    "sd": 0.010169173799320757
+   },
+   "plate_contact": {
+    "block_means": [
+     0.015394999999999999,
+     0.0153815625,
+     0.01569625,
+     0.0155153125,
+     0.015646875,
+     0.0154125,
+     0.015392812500000002,
+     0.01548875
+    ],
+    "mean": 0.015491132812499999,
+    "sd": 0.00012189937227687211
+   }
+  }
+ },
+ "seed3_baseline": {
+  "path": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0151/hatteras-166348/out/run/baseline.json",
+  "sha256": "469611e448396045d5649b79bc9a0399e53e9ade332364cd7580ce59cb880e79"
+ },
+ "seed2_vs_seed3_unmodified": {
+  "zcm": {
+   "seed2_8block_mean": 15.459663282512548,
+   "seed2_8block_sd": 0.02205186654425461,
+   "seed3_10block_mean": 15.437789127158373,
+   "seed3_10block_sd": 0.023641438958212635,
+   "difference_in_seed3_sd": 0.9252463605467489,
+   "sd_ratio_seed2_over_seed3": 0.93276329682099
+  },
+  "thickness": {
+   "seed2_8block_mean": 8.011041765858732,
+   "seed2_8block_sd": 0.03947063163522894,
+   "seed3_10block_mean": 8.033965134068628,
+   "seed3_10block_sd": 0.0341960187561439,
+   "difference_in_seed3_sd": -0.6703519603660951,
+   "sd_ratio_seed2_over_seed3": 1.154246402679182
+  },
+  "ke_vertical": {
+   "seed2_8block_mean": 5.940706254063669,
+   "seed2_8block_sd": 0.012423293499771641,
+   "seed3_10block_mean": 5.953295370747115,
+   "seed3_10block_sd": 0.01231823084078178,
+   "difference_in_seed3_sd": -1.021990645098703,
+   "sd_ratio_seed2_over_seed3": 1.008529038004551
+  },
+  "ke_horizontal": {
+   "seed2_8block_mean": 1.7076223166503766,
+   "seed2_8block_sd": 0.010101231077459706,
+   "seed3_10block_mean": 1.711662878361804,
+   "seed3_10block_sd": 0.005796628084998399,
+   "difference_in_seed3_sd": -0.6970538133858093,
+   "sd_ratio_seed2_over_seed3": 1.7426046538334183
+  },
+  "temp_vertical": {
+   "seed2_8block_mean": 2.8873858469583658,
+   "seed2_8block_sd": 0.022859009315297746,
+   "seed3_10block_mean": 2.917796456925344,
+   "seed3_10block_sd": 0.028131827192713045,
+   "difference_in_seed3_sd": -1.0810037243103539,
+   "sd_ratio_seed2_over_seed3": 0.8125675292509578
+  },
+  "temp_horizontal": {
+   "seed2_8block_mean": 1.6030923940932882,
+   "seed2_8block_sd": 0.010169173799320757,
+   "seed3_10block_mean": 1.6064854532079569,
+   "seed3_10block_sd": 0.00595417553354694,
+   "difference_in_seed3_sd": -0.5698621237401492,
+   "sd_ratio_seed2_over_seed3": 1.7079062822427267
+  },
+  "plate_contact": {
+   "seed2_8block_mean": 0.015491132812499999,
+   "seed2_8block_sd": 0.00012189937227687211,
+   "seed3_10block_mean": 0.015609968749999998,
+   "seed3_10block_sd": 0.00010374805992998742,
+   "difference_in_seed3_sd": -1.145428045403387,
+   "sd_ratio_seed2_over_seed3": 1.1749556797412288
+  }
+ },
+ "ride_judge": {
+  "experiment_id": "E0172",
+  "tool": "tools/ride_window_judge.py",
+  "window_from": 20,
+  "cycles": 100,
+  "period": 2,
+  "baselines": {
+   "seed3": {
+    "path": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0151/hatteras-166348/out/run/baseline.json",
+    "sha256": "469611e448396045d5649b79bc9a0399e53e9ade332364cd7580ce59cb880e79"
+   },
+   "seed2_8blocks": {
+    "path": "/Users/bizon/Projects/experiments/sequel-data/tmp/L0019/seed2-baseline-8blocks.json",
+    "sha256": "0750b48b8372a300155f9f26cf6e1af804d6fee08e4c3a5c24273f0586c3664e"
+   }
+  },
+  "runs": [
+   {
+    "job": "hatteras-166636",
+    "artifact": "A0463",
+    "state": "COMPLETED",
+    "engine": "f1c7ff1",
+    "unmodified": false,
+    "outcome": "completed",
+    "cycles_completed": 120,
+    "worst_energy_residual": 3.956662085688863e-14,
+    "energy_gains": 0,
+    "audit_failures": 0,
+    "captures_total_since_start": 28,
+    "quantities_sha256": "800f73166c758cc53ed2b1b9ffca79cd776a9f2ec1972497ac16097ef3c050f2",
+    "window": [
+     20,
+     120
+    ],
+    "means": {
+     "zcm": 15.493818205071916,
+     "thickness": 8.017667729331109,
+     "ke_vertical": 5.925254218400901,
+     "ke_horizontal": 1.7360852132126738,
+     "temp_vertical": 2.8833622392614626,
+     "temp_horizontal": 1.6279375411259922,
+     "plate_contact": 0.015407812500000001
+    },
+    "judged": true,
+    "verdicts": {
+     "seed3": {
+      "passes": false,
+      "worst_sigmas": 4.213196791782202,
+      "sigmas": {
+       "zcm": 2.3699521003174504,
+       "thickness": -0.476587782154951,
+       "ke_vertical": -2.276394452146361,
+       "ke_horizontal": 4.213196791782202,
+       "temp_vertical": -1.2240306123023774,
+       "temp_horizontal": 3.6028645439104445,
+       "plate_contact": -1.948530412389574
+      }
+     },
+     "seed2_8blocks": {
+      "passes": true,
+      "worst_sigmas": 2.817765116354039,
+      "sigmas": {
+       "zcm": 1.5488449692376354,
+       "thickness": 0.16787072306345327,
+       "ke_vertical": -1.2437954285675188,
+       "ke_horizontal": 2.817765116354039,
+       "temp_vertical": -0.17601846350403494,
+       "temp_horizontal": 2.4431824573952636,
+       "plate_contact": -0.6835171579944713
+      }
+     }
+    },
+    "ke_horizontal_by_10_cycles": {
+     "0": 0.8652,
+     "10": 1.6484,
+     "20": 1.7295,
+     "30": 1.7085,
+     "40": 1.7498,
+     "50": 1.7003,
+     "60": 1.7752,
+     "70": 1.7445,
+     "80": 1.754,
+     "90": 1.6819,
+     "100": 1.7657,
+     "110": 1.7514,
+     "120": 2.3425
+    }
+   },
+   {
+    "job": "hatteras-166637",
+    "artifact": "A0464",
+    "state": "COMPLETED",
+    "engine": "f1c7ff1",
+    "unmodified": false,
+    "outcome": "completed",
+    "cycles_completed": 120,
+    "worst_energy_residual": 4.415538388814854e-14,
+    "energy_gains": 0,
+    "audit_failures": 0,
+    "captures_total_since_start": 89,
+    "quantities_sha256": "59e5a5034233dbb4b9e990cb3e2d43a70db01f631c00e52512fc96f675aa735f",
+    "window": [
+     20,
+     120
+    ],
+    "means": {
+     "zcm": 15.442583777187012,
+     "thickness": 8.04477843426429,
+     "ke_vertical": 5.9497983609555725,
+     "ke_horizontal": 1.6496658048963377,
+     "temp_vertical": 2.929310835541021,
+     "temp_horizontal": 1.5517721892280911,
+     "plate_contact": 0.015509687500000001
+    },
+    "judged": true,
+    "verdicts": {
+     "seed3": {
+      "passes": false,
+      "worst_sigmas": 10.695368506720984,
+      "sigmas": {
+       "zcm": 0.2028070303636803,
+       "thickness": 0.3162151791052625,
+       "ke_vertical": -0.2838889639869881,
+       "ke_horizontal": -10.695368506720984,
+       "temp_vertical": 0.4093007729927906,
+       "temp_horizontal": -9.189057942884112,
+       "plate_contact": -0.9665843396750757
+      }
+     },
+     "seed2_8blocks": {
+      "passes": false,
+      "worst_sigmas": 5.737569144751605,
+      "sigmas": {
+       "zcm": -0.7745151772644356,
+       "thickness": 0.8547283640489454,
+       "ke_vertical": 0.7318596225767614,
+       "ke_horizontal": -5.737569144751605,
+       "temp_vertical": 1.8340684849626459,
+       "temp_horizontal": -5.04664448439508,
+       "plate_contact": 0.1522131505144939
+      }
+     }
+    },
+    "ke_horizontal_by_10_cycles": {
+     "0": 0.6826,
+     "10": 1.3297,
+     "20": 1.2963,
+     "30": 1.5715,
+     "40": 1.7022,
+     "50": 1.6753,
+     "60": 1.762,
+     "70": 1.6916,
+     "80": 1.7348,
+     "90": 1.7245,
+     "100": 1.6744,
+     "110": 1.6641,
+     "120": 1.9656
+    }
+   }
+  ]
+ }
+}

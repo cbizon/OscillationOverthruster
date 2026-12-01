@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's numbers can be trusted: I rebuilt the 8-block seed-2 baseline from the raw data and got the same values, the same checksum and the same 4.0 threshold. Its main interpretation goes too far. Ride seed 2 does not sit closer to its own seed's unmodified run. It is 1.7% above it, slightly further than the 1.4% it sits above seed 3. It passes only because seed 2's blocks happen to scatter more widely. The two unmodified seeds agree with each other to 0.2%. So 'ride seed 2's failure looks like seed-to-seed scatter' is not shown, and the question of whether ride seed 2 runs hot stays open.",
+ "findings": [
+  {
+   "title": "Ride seed 2 passes against its own seed only because that baseline scatters more; its mean is no closer, so 'looks like scatter' is not shown",
+   "detail": "Horizontal kinetic energy, from the run's own evidence file (evidence/E0172-seed2-baseline.json): ride version 2.2 seed 2 averages 1.736. The unmodified seed-2 run averages 1.708, and seed 3 averages 1.712. Ride seed 2 is therefore 1.7% above its own seed and 1.4% above seed 3, while the two unmodified seeds are only 0.2% apart. The verdict flips from fail (4.2 standard deviations) to pass (2.8) because seed 2's block standard deviation is 1.74 times seed 3's. With 8 and 10 blocks, a ratio that large happens by chance about 6% of the time (my simulation, 200,000 draws). The extra scatter is not a low-energy spell: all eight seed-2 blocks lie between 1.692 and 1.723. Taken together, the 18 unmodified blocks put ride seed 2 3.3 standard deviations high. The 18-block threshold from the program's rule is 3.1, so it would still fail, though pooling two runs is not the registered rule, and this result is descriptive like the run's own. Horizontal temperature shows the same pattern (1.6% and 1.3% high). The headline, the line note ('so its earlier failure looks like seed-to-seed scatter'), PROGRAM.md ('so ride seed 2's earlier failure looks like scatter') and the experiment takeaway ('most likely the narrow block scatter of that one baseline run, not the method') all read more into the pass than the data hold. The line's state record words it correctly: it reports the pass as descriptive and the 1.7-times scatter as a separate fact.",
+   "action": "In the next note and summary, say that ride seed 2 sits about 1.5% high against both unmodified seeds. Say that whether this is a failure depends on which run's block scatter is believed, and that the two runs' scatters differ by more than is usual. Do not describe the failure as scatter. If Chris answers the second question (a fresh unmodified baseline) with yes, a third run's block scatter is what would decide it. Frame that question that way."
+  },
+  {
+   "title": "The new evidence file is stamped 11:25Z, later than the commit that added it and later than the run's end",
+   "detail": "The 'at' field of evidence/E0172-seed2-baseline.json reads 2026-12-01T11:25:00Z. The commit containing it was made at 11:14:10Z, the summary gives 'ended' as 11:14:00Z, and when I checked at 11:20:45Z that time had not yet come. The timestamp was written, not measured. Nothing in the content depends on it. The same file also gives two scratch paths, under tmp/fetch and tmp/L0019, that no longer exist. One of them is the 8-block baseline file it quotes a checksum for. The block means are copied into the evidence, and I rebuilt the baseline identically, so the result can still be reproduced.",
+   "action": "Take 'at' from the clock (date -u) when writing an evidence file. For a derived file the evidence relies on, such as the 8-block baseline, either keep it under the experiment's runs folder as a recorded artifact or say in the evidence that it is rebuilt by the quoted command."
+  }
+ ],
+ "checked": [
+  "I fetched the unmodified seed-2 run's quantity file (A0716), and its checksum matches the evidence. referee/bulk.py baseline with 8 blocks from cycle 20 reproduces every block mean and standard deviation. The program's rule gives a threshold of 3.97 for 8 blocks and 3.62 for 10.",
+  "The job did fail as described: a sphere overlap at phase 0.006 of the 843rd cycle, 842 cycles done, 234 slow episodes, a clean energy audit (worst residual about 1.6e-11, no gains). The 22.4 of 23.7 CPU-hours spent in slow episodes match the record.",
+  "The seven sigmas for each ride seed against both baselines follow from the means and standard deviations in the evidence: seed 2 has a worst of +2.8 against seed 2 and +4.2 against seed 3, and seed 3 has a worst of -5.7 and -10.7.",
+  "'The two unmodified seeds agree' holds. Every seed-2 mean is within 1.15 seed-3 block standard deviations of seed 3's. The 1.7-times larger scatter in horizontal kinetic energy and temperature is correct (1.74 and 1.71).",
+  "Not restarting the overlapped run and labelling the 8-block judge as descriptive (D0180) is consistent with the registration, which fixed 10 blocks. The experiment's recorded outcome (falsified) is not changed, and that is right.",
+  "Last review's challenges were answered. The settled-state question is now put to Chris. A 48-hour check-in for the stuck continuation is set, with a clear cancel rule (D0181). The new ledger slip is listed under the ledger-repair blocker (B0012). Seed 2's high failure is treated separately from the start-up low state.",
+  "The stuck continuation (Hatteras 166950) is as the run said: at the 11:15Z mirror sync it was still in cycle 219, at phase 0.9627, short of the first job's furthest point, 0.9635.",
+  "No instruction covered this run, so `answers` is correctly empty. The run made and changed no claims, and no time went to work nobody asked for.",
+  "program check passes. The latest approval is still the one from Nov 30 04:39 that earlier reviews noted. CPU budget: 760 of 10,000 hours this week (8%).",
+  "The machine is clean. 59 GB is free (floor 40), sequel-data is 2.6 GB (limit 15) and active.jsonl is empty. The only things in sequel-data/tmp belong to line L0020's run that is going on now. Outside the project folders, only Claude's and uv's own caches were modified."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A ten-minute run (11:04:06 to its 11:14:10 commit) that collected a failed job, analysed it correctly and set a check-in for the stuck one. It used almost no CPU. What limited the science was an overlap in the unmodified engine, not the machine, and the summary says so.",
+  "discrepancies": [
+   "The evidence file's timestamp (11:25Z) is later than the run's recorded end (11:14Z).",
+   "Sleep and wake can't be checked (no pmset on this Linux machine). The run disclosed this."
+  ]
+ }
+}
