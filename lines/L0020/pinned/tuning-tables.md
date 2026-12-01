@@ -1,25 +1,30 @@
 # Grapenuts tuning: results per setting
 
-Updated 2026-11-30 17:58Z from evidence/E0168-E0174-E0183-judge.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
+Updated 2026-12-01 09:50Z from evidence/L0020-judge-2026-12-01.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
 
 Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **bulk** = the referee's rule (each quantity's 100-cycle mean, cycles 20 to 120, within 3.62 block standard deviations of a 10-block baseline) against sequel's unmodified engine; 'no baseline yet' where no run of sequel's engine or of the 1998 C code has completed the condition. **worst** = the bulk quantity furthest from the baseline, in block standard deviations, with grapenuts' and the baseline's means. **net** and **cycles** = energy error (energy change minus all booked energy flows, springs' dissipation counted) as a fraction of the booked throughput: summed over the run, and the smallest and largest single cycle; negative is a loss. **gaining contacts** = share of whole spring contacts that ended with more energy than they started with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts then the baseline engine at the same condition on Hatteras.
 
 **Gamma 3.5, f* 0.3, depth 10 has two states.** A run there settles either into the state of the baseline (horizontal kinetic energy about 1.71) or into a calmer one (about 1.27, with every bulk quantity 10 to 78 block standard deviations off). Which one depends on the seed, at every setting tried. A 'fail (calm state)' there says which state the run reached. From ten fresh starts of each code (seeds 4 to 13, evidence/E0175-states.json): grapenuts at stiffness 1e8 with 20 kicks reached the calm state in 6 and the baseline state in 4; sequel's unmodified engine reached the calm state in 2 and the baseline state in 2, and its other 6 starts never finished their first cycle. With the earlier fresh starts, grapenuts is calm in 13 of 19 and the engine in 2 of 6 (Fisher's exact test, two-sided, p = 0.18: no detectable difference, with few engine runs). In the calm state the two codes are close but not identical: taken one run at a time, each bulk mean of the engine's two calm runs lies within 2.8 grapenuts seed-to-seed standard deviations of grapenuts' calm runs (largest: vertical temperature, -2.84), and both engine runs sit slightly low in thickness, vertical kinetic energy and vertical temperature, by at most 2.1 percent (evidence/E0175-calm-state-per-run.json).
 
-**Single runs scatter more than the rule's limit allows for.** At Gamma 3.5, f* 0.5, depth 5, the vertical-temperature offset of the 15 runs judged (all settings) has a spread of 2.41 block standard deviations between runs, with no order by kicks; 2 of them fail on it. A test with fresh seeds of sequel's own engine beside grapenuts at 5, 20 and 80 kicks (E0184) measures how often a run fails there by chance.
+**At stiffness 1e8 grapenuts sits slightly off sequel's engine, whatever the kicks.** At Gamma 3.5, f* 0.5, depth 5, 6 fresh seeds of sequel's unmodified engine fail the bulk rule 0 times; 18 fresh grapenuts seeds at stiffness 1e8 (5, 20 and 80 kicks) fail 3 times. Pooled, grapenuts' vertical temperature sits 1.62 block standard deviations above the engine's fresh seeds and its layer 1.53 thicker, the same at every kick count; its runs also spread twice as widely (1.48 against 0.70 in vertical temperature). Runs failing there, all seeds, stiffness 1e8: 5 kicks 2 of 7; 10 kicks 0 of 2; 20 kicks 1 of 9; 40 kicks 1 of 3; 80 kicks 1 of 9. A test at stiffness 1e9 and 1e10 (E0199) measures whether stiffness removes the offset.
+
+**Gamma 3.5, f* 0.3, depth 15 also has two states, and neither baseline code runs there.** A grapenuts run settles either hot (horizontal kinetic energy about 2.95, layer about 13.3 thick) or cool (about 1.94, about 14.9 thick), judged over cycles 20 to 120 (hot above 2.6, cool below 2.2). Both states occur at stiffness 1e8 with 20 and with 80 kicks, so the seed decides; the softer and coarser settings were hot more often. Runs per setting: stiffness 1e+10, 320 kicks: 0 hot, 1 cool; stiffness 1e+09, 80 kicks: 0 hot, 1 cool; stiffness 1e+08, 80 kicks: 2 hot, 3 cool, 1 between; stiffness 1e+08, 40 kicks: 0 hot, 3 cool; stiffness 1e+08, 20 kicks: 5 hot, 1 cool; stiffness 1e+08, 10 kicks: 3 hot, 0 cool; stiffness 1e+08, 5 kicks: 1 hot, 0 cool; stiffness 3e+07, 20 kicks: 3 hot, 0 cool; stiffness 3e+07, 10 kicks: 1 hot, 0 cool.
+
+**3D, 60,000 spheres (width 100, depth 5.42).** Gamma 6, f* 0.84: grapenuts at stiffness 1e8 with 20 kicks, seed 1, against sequel's engine over 1,020 cycles: every bulk quantity within 1.7 block standard deviations except the plate-contact fraction, +5.2 (0.02047 against 0.02035, +0.57 percent): **fail**. CPU seconds per cycle: grapenuts 139, engine 60. Gamma 3, f* 0.44: grapenuts completes 120 cycles (190 CPU seconds per cycle); sequel's engine stops in cycle 1 at all three seeds tried and there is no 3D C code, so there is no baseline. Gamma 5, f* 0.44: grapenuts still running.
 
 ## Overview
 
 | setting | seeds | survived 120 cycles | bulk at the three conditions with a one-state baseline | two-state condition (baseline state / calm state) | CPU hours for one seed of the grid |
 |---|---|---|---|---|---|
-| stiffness 1e+10, 320 kicks | 1, 2, 3 | 13 of 13 | 3 of 3 pass | 1 / 2 | 21.4 (11 of 13 conditions finished) |
+| stiffness 1e+10, 320 kicks | 1, 2, 3 | 15 of 15 | 3 of 3 pass | 1 / 2 | 58.2 (13 of 13 conditions finished) |
 | stiffness 1e+09, 80 kicks | 1, 2, 3 | 15 of 15 | 3 of 3 pass | 0 / 3 | 16.2 (13 of 13 conditions finished) |
-| stiffness 1e+08, 80 kicks | 1, 2, 3 | 39 of 39 | 9 of 9 pass | 1 / 2 | 14.5 (13 of 13 conditions finished) |
-| stiffness 1e+08, 40 kicks | 1, 2, 3 | 28 of 28 | 8 of 9 pass | 0 / 3 | 7.9 (13 of 13 conditions finished) |
+| stiffness 1e+08, 80 kicks | 1, 2, 3, 4, 5, 6 | 42 of 42 | 9 of 9 pass | 1 / 2 | 14.5 (13 of 13 conditions finished) |
+| stiffness 1e+08, 40 kicks | 1, 2, 3 | 39 of 39 | 8 of 9 pass | 0 / 3 | 7.9 (13 of 13 conditions finished) |
 | stiffness 1e+08, 20 kicks | 1, 2, 3, 4, 5, 6 | 42 of 42 | 9 of 9 pass | 1 / 2 | 5.0 (13 of 13 conditions finished) |
-| stiffness 1e+08, 10 kicks | 1, 2 | 18 of 18 | 6 of 6 pass | 0 / 2 | 2.7 (13 of 13 conditions finished) |
+| stiffness 1e+08, 10 kicks | 1, 2, 3 | 39 of 39 | 9 of 9 pass | 0 / 3 | 2.7 (13 of 13 conditions finished) |
 | stiffness 1e+08, 5 kicks | 1 | 13 of 13 | 2 of 3 pass | 0 / 1 | 1.4 (13 of 13 conditions finished) |
-| stiffness 3e+07, 20 kicks | 1 | 13 of 13 | 3 of 3 pass | 1 / 0 | 3.7 (13 of 13 conditions finished) |
+| stiffness 3e+07, 20 kicks | 1, 2, 3 | 39 of 39 | 9 of 9 pass | 2 / 1 | 3.7 (13 of 13 conditions finished) |
+| stiffness 3e+07, 10 kicks | 1 | 9 of 9 | 3 of 3 pass | 0 / 1 | 1.2 (9 of 13 conditions finished) |
 
 ## Stiffness 1e+10, 320 kicks per contact time
 
@@ -35,8 +40,10 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | Gamma 3.5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -7.3e-06 | -1.4e-05 to -3.2e-07 | 0.0078 | 1.2e-04 | 60.3 / – |
 | Gamma 5, f* 0.3, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -3.0e-07 | -3.3e-06 to +3.2e-07 | 0.074 | 6.8e-05 | 20.1 / – |
 | Gamma 5, f* 0.3, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -4.8e-06 | -4.2e-05 to +1.3e-04 | 0.063 | 1.4e-04 | 279 / – |
+| Gamma 5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -1.1e-05 | -2.5e-05 to +1.0e-04 | 0.024 | 2.0e-04 | 440 / – |
 | Gamma 5, f* 0.5, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -1.6e-07 | -3.4e-06 to +5.8e-08 | 0.05 | 5.2e-05 | 4.86 / – |
 | Gamma 5, f* 0.5, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -5.2e-06 | -1.5e-05 to +1.0e-07 | 0.057 | 7.8e-05 | 144 / – |
+| Gamma 5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -1.3e-05 | -2.8e-05 to +2.3e-05 | 0.048 | 1.3e-04 | 663 / – |
 | Gamma 5, f* 0.44, 3D | 1 | 120/120 (0) | no baseline yet |  | -1.0e-06 | -1.6e-06 to +1.7e-07 | 0.0036 | 5.0e-05 | 48.5 / – |
 
 ## Stiffness 1e+09, 80 kicks per contact time
@@ -72,6 +79,9 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | Gamma 3.5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -9.2e-05 | -3.2e-04 to +1.6e-07 | 0.013 | 1.7e-03 | 30.8 / – |
 | Gamma 3.5, f* 0.3, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -1.1e-04 | -2.9e-04 to -3.9e-06 | 0.011 | 1.9e-03 | 30.8 / – |
 | Gamma 3.5, f* 0.3, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -9.3e-05 | -2.6e-04 to +7.0e-06 | 0.012 | 1.6e-03 | 30.2 / – |
+| Gamma 3.5, f* 0.3, depth 15 | 4 | 120/120 (0) | no baseline yet |  | -1.2e-04 | -2.5e-04 to +1.7e-05 | 0.012 | 1.7e-03 | 42.1 / – |
+| Gamma 3.5, f* 0.3, depth 15 | 5 | 120/120 (0) | no baseline yet |  | -9.3e-05 | -3.4e-04 to -7.4e-06 | 0.012 | 1.6e-03 | 39 / – |
+| Gamma 3.5, f* 0.3, depth 15 | 6 | 120/120 (0) | no baseline yet |  | -1.3e-04 | -2.8e-04 to +9.0e-05 | 0.013 | 2.0e-03 | 42.6 / – |
 | Gamma 3.5, f* 0.5, depth 5 | 1 | 120/120 (0) | pass | centre-of-mass height -2.6 (4.51 vs 4.52) | +7.4e-07 | -5.3e-06 to +2.7e-06 | 0.0012 | 4.8e-04 | 0.178 / 0.0454 |
 | Gamma 3.5, f* 0.5, depth 5 | 2 | 120/120 (0) | pass | centre-of-mass height -1.6 (4.51 vs 4.52) | +6.8e-07 | -3.4e-06 to +1.6e-06 | 0.0014 | 4.7e-04 | 0.179 / 0.0454 |
 | Gamma 3.5, f* 0.5, depth 5 | 3 | 120/120 (0) | pass | centre-of-mass height -2.3 (4.51 vs 4.52) | +6.3e-07 | -8.3e-06 to +1.7e-06 | 0.0015 | 4.9e-04 | 0.182 / 0.0454 |
@@ -114,6 +124,8 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | Gamma 3.5, f* 0.3, depth 10 | 2 | 120/120 (0) | **fail** (calm state) | horizontal kinetic energy -77.5 (1.26 vs 1.71) | -1.2e-04 | -2.6e-04 to -1.7e-05 | 0.0076 | 1.3e-03 | 5.28 / 2.29 |
 | Gamma 3.5, f* 0.3, depth 10 | 3 | 120/120 (0) | **fail** (calm state) | horizontal kinetic energy -76.5 (1.27 vs 1.71) | -1.2e-04 | -2.6e-04 to +6.1e-04 | 0.0069 | 1.2e-03 | 4.13 / 2.29 |
 | Gamma 3.5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -2.1e-04 | -5.7e-04 to +1.5e-04 | 0.01 | 1.9e-03 | 15.7 / – |
+| Gamma 3.5, f* 0.3, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -2.0e-04 | -7.3e-04 to -6.3e-06 | 0.011 | 1.6e-03 | 23.4 / – |
+| Gamma 3.5, f* 0.3, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -2.0e-04 | -4.7e-04 to +1.8e-05 | 0.011 | 1.6e-03 | 16.6 / – |
 | Gamma 3.5, f* 0.5, depth 5 | 1 | 120/120 (0) | pass | horizontal kinetic energy -1.4 (0.0907 vs 0.0915) | +2.9e-06 | -1.3e-05 to +5.6e-06 | 0.0016 | 5.3e-04 | 0.158 / 0.0454 |
 | Gamma 3.5, f* 0.5, depth 5 | 2 | 120/120 (0) | **fail** | vertical temperature +5.1 (0.382 vs 0.372) | +2.8e-06 | -1.3e-05 to +7.0e-06 | 0.0021 | 5.2e-04 | 0.216 / 0.0454 |
 | Gamma 3.5, f* 0.5, depth 5 | 3 | 120/120 (0) | pass | centre-of-mass height -2.4 (4.51 vs 4.52) | +2.7e-06 | -1.5e-05 to +6.7e-06 | 0.0016 | 5.1e-04 | 0.155 / 0.0454 |
@@ -127,14 +139,23 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | Gamma 5, f* 0.3, depth 5 | 2 | 120/120 (0) | no baseline yet |  | -4.5e-05 | -1.5e-04 to +6.4e-05 | 0.051 | 8.3e-04 | 3.45 / – |
 | Gamma 5, f* 0.3, depth 5 | 3 | 120/120 (0) | no baseline yet |  | -3.1e-05 | -8.3e-05 to +1.1e-05 | 0.018 | 8.6e-04 | 1.08 / – |
 | Gamma 5, f* 0.3, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -2.7e-04 | -7.9e-04 to +2.0e-03 | 0.059 | 1.7e-03 | 29.1 / – |
+| Gamma 5, f* 0.3, depth 10 | 2 | 120/120 (0) | no baseline yet |  | -2.7e-04 | -5.5e-04 to +1.1e-03 | 0.06 | 1.4e-03 | 37.8 / – |
+| Gamma 5, f* 0.3, depth 10 | 3 | 120/120 (0) | no baseline yet |  | -3.1e-04 | -6.8e-04 to +5.4e-04 | 0.072 | 1.6e-03 | 33.7 / – |
 | Gamma 5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -3.8e-04 | -6.2e-04 to +1.6e-03 | 0.042 | 2.2e-03 | 67 / – |
+| Gamma 5, f* 0.3, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -3.6e-04 | -5.9e-04 to +1.9e-03 | 0.03 | 2.0e-03 | 66.5 / – |
+| Gamma 5, f* 0.3, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -3.7e-04 | -6.4e-04 to +1.6e-03 | 0.049 | 1.9e-03 | 75.8 / – |
 | Gamma 5, f* 0.5, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -3.3e-05 | -1.2e-04 to +1.5e-05 | 0.0085 | 5.4e-04 | 0.49 / – |
 | Gamma 5, f* 0.5, depth 5 | 2 | 120/120 (0) | no baseline yet |  | -3.0e-05 | -8.8e-05 to +3.2e-05 | 0.013 | 6.3e-04 | 0.451 / – |
 | Gamma 5, f* 0.5, depth 5 | 3 | 120/120 (0) | no baseline yet |  | -2.8e-05 | -5.6e-05 to +2.0e-05 | 0.0064 | 4.9e-04 | 0.605 / – |
 | Gamma 5, f* 0.5, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -3.6e-04 | -6.2e-04 to +3.8e-04 | 0.056 | 1.0e-03 | 17.7 / – |
 | Gamma 5, f* 0.5, depth 10 | 2 | 120/120 (0) | no baseline yet |  | -3.6e-04 | -6.9e-04 to +1.8e-04 | 0.056 | 1.0e-03 | 16.9 / – |
+| Gamma 5, f* 0.5, depth 10 | 3 | 120/120 (0) | no baseline yet |  | -3.6e-04 | -6.5e-04 to +1.1e-04 | 0.052 | 9.2e-04 | 16.3 / – |
 | Gamma 5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -5.1e-04 | -7.6e-04 to +7.8e-04 | 0.057 | 1.6e-03 | 54.9 / – |
+| Gamma 5, f* 0.5, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -5.5e-04 | -7.9e-04 to +2.8e-04 | 0.059 | 1.5e-03 | 72.9 / – |
+| Gamma 5, f* 0.5, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -5.2e-04 | -7.7e-04 to +2.9e-04 | 0.052 | 1.6e-03 | 55.1 / – |
 | Gamma 5, f* 0.44, 3D | 1 | 120/120 (0) | no baseline yet |  | -1.5e-04 | -1.9e-04 to +2.4e-05 | 0.011 | 6.9e-04 | 29.8 / – |
+| Gamma 5, f* 0.44, 3D | 2 | 120/120 (0) | no baseline yet |  | -1.4e-04 | -1.8e-04 to -9.4e-06 | 0.011 | 6.3e-04 | 36.5 / – |
+| Gamma 5, f* 0.44, 3D | 3 | 120/120 (0) | no baseline yet |  | -1.4e-04 | -1.7e-04 to +2.9e-06 | 0.011 | 5.7e-04 | 27.5 / – |
 
 ## Stiffness 1e+08, 20 kicks per contact time
 
@@ -189,22 +210,43 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 |---|---|---|---|---|---|---|---|---|---|
 | Gamma 3.5, f* 0.3, depth 5 | 1 | 120/120 (0) | pass | vertical temperature -1.2 (1.17 vs 1.19) | +2.1e-05 | -7.4e-05 to +7.5e-05 | 0.0021 | 8.5e-04 | 0.163 / 0.0586 |
 | Gamma 3.5, f* 0.3, depth 5 | 2 | 120/120 (0) | pass | horizontal temperature -1.6 (0.38 vs 0.41) | +2.3e-05 | -6.0e-05 to +7.4e-05 | 0.0024 | 8.5e-04 | 0.21 / 0.0586 |
+| Gamma 3.5, f* 0.3, depth 5 | 3 | 120/120 (0) | pass | vertical temperature -1.4 (1.17 vs 1.19) | +2.3e-05 | -5.7e-05 to +7.6e-05 | 0.0022 | 8.6e-04 | 0.159 / 0.0586 |
 | Gamma 3.5, f* 0.3, depth 10 | 1 | 120/120 (0) | **fail** (calm state) | horizontal kinetic energy -76.6 (1.27 vs 1.71) | -9.1e-04 | -2.1e-03 to -5.4e-05 | 0.01 | 1.2e-03 | 1.51 / 2.29 |
 | Gamma 3.5, f* 0.3, depth 10 | 2 | 120/120 (0) | **fail** (calm state) | horizontal kinetic energy -77.3 (1.26 vs 1.71) | -9.5e-04 | -2.5e-03 to -1.7e-05 | 0.0085 | 1.4e-03 | 1.93 / 2.29 |
+| Gamma 3.5, f* 0.3, depth 10 | 3 | 120/120 (0) | **fail** (calm state) | horizontal kinetic energy -75.9 (1.27 vs 1.71) | -9.3e-04 | -2.5e-03 to -2.9e-05 | 0.0084 | 1.2e-03 | 1.49 / 2.29 |
 | Gamma 3.5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -1.8e-03 | -3.2e-03 to +9.2e-04 | 0.012 | 1.8e-03 | 7.68 / – |
 | Gamma 3.5, f* 0.3, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -1.7e-03 | -3.8e-03 to -8.1e-05 | 0.013 | 2.1e-03 | 7.67 / – |
+| Gamma 3.5, f* 0.3, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -1.7e-03 | -3.5e-03 to +1.7e-03 | 0.015 | 2.2e-03 | 6.2 / – |
 | Gamma 3.5, f* 0.5, depth 5 | 1 | 120/120 (0) | pass | vertical temperature -2.4 (0.368 vs 0.372) | +5.5e-05 | -1.4e-04 to +1.1e-04 | 0.0015 | 5.1e-04 | 0.137 / 0.0454 |
 | Gamma 3.5, f* 0.5, depth 5 | 2 | 120/120 (0) | pass | centre-of-mass height -1.7 (4.51 vs 4.52) | +5.3e-05 | -1.5e-04 to +8.5e-05 | 0.0017 | 5.2e-04 | 0.177 / 0.0454 |
+| Gamma 3.5, f* 0.5, depth 5 | 3 | 120/120 (0) | pass | horizontal temperature +2.3 (0.092 vs 0.0908) | +5.3e-05 | -1.9e-04 to +9.0e-05 | 0.0014 | 5.0e-04 | 0.133 / 0.0454 |
 | Gamma 3.5, f* 0.5, depth 10 | 1 | 120/120 (0) | pass | plate-contact fraction +0.9 (0.012 vs 0.0119) | -1.1e-03 | -1.7e-03 to -1.2e-04 | 0.01 | 7.7e-04 | 1.04 / 0.318 |
 | Gamma 3.5, f* 0.5, depth 10 | 2 | 120/120 (0) | pass | plate-contact fraction +2.6 (0.0122 vs 0.0119) | -1.1e-03 | -1.6e-03 to -1.1e-04 | 0.011 | 8.6e-04 | 1.3 / 0.318 |
+| Gamma 3.5, f* 0.5, depth 10 | 3 | 120/120 (0) | pass | plate-contact fraction +1.2 (0.012 vs 0.0119) | -1.2e-03 | -1.7e-03 to -1.7e-04 | 0.01 | 7.5e-04 | 1.04 / 0.318 |
 | Gamma 3.5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -2.3e-03 | -3.1e-03 to -8.0e-05 | 0.016 | 1.3e-03 | 4.18 / – |
+| Gamma 3.5, f* 0.5, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -2.3e-03 | -3.1e-03 to -1.3e-04 | 0.016 | 1.3e-03 | 5.29 / – |
+| Gamma 3.5, f* 0.5, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -2.3e-03 | -2.9e-03 to -1.2e-04 | 0.016 | 1.3e-03 | 4.18 / – |
 | Gamma 5, f* 0.3, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -4.6e-04 | -1.1e-03 to +2.5e-04 | 0.04 | 8.4e-04 | 0.706 / – |
+| Gamma 5, f* 0.3, depth 5 | 2 | 120/120 (0) | no baseline yet |  | -5.6e-04 | -1.6e-03 to +4.6e-04 | 0.068 | 9.6e-04 | 0.943 / – |
+| Gamma 5, f* 0.3, depth 5 | 3 | 120/120 (0) | no baseline yet |  | -2.8e-04 | -8.0e-04 to +1.2e-04 | 0.017 | 9.0e-04 | 0.453 / – |
 | Gamma 5, f* 0.3, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -1.8e-03 | -3.0e-03 to +2.4e-03 | 0.053 | 1.4e-03 | 9.76 / – |
+| Gamma 5, f* 0.3, depth 10 | 2 | 120/120 (0) | no baseline yet |  | -1.7e-03 | -2.8e-03 to +3.7e-03 | 0.051 | 1.3e-03 | 10.1 / – |
+| Gamma 5, f* 0.3, depth 10 | 3 | 120/120 (0) | no baseline yet |  | -1.8e-03 | -2.8e-03 to +1.8e-03 | 0.056 | 1.3e-03 | 8.26 / – |
 | Gamma 5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -2.1e-03 | -3.1e-03 to +2.2e-02 | 0.048 | 2.2e-03 | 22.2 / – |
+| Gamma 5, f* 0.3, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -2.2e-03 | -4.0e-03 to +2.5e-02 | 0.055 | 1.9e-03 | 28.7 / – |
+| Gamma 5, f* 0.3, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -2.2e-03 | -3.6e-03 to +7.1e-03 | 0.046 | 1.9e-03 | 20 / – |
 | Gamma 5, f* 0.5, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -3.4e-04 | -6.4e-04 to +2.0e-04 | 0.0073 | 5.5e-04 | 0.233 / – |
+| Gamma 5, f* 0.5, depth 5 | 2 | 120/120 (0) | no baseline yet |  | -3.2e-04 | -7.0e-04 to +1.8e-04 | 0.0084 | 6.4e-04 | 0.295 / – |
+| Gamma 5, f* 0.5, depth 5 | 3 | 120/120 (0) | no baseline yet |  | -3.7e-04 | -8.0e-04 to +2.9e-04 | 0.019 | 4.7e-04 | 0.264 / – |
 | Gamma 5, f* 0.5, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -2.1e-03 | -3.4e-03 to +1.8e-03 | 0.052 | 1.3e-03 | 4.77 / – |
+| Gamma 5, f* 0.5, depth 10 | 2 | 120/120 (0) | no baseline yet |  | -2.4e-03 | -3.8e-03 to +7.9e-04 | 0.064 | 8.9e-04 | 7.02 / – |
+| Gamma 5, f* 0.5, depth 10 | 3 | 120/120 (0) | no baseline yet |  | -2.3e-03 | -3.1e-03 to +1.8e-03 | 0.061 | 8.8e-04 | 5.28 / – |
 | Gamma 5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -2.9e-03 | -4.0e-03 to +2.9e-03 | 0.064 | 1.7e-03 | 16.3 / – |
+| Gamma 5, f* 0.5, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -2.9e-03 | -4.1e-03 to +1.2e-02 | 0.062 | 1.7e-03 | 16.2 / – |
+| Gamma 5, f* 0.5, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -2.9e-03 | -5.0e-03 to +5.5e-04 | 0.062 | 1.6e-03 | 16.1 / – |
 | Gamma 5, f* 0.44, 3D | 1 | 120/120 (0) | no baseline yet |  | -7.8e-04 | -1.1e-03 to +1.1e-03 | 0.012 | 6.3e-04 | 11.6 / – |
+| Gamma 5, f* 0.44, 3D | 2 | 120/120 (0) | no baseline yet |  | -7.8e-04 | -1.1e-03 to -5.4e-05 | 0.012 | 6.8e-04 | 11.1 / – |
+| Gamma 5, f* 0.44, 3D | 3 | 120/120 (0) | no baseline yet |  | -7.7e-04 | -1.1e-03 to -1.5e-05 | 0.012 | 5.9e-04 | 9.28 / – |
 
 ## Stiffness 1e+08, 5 kicks per contact time
 
@@ -229,18 +271,58 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | condition | seed | survived | bulk | worst | net | cycles | gaining contacts | overlap | CPU s/cycle (grapenuts / baseline) |
 |---|---|---|---|---|---|---|---|---|---|
 | Gamma 3.5, f* 0.3, depth 5 | 1 | 120/120 (0) | pass | layer thickness +1.4 (3.79 vs 3.72) | -2.9e-05 | -8.6e-05 to +6.5e-06 | 0.0027 | 1.5e-03 | 0.2 / 0.0586 |
+| Gamma 3.5, f* 0.3, depth 5 | 2 | 120/120 (0) | pass | vertical temperature +2.7 (1.23 vs 1.19) | -3.7e-05 | -8.0e-05 to +1.2e-05 | 0.003 | 1.5e-03 | 0.207 / 0.0586 |
+| Gamma 3.5, f* 0.3, depth 5 | 3 | 120/120 (0) | pass | layer thickness +1.1 (3.77 vs 3.72) | -3.4e-05 | -1.2e-04 to +1.5e-05 | 0.003 | 1.5e-03 | 0.203 / 0.0586 |
 | Gamma 3.5, f* 0.3, depth 10 | 1 | 120/120 (0) | pass | centre-of-mass height +2.5 (15.5 vs 15.4) | -5.4e-04 | -1.2e-03 to -1.3e-05 | 0.0097 | 2.7e-03 | 2.56 / 2.29 |
+| Gamma 3.5, f* 0.3, depth 10 | 2 | 120/120 (0) | pass | layer thickness +1.9 (8.1 vs 8.03) | -5.4e-04 | -1.1e-03 to -1.4e-05 | 0.0094 | 2.7e-03 | 2.55 / 2.29 |
+| Gamma 3.5, f* 0.3, depth 10 | 3 | 120/120 (0) | **fail** (calm state) | horizontal kinetic energy +5.1 (1.74 vs 1.71) | -5.3e-04 | -1.1e-03 to +1.3e-04 | 0.0094 | 2.5e-03 | 2.57 / 2.29 |
 | Gamma 3.5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -7.9e-04 | -2.4e-03 to +1.3e-05 | 0.013 | 3.3e-03 | 9.64 / – |
+| Gamma 3.5, f* 0.3, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -8.4e-04 | -1.7e-03 to +7.8e-05 | 0.012 | 3.5e-03 | 9.47 / – |
+| Gamma 3.5, f* 0.3, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -8.5e-04 | -1.6e-03 to +9.5e-04 | 0.012 | 3.4e-03 | 9.52 / – |
 | Gamma 3.5, f* 0.5, depth 5 | 1 | 120/120 (0) | pass | plate-contact fraction -3.0 (0.0224 vs 0.0227) | -1.4e-06 | -1.3e-04 to +1.4e-05 | 0.0022 | 9.3e-04 | 0.149 / 0.0454 |
+| Gamma 3.5, f* 0.5, depth 5 | 2 | 120/120 (0) | pass | vertical kinetic energy +2.8 (0.928 vs 0.924) | -1.4e-06 | -1.2e-04 to +1.9e-05 | 0.002 | 9.9e-04 | 0.147 / 0.0454 |
+| Gamma 3.5, f* 0.5, depth 5 | 3 | 120/120 (0) | pass | vertical temperature +2.6 (0.378 vs 0.372) | -3.6e-07 | -1.5e-04 to +1.5e-05 | 0.0021 | 9.4e-04 | 0.151 / 0.0454 |
 | Gamma 3.5, f* 0.5, depth 10 | 1 | 120/120 (0) | pass | vertical temperature +2.1 (0.555 vs 0.524) | -5.4e-04 | -7.6e-04 to -2.6e-05 | 0.011 | 1.8e-03 | 1.64 / 0.318 |
+| Gamma 3.5, f* 0.5, depth 10 | 2 | 120/120 (0) | pass | plate-contact fraction +2.9 (0.0122 vs 0.0119) | -5.3e-04 | -7.1e-04 to -4.4e-05 | 0.011 | 1.6e-03 | 1.65 / 0.318 |
+| Gamma 3.5, f* 0.5, depth 10 | 3 | 120/120 (0) | pass | plate-contact fraction +1.7 (0.0121 vs 0.0119) | -5.4e-04 | -7.1e-04 to -5.4e-05 | 0.011 | 1.5e-03 | 1.65 / 0.318 |
 | Gamma 3.5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -1.2e-03 | -1.7e-03 to -6.2e-05 | 0.016 | 2.5e-03 | 6.16 / – |
+| Gamma 3.5, f* 0.5, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -1.2e-03 | -1.7e-03 to -6.7e-05 | 0.016 | 2.4e-03 | 6.24 / – |
+| Gamma 3.5, f* 0.5, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -1.2e-03 | -1.5e-03 to -4.6e-05 | 0.015 | 2.2e-03 | 6.23 / – |
 | Gamma 5, f* 0.3, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -2.4e-04 | -5.9e-04 to +2.9e-04 | 0.038 | 1.7e-03 | 0.879 / – |
+| Gamma 5, f* 0.3, depth 5 | 2 | 120/120 (0) | no baseline yet |  | -2.6e-04 | -7.8e-04 to +1.3e-04 | 0.035 | 1.7e-03 | 0.927 / – |
+| Gamma 5, f* 0.3, depth 5 | 3 | 120/120 (0) | no baseline yet |  | -1.8e-04 | -4.0e-04 to +5.8e-05 | 0.033 | 2.0e-03 | 0.864 / – |
 | Gamma 5, f* 0.3, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -8.7e-04 | -1.3e-03 to +1.6e-03 | 0.055 | 2.6e-03 | 11.8 / – |
+| Gamma 5, f* 0.3, depth 10 | 2 | 120/120 (0) | no baseline yet |  | -7.9e-04 | -1.6e-03 to +7.5e-03 | 0.053 | 2.3e-03 | 11.3 / – |
+| Gamma 5, f* 0.3, depth 10 | 3 | 120/120 (0) | no baseline yet |  | -8.1e-04 | -1.5e-03 to +2.1e-03 | 0.046 | 2.3e-03 | 10.7 / – |
 | Gamma 5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -1.0e-03 | -1.5e-03 to +3.8e-03 | 0.042 | 3.5e-03 | 27.2 / – |
+| Gamma 5, f* 0.3, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -1.0e-03 | -1.9e-03 to +6.3e-03 | 0.036 | 5.0e-03 | 23.3 / – |
+| Gamma 5, f* 0.3, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -1.0e-03 | -1.6e-03 to +3.1e-03 | 0.023 | 4.6e-03 | 20.7 / – |
 | Gamma 5, f* 0.5, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -2.1e-04 | -4.0e-04 to +5.8e-05 | 0.0098 | 1.1e-03 | 0.349 / – |
+| Gamma 5, f* 0.5, depth 5 | 2 | 120/120 (0) | no baseline yet |  | -2.1e-04 | -3.0e-04 to +3.1e-05 | 0.0096 | 1.0e-03 | 0.342 / – |
+| Gamma 5, f* 0.5, depth 5 | 3 | 120/120 (0) | no baseline yet |  | -2.0e-04 | -2.9e-04 to +3.8e-05 | 0.0086 | 1.2e-03 | 0.326 / – |
 | Gamma 5, f* 0.5, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -1.1e-03 | -1.9e-03 to +1.2e-03 | 0.051 | 1.9e-03 | 7.23 / – |
+| Gamma 5, f* 0.5, depth 10 | 2 | 120/120 (0) | no baseline yet |  | -1.1e-03 | -1.7e-03 to +2.8e-03 | 0.049 | 1.7e-03 | 7.18 / – |
+| Gamma 5, f* 0.5, depth 10 | 3 | 120/120 (0) | no baseline yet |  | -1.2e-03 | -1.8e-03 to +3.4e-03 | 0.055 | 1.6e-03 | 7.59 / – |
 | Gamma 5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -1.5e-03 | -2.0e-03 to +2.6e-03 | 0.058 | 2.5e-03 | 27.1 / – |
+| Gamma 5, f* 0.5, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -1.5e-03 | -2.4e-03 to +2.3e-03 | 0.056 | 3.2e-03 | 27.1 / – |
+| Gamma 5, f* 0.5, depth 15 | 3 | 120/120 (0) | no baseline yet |  | -1.4e-03 | -2.2e-03 to +9.9e-03 | 0.053 | 2.4e-03 | 20.5 / – |
 | Gamma 5, f* 0.44, 3D | 1 | 120/120 (0) | no baseline yet |  | -4.6e-04 | -5.9e-04 to +1.3e-04 | 0.013 | 1.3e-03 | 15.4 / – |
+| Gamma 5, f* 0.44, 3D | 2 | 120/120 (0) | no baseline yet |  | -4.7e-04 | -6.1e-04 to +1.8e-05 | 0.013 | 1.3e-03 | 15.3 / – |
+| Gamma 5, f* 0.44, 3D | 3 | 120/120 (0) | no baseline yet |  | -4.7e-04 | -6.2e-04 to -2.8e-05 | 0.012 | 1.1e-03 | 18.9 / – |
+
+## Stiffness 3e+07, 10 kicks per contact time
+
+| condition | seed | survived | bulk | worst | net | cycles | gaining contacts | overlap | CPU s/cycle (grapenuts / baseline) |
+|---|---|---|---|---|---|---|---|---|---|
+| Gamma 3.5, f* 0.3, depth 5 | 1 | 120/120 (0) | pass | vertical temperature +1.8 (1.22 vs 1.19) | -8.4e-05 | -2.4e-04 to +3.1e-05 | 0.0028 | 1.5e-03 | 0.174 / 0.0586 |
+| Gamma 3.5, f* 0.3, depth 10 | 1 | 120/120 (0) | **fail** (calm state) | horizontal kinetic energy -24.5 (1.57 vs 1.71) | -1.5e-03 | -3.6e-03 to -6.6e-05 | 0.011 | 2.5e-03 | 1.56 / 2.29 |
+| Gamma 3.5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -2.3e-03 | -4.3e-03 to +6.9e-04 | 0.012 | 3.6e-03 | 5.63 / – |
+| Gamma 3.5, f* 0.5, depth 5 | 1 | 120/120 (0) | pass | horizontal temperature -2.0 (0.0897 vs 0.0908) | +3.5e-05 | -4.2e-04 to +9.0e-05 | 0.002 | 9.1e-04 | 0.141 / 0.0454 |
+| Gamma 3.5, f* 0.5, depth 10 | 1 | 120/120 (0) | pass | plate-contact fraction +1.7 (0.0121 vs 0.0119) | -1.6e-03 | -2.4e-03 to -1.5e-04 | 0.012 | 1.6e-03 | 1.08 / 0.318 |
+| Gamma 3.5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -2.9e-03 | -4.0e-03 to -1.2e-04 | 0.017 | 2.4e-03 | 3.67 / – |
+| Gamma 5, f* 0.3, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -7.9e-04 | -1.3e-03 to +1.1e-03 | 0.025 | 1.6e-03 | 0.664 / – |
+| Gamma 5, f* 0.3, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -2.3e-03 | -4.3e-03 to +1.1e-02 | 0.058 | 3.2e-03 | 8.42 / – |
+| Gamma 5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -2.4e-03 | -3.8e-03 to +7.5e-05 | 0.021 | 3.9e-03 | 14.3 / – |
 
 ## Conditions with no baseline: bulk means by setting
 
@@ -252,12 +334,13 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 |---|---|---|---|---|---|---|---|---|
 | stiffness 1e+10, 320 kicks | 1 | 22.19 | 14.98 | 9.816 | 1.943 | 6.031 | 1.819 | 0.01463 |
 | stiffness 1e+09, 80 kicks | 1 | 22.13 | 14.77 | 9.765 | 1.963 | 5.969 | 1.84 | 0.01459 |
-| stiffness 1e+08, 80 kicks | 1, 2, 3 | 22.26 (0.067) | 14.61 (1.2) | 9.743 (0.27) | 2.088 (0.47) | 5.896 (0.39) | 1.981 (0.52) | 0.01433 (0.00079) |
-| stiffness 1e+08, 40 kicks | 1 | 22.24 | 15.01 | 9.837 | 1.931 | 6.051 | 1.807 | 0.01461 |
+| stiffness 1e+08, 80 kicks | 1, 2, 3, 4, 5, 6 | 22.3 (0.26) | 14.19 (1.8) | 9.652 (0.4) | 2.354 (1) | 5.751 (0.62) | 2.277 (1.1) | 0.01395 (0.0016) |
+| stiffness 1e+08, 40 kicks | 1, 2, 3 | 22.24 (0.039) | 14.93 (0.15) | 9.825 (0.019) | 1.932 (0.0082) | 6.025 (0.046) | 1.81 (0.0079) | 0.01458 (7.5e-05) |
 | stiffness 1e+08, 20 kicks | 1, 2, 3, 4, 5, 6 | 22.4 (0.32) | 13.56 (1.6) | 9.527 (0.38) | 2.78 (1) | 5.539 (0.61) | 2.748 (1.1) | 0.01337 (0.0017) |
-| stiffness 1e+08, 10 kicks | 1, 2 | 22.41 (0.0052) | 13.28 (0.12) | 9.472 (0.06) | 2.958 (0.0057) | 5.456 (0.07) | 2.943 (0.0081) | 0.01314 (4.4e-05) |
+| stiffness 1e+08, 10 kicks | 1, 2, 3 | 22.41 (0.011) | 13.29 (0.12) | 9.478 (0.06) | 2.956 (0.0091) | 5.463 (0.07) | 2.941 (0.011) | 0.01313 (4.4e-05) |
 | stiffness 1e+08, 5 kicks | 1 | 22.45 | 13.32 | 9.485 | 2.937 | 5.485 | 2.919 | 0.01314 |
-| stiffness 3e+07, 20 kicks | 1 | 22.41 | 13.71 | 9.524 | 2.669 | 5.54 | 2.615 | 0.01335 |
+| stiffness 3e+07, 20 kicks | 1, 2, 3 | 22.43 (0.059) | 13.42 (0.46) | 9.486 (0.068) | 2.859 (0.29) | 5.474 (0.11) | 2.83 (0.32) | 0.01318 (0.00027) |
+| stiffness 3e+07, 10 kicks | 1 | 22.49 | 13.33 | 9.498 | 2.956 | 5.485 | 2.94 | 0.0131 |
 
 ### Gamma 3.5, f* 0.5, depth 15
 
@@ -268,9 +351,10 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 80 kicks | 1, 2, 3 | 13.7 (0.16) | 6.119 (0.15) | 3.104 (0.051) | 0.4087 (0.13) | 1.075 (0.083) | 0.4011 (0.13) | 0.007909 (0.00043) |
 | stiffness 1e+08, 40 kicks | 1, 2, 3 | 13.78 (0.076) | 6.023 (0.071) | 3.072 (0.029) | 0.4774 (0.054) | 1.028 (0.04) | 0.4732 (0.057) | 0.007662 (0.00018) |
 | stiffness 1e+08, 20 kicks | 1, 2, 3 | 13.77 (0.13) | 6.016 (0.096) | 3.067 (0.033) | 0.4613 (0.084) | 1.022 (0.076) | 0.457 (0.087) | 0.007704 (0.00041) |
-| stiffness 1e+08, 10 kicks | 1 | 13.77 | 6.009 | 3.063 | 0.4623 | 1.02 | 0.4578 | 0.007691 |
+| stiffness 1e+08, 10 kicks | 1, 2, 3 | 13.79 (0.045) | 5.997 (0.032) | 3.06 (0.017) | 0.4788 (0.03) | 1.01 (0.028) | 0.475 (0.03) | 0.007642 (0.00012) |
 | stiffness 1e+08, 5 kicks | 1 | 13.8 | 6.001 | 3.064 | 0.4967 | 1.015 | 0.4934 | 0.007641 |
-| stiffness 3e+07, 20 kicks | 1 | 13.78 | 6.038 | 3.084 | 0.4985 | 1.041 | 0.4956 | 0.007775 |
+| stiffness 3e+07, 20 kicks | 1, 2, 3 | 13.8 (0.031) | 6.024 (0.031) | 3.077 (0.019) | 0.4954 (0.0054) | 1.033 (0.026) | 0.492 (0.0061) | 0.007689 (0.00014) |
+| stiffness 3e+07, 10 kicks | 1 | 13.63 | 6.201 | 3.141 | 0.3696 | 1.122 | 0.3598 | 0.008261 |
 
 ### Gamma 5, f* 0.3, depth 5
 
@@ -281,9 +365,10 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 80 kicks | 1, 2, 3 | 11.99 (0.24) | 3.112 (1.3) | 7.309 (0.26) | 0.1269 (0.088) | 0.6715 (0.69) | 0.1242 (0.086) | 0.02556 (0.0032) |
 | stiffness 1e+08, 40 kicks | 1, 2, 3 | 12.01 (0.2) | 4.241 (3.9) | 7.07 (0.82) | 0.1912 (0.21) | 1.8 (3.8) | 0.186 (0.21) | 0.0236 (0.0063) |
 | stiffness 1e+08, 20 kicks | 1, 2, 3 | 11.98 (0.086) | 4.317 (4.8) | 7.132 (0.82) | 0.1798 (0.23) | 2.133 (5.1) | 0.1748 (0.22) | 0.02453 (0.0062) |
-| stiffness 1e+08, 10 kicks | 1 | 12.01 | 3.052 | 7.346 | 0.1243 | 0.5519 | 0.1213 | 0.02585 |
+| stiffness 1e+08, 10 kicks | 1, 2, 3 | 11.99 (0.18) | 4.224 (4.5) | 7.155 (0.75) | 0.1766 (0.23) | 1.953 (4.5) | 0.1718 (0.22) | 0.02431 (0.0067) |
 | stiffness 1e+08, 5 kicks | 1 | 11.95 | 2.916 | 7.341 | 0.1103 | 0.5343 | 0.1087 | 0.0261 |
-| stiffness 3e+07, 20 kicks | 1 | 12.01 | 3.069 | 7.324 | 0.129 | 0.5535 | 0.1275 | 0.02563 |
+| stiffness 3e+07, 20 kicks | 1, 2, 3 | 12.02 (0.1) | 3.534 (1.8) | 7.219 (0.38) | 0.151 (0.076) | 1.094 (1.8) | 0.1482 (0.075) | 0.02473 (0.004) |
+| stiffness 3e+07, 10 kicks | 1 | 12.07 | 3.266 | 7.265 | 0.1662 | 0.6264 | 0.1636 | 0.02513 |
 
 ### Gamma 5, f* 0.3, depth 10
 
@@ -292,23 +377,26 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+10, 320 kicks | 1 | 23.43 | 4.975 | 14.79 | 0.1755 | 0.6138 | 0.1604 | 0.01419 |
 | stiffness 1e+09, 80 kicks | 1 | 23.42 | 4.595 | 14.87 | 0.1497 | 0.5244 | 0.1378 | 0.01416 |
 | stiffness 1e+08, 80 kicks | 1, 2, 3 | 23.5 (0.12) | 5.031 (0.62) | 14.82 (0.18) | 0.1843 (0.075) | 0.6316 (0.18) | 0.1692 (0.067) | 0.01431 (0.00049) |
-| stiffness 1e+08, 40 kicks | 1 | 23.45 | 5.104 | 14.72 | 0.2416 | 0.6168 | 0.2265 | 0.01426 |
+| stiffness 1e+08, 40 kicks | 1, 2, 3 | 23.42 (0.17) | 4.787 (0.68) | 14.85 (0.22) | 0.1659 (0.12) | 0.5534 (0.15) | 0.1545 (0.12) | 0.01437 (0.00025) |
 | stiffness 1e+08, 20 kicks | 1, 2, 3 | 23.43 (0.017) | 4.735 (0.54) | 14.88 (0.18) | 0.1582 (0.068) | 0.5465 (0.16) | 0.1467 (0.061) | 0.01431 (9.2e-05) |
-| stiffness 1e+08, 10 kicks | 1 | 23.51 | 5.658 | 14.45 | 0.3691 | 0.8325 | 0.3371 | 0.01408 |
+| stiffness 1e+08, 10 kicks | 1, 2, 3 | 23.51 (0.086) | 5.294 (0.73) | 14.66 (0.34) | 0.2657 (0.17) | 0.7044 (0.25) | 0.2441 (0.15) | 0.01417 (0.00025) |
 | stiffness 1e+08, 5 kicks | 1 | 23.4 | 4.872 | 14.81 | 0.178 | 0.5825 | 0.1661 | 0.01428 |
-| stiffness 3e+07, 20 kicks | 1 | 23.48 | 5.007 | 14.81 | 0.193 | 0.6342 | 0.175 | 0.01444 |
+| stiffness 3e+07, 20 kicks | 1, 2, 3 | 23.49 (0.021) | 5.409 (0.77) | 14.59 (0.42) | 0.2869 (0.18) | 0.7699 (0.3) | 0.266 (0.17) | 0.01427 (0.0004) |
+| stiffness 3e+07, 10 kicks | 1 | 23.55 | 5.091 | 14.8 | 0.219 | 0.649 | 0.2003 | 0.01435 |
 
 ### Gamma 5, f* 0.3, depth 15
 
 | setting | seeds | centre-of-mass height | layer thickness | vertical kinetic energy | horizontal kinetic energy | vertical temperature | horizontal temperature | plate-contact fraction |
 |---|---|---|---|---|---|---|---|---|
+| stiffness 1e+10, 320 kicks | 1 | 35.39 | 12.13 | 17.94 | 3.093 | 2.793 | 1.229 | 0.007583 |
 | stiffness 1e+09, 80 kicks | 1 | 35.12 | 11.44 | 18.79 | 2.269 | 2.597 | 1.057 | 0.008248 |
 | stiffness 1e+08, 80 kicks | 1, 2, 3 | 35.22 (0.29) | 9.795 (3.5) | 20.14 (2.9) | 1.617 (1.9) | 1.829 (1.5) | 0.7472 (0.68) | 0.008754 (0.0012) |
-| stiffness 1e+08, 40 kicks | 1 | 35.17 | 9.16 | 20.45 | 1.408 | 1.612 | 0.6458 | 0.008829 |
+| stiffness 1e+08, 40 kicks | 1, 2, 3 | 35.3 (0.56) | 10.05 (4.7) | 19.75 (4.6) | 1.834 (3) | 2.008 (2.2) | 0.7994 (0.95) | 0.008454 (0.0021) |
 | stiffness 1e+08, 20 kicks | 1, 2, 3 | 35.21 (0.59) | 10.23 (5.3) | 19.86 (5.1) | 1.663 (3.3) | 1.966 (2.3) | 0.831 (1.1) | 0.008658 (0.0023) |
-| stiffness 1e+08, 10 kicks | 1 | 35.17 | 8.563 | 21.77 | 0.4973 | 1.202 | 0.3778 | 0.009322 |
+| stiffness 1e+08, 10 kicks | 1, 2, 3 | 35.25 (0.26) | 9.068 (1.4) | 21.04 (1.9) | 1.038 (1.5) | 1.493 (0.68) | 0.5574 (0.41) | 0.009019 (0.00082) |
 | stiffness 1e+08, 5 kicks | 1 | 35.13 | 13.35 | 16.08 | 3.914 | 3.856 | 1.541 | 0.007213 |
-| stiffness 3e+07, 20 kicks | 1 | 35.46 | 9.202 | 20.52 | 1.443 | 1.624 | 0.6167 | 0.008668 |
+| stiffness 3e+07, 20 kicks | 1, 2, 3 | 35.51 (0.084) | 11.28 (3.9) | 18.53 (3.8) | 2.689 (2.4) | 2.586 (1.7) | 1.047 (0.85) | 0.007871 (0.0015) |
+| stiffness 3e+07, 10 kicks | 1 | 35.38 | 13.36 | 16.09 | 4.287 | 3.548 | 1.572 | 0.006964 |
 
 ### Gamma 5, f* 0.44, 3D, 2400 spheres
 
@@ -317,11 +405,11 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+10, 320 kicks | 1 | 7.729 | 2.826 | 3.149 | 0.3007 | 0.2776 | 0.1512 | 0.0205 |
 | stiffness 1e+09, 80 kicks | 1 | 7.723 | 2.831 | 3.133 | 0.3058 | 0.2812 | 0.1534 | 0.02023 |
 | stiffness 1e+08, 80 kicks | 1, 2, 3 | 7.717 (0.0057) | 2.858 (0.031) | 3.089 (0.064) | 0.3378 (0.039) | 0.2814 (0.0069) | 0.1593 (0.0049) | 0.02034 (0.00047) |
-| stiffness 1e+08, 40 kicks | 1 | 7.729 | 2.863 | 3.085 | 0.3413 | 0.285 | 0.1595 | 0.02014 |
+| stiffness 1e+08, 40 kicks | 1, 2, 3 | 7.706 (0.034) | 2.836 (0.041) | 3.131 (0.076) | 0.3039 (0.065) | 0.2793 (0.011) | 0.158 (0.011) | 0.02061 (0.00071) |
 | stiffness 1e+08, 20 kicks | 1, 2, 3 | 7.707 (0.013) | 2.833 (0.11) | 3.125 (0.19) | 0.3051 (0.1) | 0.283 (0.019) | 0.1607 (0.028) | 0.02042 (0.00093) |
-| stiffness 1e+08, 10 kicks | 1 | 7.719 | 2.861 | 3.087 | 0.3436 | 0.2752 | 0.1564 | 0.02049 |
+| stiffness 1e+08, 10 kicks | 1, 2, 3 | 7.717 (0.0052) | 2.829 (0.081) | 3.134 (0.12) | 0.3066 (0.076) | 0.2823 (0.02) | 0.155 (0.025) | 0.02042 (0.00054) |
 | stiffness 1e+08, 5 kicks | 1 | 7.662 | 2.738 | 3.237 | 0.1999 | 0.2822 | 0.1713 | 0.02083 |
-| stiffness 3e+07, 20 kicks | 1 | 7.706 | 2.89 | 3.039 | 0.3426 | 0.3066 | 0.1807 | 0.01995 |
+| stiffness 3e+07, 20 kicks | 1, 2, 3 | 7.696 (0.031) | 2.846 (0.087) | 3.106 (0.13) | 0.2996 (0.073) | 0.2982 (0.016) | 0.1762 (0.024) | 0.02022 (0.00052) |
 
 ### Gamma 5, f* 0.5, depth 5
 
@@ -332,9 +420,9 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 80 kicks | 1, 2, 3 | 5.969 (0.027) | 2.16 (0.019) | 2.518 (0.022) | 0.078 (0.0063) | 0.2923 (0.013) | 0.0769 (0.0064) | 0.02848 (0.00064) |
 | stiffness 1e+08, 40 kicks | 1, 2, 3 | 5.975 (0.023) | 2.174 (0.036) | 2.517 (0.022) | 0.07775 (0.005) | 0.2926 (0.02) | 0.07667 (0.005) | 0.02847 (0.0004) |
 | stiffness 1e+08, 20 kicks | 1, 2, 3 | 5.98 (0.043) | 2.181 (0.086) | 2.508 (0.044) | 0.08244 (0.016) | 0.2988 (0.034) | 0.08131 (0.016) | 0.02824 (0.00094) |
-| stiffness 1e+08, 10 kicks | 1 | 5.994 | 2.209 | 2.5 | 0.08282 | 0.2985 | 0.08203 | 0.02818 |
+| stiffness 1e+08, 10 kicks | 1, 2, 3 | 5.987 (0.024) | 2.186 (0.095) | 2.507 (0.05) | 0.08157 (0.017) | 0.3079 (0.02) | 0.08061 (0.016) | 0.028 (0.00027) |
 | stiffness 1e+08, 5 kicks | 1 | 5.978 | 2.171 | 2.512 | 0.0795 | 0.2818 | 0.07801 | 0.02856 |
-| stiffness 3e+07, 20 kicks | 1 | 6.003 | 2.2 | 2.525 | 0.08157 | 0.3034 | 0.08034 | 0.02839 |
+| stiffness 3e+07, 20 kicks | 1, 2, 3 | 6.003 (0.017) | 2.222 (0.044) | 2.495 (0.048) | 0.08821 (0.013) | 0.3109 (0.016) | 0.08702 (0.013) | 0.0279 (0.00083) |
 
 ### Gamma 5, f* 0.5, depth 10
 
@@ -343,21 +431,22 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+10, 320 kicks | 1 | 11.42 | 3.496 | 5.286 | 0.07569 | 0.2409 | 0.07119 | 0.01553 |
 | stiffness 1e+09, 80 kicks | 1 | 11.36 | 3.448 | 5.287 | 0.06934 | 0.222 | 0.06573 | 0.01567 |
 | stiffness 1e+08, 80 kicks | 1, 2, 3 | 11.4 (0.053) | 3.415 (0.15) | 5.302 (0.045) | 0.06938 (0.022) | 0.2183 (0.04) | 0.06606 (0.02) | 0.01553 (5e-05) |
-| stiffness 1e+08, 40 kicks | 1, 2 | 11.37 (0.029) | 3.375 (0.014) | 5.316 (0.0019) | 0.06363 (0.0041) | 0.2156 (0.0036) | 0.06026 (0.0032) | 0.01555 (0.0001) |
+| stiffness 1e+08, 40 kicks | 1, 2, 3 | 11.38 (0.047) | 3.368 (0.028) | 5.323 (0.019) | 0.06198 (0.007) | 0.2131 (0.0093) | 0.05903 (0.0053) | 0.0155 (0.00021) |
 | stiffness 1e+08, 20 kicks | 1, 2, 3 | 11.38 (0.042) | 3.399 (0.092) | 5.307 (0.022) | 0.06461 (0.013) | 0.216 (0.027) | 0.06158 (0.011) | 0.0156 (7.6e-05) |
-| stiffness 1e+08, 10 kicks | 1 | 11.44 | 3.504 | 5.286 | 0.07523 | 0.2427 | 0.07187 | 0.01554 |
+| stiffness 1e+08, 10 kicks | 1, 2, 3 | 11.4 (0.07) | 3.439 (0.12) | 5.295 (0.025) | 0.07087 (0.0089) | 0.2261 (0.033) | 0.0676 (0.009) | 0.01558 (0.0002) |
 | stiffness 1e+08, 5 kicks | 1 | 11.37 | 3.312 | 5.36 | 0.05385 | 0.2016 | 0.05204 | 0.01562 |
-| stiffness 3e+07, 20 kicks | 1 | 11.42 | 3.5 | 5.268 | 0.07968 | 0.2384 | 0.07418 | 0.01549 |
+| stiffness 3e+07, 20 kicks | 1, 2, 3 | 11.41 (0.062) | 3.433 (0.15) | 5.304 (0.06) | 0.06901 (0.02) | 0.2299 (0.023) | 0.06522 (0.017) | 0.01549 (5.9e-05) |
 
 ### Gamma 5, f* 0.5, depth 15
 
 | setting | seeds | centre-of-mass height | layer thickness | vertical kinetic energy | horizontal kinetic energy | vertical temperature | horizontal temperature | plate-contact fraction |
 |---|---|---|---|---|---|---|---|---|
+| stiffness 1e+10, 320 kicks | 1 | 17.05 | 5.142 | 7.907 | 0.1103 | 0.3021 | 0.1031 | 0.0103 |
 | stiffness 1e+09, 80 kicks | 1 | 16.99 | 5.183 | 7.857 | 0.1277 | 0.3012 | 0.1149 | 0.01044 |
 | stiffness 1e+08, 80 kicks | 1, 2, 3 | 17.03 (0.053) | 5.065 (0.12) | 7.93 (0.037) | 0.1132 (0.02) | 0.285 (0.034) | 0.1058 (0.019) | 0.0104 (9.7e-05) |
-| stiffness 1e+08, 40 kicks | 1 | 17.06 | 5.186 | 7.894 | 0.1203 | 0.3143 | 0.1123 | 0.0104 |
+| stiffness 1e+08, 40 kicks | 1, 2, 3 | 17.05 (0.025) | 5.141 (0.16) | 7.904 (0.059) | 0.1229 (0.029) | 0.3006 (0.031) | 0.1143 (0.025) | 0.01042 (0.00023) |
 | stiffness 1e+08, 20 kicks | 1, 2, 3 | 17 (0.016) | 5.101 (0.077) | 7.902 (0.042) | 0.125 (0.015) | 0.2908 (0.015) | 0.1146 (0.011) | 0.01049 (0.00016) |
-| stiffness 1e+08, 10 kicks | 1 | 17.05 | 5.153 | 7.899 | 0.1277 | 0.2994 | 0.1173 | 0.01036 |
+| stiffness 1e+08, 10 kicks | 1, 2, 3 | 17.05 (0.099) | 5.212 (0.14) | 7.868 (0.081) | 0.1383 (0.02) | 0.316 (0.035) | 0.124 (0.012) | 0.01042 (0.00023) |
 | stiffness 1e+08, 5 kicks | 1 | 17.01 | 5.27 | 7.839 | 0.1323 | 0.33 | 0.1185 | 0.01055 |
-| stiffness 3e+07, 20 kicks | 1 | 17.08 | 5.146 | 7.932 | 0.1079 | 0.3042 | 0.1009 | 0.01041 |
+| stiffness 3e+07, 20 kicks | 1, 2, 3 | 17.06 (0.046) | 5.18 (0.19) | 7.905 (0.064) | 0.1221 (0.037) | 0.3155 (0.044) | 0.1123 (0.03) | 0.01045 (7.9e-05) |
 

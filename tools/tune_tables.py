@@ -75,18 +75,60 @@ def two_state_text(states):
 
 
 def scatter_text(rows):
-    """Seed scatter of the bulk offsets at Gamma 3.5, f* 0.5, depth 5, all settings pooled."""
-    import statistics
-    sel = [r for r in rows if r.get("quantities") and r["cond"] == dict(gamma=3.5, f_star=0.5, depth=5.0)]
-    if len(sel) < 3:
+    """Seed-scatter test at Gamma 3.5, f* 0.5, depth 5 (evidence/E0184-offsets.json, E0184-results.json)."""
+    off_path = HERE / "evidence" / "E0184-offsets.json"
+    res_path = HERE / "evidence" / "E0184-results.json"
+    if not off_path.exists():
         return ""
-    v = [r["quantities"]["temp_vertical"]["sigmas"] for r in sel]
-    fails = sum(not r["bulk_passes"] for r in sel)
-    return (f"**Single runs scatter more than the rule's limit allows for.** At Gamma 3.5, f* 0.5, depth 5, the "
-            f"vertical-temperature offset of the {len(sel)} runs judged (all settings) has a spread of "
-            f"{statistics.stdev(v):.2f} block standard deviations between runs, with no order by kicks; {fails} of "
-            f"them fail on it. A test with fresh seeds of sequel's own engine beside grapenuts at 5, 20 and 80 kicks "
-            f"(E0184) measures how often a run fails there by chance.")
+    off = json.loads(off_path.read_text())
+    table = json.loads(res_path.read_text())["table"]
+    q = off["per_quantity"]
+    per = "; ".join(f"{k.replace('1e+08/', '')} kicks {v['fails']} of {v['runs']}" for k, v in
+                    sorted(((k, v) for k, v in table.items() if k.startswith("1e+08/")),
+                           key=lambda kv: float(kv[0].split('/')[1])))
+    return (f"**At stiffness 1e8 grapenuts sits slightly off sequel's engine, whatever the kicks.** At Gamma 3.5, "
+            f"f* 0.5, depth 5, {off['engine_runs']} fresh seeds of sequel's unmodified engine fail the bulk rule "
+            f"{off['engine_fails']} times; {off['grapenuts_runs']} fresh grapenuts seeds at stiffness 1e8 (5, 20 and "
+            f"80 kicks) fail {off['grapenuts_fails']} times. Pooled, grapenuts' vertical temperature sits "
+            f"{q['temp_vertical']['difference']:.2f} block standard deviations above the engine's fresh seeds and its "
+            f"layer {q['thickness']['difference']:.2f} thicker, the same at every kick count; its runs also spread "
+            f"twice as widely ({q['temp_vertical']['grapenuts_sd']:.2f} against {q['temp_vertical']['engine_sd']:.2f} "
+            f"in vertical temperature). Runs failing there, all seeds, stiffness 1e8: {per}. A test at stiffness "
+            f"1e9 and 1e10 (E0199) measures whether stiffness removes the offset.")
+
+
+def d15_text():
+    """States reached at Gamma 3.5, f* 0.3, depth 15 (evidence/E0183-results.json)."""
+    path = HERE / "evidence" / "E0183-results.json"
+    if not path.exists():
+        return ""
+    tally = json.loads(path.read_text())["tally"]
+    parts = "; ".join(f"stiffness {k.split('/')[0]}, {k.split('/')[1]} kicks: {v['hot']} hot, {v['cool']} cool"
+                      + (f", {v['between']} between" if v["between"] else "")
+                      for k, v in sorted(tally.items(), key=lambda kv: (-float(kv[0].split('/')[0]), -float(kv[0].split('/')[1]))))
+    return ("**Gamma 3.5, f* 0.3, depth 15 also has two states, and neither baseline code runs there.** A grapenuts "
+            "run settles either hot (horizontal kinetic energy about 2.95, layer about 13.3 thick) or cool (about "
+            "1.94, about 14.9 thick), judged over cycles 20 to 120 (hot above 2.6, cool below 2.2). Both states "
+            f"occur at stiffness 1e8 with 20 and with 80 kicks, so the seed decides; the softer and coarser settings "
+            f"were hot more often. Runs per setting: {parts}.")
+
+
+def big_text():
+    """60,000-sphere 3D bulk (evidence/E0178-E0179-g6-judge.json)."""
+    path = HERE / "evidence" / "E0178-E0179-g6-judge.json"
+    if not path.exists():
+        return ""
+    j = json.loads(path.read_text())
+    pc = j["quantities"]["plate_contact"]
+    others = max(abs(v["sigmas"]) for k, v in j["quantities"].items() if k != "plate_contact")
+    return ("**3D, 60,000 spheres (width 100, depth 5.42).** Gamma 6, f* 0.84: grapenuts at stiffness 1e8 with 20 "
+            "kicks, seed 1, against sequel's engine over 1,020 cycles: every bulk quantity within "
+            f"{others:.1f} block standard deviations except the plate-contact fraction, "
+            f"{pc['sigmas']:+.1f} ({pc['candidate_mean']:.5f} against {pc['baseline_mean']:.5f}, "
+            f"{100 * (pc['candidate_mean'] / pc['baseline_mean'] - 1):+.2f} percent): **fail**. CPU seconds per "
+            "cycle: grapenuts 139, engine 60. Gamma 3, f* 0.44: grapenuts completes 120 cycles (190 CPU seconds per "
+            "cycle); sequel's engine stops in cycle 1 at all three seeds tried and there is no 3D C code, so there is "
+            "no baseline. Gamma 5, f* 0.44: grapenuts still running.")
 
 
 def trend_tables(trend):
@@ -155,6 +197,8 @@ def main():
            "then the baseline engine at the same condition on Hatteras.", "",
            two_state_text(args.states), "",
            scatter_text(rows), "",
+           d15_text(), "",
+           big_text(), "",
            "## Overview", "",
            "| setting | seeds | survived 120 cycles | bulk at the three conditions with a one-state baseline | two-state condition (baseline state / calm state) | CPU hours for one seed of the grid |",
            "|---|---|---|---|---|---|"]
