@@ -19,3 +19,13 @@ You asked:
 Answer:
 
 this is what I wanted.
+
+## 2026-12-01 15:56:28, Chris, from the dashboard
+
+You asked:
+
+> Close this line, or extend it with the side-by-side comparison with L0015's nudge diagram or a second seed?
+
+Answer:
+
+Keep it going, see below
