@@ -399,8 +399,8 @@ Summary: `sessions/2026-12-01-L0020-4.json`.
   At Gamma 3.5, f\* 0.3, depth 10, seeds 1 and 2 sit in the Calm state
   (about 76 off), still with Chris (D0145). Nine deep Gamma 5 runs still
   running.
-- The 26 jobs at 320 kicks, seeds 2 and 3, are submitted; seven shallow ones
-  already pass (worst 2.83).
+- The 26 jobs at 320 kicks, seeds 2 and 3, are submitted; the nine finished
+  ones complete 120 cycles and pass where judged (worst 2.83).
 - Correction to the 10:40Z run: at stiffness 1e10 the kicks are not shown
   flat; single settings scatter 0.0 to 1.2 deviations in thickness, and only
   the pooled offset (about 0.6, against 1.5 at 1e8) is clearly smaller.

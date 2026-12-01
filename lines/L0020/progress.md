@@ -47,7 +47,7 @@ Results:
   (76.3, 76.8; D0145), seed 3 passes 2.41. Cost so far 1.5 CPU-h per grid
   seed for 10 of 13 conditions. Running: G5 f0.3 d10 x3, G5 d15 x6.
 - E0201 1e10/320 seeds 2-3: all 26 submitted 11:46-11:57Z (167100-167132);
-  7 shallow finished and pass (worst 2.83 at G3.5 f0.5 d5).
+  9 finished, all 120 cycles; 5 judged pass (worst 2.83 at G3.5 f0.5 d5).
 - Stiffness fixes the offset at G3.5 f0.5 d5 (E0199 2D part, E0200) only
   as a pooled result: 1e8 pooled +1.53/+1.62, 1e10 pooled (20,80,320)
   +0.63/+0.64; single 1e10 settings scatter 0.0-1.2 in thickness; 10 kicks
