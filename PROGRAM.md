@@ -298,6 +298,23 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0021 (checking Moon et al. 2004): settled onset loop also shows no hysteresis; holds at the onset running (ran Dec 1 05:16Z)
+
+Started by the service (timer, jobs ended). Summary: `sessions/2026-12-01-L0021.json`.
+
+- Moon's frictionless onset loop with every step run until settled (E0191,
+  three seeds, 200 to 650 cycles a step): registered hysteresis widths
+  0.0, 0.2, 0.0, "not reproduced", as at 60 cycles a step; pattern gone at
+  1.8 and back at 1.9 in every seed (`evidence/E0191-results.json`).
+- The last 100 cycles of each step formally give "reproduced" (0.1, 0.2,
+  0.3): between Gamma 1.9 and 2.1 the layer fluctuates around the
+  threshold on both branches. The Moon-like amplitude gives 0.0 in all
+  three.
+- Two-start holds at 1.9, 2.0, 2.1 (E0197, 18 Hatteras jobs) test that
+  in-between state for bistability; wake timer Dec 1 09:45Z.
+- The squares jump test (E0188) needs several 2-day job lengths
+  (about 4 minutes a cycle with 65500 spheres).
+
 ### L0021 (checking Moon et al. 2004): Moon's 60-cycle onset loop shows no hysteresis; settled loop running (ran Nov 30 21:57Z)
 
 Started by the service (job E0190 ended). Summary: `sessions/2026-11-30-L0021-3.json`.
@@ -2535,6 +2552,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Moon check (L0021, Dec 1 05:16Z run):** collect the two-start holds
+  (E0197, wake timer 09:45Z) and judge them; continue the jump test (E0188)
+  from its checkpoints at the 2-day limit (timer 07:09Z).
 - **Moon check (L0021, Nov 30 21:57Z run):** collect the settled onset
   loop (E0191; wake timer Dec 1 06:10Z) and judge it like the 60-cycle one;
   jump test (E0188) still settling its flat start, timer Dec 1 07:09Z.
