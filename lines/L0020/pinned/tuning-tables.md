@@ -1,16 +1,16 @@
 # Grapenuts tuning: results per setting
 
-Updated 2026-12-01 09:50Z from evidence/L0020-judge-2026-12-01.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
+Updated 2026-12-01 11:23Z from evidence/L0020-judge-2026-12-01b.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
 
 Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **bulk** = the referee's rule (each quantity's 100-cycle mean, cycles 20 to 120, within 3.62 block standard deviations of a 10-block baseline) against sequel's unmodified engine; 'no baseline yet' where no run of sequel's engine or of the 1998 C code has completed the condition. **worst** = the bulk quantity furthest from the baseline, in block standard deviations, with grapenuts' and the baseline's means. **net** and **cycles** = energy error (energy change minus all booked energy flows, springs' dissipation counted) as a fraction of the booked throughput: summed over the run, and the smallest and largest single cycle; negative is a loss. **gaining contacts** = share of whole spring contacts that ended with more energy than they started with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts then the baseline engine at the same condition on Hatteras.
 
 **Gamma 3.5, f* 0.3, depth 10 has two states.** A run there settles either into the state of the baseline (horizontal kinetic energy about 1.71) or into a calmer one (about 1.27, with every bulk quantity 10 to 78 block standard deviations off). Which one depends on the seed, at every setting tried. A 'fail (calm state)' there says which state the run reached. From ten fresh starts of each code (seeds 4 to 13, evidence/E0175-states.json): grapenuts at stiffness 1e8 with 20 kicks reached the calm state in 6 and the baseline state in 4; sequel's unmodified engine reached the calm state in 2 and the baseline state in 2, and its other 6 starts never finished their first cycle. With the earlier fresh starts, grapenuts is calm in 13 of 19 and the engine in 2 of 6 (Fisher's exact test, two-sided, p = 0.18: no detectable difference, with few engine runs). In the calm state the two codes are close but not identical: taken one run at a time, each bulk mean of the engine's two calm runs lies within 2.8 grapenuts seed-to-seed standard deviations of grapenuts' calm runs (largest: vertical temperature, -2.84), and both engine runs sit slightly low in thickness, vertical kinetic energy and vertical temperature, by at most 2.1 percent (evidence/E0175-calm-state-per-run.json).
 
-**At stiffness 1e8 grapenuts sits slightly off sequel's engine, whatever the kicks.** At Gamma 3.5, f* 0.5, depth 5, 6 fresh seeds of sequel's unmodified engine fail the bulk rule 0 times; 18 fresh grapenuts seeds at stiffness 1e8 (5, 20 and 80 kicks) fail 3 times. Pooled, grapenuts' vertical temperature sits 1.62 block standard deviations above the engine's fresh seeds and its layer 1.53 thicker, the same at every kick count; its runs also spread twice as widely (1.48 against 0.70 in vertical temperature). Runs failing there, all seeds, stiffness 1e8: 5 kicks 2 of 7; 10 kicks 0 of 2; 20 kicks 1 of 9; 40 kicks 1 of 3; 80 kicks 1 of 9. A test at stiffness 1e9 and 1e10 (E0199) measures whether stiffness removes the offset.
+**At stiffness 1e8 grapenuts sits slightly off sequel's engine, whatever the kicks.** At Gamma 3.5, f* 0.5, depth 5, 6 fresh seeds of sequel's unmodified engine fail the bulk rule 0 times; 18 fresh grapenuts seeds at stiffness 1e8 (5, 20 and 80 kicks) fail 3 times. Pooled, grapenuts' vertical temperature sits 1.62 block standard deviations above the engine's fresh seeds and its layer 1.53 thicker, the same at every kick count; its runs also spread twice as widely (1.48 against 0.70 in vertical temperature). Runs failing there, all seeds, stiffness 1e8: 5 kicks 2 of 7; 10 kicks 0 of 2; 20 kicks 1 of 9; 40 kicks 1 of 3; 80 kicks 1 of 9. **A stiffer spring removes most of the offset; above 10 kicks the kicks do not matter.** Six fresh seeds per setting, offsets from the engine's fresh seeds in block standard deviations: stiffness 1e09, 80 kicks: 1 of 6 fail, thickness +0.81, vertical temperature +0.78; stiffness 1e10, 320 kicks: 1 of 6 fail, thickness +0.04, vertical temperature +0.27; stiffness 1e10, 10 kicks: 2 of 6 fail, thickness +1.66, vertical temperature +1.57; stiffness 1e10, 20 kicks: 0 of 6 fail, thickness +0.67, vertical temperature +1.09; stiffness 1e10, 80 kicks: 1 of 6 fail, thickness +1.19, vertical temperature +0.57. Six seeds resolve an offset to about 0.5. Pooled over 20, 80 and 320 kicks at stiffness 1e10 (18 seeds): thickness +0.63 (Welch t 2.0), vertical temperature +0.64 (t 1.5).
 
 **Gamma 3.5, f* 0.3, depth 15 also has two states, and neither baseline code runs there.** A grapenuts run settles either hot (horizontal kinetic energy about 2.95, layer about 13.3 thick) or cool (about 1.94, about 14.9 thick), judged over cycles 20 to 120 (hot above 2.6, cool below 2.2). Both states occur at stiffness 1e8 with 20 and with 80 kicks, so the seed decides; the softer and coarser settings were hot more often. Runs per setting: stiffness 1e+10, 320 kicks: 0 hot, 1 cool; stiffness 1e+09, 80 kicks: 0 hot, 1 cool; stiffness 1e+08, 80 kicks: 2 hot, 3 cool, 1 between; stiffness 1e+08, 40 kicks: 0 hot, 3 cool; stiffness 1e+08, 20 kicks: 5 hot, 1 cool; stiffness 1e+08, 10 kicks: 3 hot, 0 cool; stiffness 1e+08, 5 kicks: 1 hot, 0 cool; stiffness 3e+07, 20 kicks: 3 hot, 0 cool; stiffness 3e+07, 10 kicks: 1 hot, 0 cool.
 
-**3D, 60,000 spheres (width 100, depth 5.42).** Gamma 6, f* 0.84: grapenuts at stiffness 1e8 with 20 kicks, seed 1, against sequel's engine over 1,020 cycles: every bulk quantity within 1.7 block standard deviations except the plate-contact fraction, +5.2 (0.02047 against 0.02035, +0.57 percent): **fail**. CPU seconds per cycle: grapenuts 139, engine 60. Gamma 3, f* 0.44: grapenuts completes 120 cycles (190 CPU seconds per cycle); sequel's engine stops in cycle 1 at all three seeds tried and there is no 3D C code, so there is no baseline. Gamma 5, f* 0.44: grapenuts still running.
+**3D, 60,000 spheres (width 100, depth 5.42).** Gamma 6, f* 0.84: grapenuts at stiffness 1e8 with 20 kicks, seed 1, against sequel's engine over 1,020 cycles: every bulk quantity within 1.7 block standard deviations except the plate-contact fraction, +5.2 (0.02047 against 0.02035, +0.57 percent): **fail**. Over cycles 20 to 120 both runs are still drifting in centre-of-mass height and thickness; judged over cycles 60 to 120 (baseline blocks of 60 cycles), where neither drifts in plate contact, it is +4.9, still a fail. One seed of each code; the engine's seed-to-seed spread at this size is not measured. A run at stiffness 1e10 with 320 kicks is running. CPU seconds per cycle: grapenuts 139, engine 60. Gamma 3, f* 0.44: grapenuts completes 120 cycles (190 CPU seconds per cycle); sequel's engine stops in cycle 1 at all three seeds tried and there is no 3D C code, so there is no baseline. Gamma 5, f* 0.44: grapenuts still running.
 
 ## Overview
 
@@ -24,7 +24,7 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | stiffness 1e+08, 10 kicks | 1, 2, 3 | 39 of 39 | 9 of 9 pass | 0 / 3 | 2.7 (13 of 13 conditions finished) |
 | stiffness 1e+08, 5 kicks | 1 | 13 of 13 | 2 of 3 pass | 0 / 1 | 1.4 (13 of 13 conditions finished) |
 | stiffness 3e+07, 20 kicks | 1, 2, 3 | 39 of 39 | 9 of 9 pass | 2 / 1 | 3.7 (13 of 13 conditions finished) |
-| stiffness 3e+07, 10 kicks | 1 | 9 of 9 | 3 of 3 pass | 0 / 1 | 1.2 (9 of 13 conditions finished) |
+| stiffness 3e+07, 10 kicks | 1 | 13 of 13 | 3 of 3 pass | 0 / 1 | 2.2 (13 of 13 conditions finished) |
 
 ## Stiffness 1e+10, 320 kicks per contact time
 
@@ -323,6 +323,10 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | Gamma 5, f* 0.3, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -7.9e-04 | -1.3e-03 to +1.1e-03 | 0.025 | 1.6e-03 | 0.664 / – |
 | Gamma 5, f* 0.3, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -2.3e-03 | -4.3e-03 to +1.1e-02 | 0.058 | 3.2e-03 | 8.42 / – |
 | Gamma 5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -2.4e-03 | -3.8e-03 to +7.5e-05 | 0.021 | 3.9e-03 | 14.3 / – |
+| Gamma 5, f* 0.5, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -7.0e-04 | -1.0e-03 to +1.5e-04 | 0.0098 | 1.0e-03 | 0.326 / – |
+| Gamma 5, f* 0.5, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -3.0e-03 | -4.1e-03 to +1.0e-03 | 0.055 | 1.9e-03 | 5.32 / – |
+| Gamma 5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -3.4e-03 | -4.7e-03 to +7.9e-03 | 0.057 | 3.4e-03 | 14.9 / – |
+| Gamma 5, f* 0.44, 3D | 1 | 120/120 (0) | no baseline yet |  | -1.1e-03 | -1.7e-03 to -7.1e-05 | 0.013 | 1.1e-03 | 11.3 / – |
 
 ## Conditions with no baseline: bulk means by setting
 
@@ -410,6 +414,7 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 10 kicks | 1, 2, 3 | 7.717 (0.0052) | 2.829 (0.081) | 3.134 (0.12) | 0.3066 (0.076) | 0.2823 (0.02) | 0.155 (0.025) | 0.02042 (0.00054) |
 | stiffness 1e+08, 5 kicks | 1 | 7.662 | 2.738 | 3.237 | 0.1999 | 0.2822 | 0.1713 | 0.02083 |
 | stiffness 3e+07, 20 kicks | 1, 2, 3 | 7.696 (0.031) | 2.846 (0.087) | 3.106 (0.13) | 0.2996 (0.073) | 0.2982 (0.016) | 0.1762 (0.024) | 0.02022 (0.00052) |
+| stiffness 3e+07, 10 kicks | 1 | 7.711 | 2.899 | 3.031 | 0.366 | 0.2933 | 0.1661 | 0.02022 |
 
 ### Gamma 5, f* 0.5, depth 5
 
@@ -423,6 +428,7 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 10 kicks | 1, 2, 3 | 5.987 (0.024) | 2.186 (0.095) | 2.507 (0.05) | 0.08157 (0.017) | 0.3079 (0.02) | 0.08061 (0.016) | 0.028 (0.00027) |
 | stiffness 1e+08, 5 kicks | 1 | 5.978 | 2.171 | 2.512 | 0.0795 | 0.2818 | 0.07801 | 0.02856 |
 | stiffness 3e+07, 20 kicks | 1, 2, 3 | 6.003 (0.017) | 2.222 (0.044) | 2.495 (0.048) | 0.08821 (0.013) | 0.3109 (0.016) | 0.08702 (0.013) | 0.0279 (0.00083) |
+| stiffness 3e+07, 10 kicks | 1 | 5.996 | 2.214 | 2.496 | 0.08093 | 0.3097 | 0.0801 | 0.02788 |
 
 ### Gamma 5, f* 0.5, depth 10
 
@@ -436,6 +442,7 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 10 kicks | 1, 2, 3 | 11.4 (0.07) | 3.439 (0.12) | 5.295 (0.025) | 0.07087 (0.0089) | 0.2261 (0.033) | 0.0676 (0.009) | 0.01558 (0.0002) |
 | stiffness 1e+08, 5 kicks | 1 | 11.37 | 3.312 | 5.36 | 0.05385 | 0.2016 | 0.05204 | 0.01562 |
 | stiffness 3e+07, 20 kicks | 1, 2, 3 | 11.41 (0.062) | 3.433 (0.15) | 5.304 (0.06) | 0.06901 (0.02) | 0.2299 (0.023) | 0.06522 (0.017) | 0.01549 (5.9e-05) |
+| stiffness 3e+07, 10 kicks | 1 | 11.37 | 3.364 | 5.318 | 0.06361 | 0.2124 | 0.06075 | 0.01557 |
 
 ### Gamma 5, f* 0.5, depth 15
 
@@ -449,4 +456,5 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 10 kicks | 1, 2, 3 | 17.05 (0.099) | 5.212 (0.14) | 7.868 (0.081) | 0.1383 (0.02) | 0.316 (0.035) | 0.124 (0.012) | 0.01042 (0.00023) |
 | stiffness 1e+08, 5 kicks | 1 | 17.01 | 5.27 | 7.839 | 0.1323 | 0.33 | 0.1185 | 0.01055 |
 | stiffness 3e+07, 20 kicks | 1, 2, 3 | 17.06 (0.046) | 5.18 (0.19) | 7.905 (0.064) | 0.1221 (0.037) | 0.3155 (0.044) | 0.1123 (0.03) | 0.01045 (7.9e-05) |
+| stiffness 3e+07, 10 kicks | 1 | 17.06 | 5.383 | 7.778 | 0.1763 | 0.3566 | 0.1596 | 0.01043 |
 

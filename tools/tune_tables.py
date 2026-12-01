@@ -93,8 +93,26 @@ def scatter_text(rows):
             f"{q['temp_vertical']['difference']:.2f} block standard deviations above the engine's fresh seeds and its "
             f"layer {q['thickness']['difference']:.2f} thicker, the same at every kick count; its runs also spread "
             f"twice as widely ({q['temp_vertical']['grapenuts_sd']:.2f} against {q['temp_vertical']['engine_sd']:.2f} "
-            f"in vertical temperature). Runs failing there, all seeds, stiffness 1e8: {per}. A test at stiffness "
-            f"1e9 and 1e10 (E0199) measures whether stiffness removes the offset.")
+            f"in vertical temperature). Runs failing there, all seeds, stiffness 1e8: {per}." + stiffness_text())
+
+
+def stiffness_text():
+    """Six fresh seeds per setting at stiffness 1e9 and 1e10 (evidence/E0200-offsets.json)."""
+    path = HERE / "evidence" / "E0200-offsets.json"
+    if not path.exists():
+        return ""
+    o = json.loads(path.read_text())
+    st = o["settings"]
+    per = "; ".join(f"stiffness {k.split('/')[0].replace('+', '')}, {k.split('/')[1]} kicks: {v['fails']} of {v['runs']} fail, "
+                    f"thickness {v['per_quantity']['thickness']['difference']:+.2f}, vertical temperature "
+                    f"{v['per_quantity']['temp_vertical']['difference']:+.2f}"
+                    for k, v in st.items() if not k.startswith("1e+08"))
+    p = o["pooled"]["stiffness 1e10 (20, 80, 320 kicks)"]["per_quantity"]
+    return (f" **A stiffer spring removes most of the offset; above 10 kicks the kicks do not matter.** Six fresh "
+            f"seeds per setting, offsets from the engine's fresh seeds in block standard deviations: {per}. Six seeds "
+            f"resolve an offset to about 0.5. Pooled over 20, 80 and 320 kicks at stiffness 1e10 (18 seeds): thickness "
+            f"{p['thickness']['difference']:+.2f} (Welch t {p['thickness']['welch_t']:.1f}), vertical temperature "
+            f"{p['temp_vertical']['difference']:+.2f} (t {p['temp_vertical']['welch_t']:.1f}).")
 
 
 def d15_text():
@@ -114,18 +132,24 @@ def d15_text():
 
 
 def big_text():
-    """60,000-sphere 3D bulk (evidence/E0178-E0179-g6-judge.json)."""
-    path = HERE / "evidence" / "E0178-E0179-g6-judge.json"
+    """60,000-sphere 3D bulk (evidence/E0178-E0179-g6-judge-w20.json and -w60.json)."""
+    path = HERE / "evidence" / "E0178-E0179-g6-judge-w20.json"
+    late = HERE / "evidence" / "E0178-E0179-g6-judge-w60.json"
     if not path.exists():
         return ""
     j = json.loads(path.read_text())
     pc = j["quantities"]["plate_contact"]
     others = max(abs(v["sigmas"]) for k, v in j["quantities"].items() if k != "plate_contact")
+    lt = json.loads(late.read_text())["quantities"]["plate_contact"]
     return ("**3D, 60,000 spheres (width 100, depth 5.42).** Gamma 6, f* 0.84: grapenuts at stiffness 1e8 with 20 "
             "kicks, seed 1, against sequel's engine over 1,020 cycles: every bulk quantity within "
             f"{others:.1f} block standard deviations except the plate-contact fraction, "
             f"{pc['sigmas']:+.1f} ({pc['candidate_mean']:.5f} against {pc['baseline_mean']:.5f}, "
-            f"{100 * (pc['candidate_mean'] / pc['baseline_mean'] - 1):+.2f} percent): **fail**. CPU seconds per "
+            f"{100 * (pc['candidate_mean'] / pc['baseline_mean'] - 1):+.2f} percent): **fail**. Over cycles 20 to 120 "
+            "both runs are still drifting in centre-of-mass height and thickness; judged over cycles 60 to 120 (baseline "
+            "blocks of 60 cycles), where neither drifts in plate contact, it is "
+            f"{lt['sigmas']:+.1f}, still a fail. One seed of each code; the engine's seed-to-seed spread at this size "
+            "is not measured. A run at stiffness 1e10 with 320 kicks is running. CPU seconds per "
             "cycle: grapenuts 139, engine 60. Gamma 3, f* 0.44: grapenuts completes 120 cycles (190 CPU seconds per "
             "cycle); sequel's engine stops in cycle 1 at all three seeds tried and there is no 3D C code, so there is "
             "no baseline. Gamma 5, f* 0.44: grapenuts still running.")

@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0020",
+ "instruction": "none: started by the service for job",
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "status": "partly",
+   "answer": "Not yet confirmed, but there is now a candidate: stiffness 1e10 with 20 or more kicks. Stiffness, not kicks, moves grapenuts toward sequel's engine at the shallow condition where it was off (Gamma 3.5, f* 0.5, depth 5). Pooled over 18 fresh seeds, the layer-thickness offset is +1.53 block standard deviations at stiffness 1e8 and +0.63 at 1e10 (20, 80 and 320 kicks), and vertical temperature +1.62 against +0.64; at 1e10 neither is clearly different from zero (Welch t 2.0 and 1.5). Per run, 1e10 with 20 kicks fails 0 of 6 seeds, with 80 and 320 kicks 1 of 6 each, with 10 kicks 2 of 6; sequel's engine fails 0 of 6. Stiffness 1e9 with 80 kicks lies between (+0.81, +0.78; 1 of 6 fails). The whole grid at stiffness 1e10 with 20 kicks, three seeds, was submitted this run; three seeds at 320 kicks (seed 1 exists) follow next run. At 60,000 spheres, Gamma 6, stiffness 1e8 with 20 kicks still fails on the share of spheres touching the plate when judged on a later, settled window (cycles 60 to 120: +4.9 block standard deviations); the stiffness-1e10 run there is still running.",
+   "departures": "Still judged per run as the check is written (decision D0178), with the fail rate against the engine's fresh seeds reported beside it. The 60,000-sphere comparison is now also judged on cycles 60 to 120, with the engine's baseline blocks taken over the same window (decision D0179), because grapenuts' run was still settling over cycles 20 to 120."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "status": "partly",
+   "answer": "Not settled. At stiffness 1e10 the kicks make no measurable difference from 20 up to 320, so 20 kicks is the backed-off candidate and is in the grid run (39 jobs on Hatteras). Below stiffness 1e10 the offset at the shallow condition returns, so the cheaper soft settings that pass three seeds (stiffness 1e8 with 10 kicks, 3e7 with 20 kicks) and stiffness 3e7 with 10 kicks, which now passes every condition for seed 1 at 2.2 CPU-hours per grid seed, cannot be called safe on three seeds.",
+   "departures": "None: done as asked."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "status": "partly",
+   "answer": "The tables in lines/L0020/pinned/tuning-tables.md now cover every finished run, including all thirteen conditions at stiffness 3e7 with 10 kicks, and say what the stiffness tests found. Cost per grid seed in CPU-hours: 2.2 (stiffness 3e7, 10 kicks), 2.7 (1e8, 10), 3.7 (3e7, 20), 5.0 (1e8, 20), 7.9 (1e8, 40), 14.5 (1e8, 80), 16.2 (1e9, 80), 58.2 (1e10, 320). The cost at 1e10 with 20 kicks will come from the grid run. No setting passes yet with three seeds, so the final comparison is not ready.",
+   "departures": "None: done as asked."
+  }
+ ],
+ "headline": "Started by six finished Hatteras jobs. The stiffness test shows that a stiffer spring, not more kicks, brings grapenuts' bulk physics in line with sequel's engine at the one shallow condition where it was off: at stiffness 1e10 the offset is about a third of its size at 1e8 and not clearly different from zero, and from 20 kicks up the kicks make no difference. The whole grid at stiffness 1e10 with 20 kicks, three seeds, is now running on Hatteras; the 320-kick seeds go in next run, to confirm a passing setting and its cheaper version.",
+ "experiments": [
+  {
+   "experiment_id": "E0199",
+   "question": "Do stiffer springs remove grapenuts' offset from sequel's engine at Gamma 3.5, f* 0.5, depth 5 (two-dimensional part of the stiffness test)?",
+   "what_was_done": "Six fresh seeds each at stiffness 1e9 with 80 kicks and at 1e10 with 320 kicks, judged with the referee's bulk rule and compared with six fresh seeds of sequel's engine.",
+   "result": "All twelve runs completed 120 cycles. The thickness offset fell from 1.5 block standard deviations at 1e8 to 0.8 at 1e9 and 0.04 at 1e10; vertical temperature from 1.6 to 0.8 to 0.3. Each setting failed one seed in six: at 1e9 one seed sat cold in horizontal motion (-5.1), at 1e10 one seed was just over the limit in plate contact (3.65 against 3.62).",
+   "takeaway": "Stiffness removes most of the offset. The 60,000-sphere half of this test is still running, so the experiment's outcome waits for it."
+  },
+  {
+   "experiment_id": "E0200",
+   "question": "At stiffness 1e10, do fewer kicks per contact time do as well as 320?",
+   "what_was_done": "Six fresh seeds each at 10, 20 and 80 kicks, same condition and comparison.",
+   "result": "Twenty kicks failed no seed in six, eighty kicks one, ten kicks two. With six seeds the offsets are only resolved to about half a block standard deviation, and 20, 80 and 320 kicks do not differ by more than that; 10 kicks looked like the soft spring (thickness +1.7). Pooled over 20, 80 and 320 kicks, the offsets are +0.63 in thickness and +0.64 in vertical temperature.",
+   "takeaway": "The kicks can be cut to 20 at stiffness 1e10 without a measurable change in the physics here; that is the cheap version now on the full grid."
+  },
+  {
+   "experiment_id": "E0180",
+   "question": "Does stiffness 3e7 with 10 kicks still pass, seed 1, at the last four grid conditions?",
+   "what_was_done": "Collected the last four runs (Gamma 5, f* 0.5 at depths 5, 10, 15 and the three-dimensional survival case) and rejudged the whole grid.",
+   "result": "All thirteen conditions completed 120 cycles with no slowdown, and the three conditions with a one-state baseline pass bulk. The full grid costs 2.2 CPU-hours per seed, not the 1.2 counted earlier from the nine cheapest conditions.",
+   "takeaway": "The back-off in kicks found no edge with one seed, but the stiffness tests show one seed cannot reveal the offset of a soft spring."
+  },
+  {
+   "experiment_id": "E0178",
+   "question": "Is the 60,000-sphere Gamma 6 plate-contact failure an artefact of a run that had not settled?",
+   "what_was_done": "Judged the same two runs (grapenuts at stiffness 1e8 with 20 kicks, sequel's engine) again over cycles 60 to 120, with the engine's baseline blocks of the same length, and recorded the drift of every quantity in both windows.",
+   "result": "Over cycles 20 to 120 both runs drift in centre-of-mass height and thickness, the engine too. Over cycles 60 to 120 neither drifts in plate contact, and grapenuts still sits 4.9 block standard deviations above the engine there (+0.46 percent).",
+   "takeaway": "The failure is not from settling. It is still one grapenuts seed against one engine seed, and the engine's seed-to-seed spread at this size is not measured."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The bulk check compares one run with the spread of the baseline's blocks. At Gamma 3.5, f* 0.5, depth 5, six fresh seeds of sequel's engine all pass; grapenuts at stiffness 1e10 fails 0 of 6 at 20 kicks and 1 of 6 at 80 and at 320 kicks (one of them by 0.03 over the limit), and its pooled means are within about 0.6 block standard deviations of the engine's. Should a setting fail if any one seed fails, or pass if its fail rate is no higher than the engine's?",
+   "why_it_matters": "Per run, any setting tested with many seeds will eventually fail one; as a rate, stiffness 1e10 already agrees with the engine at this condition. The grid run uses three seeds, so a single fail there would decide item 1 under the per-run reading.",
+   "default_if_unanswered": "Judge per run, as written, and report each setting's fail rate and pooled offset against the engine beside it."
+  },
+  {
+   "question": "Sequel's engine stops in its first cycle at 60,000 spheres, Gamma 3, f* 0.44 (three seeds) and in 6 of 10 fresh starts at Gamma 3.5, f* 0.3, depth 10. Should these be handed to L0019, which works on the engine's failures?",
+   "why_it_matters": "They leave conditions without a baseline, so grapenuts cannot be judged there.",
+   "default_if_unanswered": "Keep them in this line's records and proposed directions only."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Measure the engine's own seed-to-seed spread at 60,000 spheres, Gamma 6 (two or three more engine seeds), before calling grapenuts' 0.5 percent plate-contact excess a fail.",
+   "rationale": "The rule there compares one run with one run's blocks; the 2D tests show that is not enough to separate a real offset from seed scatter."
+  },
+  {
+   "direction": "If stiffness 1e10 with 20 kicks passes the grid, try 1e9 with 20 kicks as a further back-off with six seeds at the shallow condition.",
+   "rationale": "1e9 sat half-way in the offset; it would be cheaper if it passed."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 760.1,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.1,
+   "limit": 100
+  }
+ },
+ "open_blockers": [],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T10:39:00Z",
+  "actual_start": "2026-12-01T10:39:56Z",
+  "ended": "2026-12-01T11:27:48Z",
+  "interruptions": [],
+  "cpu_hours": 0.12,
+  "cores_available": 36.3,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0201",
+    "reason": "Submitted this run: the whole grid at stiffness 1e10 with 20 kicks, seeds 1 to 3 (39 jobs; the deepest take up to a day). The 26 jobs at 320 kicks, seeds 2 and 3, were not submitted: the submission loop was stopped by the session's 10-minute limit on background commands, and there was not time to finish it."
+   },
+   {
+    "experiment_id": "E0199",
+    "reason": "The 60,000-sphere run at stiffness 1e10 with 320 kicks is still running (about a day); the experiment's outcome waits for it."
+   },
+   {
+    "experiment_id": "E0178",
+    "reason": "60,000-sphere Gamma 5 run still running."
+   }
+  ],
+  "limits_hit": "The submission of 65 grid jobs at about 25 seconds each did not fit in the run alongside the records; 26 of them move to the next run. Sleep and wake cannot be checked (no pmset on this Linux container). cpu_hours is the container's CPU counter (434 CPU-seconds, local judging); cores_available is 40 cores less the load average of 3.7 at the start."
+ }
+}

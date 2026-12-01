@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's numbers hold, and it fixed four of the five problems from my last review. For the fifth review running, it reported finished jobs as unfinished. 22 of the 39 grid jobs at stiffness 1e10 with 20 kicks had ended by the time it wrote the summary, and the summary calls the grid 'running'. I judged those 22 with the line's own tool. Every one completed 120 cycles with no slowdown. All nine runs at the three conditions where the referee's bulk check applies pass, including all three seeds at the shallow condition where softer springs were off (worst 1.86 block deviations). That makes stiffness 1e10 with 20 kicks a strong candidate for items 1 and 2, but the deep layers are still running. Also, the summary overstates how flat the kicks are at 1e10: between 20, 80 and 320 kicks the offsets differ by up to 1.15 block deviations, not 'no more than half'.",
+ "findings": [
+  {
+   "title": "22 of the 39 grid jobs at stiffness 1e10 with 20 kicks had finished, and the run reported the whole grid as running",
+   "detail": "The grid run (E0201) was submitted from about 10:52Z. Seven of its job records reached main at 11:09Z and nine more at 11:25Z, and the run itself committed six more at 11:27:49Z, in the same commit as the summary. The summary lists the grid under unfinished runs and says it 'is running'. I ran tools/tune_judge.py on E0201 unchanged (output: sequel-data/checker/E0201-judge-L0020-3.json, SHA-256 0acde269...). All 22 finished runs completed 120 cycles with no slow episode. Those 22 cover seeds 1 to 3 of every shallow 2D condition, the depth-10 conditions, two of the depth-15 runs and the 3D Gamma 5 f* 0.44 case for seed 1. At the three conditions with a one-state baseline, all nine runs pass the bulk check. At Gamma 3.5, f* 0.5, depth 5 the three seeds' worst offsets are 1.30, 1.86 and 1.36 block deviations, and their thickness offsets are +0.67, +0.86 and +1.13. At Gamma 3.5, f* 0.3, depth 10, seeds 1 and 2 settled in the calm state (about 76 deviations off) and seed 3 passes. That condition is still with Chris (D0145). The other 17 jobs, the deeper Gamma 5 and depth-15 layers, were still running at between 5 and 110 of their 120 cycles. My last review asked for the same thing: run `program jobs` as the last step before writing, and judge everything that has ended. The run did not do it, so the summary misses the result that most directly answers item 1.",
+  "action": "Next run, take the E0201 judging from scratch with tools/tune_judge.py, add it to the pinned tuning tables, and update the line's state. Run `program jobs` immediately before writing the summary, and judge every E0201 and E0199 record that has ended. In the summary, list every job record for the line's open experiments with its state and say which ones were judged."
+ },
+  {
+   "title": "The summary says 20, 80 and 320 kicks at stiffness 1e10 differ by no more than half a block deviation; they differ by up to 1.15",
+   "detail": "From evidence/E0200-offsets.json, the offsets from sequel's engine at Gamma 3.5, f* 0.5, depth 5 are as follows. Thickness: +0.67 at 20 kicks, +1.19 at 80 kicks (Welch t 2.5), +0.04 at 320 kicks. Vertical temperature: +1.09 (t 2.0), +0.57 and +0.27. So the 80- and 320-kick thickness offsets are 1.15 apart. That is about as large as the drop from stiffness 1e8 to 1e10 that the line credits to stiffness. At 80 kicks, the thickness offset is smaller at 1e8 (+0.76) than at 1e10 (+1.19). The conclusion 'stiffness, not kicks' rests on means pooled over three settings, and the 1e10 pool leaves out 10 kicks, which looks like the soft spring (+1.66 in thickness). That exclusion was chosen after seeing the data. The run's registered hypothesis said all of 10, 20 and 80 kicks would stay within 0.8. It reported that the hypothesis did not hold and recorded the outcome as inconclusive, which is correct. Only the summary's prose, and the line state's 'neither is clearly different from zero (Welch t 2.0 and 1.5)', read more into it than six seeds per setting support. The chosen candidate, 20 kicks, has the largest vertical-temperature offset of the three stiff settings, at t 2.0.",
+  "action": "In the line's state and the next summary, say it as the evidence does: pooled over 18 seeds the offset at stiffness 1e10 is about 0.6 deviations, against about 1.5 at 1e8; individual settings at 1e10 scatter between 0.0 and 1.2 in thickness; 10 kicks is left out of the pool and why. Drop 'do not differ by more than that'."
+ },
+  {
+   "title": "The 60,000-sphere Gamma 6 run has still not settled in its horizontal motion over cycles 60 to 120",
+   "detail": "The run correctly answered my last challenge. Over cycles 60 to 120, plate contact no longer drifts, and grapenuts sits 4.91 block deviations above the engine (0.02045 against 0.02037; evidence/E0178-E0179-g6-judge-w60.json). The same file shows that grapenuts' horizontal kinetic energy and horizontal temperature still drift in that window, at about three standard errors (+0.0020 per cycle against an error of 0.00065). The engine's do not. The plate-contact fail does not depend on those quantities, but the summary's 'the failure is not from settling' covers only plate contact. It is still one grapenuts seed against one engine seed.",
+  "action": "Say that horizontal motion still drifts there. Keep the fail provisional until the engine's seed-to-seed spread at this size is measured, as the run's own first proposed direction says."
+ },
+  {
+   "title": "26 registered jobs (seeds 2 and 3 at 320 kicks) were not submitted",
+   "detail": "E0201 is registered for both settings. Only the 20-kick half was submitted, because a 10-minute limit on background commands stopped the submission loop. The summary says this plainly. This finding is for the record only: the 320-kick half is the 'setting that passes' in item 3, and its deepest jobs take up to 22 hours, so the delay matters.",
+  "action": "Submit the 26 jobs first thing next run, in a loop that stays under the limit: smaller batches, or one call per job in the foreground."
+ }
+ ],
+ "checked": [
+  "Each 'asked' entry is Chris's item from lines/L0020/instruction.md word for word. All the run's work served those items or my last review's challenges.",
+  "The stiffness test's numbers (E0199) match my own judging from last time. Thickness offsets are 1.53, 0.81 and 0.04 at stiffness 1e8, 1e9 and 1e10. Vertical temperature is 1.62, 0.78 and 0.27. One seed in six fails at each stiffer setting (seed 7 at -5.1, seed 8 at 3.65).",
+  "The pooled figures (+0.63 thickness, +0.64 vertical temperature at 1e10 over 20, 80 and 320 kicks; +1.53 and +1.62 at 1e8) and the fail counts (0, 1, 1 and 2 of 6) match evidence/E0200-offsets.json.",
+  "The kicks test (E0200) was registered at 10:44Z, before its jobs ran. Its outcome is honest that the hypothesis did not hold as stated.",
+  "The stiffness-3e7, 10-kick back-off (E0180) is correctly recorded as falsified under its registered condition. Seed 1 passes everywhere, so the edge was not reached. The cost of 2.2 CPU hours per grid seed matches the pinned tables.",
+  "The 60,000-sphere settled-window judging uses the same window for the engine's baseline blocks (D0179). The +4.9 matches the evidence file.",
+  "My last review's other challenges were answered. The question to Chris about judging per run or as a rate now carries the stiffness numbers. The 60,000-sphere drift is checked. The weekly budget (760 of 10,000 CPU hours, 8 percent) matches program check. The interruptions list is empty.",
+  "The energy audit flags every cycle at stiffness 1e10, as at earlier stiff settings. Chris ruled on 29 November that energy is reported, not a gate (D0128), so it does not count against the setting.",
+  "No claims were proposed or changed, and none on this line is open.",
+  "program check passes. The latest approval (04:39Z, 30 November) is from before this run.",
+  "Disk: 59 GB free (floor 40). sequel-data is 2.6 GB (ceiling 15). tmp/ is empty. Nothing was written outside the program folders except tool caches and sockets."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "'Not yet confirmed, candidate stiffness 1e10' is the right status, but it is out of date. 22 of the 39 grid runs at 1e10 with 20 kicks had finished and all of them pass what can be judged. The run did not look. The deep layers are still running."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "Choosing 20 kicks as the backed-off version is reasonable: 0 of 6 fail, and the grid runs so far pass. But the summary overstates how flat the kicks are at 1e10. Backing off stiffness (1e9 with 20 kicks) is untested, and the run proposes it."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The tables are correct for the runs they cover and now include all thirteen stiffness-3e7 conditions. The cost at 1e10 with 20 kicks is not yet known, because the deep jobs are still running, and the 320-kick seeds were not submitted."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on time at 10:40Z and ended at 11:28Z, within its hour, with the heavy work on Hatteras. The science was limited only by the run not collecting jobs that finished while it worked and by the background-command limit that stopped the submission loop.",
+  "discrepancies": [
+   "unfinished_runs lists the stiffness-1e10, 20-kick grid as running; 22 of its 39 jobs had ended, and all 22 job records were on main by the summary's commit, six of them committed by the run itself.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}
