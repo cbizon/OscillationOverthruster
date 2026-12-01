@@ -1,10 +1,14 @@
 # Rolling-contact method: the algorithm
 
-As specified by Chris on 2026-12-01 15:47 (`lines/L0023/instruction.md`). Only the
-first state, a ball stuck to the plate, exists in code (branch `method/roll`); the
-rolling and frozen states are specified here and not built. Two dimensions only: balls
-move in the x–z plane (z up) and spin about the y axis. Units: ball diameter D, gravity
-g, ball mass.
+As specified by Chris on 2026-12-01 15:47 (`lines/L0023/instruction.md`). Two dimensions
+only: balls move in the x–z plane (z up) and spin about the y axis. Units: ball diameter
+D, gravity g, ball mass.
+
+What exists in code (branch `method/roll`): the stuck state, inside the event engine;
+the rolling state (equation, stored path, lift-off, slow touch, a ball rolling on a
+rolling ball) as a separate module, checked in hand-built small cases. Freezing and the
+fast-touch rule are checked only in those small cases, not yet in the event engine.
+As of 2026-12-01; the small-case checks are in `evidence/E0208-results.json`.
 
 ## The problem it solves
 
@@ -97,6 +101,19 @@ Derivation: Newton's law for A along the arc, m (a_B·e_along + d θ'') = m g si
 torque of the friction force on A, K m r_A² ω_A' = −r_A F; and the no-slip condition
 above. Eliminating F gives the equation; Newton's law across the arc gives N.
 
+## How the rolling path is stored
+
+The equation is integrated by a Taylor series in time, of order 24. At the start of a
+step the series of sin θ and cos θ follow from that of θ by the standard recurrences,
+and the equation gives each next coefficient of θ. The step ends where the last two
+terms fall below 1e-17 of max(1, |θ|), at the end of the lower ball's current step
+(where its polynomial changes), or at the end of the lower ball's path. Each step is
+stored as its polynomial in time: the ball's path for the collision search. When the
+lower ball rolls, its own polynomial gives the series of its acceleration and spin rate
+for the ball above, so a pile is integrated from the bottom up, each ball alone.
+Lift-off is the first time the push N reaches zero, found by bisection on the stored
+polynomial to the last bit of time.
+
 ## Parameters
 
 | Name | Value | What it controls |
@@ -104,7 +121,8 @@ above. Eliminating F gives the equation; Newton's law across the arc gives N.
 | rest speed | 0.01 √(gD) | a touch slower than this becomes a lasting contact; a faster one is an ordinary collision |
 | friction coefficient | 0.5 (the paper's) | plate friction on a stuck ball; for a rolling contact it is only the limit against which the needed friction is counted |
 | moment of inertia factor K | 0.4 (solid ball) | gives the 5/7 in the rolling equation |
-| integration tolerance of the rolling equation | round-off; the number is set when the integrator is built | how closely the stored arc follows the equation |
+| Taylor order of the stored path | 24 | terms kept per step of the rolling equation |
+| step end of the stored path | last two terms below 1e-17 of max(1, |θ|) | how closely the stored path follows the equation: within round-off of a 30-digit integration |
 | overlap allowed as round-off | 4 × 2.2e-16 × the largest coordinate or (speed × time) involved, about 1e-14 D in the test layers | any deeper overlap stops the run with a report; nothing in the method accepts an overlap |
 
 Not in the method: a joint solve over several balls, a sliding state between balls, any
@@ -113,30 +131,47 @@ tolerance beyond round-off.
 ## Known error, by design
 
 A rolling ball does not press on the ball under it, so a support carries no load from
-above. Runs of this method report where that shows.
+above. Runs of this method report where that shows: the push the upper ball would put on
+the lower one, against the lower ball's own push on its support, and the work booked as
+work by a given lower-ball path (case 9).
 
 ## Cases the rules do not settle
 
-Found while writing the equation down. Nothing is built, so no choice has been made in
-code; each line gives the choice proposed, for Chris to confirm or change.
+Each with the choice made. Cases 1 to 5 were put to Chris on Dec 1 and have no answer
+yet, so the proposals are used.
 
-1. **How fast the ball rolls just after a slow touch.** The rules say the approach and
-   the slip are removed. Proposed: the impulse acts on the arriving ball only, at the
-   contact point (the lower ball is not moved), so the arriving ball keeps its angular
-   momentum about the contact point; that fixes θ' after the touch.
+1. **How fast the ball rolls just after a slow touch.** The impulse acts on the arriving
+   ball only, at the contact point (the lower ball is not moved), so the arriving ball
+   keeps its angular momentum about the contact point; that fixes θ' after the touch.
+   If the lower ball moves or spins (it is rolling), this is taken in the frame moving
+   with the lower ball's centre, and the no-slip condition uses the lower ball's spin.
+   The energy removed is then half the approach speed squared plus K/(1+K) times half
+   the slip speed squared (slip against the lower ball's surface), per unit mass.
 2. **Two contacts that do not prop the ball.** A rolling ball slowly touches a second
-   ball, but straight down is not between the two contact directions. Proposed: it rolls
-   on the contact it is pressed against (the one whose push stays positive) and the
-   other contact is dropped.
+   ball, but straight down is not between the two contact directions. It rolls on the
+   contact it is pressed against (the one whose push stays positive) and the other
+   contact is dropped.
 3. **Two stuck balls touching slowly side by side.** Each holds the plate and the other
-   ball; straight down is the plate's direction, on the edge of "between". Proposed: the
-   edge counts, so both become frozen.
+   ball; straight down is the plate's direction, on the edge of "between". The edge
+   counts, so both become frozen.
 4. **A fast touch on a supported ball that is then fast against its support.** The
-   engine's collision law changes both balls. Proposed: the support is hit like any ball
-   (it leaves its state and collides), and its own supports are resolved the same way,
-   downwards, at the same instant.
-5. **What a ball keeps when it becomes frozen.** Proposed: its velocity is set to the
-   plate's and its spin to zero, the energy removed booked as a loss.
-6. **A touch on a stuck ball on `method/roll` today.** With only the stuck-ball code,
-   any touch on a stuck ball frees it and the ordinary collision happens. Steps 2 to 7
-   replace this when they are built.
+   support is hit like any ball (it leaves its state and collides), and its own supports
+   are resolved the same way, downwards, at the same instant.
+5. **What a ball keeps when it becomes frozen.** Its velocity is set to the plate's and
+   its spin to zero; the energy removed is booked as a loss.
+6. **"Not moving away" when a ball freezes.** A contact already held as rolling has no
+   normal velocity by construction and counts as not moving away; only the new contact
+   is judged, by its approach speed. Recomputing the held contact's normal velocity gives
+   a round-off number of either sign, which must not decide.
+7. **The ball under a rolling ball becomes free** (it lifts off, is hit, or is
+   released). The upper ball's path is integrated again from the lower ball's new path.
+   For a free lower ball (acceleration −g, no spin change) the push on the upper ball is
+   −m d θ'², so it is free at the same instant; no rule is added.
+8. **A frozen ball whose remaining support is still rolling.** Rule 8 says it rolls on
+   it, but its velocity (the plate's) is not then along the rolling arc. Proposed: treat
+   it as a slow touch on that support (case 1), so the normal part is removed and booked;
+   if that touch would be fast, it is a fast touch (rule 2). Not yet met in a case.
+9. **Energy that crosses a rolling contact.** The lower ball does not feel the push, so
+   the work done on the upper ball through the lower ball's surface comes from no ball's
+   books. It is booked as its own term, work by a given lower-ball path, so that the
+   books close and the known error is a visible number.
