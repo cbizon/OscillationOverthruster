@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0009",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This seventeen-minute run did all three things Chris asked, and its account can be trusted. I reran the new branch's tests and got the same counts. Chris's section is in the new line's instruction file word for word, and the rolling equation in the pinned file derives correctly. Chris should know one thing: if the bit-identity question goes unanswered, the default is to compare the rolling-contact method against main. Because the new branch differs from main by rounding at every plate collision, any layer compared that way will first differ from main at t = 0.1, whatever the rolling rules do, so the 'first place a layer differs' that Chris asked for would show the plate booking, not a rule.",
+ "findings": [
+  {
+   "title": "Under the default for the bit-identity question, a layer's first difference from main would show the plate booking, never a rolling rule.",
+   "detail": "The new branch books plate touches at zero gap even with the rest speed at zero (decision D0185). So with the method off it already differs from main by about one part in ten million billion at the first snapshot, t = 0.1 (E0205). I confirmed this by running both engines myself: event, collision and plate counts match main exactly until about t = 2.8, and positions differ only by rounding until about t = 5. The question's default is to compare the rolling-contact method 'against main itself'. Under that default, every layer's first difference will be at t = 0.1, caused by the plate booking, and the measurement Chris asked of the new line ('for each rule, ... the first place a layer differs from the unmodified engine') could not show where a rule first acts.",
+   "action": "When L0023 is built, report the first difference twice: against the same branch with the rest speed at zero, which isolates the rolling-contact rules, and against main, which adds the plate-booking difference. Change the default stated in L0023's progress notes to say this, and tell Chris which comparison each number comes from."
+  },
+  {
+   "title": "The stopped line's state is longer and more technical than the 'few plain statements' Chris asked for, and half of it describes the new branch.",
+   "detail": "Chris asked for a few plain statements on how far the stack method got, that Chris stopped it, and why. The state has nine statements. Several carry stack-method detail ('sphere 20 rose 4.1e-9 off the plate inside its stack while its plate contact stayed listed') or describe the new branch's tests and its round-off difference from main, which belong to L0023. The statements are true: the stopping times (seed 1 at 5.936, seed 2 at 6.616, f* 0.4 at 5.332) match the earlier evidence (E0195), and 'no layer completed its first drive cycle' holds, since the drive period at f* 0.3 and depth 5 is about 7.5. Each open challenge is withdrawn in one line in the summary's answer, not in the line's state; Chris's wording allows either.",
+   "action": "No new work is needed on this line, which Chris will pause. If it is touched again, cut the state to the first three statements plus the one on what carries over, and leave the branch details to L0023."
+  },
+  {
+   "title": "Two small presentation slips in the new line's records.",
+   "detail": "The new line's question field (L0023) holds the idea paragraph ('A slow touch ends the approach and the slip at once...'), not a question. Chris's own question for that line is the 'Asked' list of the copied section. The pinned algorithm names the code branch in its prose, which the program's rules keep out of pinned files. The summary says the pinned file lists five unsettled cases; it lists six, but the sixth only describes today's code.",
+   "action": "At L0023's first run, take the question from the 'Asked' items of its instruction file, and drop the branch name from the pinned file's prose."
+  }
+ ],
+ "checked": [
+  "The 'asked' entries in the summary copy Chris's three items word for word.",
+  "The section 'The rolling-contact method' in L0023's instruction file matches Chris's Dec 1 15:47 text character for character, and is marked as Chris's text.",
+  "The general rolling equation, the push and the friction in the pinned algorithm derive correctly from Newton's law, the torque and no-slip. With equal balls on a ball that only follows the plate, they reduce to Chris's θ'' = (5/7D)(g + plate acceleration) sin θ.",
+  "L0023 is opened as proposed, as a child of L0009, with the name Chris gave, a purpose, a reason, conditions for closing, and a pinned item that exists on disk. No experiment was registered in it.",
+  "The new branch is made from main, and holds no stack code: searching its engine for 'stack' finds two comments naming the source branch.",
+  "In a scratch copy of the branch I reran the tests: 35 stuck-ball tests pass, the 74 frozen tests pass, and the full test folder gives 138 passed and 1 skipped, matching the recorded 103 + 35.",
+  "Release of a stuck ball never happened in the test layer (zero releases, all 26 captures ended by a hit), but two engine tests cover release where the plate stops pushing.",
+  "The gap in event counts at rest speed zero (8217 on main against 7871 on the branch at t = 5.8) is ordinary chaos: the counts match until about t = 2.8, stay within four events until t = 5.5, and split only in the last 0.3 time units, when positions have drifted apart by 0.42.",
+  "Every file in the run's data folder (A0783) matches the size and checksum in its evidence file. The snapshots with main's plate search restored are byte-identical to main's, as the cause check says.",
+  "The experiment's registration came before its outcome, and its failed expectation of bit-identity is recorded honestly as falsified rather than reworded.",
+  "Item 3 is answered as asked (the frozen tests pass with the rest speed at zero). The run marked it 'partly' only because of its own stricter expectation of bit-identity.",
+  "No claims were proposed or changed, and no claim on this line is open.",
+  "program check passes; the latest approval is from Nov 30, none in the last day.",
+  "The data folder is 2.7 GB of the 15 GB limit and the disk has 56 GB free, above the 40 GB floor. No jobs are listed as running. The run pointed pytest's scratch at the program's tmp folder rather than the home directory.",
+  "The scratch folder holds one directory, 'smoke', created at 21:15, six minutes after this run ended, so it belongs to another run."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "**Close out the stack work.** Update this line's state to say, in a few plain statements, how far the stack method got and that I stopped it and why. For each of the checker's open challenges, say in one line that it is withdrawn because the method is stopped; do not work on them. My answer to the opening-rule question is that it no longer matters. I will pause this line after this run.",
+   "verdict": "answered",
+   "finding": "The state says that Chris stopped the method and why, and how far it got; the stopping times match the earlier evidence. All nine open challenges are withdrawn in one line each in the summary, and none was worked on. The state is longer and more technical than 'a few plain statements' (see findings)."
+  },
+  {
+   "asked": "**Open a new line, a child of this one, for the method below.** Name it \"Option four, rolling contacts\". Write its purpose from the section below. Copy the section \"The rolling-contact method\" below, word for word, into the new line's instruction file as its first entry, saying it is my text from this entry. Write the method as that line's pinned algorithm. The line starts as proposed; I will make it active.",
+   "verdict": "answered",
+   "finding": "Every part is done and checks out: name, parent, proposed status, a purpose from Chris's section, an exact copy of the section, and a pinned algorithm with a correct general equation. The cases the rules leave open are written down with proposed choices, as the section asked. The question field holds the idea paragraph rather than a question."
+  },
+  {
+   "asked": "**Prepare its branch.** Make `method/roll` from `main`. Bring over from the stack branch only the part for a ball stuck to the plate: capture, the closed-form ride with plate friction, release, the collision search against a stuck ball, zero-gap booking and the round-off overlap check. Bring no stack code. List what you copied and what you left. Its own tests must pass, and the frozen tests must pass with the rest speed at zero.",
+   "verdict": "answered",
+   "finding": "The branch is made from main, holds no stack code, and lists what was copied and what was left. I reran its tests: its own 35 tests and the 74 frozen tests pass. The stuck-ball code was shown to act at rest speed 0.01: 26 captures and 363 searches against stuck balls. Bit-identity with main was the run's own extra expectation, not part of the item; it failed, for a reason the run traced and recorded. No part of the run went to work nobody asked for."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started six minutes after Chris's instruction was committed and took seventeen minutes of its hour, for a code-preparation task that needed about four CPU-minutes. Nothing was left waiting except Chris's decision to make L0023 active. This Linux worker has no sleep log, so interruptions could not be checked; the commit times fit an unbroken run. The machine did not limit the science."
+ }
+}
