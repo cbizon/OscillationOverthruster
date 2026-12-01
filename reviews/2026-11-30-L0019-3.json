@@ -1,0 +1,44 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This run's account can be trusted. I recomputed its numbers from the raw data and they match. Over the 99 cycles the unmodified engine completed after starting from ride version 2's state, horizontal kinetic energy averaged 1.28 against the baseline's 1.71, and it never drifted back. The run labels this as descriptive, outside the registered window, and that is right. Chris should know two things. First, the 7-day continuation (E0171) is a bet that the stall breaks: at the rate the run measured, getting through it needs about 560 CPU-hours, more than three times what the job is allowed. Second, the summary's reading that the method's part in the failed bulk checks is choosing the low state during start-up fits version 2 only, not the current version's two failed seeds.",
+ "findings": [
+  {
+   "title": "The 7-day continuation can only finish if the stall breaks by itself, and the line waits up to a week before asking Chris anything",
+   "detail": "The run's own decision (D0172) records that the stall in cycle 219 advanced the drive phase by about 0.00015 of a cycle per CPU-hour. At that rate it needs about 560 CPU-hours to reach the plate's release, while the new job may use at most 168. The mirrored file of the new job (Hatteras 166950) shows it already back in the same slow episode, at the same starting phase to every digit, five minutes after it started. So the replay is exact, and the job will spend its first 12 hours repeating the old run's stall. The registration estimated 3 CPU-hours for the whole experiment. This continuation can cost up to about 180, still under 2% of the weekly budget. The decision is disclosed and has a sensible fallback. But the session lists no question for Chris, although the question it plans to ask (may the bulk check start from a settled state of the unmodified engine instead of the initial condition) depends only on the 99 cycles already in hand, not on the continuation.",
+  "action": "Put the settled-state question to Chris in the next run, using the interim result, rather than after the continuation ends. Set a check-in point, for example after 48 hours of the continuation with no cycle past 219, at which the line asks whether to cancel the job and record the outcome from the completed cycles."
+ },
+  {
+   "title": "The takeaway that the method's part in the failed bulk checks is choosing the low state at start-up fits version 2, not the current version's two failures",
+   "detail": "The continuation started from version 2's state, so it shows that version 2's low state lasts without the method. The current version (2.2) failed the bulk check at two seeds. Seed 2 failed about 1.4% high and never had a low spell. Seed 3's low spell ended by about cycle 40, while the method was still running. So 'selects the low state during start-up' explains version 2's failure and seed 3's early spell, not seed 2's failure. The line's state record words this correctly, saying only that version 2's low state lasts without the method. The summary's takeaway ('the method's part in the failed bulk checks looks like choosing that state') is broader than that.",
+  "action": "In the next summary, limit the start-up selection reading to version 2 and the early low spell of seed 3, and keep seed 2's high failure as a separate open question."
+ },
+  {
+   "title": "A ledger line was edited in place before commit while the question of same-run repairs is still open with Chris",
+   "detail": "The summary says decision D0172 was first appended with a field the schema forbids and corrected in place seconds later, before any commit. The edit was disclosed, and it is consistent with the line's stated default in the open blocker on ledger repairs (B0012), which promises never to rewrite committed history. It is still an edit of an appended ledger line, and that is exactly the kind of repair the blocker asks Chris to rule on.",
+  "action": "Mention this instance under the ledger-repair blocker (B0012) so Chris rules on it with the others. Until Chris answers, validate a record before appending it."
+ }
+ ],
+ "checked": [
+  "I fetched the run's quantity file (A0671), and its checksum matches the one in evidence/E0171-unmodified-interim.json. Recomputing from it gives the same mean horizontal kinetic energy (1.277 over cycles 120 to 218, 3,168 frames) and the same ten-cycle bins (1.24 to 1.33).",
+  "75 standard deviations below the baseline is correct: 1.277 against 1.712, with a block standard deviation of 0.0058.",
+  "The claim that all seven bulk quantities sit where the ride method's own continuation put them holds: each of the seven means over cycles 120 to 218 is within about 1% of version 2.2's means over cycles 220 to 320 (evidence/E0171-results.json). The windows differ, which the run says.",
+  "The stall figures (11.9 CPU-hours, phase 0.9617 to 0.9635, about 19.8 billion events in four slow episodes in cycle 219) match the mirrored summary of the timed-out job. Its recorded checksum matches. Its energy audit is clean: no gains, no failures, worst residual about 1e-13.",
+  "The seed-2 baseline progress (cycle 512 of 1020, 15.1 CPU-hours, the cycle-134 stall ended after 3.9 CPU-hours) matches what the mirror held when the run read it. This answers the last review's challenge about whether that job was stuck.",
+  "The last review's other two items are answered. 'ended' is now the commit time (02:33:17). The later-window figure for the unmodified control seed is noted as a to-do in the progress file, to compute when that window is next used.",
+  "The run made no claims and changed none. There was no instruction, so `answers` is correctly empty, and no time went to work nobody asked for.",
+  "The new line state record adds one sentence and keeps the rest word for word. That sentence says what the evidence shows, and it names the registered window as not yet reached.",
+  "program check passes. The only approval in the last day is the one from Nov 30 04:39 that the last review already pointed out. CPU budget: 740 of 10,000 hours this week (7%).",
+  "The machine is clean. 59 GB is free (floor 40), sequel-data is 2.3 GB (limit 15), and sequel-data/tmp is empty. active.jsonl lists only line L0009's local jobs. Nothing stray was written in the home directory or /tmp."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A thirteen-minute run that started ten seconds after the service launched it. It collected the timed-out job, analysed it correctly, and resubmitted it with a stated fallback, so the run itself used almost no CPU. The science was limited by the stall and the run tool's lack of checkpoints inside a stall, not by the machine, and the summary says so. One more wait to note: at the last mirror sync (02:31) the seed-2 baseline was in a new slow episode at cycle 512 that had cost about half a CPU-hour.",
+  "discrepancies": [
+   "Sleep and wake still can't be checked, because pmset doesn't exist on this Linux machine. The run disclosed this."
+  ]
+ }
+}
