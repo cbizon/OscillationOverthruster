@@ -47,7 +47,7 @@ def main():
             setting = f"{float(k):.0e}/{float(s):g}"
         for seed in seeds:
             row = dict(job=f.stem, artifact=rec.get("artifact_id"), state=rec.get("state"),
-                       setting=setting, seed=int(seed), source="E0184")
+                       setting=setting, seed=int(seed), source=args.experiment)
             if rec.get("state") == "COMPLETED" and rec.get("artifact_id"):
                 try:
                     q = fetch(rec["artifact_id"], f"out/run_s{seed}")
