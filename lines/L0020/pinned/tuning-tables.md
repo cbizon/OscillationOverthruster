@@ -1,6 +1,6 @@
 # Grapenuts tuning: results per setting
 
-Updated 2026-12-01 09:50Z from evidence/L0020-judge-2026-12-01.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
+Updated 2026-12-01 10:58Z from evidence/L0020-judge-2026-12-01b.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
 
 Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **bulk** = the referee's rule (each quantity's 100-cycle mean, cycles 20 to 120, within 3.62 block standard deviations of a 10-block baseline) against sequel's unmodified engine; 'no baseline yet' where no run of sequel's engine or of the 1998 C code has completed the condition. **worst** = the bulk quantity furthest from the baseline, in block standard deviations, with grapenuts' and the baseline's means. **net** and **cycles** = energy error (energy change minus all booked energy flows, springs' dissipation counted) as a fraction of the booked throughput: summed over the run, and the smallest and largest single cycle; negative is a loss. **gaining contacts** = share of whole spring contacts that ended with more energy than they started with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts then the baseline engine at the same condition on Hatteras.
 
@@ -24,7 +24,7 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | stiffness 1e+08, 10 kicks | 1, 2, 3 | 39 of 39 | 9 of 9 pass | 0 / 3 | 2.7 (13 of 13 conditions finished) |
 | stiffness 1e+08, 5 kicks | 1 | 13 of 13 | 2 of 3 pass | 0 / 1 | 1.4 (13 of 13 conditions finished) |
 | stiffness 3e+07, 20 kicks | 1, 2, 3 | 39 of 39 | 9 of 9 pass | 2 / 1 | 3.7 (13 of 13 conditions finished) |
-| stiffness 3e+07, 10 kicks | 1 | 9 of 9 | 3 of 3 pass | 0 / 1 | 1.2 (9 of 13 conditions finished) |
+| stiffness 3e+07, 10 kicks | 1 | 13 of 13 | 3 of 3 pass | 0 / 1 | 2.2 (13 of 13 conditions finished) |
 
 ## Stiffness 1e+10, 320 kicks per contact time
 
@@ -323,6 +323,10 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | Gamma 5, f* 0.3, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -7.9e-04 | -1.3e-03 to +1.1e-03 | 0.025 | 1.6e-03 | 0.664 / – |
 | Gamma 5, f* 0.3, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -2.3e-03 | -4.3e-03 to +1.1e-02 | 0.058 | 3.2e-03 | 8.42 / – |
 | Gamma 5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -2.4e-03 | -3.8e-03 to +7.5e-05 | 0.021 | 3.9e-03 | 14.3 / – |
+| Gamma 5, f* 0.5, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -7.0e-04 | -1.0e-03 to +1.5e-04 | 0.0098 | 1.0e-03 | 0.326 / – |
+| Gamma 5, f* 0.5, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -3.0e-03 | -4.1e-03 to +1.0e-03 | 0.055 | 1.9e-03 | 5.32 / – |
+| Gamma 5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -3.4e-03 | -4.7e-03 to +7.9e-03 | 0.057 | 3.4e-03 | 14.9 / – |
+| Gamma 5, f* 0.44, 3D | 1 | 120/120 (0) | no baseline yet |  | -1.1e-03 | -1.7e-03 to -7.1e-05 | 0.013 | 1.1e-03 | 11.3 / – |
 
 ## Conditions with no baseline: bulk means by setting
 
@@ -410,6 +414,7 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 10 kicks | 1, 2, 3 | 7.717 (0.0052) | 2.829 (0.081) | 3.134 (0.12) | 0.3066 (0.076) | 0.2823 (0.02) | 0.155 (0.025) | 0.02042 (0.00054) |
 | stiffness 1e+08, 5 kicks | 1 | 7.662 | 2.738 | 3.237 | 0.1999 | 0.2822 | 0.1713 | 0.02083 |
 | stiffness 3e+07, 20 kicks | 1, 2, 3 | 7.696 (0.031) | 2.846 (0.087) | 3.106 (0.13) | 0.2996 (0.073) | 0.2982 (0.016) | 0.1762 (0.024) | 0.02022 (0.00052) |
+| stiffness 3e+07, 10 kicks | 1 | 7.711 | 2.899 | 3.031 | 0.366 | 0.2933 | 0.1661 | 0.02022 |
 
 ### Gamma 5, f* 0.5, depth 5
 
@@ -423,6 +428,7 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 10 kicks | 1, 2, 3 | 5.987 (0.024) | 2.186 (0.095) | 2.507 (0.05) | 0.08157 (0.017) | 0.3079 (0.02) | 0.08061 (0.016) | 0.028 (0.00027) |
 | stiffness 1e+08, 5 kicks | 1 | 5.978 | 2.171 | 2.512 | 0.0795 | 0.2818 | 0.07801 | 0.02856 |
 | stiffness 3e+07, 20 kicks | 1, 2, 3 | 6.003 (0.017) | 2.222 (0.044) | 2.495 (0.048) | 0.08821 (0.013) | 0.3109 (0.016) | 0.08702 (0.013) | 0.0279 (0.00083) |
+| stiffness 3e+07, 10 kicks | 1 | 5.996 | 2.214 | 2.496 | 0.08093 | 0.3097 | 0.0801 | 0.02788 |
 
 ### Gamma 5, f* 0.5, depth 10
 
@@ -436,6 +442,7 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 10 kicks | 1, 2, 3 | 11.4 (0.07) | 3.439 (0.12) | 5.295 (0.025) | 0.07087 (0.0089) | 0.2261 (0.033) | 0.0676 (0.009) | 0.01558 (0.0002) |
 | stiffness 1e+08, 5 kicks | 1 | 11.37 | 3.312 | 5.36 | 0.05385 | 0.2016 | 0.05204 | 0.01562 |
 | stiffness 3e+07, 20 kicks | 1, 2, 3 | 11.41 (0.062) | 3.433 (0.15) | 5.304 (0.06) | 0.06901 (0.02) | 0.2299 (0.023) | 0.06522 (0.017) | 0.01549 (5.9e-05) |
+| stiffness 3e+07, 10 kicks | 1 | 11.37 | 3.364 | 5.318 | 0.06361 | 0.2124 | 0.06075 | 0.01557 |
 
 ### Gamma 5, f* 0.5, depth 15
 
@@ -449,4 +456,5 @@ Neither sequel's unmodified engine nor the 1998 C code completes these condition
 | stiffness 1e+08, 10 kicks | 1, 2, 3 | 17.05 (0.099) | 5.212 (0.14) | 7.868 (0.081) | 0.1383 (0.02) | 0.316 (0.035) | 0.124 (0.012) | 0.01042 (0.00023) |
 | stiffness 1e+08, 5 kicks | 1 | 17.01 | 5.27 | 7.839 | 0.1323 | 0.33 | 0.1185 | 0.01055 |
 | stiffness 3e+07, 20 kicks | 1, 2, 3 | 17.06 (0.046) | 5.18 (0.19) | 7.905 (0.064) | 0.1221 (0.037) | 0.3155 (0.044) | 0.1123 (0.03) | 0.01045 (7.9e-05) |
+| stiffness 3e+07, 10 kicks | 1 | 17.06 | 5.383 | 7.778 | 0.1763 | 0.3566 | 0.1596 | 0.01043 |
 

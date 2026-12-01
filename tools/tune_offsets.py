@@ -42,3 +42,26 @@ for r in rows:
 a.out.write_text(json.dumps(out, indent=1))
 for s, d in out["settings"].items():
     print(s, f"{d['fails']}/{d['runs']}", {q: (round(v['difference'], 2), round(v['welch_t'], 1)) for q, v in d["per_quantity"].items()}, d["failing_seeds"])
+
+
+def pooled(rows, eng, settings):
+    """Offsets of the runs of several grapenuts settings taken together."""
+    g = [x for x in rows if x["setting"] in settings]
+    res = {"settings": settings, "runs": len(g), "fails": sum(not x["passes"] for x in g), "per_quantity": {}}
+    for q in eng[0]["sigmas"]:
+        e = [x["sigmas"][q] for x in eng]; gg = [x["sigmas"][q] for x in g]
+        me, mg, se, sg = st.mean(e), st.mean(gg), st.stdev(e), st.stdev(gg)
+        res["per_quantity"][q] = dict(difference=mg - me, grapenuts_sd=sg,
+                                      welch_t=(mg - me) / (se**2/len(e) + sg**2/len(gg)) ** 0.5)
+    return res
+
+
+pools = {"stiffness 1e8 (5, 20, 80 kicks)": ["1e+08/5", "1e+08/20", "1e+08/80"],
+         "stiffness 1e10 (20, 80, 320 kicks)": ["1e+10/20", "1e+10/80", "1e+10/320"],
+         "stiffness 1e10 (10, 20, 80, 320 kicks)": ["1e+10/10", "1e+10/20", "1e+10/80", "1e+10/320"]}
+out["pooled"] = {}
+for name, ss in pools.items():
+    if all(s in out["settings"] for s in ss):
+        out["pooled"][name] = p = pooled(rows, eng, ss)
+        print(name, f"{p['fails']}/{p['runs']}", {q: (round(v['difference'], 2), round(v['welch_t'], 1)) for q, v in p["per_quantity"].items()})
+a.out.write_text(json.dumps(out, indent=1))
