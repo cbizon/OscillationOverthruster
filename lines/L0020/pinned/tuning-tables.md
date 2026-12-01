@@ -1,6 +1,6 @@
 # Grapenuts tuning: results per setting
 
-Updated 2026-12-01 11:57Z from evidence/L0020-judge-2026-12-01c.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
+Updated 2026-12-01 12:06Z from evidence/L0020-judge-2026-12-01c.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
 
 Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **bulk** = the referee's rule (each quantity's 100-cycle mean, cycles 20 to 120, within 3.62 block standard deviations of a 10-block baseline) against sequel's unmodified engine; 'no baseline yet' where no run of sequel's engine or of the 1998 C code has completed the condition. **worst** = the bulk quantity furthest from the baseline, in block standard deviations, with grapenuts' and the baseline's means. **net** and **cycles** = energy error (energy change minus all booked energy flows, springs' dissipation counted) as a fraction of the booked throughput: summed over the run, and the smallest and largest single cycle; negative is a loss. **gaining contacts** = share of whole spring contacts that ended with more energy than they started with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts then the baseline engine at the same condition on Hatteras.
 
@@ -16,8 +16,8 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 
 | setting | seeds | survived 120 cycles | bulk at the three conditions with a one-state baseline | two-state condition (baseline state / calm state) | CPU hours for one seed of the grid |
 |---|---|---|---|---|---|
-| stiffness 1e+10, 320 kicks | 1, 2, 3 | 15 of 15 | 3 of 3 pass | 1 / 2 | 58.2 (13 of 13 conditions finished) |
-| stiffness 1e+10, 20 kicks | 1, 2, 3 | 27 of 27 | 9 of 9 pass | 1 / 2 | 0.9 (9 of 13 conditions finished) |
+| stiffness 1e+10, 320 kicks | 1, 2, 3 | 22 of 22 | 7 of 7 pass | 1 / 2 | 58.2 (13 of 13 conditions finished) |
+| stiffness 1e+10, 20 kicks | 1, 2, 3 | 30 of 30 | 9 of 9 pass | 1 / 2 | 1.5 (10 of 13 conditions finished) |
 | stiffness 1e+09, 80 kicks | 1, 2, 3 | 15 of 15 | 3 of 3 pass | 0 / 3 | 16.2 (13 of 13 conditions finished) |
 | stiffness 1e+08, 80 kicks | 1, 2, 3, 4, 5, 6 | 42 of 42 | 9 of 9 pass | 1 / 2 | 14.5 (13 of 13 conditions finished) |
 | stiffness 1e+08, 40 kicks | 1, 2, 3 | 39 of 39 | 8 of 9 pass | 0 / 3 | 7.9 (13 of 13 conditions finished) |
@@ -32,17 +32,24 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | condition | seed | survived | bulk | worst | net | cycles | gaining contacts | overlap | CPU s/cycle (grapenuts / baseline) |
 |---|---|---|---|---|---|---|---|---|---|
 | Gamma 3.5, f* 0.3, depth 5 | 1 | 120/120 (0) | pass | plate-contact fraction -1.0 (0.0142 vs 0.0143) | -6.9e-09 | -2.6e-07 to +4.7e-08 | 0.00072 | 6.7e-05 | 0.234 / 0.0586 |
+| Gamma 3.5, f* 0.3, depth 5 | 2 | 120/120 (0) | pass | vertical temperature -1.4 (1.17 vs 1.19) | +5.8e-10 | -3.3e-07 to +4.6e-08 | 0.0006 | 7.9e-05 | 0.297 / 0.0586 |
+| Gamma 3.5, f* 0.3, depth 5 | 3 | 120/120 (0) | pass | vertical temperature +0.6 (1.2 vs 1.19) | +7.4e-09 | -1.0e-07 to +7.3e-08 | 0.0004 | 8.2e-05 | 0.298 / 0.0586 |
 | Gamma 3.5, f* 0.3, depth 10 | 1 | 120/120 (0) | **fail** (calm state) | horizontal kinetic energy -77.6 (1.26 vs 1.71) | -1.2e-06 | -5.2e-06 to -4.4e-08 | 0.0033 | 1.1e-04 | 13.4 / 2.29 |
 | Gamma 3.5, f* 0.3, depth 10 | 2 | 120/120 (0) | pass | horizontal kinetic energy -3.3 (1.69 vs 1.71) | -2.3e-06 | -7.2e-06 to +9.3e-08 | 0.0047 | 1.4e-04 | 17.4 / 2.29 |
 | Gamma 3.5, f* 0.3, depth 10 | 3 | 120/120 (0) | **fail** (calm state) | horizontal kinetic energy -75.0 (1.28 vs 1.71) | -1.2e-06 | -4.5e-06 to -3.8e-07 | 0.0039 | 1.1e-04 | 13.5 / 2.29 |
 | Gamma 3.5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -3.4e-06 | -1.2e-05 to +9.9e-06 | 0.0046 | 1.3e-04 | 66.1 / – |
 | Gamma 3.5, f* 0.5, depth 5 | 1 | 120/120 (0) | pass | vertical temperature +2.5 (0.377 vs 0.372) | +6.3e-09 | -6.5e-08 to +3.4e-08 | 0.00083 | 4.8e-05 | 0.152 / 0.0454 |
+| Gamma 3.5, f* 0.5, depth 5 | 2 | 120/120 (0) | pass | vertical temperature +2.8 (0.378 vs 0.372) | +3.9e-09 | -2.0e-07 to +2.7e-08 | 0.00022 | 4.7e-05 | 0.198 / 0.0454 |
+| Gamma 3.5, f* 0.5, depth 5 | 3 | 120/120 (0) | pass | plate-contact fraction +2.5 (0.023 vs 0.0227) | +6.6e-09 | -3.8e-08 to +3.1e-08 | 0.00063 | 4.9e-05 | 0.201 / 0.0454 |
 | Gamma 3.5, f* 0.5, depth 10 | 1 | 120/120 (0) | pass | plate-contact fraction +0.9 (0.012 vs 0.0119) | -6.4e-07 | -1.3e-06 to +1.1e-08 | 0.0031 | 7.7e-05 | 6.35 / 0.318 |
 | Gamma 3.5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -7.3e-06 | -1.4e-05 to -3.2e-07 | 0.0078 | 1.2e-04 | 60.3 / – |
 | Gamma 5, f* 0.3, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -3.0e-07 | -3.3e-06 to +3.2e-07 | 0.074 | 6.8e-05 | 20.1 / – |
+| Gamma 5, f* 0.3, depth 5 | 3 | 120/120 (0) | no baseline yet |  | -1.0e-07 | -1.4e-06 to +8.4e-08 | 0.0025 | 8.5e-05 | 1.28 / – |
 | Gamma 5, f* 0.3, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -4.8e-06 | -4.2e-05 to +1.3e-04 | 0.063 | 1.4e-04 | 279 / – |
 | Gamma 5, f* 0.3, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -1.1e-05 | -2.5e-05 to +1.0e-04 | 0.024 | 2.0e-04 | 440 / – |
 | Gamma 5, f* 0.5, depth 5 | 1 | 120/120 (0) | no baseline yet |  | -1.6e-07 | -3.4e-06 to +5.8e-08 | 0.05 | 5.2e-05 | 4.86 / – |
+| Gamma 5, f* 0.5, depth 5 | 2 | 120/120 (0) | no baseline yet |  | -6.7e-09 | -3.3e-07 to +1.6e-07 | 0.0021 | 6.3e-05 | 0.678 / – |
+| Gamma 5, f* 0.5, depth 5 | 3 | 120/120 (0) | no baseline yet |  | -5.0e-09 | -2.8e-07 to +1.3e-07 | 0.0066 | 4.2e-05 | 0.895 / – |
 | Gamma 5, f* 0.5, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -5.2e-06 | -1.5e-05 to +1.0e-07 | 0.057 | 7.8e-05 | 144 / – |
 | Gamma 5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -1.3e-05 | -2.8e-05 to +2.3e-05 | 0.048 | 1.3e-04 | 663 / – |
 | Gamma 5, f* 0.44, 3D | 1 | 120/120 (0) | no baseline yet |  | -1.0e-06 | -1.6e-06 to +1.7e-07 | 0.0036 | 5.0e-05 | 48.5 / – |
@@ -75,6 +82,9 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 | Gamma 5, f* 0.5, depth 5 | 1 | 120/120 (0) | no baseline yet |  | +8.8e-06 | -1.2e-05 to +1.8e-05 | 0.0012 | 3.7e-05 | 0.235 / – |
 | Gamma 5, f* 0.5, depth 5 | 2 | 120/120 (0) | no baseline yet |  | +8.7e-06 | -2.3e-05 to +2.2e-05 | 0.0017 | 6.4e-05 | 0.249 / – |
 | Gamma 5, f* 0.5, depth 5 | 3 | 120/120 (0) | no baseline yet |  | +8.4e-06 | -3.0e-05 to +1.7e-05 | 0.0093 | 4.4e-05 | 0.26 / – |
+| Gamma 5, f* 0.5, depth 10 | 1 | 120/120 (0) | no baseline yet |  | -2.1e-04 | -3.8e-04 to +2.6e-04 | 0.064 | 8.8e-05 | 19.8 / – |
+| Gamma 5, f* 0.5, depth 10 | 2 | 120/120 (0) | no baseline yet |  | -2.0e-04 | -5.4e-04 to +1.5e-05 | 0.06 | 8.5e-05 | 16.6 / – |
+| Gamma 5, f* 0.5, depth 10 | 3 | 120/120 (0) | no baseline yet |  | -2.0e-04 | -4.8e-04 to +1.9e-05 | 0.058 | 9.1e-05 | 12.6 / – |
 | Gamma 5, f* 0.44, 3D | 1 | 120/120 (0) | no baseline yet |  | -2.4e-05 | -4.2e-05 to +4.3e-06 | 0.0031 | 5.4e-05 | 5.27 / – |
 | Gamma 5, f* 0.44, 3D | 2 | 120/120 (0) | no baseline yet |  | -2.8e-05 | -4.4e-05 to +5.0e-06 | 0.0038 | 5.0e-05 | 6.9 / – |
 | Gamma 5, f* 0.44, 3D | 3 | 120/120 (0) | no baseline yet |  | -2.7e-05 | -3.8e-05 to +6.3e-06 | 0.0037 | 6.7e-05 | 5.39 / – |

@@ -388,6 +388,23 @@ Started by Chris (Start). Summary: `sessions/2026-11-30-L0021.json`.
 - Their onset loop needs periodic sides and a 200 D by 10 D box; to be built
   on a branch next.
 
+### L0020 (grapenuts), tuning: stiffness 1e10 with 20 kicks passes every finished grid run; deep layers and 320-kick seeds running (ran Dec 1 11:45Z)
+
+Started by the service (21 grid jobs at stiffness 1e10 with 20 kicks ended).
+Summary: `sessions/2026-12-01-L0020-4.json`.
+
+- Stiffness 1e10 with 20 kicks (E0201): 30 of 39 runs finished, every one
+  120 cycles with no slowdown; all nine at the three conditions with a
+  one-state baseline pass the bulk check (worst 2.22 block deviations).
+  At Gamma 3.5, f\* 0.3, depth 10, seeds 1 and 2 sit in the Calm state
+  (about 76 off), still with Chris (D0145). Nine deep Gamma 5 runs still
+  running.
+- The 26 jobs at 320 kicks, seeds 2 and 3, are submitted; seven shallow ones
+  already pass (worst 2.83).
+- Correction to the 10:40Z run: at stiffness 1e10 the kicks are not shown
+  flat; single settings scatter 0.0 to 1.2 deviations in thickness, and only
+  the pooled offset (about 0.6, against 1.5 at 1e8) is clearly smaller.
+
 ### L0020 (grapenuts), tuning: a stiffer spring removes the offset, the kicks don't; whole grid at stiffness 1e10 running (ran Dec 1 10:40Z)
 
 Started by the service (six jobs ended: the stiffness test's 2D seeds and the
@@ -2817,3 +2834,8 @@ Earlier items (before Nov 18) are in the git history of this file.
   rebuild `lines/L0020/pinned/tuning-tables.md`, then seeds 2 and 3 of the
   lowest passing setting and the full 60,000-sphere runs
   (`lines/L0020/progress.md`).
+- **Grapenuts (L0020), from the Dec 1 11:45Z run:** collect the nine deep
+  Gamma 5 runs at stiffness 1e10 with 20 kicks and the 26 at 320 kicks
+  (E0201), the 60,000-sphere stiffness-1e10 run (E0199) and Gamma 5 run
+  (E0178); judge, rebuild `lines/L0020/pinned/tuning-tables.md`, write the
+  outcomes and the final physics and cost tables (`lines/L0020/progress.md`).
