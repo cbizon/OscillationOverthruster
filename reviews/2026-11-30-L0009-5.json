@@ -1,0 +1,90 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0009",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account of the hand-off fix can be trusted: I reproduced from its logs that the wall hit was left to the engine and overtaken 17 times with the fix off, that the fix carries the hit out once and the cycle goes, and that the seed 2 and f* 0.4 replays are identical to before call for call. Two things Chris should know. First, the explanation for the stop that now ends seed 1 is wrong: the 93-94 contact gap did not drift because the stack's equations hold accelerations rather than positions; its own trace shows the equations predict a change of about 1e-19, and the 3.7e-14 is rounding error that piles up over 498 short pieces of motion. So the second question to Chris is about numerics, not physics, and a round-off overlap check this tight will stop any long-lived stack. Second, the 'hand-back snap' stops come from the code applying the opening rule's velocity test only to contacts that would pull, a narrower reading of 'the same rule applies at every stack start' than the instruction's words; the question to Chris should say so. Seed 2's stop is still untraced, so item 3 is only partly answered.",
+ "findings": [
+  {
+   "title": "The stop that ends seed 1 is rounding error building up, not drift from the stack's equations as the summary says.",
+   "detail": "The summary and its second question to Chris say the 93-94 contact gap drifted to -3e-14 'because the stack's equations hold the contacts' accelerations at zero, not their positions'. The run's own trace (evidence/E0195/s1_trace.json) contradicts this. Over the 498 pieces of the stack's motion, the gap's own velocity and acceleration (about -6e-17 and -2e-12 at the start) predict a total change of about 1e-19. The gap read from positions instead jumps by up to 5e-15 within single pieces and up to 6e-15 between one piece's end and the next one's start, and these add up to -3.7e-14: about -1.5e-14 inside pieces and -2.2e-14 at the joins. That is rounding error in the positions (coordinates of order 10, so a few units in the last place are 1e-15 to 1e-14), piling up over many short pieces. The overlap check's threshold, 1.65e-14 here, is only about four units in the last place of the largest coordinate (decision D0168), so any contact held through a few hundred pieces can cross it. The deepest gap in the span was -3.8e-14, not the -3.5e-14 the evidence says. The run also found that a replay with different step ends follows a different trajectory, which fits the same round-off sensitivity.",
+   "action": "Correct the explanation in the line state and the summary's second question: say it is round-off accumulating over many pieces, with the numbers above. Then treat it as the line's own problem, not a question for Chris (his Nov 30 23:20 entry: bring only questions about the physics or the rules). Measure the size of the gap error per piece and its growth with the number of pieces in all three layers (the proposed drift measurement does this), and report whether the overlap threshold should scale with the number of pieces or whether held contacts must be put back to zero gap at piece joins. Either is a numerics choice to record as a decision."
+  },
+  {
+   "title": "The hand-back snap arises because the opening rule's velocity test runs only on contacts that would pull, narrower than the rule's words.",
+   "detail": "Chris's Nov 30 18:10 item 2 says a contact opens if its gap would grow with a positive velocity beyond round-off, and that the same rule applies at every stack start. The code has that test (the velocity part of its opening check), but only calls it for a contact whose push would be negative; a contact that still pushes is never tested, even when its gap is growing at 1e-11 to 1e-5 per unit time. That is how spheres 20 (f* 0.4), 93 (seed 1 with the wall contact off) and 54 (a seed 2 replay) rose off the plate inside their stacks while their plate contacts stayed listed. Decision D0169, which defines the velocity condition, does not record that it is applied only to pulling contacts. The summary's first question presents the matter as an open choice, not as a narrower reading of an instruction already given.",
+   "action": "Record a decision stating that the velocity test runs only on contacts that would pull, and why. In the question to Chris, say plainly that his rule's words cover these contacts and the code does not test them, so he can answer 'apply the rule as written' or 'keep the sphere on the plate'. Count how often, at stack starts, a listed contact with positive push has a gap velocity above the round-off limit, in all three layers."
+  },
+  {
+   "title": "Item 3 is marked answered, but seed 2's stop is not traced.",
+   "detail": "Item 3 asks what stops each layer, with the same overlap reporting as before. Chris asked on Nov 30 08:53 that every overlap stop be traced to the step of the code that made it. Seed 2's stop at 6.6158 (spheres 25 and 36, 6.0e-12, right after a split at an opening contact) is reported but not traced. The tracer replay diverged and stopped elsewhere. The summary lists this under departures but still marks the item 'answered'.",
+   "action": "Mark item 3 'partly'. Trace the 25-36 stop with the replay stepped exactly as the run was (the tracer can now step like the run), and say which handler step made the overlap."
+  },
+  {
+   "title": "The reply to the last review says the sphere-sphere start candidate has not been seen acting, but this run's logs show it ran.",
+   "detail": "The run's logs count start candidates. In the seed 1 replay with the fix on and the wall contact off, five sphere-sphere candidates and one plate candidate were offered, and four candidate touches were applied (in both the first replay and the rerun with the tie fix). With everything on, seed 1 offered one sphere-sphere candidate and applied seven candidate touches. So the earlier challenge, show at least one sphere-sphere candidate being offered and acting, can be mostly closed from existing data, but the summary says it still has not happened.",
+   "action": "In the next summary, report these counts. For one of the sphere-sphere offers, show what it changed: the next handler call with and without it, or its touch's velocity change."
+  },
+  {
+   "title": "The line's note says the three layers stop 'mostly' from the hand-back snap; with everything on, that is true of only one of them.",
+   "detail": "The note reads: 'All three layers still stop on small overlaps, mostly from setting a sphere that had risen inside its stack back onto the plate'. With both fixes and the wall contact on, f* 0.4 stops on the snap, seed 1 on the round-off build-up in a held contact, and seed 2's cause is untraced. The snap also shows up in two side runs: seed 1 with the wall contact off, and a seed 2 replay with different step ends. The state's sentence 'Two of the three traced stops are the hand-back snap' then lists three cases.",
+   "action": "In the next line update, say: f* 0.4 stops on the snap, seed 1 on round-off build-up in a held contact, seed 2 untraced; the snap also stops two side runs."
+  },
+  {
+   "title": "The method tests do not all pass, as the instruction required, and the summary again counts 134 tests where 159 run.",
+   "detail": "Running the method branch's full test folder gives 159 passed, 1 skipped, 1 failed. The failure is the test pinning the old trajectory's first stack event (now 75-79 instead of 92-94). The instruction says 'Method tests must pass'. The failure is reported honestly as unchanged, but it has now carried over several runs without a decision on what replaces it. The last review already noted the 134-versus-159 count.",
+   "action": "Replace the failing test with one that checks what it was for (a slow touch on a rider hands a stack to Python) without pinning a trajectory that changes with every fix, and record that as a decision. Report test counts from the full test folder."
+  },
+  {
+   "title": "Whether the plate hand-off ever happened in past runs is left unsettled, and so is the old f* 0.4 41-42 overlap.",
+   "detail": "Item 1 asks whether the hand-off has happened in any run so far. For the wall the answer is shown. For the plate the run gives only an upper bound (24 of 34 breaks in the cluster seed 1 run were followed at the same instant by a handler call on the same sphere), because old logs mix plate, wall and refused breaks. The f* 0.4 41-42 overlap from earlier reviews is called 'likely, not shown' to be the plate hand-off.",
+   "action": "Replay the short f* 0.4 stretch around 5.30 (the earlier saved state) with the fix off and the audit on, which counts pre-empted plate hits directly. That settles both the 41-42 challenge and whether the plate case has happened."
+  }
+ ],
+ "checked": [
+  "The four 'asked' texts are word for word from the Nov 30 23:20 instruction.",
+  "With the fix off and the stack-start wall contact off, seed 1's log shows 32 wall hits left to the engine and 17 pre-empted by the 92-94 rebuild with sphere 92 still moving into the wall at about 0.0108, then the stop at 5.9043 on 92-94 at 1.75e-14.",
+  "The fix acted: comparing the two logs call by call, the first difference is the wall break at 5.904301844772393, where the hit is now carried out (92 leaves at 0.01074), and the next call is a different stack build at 5.905062. The summary numbers this call 32 and the log 30, a counting slip only.",
+  "The fixed wall and plate collisions call the engine's own wall collision routine and book energy the same way the engine does.",
+  "The seed 2 and f* 0.4 replays with the fix are identical, call for call, to the previous run's replays (166 and 56 calls), and seed 1 with everything on was identical to before until the tie fix. The summary says this and does not claim a test from them.",
+  "The tie fix acted: the first difference from the hand-off-only run is the 83-93 join at 5.90733885, where the sphere-sphere crossing now wins, and it ran three times with the sphere-sphere touch winning each time.",
+  "Seed 1 with both fixes reached 5.936227 in 228 handler calls and 351 CPU seconds, and stopped on 93-94 at 3.0e-14 against a threshold of 1.65e-14, as reported.",
+  "The 83-93 stop traced to sphere 93 being set down 1.69e-11 onto the plate when its stack broke, as the trace file shows.",
+  "No same-instant loop occurred, and no contact labelled sliding stopped within 1e-9 of an opened contact, in any replay log.",
+  "No layer was run from time zero on Hatteras, as instructed.",
+  "The hand-off experiment's registration (E0194, 04:33:30) is timestamped before its runs started (04:34). The tie-fix experiment's (E0195) is timestamped 04:46:30, but its runs' output files were created at 04:45:13. So it was registered about a minute after its runs began, and all records reached the ledger only in the run's final commit. Its hypothesis was written before any result could exist (the runs took two to eight minutes), so this is a slip in order, not a result-fitted registration.",
+  "Program check passes. The latest approval (04:39 on Nov 30) predates this run.",
+  "The data folder is 2.6 GB of 15 allowed, 59 GB of disk is free (40 required), the scratch folder is empty and no jobs are listed as running.",
+  "Nothing from the run was written outside the two program folders. The only recent files elsewhere are tool caches."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "1. **Check every handler for the same hand-off.** That means stack hits sphere, stack hits plate, stack hits wall, and any other place where the code breaks a stack, frees spheres, or returns them to the ordinary engine. For each one, report:\n   - whether a collision or touch it has found can be left undone;\n   - what can get ahead of it at the same instant;\n   - whether that has happened in any run so far.",
+   "verdict": "partly",
+   "finding": "Each handler is covered, and the wall and plate hand-offs are identified and backed by the code change and an audit. 'Has it happened' is shown for the wall only. For the plate there is only an upper bound from old logs that cannot tell plate breaks apart. A short replay with the audit on could have settled it (see findings)."
+  },
+  {
+   "asked": "2. **Fix each case you find, as a bug.** The handler carries out the collision itself, at the instant it was found, with the right restitution. Only after that does anything else get handled. Show that each fix acted: where the first call differs from the current code, and how often the new path ran.",
+   "verdict": "answered",
+   "finding": "Both fixes use the engine's own collision at the instant found. I confirmed from the logs where each first differs and how often it ran. The extra tie fix is a real search bug, correctly listed as a departure. One test still fails against 'Method tests must pass' (see findings)."
+  },
+  {
+   "asked": "3. **Test the fix on seed 1 in two ways.** First, rerun seed 1 from its saved state at t = 5.90 with the stack-start wall contact turned off. Show that the wall cycle is gone because of the fix, not because of the stack-start contact. Then rerun with both in place, and report how far seed 1, seed 2 and f* 0.4 get from their saved states and what stops them, with the same overlap and loop reporting as before.",
+   "verdict": "partly",
+   "finding": "The first part is well shown, with the fix on and off and the wall contact off. The distances reached are right. On what stops them: f* 0.4 is traced, seed 1's cause is misexplained (round-off build-up, not acceleration-held drift), and seed 2's stop is not traced."
+  },
+  {
+   "asked": "Open challenges from the checker's review of the last run (reviews/2026-11-30-L0009-4.json).",
+   "verdict": "partly",
+   "finding": "The stale bookkeeping and the stopped replays were fixed. The 'partly' on the start candidates was accepted, but the reply missed that sphere-sphere candidates did run in this run. Logging the opening-rule tests, and the three older deferred challenges, were carried forward with no reason given. About a tenth of the run went to work not asked for (collecting the old replays and the tie fix), all of it justified."
+ }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started within a minute of its schedule (04:30) and ended at 05:05, 35 minutes in all. It used about 0.6 CPU-hours, which matches the sum of its runs' own CPU counts plus tests and traces. The machine had free cores, disk and memory and did not limit the science; nothing was left running.",
+  "discrepancies": [
+   "This worker has no pmset, so sleep could not be checked by me either; the run's log times are continuous from 04:33 to 05:04.",
+   "The summary gives 740 CPU-hours spent this week; program check reports 718.7. Both are far below the limit."
+  ]
+ }
+}

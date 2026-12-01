@@ -648,6 +648,25 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), last quench run collected, Gamma 1.8 run continued (ran Dec 1 05:08Z)
+
+Started by the service (quench job 166480 ended, and this line's timer).
+Summary: `sessions/2026-12-01-L0017.json`.
+
+- Quench-from-pattern test at f* 0.27 (E0162), all five runs finished: the
+  square pattern dropped from Gamma 2.2 to 1.95 stays a disordered, moving
+  square pattern (amplitude over the last 100 cycles 1.11 D, between 1.03
+  and 1.27 from one 25-cycle block to the next), weaker than the clean,
+  unchanging lattices at 1.85 and 1.9. Evidence `evidence/E0162-interim.json`,
+  snapshots `evidence/E0162-snapshots.png`.
+- Checker's challenge answered: the 1.8 run, still fading when it stopped,
+  is continued 400 more cycles from its last checkpoint (E0196, Hatteras job
+  166967, about 8 CPU-hours); the line state now calls 1.8 unresolved and
+  says correctly that 1.7, 1.8 and 1.85 were below the patterned threshold
+  on the fast pass's way up.
+- Not judged: the settled way up of the f* 0.27 loop (E0147, now on Gamma
+  1.9) is readable only when that job ends, about Dec 4.
+
 ### L0017 (slow loops), two more quench runs collected (ran Nov 30 10:16Z)
 
 Started by the service (quench jobs 166476 and 166477 ended). Summary:
@@ -926,6 +945,13 @@ with no code and no runs: `lines/L0009/design.md`.
   - the paper's restitution of 0.4 on frozen spheres, its periodic check
     and its energy return are dropped.
 - Five choices for Chris end the design.
+
+### L0009, Chris's instruction of Nov 30 23:20: the hand-off bug, every handler checked (ran Dec 1 04:30Z)
+
+Started by the service (timers) and Chris. Summary: `sessions/2026-11-30-L0009-5.json`.
+
+- Current state: the wall and plate hits a moving stack finds are now carried out by the handler at once; before, they were left to the engine and a same-instant rebuild could get ahead (the seed 1 wall cycle). No other handler had this. A second search bug (a plate crossing beating an earlier sphere-sphere touch inside a stack) is fixed too. Seed 1 reaches 5.936, seed 2 6.616, f* 0.4 5.332 from their saved states, all stopping on small overlaps; most come from setting a sphere that rose inside its stack back onto the plate (E0194, E0195).
+- Next: Chris to answer whether such a rising plate contact should open, and whether stacks should correct drifting contact gaps. No Hatteras runs from time zero before that.
 
 ### L0009, Chris's instruction of Nov 30 18:10: side-by-side riders, one opening rule, contacts at a stack's start (ran Nov 30 23:20Z)
 
@@ -2635,8 +2661,9 @@ These are findings, not edits; the referee is his.
   (jobs 164655-164662), f\* 0.33 to 0.84, 48 CPU-hour per step guard.
   The inelastic ball model (E0088) predicts cost peaks near Gamma 4.6
   and drops by 5.0.
-- **Slow loops (L0017):** collect the quench test at f\* 0.27 (E0162, about
-  a day) and compare it with the way up of the f\* 0.27 loop; continue the
+- **Slow loops (L0017):** collect the continued Gamma 1.8 quench run (E0196,
+  about 8 hours), then judge the quench test (E0162) against the way up of
+  the f\* 0.27 loop when that job ends (about Dec 4); continue the
   f\* 0.33 and 0.27 loops (E0146, E0147) from their output when they stop at
   their old cap; the f\* 0.30 loop (E0163) runs about a week. Proposed lines
   L0021 (Moon check) and L0022 (friction and hysteresis) wait for Chris.

@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. Every number about the last quench run (Gamma 2.2 dropped to 1.95) matches the evidence and the cluster data, no claim was made, and all three of my previous challenges were answered. Chris should know two things. First, the Gamma 1.8 run is now correctly called unresolved, and its continuation started from the right checkpoint. Second, the dropped pattern at 1.95 is weaker than at 1.85 and 1.9 (amplitude 1.11 against 1.52 and 1.63 sphere diameters). That is the wrong way round for a smooth trend, so with one seed per Gamma and a box only three wavelengths wide, the clean lattices at 1.85 and 1.9 may owe something to the seed or the box.",
+ "findings": [
+  {
+   "title": "The quench results don't rise steadily with Gamma, and each Gamma has only one seed, so 'survives down to 1.85' could be a seed or box effect.",
+   "detail": "After the drop, the amplitude over the last 100 cycles is 1.52 at Gamma 1.85, 1.63 at 1.9 and 1.11 at 1.95. The 1.85 and 1.9 runs lock into an exactly repeating lattice, and 1.95 does not. At 1.95 the band variance after the drop (4.39 square diameters) is almost the same as on the fast pass going up (4.49). So the stronger lattices at the two lower Gammas are the odd ones out. Each Gamma used a different seed (11 to 15), and the box holds three wavelengths each way (wavelength 33.3 in a box 100 wide). The run raises the box question itself, as its third proposed direction. But the line state still says without qualification 'the square pattern survives the drop down to Gamma 1.85'. Nothing is claimed, so this is a caution for the judgement, not an error.",
+   "action": "In the line state, add that each Gamma is one seed and that 1.95 is weaker than 1.85 and 1.9. Before the quench test is judged as hysteresis, repeat at least the 1.85 drop with two more seeds (the run's second proposed direction). If it can be afforded, run one drop in a box that doesn't hold a whole number of wavelengths."
+  },
+  {
+   "title": "The 1.95 block range '1.03 to 1.27' covers all 400 cycles after the drop, but the text ties it to the last 100.",
+   "detail": "The summary says 'amplitude 1.11 over the last 100 cycles, between 1.03 and 1.27 from one 25-cycle block to the next', and the line state says the same. In the evidence, the 25-cycle blocks of the last 100 cycles run from 1.04 to 1.25. The values 1.03 and 1.27 are the lowest and highest blocks over the whole 400 cycles. The difference is small, and the point (the amplitude keeps wandering and doesn't settle into a lattice) stands.",
+   "action": "When the state is next rewritten, say 'between 1.03 and 1.27 over the 400 cycles after the drop', or give the last-100-cycle range of 1.04 to 1.25."
+  },
+  {
+   "title": "The recorded 'ended' time is earlier than the run's final commit.",
+   "detail": "run_conditions gives ended as 05:15:44Z. The summary commit is at 05:18:31Z, almost three minutes later. Last time the run set 'ended' to the summary commit time, so the change is a small step back. It has no effect on the science.",
+   "action": "Take 'ended' from date -u after the final commit, or label it as the time the summary was written."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the run was started by the end of the last quench job and by its timer. There are no Asked items, so the empty answers list is right, and none of the run went to unasked work.",
+  "All three previous challenges were answered. The Gamma 1.8 outcome is now called unresolved in the state, the headline and the evidence, and is being continued. The fast-pass sentence now says 1.7, 1.8 and 1.85 were below the patterned threshold. The evidence 'made' time (05:12Z) is before the commit that added it (05:13Z).",
+  "Every number in the summary for the 1.95 run matches the evidence file. It settled at 2.2 in 350 cycles with amplitude 1.66, then took 400 cycles after the drop, ending at amplitude 1.11, band variance 4.39 and the shape label 'squares'. The worst energy residual is 4.6 parts in ten trillion.",
+  "The checksums of the 1.95 run's fields and quantities files in the evidence match the artifact's manifest (A0460).",
+  "The cluster step summaries for the 1.95 run record seed 15, Gamma 2.2 then 1.95, 350 and 400 cycles completed, no slow episodes, no audit failures and no energy gains. The counters record friction zero. The run never slowed down.",
+  "The snapshot grid matches the description: flat at 1.7, squares with defects at 1.8, a clean, unchanging lattice at 1.85 and 1.9, and a disordered square pattern at 1.95 whose cells change shape from frame to frame.",
+  "The continuation of the 1.8 run (E0196) was registered and committed before the job was submitted. Its outcomes for flat, held and unresolved are fixed in advance. A fixed length of 400 cycles avoids the early stop on a plateau that caused the problem. The choice is recorded as a decision (D0174).",
+  "The continuation job copied the finished 1.8 loop unchanged (its fields file has the same size as in the original artifact). Its third step is at Gamma 1.8, starting from the end-of-step checkpoint of the 300-cycle step. The committed code has the fixed-length and block-output options. Whether the job is progressing can't be seen yet: the mirror was taken at 05:12Z, when the step had just started.",
+  "The pinned amplitude plot was redrawn with the 1.95 quench point.",
+  "No claims were proposed or changed, and none on this line is under an open challenge.",
+  "program check passes. The only approval is the one from Nov 30 at 04:39Z, already reported. Another line's run folder (A0670) needs re-recording, which is not this line's.",
+  "sequel-data is 2.7 GB against the 15 GB ceiling, and free disk is 59 GB against the 40 GB floor. tmp/ holds only another line's folder, as the run says. Nothing was written outside the program folders during the run.",
+  "The weekly CPU budget is about 718 of 10000 hours (7%), matching program check."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 05:08Z on its timer and committed its summary at 05:18Z. In about ten minutes it collected and analysed the last quench run, redrew the snapshot grid and pinned plot, answered all three challenges and submitted the 1.8 continuation. Nothing ran locally and the machine did not limit the science. The run waited about 16.5 hours after the job that it was started for ended, which it reports honestly.",
+  "discrepancies": [
+   "'ended' (05:15:44Z) is about three minutes before the final commit (05:18:31Z).",
+   "pmset doesn't exist on this Linux machine, so sleep can't be checked, as the run says. The commit times show no gap."
+  ]
+ }
+}

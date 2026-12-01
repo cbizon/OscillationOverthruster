@@ -1,7 +1,7 @@
 # Resting-contact method (line L0009): the current algorithm
 
-As built on branch `method/rest` (worktree `sequel-data/worktrees/rest`), commit b2025b9,
-as of the 2026-11-30 23:20Z run of line L0009. Source: `granular/edmd.py`, `granular/sim.py`,
+As built on branch `method/rest` (worktree `sequel-data/worktrees/rest`), commit bbd8c23,
+as of the 2026-12-01 04:30Z run of line L0009. Source: `granular/edmd.py`, `granular/sim.py`,
 `granular/stack.py`, `granular/rest_kernel.py` on that branch; design in
 `lines/L0009/design.md`; decisions D0073 to D0085 and later ones in
 `ledger/decisions.jsonl`. Units: sphere diameter D, gravity g, sphere mass.
@@ -135,7 +135,9 @@ end of a stack's stored span:
             with a wall contact (normal push, rolling or sliding friction 0.5,
             as the engine's wall collision); one restitution-0 touch over the
             whole stack removes the approach, as at a join
-        else: break the stack; the wall hit is an ordinary collision
+        else: break the stack, then carry out the wall hit at once, in the
+            handler, by the engine's own wall collision (restitution e(v),
+            Walton friction); only then is anything else handled
         (gap measured from zero; see 'gap at zero at a piece's start' below)
     elif two spheres of the stack with no contact between them touch (D0100,
             2026-11-27; span cut at the crossing, found by bisection):
@@ -148,10 +150,15 @@ end of a stack's stored span:
             with gap >= 0):
         break the stack; that sphere is handed back by the capture rule at
         once: RIDER if its approach is below v_rest and the plate pushes,
-        else FREE and the plate hit is an ordinary event (D0096; acted once
-        in E0109, seed 2)
+        else FREE and its plate hit is carried out at once, in the handler,
+        by the engine's own plate collision (restitution e(v), Walton
+        friction); only then is anything else handled
     else (span reached a cell face, the run's stop time, or the store is full):
         start the next span
+
+which crossing ends a span: the earliest of the sampled checks; when two
+    checks (inner pair, plate, side wall) first fail in the same sample
+    interval, each crossing is found by bisection and the earlier one wins
 
 gap at zero at a piece's start (plate, side wall, or two stack spheres with
         no contact; at most round-off below zero, deeper stops the run; D0148):

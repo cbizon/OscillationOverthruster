@@ -6,7 +6,7 @@
   "seed2": "A0616:out/run/cur.pkl (t 6.36)",
   "fstar04": "A0575:out/run/cur.pkl (t 5.33)"
  },
- "artifact": "A0670 (runs/E0192, recorded at start; to be recorded again when the running parts are collected)",
+ "artifact": "A0670 (runs/E0192), recorded again at collection 2026-12-01",
  "acting_check": {
   "file": "evidence/E0192/acting_compare.json",
   "method": "calls_probe.py on the same pickle with method/rest 962cc60 (unchanged) and b2025b9, same stop time, handler calls compared (name, time, pair, counters other than the new ones)",
@@ -199,10 +199,65 @@
    ]
   },
   "passed": "the 6.3648 side-by-side stall (54-60 built as one stack at 6.364645596012374) and, in the continuation, 6.5885 (the old join loop)",
-  "continuation": "runs/E0192/s2b from 6.50 to 7.4535 (end of the first drive cycle), cap 1200 CPU s, RUNNING at the end of this run (at 6.59 after 17 CPU s)"
+  "continuation": {
+   "status": "collected 2026-12-01 (it had stopped 23:39Z Nov 30)",
+   "start": 6.5,
+   "stopped_by": "overlap",
+   "report": {
+    "found_by": "scan after handler",
+    "kind": "pair",
+    "who": [
+     25,
+     36
+    ],
+    "depth": 6.030953514368775e-12,
+    "threshold": 1.0607599421432486e-14,
+    "t": 6.6157820218165115,
+    "last_call": {
+     "name": "_on_span_end",
+     "t": 6.6157820218165115,
+     "i": 25,
+     "j": -1,
+     "moved": {
+      "split": 1,
+      "sphere_time": 0.0014259732051797869
+     }
+    }
+   },
+   "cpu_s": 99.26,
+   "note": "passed 6.5885 (old join loop); stopped at 6.6157820218165115 on pair 25-36, depth 6.0e-12, right after _on_span_end split a stack at an opening contact (sphere 25 the event sphere); not yet traced to the step",
+   "pull_lines": 5,
+   "sliding_stopped_within_1e9": 0
+  }
  },
  "fstar04": {
-  "status": "RUNNING at the end of this run (cap 1500 CPU s, to 5.40); at 5.3318 after about 50 CPU s"
+  "status": "collected 2026-12-01 (it had stopped 23:40Z Nov 30)",
+  "stopped_by": "overlap",
+  "report": {
+   "found_by": "scan after handler",
+   "kind": "pair",
+   "who": [
+    20,
+    29
+   ],
+   "depth": 3.0972446829480305e-11,
+   "threshold": 8.076428017909851e-15,
+   "t": 5.33243872337518,
+   "last_call": {
+    "name": "_on_stack_hit",
+    "t": 5.33243872337518,
+    "i": 30,
+    "j": 37,
+    "moved": {
+     "broken": 1,
+     "sphere_time": 0.003024142923756301
+    }
+   }
+  },
+  "cpu_s": 190.73,
+  "note": "the same stop as E0182 f* 0.4: pair 20-29, 3.1e-11 at 5.33243872337518, after _on_stack_hit 30-37 broke the 8-sphere stack and the hand-back put sphere 20 on the plate (4.1e-9 down) into 29; the new code did not change it",
+  "pull_lines": 6,
+  "sliding_stopped_within_1e9": 0
  },
  "files": [
   {
@@ -215,5 +270,6 @@
    "bytes": 23655,
    "sha256": "611734c49a7a8a4ece10b29794fbe6894daedf872829d6498657627af4a85faa"
   }
- ]
+ ],
+ "correction": "The Nov 30 23:20Z summary called f* 0.4 and the seed 2 continuation running; both had already stopped on overlaps (checker, review 2026-11-30-L0009-4)."
 }
