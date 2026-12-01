@@ -388,6 +388,28 @@ Started by Chris (Start). Summary: `sessions/2026-11-30-L0021.json`.
 - Their onset loop needs periodic sides and a 200 D by 10 D box; to be built
   on a branch next.
 
+### L0020 (grapenuts), tuning: stiffness 1e8 is slightly off the engine whatever the kicks; stiffer springs on test (ran Dec 1 09:31Z)
+
+Started by the service (sequel's engine finished 1,020 cycles at 60,000
+spheres, Gamma 6). Summary: `sessions/2026-12-01-L0020-2.json`.
+
+- 253 grapenuts tuning runs over nine settings: all complete 120 cycles with
+  no slowdown.
+- Seed-scatter test (E0184): sequel's engine passes 6 of 6 fresh seeds at
+  Gamma 3.5, f\* 0.5, depth 5; grapenuts at stiffness 1e8 fails 1 in 6 at 5,
+  20 and 80 kicks alike, running 1.6 block standard deviations hot in
+  vertical temperature and 1.5 thick. Not chance, not the kicks.
+- 60,000 spheres, Gamma 6: grapenuts (1e8, 20 kicks) agrees with the engine
+  on six bulk quantities; the share of spheres touching the plate is 0.57
+  percent high (5.2 block standard deviations): fail. 139 against 60
+  CPU-seconds per cycle. Gamma 3 has no baseline (the engine stops in
+  cycle 1 at three seeds).
+- Depth 15 (no baseline): both states at 20 and 80 kicks; the seed decides
+  (E0183 falsified).
+- Stiffness test submitted (E0199: 1e9 and 1e10, six seeds each, and a
+  60,000-sphere 1e10 run). Questions to Chris: per-run or rate bulk check
+  (D0178); hand the engine's first-cycle failures to L0019?
+
 ### L0020 (grapenuts), tuning: single-seed bulk failures look like scatter; depth 15 has two states too (ran Nov 30 17:10Z)
 
 Started by the service (32 jobs ended). Summary: `sessions/2026-11-30-L0020-3.json`.

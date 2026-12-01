@@ -12,94 +12,88 @@ checks at every grid condition (survival 120 cycles, bulk vs baseline,
 energy), then back off to the cheapest passing setting; report physics and
 cost tables per setting. Don't check in between steps; keep going across
 runs. Three seeds for any setting reported as passing.
-- Answer 23:19: the "no net gain" energy rule is not applied literally; "If it
-  passes bulk physics then we're good" (D0128: energy reported, not a gate).
+- Answer 23:19: energy is reported, not a gate (D0128): "If it passes bulk
+  physics then we're good".
 - Answer 23:21: "the 3D case" = first the 3D survival case (Gamma 5, f* 0.44,
-  N 2400, L 20), then the 3D 60,000-sphere bulk conditions (referee/README.md
-  3a: N 60000, L 100, depth 5.42; Gamma 3 f* 0.44 and Gamma 6 f* 0.84 bulk,
-  Gamma 5 f* 0.44 survival only). Cost pilots submitted Nov 30 15:07Z.
+  N 2400, L 20), then the 3D 60,000-sphere conditions (N 60000, L 100, depth
+  5.42; Gamma 3 f* 0.44 and Gamma 6 f* 0.84 bulk, Gamma 5 f* 0.44 survival).
 
-## State (Nov 30, 17:10Z run; summary sessions/2026-11-30-L0020-3.json)
+## State (Dec 1, 09:31Z run; summary sessions/2026-12-01-L0020-2.json)
 
 Code: clone `~/Projects/experiments/sequel-data/grapenuts`, branch **tune**
 (8ae75b5; engine 486d8eb unchanged).
 
-Tools (sequel repo, tools/): `tune_judge.py E... --out` (bulk judge),
-`tune_tables.py JUDGE --trend TREND --states STATES --out
-lines/L0020/pinned/tuning-tables.md` (repo root), `tune_trend.py JUDGE --out`
-(run from tools/), `tune_states.py E0175 --out`, NEW `tune_scatter.py E0184
---out evidence/E0184-results.json` (multi-seed jobs, outputs run_s<seed>),
-NEW `tune_submit_scatter.sh`, `tune_submit_grid.sh E K N "SEEDS"`.
+Tools (sequel repo, tools/; run judge-type tools from tools/ or repo root with
+`uv run --frozen`):
+- `tune_judge.py E... --out` (2D grid bulk judge; ~25 min for 270 jobs)
+- `tune_trend.py JUDGE --out evidence/L0020-no-baseline-trend.json` (from tools/)
+- `tune_tables.py JUDGE --trend TREND --states evidence/E0175-states.json --out
+  lines/L0020/pinned/tuning-tables.md` (repo root). Its notes read
+  evidence/E0184-offsets.json, E0183-results.json, E0178-E0179-g6-judge.json;
+  the 60k paragraph text is hard-coded in `big_text()` (update it by hand).
+- `tune_scatter.py E --out` (multi-seed jobs, outputs run_s<seed>); works for E0199(a).
+- `tune_d15.py JUDGE --out evidence/E0183-results.json` (depth-15 states)
+- `tune_judge_60k.py --run A.... --out` (60k Gamma 6 vs engine A0706)
+- `tune_submit_grid.sh E K N "SEEDS"`, `tune_submit_scatter.sh E K N "SEEDS"`
 
-Last judge: evidence/E0168-E0174-E0183-judge.json (E0160 E0161 E0173 E0168
-E0174 E0183; 181 finished runs); trend: evidence/L0020-no-baseline-trend.json;
-states: evidence/E0175-states.json; calm per run:
-evidence/E0175-calm-state-per-run.json.
+Last judge: evidence/L0020-judge-2026-12-01.json (E0160 E0161 E0173 E0168
+E0174 E0183 E0180; 253 completed runs, none slow).
 
 Results:
-- Survival: all 181 runs, eight settings: 120 cycles, no slow episode.
-- Bulk at one-state conditions: fails only at G3.5 f0.5 d5: 5 kicks s1
-  (4.53), **40 kicks s2 (5.05)**. temp_vertical offset sd 2.41 over 15 runs,
-  no order by kicks -> E0184 (chance rate; engine seeds 2-7 vs grapenuts
-  5/20/80 kicks seeds 4-9). 20 kicks 9/9 (3 seeds), 10 kicks 6/6 (2 seeds).
-- Two-state G3.5 f0.3 d10: unchanged (D0145 asked). Engine calm runs within
-  2.84 grapenuts sd per run, <=2.1% low.
-- d15 G3.5 f0.3: 20 kicks s4 cold (1.93), s5 s6 hot. <=20 kicks: 8/9 hot;
-  >=40 or stiffer: 0/6 hot. E0183 not falsified on 20-kick side (1/3 cold);
-  80-kick s4-6 running; 40-kick s2,s3 d15 running. Question 2 withdrawn (D0158).
-- Cost per grid seed: 1e8/10 2.7, 3e7/20 3.7, 1e8/20 5.0, 40 7.9, 80 14.5,
-  1e10/320 21.4.
-- 60k: G6 111 s/cycle, G3 354, G5 695 (E0176 outcome written).
-- Outcomes written: E0168 (supported), E0176 (supported). Due: E0174,
-  E0178-E0180, E0183, E0184.
+- Survival: 253 of 253 completed runs, 9 settings: 120 cycles, no slow episode.
+- Seed scatter (E0184, outcome inconclusive): engine fresh seeds 0/6 fail at
+  G3.5 f0.5 d5; grapenuts 1e8 fails 1/6 at each of 5, 20, 80 kicks; pooled
+  offset vs engine: temp_vertical +1.62, thickness +1.53 block sd (Welch t 3.6,
+  4.3), same at all kicks. evidence/E0184-offsets.json.
+- 60k G6 (E0178 A0663 vs E0179 A0706): all quantities within 1.7 except
+  plate_contact +5.2 (+0.57%): FAIL. CPU/cycle grapenuts 139, engine 60.
+- 60k G3: engine fails cycle 1 at seeds 1-3 (E0179 falsified) -> no baseline.
+  Grapenuts G3 completed 120 cycles, 190 s/cycle.
+- d15 G3.5 f0.3 (E0183 falsified): both states at 20 and 80 kicks.
+  <=20 kicks & <=1e8: 13/14 hot; >=40 kicks or stiffer: 2 hot, 1 between, 8 cool.
+- Back-off (E0174 outcome inconclusive): 1e8/10 9/9, 3e7/20 9/9 at one-state
+  conditions, seeds 1-3; 1e8/5 2/3. 3e7/10 seed 1: 3/3 (9 of 13 runs in).
+- Cost per grid seed (CPU h): 3e7/10 1.2 (9/13 conds), 1e8/10 2.7, 3e7/20 3.7,
+  1e8/20 5.0, 40 7.9, 80 14.5, 1e9/80 16.2, 1e10/320 58.2.
+- Outcomes written: E0168, E0176, E0174, E0179, E0183, E0184. Due: E0178
+  (G5 still running), E0180 (4 jobs), E0199.
 
 ## Plan (decide alone; don't ask Chris between steps)
 
-1. Collect E0184; write tools/tune_scatter.py output; if engine fails at a
-   similar rate, ask Chris whether one seed beyond 3.62 is a fail (default:
-   count a setting as passing if its fail rate is no higher than the
-   engine's).
-2. Collect E0183 80-kick and 40-kick d15 seeds; judge as registered.
-3. Collect back-off seeds (E0174 1e8/10 s2,s3; 3e7/20 s2,s3; E0180 3e7/10 s1);
-   submit the 4 unsubmitted E0180 jobs (G5 f0.5 d5,10,15 and 3D).
-4. 60k: collect E0178 (G6 166756, G3 166816, G5 166817) and E0179; judge G6.
-5. Final: tables per setting, cost statement; then Chris.
+1. Collect E0199: (a) jobs 167023 (1e9/80) and 167025 (1e10/320), seeds 4-9
+   at G3.5 f0.5 d5: `tools/tune_scatter.py E0199 --out evidence/E0199-results.json`
+   (check --extra-judge default; compare to engine seeds as in
+   E0184-offsets.json; falsified if pooled temp_vertical or thickness offset
+   from engine stays > 1.2 at both). (b) job 167026, 60k G6 1e10/320, about a
+   day: `tools/tune_judge_60k.py --run <artifact> --out evidence/E0199-60k-judge.json`.
+2. If stiffness removes the offset: three seeds of the cheapest stiff setting
+   that passes over the whole grid (E0199 follow-up registration), plus 60k.
+   If not: report that no setting passes per run, with the trends.
+3. Collect E0180 4 jobs (167027-167030) and write its outcome; E0178 G5
+   (166817) outcome.
+4. Final tables and cost statement; then Chris.
+
+Open questions to Chris: D0145 (calm-state runs at depth 10), D0178 (bulk
+check per run or as a rate against the engine). Proposed: hand the engine's
+first-cycle failures (60k Gamma 3 seeds 1-3; depth-10 fresh starts) to L0019.
 
 ## Notes
 
-- `program submit` refuses while the worktree has uncommitted changes; a
-  batch submit in the background breaks if you edit tracked files.
-  Submission took 20 s to 3 min per job (16:04Z run), 20 s then 10 min per job (17:10Z run).
-- **sequel-data/tmp is shared: another line emptied it mid-run (16:40Z) and
-  deleted all drafts.** Keep drafts in the worktree (uncommitted files block
-  submit, so write them after submitting) or in your memory.
-- `uv run` in the sequel worktree rewrites `uv.lock`; use `uv run --frozen`
-  or `git checkout uv.lock` before commits.
+- `program submit` refuses while tracked files are modified; untracked files
+  are fine. Submission took ~20 s a job this run.
+- sequel-data/tmp is shared with other lines; keep drafts in the worktree.
+- `uv run` rewrites `uv.lock`; use `uv run --frozen` or `git checkout uv.lock`.
 - Background processes on this container don't outlive the session.
 - No `caffeinate`, `uptime`, `pmset`, `ps`, `pgrep` here; /proc only.
-- Take ids from `program next-id` right before use; E0181, E0182 went to
-  other lines while this run was drafting.
+- Ledger records need `by`; decisions have no `line_id` and `alternatives`
+  is a list.
+- Take ids from `program next-id` right before use.
+- 60k summary.json cpu_seconds is cumulative over the pilot and continuation.
 
-## Jobs (Hatteras)
+## Jobs (Hatteras), in flight
 
-Running (submitted earlier):
-- E0160 (1e10/320 s1): 166435 (G5 f0.3 d15), 166487 (G5 f0.5 d15).
-- E0178 G6 166756; E0179 166757, 166758, 166759.
-- E0183: 80 kicks d15 s4-6 166768-166770; 40 kicks s2: 166774 (d15),
-  166781, 166782, 166789, 166790; s3: 166793 (d15), 166799, 166800, 166802,
-  166803, 166804.
+- E0178: 166817 (60k G5 f0.44 1e8/20, from A0580), running since Nov 30 17:26Z.
+- E0199: 167023 (1e9/80 s4-9), 167025 (1e10/320 s4-9), 167026 (60k G6 1e10/320).
+- E0180: 167027, 167028, 167029 (3e7/10 G5 f0.5 d5, d10, d15), 167030 (3D G5 f0.44).
 
-Submitted Nov 30 17:24-17:58Z:
-- E0184 scatter: 166812 (engine s2-7), 166813 (5 kicks), 166814 (20),
-  166815 (80), seeds 4-9.
-- E0178: 166816 (G3 from A0541), 166817 (G5 from A0580).
-- Batch (log sequel-data/logs/L0020-batch-1730.log): E0174 1e8/10 s2
-  remainder (8) and s3 grid (13); E0174 3e7/20 s2, s3 grids (26); E0180
-  3e7/10 s1: 9 jobs (166865-166881; G3.5 all six, G5 f0.3 d5,10,15).
-  Jobs 166818-166881.
-
-Ended after this run's judging (records came in from main at its end, not yet judged): 166781, 166790 (E0183 40 kicks), 166825, 166838, 166844.
-
-NOT submitted: E0180 3e7/10 s1 G5 f0.5 d5, d10, d15 and 3D (4 jobs).
-
-Timer: one set by the 15:01Z run (~21:40Z); job ends start the line anyway.
+No timer set; job ends start the line.
