@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-01",
+  "line_id": "L0016",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can mostly be trusted. The pictures are real and correctly drawn from stored data, every count about the pattern finder recomputes exactly, and the main diagnosis holds: the fixed 0.5 D^2 threshold hides visible patterns at f* 0.5 and above. The pattern-at-high-Gamma item is not answered yet; its twenty loops are running. But the by-eye comparison with the 1998 paper flatters the baseline in two places Chris should know about. The paper's hexagon point (c)/(d) is at f* 0.38, where the baseline shows only a partly hexagonal layer with a box-sized defect. The summary instead credits it with hexagons 'at f* 0.44 to 0.84'. It also quotes the paper's onset as 2.45 to 2.7, when its own reading puts it at 2.3 to 2.4 above f* 0.4, about half a unit below the baseline's 2.8.",
+  "findings": [
+    {
+      "title": "The summary says hexagons match the paper's points (c) and (d) 'at f* 0.44 to 0.84', but those points are at f* 0.38, where the match is only partial",
+      "detail": "The evidence file and the picture script both place the paper's simulated hexagons, (c)/(d), at Gamma 4.0, f* 0.38. The near-point picture of that step (f* 0.38, Gamma 4.0, way up) shows hexagonal cells over part of the box and a large box-sized bright region. The label calls it 'mixed', and the step one below (Gamma 3.9) is clean stripes. The evidence's own verdict reads 'agrees at f* 0.44 and above, disagrees below 0.38'. The first answer, the headline and the line's state say instead that 'hexagonal cells at Gamma about 4.0 match points (c) and (d) at f* 0.44 to 0.84', showing 'the two alternating phases'. The two phases appear on consecutive cycles only at f* 0.44, Gamma 4.0. That point is not the paper's, but it is a fair neighbour. At f* 0.50 to 0.84 the picture shows a single cycle, so there is no evidence of two phases there. The hexagons at f* 0.44 and above do agree with the paper's experimental diagram (its Fig. 3, hexagons near Gamma 4 at all f*), but not with point (c)/(d) itself.",
+      "action": "In the line's state and the next summary, say: at the paper's point (c)/(d), f* 0.38 and Gamma 4.0, the baseline is only partly hexagonal; clean hexagons with two alternating phases appear at f* 0.44; at f* 0.50 to 0.84 there are hexagonal cells by Gamma 4.0, which matches the experimental diagram."
+    },
+    {
+      "title": "The summary says the onset 'matches', quoting the paper as 2.45 to 2.7, but the evidence reads 2.3 to 2.4 above f* 0.4, half a unit below the baseline",
+      "detail": "The evidence file reads the paper's experimental onset going up as 'about 2.7 at f* 0.2 falling to 2.45 at f* 0.4 and 2.3 to 2.4 above'. The baseline's onset is 2.6 at f* 0.30 to 0.33 and 2.8 at f* 0.38 to 0.84. Above f* 0.4 that is 0.4 to 0.5 higher in Gamma than the paper. The second answer quotes the paper as '2.45 to 2.7', which leaves out the part of its range where the gap is largest, and counts the onset among the matches. The evidence itself is careful ('agrees roughly, 25-cycle steps lag'). Steps of 25 cycles plausibly explain the lag, but nothing has shown that yet. The grid also shows faint regular patterns at Gamma 2.6 at f* 0.5 to 0.84 (band variance 0.04 to 0.07, against 0.01 to 0.03 at 2.4). So the by-eye onset could be 2.6, but the summary does not say that either.",
+      "action": "Restate it: the baseline's onset is 2.6 to 2.8, against the paper's 2.3 to 2.45 at f* 0.4 and above; probably a lag from 25-cycle steps, not yet tested. If wanted, check it with the long holds the line already proposes."
+    },
+    {
+      "title": "Stripes at f* 0.30 to 0.33 are called a mismatch, but they lie in the paper's square/stripe transition band",
+      "detail": "The evidence's reading of the paper's Fig. 3 gives squares only below about f* 0.3, and 'transitional squares/stripes region f* about 0.3 to 0.45'. So stripes at f* 0.30 to 0.33 between Gamma 3.2 and about 3.8 sit inside that band and need not be a mismatch. The missing hexagons at Gamma 3.8 to 4.2 there are a real difference. At f* 0.30 the stripe wavelength is 33 D, a third of the 100 D box. With only three wavelengths across the box, the choice between squares and stripes may be set by the box. That fits the line's existing caveats (one seed, 25 unsettled cycles a step).",
+      "action": "Split the claim: stripes at f* 0.30 to 0.33 below Gamma about 3.8 lie in the paper's transition band; no hexagons at Gamma 3.8 to 4.2 is the disagreement. Name the box size (three wavelengths across) as a possible cause next to settling and seed."
+    },
+    {
+      "title": "Ledger records were again written with timestamps ahead of the clock, and one existing decision was edited twice",
+      "detail": "The high-Gamma registration (E0206) and its decision (D0186) were first committed at 21:15 carrying the time 21:40. A later commit rewrote both to 21:14:30. The closing commit, at 21:34:47, then removed a field from D0186, and it adds the line update and note stamped 21:40 and a term stamped 21:38, all after the commit itself. None of these records had reached main, and the registration was committed eight seconds before the jobs were submitted, so nothing was pre-registered after the fact. But the ledger is meant to be append-only, and future timestamps make the record order unreliable. The pictures experiment (E0207) was openly registered after its figures were drawn, which the registration says.",
+      "action": "Take timestamps from the clock (date -u) when each record is written, and supersede rather than rewrite records once committed."
+    },
+    {
+      "title": "'Clear patterns' at f* 0.57 to 0.84 rest on per-tile contrast, so how weak they are is easy to underrate from the picture",
+      "detail": "Each grid tile is stretched to plus or minus three standard deviations of itself, so a step with band variance 0.05 looks as contrasted as one with 12. The diagnosis still holds: at f* 0.57 to 0.84 the steps from Gamma 2.8 to 4.0 have band variance 0.05 to 0.45 D^2. That is about five to fifteen times the 0.01 to 0.03 D^2 of the near-flat steps at Gamma 2.2 to 2.4 at the same frequencies, and the tiles show cells of regular size. The line's proposed fix, a threshold relative to each frequency, is the right kind of fix. Plate displacement, and with it the natural height scale, falls roughly as one over frequency squared.",
+      "action": "When relabelling, base the threshold on the near-flat level at each frequency, or scale it by one over f* squared, and put the absolute band variance on the grid as it is now."
+    }
+  ],
+  "checked": [
+    "Each 'asked' entry is Chris's wording word for word: the Nov 30 question, and the Dec 1 instruction split into four items with no text lost.",
+    "Recomputed from the step table, the pattern finder's counts hold. On the way up from Gamma 2.8 to 4.0, 20 of 25 steps are weak at f* 0.50 and all 25 at each of f* 0.57 to 0.84. Band variance at those frequencies is 0.05 to 0.45 D^2, and the shape counts are as given.",
+    "The pinned grid and near-point pictures match the committed script: rows, columns, steps chosen, labels and the two-cycle pairs are as described.",
+    "The two alternating phases (dark cells, then bright spots) are visible on consecutive cycles at f* 0.44, Gamma 4.0.",
+    "Squares at f* 0.30 to 0.33 near Gamma 3 and stripes at f* 0.38 to 0.44 near Gamma 3 to 3.7 are what the pictures show.",
+    "The high-Gamma registration was committed at 21:15:33, before the first job was submitted at 21:15:41. It lists five expectations fixed in advance and runs the unchanged engine.",
+    "All twenty high-Gamma jobs exist in the job records and mirror. The first one is in its first step at Gamma 6.0.",
+    "Starting the loops from the engine's loose start at Gamma 6, not from a patterned state, departs from Chris's words, and the summary says so with its reason.",
+    "Last review's open points were answered. The line's state now gives f* 0.44's patterned run from Gamma 3.25 to 3.95, and squares on both branches at f* 0.30. The progress file notes the 24-to-25-cycle labelling.",
+    "No claims were proposed or changed, and no claim of this line is under challenge.",
+    "program check passes. The latest approval, from Nov 30, is older than a day.",
+    "sequel-data is 2.6 GB of the 15 GB limit and disk has 56 GB free (floor 40). The scratch folder is empty, and the summary's budget figures match program check (8% of the weekly CPU limit)."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "the figure is fine.  How does it compare with the results from bizon 1998?  i.e. the patterns in figure B which we have reproduced with this engine?",
+      "verdict": "partly",
+      "finding": "Answered below Gamma 4.4 with pictures and a comparison table, and nothing above it, as the summary says. Reading 'figure B' as the paper's Fig. 1(b) is reasonable and recorded. At (b) itself (f* 0.44, Gamma 3.0) the pictures show curved stripes with many defects, which the label calls weak and mixed; calling that a match is fair. The hexagon match is placed at the wrong frequency (first finding)."
+    },
+    {
+      "asked": "These patterns really don't match what I expect.   See the 1998 paper for an experimental diagram, and also a set of points made with (basicallly) this algorithm.  Compare the patterns by eye.",
+      "verdict": "partly",
+      "finding": "Done by eye against both the experimental diagram and the simulated points, but only up to Gamma 4.4. The list of matches is too generous in two places: the onset (second finding) and point (c)/(d) (first finding). One listed disagreement, stripes at f* 0.30 to 0.33, is partly inside the paper's transition band (third finding). Finding that the label, not the layer, causes much of the mismatch is well supported."
+    },
+    {
+      "asked": "Make pictures at nearby points for me to evaluate.",
+      "verdict": "partly",
+      "finding": "Pictures at points (a) to (d), two consecutive cycles each, are pinned and drawn correctly. Points (e) to (h) wait for the high-Gamma loops, as stated."
+    },
+    {
+      "asked": "Also show me pictures of the patterns at a grid of points so we can see if what the pattern looks like matches the patten finder's approach.",
+      "verdict": "answered",
+      "finding": "Grid pinned, every tile labelled with the finder's shape and strength; the finder-versus-picture comparison is quantified and recomputes exactly. Every 0.2 in Gamma on the way down from 3.0 and on the way up from 2.4 to 4.2."
+    },
+    {
+      "asked": "Also, try to fill in the sub-sub-harmonic patterns at higher gamma.. You may not be able to go from the flat state, but can start in a patterned state and go up and down.",
+      "verdict": "not_answered",
+      "finding": "Twenty loops are running on the cluster, started at Gamma 6 from the engine's loose start rather than from a patterned state (a recorded departure). No results yet. The whole session went to items Chris asked for."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A 25-minute run (21:11 to 21:36) that drew pictures locally from stored data and submitted twenty cluster jobs. The recorded tiny local CPU use, 56 GB free disk and the unfinished cluster loops match the machine and the job records. Nothing was cut short by the machine.",
+    "discrepancies": [
+      "pmset is not available on this Linux machine, so sleep and wake could not be checked; the commit times show no gap.",
+      "A pytest scratch folder in ~/.tmp, outside the program folders, was modified at 21:30 during the session. Several lines run at once, so it cannot be attributed to this one."
+    ]
+  }
+}

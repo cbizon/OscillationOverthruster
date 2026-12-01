@@ -612,6 +612,26 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), Chris's instructions of Nov 30 and Dec 1: comparison with the 1998 paper, pictures, high Gamma (ran Dec 1 21:11Z)
+
+Started by Chris (service start). Summary: `sessions/2026-12-01-L0016.json`.
+
+- Pictures pinned: `lines/L0016/pinned/pattern-grid.png` (every 0.2 in
+  Gamma, both branches, nine frequencies, each with the automatic label) and
+  `lines/L0016/pinned/near-paper-points.png` (two consecutive cycles near
+  the paper's Fig. 1 points (a) to (d)). Evidence `evidence/E0207-results.json`.
+- By eye against the 1998 paper (one seed, 25-cycle steps): squares at
+  f\* 0.30 to 0.33 near Gamma 3, stripes at 0.38 to 0.50 (its Fig. 1(b)),
+  and hexagonal cells at Gamma about 4.0 at f\* 0.44 to 0.84 match. At
+  f\* 0.30 to 0.33 the layer makes stripes from Gamma 3.2 to 4.2 where the
+  paper has squares then hexagons; at f\* 0.57 to 0.84 short cells or
+  labyrinths, not ordered stripes.
+- The automatic label's 0.5 D^2 strength threshold hides visible patterns at
+  f\* 0.5 and above; the pinned phase diagram understates them.
+- Twenty baseline loops started at Gamma 6.0 (down to 4.0; up to 7.0 and back
+  to 5.0) at all ten f\* are running on Hatteras (E0206) for the
+  every-four-cycle patterns; a timer restarts the line to collect them.
+
 ### L0016 (baseline fast pass), Chris's instruction of Nov 29: the phase diagram (ran Nov 30 05:44Z)
 
 Started by Chris. Summary: `sessions/2026-11-30-L0016.json`.
