@@ -68,8 +68,16 @@ whole-cycle checkpoint. Tested on a tiny 2D ramp only.
   A0685 (0.74), A0686 (0.84), A0687 (0.27, 0.30); small JSON in
   `sequel-data/mirror/E0198/hatteras-*/out/`. Tally in
   `evidence/E0198-labels.json`. 589 steps. Pinned diagram redrawn from them.
-- NOTE: the service itself records ended jobs on main (six E0198 jobs were
-  recorded there, three here); merge main into the line branch to see all.
+- Label totals (checked Dec 1 07:37Z run, as the checker asked): 589 steps =
+  251 unpatterned + 20 unreadable + 318 patterned (207 mixed, 76 stripes,
+  35 squares). Say 'mixed is the commonest shape among patterned steps',
+  never 'of 589'. Cite all job records (the evidence/E0198/ folder) in outcomes.
+- Dec 1 07:37Z run: started by the service for six E0198 jobs already
+  collected; nothing to do but the count fix. E0185 unchanged since 06:40Z
+  (`evidence/E0185/progress-20261201b.json`; 610 audit files in the mirror).
+- NOTE: the service itself records ended jobs on main; merge main into the
+  line branch to see all. A 'job ended' start for jobs already collected
+  needs nothing but a check.
 - Old notes below kept for the method.
 
 - Labels for the existing nudge steps (everything up to Gamma 4.55/4.6, and
