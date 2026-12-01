@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. The continued Gamma 1.8 quench run really did hold: every number matches the evidence and the cluster data, the checksums match, and the run never slowed down. So a square pattern dropped from Gamma 2.2 now survives at 1.8 to 1.95 and dies at 1.7, still with one seed per Gamma and nothing called hysteresis. The faults are in the record-keeping, not the science: ledger timestamps were made up, one of them in the future, then rewritten in place, and the pinned plot's legend calls every quench point 'held', including the one at 1.7 that died.",
+ "findings": [
+  {
+   "title": "Ledger timestamps were made up rather than measured, then rewritten in place in the append-only ledger.",
+   "detail": "The Gamma 1.8 outcome (E0196), the two new registrations (E0202, E0203) and the fixed-length decision (D0182) were first committed at 11:52:24Z carrying 'at' 12:10:00Z, eighteen minutes in the future. The next commit rewrote those four lines, changing only 'at', to 11:51:30Z. The line's update and note give 12:00:00Z, but they were committed at 11:58:38Z. No content other than the time changed. The order that matters still holds: the registrations were committed nine seconds before the first job folder was created (11:52:33Z). Records that haven't reached main may be corrected, but a guessed time defeats the point of recording one.",
+   "action": "Take every 'at' from date -u at the moment the record is written. Don't round it or set it ahead. Write the record once, and don't edit a committed record to fix its time."
+  },
+  {
+   "title": "The pinned amplitude plot's legend says every quench point 'held', including Gamma 1.7, where the pattern died.",
+   "detail": "The redraw changed the quench legend to 'held 200 to 700 cycles (last 100 cycles)'. The diamond at 1.7 is the run that went flat within 25 cycles, with amplitude 0.03 diameters. Someone reading the plot cold would take 'held' as the outcome at every diamond. The values drawn are correct: the 1.8 point now uses the continuation's 1.38.",
+   "action": "Change the legend to describe how long each run went on after the drop, for example 'run 200 to 700 cycles after the drop (last 100 cycles)', and redraw."
+  },
+  {
+   "title": "The '0.74 dip' in the line state and summary comes from a different averaging window from the rest of the numbers.",
+   "detail": "The state says 'at 1.8 the amplitude fell to 0.74 and then rose to 1.38'. The 0.74 is my earlier 10-cycle-block recomputation, quoted in the 1.8 continuation's registration. It is not in any of the line's evidence files. In the line's own 25-cycle blocks, the old step ended at 0.81 and its lowest block was 0.66, earlier, between cycles 75 and 100. The point holds (the amplitude fell and then recovered to 1.38), but the numbers mix windows.",
+   "action": "When the state is next rewritten, quote the 25-cycle values (low of 0.66, end of the old step at 0.81), or say the 0.74 is a 10-cycle block."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the run was started when the 1.8 continuation job ended. The empty answers list is right, and none of the run went to unasked work.",
+  "All three previous challenges were answered. The state now says each Gamma is one seed and that 1.95 is weaker. The 1.85 drop is being repeated with two seeds, and the box question is a proposed direction. The 1.95 range is now tied to the 400 cycles after the drop. 'ended' (11:59:46Z) is 20 seconds before the last commit, down from three minutes.",
+  "Every number about the 1.8 run in the summary, the outcome, the state and PROGRAM.md matches the evidence. The first 25-cycle block of the continuation is 0.88. By cycles 100 to 125 it is 1.35. The last eleven blocks lie between 1.376 and 1.383. The last 100 cycles average 1.380 with a spread of 0.006, band variance is 4.37, the shape label is 'squares' with four-fold order 0.996, the wavelength is 33 diameters, and the job used 6.16 CPU-hours.",
+  "The 'held' outcome follows the registered rule: the last block is 0.001 from the mean of the last 200 cycles, against a limit of 0.15, and band variance is far above 0.5.",
+  "The checksums of all six fields and quantities files in the evidence match the artifact's manifest (A0730). The copied first two steps have the same checksums as the original 1.8 run.",
+  "The cluster summary of the continuation shows Gamma 1.8, seed 12, 400 of 400 cycles, no slow episodes, no audit failures, no energy gains, and a worst energy residual of 5 parts in ten trillion. The counters record friction zero. The run never slowed down.",
+  "The two-seed repeat at 1.85 and the 1.95 continuation were registered, with fixed-length runs and outcome rules set in advance, before their jobs started. All three jobs are running. The 1.95 continuation's new step starts from the checkpoint at the end of the old 1.95 step, as registered.",
+  "The headline and note claim no more than the evidence: 'survives the drop', not hysteresis, and one seed per Gamma.",
+  "No claims were proposed or changed, and none on this line is under an open challenge.",
+  "program check passes. The only approval is the one from Nov 30 at 04:39Z, already reported.",
+  "sequel-data is 2.6 GB against the 15 GB ceiling, and free disk is 59 GB against the 40 GB floor. tmp/ holds only an empty fetch folder. Nothing was written outside the program folders during the run.",
+  "The weekly CPU budget is about 769 of 10000 hours (8%), matching program check."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 11:47Z, 23 minutes after the job that triggered it ended, and committed its last change at 12:00Z. In about twelve minutes it collected and judged the 1.8 continuation, redrew the pinned plot and submitted the three runs the checker asked for. Nothing ran locally, and the machine did not limit the science.",
+  "discrepancies": [
+   "The ledger records' 'at' times are made up, not measured (see findings). The run_conditions times match the commits.",
+   "pmset doesn't exist on this Linux machine, so sleep can't be checked, as the run says. The commit times show no gap."
+  ]
+ }
+}
