@@ -770,6 +770,20 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): pattern-type diagram drawn; loops running cleanly (ran Dec 1 06:35Z)
+
+L0013's nudge survey (E0167) still had no job (B0013), so this line ran the
+same survey script itself, one Hatteras job per loop (E0198, artifacts
+A0679 to A0687): 589 nudge steps labelled. The pinned
+`lines/L0015/pinned/phase-diagram.svg` now shows pattern type at every
+step with ticks where it changes. On the way up the pattern appears at
+Gamma 2.55 (f\* 0.30, 0.33) rising steadily to 3.15 (f\* 0.84); 'mixed' is
+the commonest strict label. Uncapped loops (E0185), 13 hours in: no energy
+gains or audit failures; f\* 0.30 finished Gamma 4.35 to 4.45, f\* 0.27 is
+down at 2.1; the others are inside the Gamma 4.55/4.6 step, averaging 1.2 to
+2.1 CPU-hours a cycle so far, while f\* 0.44 and 0.50 are still in their second
+(expensive) cycle. Summary: `sessions/2026-12-01-L0015.json`.
+
 ### L0015 (nudge fast pass): all ten loops resubmitted without a CPU cap (ran Nov 30 17:39Z)
 
 Chris (Nov 29, Nov 30): show pattern type and transitions on the diagram,

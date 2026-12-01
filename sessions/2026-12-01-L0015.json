@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to check the uncapped nudge loops and to draw the pattern-type diagram once pattern labels existed. L0013's labelling of the nudge steps still had no job, so this line ran the same labelling script itself; the pinned phase diagram now shows the pattern type at every nudge step run so far, with marks where the pattern changes, and on the way up the pattern appears at a Gamma that rises steadily with frequency, from 2.55 at f* 0.30 to 3.15 at f* 0.84. The ten loops are 13 hours into their uncapped runs with a clean energy audit; most are still inside the Gamma 4.6 step.",
+ "experiments": [
+  {
+   "experiment_id": "E0198",
+   "question": "What pattern does the nudge layer show at each Gamma step of the fast-pass loops run so far, so that the phase diagram can show pattern type and its changes, as Chris asked on Nov 29 and Nov 30?",
+   "what_was_done": "The pattern survey script L0013 wrote for the three contact models was run unchanged on the nudge loops, one small Hatteras job per loop (nine jobs, seven seconds each), because the single job L0013 tried with all the nudge inputs together has never got through submission. The labels were then drawn with this line's diagram tool into the pinned phase diagram.",
+   "result": "589 steps labelled across the ten frequencies. On the way up, the first patterned step after unpatterned ones is at Gamma 2.55 at f* 0.30 and 0.33, then 2.6, 2.75, 2.8, 2.85, 2.95, 3.0 and 3.15 at f* 0.84. The strict label is most often 'mixed' (patterned but not clean squares, stripes or hexagons: 206 steps); squares appear mostly at the lowest frequencies, stripes from f* 0.30 to 0.57, and at f* 0.65 to 0.84 most steps are unpatterned. The registered expectation, a pattern below Gamma 3.0 on the way up at every frequency from 0.30 to 0.84, fails at f* 0.74 and 0.84, so the experiment is recorded as falsified.",
+   "meaning": "The diagram Chris asked for now exists for everything run so far (up to Gamma 4.55 or 4.6). It is one seed and 25 cycles a step, so differences between way down and way up are provisional and say so on the figure. The registration's time stamp was written by hand as 06:41Z; it was committed at 06:38:39Z, before the first submit at 06:38:46Z."
+  },
+  {
+   "experiment_id": "E0185",
+   "question": "Are the ten uncapped nudge loops progressing, and cleanly?",
+   "what_was_done": "Read every step these jobs have written so far from the mirrored step summaries, about 13 hours after submission.",
+   "result": "No new step has an energy gain, an audit failure or a slow episode. f* 0.30 has completed Gamma 4.35, 4.4 and 4.45 and is in 4.5; f* 0.27, started from scratch, has completed 18 steps on its first way down and is at 2.1. The others are inside the Gamma 4.55 (f* 0.38) or 4.6 step, with 4 to 9 of 25 cycles done, at 1.2 to 2.1 CPU-hours a cycle so far; at f* 0.44 and 0.50 the second, expensive cycle has been running for about 13 hours.",
+   "meaning": "The runs are behaving; nothing to judge yet. Above Gamma 4.6 a step costs about one to two days at most frequencies, so few new steps will exist before the cluster's 7-day limit."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "When the loops reach the cluster's 7-day limit (about Dec 7), continue each from its checkpoint and label the steps they added with the same survey, then redraw the diagram.",
+   "rationale": "Completes the upper half of the diagram Chris asked for, at the cost of a few seconds of survey per loop."
+  },
+  {
+   "direction": "Compare the nudge's pattern onsets on the way up with the plain engine's (L0013's baseline survey, already labelled) frequency by frequency.",
+   "rationale": "A pattern onset that moves with the contact method would be a method artifact, the program's main known risk; the data for both now exist. This is L0013's comparison to make."
+  },
+  {
+   "direction": "Compare collisions per pair of cycles near Gamma 4.5 to 4.6 with the plain engine's loops (L0018) at the same frequencies.",
+   "rationale": "It would tell whether the month-long steps at f* 0.44 and 0.50 are physics or the nudge method."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 687.829,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T06:35:37Z",
+  "actual_start": "2026-12-01T06:35:37Z",
+  "ended": "2026-12-01T07:05:37Z",
+  "interruptions": [],
+  "cpu_hours": 0.018,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0185",
+    "reason": "Ten nudge loops on Hatteras without a CPU cap; by design they run days to weeks."
+   }
+  ],
+  "limits_hit": "none. Linux host: no pmset or uptime; cores_available from /proc/loadavg (load 3.4 on 40 cores); sleep could not be checked. The 0.018 CPU-hours are the nine Hatteras labelling jobs; local CPU was seconds of reading and drawing. Weekly CPU 687.8 of 10,000 CPU-hours at the start (7%). scheduled_start is the time this run noted at its start; the runner's own start time was not given."
+ }
+}
