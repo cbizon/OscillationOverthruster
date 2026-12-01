@@ -1,0 +1,85 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0023",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted as far as it goes. Its one experiment (E0208) reproduces bit for bit, and I checked the rolling path again myself at the other test driving (f* 0.4). It agrees with a separate 30-digit integration to round-off there too, including real roll-over lift-offs. Two items Chris asked for were not started: the three 2D test layers, and the counts of whether freezing climbs from the plate. The run stopped sixteen minutes after it began, with most of its hour unused. Chris should also know that in six of the nine one-ball configurations the 'lift-off' happens within three thousandths of a time unit of the plate releasing the stuck ball, so those six mostly test the plate's release, not rolling over. And the '0.91 of energy' quoted as the size of the known error is an amount of energy, not a share, and most of it is the plate lifting the pile.",
+ "findings": [
+  {
+   "title": "Two of the four Asked items were not started, though the run used only sixteen of its roughly sixty minutes.",
+   "detail": "The summary marks the three 2D test layers and the freezing-climb counts as not answered, and says so honestly. But the run began at 22:16 and made its last commit at 22:32. The plan in the progress file, putting the rolling and frozen states into the event engine, was not begun on the branch. The two code commits on the branch hold the rolling module and its compiled form only. The run relies on a wake timer to come back. Chris asked for the layers in the same instruction, and the remaining time could have gone toward the engine form.",
+  "action": "Next run: start on the engine form at once and use the full hour. If the layers can't run within one run, record how far the engine form got, in the progress file and the summary."
+  },
+  {
+   "title": "In six of the nine one-ball configurations, lift-off is really the plate releasing the stuck ball, not the ball rolling over.",
+   "detail": "Gamma is 2 and f* is 0.3, so a stuck ball is released when the plate phase reaches one sixth of pi (t = 0.2778, then 3.6111). In the evidence, the lift-off times of six configurations fall between 1.4 millionths and 2.6 thousandths of a time unit before that release. Those six are all three started at phase 0, the two smaller starting angles at phase minus a half pi, and the zero starting angle at phase pi. Only three configurations leave clearly earlier by rolling over: angle 0.3 at phases minus a half pi and pi, and angle 0.05 at phase pi (0.024 early). The summary's 'always ended at lift-off, before the plate released the stuck ball' is true but by millionths. The agreement itself holds in every configuration. My own check at f* 0.4, with starting angles 0.2, 0.6 and 1.0 radian, gives lift-off at angles up to 1.2 radian, agreeing with the 30-digit reference to 3e-17 or better.",
+   "action": "In the layer runs, report how many rolling episodes end by rolling over and how many by the plate's release, as separate counts. Don't cite the nine-configuration test as covering large angles; the larger-angle check here is in the review only."
+  },
+  {
+   "title": "The '0.91 of energy' quoted for the known error is an amount of energy, not a share, and it does not measure the error.",
+   "detail": "In the case of a ball landing on a rolling ball, the evidence records 0.9055 as the work the contact does on the top ball through the motion of the ball under it. That is in units of one ball's weight times its diameter, not a fraction. Over that span (t = 2.82 to 3.59) the plate rises about 0.73 diameters, so most of this work is the plate lifting the pile, which is real physics. What is missing is the reaction on the middle ball: its motion does not feel the top ball's load. The push ratio of 0.99 is a fair size for that. The 0.91 is not, and the summary's wording ('0.91 of energy crosses that contact into the upper ball from no ball's books') reads as a share, and as if energy were being created.",
+   "action": "Correct the wording in the line's notes. To size the error, run the hand-built case twice, once with the middle ball's path driven with the top ball's load added, and report how far the middle ball's angle and lift-off move."
+  },
+  {
+   "title": "The new energy term, work done through a given lower-ball path, is a booked source that a layer's energy audit could hide energy injection in.",
+   "detail": "Decision D0191 books the work a rolling ball receives through the motion of the ball under it as its own term, so the rolling ball's books close. In a layer, no ball loses that energy; it enters from outside, like plate work. The referee's own checks warn about exactly this: a change outside the accounted terms shows up as a residual only if it isn't hidden in plate work. A term that absorbs whatever the given lower path supplies can do the same.",
+   "action": "In the layer audit, report this term separately, cycle by cycle, with its sign and its size relative to plate work. Before any energy-audit claim, compare the total input with plate work and this term together against the same layer run without the method."
+  },
+  {
+   "title": "The registration was written after the data, and the times stamped on the records are later than the run's end.",
+   "detail": "The output files of the small cases were written at 22:20 and 22:24. The registration of E0208 was committed at 22:26, in the same commit as its outcome. Both records carry the time 22:35, and the line update and note 22:36, but the run's last commit was at 22:32, which is also the end the summary gives. The three-ball cases have no hypothesis or falsification test of their own: the registration covers only the one-ball case.",
+   "action": "Commit each registration before running its experiment, and stamp records with the time they were written. Give the three-ball layer cases in the coming runs their own pass and fail tests."
+  },
+  {
+   "title": "The three-ball cases were set up by hand, so no rule was triggered by the engine finding a contact.",
+   "detail": "The summary says this plainly in its departures. The second support was placed so the approach would be 0.0055, and the support was 'knocked away' by hand. So the freeze test (rule 7) and the support-leaving check (rule 8) were run once each, on contacts chosen to trigger them. The fix to freezing (decision D0189, judging a held contact by its state rather than a recomputed round-off velocity) is reasonable, but so far it has only been exercised in that one constructed case. The fast touch on a ball with supports (rule 2) was not exercised at all.",
+   "action": "In the engine form, count how often each rule's path runs in the layers, as Chris asked. Add one small case with a fast touch on a supported ball."
+  },
+  {
+   "title": "The frozen tests' pytest wrote temporary folders outside the program's folders.",
+   "detail": "pytest created ~/.tmp/pytest-of-roborobo/pytest-21 at 22:19, during the run. It holds two checkpoint files from the checkpoint-restart test. It is small, but it is outside sequel and sequel-data.",
+   "action": "Run pytest with --basetemp under sequel-data/tmp/ (and empty it after)."
+  }
+ ],
+ "checked": [
+  "Rerunning both small-case scripts from the branch gives output files with the same SHA-256 as the recorded artifact (A0788).",
+  "The rolling path agrees with a separate 30-digit integration to 1e-16 or better at f* 0.4 too, with starting angles up to 1 radian and real roll-over lift-offs (my own check).",
+  "The general rolling equation and push in the pinned algorithm derive correctly from Newton's law with a moving, spinning lower ball, and reduce to Chris's 5/(7D) form on a ball stuck to the plate.",
+  "Every Asked item is quoted word for word, and the not-answered statuses are honest.",
+  "Every number in the summary appears in the evidence file for E0208.",
+  "No claims were proposed or changed, and no claim or blocker of this line is open.",
+  "program check passes; the latest approval is from Nov 30, none in the last day.",
+  "sequel-data is 2.6 GB of 15 allowed, free disk is 56 GB against a floor of 40, sequel-data/tmp is empty and no jobs are running.",
+  "The pinned algorithm was brought up to date and lists the unsettled cases with the choices used, as Chris asked."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "**Small cases first.** One ball rolling on a ball stuck to the plate: compare its angle against time, and its lift-off, with a separate integration of the equation, and report how well the energy books close. Then three balls: a ball landing slowly on a rolling ball; a rolling ball reaching a second support and freezing; a frozen ball losing a support.",
+   "verdict": "answered",
+   "finding": "Done and reproducible. The angle and lift-off agree with a 30-digit integration to round-off, and the energy books close to about 1e-15. All three three-ball cases were run, with contacts placed by hand, as the departures say. Caveat: in six of the nine one-ball configurations, lift-off coincides with the plate releasing the stuck ball. The separate integration checks the integrator, not the equation; I checked the equation by deriving it."
+  },
+  {
+   "asked": "**Then the three 2D test layers** (seed 1 and seed 2 at f* 0.3, seed 1 at f* 0.4) from time zero, on this computer, with a CPU cap. For each: how far it gets and what stops it; the CPU cost per cycle against the unmodified engine; the share of balls free, stuck, rolling and frozen through a cycle.",
+   "verdict": "not_answered",
+   "finding": "Not started: the method is not in the event engine. The run ended after sixteen minutes."
+  },
+  {
+   "asked": "**Does freezing climb from the plate?** Count how often a ball lands slowly on a ball that is still rolling, how often a frozen ball's support is still rolling, and how often a frozen ball loses a support.",
+   "verdict": "not_answered",
+   "finding": "Not started; the counts need the layers. The summary rightly says the hand-built cases say nothing about frequencies."
+  },
+  {
+   "asked": "**Where does the known error show?** A rolling ball does not press on the ball under it. Say where that shows up in what you measured.",
+   "verdict": "partly",
+   "finding": "The small-case answer holds in part. The missing load reaching 0.99 of the middle ball's own push is a fair measure. The quoted 0.91 is an amount of energy, mostly the plate lifting the pile, not a share and not the error. The layers were not measured."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The machine did not limit anything: the run used about 0.03 CPU hours on a lightly loaded 40-core worker, and its recorded disk and CPU figures match what I see. What was left waiting (the engine form and the layers) was left by the run's choice to stop after sixteen minutes, not by the machine.",
+  "discrepancies": [
+   "The registration, outcome, line update and note are stamped 22:35 to 22:36, after the run's last commit at 22:32 and after the end the summary gives.",
+   "Sleep and wake could not be checked: this worker has no pmset, as the summary says."
+  ]
+ }
+}
