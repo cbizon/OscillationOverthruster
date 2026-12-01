@@ -298,6 +298,20 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0021 (checking Moon et al. 2004): nothing new finished; checker's wording points answered (ran Dec 1 06:24Z)
+
+Started by the service (timer for the settled onset loop, already
+collected). Summary: `sessions/2026-12-01-L0021-2.json`.
+
+- The two-start holds at the onset (E0197, 18 Hatteras jobs) and the squares
+  jump test (E0188) are still running, audits clean.
+- The line's state now calls the settled loop mostly 200 to 300 cycles a
+  step near the onset (a modest slowing, not a slow limit), names the holds
+  as the slow-ramp check, and says two settled seeds went down with 9 waves
+  and came up with 8.
+- Next: E0188 timer 07:09Z; collect and judge E0197 at 09:45Z or when its
+  jobs end.
+
 ### L0021 (checking Moon et al. 2004): settled onset loop also shows no hysteresis; holds at the onset running (ran Dec 1 05:16Z)
 
 Started by the service (timer, jobs ended). Summary: `sessions/2026-12-01-L0021.json`.

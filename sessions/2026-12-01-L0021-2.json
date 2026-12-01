@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0021",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "This run was started by the timer set to follow Moon's onset loop run until each step settled, which the previous run had already collected; nothing new had finished. The long holds at the onset and the squares jump test are still running on Hatteras with clean energy audits, so there is no new result. The run answered the checker's three points by rewording the line's state.",
+ "experiments": [
+  {
+   "experiment_id": "E0197",
+   "question": "Is the in-between state near the pattern onset (Gamma 1.9 to 2.1) bistable: does a layer started flat end differently from one started patterned after 3000 cycles?",
+   "what_was_done": "Checked progress only.",
+   "result": "All 18 jobs are running; at about 06:26 UTC they had done between 50 and 1450 of their 3000 hold cycles (one flat-start job was still settling at Gamma 1.5), with no slow episodes and clean energy audits.",
+   "takeaway": "Nothing yet; collected at the 09:45 UTC timer or when the jobs end."
+  },
+  {
+   "experiment_id": "E0188",
+   "question": "Does Moon's squares jump test without friction give stripes or squares in this engine over 3000 cycles?",
+   "what_was_done": "Checked progress only.",
+   "result": "The three jobs are still running (about 11 hours in), still in the slow settling stage before the jump.",
+   "takeaway": "Nothing yet; the 07:09 UTC timer follows it."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Read from the pattern-start holds whether the 8- or the 9-wave pattern persists at Gamma 1.9 to 2.1, and from the settled loop which wavelength each seed had on each branch above 2.2.",
+   "rationale": "The checker pointed out that two of three settled seeds went down with 9 waves and came up with 8; whether the wavelength depends on history is a separate question from the onset hysteresis and costs no new runs."
+  },
+  {
+   "direction": "If the holds show no bistability, test the onset with a second contact method before proposing a physical claim.",
+   "rationale": "'Moon's frictionless hysteresis is not reproduced' is so far a statement about this engine only."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 735,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T06:24:00Z",
+  "actual_start": "2026-12-01T06:24:50Z",
+  "ended": "2026-12-01T06:30:13Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0197",
+    "reason": "18 Hatteras jobs, 50 to 1450 of 3000 hold cycles done at 06:26 UTC; wake timer 09:45 UTC, and a job ending starts the line anyway."
+   },
+   {
+    "experiment_id": "E0188",
+    "reason": "Three Hatteras jobs (squares jump test, 65500 spheres), still settling at Gamma 1.5 after about 11 hours; will need several 2-day job lengths continued from checkpoints; timer 07:09 UTC."
+   }
+  ],
+  "limits_hit": "none. No local computation beyond reading logs. Load average 2.4 on 40 cores at the start (/proc/loadavg); uptime and pmset do not exist on this Linux machine, so sleep and wake could not be checked. sequel-data 2.6 GB (limit 15)."
+ }
+}
