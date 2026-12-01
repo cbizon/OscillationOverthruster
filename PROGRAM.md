@@ -631,6 +631,21 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), service run for failed Gamma-6 jobs (ran Dec 1 23:18Z)
+
+Started by the service (six E0206 jobs ended FAILED). Summary:
+`sessions/2026-12-01-L0016-3.json`.
+
+- Started at Gamma 6, the unmodified engine stopped on two overlapping
+  spheres within its first 13 cycles at f\* 0.30, 0.33 and 0.38, on both the
+  down and up loops (`evidence/E0206-interim.json`). Not resubmitted as is;
+  these frequencies will start from a patterned Gamma-6 layer of a
+  neighbouring frequency once one exists (D0192).
+- Fourteen loops still running; f\* 0.74 is past its 100-cycle start.
+- Line state corrected after the checker's review: at the paper's hexagon
+  point (f\* 0.38, Gamma 4.0) the baseline is only partly hexagonal; its
+  onset (2.6 to 2.8) is above the paper's 2.3 to 2.45 at f\* 0.4 and up.
+
 ### L0016 (baseline fast pass), Chris's instructions of Nov 30 and Dec 1: comparison with the 1998 paper, pictures, high Gamma (ran Dec 1 21:11Z)
 
 Started by Chris (service start). Summary: `sessions/2026-12-01-L0016.json`.

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01",
+  "line_id": "L0016",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account of the six failed jobs is accurate: the failures, frequencies and CPU use all match the job outputs, and their checksums match. The line's state now carries every correction from the last review. But calling the fourteen other loops 'running' hides the most important fact about them. Twelve of them, at f* 0.27, 0.44, 0.50, 0.57, 0.65 and one at 0.84, have not reached a checkpoint for about two hours, after doing their first 10 to 20 cycles in a few minutes. That matches the burst of tiny plate collisions that came before every failure, so expectation (i) and the restart plan (decision D0192, which waits for f* 0.27 or 0.44 to finish its start) are both at risk. A smaller error: the f* 0.33 and 0.38 starts failed in their second cycle, not their first, and the 'seventeen thousand events per sphere in one cycle' happened in that unfinished cycle.",
+  "findings": [
+    {
+      "title": "Twelve of the fourteen 'running' loops have made no visible progress for about two hours, and the run did not notice",
+      "detail": "The engine writes each job's summary at every checkpoint, every 5 cycles. The mirror was refreshed at 23:25, and the two f* 0.74 jobs and one f* 0.84 job show recent progress there. But the last summaries of both jobs at each of f* 0.27, 0.44, 0.50, 0.57 and 0.65, and of the f* 0.84 up job, are from 21:21 to 21:28 (21:50 for f* 0.84 up). At that point they had 10 to 20 cycles done, after only 3 to 9 CPU-minutes. At f* 0.44 the first 10 cycles took under 3 CPU-minutes, and the next 5 have taken more than two hours. The f* 0.84 down job shows what such a stall looks like: it survived a cycle of about 33 thousand events per sphere (cycle 41), and its identical up twin is stuck in that same cycle now. The slow-episode detector caught none of this (slow_episodes is empty in every job), so these stalls write no progress files and can't be watched. The run's progress file says only that 'the other twelve [are] still in the 100-cycle start'. The summary's 'expected 3 to 10 hours each' and the restart plan, which waits for the f* 0.27 or 0.44 start to finish, both rest on these jobs moving. They may yet get through, as f* 0.84 down did, or end in overlaps like f* 0.30 to 0.38.",
+      "action": "At the next run, read cycles_completed and the file time of each running job's summary, and say how long each has gone without a checkpoint. Count a stalled start as a likely failure when checking expectation (i). If f* 0.27 and 0.44 are both stalled, choose a source for the patterned restart that exists now, such as f* 0.74 at Gamma 6.0, and record that choice as a new decision. Cancelling stalled jobs is a cost question to put to Chris, not a default."
+    },
+    {
+      "title": "f* 0.33 and 0.38 failed in their second cycle, not 'in the first cycle', and the event burst came in that unfinished cycle",
+      "detail": "The job logs say 'non-physical state in cycle 2' for f* 0.33 and 0.38, and 'cycle 14' for f* 0.30. The summary field cycles_completed counts finished cycles. Each audit shows one full cycle at f* 0.33 (108 events per sphere) and at f* 0.38 (79 events per sphere), and both passed. The quoted rates of 16,752 and 3,231 events per sphere per cycle divide all events by the one finished cycle. So about 16,600 events per sphere at f* 0.33 happened in the last 98% of an unfinished second cycle that ended in the overlap. The energy audit never checked that cycle. 'Every energy check on those cycles passed' is true only of the finished ones. The f* 0.84 down job came through a cycle of about 33 thousand events per sphere. A burst of this size therefore comes before failure but does not predict it. Also, the 'about 50' events per sphere at f* 0.74 is the low half of a two-cycle alternation, 50 then about 155. The 'more than a hundred times' comparison still holds against 155.",
+      "action": "Correct the summary and evidence wording: say the run failed in cycle 2, or cycle 14, after 1 or 13 finished cycles; say the burst was in the unfinished, unaudited final cycle; and say the f* 0.84 down job survived a larger burst."
+    },
+    {
+      "title": "Restarting f* 0.30 to 0.38 from a neighbouring frequency's pattern carries that frequency's wavelength into the run",
+      "detail": "Decision D0192 restarts the three failed frequencies from the Gamma 6.0 layer of f* 0.27 or 0.44. The pattern's wavelength depends on frequency, and the box is only about three wavelengths across at f* 0.30. A copied pattern may persist through 100 cycles because of the box and hysteresis, so the restart could report the neighbour's pattern rather than its own. Starting from the same frequency's own patterned layer near Gamma 4, jumped straight to 6.0 rather than ramped up, is not among the decision's alternatives. This may be a fine choice, since it is close to Chris's words, but it is a confound to measure.",
+      "action": "When registering the restart, compare the wavelength at the end of the 100-cycle start with the source layer's wavelength. Consider a second start from the same frequency's own baseline layer near Gamma 4, jumped to 6.0, as a check."
+    }
+  ],
+  "checked": [
+    "The six failed jobs' summary files match the SHA-256 values recorded in the evidence.",
+    "Each failed down job and its up twin have identical audits cycle for cycle, failing at the same cycle and phase. The f* 0.84 pair agrees through all 40 cycles the up job has finished.",
+    "The six failed jobs used 2.96 CPU-hours together, as stated, and every audited cycle passed with no energy gain.",
+    "The f* 0.74 start finished 100 cycles with a clean audit and no slow episodes. Its loops were at Gamma 5.5 going down and past 6.3 going up, as stated.",
+    "The registration's expectation (i), seven or more of ten starts completing, is correctly read: with three failed, one more failure falsifies it.",
+    "The line's state now carries all three wording corrections from the last review, word for word as asked: the partial hexagons at the paper's point, the onset of 2.6 to 2.8 against 2.3 to 2.45, and stripes in the transition band with box size as a cause.",
+    "This run's ledger records are stamped before its commit, and nothing already committed was rewritten. The timestamp problem from the last review did not recur.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge.",
+    "program check passes. The latest approval, from Nov 30, is older than a day.",
+    "sequel-data is 2.6 GB of 15 GB, with 56 GB of disk free (floor 40). The scratch folder is empty. Nothing new outside the program folders except the harness's own and uv's cache files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A six-minute service run, from 23:18 to its commit at 23:23:44, that collected six failed cluster jobs, used no local CPU and left disk and data within limits. It was short enough that skipping a check on the running jobs' progress was a choice, not something the machine forced.",
+    "discrepancies": [
+      "'ended' is given as 23:22, but the closing commit is at 23:23:44.",
+      "pmset is not available on this Linux machine, so sleep and wake cannot be checked. Commit times show no gap.",
+      "The shared scratch folder was emptied with rm while other lines may use it. The summary says so (blocker B0014), and it was empty when checked."
+    ]
+  }
+}

@@ -2,6 +2,14 @@
 
 ## Status
 
+Dec 1 service run (23:18Z, summary `sessions/2026-12-01-L0016-3.json`): six
+E0206 jobs failed at the Gamma 6.0 start, all "sphere pair overlaps"
+(f* 0.30 at cycle 13, f* 0.33 and 0.38 in cycle 1; down and up identical).
+Details in `evidence/E0206-interim.json`. Not resubmitted (D0192). Line
+state corrected for the checker's Dec 1 review (hexagon point (c)/(d) is at
+f* 0.38 and only partly hexagonal there; onset 2.6-2.8 vs paper 2.3-2.45;
+f* 0.30-0.33 stripes below 3.8 are in the paper's transition band).
+
 Dec 1 run (instruction `lines/L0016/instruction.md`, Chris Nov 30 12:50 and
 Dec 1 15:52 to 16:02): pictures drawn and compared by eye with the 1998 paper
 (E0207); twenty high-Gamma loops running on Hatteras (E0206). A wake timer
@@ -39,6 +47,12 @@ Dec 1 15:52 to 16:02): pictures drawn and compared by eye with the 1998 paper
 
 ## Jobs in flight
 
+FAILED (collected, records in `evidence/E0206/`): 167248/167249 (f* 0.30,
+A0784/A0785), 167250/167251 (0.33, A0789/A0790), 167252/167253 (0.38,
+A0786/A0787). At 23:20Z: f* 0.74 past its start (down at 5.5, up at 6.3),
+the other twelve still in the 100-cycle start (only the 0.74 step-0 folder
+has counters/audit in the mirror so far).
+
 E0206, Hatteras, submitted Dec 1 21:15-21:22Z from commit 5446ec9,
 `tools/l0016_highg_loop.sh FSTAR GAMMAS` (ramp.py, field recorder,
 checkpoint every 5 cycles, no CPU cap, 2-day Slurm limit). Start Gamma 6.0
@@ -63,6 +77,12 @@ don't slow. The down and up jobs at one f* are identical for their first
 100 cycles (same start, same seed); that duplicate is accepted (D0186).
 
 ## What is next
+
+0. (D0192) When f* 0.27 or 0.44 has finished its Gamma 6.0 start, register a
+   new experiment: start f* 0.30, 0.33, 0.38 from that 6.0 checkpoint
+   (kept every 0.5 in Gamma; pass with `--input A....:path`), same
+   down/up loops. Expectation (i) of E0206 is falsified if one more start
+   fails (3 of 10 failed so far).
 
 1. `program jobs`; for each finished loop, label every step with
    `tools/l0014_period.py` (period f/f/2/f/4) and the shape tool, as E0187
