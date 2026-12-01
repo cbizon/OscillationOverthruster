@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0021",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. I recomputed every width and onset of Moon's frictionless onset loop run until each step settled, from its step data. They match the evidence: by the rule fixed before the runs, widths 0.0, 0.2 and 0.0 ('not reproduced'), while the last-100-cycle window formally gives 'reproduced' (0.1, 0.2, 0.3), which the run reports openly. Chris should know two things. First, 'settled' near the onset means mostly 200 to 300 cycles a step, about four times Moon's 60, not a long hold. The long holds now running are the real test of a slow loop. Second, the line's state says the loop leaves no memory in the wavelength, but two of three seeds went down with 9 waves and came back up with 8.",
+ "findings": [
+  {
+   "title": "The line's state calls the wavelength change a fast-stepping transient with no memory of history, but the settled loop also ends one wave different from where it started in two of three seeds",
+   "detail": "In the settled loop (E0191), the strongest wave at Moon's strobe phase is 9 waves along the box on the way down from Gamma 2.8 to 2.3 in seeds 42 and 43, and 8 waves at the same Gammas on the way back up. Seed 41 has 8 on both branches. The 60-cycle loop (E0190) did the same in seed 31 (9 down, 8 up). What disappeared when the steps were settled is the weaker 6- and 7-wave state at 55 to 70% of the amplitude. A change of wavelength between the two branches did not disappear. The state's sentence 'so that was a transient of fast stepping, not a memory of the history' is therefore too strong. The summary's own wording, that the weaker 6- and 7-wave states did not appear, is accurate.",
+  "action": "Reword the state bullet to: 'in the settled loop the weaker 6- and 7-wave states did not appear; all three seeds ended in the 8-wave pattern at full amplitude, though two had gone down in the 9-wave pattern.' If the wavelength's dependence on history matters to the line, check it from the long holds that start from the patterned state."
+  },
+  {
+   "title": "The 'settled' loop is close to a 200-cycle-per-step loop near the onset, so it is a modest slowing of Moon's ramp rather than a slow limit",
+   "detail": "Across the three seeds, the steps from Gamma 1.8 to 2.2 ran 200 to 500 cycles, most of them 200 or 250. The minimum of 200 cycles set the length more often than the settle rule did. The run itself shows that the rule passed steps at 1.9 to 2.1 whose 50-cycle amplitude was still moving between about 0.35 and 0.75. The first proposed direction says 'three starts and two ramp rates are now done'. That is true, but the two rates differ only by a factor of about four. The 'no hysteresis' reading of the 1.9 to 2.1 band rests on the long holds (E0197), which are not yet in.",
+  "action": "When the evidence for the physical result is described, call the settled loop 'about 200 to 300 cycles a step near the onset' rather than 'settled'. Count the long holds, not the settled loop, as the slow-ramp check."
+  },
+  {
+   "title": "The long-hold takeaway would conclude 'no hysteresis at any ramp rate' from three Gammas at one condition",
+   "detail": "The summary says that if both starts end in the same state at Gamma 1.9, 2.0 and 2.1, 'there is no hysteresis at any ramp rate in this engine at Moon's frictionless conditions'. The holds test only those three Gammas, for 3000 cycles each. That suffices only together with the two loops, which agree that the layer is flat at 1.8 and strongly patterned at 2.2 on both branches. It also leaves a gap. The registered classification calls a pair 'same' only within a tolerance computed as if the ten 50-cycle blocks were independent. In this fluctuating state they are not, so a real difference and a slow flicker can both end as 'different', giving an inconclusive verdict. That cannot produce a false 'no hysteresis', but it can leave the question open.",
+  "action": "When the holds are collected, state the conclusion as 'no bistability at Gamma 1.9, 2.0 and 2.1 over 3000 cycles; flat at 1.8 and patterned at 2.2 on both branches of both loops'. If the verdict comes out inconclusive, show the block series of the pairs that disagree before reading anything into it."
+ }
+ ],
+ "checked": [
+  "This run had no instruction (the line's timer started it; the latest instruction file is from Nov 23), so the empty answers list is right. All of its work served the line's own open question: Chris's doubt about Moon's hysteresis.",
+  "The line has no claims and no open blockers of its own, and no claim was proposed or changed.",
+  "All four challenges from my previous review were answered. The Moon-like measure's formal 'reproduced' (widths 0, 0.7, 0.7) for the 60-cycle loop is now stated in those words in the line's state. The five-times count is labelled as added after the data for the 60-cycle loop. The 6- and 7-wave bullet now says the loop was unsettled. A line note gives the true commit time of the settled loop's registration.",
+  "Recomputed from the step amplitudes in the evidence file: thresholds, onsets (down 2.1, 1.9, 2.2; up 2.1, 2.1, 2.2) and widths for the registered window (0.0, 0.2, 0.0), the last 100 cycles (0.1, 0.2, 0.3) and the Moon-like amplitude (0.0, 0.0, 0.0 for both windows) all match.",
+  "The five-times count gives 'present at 1.9, gone at 1.8 going down, back at 1.9 going up' in all three seeds for all three measures, as stated.",
+  "The judging rule (tools/l0021_e0190_loop.py) was last changed before any settled-loop data existed. That change added the descriptive five-times count, which the settled loop's registration already described.",
+  "All 81 step files cited by the evidence match the SHA-256 in the three artifact manifests (A0673, A0674, A0678), and the manifests match their recorded checksums.",
+  "I fetched each seed's step log and checked it against its manifest checksum. Every one of the 81 steps completed and was marked settled, with zero slow episodes and zero energy-audit failures (worst energy residual around 1e-13).",
+  "Steps ran 200 to 650 cycles, none at the 3000-cycle limit. The three jobs used 17.3 CPU-hours in their job records (6.8, 5.8, 4.7).",
+  "The long-hold registration (E0197), its judging script and decision D0176 were committed at 05:22:06. The first of its 18 jobs was submitted at 05:22:15. Every job ran that commit and the registered engine commit, with the registered seeds, Gamma pairs, 3000-cycle hold and no CPU cap.",
+  "The settled loop's outcome was stamped 05:20:30 and committed at 05:22:06, so it no longer carries a time ahead of the commit.",
+  "The pinned loop plot was redrawn by its committed script and is 53 KB.",
+  "program check passes. The latest approval is from Nov 30, 04:39 UTC, just over a day ago, so none falls within the last day.",
+  "sequel-data is 2.6 GB (limit 15), free disk is 59 GB (floor 40), sequel-data/tmp is empty, and active.jsonl lists no local jobs. The only recent pytest folder in the home directory dates from before this run started."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 05:16 (the scheduled time) and ended at 05:38, well within its hour. Its commits run continuously from 05:20 to 05:37. It collected the settled loop and started the 18 long holds. The holds and the 65500-sphere jump test are left running on Hatteras, waiting only on compute, and the machine did not limit the science.",
+  "discrepancies": [
+   "None material. This machine is Linux, so pmset and uptime are not available, as the run said. The load average is 5.8 on 40 cores now, against the 4.1 recorded at the run's end, from other lines' work."
+  ]
+ }
+}
