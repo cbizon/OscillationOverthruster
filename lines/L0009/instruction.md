@@ -160,3 +160,26 @@ Build items 1 and 2 on the method branch. Item 3 is a trace only.
 5. **Housekeeping.** Correct the pinned algorithm file: there is no limit on stack size (D0114), so remove "at most 8 spheres".
 
 For each change, show that it acted: where the first call differs from the current code, and how often the new path ran. Test from the E0182 saved states just before each stop (seed 1, seed 2, f* 0.4). Report how far each gets and what stops it, with the same overlap and loop reporting as before. Do not run the layers from time zero on Hatteras until I have seen those results. Method tests must pass. Where a test relied on old behaviour, say which test and why, and don't loosen it.
+
+## 2026-11-30 23:20, Chris, from a discussion
+
+**Diagnosis of the seed 1 wall cycle.** This is a bug in event handling, not a question about the rules.
+
+- At t = 5.9043018448131 the 92-94 stack is built. Its motion is stopped 1.6e-13 later because sphere 92 reaches the right wall, and the wall handler is called. The search found the right event.
+- 92 is moving into the wall at 0.01085, above the rest speed of 0.01. So the handler breaks the stack and leaves 92's wall collision for the ordinary engine to do.
+- The slow 92-94 touch is due at the same instant, and the engine handles it first. That rebuilds the stack with 92 still moving into the wall, and the cycle repeats. 92's collision with the wall never happens.
+- An event that has been found must be carried out by the handler that found it. It must not be handed on to something that another event at the same instant can get ahead of.
+- Offering the wall as a contact when a stack starts got past this particular case only because 92 was already at the wall when the stack was built. It does not fix the bug.
+
+Finding and fixing bugs like this is your job, not mine. When an event the search found is not carried out, or a handler loops or stops, trace it to the line of code and fix it as a bug in the same run. Report what you found and fixed. Bring me only questions about the physics or the rules: what should happen, not why the code didn't do it.
+
+**Asked:**
+
+1. **Check every handler for the same hand-off.** That means stack hits sphere, stack hits plate, stack hits wall, and any other place where the code breaks a stack, frees spheres, or returns them to the ordinary engine. For each one, report:
+   - whether a collision or touch it has found can be left undone;
+   - what can get ahead of it at the same instant;
+   - whether that has happened in any run so far.
+2. **Fix each case you find, as a bug.** The handler carries out the collision itself, at the instant it was found, with the right restitution. Only after that does anything else get handled. Show that each fix acted: where the first call differs from the current code, and how often the new path ran.
+3. **Test the fix on seed 1 in two ways.** First, rerun seed 1 from its saved state at t = 5.90 with the stack-start wall contact turned off. Show that the wall cycle is gone because of the fix, not because of the stack-start contact. Then rerun with both in place, and report how far seed 1, seed 2 and f* 0.4 get from their saved states and what stops them, with the same overlap and loop reporting as before.
+
+Do not run the layers from time zero on Hatteras until I have seen these results. Method tests must pass.
