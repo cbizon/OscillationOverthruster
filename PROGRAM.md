@@ -388,6 +388,25 @@ Started by Chris (Start). Summary: `sessions/2026-11-30-L0021.json`.
 - Their onset loop needs periodic sides and a 200 D by 10 D box; to be built
   on a branch next.
 
+### L0020 (grapenuts), tuning: a stiffer spring removes the offset, the kicks don't; whole grid at stiffness 1e10 running (ran Dec 1 10:40Z)
+
+Started by the service (six jobs ended: the stiffness test's 2D seeds and the
+last stiffness-3e7 runs). Summary: `sessions/2026-12-01-L0020-3.json`.
+
+- At Gamma 3.5, f\* 0.5, depth 5, grapenuts' offset from sequel's engine
+  shrinks with stiffness: thickness +1.53 block standard deviations at 1e8,
+  +0.63 at 1e10 (18 seeds pooled), vertical temperature +1.62 against +0.64.
+- At stiffness 1e10 the kicks don't matter from 20 to 320: fails per six
+  seeds 0 (20 kicks), 1 (80), 1 (320); 2 at 10 kicks (E0200).
+- Stiffness 3e7 with 10 kicks passes every condition for seed 1, 2.2
+  CPU-hours per grid seed (E0180 falsified), but soft springs carry the
+  offset.
+- 60,000 spheres, Gamma 6, stiffness 1e8: the plate-contact fail holds on the
+  settled cycles 60 to 120 (+4.9).
+- Whole grid at stiffness 1e10 with 20 kicks, three seeds, submitted
+  (E0201); 320 kicks, seeds 2 and 3, next run. Question to Chris restated: per-run or rate bulk check
+  (D0178).
+
 ### L0020 (grapenuts), tuning: stiffness 1e8 is slightly off the engine whatever the kicks; stiffer springs on test (ran Dec 1 09:31Z)
 
 Started by the service (sequel's engine finished 1,020 cycles at 60,000

@@ -74,8 +74,8 @@ def main():
         qs = list(rs[0]["sigmas"])
         table[setting] = dict(
             runs=len(rs), fails=sum(not r["passes"] for r in rs),
-            new_runs=sum(r["source"] == "E0184" for r in rs),
-            new_fails=sum(r["source"] == "E0184" and not r["passes"] for r in rs),
+            new_runs=sum(r["source"] == args.experiment for r in rs),
+            new_fails=sum(r["source"] == args.experiment and not r["passes"] for r in rs),
             worst=max(max(abs(x) for x in r["sigmas"].values()) for r in rs),
             spread={k2: statistics.stdev([r["sigmas"][k2] for r in rs]) if len(rs) > 1 else None for k2 in qs},
             mean={k2: statistics.mean([r["sigmas"][k2] for r in rs]) for k2 in qs})
