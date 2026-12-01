@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0016",
+ "instruction": "lines/L0016/instruction.md",
+ "answers": [
+  {
+   "asked": "the figure is fine.  How does it compare with the results from bizon 1998?  i.e. the patterns in figure B which we have reproduced with this engine?",
+   "status": "partly",
+   "answer": "Below Gamma 4.4 it compares as follows, by eye and with one seed. Point (b) of the paper's Fig. 1, stripes at Gamma 3.0 and f* 0.44, matches: the baseline makes curved stripes about 20 sphere diameters apart there, and at f* 0.38 to 0.50. Squares at f* 0.30 to 0.33 near Gamma 3 match point (a). Hexagonal cells at Gamma about 4.0 match points (c) and (d) at f* 0.44 to 0.84; at f* 0.44 two consecutive cycles show the paper's two phases. Two things differ. At f* 0.30 to 0.33 the baseline makes stripes from Gamma 3.2 to 4.2, where the paper has squares and then hexagons. At f* 0.57 to 0.84 it makes short cells or labyrinths, not ordered stripes. Above Gamma 4.4, points (e) to (h), the baseline has no data yet. The pinned phase diagram understates the patterns at f* 0.44 and above, because its automatic label calls visible patterns there weak or mixed.",
+   "departures": "I read 'figure B' as the paper's Fig. 1(b), the program's case b (D0187). The comparison above Gamma 4.4 waits for the Gamma-6 loops. The by-eye readings are mine; the pictures are pinned for you to judge."
+  },
+  {
+   "asked": "These patterns really don't match what I expect.   See the 1998 paper for an experimental diagram, and also a set of points made with (basicallly) this algorithm.  Compare the patterns by eye.",
+   "status": "partly",
+   "answer": "Done below Gamma 4.4 against the paper's experimental phase diagram (its Fig. 3) and its simulated points (its Fig. 1). Matches: onset near Gamma 2.6 to 2.8 (the paper has 2.45 to 2.7); squares at low frequency near Gamma 3; stripes at f* 0.38 to 0.50; hexagons near Gamma 4 at f* 0.44 and above; patterns repeating every two cycles. Differences: stripes instead of squares and hexagons at f* 0.30 to 0.33 above Gamma 3.2; unordered short cells instead of stripes at f* 0.57 to 0.84; nothing above Gamma 4.4 yet. Much of the mismatch with what you expected comes from the diagram's label, not the layer. Every step at f* 0.57 to 0.84 between Gamma 2.8 and 4.0 is drawn as weak, although the pictures show patterns there.",
+   "departures": "Comparison table in evidence/E0207-results.json. The paper's diagram is read off the printed figure to about 0.1 in Gamma. The experimental diagram is for lead spheres, so it is compared for pattern type and rough boundaries only."
+  },
+  {
+   "asked": "Make pictures at nearby points for me to evaluate.",
+   "status": "partly",
+   "answer": "Done for the paper's points (a) to (d): lines/L0016/pinned/near-paper-points.png. For each point it shows two consecutive cycles of four or five baseline steps nearby in Gamma and f*, on both branches. Points (e) to (h) lie above Gamma 4.4, where the baseline has no data yet; they follow when the Gamma-6 loops finish.",
+   "departures": "f* 0.27 (point (a)) has no completed baseline step, so its nearest neighbours are f* 0.30 and 0.33."
+  },
+  {
+   "asked": "Also show me pictures of the patterns at a grid of points so we can see if what the pattern looks like matches the patten finder's approach.",
+   "status": "answered",
+   "answer": "Done: lines/L0016/pinned/pattern-grid.png shows every 0.2 in Gamma on both branches at the nine frequencies with data, each picture labelled with the pattern finder's shape and strength. The finder's shape agrees with the picture where it says squares or stripes (f* 0.30 to 0.38). It does not agree at f* 0.50 to 0.84, where it calls clear patterns weak: 20 of 25 steps at f* 0.50 between Gamma 2.8 and 4.0, and all 25 at each of f* 0.57 to 0.84. The cause is its fixed strength threshold. Patterns there are lower (0.05 to 0.45 D^2 against the 0.5 D^2 threshold), but their wavelengths, 17 to 25 D, are inside the finder's band. The finder also calls visible stripes and hexagons 'mixed'.",
+   "departures": "The pictures come from stored snapshots in 2.5 D bins (40 by 40), the last cycle of each step. Each picture has its own grey scale so that weak patterns show; the label gives the strength (D0187)."
+  },
+  {
+   "asked": "Also, try to fill in the sub-sub-harmonic patterns at higher gamma.. You may not be able to go from the flat state, but can start in a patterned state and go up and down.",
+   "status": "not_answered",
+   "answer": "Not yet: the runs are going. Twenty loops of the unmodified engine are running on Hatteras, two at each of the ten frequencies. Each starts at Gamma 6.0, the middle of the paper's every-four-cycle region, held 100 cycles so a pattern can form. One loop then goes down to 4.0, the other up to 7.0 and back to 5.0, in steps of 0.1 with 25 cycles each (E0206). When they were checked after about 10 minutes, all twenty were running, 10 to 15 cycles in. A timer restarts this line to collect them.",
+   "departures": "The start is the engine's default loose start at Gamma 6.0, not a state carried over from the fast pass. The fast pass's last states, at Gamma 4.05 to 4.4, are where the engine stalls. Steps are 0.1 in Gamma rather than 0.05, and down and up are separate jobs (D0186)."
+  }
+ ],
+ "headline": "Chris asked how the baseline patterns compare with the 1998 paper, for pictures near its points and on a grid, and for the every-four-cycle patterns at high Gamma. Pictures are pinned. Below Gamma 4.4, squares near Gamma 3, stripes at f* 0.38 to 0.50 (the paper's stripes point) and hexagons near Gamma 4 match the paper. Stripes at f* 0.30 to 0.33 and unordered cells at high frequency do not. The automatic label on the phase diagram hides real patterns at f* 0.5 and above. Twenty loops started at Gamma 6 are running to reach the high-Gamma patterns.",
+ "experiments": [
+  {
+   "experiment_id": "E0207",
+   "question": "Do the baseline's patterns look like the 1998 paper's, and does the automatic pattern label describe what the pictures show?",
+   "what_was_done": "From the stored height snapshots of every step of the baseline fast pass, I drew one picture every 0.2 in Gamma on the way down and up at nine frequencies, each labelled with the automatic pattern label. I also drew two consecutive cycles of the steps nearest the paper's simulated points. I compared both by eye with the paper's experimental phase diagram and its simulated patterns, and measured each picture's main wavelength.",
+   "result": "Squares at low frequency near Gamma 3, stripes at f* 0.38 to 0.50 and hexagons near Gamma 4 at f* 0.44 and above look like the paper's. At f* 0.30 to 0.33 the layer makes long stripes from Gamma 3.2 to 4.2 instead of squares and hexagons. At f* 0.57 to 0.84 it makes short cells rather than ordered stripes. The label calls every step at f* 0.57 to 0.84 between Gamma 2.8 and 4.0 weak, although the pictures show patterns 17 to 25 diameters across.",
+   "takeaway": "Part of the 'doesn't match' comes from the label: the layer at high frequency is patterned, but weaker in height than the fixed threshold. The rest is real and needs checking with longer steps or another seed: long stripes at low frequency, and no ordered stripes at high frequency after 25 cycles.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0206",
+   "question": "Can the unmodified engine reach the patterns that repeat every four cycles, above Gamma 5.5, if it starts at Gamma 6 instead of climbing from below?",
+   "what_was_done": "Twenty loops were submitted to Hatteras, two at each of the ten frequencies. Each starts at Gamma 6 and holds 100 cycles, then one loop steps down to 4 and the other up to 7 and back to 5, recording the height four times a cycle.",
+   "result": "All twenty were running after about ten minutes, 10 to 15 cycles in, at 17 to 55 CPU-seconds a cycle. No results yet.",
+   "takeaway": "Collected at the next run of this line.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The pattern-grid picture shows clear patterns at f* 0.5 to 0.84 that the phase diagram marks as weak. Should the diagram's 'patterned' threshold be relative to each frequency (say, a fixed multiple of the flat layer's noise there) instead of a fixed 0.5 D^2 in height variance?",
+   "why_it_matters": "With the fixed threshold, the diagram shows almost no patterns at high frequency, which reads as a mismatch with the paper that the pictures don't support.",
+   "default_if_unanswered": "Keep the pinned diagram as is, add the high-Gamma data to it with the same label, and say on it that the threshold understates patterns above f* 0.5."
+  },
+  {
+   "question": "Looking at near-paper-points.png and pattern-grid.png, do the stripes at f* 0.30 to 0.33 above Gamma 3.2 and the short cells at f* 0.57 to 0.84 look wrong to you, or like patterns that have not settled in 25 cycles?",
+   "why_it_matters": "If they look unsettled, the next test is a few long holds (a few hundred cycles) at those points. If they look wrong, the engine or start needs looking at.",
+   "default_if_unanswered": "Run nothing new for this until the high-Gamma loops are collected and judged."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Hold the baseline for 300 cycles at four points where it disagrees with the paper: f* 0.30 at Gamma 3.6 and 4.0, and f* 0.74 at Gamma 3.2 and 4.0",
+   "rationale": "This separates patterns that haven't settled in 25 cycles from a real difference with the paper. About 4 Hatteras jobs of a few CPU-hours each."
+  },
+  {
+   "direction": "Relabel the fast-pass diagrams (baseline, nudge, friction off) with a strength threshold relative to each frequency",
+   "rationale": "The fixed 0.5 D^2 threshold hides patterns at f* 0.5 and above in every line that uses it, not only this one."
+  },
+  {
+   "direction": "Start the nudge method (L0015) at Gamma 6 the same way",
+   "rationale": "If the baseline's high-Gamma loops work, the same start gives the contact-method comparison above Gamma 4.4 that the physical-result claim class needs."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 660.0,
+   "limit": 10000
+  },
+  "disk_gb": {
+   "spent": 2.6,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T21:11:00Z",
+  "actual_start": "2026-12-01T21:11:30Z",
+  "ended": "2026-12-01T21:36:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.02,
+  "cores_available": 36.4,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0206",
+    "reason": "Twenty Hatteras loops (jobs 167246 to 167265), each expected to take 3 to 10 hours; a wake timer restarts the line to collect them."
+   }
+  ],
+  "limits_hit": "none. pmset is not available on this machine (Linux), so sleep and wake could not be checked; command times show no gap. The weekly CPU figure is the last session's 656 CPU-hours plus this session's small use; E0206 will add an estimated 200 CPU-hours, still below 50% of the weekly limit. The paper's printed copy was not available locally; a copy was fetched to scratch, read, and deleted. No poppler, so pages were rendered with pymupdf."
+ }
+}

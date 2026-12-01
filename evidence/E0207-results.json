@@ -1,0 +1,248 @@
+{
+ "experiment_id": "E0207",
+ "line_id": "L0016",
+ "date": "2026-12-01",
+ "what": "Pictures of the baseline fast pass (E0073) at a grid of points and near the 1998 paper's simulated points, and a by-eye comparison with the paper's experimental phase diagram (its Fig. 3) and simulated patterns (its Fig. 1). By-eye readings are the agent's; Chris is asked to judge the pictures.",
+ "paper": {
+  "ref": "Bizon, Shattuck, Swift, McCormick, Swinney, PRL 80, 57 (1998); copy read from the Shattuck group's publication page, not kept",
+  "fig1_points": [
+   {
+    "panel": "a",
+    "gamma": 3.0,
+    "f_star": 0.27,
+    "pattern": "squares, f/2"
+   },
+   {
+    "panel": "b",
+    "gamma": 3.0,
+    "f_star": 0.44,
+    "pattern": "stripes, f/2"
+   },
+   {
+    "panel": "c,d",
+    "gamma": 4.0,
+    "f_star": 0.38,
+    "pattern": "hexagons, f/2 (two phases)"
+   },
+   {
+    "panel": "e",
+    "gamma": 5.0,
+    "f_star": 0.44,
+    "pattern": "flat, f/2"
+   },
+   {
+    "panel": "f",
+    "gamma": 5.79,
+    "f_star": 0.47,
+    "pattern": "squares, f/4"
+   },
+   {
+    "panel": "g",
+    "gamma": 6.0,
+    "f_star": 0.84,
+    "pattern": "stripes, f/4"
+   },
+   {
+    "panel": "h",
+    "gamma": 7.0,
+    "f_star": 0.75,
+    "pattern": "hexagons, f/4"
+   }
+  ],
+  "fig3_read_by_eye": {
+   "note": "experimental diagram, N 5.42, L/D 100; values read off the printed figure, about +-0.1 in Gamma",
+   "onset_up": "about 2.7 at f* 0.2 falling to 2.45 at f* 0.4 and 2.3 to 2.4 above",
+   "onset_down": "about 2.2 to 2.5 (hysteretic below f* 0.45)",
+   "squares_f2": "f* below about 0.3, Gamma 2.5 to about 3.8; transitional squares/stripes region f* about 0.3 to 0.45",
+   "stripes_f2": "f* above about 0.45, Gamma onset to about 3.7 to 4.0",
+   "hexagons_f2": "Gamma about 3.8 to 4.4, all f* 0.3 to 1.4",
+   "flat_f2": "Gamma about 4.4 to 5.5",
+   "squares_f4": "f* about 0.25 to 0.55, Gamma about 5.45 to 6.0 (disordered above at low f*)",
+   "stripes_f4": "f* about 0.6 to 1.4, Gamma about 5.6 to 6.8",
+   "hexagons_f4": "above Gamma about 6.8 to 7",
+   "theory_in_text": {
+    "gamma_c": 2.47,
+    "f_ss": 0.35,
+    "gamma_c2": 5.81,
+    "f_ss2": 0.71
+   }
+  }
+ },
+ "baseline_data": "E0073 loops, per-step snapshots from E0187 (artifact A0632, sequel-data/runs/E0187/period, 474 steps with snapshots), labels evidence/E0170-steps.json",
+ "figures": {
+  "lines/L0016/pinned/pattern-grid.png": {
+   "bytes": 434622,
+   "sha256": "c94f22b02f510b16429ddd753a0b60791f68133c1ab0b484c17789d3e0001710"
+  },
+  "lines/L0016/pinned/near-paper-points.png": {
+   "bytes": 205849,
+   "sha256": "a351c1395b77bd892daddd3fe37cefb978b4134d2d4589f2401071a9cee83fe8"
+  }
+ },
+ "script": "tools/l0016_pattern_grid.py",
+ "comparison_by_eye": [
+  {
+   "where": "onset",
+   "paper": "about 2.45 to 2.7 going up",
+   "baseline": "pattern visible at Gamma 2.6 at f* 0.30 to 0.33 and at 2.8 at f* 0.38 to 0.84 going up; faint relics at 2.4 going down",
+   "verdict": "agrees roughly (25-cycle steps lag)"
+  },
+  {
+   "where": "(a) squares, f* 0.27 to 0.30, Gamma 2.6 to 3.0",
+   "paper": "squares",
+   "baseline": "squares at f* 0.30 (33 D) and 0.33 (25 D), both branches",
+   "verdict": "agrees; f* 0.27 itself has no baseline data"
+  },
+  {
+   "where": "f* 0.30 to 0.33, Gamma 3.2 to 4.2",
+   "paper": "squares, then hexagons from about 3.8",
+   "baseline": "stripes (f* 0.30: 3 stripes across the box, 33 D) up to 4.2; no hexagons",
+   "verdict": "disagrees"
+  },
+  {
+   "where": "(b) stripes, f* 0.38 to 0.50, Gamma 2.8 to 3.8",
+   "paper": "stripes (f* 0.38 in the transitional region)",
+   "baseline": "stripes, curved and with defects, 20 to 25 D",
+   "verdict": "agrees"
+  },
+  {
+   "where": "f* 0.57 to 0.84, Gamma 2.8 to 3.8",
+   "paper": "stripes",
+   "baseline": "short cellular or labyrinth patterns, 17 to 25 D, not ordered stripes",
+   "verdict": "partly: patterned as in the paper, but not clean stripes after 25 cycles"
+  },
+  {
+   "where": "(c)/(d) hexagons, Gamma about 3.8 to 4.0",
+   "paper": "hexagons at all f* from 0.3",
+   "baseline": "hexagonal cells at f* 0.44 to 0.84 by Gamma 4.0; at f* 0.44, Gamma 4.0 the two consecutive cycles show dark cells and bright spots, the paper's two phases (c) and (d); at f* 0.38 hexagons over part of the box with a box-scale structure; none at f* 0.30 to 0.33",
+   "verdict": "agrees at f* 0.44 and above, disagrees below 0.38"
+  },
+  {
+   "where": "Gamma above 4.4 ((e) to (h))",
+   "paper": "flat f/2, then f/4 squares, stripes, hexagons",
+   "baseline": "no data: every loop stopped going up at Gamma 4.05 to 4.4",
+   "verdict": "not compared; E0206 started at Gamma 6"
+  }
+ ],
+ "period_check": "E0187's period label for the pattern band is 'every two cycles' (f/2) at 45 to 46 of 48 to 51 labelled steps at f* 0.30, 0.38, 0.44 and 42 to 43 at 0.50, 0.65, 0.84, as in the paper's (a) to (d)",
+ "pattern_finder_check": {
+  "per_frequency_up_branch_gamma_2.8_to_4.0": {
+   "0.30": {
+    "steps": 25,
+    "weak": 0,
+    "band_variance": [
+     2.91,
+     11.85
+    ],
+    "labels": {
+     "stripes": 19,
+     "squares": 5,
+     "mixed": 1
+    }
+   },
+   "0.33": {
+    "steps": 25,
+    "weak": 0,
+    "band_variance": [
+     1.32,
+     5.94
+    ],
+    "labels": {
+     "stripes": 12,
+     "squares": 7,
+     "mixed": 6
+    }
+   },
+   "0.38": {
+    "steps": 25,
+    "weak": 1,
+    "band_variance": [
+     0.46,
+     4.53
+    ],
+    "labels": {
+     "stripes": 17,
+     "mixed": 8
+    }
+   },
+   "0.44": {
+    "steps": 25,
+    "weak": 10,
+    "band_variance": [
+     0.2,
+     2.1
+    ],
+    "labels": {
+     "mixed": 13,
+     "stripes": 11,
+     "squares": 1
+    }
+   },
+   "0.50": {
+    "steps": 25,
+    "weak": 20,
+    "band_variance": [
+     0.14,
+     0.89
+    ],
+    "labels": {
+     "mixed": 25
+    }
+   },
+   "0.57": {
+    "steps": 25,
+    "weak": 25,
+    "band_variance": [
+     0.12,
+     0.45
+    ],
+    "labels": {
+     "mixed": 24,
+     "hexagons": 1
+    }
+   },
+   "0.65": {
+    "steps": 25,
+    "weak": 25,
+    "band_variance": [
+     0.11,
+     0.23
+    ],
+    "labels": {
+     "mixed": 25
+    }
+   },
+   "0.74": {
+    "steps": 25,
+    "weak": 25,
+    "band_variance": [
+     0.09,
+     0.22
+    ],
+    "labels": {
+     "mixed": 25
+    }
+   },
+   "0.84": {
+    "steps": 25,
+    "weak": 25,
+    "band_variance": [
+     0.05,
+     0.29
+    ],
+    "labels": {
+     "mixed": 25
+    }
+   }
+  },
+  "wavelength_from_snapshots": "peak of the full-range spectrum of the last four snapshots at Gamma 3.0, 3.4, 3.8, 4.0 on the way up: 33 D at f* 0.30, 25 D at 0.33 and 0.38, 20 to 25 D at 0.44 to 0.57, 17 to 25 D at 0.65 to 0.84 (box-scale peaks at Gamma 3.8 to 4.0 at f* 0.38 to 0.57 excluded) (integer box modes, so 16.7, 20, 25, 33 D only); spectrum carried at modes 9 and above (shorter than 11 D) is 0.02 to 0.04 D^2 at f* 0.57 to 0.84, against 0.04 to 0.21 D^2 in the label's band",
+  "verdict": "Where the label says squares or stripes (f* 0.30 to 0.38) the pictures agree. At f* 0.50 to 0.84 the pictures show clear patterns that the label calls weak: the 0.5 D^2 threshold is an absolute height variance, and patterns there are lower (0.05 to 0.45 D^2) but within the label's wavelength band, so the threshold, not the 12.5 D band limit, hides them. The shape step calls visible stripes at f* 0.44 to 0.50 and the hexagonal cells at Gamma 4.0 'mixed'. The pinned phase diagram therefore understates patterns at f* 0.44 and above."
+ },
+ "caveats": [
+  "one seed",
+  "25 cycles a step, unsettled",
+  "40 x 40 bins of 2.5 D blur short patterns",
+  "grey scale per tile hides absolute strength (the label gives it)",
+  "by-eye readings by the agent, not Chris's blind rating"
+ ]
+}
