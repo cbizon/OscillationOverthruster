@@ -101,7 +101,7 @@ Nov 30 17:42Z. No line instruction file yet.
 | experiment | jobs | what | started | expected end |
 | --- | --- | --- | --- | --- |
 | E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, main engine (walls) | Nov 30 19:06Z | at Dec 1 05:30Z only ~150 cycles of settling at 1.5 after 10 h (~4 min/cycle): 3000 cycles at 3.0 needs several 2-day jobs; continue each from its checkpoint with --input |
-| E0197 | 166968-166985 (see below) | two-start holds: settle at S (1.5 flat / 2.8 pattern), then exactly 3000 cycles at G; periodic branch 525065f, line commit d446c4b, --max-cpu-hours-per-step 1e6 (no cap, D0176) | Dec 1 05:22-05:32Z | ~3 CPU-h each, done ~09:00Z |
+| E0197 | 166968-166985 (see below) | two-start holds: settle at S (1.5 flat / 2.8 pattern), then exactly 3000 cycles at G; periodic branch 525065f, line commit d446c4b, --max-cpu-hours-per-step 1e6 (no cap, D0176) | Dec 1 05:22-05:32Z | ~3 CPU-h each, done ~09:00Z; at 06:26Z 50-1450 of 3000 hold cycles done, 166978 still settling at 1.5 (slow node?), audits clean |
 
 E0197 job map (G, seed, start): 166968 1.9/51/flat, 166969 1.9/51/pattern,
 166970 1.9/52/flat, 166971 1.9/52/pattern, 166972 1.9/53/flat,
@@ -117,10 +117,18 @@ tmp/fetch).
 
 ## Timers
 
-- Dec 1 06:10Z: set earlier to follow E0191 (now collected; nothing to do
-  unless E0197 jobs ended).
 - Dec 1 07:09Z: follow E0188.
 - Dec 1 09:45Z: collect and judge E0197.
+
+## Checker's Dec 1 review (answered Dec 1 06:27Z in the line state)
+
+- Call the settled loop "mostly 200 to 300 cycles a step near the onset",
+  not a slow limit; the E0197 holds are the slow-ramp check.
+- Wavelength: settled seeds 42, 43 went down with 9 waves, came up with 8;
+  only the weak 6/7-wave states vanished. Don't say "no memory".
+- When E0197 is judged: phrase as "no bistability at Gamma 1.9, 2.0, 2.1
+  over 3000 cycles; flat at 1.8 and patterned at 2.2 on both branches of
+  both loops"; if inconclusive, show the block series of disagreeing pairs.
 
 ## Next
 
