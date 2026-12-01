@@ -1,5 +1,61 @@
 # L0009 Option four — progress
 
+## Current state (after the Nov 30 23:20Z service run, summary sessions/2026-11-30-L0009-4.json)
+
+Chris's Nov 30 18:10 instruction (items 1-5). method/rest tip b24e6d7 (engine b2025b9 = ab878b3 + segment-start
+pulls through the rule). Worktree ~/Projects/experiments/sequel-data/worktrees/rest.
+
+BUILT (items 1-3):
+- stack.py: contact label 'zero' (kept with zero push: no column/row; event value -gap_acc so it 'opens'
+  when its gap acceleration reaches 0 from below); gap_acc, gap_rate, open_test(t,y,k) -> (vn, acc without k).
+- sim.py: _vtol, _opens (rule: vn > 4eps*(speeds) or acc_without > 0 -> opens), _settle (stack starts;
+  resets 'zero' to roll first), _settle_keep (in span, after roll events), open events in _stack_span go
+  through the rule, integrate's start-check pulls too. _start_candidates (plate / wall / sphere pairs with
+  |gap| <= overlap threshold, added rolling, touch if closing), _mark_opened (an opened contact is not
+  re-added at the same instant). build_stack: two riders -> stack (2 plate contacts + side), touch over the
+  stack; refused -> both handed back as riders (D0170). Decisions D0168-D0170. Terms T0079, T0080.
+- Counters in stack_stats: open_tests, open_by_rule, zero_kept, zero_kept_span, start_candidates(_p/_w/_s),
+  start_candidate_touches, side_built, open_rule_log (list, first 200). run_on's per-call 'moved' uses a
+  fixed STATS list, so these only show in step/end 'stats' (or via diag/calls_probe.py).
+- Method tests 134 pass, 1 fails (the old pinned-trajectory test, unchanged).
+
+TRACES (unchanged engine, evidence/E0192/traces.json):
+- item 1: 54/60 turned back by plate friction (60 slides on back-spin, -1.05; 54 +0.62 mean), not capture.
+- item 3: seed 1 wall break: 92 into the wall at 0.01085 > v_rest (0.00985 from ordinary collisions after the
+  80-83 break + 0.001 from 93's join touch); same-instant 92-94 rebuild pre-empts the wall collision.
+- item 4: sphere 20 lift = tangential impulse at held rolling 20-14 (+3.81e-5) + normal 20-14 (-2.75e-5)
+  + 20-29 (+3.0e-7); plate row no impulse.
+
+E0192 (local, from E0182 checkpoints; evidence/E0192-results.json, interim; artifact A0670):
+- acting: seed 1 first differs at the 92-94 build 5.904301844813112 (wall candidate + touch: 92's vx
+  0.00985 -> 0); seed 2 at 54-60 6.364645596012374 (side_built); f* 0.4 identical over 55 calls.
+- seed 1: overlap stop 5.910714750721651, 92-94 depth 5.0e-8 (35 CPU s). Join touch at 5.910619961800993
+  (inner 93-94) set 94 so 92-94 closes at -5.3e-4 from ~zero gap; 92-94 had opened 1e-5 earlier by the rule
+  (acc +4.99e-5); not a start candidate, not cut by the pair check in the span to the plate cut. OPEN: why.
+- seed 2: to 6.5 completed (47 CPU s). Continuation s2b 6.50 -> 7.4535 RUNNING (pid 1853, cap 1200 s), past
+  6.5885 at 6.59.
+- f* 0.4: RUNNING (pid 1342, cap 1500 s, to 5.40).
+- zero-push branch never ran (every tested contact opened). No sliding contact stopped within 1e-9 of any
+  opened contact (pull lines).
+
+## What's next
+
+0. Collect E0192 (timer set, 35 min; program said "19:15 EST on Dec 1", check `program wake` if it did not
+   fire): runs/E0192/f4 and s2b run_on.log end lines; record A0670 again (`program record`), remove
+   active.jsonl entries, write the E0192 outcome (judged_by: how far / what stops / first difference / path
+   counts / sliding within 1e-9).
+1. Trace the seed 1 5.9107 overlap: from runs/E0192/s1/cur.pkl (t 5.91; replay to 5.92 reproduces exactly,
+   35 CPU s): why the zero-gap closing 92-94 pair is not a start candidate (gap vs _gap_tol?) and why the
+   span's pair check (_watch_from) does not cut it.
+2. Chris must see results before any from-zero Hatteras runs.
+
+## Jobs in flight
+
+- Local pid 1342 (E0192 f* 0.4, runs/E0192/f4) and pid 1853 (E0192 seed 2 continuation, runs/E0192/s2b),
+  started 23:35Z / 23:37Z, nice 10, CPU caps 1500 / 1200 s. Both in active.jsonl.
+- No Hatteras jobs.
+
+
 ## Current state (after the Nov 30 19:02Z service run, summary sessions/2026-11-30-L0009-3.json)
 
 Started by the service: E0182 seed 2 (hatteras 166786, A0616) ended. E0182 now has its OUTCOME
