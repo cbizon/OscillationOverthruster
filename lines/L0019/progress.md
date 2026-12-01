@@ -155,6 +155,24 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
+## Status (Dec 1, 15:39Z run: started by a stale fallback timer)
+
+Nothing to collect: 166633 and 166635 were collected earlier. E0171 166950
+still in cycle 219 at 15:35Z (phase 0.9633, below the first job's 0.9635);
+Dec 3 check-in stands. Answered the checker's review of the 11:04Z run:
+- Wording corrected: ride v2.2 seed 2 is ~1.5% HIGH in ke_h against BOTH
+  unmodified seeds (1.736 vs 1.708 / 1.712; seeds agree to 0.2%). Passes vs
+  seed 2 only because seed 2's block sd is 1.74x seed 3's (~6% by chance,
+  checker). NOT "scatter"; verdict depends on whose scatter is believed.
+  Never call it scatter again. Question to Chris reframed: a third
+  unmodified run's block scatter would decide it.
+- 8-block seed-2 baseline rebuilt identically (same sha 0750b4...), recorded
+  as A0775 (runs/E0172/seed2_baseline_8blocks.json);
+  evidence/E0172-seed2-baseline-provenance.json also records that the old
+  file's 'at' 11:25Z was typed (real: committed 11:14Z). Rule: every 'at'
+  from `date -u`; derived files the evidence relies on go into runs/ and get
+  recorded, not tmp/.
+
 ## Status (Dec 1, 11:04Z run: started by E0172 job 166635 FAILED)
 
 E0172 seed-2 unmodified baseline (166635, A0716) FAILED: sphere pair
@@ -167,7 +185,7 @@ Descriptive (D0180): 8-block baseline, cycles 20-820, threshold 3.97
   block sd 0.0101); seed 3 FAILS (5.74 sd).
 - unmodified seed 2 (8 blocks) vs seed 3 (10 blocks): all within 1.15 seed-3
   sd; seed 2's ke_h/temp_h block sd is 1.7x seed 3's.
-- So seed 2's earlier fail (+4.21 vs seed-3 baseline) = baseline scatter
+- [WITHDRAWN 15:39Z run: not shown to be scatter, see above] So seed 2's earlier fail (+4.21 vs seed-3 baseline) = baseline scatter
   (checker's challenge 2: start-up selection reading is for v2 and seed 3's
   early spell only; seed 2 is a separate matter, now looks like scatter).
 - E0172 cannot take a second outcome record (program check refuses); I
@@ -295,7 +313,8 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 2. E0172 is closed (outcome falsified, seed 3 fails everywhere); the seed-2
    8-block result is descriptive only. No new seed-2 baseline unless Chris
    asks (a fresh 1020-cycle unmodified run may also overlap).
-3. Apply Chris's answers: settled-state start for the bulk check; D0144
+3. Apply Chris's answers: settled-state start for the bulk check; third
+   unmodified seed for seed 2's verdict; D0144
    (both-codes-stall widening); B0012 (ledger repairs).
 4. Freeze type 2 (capture rule: only a sphere really on top) remains; then
    3D Gamma 5 f* 0.44.

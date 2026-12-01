@@ -1574,6 +1574,22 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
 
+### Checker's challenges answered, Dec 1 15:39Z (L0019)
+
+Session summary: `sessions/2026-12-01-L0019-2.json`. No instruction; started
+by a fallback timer whose jobs were already collected.
+
+- **Correction to the 11:04Z section below:** ride version 2.2 seed 2 sits
+  about 1.5% high in horizontal kinetic energy against both unmodified
+  seeds, which agree with each other to 0.2%. It passes against seed 2 only
+  because seed 2's block scatter is 1.7 times seed 3's, so its failure is
+  not shown to be scatter; the verdict depends on which run's scatter is
+  believed. Chris is asked whether a third unmodified run should decide it.
+- **The 8-block seed-2 baseline** was rebuilt identically and recorded
+  (A0775, `evidence/E0172-seed2-baseline-provenance.json`).
+- **The stuck continuation (E0171)** is still in cycle 219; the Dec 3
+  check-in (D0181) stands.
+
 ### Second-seed baseline ended on an overlap, Dec 1 11:04Z (L0019)
 
 Session summary: `sessions/2026-12-01-L0019.json`. No instruction; started

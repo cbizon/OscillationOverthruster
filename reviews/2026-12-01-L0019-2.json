@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This short, timer-started run can be trusted. It answered both challenges from my last review fully. The line note, PROGRAM.md and the summary now say that ride version 2.2 seed 2 sits about 1.5% high against both unmodified seeds, and that whether this is a failure depends on whose block scatter is believed. The 8-block seed-2 baseline is now a recorded artifact whose checksum I confirmed. The one gap: the line's 'next' on the dashboard was not updated, so it does not list the new question to Chris about a third unmodified run.",
+ "findings": [
+  {
+   "title": "The line's 'next' on the dashboard does not list the new question to Chris about a third unmodified run",
+   "detail": "The run added only a note to the line record, which is acceptable because the state still holds (see checked). But the line's 'next' still names three things it is waiting on Chris for: the settled-state start, the 'both codes stall' widening (D0144), and the ledger repairs (B0012). It does not include the summary's second question, whether a third unmodified seed should decide ride seed 2's verdict. Someone reading only the map would not see that this verdict now waits on Chris. progress.md does list it.",
+   "action": "At the next run that appends an update for this line, add the third-unmodified-seed question to 'next', alongside the other questions waiting on Chris."
+  }
+ ],
+ "checked": [
+  "The recorded 8-block seed-2 baseline (A0775, runs/E0172/seed2_baseline_8blocks.json) is 2265 bytes. Its SHA-256 matches the manifest, the provenance evidence and the checksum the earlier evidence quoted.",
+  "The correction's numbers come straight from the earlier evidence, which I had already reproduced: ride seed 2 is 1.736 against unmodified 1.708 and 1.712, that is 1.7% and 1.4% high, the two seeds are 0.2% apart, and the block-scatter ratio is 1.74.",
+  "The withdrawn 'looks like scatter' wording is now marked as withdrawn in progress.md and corrected in PROGRAM.md and the line note. No new text repeats it.",
+  "The line's state (from the 11:10Z update) still holds. It already described the seed-2 pass as descriptive and reported the 1.7-times scatter as a separate fact, without calling the failure scatter.",
+  "The time-stamp error is handled correctly. The original evidence file is left as committed, and a new provenance file says its 11:25Z 'at' was typed and the real time is at or before 11:14Z. The new file's own 'at' (15:40:48Z) falls inside the run.",
+  "The stuck continuation (Hatteras 166950) is as described. The mirrored summary shows 219 cycles, four slow episodes, all in cycle 219, covering phase 0.9617 to 0.9633 (short of the first job's 0.9635). There are no audit failures, no energy gains and a worst energy residual of about 1e-13.",
+  "The timer's two jobs (166633 and 166635) had in fact been collected earlier, as artifacts A0671 and A0716 with job records, so the run had nothing to collect.",
+  "No instruction covered this run, so `answers` is correctly empty. It made and changed no claims and did no work beyond the two challenges and a job check. The '24 CPU-hours' cost in the question matches the last run's recorded 23.7.",
+  "program check passes. The latest approval is still Nov 30 04:39Z, as noted in earlier reviews. CPU budget: 769 of 10,000 hours this week (8%).",
+  "The machine is clean. 59 GB is free (floor 40), sequel-data is 2.6 GB (limit 15), active.jsonl is empty and sequel-data/tmp is empty. Outside the project folders, only the Claude harness's own socket and temp folders changed."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A four-minute run (15:39:24 start, records committed 15:45:59) that did everything its trigger allowed. The machine did not limit anything. The only thing waiting is the stuck continuation, whose check-in is Dec 3.",
+  "discrepancies": [
+   "The summary gives 'ended' as 15:42:57Z, but the commit holding the records is from 15:45:59Z, three minutes later.",
+   "The summary reads the continuation's progress 'at 15:35Z', but the mirrored copy it relies on was synced at 15:40:12Z, during the run. The content matches either way.",
+   "Sleep and wake can't be checked (no pmset on this Linux machine). The run disclosed this."
+  ]
+ }
+}
