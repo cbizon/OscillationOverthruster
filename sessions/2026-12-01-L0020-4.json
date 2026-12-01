@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0020",
+ "instruction": "none: started by the service for job",
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "status": "partly",
+   "answer": "Not yet confirmed for the whole grid, but stiffness 1e10 with 20 kicks per contact time passes every check it can be judged on so far. Of its 39 grid runs (three seeds), 30 have finished: all complete 120 cycles with no slowdown, and all nine at the three conditions with a one-state baseline pass the bulk check (worst 2.22 block standard deviations). At Gamma 3.5, f* 0.3, depth 10, seeds 1 and 2 settled in the Calm state (about 76 deviations off) and seed 3 passes (2.41); whether calm-state runs count as fails is still with Chris (decision D0145). Nine deep Gamma 5 runs (depth 10 at f* 0.3, and depth 15) are still running. At stiffness 1e10 with 320 kicks, the nine finished runs of seeds 2 and 3 also complete 120 cycles and the five judged pass (worst 2.83); 17 are running.",
+   "departures": "Judged per run as the check is written (decision D0178), as before. Energy is reported, not a gate (D0128)."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "status": "partly",
+   "answer": "Not settled. 20 kicks at stiffness 1e10 is the backed-off candidate, and it has not failed anywhere it can be judged. Correction to the last run: the kicks are not shown to make no difference at 1e10; single settings at 20, 80 and 320 kicks scatter between 0.0 and 1.2 block deviations in layer thickness at Gamma 3.5, f* 0.5, depth 5, and only the offset pooled over the three (about 0.6, against about 1.5 at stiffness 1e8) is clearly smaller; 10 kicks was left out of that pool after seeing the data because it looks like the soft spring. A cheaper stiffness (1e9 with 20 kicks) is untested.",
+   "departures": "None: done as asked."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "status": "partly",
+   "answer": "lines/L0020/pinned/tuning-tables.md now includes stiffness 1e10 with 20 kicks and the new 320-kick seeds. Cost per grid seed so far at 1e10 with 20 kicks: 1.5 CPU-hours for the 10 of 13 conditions that have finished for every seed (the deep Gamma 5 layers, which dominate the cost, are missing), against 58.2 for all 13 at 1e10 with 320 kicks (seed 1). The final comparison waits for the deep runs.",
+   "departures": "None: done as asked."
+  }
+ ],
+ "headline": "Started by 21 finished grid jobs at stiffness 1e10 with 20 kicks. Every finished run at that setting (30 of 39) completes 120 cycles and passes the bulk check where it applies, apart from two calm-state seeds at depth 10 whose status is Chris's question; the deep Gamma 5 layers are still running. The 26 overdue 320-kick jobs were submitted, and the last run's claim that the kicks make no difference at stiffness 1e10 is withdrawn as stronger than six seeds per setting support.",
+ "experiments": [
+  {
+   "experiment_id": "E0201",
+   "question": "Does grapenuts pass every check at every grid condition with three seeds at stiffness 1e10, both with 320 kicks per contact time and with 20?",
+   "what_was_done": "Judged every finished grid run with the referee's bulk rule against sequel's engine and checked survival, and submitted the remaining 26 runs at 320 kicks for seeds 2 and 3.",
+   "result": "At 20 kicks, thirty of thirty-nine runs have finished; all complete 120 cycles without slowdown, all nine judged at the three one-state conditions pass (worst 2.22 block deviations), and at the depth-10 condition with two states two seeds sat in the calm state, as sequel's own engine does from some starts. At 320 kicks, nine of the twenty-six new runs have finished and all pass (worst 2.83).",
+   "takeaway": "No failure yet at either setting; the deep Gamma 5 layers, which are the costliest and slowest, decide the outcome. The experiment's outcome waits for them."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The bulk check compares one run with the spread of the baseline's blocks. At Gamma 3.5, f* 0.5, depth 5, six fresh seeds of sequel's engine all pass; grapenuts at stiffness 1e10 fails 0 of 6 at 20 kicks and 1 of 6 at 80 and at 320 kicks (one of them by 0.03 over the limit), and its pooled means are within about 0.6 block standard deviations of the engine's. Should a setting fail if any one seed fails, or pass if its fail rate is no higher than the engine's?",
+   "why_it_matters": "Per run, any setting tested with many seeds will eventually fail one; as a rate, stiffness 1e10 already agrees with the engine at this condition. The grid run uses three seeds, so a single fail there would decide item 1 under the per-run reading.",
+   "default_if_unanswered": "Judge per run, as written, and report each setting's fail rate and pooled offset against the engine beside it."
+  },
+  {
+   "question": "Sequel's engine stops in its first cycle at 60,000 spheres, Gamma 3, f* 0.44 (three seeds) and in 6 of 10 fresh starts at Gamma 3.5, f* 0.3, depth 10. Should these be handed to L0019, which works on the engine's failures?",
+   "why_it_matters": "They leave conditions without a baseline, so grapenuts cannot be judged there.",
+   "default_if_unanswered": "Keep them in this line's records and proposed directions only."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Measure the engine's own seed-to-seed spread at 60,000 spheres, Gamma 6 (two or three more engine seeds), before calling grapenuts' 0.5 percent plate-contact excess a fail.",
+   "rationale": "The rule there compares one run with one run's blocks; the 2D tests show that is not enough to separate a real offset from seed scatter."
+  },
+  {
+   "direction": "If stiffness 1e10 with 20 kicks passes the grid, try 1e9 with 20 kicks as a further back-off with six seeds at the shallow condition.",
+   "rationale": "1e9 sat half-way in the offset; it would be cheaper if it passed."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 762.5,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.2,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T11:45:00Z",
+  "actual_start": "2026-12-01T11:45:12Z",
+  "ended": "2026-12-01T12:14:39Z",
+  "interruptions": [
+   {
+    "start": "2026-12-01T12:08:00Z",
+    "end": "2026-12-01T12:09:00Z",
+    "cause": "A judge pass stopped on a fetched baseline file missing from the shared scratch folder (blocker B0014); rerun went through. Sleep and wake cannot be checked here (no pmset on this Linux container)."
+   }
+  ],
+  "cpu_hours": 0.2,
+  "cores_available": 36.1,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0201",
+    "reason": "Job records at the time of writing: 39 ended COMPLETED and judged (30 at 20 kicks: 167052-167058, 167061, 167062, 167064-167070, 167073, 167078, 167079, 167081-167088, 167091, 167092, 167094; 9 at 320 kicks: 167100, 167103, 167107, 167110, 167116, 167120, 167122, 167126, 167129). Running: 9 at 20 kicks (167059 167060 167063 167076 167077 167080 167089 167090 167093) and 17 at 320 kicks (the rest of 167100 to 167132); the deep Gamma 5 layers take up to about a day."
+   },
+   {
+    "experiment_id": "E0199",
+    "reason": "The 60,000-sphere run at stiffness 1e10 with 320 kicks (167026) is running, about 30 of 120 cycles at the start of the run."
+   },
+   {
+    "experiment_id": "E0178",
+    "reason": "The 60,000-sphere Gamma 5 run (166817) is running, 64 of 120 cycles at the start of the run."
+   }
+  ],
+  "limits_hit": "none. cpu_hours is local judging (estimated from the run's short local tools, a few minutes in total); cores_available is 40 cores less the load average of 3.9 at the start (from /proc/loadavg, no uptime here)."
+ }
+}

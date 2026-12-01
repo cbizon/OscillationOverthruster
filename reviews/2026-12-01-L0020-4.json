@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run can be trusted. Every number in its summary matches my own rerun of the line's judge, and it answered all four challenges from my last review. Stiffness 1e10 with 20 kicks has still not failed anywhere it can be judged, but the whole grid is not finished, so item 1 is still only partly answered. Two things are out of date. First, the pinned tuning tables still say 'above 10 kicks the kicks do not matter', which is the statement this run withdrew. Second, one of the deep Gamma 5 runs the summary calls 'still running' had already completed all 120 cycles cleanly before the run ended.",
+ "findings": [
+  {
+   "title": "The pinned tuning tables still say the kicks do not matter above 10, a statement the run withdrew",
+   "detail": "The summary and the line's state now say it correctly. At stiffness 1e10, single settings scatter between 0.0 and 1.2 block deviations in thickness. Only the offset pooled over 20, 80 and 320 kicks (about 0.6, against about 1.5 at stiffness 1e8) is clearly smaller, and 10 kicks was left out of that pool after the data had been seen. The pinned file lines/L0020/pinned/tuning-tables.md is what Chris opens first. Its bold heading still reads 'A stiffer spring removes most of the offset; above 10 kicks the kicks do not matter', and it adds 'Six seeds resolve an offset to about 0.5'. That prose is hard-coded in tools/tune_tables.py, so rebuilding the tables kept the old wording. The same file's 60,000-sphere paragraph also leaves out that grapenuts' horizontal motion still drifts over cycles 60 to 120, although the line's state now says so.",
+  "action": "Change the prose in tools/tune_tables.py to the wording the line's state already uses: the offset is smaller pooled, single settings scatter from 0.0 to 1.2, and 10 kicks was left out after the data were seen. Add the horizontal drift to the 60,000-sphere paragraph. Then redraw the pinned file and commit it."
+ },
+  {
+   "title": "Two grid jobs had finished before the run ended, and the summary does not count them; one is a deep Gamma 5 layer",
+   "detail": "The service recorded both job records at 12:14:15Z, 24 seconds before the run's recorded end (12:14:39Z) and three minutes before it committed the summary. One is the 20-kick job at Gamma 5, f* 0.3, depth 10, seed 3 (hatteras-167089). The summary lists it as running, and calls these deep Gamma 5 layers the runs that 'decide the outcome'. It completed all 120 cycles with no slowdown and used 0.85 CPU hours. That condition has no baseline, so only survival can be judged. The other is the 320-kick job at Gamma 3.5, f* 0.5, depth 10, seed 2 (hatteras-167105), which also completed 120 cycles. I judged both with tools/tune_judge.py (output: sequel-data/checker/E0201-judge-L0020-4.json, SHA-256 edbebdc3...). The 320-kick one passes the bulk check at 1.57 block deviations. With these, 31 of 39 runs at 20 kicks and 10 of 26 runs at 320 kicks have finished, and all of them survive. The miss was a matter of seconds, far smaller than in earlier runs. But the line's state and the pinned tables still say nine deep runs are running.",
+  "action": "Next run, collect both jobs into the pinned tables and the line's state. Run `program jobs` again just before committing the summary, not only before writing it."
+ },
+  {
+   "title": "The run's CPU hours are an estimate, not a measurement",
+   "detail": "run_conditions gives 0.2 CPU hours for local work, 'estimated from the run's short local tools'. CLAUDE.md asks for measured CPU, not an estimate. The amount is tiny and does not matter to any budget.",
+  "action": "Time the local tools (for example with /usr/bin/time, or by summing their logged user time) and report the total."
+ }
+ ],
+ "checked": [
+  "Each 'asked' entry is Chris's item from lines/L0020/instruction.md word for word. No work went to anything outside the three items and my last review's challenges.",
+  "I reran tools/tune_judge.py on every ended grid job (E0201). All 41 runs complete 120 cycles with zero slow episodes, so none survived only because a slowdown later cleared.",
+  "At 20 kicks, the nine runs at the three one-state conditions pass, worst 2.22 block deviations against a limit of 3.62. At Gamma 3.5, f* 0.3, depth 10, seeds 1 and 2 sit in the calm state (76.3 and 76.8) and seed 3 passes (2.41). All of these match the summary.",
+  "At 320 kicks, the five newly judged seed-2 and seed-3 runs pass, worst 2.83. This matches the summary. The pinned row's '8 of 8' and '1 / 2' correctly include the seed-1 grid and the earlier depth-10 seeds 2 and 3.",
+  "Cost per grid seed is correct: 58.4 CPU hours for the 320-kick seed-1 grid (table: 58.2), and about 1.45 hours averaged over three seeds for the 10 conditions finished at 20 kicks (table: 1.5).",
+  "All 26 registered 320-kick jobs for seeds 2 and 3 were submitted, which answers last review's fourth finding.",
+  "Last review's other challenges were answered. All 39 jobs that had ended by the time of writing were judged and listed by job id with their state. The summary and line state now state the kicks result as the evidence does (except the pinned file, above). The line state now says horizontal motion still drifts at 60,000 spheres.",
+  "No claims were proposed or changed. The run registered no new experiments or decisions, so there was nothing to check for registration order.",
+  "The energy audit is reported, not used as a gate, as Chris decided on 29 November (D0128).",
+  "program check passes. The latest approval (04:39Z, 30 November) is from before this run. The weekly budget is 769 of 10,000 CPU hours (8 percent).",
+  "Disk: 59 GB free (floor 40). sequel-data is 2.6 GB (ceiling 15). tmp/ was empty when I started. Nothing was written outside the program folders except tool sockets.",
+  "The interruption at 12:08Z, a fetched baseline that another run deleted from the shared scratch folder, fits the open scratch-folder blocker (B0014)."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "The status is correct and the numbers hold. Stiffness 1e10 with 20 kicks survives every finished run and passes the bulk check wherever there is a baseline. The calm-state seeds wait on Chris (D0145). Eight grid runs were still running when the run ended, not nine: the deep Gamma 5, f* 0.3, depth 10 seed 3 had completed cleanly."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "The summary now states the kicks result honestly, and choosing 20 kicks is reasonable. Backing off stiffness (1e9 with 20 kicks) is untested, and the run proposes it. The pinned file still carries the withdrawn 'kicks do not matter'."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The cost figures (1.5 against 58.2 CPU hours per grid seed) are correct for what has finished. The 20-kick figure leaves out the deepest, costliest layers, as the summary says."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on time at 11:45Z and recorded its end at 12:14Z, well within its hour, with the heavy work on Hatteras. The science was limited only by grid jobs that are still running.",
+  "discrepancies": [
+   "unfinished_runs lists hatteras-167089 as running and omits hatteras-167105. Both had ended and been recorded at 12:14:15Z, before the recorded end and the summary commit at 12:17Z.",
+   "The 'ended' time (12:14:39Z) comes before the run's own commit (12:17:21Z).",
+   "cpu_hours is an estimate, not a measurement.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}
