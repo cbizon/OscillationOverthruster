@@ -12,7 +12,9 @@ which is all it has).  Panels for loops that are still running or have no
 data yet say so.  The f* 0.27 panel also shows the quench test (E0162):
 separate runs that settle a square pattern at Gamma 2.2 and then drop straight
 to one Gamma and settle again, drawn as diamonds at that Gamma (last 100
-cycles after the drop).
+cycles of the run after the drop).  Where a quench run was continued (E0196
+continues the Gamma 1.8 run), the continuation's last 100 cycles replace the
+original's.
 """
 import json
 import sys
@@ -68,8 +70,14 @@ def quench_points():
     d = load("E0162-results.json") or load("E0162-interim.json")
     if not d:
         return []
-    return sorted((st["gamma"], st["A_last100"]) for j in d["jobs"]
-                  for st in j["steps"] if st["step"] > 0)
+    pts = {st["gamma"]: st["A_last100"] for j in d["jobs"]
+           for st in j["steps"] if st["step"] > 0}
+    for cont in ("E0196-results.json",):  # continued quench runs
+        c = load(cont)
+        if c:
+            last = max(c["steps"], key=lambda st: st["step"])
+            pts[last["gamma"]] = last["A_last100"]
+    return sorted(pts.items())
 
 
 QCOL = "#b8860b"
@@ -149,7 +157,7 @@ def svg(out):
             ly = top + 34 + len(series) * 15
             s.append(f'<polygon points="{x0 + 20},{ly - 9} {x0 + 25},{ly - 4} {x0 + 20},{ly + 1} {x0 + 15},{ly - 4}" fill="{QCOL}"/>')
             s.append(f'<text x="{x0 + 36}" y="{ly}">quench: square pattern settled at Gamma 2.2, dropped to this Gamma, '
-                     'settled again (last 100 cycles)</text>')
+                     'held 200 to 700 cycles (last 100 cycles)</text>')
             note = note and note + " (diamonds: quench runs)"
         if note:
             ny = top + PH - 34 if qp else top + PH / 2
