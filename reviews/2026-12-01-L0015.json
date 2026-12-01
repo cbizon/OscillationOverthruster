@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. The line did what my last review asked: it labelled every nudge step run so far itself, and redrew the pinned phase diagram with pattern type, pattern-change ticks and a 'provisional' note. I recomputed the pattern onsets on the way up from the raw survey files, and they are exactly as reported (Gamma 2.55 at f* 0.30 rising to 3.15 at f* 0.84). They also match the plain engine's onsets from L0013's survey to within one Gamma step at every frequency, so the nudge does not visibly move where patterns appear. The only errors are small: the 'mixed' count is off by one, and the 'most often mixed' wording ignores that unpatterned is the commonest label.",
+  "findings": [
+    {
+      "title": "'Mixed' is called the commonest label, but unpatterned steps outnumber it, and its count is off by one",
+      "detail": "The pattern-labels outcome (E0198) says 'the strict shape label is most often mixed (206 of 589 steps)', and the summary says the same. I counted the labels in evidence/E0198-labels.json and again from the nine raw survey files. Of 589 steps, 251 are unpatterned, 207 mixed, 76 stripes, 35 squares and 20 unreadable (steps stopped by the old CPU cap). So 'mixed' is the commonest label only among patterned steps (207 of 318), and the count is 207, not 206. The figure's own tally gives 206 mixed because it draws one labelled but stopped step at f* 0.30, Gamma 4.35, as a cross. The line's state words it as 'the strict shape label', which can be read as among patterned steps, and it also says most steps at f* 0.65 to 0.84 are unpatterned. So nothing Chris reads is badly wrong. 'Of 589 steps' is the wrong base.",
+      "action": "In the next note, say 'among the 318 patterned steps, mixed is the commonest shape (207)'. Also say the 589 includes 20 steps that could not be read."
+    },
+    {
+      "title": "The outcome cites one of the nine job records",
+      "detail": "The E0198 outcome's evidence list has evidence/E0198-labels.json and only evidence/E0198/hatteras-166988.json. All nine job records exist in evidence/E0198/ and show COMPLETED at 0.002 CPU-hours each. The labels file names all nine artifacts and checksums, so nothing is lost. The outcome alone just does not point to them.",
+      "action": "No change to the outcome is needed. Cite the folder or all job records in future outcomes."
+    }
+  ],
+  "checked": [
+    "Last review's open items were answered. The line ran the survey itself (one job per loop, all nine completed), drew the pinned diagram from it, listed the L0013 survey blocker (B0013) in open_blockers, and the figure now says the gap between way down and way up is provisional.",
+    "All nine survey outputs in the mirror match the sizes and SHA-256 recorded in evidence/E0198-labels.json.",
+    "From the raw survey files: 589 steps, and the onset on the way up is Gamma 2.55, 2.55, 2.6, 2.75, 2.8, 2.85, 2.95, 3.0 and 3.15 at f* 0.30, 0.33, 0.38, 0.44, 0.50, 0.57, 0.65, 0.74 and 0.84. That is exactly as reported, and every step on the way up below each onset is unpatterned.",
+    "The falsification is correct: at f* 0.74 and 0.84 there is no patterned step on the way up below Gamma 3.0.",
+    "Neighbouring condition and method artifact: the plain engine's onsets on the way up (L0013's survey, E0167) are 2.55, 2.65, 2.75, 2.85, 2.9, 2.9, 3.0 and 3.15 at f* 0.33 to 0.84. These are within one Gamma step (0.05) of the nudge's at every frequency, with the same rise with frequency. So the trend is not a nudge artifact. The line did not make this comparison. It proposes it as L0013's to make.",
+    "Squares mostly at f* 0.30 to 0.38 (27 of 35), stripes at 0.30 to 0.57, and mostly unpatterned at f* 0.65 to 0.84 (44 to 48 of 68 to 74 steps): all as stated.",
+    "The pinned phase diagram is reproducible. I reran tools/l0015_pattern_diagram.py on the nine survey files, and the result is identical to the committed file except for the source line, which comes from a command-line option. It has a title, date, source, labelled axes, a legend and the provisional note.",
+    "The E0198 registration was committed at 06:38:39Z, before the first submit at 06:38:49Z. Its hand-written 06:41Z time stamp is wrong, and the summary says so.",
+    "Uncapped loops: every mirrored step summary matches the hash in evidence/E0185/progress-20261201.json, except f* 0.65 and 0.74, which have since moved on by two cycles each. Cycles done and CPU-hours per cycle (1.2 to 2.1) are as stated.",
+    "Energy audit recomputed from all 610 mirrored audit.json files of the uncapped loops: 15,258 cycles. All pass with no energy gains, and the largest relative residual is about 4e-11.",
+    "No claims were proposed or changed, and no claim is open on this line.",
+    "Both experiments belong to this line. The pattern labelling duplicates the nudge part of L0013's survey, but it was registered here, for this line's own diagram, as my last review suggested.",
+    "program check passes. The latest approval, approved/20261130T043920821399Z, is from before this run.",
+    "Housekeeping: sequel-data is 2.6 GB against a 15 GB ceiling, free disk is 59 GB against a 40 GB floor, tmp/ and runs/active.jsonl are empty, and nothing new is outside the allowed folders except the harness's own files. My scratch is removed."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The timer started the run at 06:35:37Z, and its last commit was at 07:07:36Z, about half an hour, well within the hour. Nine submits took about 2.5 minutes each, and the nine survey jobs took seconds each. No science was limited. The load average is about 3.7 on 40 cores, consistent with the 36 cores recorded. The host is Linux, so sleep can't be checked with pmset, and the summary says so. The line now waits on the ten uncapped loops. At most frequencies a step above Gamma 4.6 takes about one to two days. At f* 0.44 and 0.50 one step takes about a month. The cluster's 7-day limit comes around Dec 7.",
+    "discrepancies": [
+      "ended is given as 07:05:37Z, but one more commit to the summary itself (a schema fix) came at 07:07:36Z.",
+      "cpu_hours (0.018) counts only the nine labelling jobs. The ten uncapped loops also ran on the cluster throughout the run, about ten CPU-hours in the half hour. That cost is counted when they are collected."
+    ]
+  }
+}
