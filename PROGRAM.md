@@ -733,6 +733,23 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), Gamma 1.95 quench continuation collected: patterned but not locked (ran Dec 1 16:56Z)
+
+Started by the service (job 167125 ended). Summary: `sessions/2026-12-01-L0017-3.json`.
+
+- The square pattern dropped from Gamma 2.2 to 1.95 at f* 0.27 (no friction,
+  one seed), continued to 800 cycles after the drop (E0203), did not lock
+  into a lattice as at 1.8 to 1.9: amplitude 1.16 D over the last 100 cycles,
+  varying by 0.16 D between 25-cycle blocks (registered limit 0.05), shape
+  between squares and short stripes, cells with defects still moving. It is
+  far from flat. Registered hypothesis ("locks") falsified. Evidence
+  `evidence/E0203-results.json`, snapshots `evidence/E0203-snapshots.png`.
+- The pinned amplitude plot now uses the continuation's 1.95 value, and its
+  quench legend says how long each run went after the drop instead of "held"
+  (checker's finding).
+- Still waiting: the two new 1.85 seeds (E0202, ends restart the line) and
+  the f* 0.27 loop's way up (E0147, about Dec 4).
+
 ### L0017 (slow loops), Gamma 1.8 quench continuation collected: the pattern held (ran Dec 1 11:47Z)
 
 Started by the service (job 166967 ended). Summary: `sessions/2026-12-01-L0017-2.json`.
