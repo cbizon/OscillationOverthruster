@@ -57,7 +57,20 @@ row: continue_loop.sh keeps it (it only removes steps with a non-completed
 ramp.jsonl row), and ramp.py (commit cc58ee7 on) resumes it from its last
 whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
-## Patterns on the diagram
+## Patterns on the diagram (DONE for steps up to 4.55/4.6, Dec 1)
+
+- Dec 1 06:35Z run: L0013's E0167 nudge part still had no job (B0013), so
+  this line ran the survey itself: **E0198**, nine jobs 166988 to 166997,
+  one per loop, input `<artifact>:out/loop` (A0061 sub-folders together for
+  0.27/0.30); each submit ~2.5 min, each job 7 s. Script:
+  `sequel-data/logs/E0198-submit.sh`. Outputs: artifacts A0679 (0.33),
+  A0680 (0.38), A0681 (0.44), A0682 (0.50), A0683 (0.57), A0684 (0.65),
+  A0685 (0.74), A0686 (0.84), A0687 (0.27, 0.30); small JSON in
+  `sequel-data/mirror/E0198/hatteras-*/out/`. Tally in
+  `evidence/E0198-labels.json`. 589 steps. Pinned diagram redrawn from them.
+- NOTE: the service itself records ended jobs on main (six E0198 jobs were
+  recorded there, three here); merge main into the line branch to see all.
+- Old notes below kept for the method.
 
 - Labels for the existing nudge steps (everything up to Gamma 4.55/4.6, and
   f* 0.27/0.30 from A0061) come from L0013's survey E0167, nudge part
@@ -75,10 +88,18 @@ whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
 ## What's next
 
-1. `program jobs`: follow E0185 (ramp.jsonl in the mirror). Check that each
-   job's first rerun step reproduces the old step's first cycles (same
-   checkpoint, deterministic engine) and that checkpoints are written each cycle.
-2. Draw the pattern diagram once L0013's nudge labels exist.
+1. `program jobs`: follow E0185 (mirror: out/loop/step-*/summary.json and
+   audit.json; ramp.jsonl itself is not mirrored). Dec 1 06:40Z state in
+   `evidence/E0185/progress-20261201.json`: no energy gains, no audit
+   failures; 0.30 done 4.35-4.45, at 4.5; 0.27 at step 18 (2.1, first way
+   down); others in step 83/84 (4.55/4.6), 1.2-2.1 CPU-h per cycle;
+   0.44/0.50 still in cycle 2 (expensive, >= ~59 CPU-h).
+2. Label new E0185 steps (above 4.6 and f* 0.27/0.30's new steps) once
+   several exist: running jobs have no artifact yet, so wait for an end
+   (7-day limit ~Dec 7 17:50Z) or a continuation, then run
+   tools/l0013_phase_survey.py on it (inputs `<artifact>:out/loop`), and
+   redraw with all survey files, newest last (last one wins per f*).
+   At ~25-50 h a step above 4.6, few new steps before the 7-day limit.
 3. Judge E0185 when the loops finish: (i) no non-physical/frozen steps,
    (ii) expensive-cycle cost at 5.0 below 4.6 (ball model), (iii) no
    energy gains. Per-cycle costs from audit.json (D0090), per pair of cycles.
@@ -101,6 +122,8 @@ whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
 ## Key evidence files
 
+- `evidence/E0198-labels.json`, `evidence/E0185/progress-20261201.json`
+
 - `evidence/E0089-cycle-table.json`, `evidence/E0089-step-table.json`,
   `evidence/E0089-pair-ratios.json`
 - `evidence/E0065-results.json`, `evidence/E0085-nudge-wall-fields.json`,
@@ -111,5 +134,7 @@ whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 - `tools/ramp.py`, `tools/continue_loop.sh`, `tools/field_recorder.py`,
   `tools/lc_counters.py`, `tools/inelastic_ball.py`
 - `tools/e0089_step_table.py`, `tools/e0089_cycle_table.py`, `tools/e0089_pair_ratios.py`
-- `tools/l0015_phase_diagram.py` (amplitude diagram, current pinned file)
-- `tools/l0015_pattern_diagram.py` (pattern-type diagram, to replace it)
+- `tools/l0015_phase_diagram.py` (old amplitude diagram, superseded)
+- `tools/l0015_pattern_diagram.py` (pattern-type diagram, the pinned file since Dec 1)
+- `tools/l0013_phase_survey.py` (L0013's survey; used by E0198)
+- Hand-written ledger timestamps drift from the clock: take every `at` from `date -u` when writing the record (E0198's registration says 06:41Z, committed 06:38:39Z).
