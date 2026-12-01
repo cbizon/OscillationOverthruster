@@ -1,5 +1,40 @@
 # L0009 Option four — progress
 
+## Current state (after the Dec 1 20:53Z service run, summary sessions/2026-12-01-L0009-2.json)
+
+THE STACK METHOD IS STOPPED (Chris, Dec 1 15:47, lines/L0009/instruction.md, last entry). Do not fix or
+extend it. Its code stays on method/rest (tip 6c2750c, worktree sequel-data/worktrees/rest) as it is.
+Chris will pause this line. Everything below this section is history of the stopped method.
+
+Done in this run (all three items of the Dec 1 15:47 entry):
+1. Close-out: line state rewritten (ledger/lines.jsonl); every open checker challenge withdrawn in the
+   summary, none worked on. Chris: the opening-rule question no longer matters.
+2. New line L0023 "Option four, rolling contacts" opened as PROPOSED (child of L0009). Files:
+   lines/L0023/instruction.md (Chris's section, word for word), lines/L0023/pinned/current-algorithm.md
+   (rules in order, general rolling equation, parameters, five cases the rules do not settle with
+   proposed choices), lines/L0023/progress.md. Terms T0084 to T0087.
+3. Branch method/roll from main, commit 00df6d6, worktree sequel-data/worktrees/roll. E0205, artifact
+   A0783, evidence/E0205-results.json (lists what was copied and what was left). D0184 (what counts as
+   stuck-ball code; a touch on a stuck ball frees it), D0185 (zero-gap plate booking on at any rest speed).
+   - 35 stuck-ball tests pass, 74 frozen tests pass (rest speed zero), main's other tests 103 pass 1 skip.
+   - Rest speed zero is NOT bit-identical to main (1.1e-16 at t = 0.1): zero-gap booking in the plate
+     search. With main's plate search the overlap check stops at t = 0.41 (3.3e-15 inside the plate).
+   - How to run tests there (the worktree's own `uv run` fails: its pyproject points at
+     ../research-programs): cd <worktree> && NUMBA_CACHE_DIR=<sequel-data>/tmp/<dir> PYTHONPATH=.:tests
+     <this line's worktree>/.venv/bin/python -m pytest -q -p no:cacheprovider --basetemp=<sequel-data>/tmp/pytest/x
+     tests/test_rest_engine.py tests/test_rest.py tests/test_rest_kernel.py ; frozen: PYTHONPATH=. ... referee/tests
+
+## What's next
+
+- Nothing in this line. If started again without an instruction: check lines/L0009/instruction.md for a
+  newer entry; otherwise write a short summary and stop. Do not work on the stack method.
+- Questions waiting for Chris (in the summary): bit-identity with main at rest speed zero; three of the
+  unsettled cases of the rolling-contact rules. They concern L0023's build.
+
+## Jobs in flight
+
+- None. No timers set by this run.
+
 ## Current state (after the Dec 1 06:33Z service run, summary sessions/2026-12-01-L0009.json)
 
 Started by the leftover E0165 fallback timer (jobs 166498/166501/166503 were collected on Nov 30): nothing

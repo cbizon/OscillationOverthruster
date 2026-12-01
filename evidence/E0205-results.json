@@ -1,0 +1,305 @@
+{
+ "experiment_id": "E0205",
+ "line_id": "L0009",
+ "at": "2026-12-01T21:05:09Z",
+ "what": "Chris's Dec 1 15:47 instruction, item 3: branch method/roll made from main with only the stuck-ball code of the stack branch.",
+ "branch": {
+  "name": "method/roll",
+  "commit": "00df6d6",
+  "made_from": "main a93afc3",
+  "worktree": "sequel-data/worktrees/roll",
+  "source": "method/rest tip 6c2750c (edmd.py, rest_kernel.py, rest.py, tests) and its plate-only stage 4221e36 (sim.py)"
+ },
+ "copied": [
+  "granular/rest.py: the rest speed parameter; the closed-form ride of a ball on the plate (sliding against plate friction until it rolls), its release time and plate work; the reference first-contact search between a free ball and a stuck ball",
+  "granular/rest_kernel.py: compiled ride set-up and state, the wall and cell crossing search of a stuck ball, the first-contact searches stuck ball against free ball and stuck ball against stuck ball, with zero-gap booking (statuses: booked before contact, at contact closing by velocity, at contact closing by acceleration, overlap beyond round-off)",
+  "granular/edmd.py: the stuck mode and its row store; capture at a plate collision slower than the rest speed while the plate pushes; the release event; the stuck ball's own event prediction; searches against stuck balls in the free ball's prediction; the plate search that returns a time at zero gap or just before it; the round-off overlap checks in the pair search, the plate search, the plate collision and the stuck-ball searches, with the overlap report and the booking counters; energy books for the ride",
+  "granular/sim.py: rest speed argument, stuck-ball stores in sorting, snapshots, checkpoints and cycle ends; the OverlapStop error and its report; the overlap scan over all balls, the plate and the walls; booking counters",
+  "tests: test_rest.py (ride and search tests), test_rest_kernel.py, test_rest_engine.py (capture, ride, release, books)"
+ ],
+ "left_on_the_stack_branch": [
+  "granular/stack.py (contact forces, the stack integrator, slide and roll modes) and tests/test_stack.py",
+  "in granular/edmd.py: the stack mode and stack event, the stack stores, the any-mode contact search, the stack predictor, the hand-over of touches to Python (slow touch on a stuck ball, touch on a stack ball, end of a stack's span), the helper that measured a pair's approach speed for that hand-over, four stack counters",
+  "in granular/rest_kernel.py: the stack segment evaluators",
+  "in granular/sim.py: every stack handler and helper (about 1,900 lines)",
+  "in granular/rest.py: the balance test with friction, the wake speed and the friction-direction count",
+  "scripts/rest_plate (drivers and diagnostics of the stack method)"
+ ],
+ "new_on_the_branch": [
+  "three tests: a touch on a stuck ball frees it and the ordinary collision happens; touches are booked before contact and the overlap scan is clean; an overlap of 1e-12 between two approaching free balls stops the run with a report naming the pair, and one of 1e-16 does not"
+ ],
+ "behaviour_note": "With only this code, any touch on a stuck ball frees it and the ordinary collision follows, whatever the approach speed. The pair overlap check between two free balls runs only while they approach, as the pair search does on main.",
+ "tests": {
+  "stuck_ball_tests_passed": 35,
+  "stuck_ball_tests_failed": 0,
+  "frozen_tests_passed": 74,
+  "frozen_tests_failed": 0,
+  "main_own_tests_on_branch": {
+   "passed": 103,
+   "skipped": 1,
+   "failed": 0
+  },
+  "commands": "in the worktree, with the program's Python: PYTHONPATH=.:tests python -m pytest -q -p no:cacheprovider tests/test_rest_engine.py tests/test_rest.py tests/test_rest_kernel.py; PYTHONPATH=. python -m pytest -q -p no:cacheprovider referee/tests; the rest of tests/ likewise",
+  "logs": [
+   "method_tests.log",
+   "frozen_tests.log",
+   "main_tests.log"
+  ]
+ },
+ "layer": {
+  "condition": {
+   "dim": 2,
+   "N": 100,
+   "L": 20,
+   "Gamma": 2.0,
+   "f_star": 0.3,
+   "depth": 5,
+   "seed": 1,
+   "t_end": 5.8,
+   "snapshot_every": 0.1
+  },
+  "script": "lines/L0009/scripts/roll_branch_layer.py",
+  "main_rest_speed_0": {
+   "v_rest": 0.0,
+   "t_end": 5.8,
+   "cpu_s": 8.340878446000001,
+   "events": 8217,
+   "pair_collisions": 5378,
+   "plate_collisions": 1116
+  },
+  "roll_rest_speed_0": {
+   "v_rest": 0.0,
+   "t_end": 5.8,
+   "cpu_s": 0.04646599499999993,
+   "events": 7871,
+   "pair_collisions": 5127,
+   "plate_collisions": 1061,
+   "captures": 0,
+   "releases": 0,
+   "hits_on_stuck_balls": 0,
+   "searches_against_stuck_balls": 0,
+   "stuck_at_end": 0,
+   "booking_paths": {
+    "before_contact": 0,
+    "at_contact_velocity": 0,
+    "at_contact_acceleration": 0,
+    "at_contact_opening_stepped": 0
+   },
+   "overlap_scan_at_end": {
+    "pair": {
+     "depth": -9.195949501883405e-07,
+     "threshold": 1.4237126750885925e-14
+    },
+    "plate": {
+     "depth": -1.0101330172318512e-05,
+     "threshold": 1.4226278859606706e-14
+    },
+    "wall": {
+     "depth": -1.3375060940679084e-05,
+     "threshold": 1.7763568394002505e-14
+    }
+   }
+  },
+  "roll_rest_speed_0.01": {
+   "v_rest": 0.01,
+   "t_end": 5.8,
+   "cpu_s": 0.03903278100000018,
+   "events": 8552,
+   "pair_collisions": 5619,
+   "plate_collisions": 1177,
+   "captures": 26,
+   "releases": 0,
+   "hits_on_stuck_balls": 26,
+   "searches_against_stuck_balls": 363,
+   "stuck_at_end": 0,
+   "booking_paths": {
+    "before_contact": 139,
+    "at_contact_velocity": 0,
+    "at_contact_acceleration": 0,
+    "at_contact_opening_stepped": 0
+   },
+   "overlap_scan_at_end": {
+    "pair": {
+     "depth": -5.198486334734298e-07,
+     "threshold": 1.5658446366481964e-14
+    },
+    "plate": {
+     "depth": -3.3475897627255335e-06,
+     "threshold": 1.443466205997481e-14
+    },
+    "wall": {
+     "depth": -2.0046880561119806e-05,
+     "threshold": 1.7763568394002505e-14
+    }
+   }
+  },
+  "roll_rest_speed_0_with_main_plate_search_and_overlap_check_off": {
+   "v_rest": 0.0,
+   "t_end": 5.8,
+   "cpu_s": 0.05206840600000007,
+   "events": 8217,
+   "pair_collisions": 5378,
+   "plate_collisions": 1116,
+   "captures": 0,
+   "releases": 0,
+   "hits_on_stuck_balls": 0,
+   "searches_against_stuck_balls": 0,
+   "stuck_at_end": 0,
+   "booking_paths": {
+    "before_contact": 0,
+    "at_contact_velocity": 0,
+    "at_contact_acceleration": 0,
+    "at_contact_opening_stepped": 0
+   },
+   "overlap_scan_at_end": {
+    "pair": {
+     "depth": -5.4485361130618415e-06,
+     "threshold": 1.3240908513064549e-05
+    },
+    "plate": {
+     "depth": -1.158813673907133e-06,
+     "threshold": 1.4357779589467127e-05
+    },
+    "wall": {
+     "depth": -2.8117177449549224e-05,
+     "threshold": 1.7763568394002505e-05
+    }
+   }
+  },
+  "roll_vs_main_at_rest_speed_0": {
+   "identical": false,
+   "first_difference_at_t": 0.1,
+   "max_difference_there": 1.1102230246251565e-16,
+   "rounded": "1.1e-16",
+   "max_difference_at_t": {
+    "0.6": 9.3e-15,
+    "1.2": 8.3e-14,
+    "2.4": 3.6e-12,
+    "4.8": 1.5e-10,
+    "5.4": 5.8e-08
+   },
+   "events": {
+    "main": 8217,
+    "roll": 7871
+   }
+  },
+  "roll_rest_speed_0.01_vs_main": {
+   "first_difference_at_t": 0.1,
+   "max_difference_at_t_5.4": 2.99,
+   "note": "same round-off difference as at rest speed zero until the first capture (between t = 5.0 and 5.5), then a different trajectory"
+  },
+  "cause_check": {
+   "what": "a scratch copy of the branch's engine with main's plate search put back (the only function changed)",
+   "with_overlap_check_on": "OverlapStop at t = 0.41220887826159114: ball 68 is 3.3306690738754696e-15 inside the plate (found by the plate search)",
+   "rounded": {
+    "t": 0.41,
+    "depth": "3.3e-15"
+   },
+   "with_overlap_threshold_raised_out_of_the_way": "all 58 snapshots identical to main (max difference 0.0), 8217 events",
+   "conclusion": "at rest speed zero the branch differs from main only through zero-gap booking at the plate; main's plate search books touches slightly inside the plate, which the round-off overlap check refuses"
+  },
+  "acted_at_rest_speed_0.01": {
+   "captures": 26,
+   "hits_on_stuck_balls": 26,
+   "releases": 0,
+   "searches_against_stuck_balls": 363,
+   "booked_before_contact": 139,
+   "booked_at_contact_by_velocity": 0,
+   "booked_at_contact_by_acceleration": 0,
+   "first_capture_between_t": [
+    5.0,
+    5.5
+   ]
+  }
+ },
+ "stack_code_left_on_branch": "none: grep for 'stack' in granular/ and the three test files finds only two comments naming the branch the code came from",
+ "method_constants_cited": {
+  "rest_speed": 0.01,
+  "friction": 0.5,
+  "K": 0.4,
+  "rolling_factor": "5/7",
+  "test_layers": {
+   "f_star": [
+    0.3,
+    0.4
+   ],
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "overlap_threshold": "4 x 2.2e-16 x magnitude, about 1e-14",
+  "states": 3
+ },
+ "stack_method_reach": {
+  "source": "evidence/E0195-results.json",
+  "seed1": 5.936,
+  "seed2": 6.616,
+  "fstar04": 5.332,
+  "before_seed1": 5.911
+ },
+ "cost": {
+  "cpu_seconds_upper_bound": 200,
+  "cpu_hours": 0.06,
+  "how": "sum of pytest wall times (9.6 + 34.8 + 46.0 + 56.2 s, single core) and the layer runs with their compile times"
+ },
+ "artifact": "A0783",
+ "data_folder": "~/Projects/experiments/sequel-data/runs/E0205",
+ "files": {
+  "frozen_tests.log": {
+   "bytes": 187,
+   "sha256": "1a2b0750dba6f2974d652bd2b9ec69345ba78025f03b09cc800bf1e3b65f3043"
+  },
+  "main_tests.log": {
+   "bytes": 214,
+   "sha256": "39ac48dff6db86ff83f682ca9efbddda09fd626999b6ab7316a1f43f0908be87"
+  },
+  "main_v0.json": {
+   "bytes": 132,
+   "sha256": "6b4b1c7139f4ebdf4d51563e60ea4aa71a0300a5b5cbb27c15fe7c5ab5ccd0e2"
+  },
+  "main_v0.npz": {
+   "bytes": 418562,
+   "sha256": "6f1c9c5516d5ae97388ca91ddcccad0a5002b9ae5cf34e8a295505b7092832dc"
+  },
+  "method_tests.log": {
+   "bytes": 106,
+   "sha256": "ccf114c9dc5cbb62e8eedbbdcbbd6cb3295b4edadbfd353c8283e5b2daa5716f"
+  },
+  "roll_v0.json": {
+   "bytes": 698,
+   "sha256": "21a5834af508a1c8f9c0e8093c67a169db5e18f885daa5391b2dca830d626abb"
+  },
+  "roll_v0.npz": {
+   "bytes": 418562,
+   "sha256": "1d0eb1c0e06b2b3cf43fd13b9e77949b750ee3fb849ee5278a07969c5d32f3b6"
+  },
+  "roll_v001.json": {
+   "bytes": 704,
+   "sha256": "505d1709a4c8b4ba4b22276e47a2b45ef59ab3994c578d732834b7a9827a7cd7"
+  },
+  "roll_v001.npz": {
+   "bytes": 418562,
+   "sha256": "e52ab375e753fe5cbb8c4bac7a10fb52e94fefe58896091fc9da8f82f0190417"
+  },
+  "roll_v0_mainplateroot.json": {
+   "bytes": 698,
+   "sha256": "468281cb53b7993145b3eea79ce3d70ed1fa9e0442fef326bc886f55ebe13c4c"
+  },
+  "roll_v0_mainplateroot.npz": {
+   "bytes": 418562,
+   "sha256": "6f1c9c5516d5ae97388ca91ddcccad0a5002b9ae5cf34e8a295505b7092832dc"
+  }
+ },
+ "run_conditions_numbers": {
+  "load_at_start": 6.8,
+  "cores": 40,
+  "cores_available": 33,
+  "disk_free_gb": 56,
+  "data_folder_gb": 2.7,
+  "cpu_hours_week_spent": 773.6,
+  "withdrawn_challenges": 9,
+  "cases_not_settled": 5,
+  "asked_of_chris": 3
+ }
+}

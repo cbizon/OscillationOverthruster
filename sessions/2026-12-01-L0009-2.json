@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0009",
+ "instruction": "none: started by the service for start",
+ "answers": [
+  {
+   "asked": "**Close out the stack work.** Update this line's state to say, in a few plain statements, how far the stack method got and that I stopped it and why. For each of the checker's open challenges, say in one line that it is withdrawn because the method is stopped; do not work on them. My answer to the opening-rule question is that it no longer matters. I will pause this line after this run.",
+   "status": "answered",
+   "answer": "Done. The line's state now says: Chris stopped the stack method on Dec 1 because integrating a network of contacts is a soft-sphere code under another name and most of its rules deal with slip left over at a slow touch; it got as far as no 2D test layer completing its first drive cycle, with all three layers stopping on the round-off overlap check from their saved states; the code stays on its branch as it is. The checker's open challenges, one line each, none worked on:\n- Measure the rounding error per piece in held contacts in all three layers and choose how the overlap check should treat it: withdrawn, the method is stopped.\n- Trace seed 2's untraced stop: withdrawn, the method is stopped.\n- Count, at stack starts, the pushing contacts whose gap is growing: withdrawn, the method is stopped.\n- Report the counts of contacts offered at stack starts and show one sphere-sphere offer's effect: withdrawn, the method is stopped.\n- Replace the failing test that pins the old trajectory and report the full test counts: withdrawn, the method is stopped; the test stays failing on the stopped branch.\n- Replay f* 0.4 with the hand-off fix switched off to settle whether a plate hit was ever left undone in past runs: withdrawn, the method is stopped.\n- The default for the opening-rule question was narrower than Chris's rule: withdrawn, the method is stopped; Chris's answer is that the question no longer matters.\n- The statement that a check this tight will stop any long-held contact rested on one contact in one layer: withdrawn, the method is stopped; the statement is removed from the line's state.\n- Challenges were put off without a reason in the last run: withdrawn with the rest; nothing is put off now.",
+   "departures": "The prompt that started this run said there was no new instruction; Chris's entry of Dec 1 15:47 in lines/L0009/instruction.md was newer than the line's last summary, so this run followed it. The line's two pinned files (the stack algorithm and the join-loop sequences) are left as they are, describing the stopped method."
+  },
+  {
+   "asked": "**Open a new line, a child of this one, for the method below.** Name it \"Option four, rolling contacts\". Write its purpose from the section below. Copy the section \"The rolling-contact method\" below, word for word, into the new line's instruction file as its first entry, saying it is my text from this entry. Write the method as that line's pinned algorithm. The line starts as proposed; I will make it active.",
+   "status": "answered",
+   "answer": "Done. Line L0023, \"Option four, rolling contacts\", is open as proposed, a child of L0009, with a purpose written from Chris's section. lines/L0023/instruction.md holds the section \"The rolling-contact method\" word for word as its first entry, marked as Chris's text from the Dec 1 15:47 entry. The method is pinned as lines/L0023/pinned/current-algorithm.md, including the general rolling equation with the lower ball's own acceleration and spin. No experiment is registered in the new line.",
+   "departures": "Writing the equation down turned up five cases the rules do not settle. Nothing is built, so no choice was made in code; the pinned file lists each with a proposed choice, and the three that change what is built first are asked below."
+  },
+  {
+   "asked": "**Prepare its branch.** Make `method/roll` from `main`. Bring over from the stack branch only the part for a ball stuck to the plate: capture, the closed-form ride with plate friction, release, the collision search against a stuck ball, zero-gap booking and the round-off overlap check. Bring no stack code. List what you copied and what you left. Its own tests must pass, and the frozen tests must pass with the rest speed at zero.",
+   "status": "partly",
+   "answer": "The branch is made and both sets of tests pass: 35 stuck-ball tests, and the 74 frozen tests with the rest speed at zero. Not as expected: with the rest speed at zero the branch is not bit-identical to main (see below). Copied from the stack branch: the rest speed; capture at a plate collision slower than the rest speed while the plate pushes; the closed-form ride with plate friction, its release and its energy books; the stuck ball's own event prediction; the searches for a free ball or another stuck ball touching a stuck ball; zero-gap booking in those searches and in the plate search; the round-off overlap check in the pair search, the plate search, the plate collision and the stuck-ball searches, with its report, the scan over all balls, plate and walls, and the booking counters; and the tests of these. Left on the stack branch: the stack force solver and integrator and their tests; the stack mode, stack event and stack stores; the search between balls in any state; the stack predictor; the hand-over of touches to the stack handlers; every stack handler; the balance test with friction; the wake speed; the stack method's driver and diagnostic scripts. A search of the branch for stack code finds none. The code acts: in a 2D layer of 100 balls at rest speed 0.01 there were 26 captures, 26 hits on stuck balls, 363 searches against stuck balls and 139 touches booked before contact.",
+   "departures": "With the rest speed at zero a 2D layer differs from main from the first snapshot, by 1.1e-16 at t = 0.1, growing from there as in any chaotic layer. The cause was tested: zero-gap booking at the plate acts at every plate collision whatever the rest speed. With main's plate search put back the layer is identical to main, but then the round-off overlap check stops it at t = 0.41 on a ball 3.3e-15 inside the plate. I kept zero-gap booking on always (recorded decision) and ask below. On this branch any touch on a stuck ball, slow or fast, frees it and the ordinary collision happens, because the rolling rules are not built. Three tests are new and one stack test was replaced. The balance test and the wake speed were left behind as not part of the stuck-ball code (recorded decision)."
+  }
+ ],
+ "headline": "Chris stopped the stack method and asked this run to close it out, open a proposed line for the rolling-contact method, and prepare that line's branch. All three are done: the stack line's state and the withdrawn challenges are recorded, line L0023 is open as proposed with Chris's text and a pinned algorithm, and the new branch holds only the stuck-ball code with its 35 tests and the 74 frozen tests passing. One thing is not as expected: with the rest speed at zero the new branch matches main only up to round-off, because zero-gap booking at the plate changes every plate collision slightly.",
+ "experiments": [
+  {
+   "experiment_id": "E0205",
+   "question": "Can the part of the stack branch that handles a ball stuck to the plate stand alone on a new branch made from main, with its tests and the frozen tests passing?",
+   "what_was_done": "Made the branch from main. Took the event loop and search code from the tip of the stack branch and cut out every stack part; took the driver from the stack branch's early plate-only stage and added the overlap check and its report. Ran the stuck-ball tests, the frozen tests and main's other tests on the branch. Ran one small 2D layer (one hundred balls) on main and on the branch with the rest speed at zero and at 0.01, comparing snapshots every tenth of a time unit, and a copy of the branch with main's plate search put back to find the cause of a difference.",
+   "result": "All tests pass: thirty-five stuck-ball tests, seventy-four frozen tests, and main's own tests. At rest speed 0.01 the code acted: twenty-six captures, each ended by a hit that freed the stuck ball, and several hundred searches against stuck balls, every touch booked before contact. At rest speed zero the layer was not identical to main: it differed in the last digit from the first snapshot. With main's plate search put back it was identical to main, but the overlap check then stopped it early in the run on a ball a few parts in a thousand trillion inside the plate.",
+   "takeaway": "The branch is a sound starting point for the rolling-contact method: it has the stuck-ball state, exact booking of touches and the overlap check, and nothing of the stack method. With the method switched off it is main's engine up to round-off, not bit for bit, and that is a property of booking plate touches at zero gap, which main itself does not do. The registered expectation of bit-identity was wrong and is recorded as failed.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "With the rest speed at zero, should the new branch be main's engine bit for bit? Today it books plate touches at zero gap whatever the rest speed, so it differs from main in the last digit at every plate collision; the frozen tests pass either way.",
+   "why_it_matters": "Bit-identity makes 'the method is off' easy to verify, but getting it means keeping main's plate search, which books touches slightly inside the plate, and switching the overlap check off whenever the rest speed is zero: two code paths, and comparisons against the unmodified engine would then compare two different ways of booking plate touches.",
+   "default_if_unanswered": "Keep zero-gap booking at the plate always, and compare the rolling-contact method against main itself where the instruction says 'the unmodified engine'."
+  },
+  {
+   "question": "After a slow touch, how fast does the ball roll? Your rules say the approach and the slip are removed. Proposed: the impulse acts only on the arriving ball, at the contact point, so the ball keeps its angular momentum about the contact point, and that fixes its rolling speed.",
+   "why_it_matters": "It sets the starting speed of every rolling contact, so it is in the first small case (one ball rolling on a stuck ball) and in the energy booked at every slow touch.",
+   "default_if_unanswered": "Use the proposal when L0023 is built, and say so in its pinned file."
+  },
+  {
+   "question": "A rolling ball slowly touches a second ball, but the two contacts do not prop it up (straight down is not between them). What then? Proposed: it rolls on the contact it is pressed against, and the other contact is dropped.",
+   "why_it_matters": "Rule 7 only covers two contacts that prop the ball. Without a choice here the ball would hold two contacts with no rule for its motion, which is where the stack method began.",
+   "default_if_unanswered": "Use the proposal when L0023 is built, and count how often it happens."
+  },
+  {
+   "question": "Two stuck balls touch slowly side by side on the plate. Each then holds the plate and the other ball, and straight down is exactly the plate's direction, on the edge of 'between'. Do both become frozen? Proposed: yes, the edge counts.",
+   "why_it_matters": "Side-by-side balls on the plate were the commonest slow touch in the stack runs. If the edge does not count, each stuck ball would have to roll on its neighbour while also riding the plate, which no rule describes.",
+   "default_if_unanswered": "Both become frozen, counted separately so the effect can be seen."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Make line L0023 active and start with the first small case only: one ball rolling on a ball stuck to the plate, its angle against time and its lift-off compared with a separate integration of the equation, and the energy books.",
+   "rationale": "It is the first item Chris asked of the new line, it needs only the rolling state, and it tests the stored path and the search against it before any three-ball rule is written."
+  },
+  {
+   "direction": "Before the layers, measure in the three-ball cases how often rolling would have needed more friction than half the push, and how large the missing load on a support is compared with the support's own weight.",
+   "rationale": "These are the two places where the method knowingly departs from the physics; knowing their size in small cases tells Chris what to look for in the layers."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 773.6,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.06,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 2.7,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T20:53:00Z",
+  "actual_start": "2026-12-01T20:53:13Z",
+  "ended": "2026-12-01T21:09:53Z",
+  "interruptions": [],
+  "cpu_hours": 0.06,
+  "cores_available": 33,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. This Linux worker has no pmset, uptime or memory_pressure, so sleep could not be checked; load from /proc/loadavg was about 6.8 of 40 cores at the start. CPU is an upper bound from test and run wall times. The service's own start time is not visible to the run; scheduled_start is the minute the run began."
+ }
+}

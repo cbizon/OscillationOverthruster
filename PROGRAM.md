@@ -298,6 +298,30 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### Dec 1 findings, second run (L0009, started by the service for Start)
+
+Chris's entry of Dec 1 15:47 in `lines/L0009/instruction.md`: the stack
+method is stopped. Summary: `sessions/2026-12-01-L0009-2.json`.
+
+- **Stack method closed out.** It never completed a first drive cycle in
+  a 2D test layer; from the saved states all three layers stop on the
+  round-off overlap check (E0195). Chris stopped it because integrating a
+  network of contacts is a soft-sphere code under another name. The code
+  stays on `method/rest`, unchanged. The checker's open challenges on it
+  are withdrawn.
+- **New line L0023, "Option four, rolling contacts", proposed.** Chris's
+  method text is in `lines/L0023/instruction.md`; the method, with the
+  general rolling equation and five cases the rules do not settle, is
+  pinned in `lines/L0023/pinned/current-algorithm.md`.
+- **Branch `method/roll` from `main`** (E0205): only the stuck-ball code
+  (capture, closed-form ride, release, searches against a stuck ball,
+  zero-gap booking, round-off overlap check). 35 stuck-ball tests and the
+  74 frozen tests pass. With the rest speed at zero it equals main up to
+  round-off, not bit for bit: zero-gap booking at the plate shifts every
+  plate collision (first difference 1.1e-16 at t = 0.1); main's own plate
+  search books 3.3e-15 inside the plate, which the overlap check refuses
+  (D0185).
+
 ### L0021 (checking Moon et al. 2004): squares jump test reached Gamma 3.0 in one seed; four holds done (ran Dec 1 07:29Z)
 
 Started by the service (timer to follow E0188; four E0197 jobs ended).
@@ -2833,14 +2857,12 @@ These are findings, not edits; the referee is his.
   E0101 (stiffness); write their outcomes. Then a k = 1e8 pass over the
   grid with more seeds where the judge is close, and the phase-diagram fast
   pass with grapenuts (`lines/L0020/progress.md`).
-- **Option four from the paper (L0009):** the plate part runs in the
-  event loop on `method/rest` (Nov 25 09:33Z run); the loop stops at a
-  slow touch on a rider and builds the moving stack (Nov 25 11:42Z run).
-  Next: feed the stack's motion back into the loop (other spheres' and
-  walls' searches against stack spheres), run the stall layer
-  `scripts/rest_plate/stack_event.py` past its first stack; then the 2D
-  grid. Clusterlifter (`method/held-contact`) is stopped as built: no
-  fixes, no runs.
+- **Option four from the paper (L0009):** the stack method is stopped
+  (Chris, Dec 1); nothing more in this line, which Chris will pause. The
+  rolling-contact method goes on in L0023 once Chris makes it active:
+  small cases first (`lines/L0023/instruction.md`), on `method/roll`.
+  Clusterlifter (`method/held-contact`) is stopped as built: no fixes,
+  no runs.
 
 - **Grapenuts (L0020):** all of E0099 to E0102 collected. Next: bulk
   judge at the conditions where sequel's engine fails, against the 1998 C
