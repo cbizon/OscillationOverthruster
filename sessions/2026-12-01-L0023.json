@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0023",
+ "instruction": "lines/L0023/instruction.md",
+ "answers": [
+  {
+   "asked": "**Small cases first.** One ball rolling on a ball stuck to the plate: compare its angle against time, and its lift-off, with a separate integration of the equation, and report how well the energy books close. Then three balls: a ball landing slowly on a rolling ball; a rolling ball reaching a second support and freezing; a frozen ball losing a support.",
+   "status": "answered",
+   "answer": "Yes, the small cases behave as the rules say, built by hand around the new rolling code rather than found by the event engine. One ball rolling on a stuck ball: its angle against time and its lift-off agree with a separate high-precision integration of the equation to round-off (angle within 2.2e-16, lift-off within 4.4e-16, over 9 configurations), and its energy books close to 1.3e-15. Three balls: a ball landing slowly on a rolling ball rolls on it and is freed at once when that ball lifts off; a rolling ball reaching a second support slowly freezes and stays frozen 1.90 time units until the plate releases it; a frozen ball losing a support rolls on the other from rest and lifts off as the reference says.",
+   "departures": "The contacts were placed by hand at chosen times (approach 0.005, slip 0.003 or 0.002; the second support placed so the approach was 0.0055), not found by the engine's collision search, because the rolling and frozen states are not yet in the event engine. The separate integration is mpmath's own Taylor-series solver at 30 digits, a different code and precision but the same family of method. The freezing case first refused to freeze on a round-off normal velocity of the held rolling contact; I changed the freeze test to judge held contacts by their state (decision D0189), which the rules did not settle (pinned case 6)."
+  },
+  {
+   "asked": "**Then the three 2D test layers** (seed 1 and seed 2 at f* 0.3, seed 1 at f* 0.4) from time zero, on this computer, with a CPU cap. For each: how far it gets and what stops it; the CPU cost per cycle against the unmodified engine; the share of balls free, stuck, rolling and frozen through a cycle.",
+   "status": "not_answered",
+   "answer": "Not yet: the rolling and frozen states are not in the event engine, so no test layer has run with the method. The rolling path's compiled form is built and matches the Python form exactly; the engine wiring is next.",
+   "departures": "No departure; this item was not started."
+  },
+  {
+   "asked": "**Does freezing climb from the plate?** Count how often a ball lands slowly on a ball that is still rolling, how often a frozen ball's support is still rolling, and how often a frozen ball loses a support.",
+   "status": "not_answered",
+   "answer": "Not yet; these counts come from the layers. In the hand-built cases each of the three situations occurs once by construction, which says nothing about how often they happen in a layer.",
+   "departures": "No departure; this item was not started."
+  },
+  {
+   "asked": "**Where does the known error show?** A rolling ball does not press on the ball under it. Say where that shows up in what you measured.",
+   "status": "partly",
+   "answer": "In the small cases it shows in the ball under the rolling ball: a ball rolling on a rolling ball would press on it with up to 0.99 of that ball's own push on its support, and none of that load reaches the lower ball's motion; 0.91 of energy crosses that contact into the upper ball from no ball's books. I book that as its own term, work by a given lower-ball path, so the books close and the error stays visible as a number. In a ball rolling on a stuck ball the error has nowhere to show, because the stuck ball follows the plate whatever presses on it. Where it shows in the layers is not measured yet.",
+   "departures": "Measured only in the hand-built three-ball case, not in a layer."
+  }
+ ],
+ "headline": "First run of the rolling-contact method after Chris made the line active. The rolling state is built and its small cases pass: a ball rolling on a stuck ball agrees with a separate high-precision integration to round-off with closed energy books, and the three three-ball cases behave as the rules say. The known error is large where it shows (an upper ball's missing load on the ball under it reaches 0.99 of that ball's own push), and the test layers wait for the event-engine form.",
+ "experiments": [
+  {
+   "experiment_id": "E0208",
+   "question": "Does the stored rolling path follow the rolling equation to round-off, with the right lift-off and closed energy books, and do the three-ball cases come out as the rules say?",
+   "what_was_done": "Wrote the rolling state as its own module on the line's branch: the equation is solved by a high-order series in time and kept as polynomials, lift-off is where the push reaches zero, a slow touch keeps the arriving ball's spin about the contact point, and a ball on a rolling ball is driven by that ball's own stored polynomials. Ran one ball on a stuck ball in nine configurations of plate phase and contact angle at the test layers' driving, and three hand-built three-ball cases, each against an independent 30-digit integration, with the energy books summed along the way.",
+   "result": "Every angle, rate and lift-off time agreed with the reference to the last digit or two, and every energy book closed to round-off. The landing ball rolled on the rolling ball until that one lifted off, and was then free at once. The ball reaching a second support froze and stayed frozen until the plate released it. The frozen ball that lost a support rolled on the remaining one and lifted off where the reference says. One problem was found and fixed: freezing was refused on a round-off value of the held contact's normal velocity.",
+   "takeaway": "The rolling state is ready to be put into the event engine, and the rules give definite answers in the three cases asked about. The missing load on a ball under a rolling ball is not small: it is about as large as that ball's own load."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "When a ball lands slowly on a ball that is itself rolling (and spinning), I keep the landing ball's spin about the contact point in the frame moving with the lower ball's centre, and measure its slip against the lower ball's surface. Is that what you meant by removing the slip?",
+   "why_it_matters": "It sets how fast the landing ball rolls and how much energy the touch removes; the rules say it only for a lower ball that does not move.",
+   "default_if_unanswered": "Keep this choice (pinned case 1, decision D0190)."
+  },
+  {
+   "question": "A frozen ball whose one remaining support is still rolling moves with the plate, which is not along the rolling arc on that support. Should that be treated as a slow touch on the support (normal part removed and booked, or an ordinary collision if fast)?",
+   "why_it_matters": "Rule 8 says it rolls on the remaining support but not with what speed; it will happen in layers whenever freezing climbs from the plate.",
+   "default_if_unanswered": "Treat it as a touch on the remaining support, judged by its approach speed (pinned case 8)."
+  },
+  {
+   "question": "The five cases put to you on Dec 1 (rolling speed after a slow touch, two contacts that do not prop, two stuck balls side by side, a fast touch on a supported ball, what a frozen ball keeps) are still open; are the proposals in the pinned algorithm right?",
+   "why_it_matters": "They will all act in the layers.",
+   "default_if_unanswered": "Use the proposals as written in lines/L0023/pinned/current-algorithm.md."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Build the rolling and frozen states into the event engine and run the three 2D test layers locally (Asked 2 to 4).",
+   "rationale": "It is what was asked next; the small cases show the rolling code itself is right, so stops in a layer will point at the engine wiring or at the rules."
+  },
+  {
+   "direction": "In the layers, record the missing load on every ball under a rolling ball as a share of its own push, by height in the pile.",
+   "rationale": "The small case shows the error can be as large as the ball's own load; whether it matters for the bulk physics depends on how often piles two balls deep form."
+  },
+  {
+   "direction": "Write the forcing of a ball rolling on a stuck ball that is still sliding on the plate (sideways plate friction).",
+   "rationale": "The equation covers it, but the code so far only drives from a stuck ball that has stopped sliding or from a rolling ball; layers will meet it at once."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 773.6,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.03,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 2.6,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T22:16:00Z",
+  "actual_start": "2026-12-01T22:16:00Z",
+  "ended": "2026-12-01T22:32:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.03,
+  "cores_available": 34,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. This Linux worker has no pmset, uptime, free or memory_pressure, so sleep and memory could not be checked; load from /proc/loadavg was about 5.7 of 40 cores at the start. CPU is from the measured run times of the scripts and tests. The service's own start time is not visible to the run; scheduled_start is the minute the run began."
+ }
+}
