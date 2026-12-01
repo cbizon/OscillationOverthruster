@@ -1,7 +1,7 @@
 # Resting-contact method (line L0009): the current algorithm
 
-As built on branch `method/rest` (worktree `sequel-data/worktrees/rest`), commit ba96391,
-as of the 2026-11-30 16:00Z run of line L0009. Source: `granular/edmd.py`, `granular/sim.py`,
+As built on branch `method/rest` (worktree `sequel-data/worktrees/rest`), commit b2025b9,
+as of the 2026-11-30 23:20Z run of line L0009. Source: `granular/edmd.py`, `granular/sim.py`,
 `granular/stack.py`, `granular/rest_kernel.py` on that branch; design in
 `lines/L0009/design.md`; decisions D0073 to D0085 and later ones in
 `ledger/decisions.jsonl`. Units: sphere diameter D, gravity g, sphere mass.
@@ -61,7 +61,12 @@ two spheres touch, one of them a RIDER:
         remove the approach (restitution-0 touch on the rider, which the plate holds)
         build a moving stack of the two (rider on plate, other sphere on rider)
     elif both RIDERs and approach < v_rest:
-        (side-by-side stacks not built) riders freed, ordinary collision
+        build a moving stack of the two side by side: both plate contacts
+        plus the contact between them; one restitution-0 touch over the
+        whole stack removes the approach (as at a join, the plate
+        immovable). A third rider touching either slower than v_rest joins
+        by the stack-touch rule below (its plate contact added), so riders
+        in a row become one stack
     else:
         rider -> FREE, ordinary collision
 
@@ -69,7 +74,7 @@ RIDER reaches a side wall:           RIDER -> FREE, ordinary wall collision
 
 sphere k touches a STACK sphere h:
     if k is in another stack:
-        if approach < v_rest and the two stacks together have at most 8 spheres:
+        if approach < v_rest (any number of spheres; no limit on stack size, D0114):
                                      join the two stacks into one (D0105, 2026-11-28):
                                      every contact of both kept (rolling ones keep
                                      rolling), plus a rolling contact k-h; one
@@ -89,7 +94,23 @@ sphere k touches a STACK sphere h:
                                      touch below: two stacks, side wall, inner pair)
     else:                            break the stack, ordinary collision follows
 
-a contact whose push would be negative ("pulls") is not a contact:
+contacts at a stack's start (every start: build, join, split, rebuild):
+    every pair already at zero gap (within the overlap check's round-off) is
+    a candidate contact: sphere and plate, sphere and side wall, two spheres
+    of the stack; candidates not yet contacts are added rolling, and if one
+    is closing, one restitution-0 touch over the whole stack removes the
+    approach; a contact that opened at this same instant is not added again
+
+the opening rule (every stack start, and inside a span whenever a contact's
+        push reaches zero or would be negative):
+    a contact opens if its gap grows with a velocity above round-off
+        (4 x 2.2e-16 x the speeds entering it), or if, with its push at zero,
+        its gap's acceleration with the contact removed is positive
+    otherwise it stays, labelled "zero push": it carries no force, the stack
+        goes on, and it opens when that gap acceleration reaches zero from
+        below (a located root, as below); at the next stack start or mode
+        change it is tested again from rolling
+    a contact that opens:
     at a stack's start (built, joined, or split), before its first piece:
         drop it; if that leaves one part on the plate and other parts off
         it, the stack starts with every sphere, the detached ones as members
@@ -105,7 +126,7 @@ a contact whose push would be negative ("pulls") is not a contact:
     unchanged, and the same touch came back at the same instant)
 
 end of a stack's stored span:
-    if a contact's push fell to zero ("open"):
+    if a contact opened by the opening rule:
         split the stack: parts still on the plate stay stacks (or become RIDER
         when one sphere is left); the rest become FREE
     elif a stack sphere reached a side wall it has no contact with (D0098;
@@ -167,7 +188,8 @@ motion: integrated by an adaptive Dormand-Prince 5(4) method at the tolerances
         above, with dense output; no fixed step, no impulses, no position
         corrections, nothing removed at steps
 contact changes, each a located root of the dense output, cut back to it:
-    push reaches zero        -> contact opens (span ends, stack splits)
+    push reaches zero        -> the opening rule: opens (span ends, stack
+                                splits) or stays with zero push
     rolling needs > 0.5 push -> contact slides
     sliding slip reaches 0,  -> contact rolls (or slides on if rolling needs
     or its size falls to        more friction than 0.5 × push); the residual

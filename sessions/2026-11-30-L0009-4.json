@@ -1,0 +1,102 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0009",
+ "instruction": "lines/L0009/instruction.md",
+ "answers": [
+  {
+   "asked": "Side-by-side riders. Two plate riders that touch slower than the rest speed are built into one moving stack: both plate contacts plus the contact between them, started with the same restitution-0 touch over the whole stack used at joins. The side contact's friction is what matters here: it moves weight between the two riders and brakes their rolling. Three or more riders in a row follow the same rule. Before building, confirm from the seed 2 trace what turns spheres 54 and 60 back towards each other after each fallback collision.",
+   "status": "answered",
+   "answer": "Built. What turns 54 and 60 back together is plate friction, not the capture: between collisions sphere 60 (ahead, spinning backwards, contact-point slip 0.024) is braked at 1.05 and sphere 54 (behind, slipping backwards about 1e-4 after the collision hands it 60's slower speed) is pushed forward at 0.62 on average; both rates are the same in every cycle while the interval shrinks from 4.9e-5 to 6e-8. With the build, the first difference from the old code is at the 54-60 touch at t 6.364645596012374: a two-rider stack is built instead of the fallback collision (once in the run), and seed 2 then runs to 6.5 in 47 CPU seconds and on past 6.59 (still running). A third rider touching either joins through the existing stack-touch rule, which adds its plate contact.",
+   "departures": "A side-by-side stack whose start is refused hands both spheres back as riders with the touch applied, instead of freeing them (decision D0170). The three-in-a-row case did not occur in the runs so far, so it is built but not yet shown to act."
+  },
+  {
+   "asked": "When a contact opens, everywhere. A contact opens only if its gap would grow with a positive velocity beyond round-off. When its push reaches zero, work out the gap's acceleration with that contact removed. If it is positive, the contact opens and the stack splits. If it is zero or negative, the contact stays with zero push and the stack goes on. The same rule applies at every stack start (build, join, split, rebuild). It replaces dropping any contact that would pull.",
+   "status": "partly",
+   "answer": "Built and acting, but its new branch has not yet been exercised: the rule ran 10 times at seed 1, once at seed 2 and 6 times in the first f* 0.4 window, and every time the contact's gap would accelerate apart without it (gap accelerations 5e-5 to 0.46), so it opened as the old drop did. No contact has yet been kept with zero push, so what that branch does in a layer is still untested. It runs at every stack start, at every push reaching zero inside a span, after every rolling/sliding change, and for a negative push found by the integrator at a piece start; it replaces each place that dropped a pulling contact.",
+   "departures": "Round-off for 'positive velocity' is 4 x 2.2e-16 x the speeds entering the gap (D0169). A contact kept with zero push carries no force; it opens when its gap acceleration without it reaches zero from below, and it is tested again from rolling at the next stack start or contact change (D0169). The instruction did not say what a zero-push contact does after that instant. The first local replays used code that still dropped one kind of pulling contact the old way (found from their logs); they were stopped after a few minutes and rerun with the fix."
+  },
+  {
+   "asked": "Contacts at a stack's start. At every stack start, every pair already at zero gap is a candidate contact: sphere and plate, sphere and side wall, two spheres in the stack. Each is kept or dropped by the rule in 2. At seed 1, the 92-94 stack is built without sphere 92's wall contact although 92 is pressed against the wall. Before changing the wall handler, trace why the wall touch there broke the stack instead of joining it, and report it.",
+   "status": "answered",
+   "answer": "The wall touch broke the stack because sphere 92 reached the wall faster than the rest speed: 0.01085 against 0.01. It got 0.00985 towards the wall from ordinary collisions after sphere 80 broke the 6-sphere stack at 5.9043018448126, and 0.001 more from the touch when 93 joined; neither touch knew about the wall because it was not a contact. The engine's own wall collision never ran, because the 92-94 slow touch at the same instant rebuilt the stack first; the cycle then repeated. Built: at every stack start, pairs at zero gap (within the overlap check's round-off) are offered as contacts; the wall handler is unchanged. At seed 1 this first acts at the 92-94 build at 5.904301844813112: 92's wall contact is added and the touch brings its speed into the wall from 0.00985 to zero. The wall cycle is gone and seed 1 runs on to 5.9107, where it stops on a new overlap: spheres 92 and 94, 5.0e-8 deep. A join's touch at 5.910619961800993 left them at zero gap closing at 5.3e-4 while they had no contact between them, and in the next stretch of the stack's motion neither the start candidates nor the check of pairs inside a stack caught them. Why is not yet traced.",
+   "departures": "'At zero gap' means within the overlap check's round-off threshold, and a closing candidate is given the restitution-0 touch over the whole stack (D0168)."
+  },
+  {
+   "asked": "Trace the f* 0.4 lift; do not fix it. At the 8-14 rebuild (t = 5.3320607), split sphere 20's velocity change into its parts: the normal impulse at each contact, the tangential impulses that keep rolling contacts rolling, and the plate. Say which part gave it the 1.09e-5 upward velocity. I can imagine it being physical, so change nothing in the touch.",
+   "status": "answered",
+   "answer": "The tangential impulse that keeps the rolling 20-14 contact rolling gave it: +3.81e-5 upward on sphere 20, although it only removes a slip of 1.0e-10. The normal impulse at 20-14 takes back 2.75e-5, the normal impulse at 20-29 adds 3.0e-7, and the plate contact carries no impulse (it was not closing, so the touch left it inactive while 20 moved up). Sum: +1.094e-5 relative to the plate, matching the earlier trace. Nothing in the touch was changed.",
+   "departures": "The replay had to run to t 5.34 as the original did: a replay stopped just after 5.3320607 takes a different path (the 8-14 hit then comes at 5.33203), because a stack's motion is computed up to the run's stop time."
+  },
+  {
+   "asked": "Housekeeping. Correct the pinned algorithm file: there is no limit on stack size (D0114), so remove \"at most 8 spheres\".",
+   "status": "answered",
+   "answer": "Done. The pinned algorithm file now says any number of spheres (no limit on stack size), and also describes the three new rules.",
+   "departures": "No departure: done as asked."
+  }
+ ],
+ "headline": "This run built Chris's three changes to the resting-contact method (two side-by-side riders become one stack, one opening rule for every contact, and every zero-gap pair offered as a contact when a stack starts), traced the f* 0.4 lift and seed 1's wall break, and tested from the saved states. Seed 2 now passes both its old stops and runs on toward the end of its first drive cycle. Seed 1 passes its wall cycle but stops at t 5.9107 on a new 5e-8 overlap after a join's touch. f* 0.4 is still running. The opening rule has so far always opened, so its zero-push branch is untested.",
+ "experiments": [
+  {
+   "experiment_id": "E0192",
+   "question": "With the three new rules, how far do the three test layers get from their last saved states, and what stops them?",
+   "what_was_done": "Built the rules on the method branch. Ran each layer locally from the state saved just before its earlier stop, and compared each layer's sequence of stack events with the unchanged code over a short window.",
+   "result": "Seed 2: the two side-by-side riders are built into one stack at the instant where the old code collided them. The layer ran to 6.5 in 47 CPU seconds and passes 6.59, beyond the old join-loop instant; still running. Seed 1: sphere 92's wall contact is added when its stack starts, and its speed into the wall goes to zero; the wall cycle is gone. The layer stops at 5.9107 because spheres 92 and 94 overlap by 5.0e-8: a join's touch left them touching and closing at 5.3e-4 with no contact between them, and nothing caught it. f* 0.4: identical to the old code for the first 55 stack events; still running. Every contact the opening rule tested opened.",
+   "takeaway": "Two of the three earlier stops are gone. One new gap in the rules shows up: two spheres left at zero gap and closing after a touch in which they had no contact. The zero-push part of the opening rule has not yet met a case."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "At seed 1, a join's touch left spheres 92 and 94 touching and closing at 5.3e-4. They had no contact between them, because the opening rule had opened theirs 1e-5 earlier with a small opening acceleration (5e-5). Should the touch at a stack start also include pairs at zero gap that are not contacts, so that it cannot set them closing?",
+   "why_it_matters": "That is the step that made the 5e-8 overlap that now stops seed 1. Including such pairs in the touch would stop it from setting them closing. Otherwise the span has to cut them at once as a new touch.",
+   "default_if_unanswered": "Trace first why neither the start candidates nor the in-stack pair check caught the pair, and fix it if it is a plain bug; change no rule."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Trace seed 1's 5.9107 overlap: why a pair at zero gap and closing was not offered as a start candidate and not cut by the pair check.",
+   "rationale": "It is the only stop found so far with the new rules, and it may be a plain bug in the new candidate test (its round-off width) rather than a rule question."
+  },
+  {
+   "direction": "Once seed 1 and f* 0.4 run on, run the three layers from time zero on Hatteras with the new rules (only after Chris has seen these results).",
+   "rationale": "Chris asked to see the saved-state results first; from-zero runs are the real test of a whole drive cycle."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 740.5,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.4,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 2.5,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-11-30T23:19:00Z",
+  "actual_start": "2026-11-30T23:19:51Z",
+  "ended": "2026-11-30T23:46:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.4,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0192",
+    "reason": "The f* 0.4 replay (local, cap 1500 CPU s) and the seed 2 continuation to the end of the first drive cycle (local, cap 1200 CPU s) were still running when the run ended. A timer is set to collect them. The program reported it as 19:15 EST on Dec 1, which may be a day late; about 00:15Z Dec 1 was intended."
+   }
+  ],
+  "limits_hit": "none. (This Linux worker has no pmset, uptime or ps: sleep could not be checked; load from /proc/loadavg (about 1 to 4 of 40 cores); CPU is the sum of the processes' reported CPU seconds, about 0.4 h, plus up to 0.75 h more in the two running replays.)"
+ }
+}

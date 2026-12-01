@@ -1,0 +1,85 @@
+{
+ "date": "2026-11-30",
+ "line_id": "L0009",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The traces in this run hold, and so do the numbers I checked: what turns spheres 54 and 60 back together, why sphere 92 broke its stack at the wall, and what lifted sphere 20 at f* 0.4. But the summary's account of where the layers stand is out of date. Both replays it calls 'still running' had already stopped on the overlap check six minutes before the summary was written. Seed 2 stopped at t = 6.616 on a 6e-12 overlap of spheres 25 and 36, well short of the end of its drive cycle at 7.45. f* 0.4 stopped at t = 5.3324 on the same 3.1e-11 overlap of spheres 20 and 29 as before, so it got no further. So all three test layers still stop on overlaps within about a quarter of a time unit of their saved states. Item 3 (contacts at a stack's start) is reported as answered, but its sphere-sphere case never ran in any replay and missed the one pair that needed it, which is what stops seed 1.",
+ "findings": [
+  {
+   "title": "Both replays the summary and line state call 'still running' had already stopped on overlaps before the run ended.",
+   "detail": "The f* 0.4 replay's log was last written at 23:40:14 and the seed 2 continuation's at 23:39:50. The session ended at 23:46, and its commit is at 23:47. Both logs end with an overlap stop, and neither process exists now. Seed 2's continuation (from 6.50) stopped at t = 6.6157820 after 99 CPU seconds: spheres 25 and 36 overlapped by 6.0e-12, against a threshold of 1.1e-14, right after a stack span ended in a split. f* 0.4 stopped at t = 5.3324387 after 191 CPU seconds: spheres 20 and 29 overlapped by 3.1e-11, right after a stack hit broke a stack. That is the depth and instant of its stop before tonight's changes (the 'break put it back down 4.1e-9, into its side neighbour by 3.1e-11' in the earlier line state), so f* 0.4 is no further on. The headline ('Seed 2 ... runs on toward the end of its first drive cycle', 'f* 0.4 is still running') and the line state ('running on toward the end of the first drive cycle') are therefore wrong. The takeaway 'Two of the three earlier stops are gone' is true only in the narrow sense: seed 2 passed its two old stops and seed 1 its wall cycle, but each layer now has a new overlap stop or still has its old one.",
+  "action": "Collect both replays now: their end records are in the runs' logs. Write the replays' outcome with all three overlap stops, and in the next line update replace the 'running on' sentence with the seed 2 stop at 6.616 (spheres 25 and 36) and the unchanged f* 0.4 stop at 5.3324 (spheres 20 and 29). Trace seed 2's new stop to the handler step, as Chris asked for every overlap stop. Before the summary is written, check that a job listed as running is in fact running."
+ },
+  {
+   "title": "Item 3 is marked answered, but its sphere-sphere case never ran, and it missed the one pair that needed it.",
+   "detail": "Over all four replays (seed 1, seed 2 to 6.5, seed 2 onward from 6.5, f* 0.4), start candidates were offered 3 times, all at side walls, with 1 touch. The plate and sphere-sphere kinds that Chris listed never ran once. At seed 1, spheres 92 and 94 were members of the same stack. They were at zero gap at the stack start at 5.910619961800993: the pair had opened 1.06e-5 earlier with a gap acceleration of 5e-5, which gives a gap of about 3e-15, inside the 1.7e-14 threshold. The start-candidate code tests that pair, yet no candidate was counted in that call. The pair then closed at 5.3e-4 and overlapped by 5.0e-8, which is the seed 1 stop. The code skips a pair only if it opened at exactly the same instant, and that does not apply here. So either the candidate test is not reached on this start path, or its gap or tolerance is not what the session assumes. The session says honestly that this is untraced, but it still marks the item 'answered'. The wall case does act and does fix the wall cycle.",
+  "action": "Mark item 3 'partly' in the next summary. Replay seed 1 from its saved state at 5.91 (about 35 CPU seconds), log every start's candidate test for 92-94 (gap, tolerance, whether it was reached), and fix the cause if it is a plain bug. Then show at least one sphere-sphere candidate being offered and acting."
+ },
+  {
+   "title": "The opening rule's results are reported for all its tests, but only some were logged, and its zero-push branch is untested.",
+   "detail": "Seed 1 ran the rule 10 times but its log holds 4 entries; tests made after a mode change inside a span are counted but not logged. The statement that every test opened 'because its gap would accelerate apart (5e-5 to 0.46)' rests on those 4. That all 10 opened is supported (opened equals tested, nothing kept), but whether they opened by velocity or by acceleration is not. In the seed 2 continuation, two openings were by gap velocity (4.6e-4 and 4.7e-6), not acceleration. The session already says the zero-push branch never ran, and that still holds after the two replays ended (no contact kept in either).",
+  "action": "Log every opening-rule test (time, contact, gap velocity, acceleration without it, which condition decided). Report the counts split by condition."
+ },
+  {
+   "title": "The run left stale bookkeeping: dead jobs in the active list, an unrecorded artifact and no outcome.",
+   "detail": "The active-jobs list still holds both replays, with processes that ended at 23:40. Program check reports that the replays' data folder (A0670) has changed since it was recorded: 9 files when recorded, 17 now, at 286 MB. The replays' experiment (E0192) has no outcome. The summary says the timer to collect them may fire a day late. Disk is fine: sequel-data is 2.3 GB against a 15 GB limit, and 59 GB is free against a 40 GB floor.",
+  "action": "At the next run, remove the two entries, run `program record` on the folder, and write the outcome."
+ },
+  {
+   "title": "Three challenges deferred from earlier reviews are still missing from the summary.",
+   "detail": "The previous review asked for each deferred item to be listed in the summary with a reason, or withdrawn. The items are the untraced 2.1e-12 overlap of spheres 41 and 42 at f* 0.4 (old build), the store-widening script, and the corrective record for the f* 0.4 cost rate. They appear in the progress notes as 'deferred', but the summary does not mention them.",
+  "action": "List them in the next summary with a reason, or withdraw them."
+ }
+ ],
+ "checked": [
+  "Item 1's trace holds: in the seed 2 trace, after each exchange sphere 54 speeds up at 0.620 and sphere 60 slows at 1.052 in every cycle while the interval shrinks, which fits a steady plate-friction force and not an impulse at capture.",
+  "Item 1's build acted: the first difference from the unchanged code is at the 54-60 touch at 6.364645596, where a two-rider stack is built instead of the fallback collision. A second one was built in the continuation.",
+  "Item 3's wall trace holds: sphere 92 reached the wall at 0.01085, above the rest speed of 0.01, made of 0.00985 from ordinary collisions plus 0.001 from 93's join touch. With the new code its wall contact is added at the stack start and its speed into the wall goes to zero.",
+  "Item 4's split adds up: +3.81e-5 from the tangential impulse at 20-14, -2.75e-5 from the normal impulse at 20-14 and +3.0e-7 from 20-29 sum to the recorded 1.094e-5 upward. The plate contact carries no impulse.",
+  "The pinned algorithm file now says there is no limit on stack size.",
+  "Seed 1's stop numbers match its log: spheres 92 and 94 at 5.0e-8 against a threshold of 1.7e-14 at 5.9107148, 35 CPU seconds.",
+  "Seed 2 to 6.5 completed in 47 CPU seconds, as reported.",
+  "No contact labelled sliding stopped within 1e-9 of any opened contact in any of the four replays' logs.",
+  "The method tests run on the current method branch: 159 pass and 1 fails, the test that pins the old trajectory's first stack event. That matches the session's account of which test fails, though it reports 134 passing.",
+  "Three decisions (D0168 to D0170) record the choices the instruction left open: the zero-gap width, the round-off for 'positive velocity', and what happens to a refused side-by-side pair.",
+  "The previous review's first three challenges were answered. The line state now says only the narrow test passed for the Hatteras runs from time zero, a line note quotes the wrong local-runs sentence and points to its correction, and the 'lifts both' wording is gone.",
+  "Program check passes. The one approval in the last day (04:39 on Nov 30) predates this run.",
+  "Nothing was written outside the two program folders during the run. The files now in sequel-data/tmp were written after the run ended, by another line's work."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Side-by-side riders. Two plate riders that touch slower than the rest speed are built into one moving stack: both plate contacts plus the contact between them, started with the same restitution-0 touch over the whole stack used at joins. The side contact's friction is what matters here: it moves weight between the two riders and brakes their rolling. Three or more riders in a row follow the same rule. Before building, confirm from the seed 2 trace what turns spheres 54 and 60 back towards each other after each fallback collision.",
+   "verdict": "answered",
+   "finding": "The asked text is word for word. The trace's answer (plate friction, not the capture) is supported by the recorded velocities. The build acted: the stack was built once in the seed 2 replay to 6.5 and once more in the continuation, and the old stall is gone. Three riders in a row are built but never occurred, which the session says."
+ },
+  {
+   "asked": "When a contact opens, everywhere. A contact opens only if its gap would grow with a positive velocity beyond round-off. When its push reaches zero, work out the gap's acceleration with that contact removed. If it is positive, the contact opens and the stack splits. If it is zero or negative, the contact stays with zero push and the stack goes on. The same rule applies at every stack start (build, join, split, rebuild). It replaces dropping any contact that would pull.",
+   "verdict": "partly",
+   "finding": "I agree with 'partly'. The rule ran (10, 1 and 7 times in the three replays, and 7 more in the seed 2 continuation), and every test opened the contact. The branch that keeps a contact with zero push never ran, so nothing yet shows what it does. Only some tests were logged (see findings)."
+ },
+  {
+   "asked": "Contacts at a stack's start. At every stack start, every pair already at zero gap is a candidate contact: sphere and plate, sphere and side wall, two spheres in the stack. Each is kept or dropped by the rule in 2. At seed 1, the 92-94 stack is built without sphere 92's wall contact although 92 is pressed against the wall. Before changing the wall handler, trace why the wall touch there broke the stack instead of joining it, and report it.",
+   "verdict": "partly",
+   "finding": "The wall trace is answered, and the wall candidate acted and removed the wall cycle. But only the wall kind ever ran (3 offers in all replays). The plate and sphere-sphere kinds never did, and the sphere-sphere case missed the 92-94 pair at zero gap whose overlap now stops seed 1. The session marked this 'answered'."
+ },
+  {
+   "asked": "Trace the f* 0.4 lift; do not fix it. At the 8-14 rebuild (t = 5.3320607), split sphere 20's velocity change into its parts: the normal impulse at each contact, the tangential impulses that keep rolling contacts rolling, and the plate. Say which part gave it the 1.09e-5 upward velocity. I can imagine it being physical, so change nothing in the touch.",
+   "verdict": "answered",
+   "finding": "The parts sum to the recorded velocity. The touch was not changed: the f* 0.4 replay was identical to the old code over its first 55 calls and stopped at its old stop."
+ },
+  {
+   "asked": "Housekeeping. Correct the pinned algorithm file: there is no limit on stack size (D0114), so remove \"at most 8 spheres\".",
+   "verdict": "answered",
+   "finding": "Done. The file says any number of spheres. Almost no time went to work nobody asked for: all experiments and traces served items 1 to 4."
+ }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started within a minute of its scheduled time and ended after 26 minutes. The machine had ample cores, disk and memory and did not limit the science. The shortfall is that the run did not check its two background replays before writing that they were still running, although both had stopped six minutes earlier.",
+  "discrepancies": [
+    "unfinished_runs lists the f* 0.4 replay and the seed 2 continuation as still running at the end; both had stopped on overlap checks at 23:40, before the run ended at 23:46.",
+    "The two replays used about 290 CPU seconds in all (99 and 191) before stopping, not the 'up to 0.75 h more' the summary allows for. The run's CPU total stays well under its limit either way.",
+    "This worker has no pmset or ps, so I could not check for sleep either; the load average now is about 4 of 40 cores, consistent with the summary."
+  ]
+ }
+}
