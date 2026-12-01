@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-30",
+  "line_id": "L0018",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Two more resumed friction-off loops in the wider box (f* 0.50 and 0.44) are complete: all 213 steps finished their 25 cycles each with no stop, and every resumed step ran the main engine with friction set to zero. Every number about them matches the evidence file, and that file matches the copied step files byte for byte. Two small things: the pinned table still does not name the file its friction-off rows come from (raised last time and not fixed when the table was regenerated), and the progress counts for the four running loops are cited to an evidence file that does not hold them.",
+  "findings": [
+    {
+      "title": "The pinned working-ranges table still does not name the evidence file its resumed friction-off rows come from.",
+      "detail": "My previous review asked for evidence/E0149-results.json to be added to the table's sources line the next time it was regenerated. This run regenerated it, and the header still reads 'from evidence/E0076-results.json, evidence/E0075-results.json and evidence/E0074-results.json'. The rows for f* 0.57, 0.50 and 0.44 (complete, with loop totals of 110.1, 117.3 and 127.5 CPU-hours) come from the resumed-loop collection (E0149), which tools/l0018_pinned_ranges.py does read. A reader checking those rows against the files the header names will not find them.",
+      "action": "Change the line in tools/l0018_pinned_ranges.py that writes 'Updated ... from' so it lists evidence/E0149-results.json, and regenerate the table at the next collection."
+    },
+    {
+      "title": "The progress of the four running loops is cited to an evidence file that does not contain it.",
+      "detail": "The summary says the four loops still running have finished 191, 154, 138 and 121 of their 213 steps, with the costliest resumed step about 1.0 CPU-hours, and cites evidence/E0149-results.json. That file holds only the three collected loops; the counts appear only in lines/L0018/progress.md. They are right: from the copied step files I count 191, 154, 138 and 121 completed steps (one more step has since appeared in each), and the costliest resumed step so far is 1.00 CPU-hours (f* 0.30, Gamma 5.45 going up). This is a citation slip, not a wrong number.",
+      "action": "At the next collection, write running loops' progress into an evidence file (for example an 'in_progress' block in evidence/E0149-results.json) before quoting it."
+    },
+    {
+      "title": "The f* 0.50 job ended about ten hours before this run, not twelve.",
+      "detail": "The summary's second proposed direction says the f* 0.50 job ended 'about twelve hours before this run'. Its cluster record was committed at 18:41Z on Nov 30, and its run time of 16 hours 12 minutes puts its end at about 18:40Z; this run started at 04:54Z on Dec 1, about ten hours later. The point stands: no run was started for that job ending, and this run found it by checking every job record.",
+      "action": "None needed."
+    }
+  ],
+  "checked": [
+    "No item was asked: the service started this run when the f* 0.44 job ended. All the work went to collecting that job and the f* 0.50 job, which had ended earlier without starting a run.",
+    "All 426 step summaries of the two collected loops in the evidence file match the copied cluster files by SHA-256.",
+    "Both loops completed all 213 steps with 25 cycles each, no energy gains, no audit failures and no slow stretches.",
+    "Every resumed step (26 at f* 0.50, 49 at f* 0.44) records the main engine, friction zero and the friction override set to zero; every earlier step records the frictionless branch.",
+    "The first resumed step cost 0.93 and 0.78 times the step before the cancel, inside the registered factor of 1.5.",
+    "The costliest resumed steps used 1.21 and 1.36 CPU-hours, both at Gamma 1.7 going down, and every step's cap was 4 CPU-hours. The costliest step in each loop was its first (1.53 and 1.82 CPU-hours).",
+    "The loop totals are right: about 101.1 CPU-hours before the cancel plus 16.2 and 26.3 for the resume jobs make 117.3 and 127.5. Both cluster job records say completed, exit code 0.",
+    "The cost ratios match: median going up 9.95 and 9.75 times width 100, going down 8.2 and 7.6 times.",
+    "The line's new state and note for 'Wider or deeper box' (L0018) say what the evidence says. The state keeps the earlier statements word for word and changes only the friction-off ones.",
+    "My previous review's first finding needed no run; nothing in this run repeats the wrong 'first step' sentence.",
+    "No claims were proposed or changed, and none are open on this line.",
+    "program check passes. It reports one approval in the last day (Nov 30 04:39Z, before this run) and a changed data folder that belongs to another line's experiment (E0192), not this run's.",
+    "sequel-data is 2.6 gigabytes against a 15-gigabyte ceiling; free disk is 59 gigabytes against a 40-gigabyte floor; sequel-data/tmp/ is empty. Nothing outside the program's folders was written apart from tool caches and Claude's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "An eight-minute collection run, from 04:54 to 05:02Z on Dec 1, started by the service right after the f* 0.44 job was recorded (04:51Z). It started no jobs and used no local CPU, so cpu_hours of 0.0 is right. What remains waits on four Hatteras jobs; f* 0.38 has 22 steps left. The machine did not limit the science. The load average (about 6 to 8) fits the recorded 34.8 of 40 cores, and free disk (59 gigabytes) matches the record. Sleep could not be checked because this host is Linux without pmset, as the summary says.",
+    "discrepancies": [
+      "The line records are stamped 05:05Z and the commit 04:58Z, while the run's recorded end is 05:02Z; the record timestamps were written ahead of time. Trivial."
+    ]
+  }
+}
