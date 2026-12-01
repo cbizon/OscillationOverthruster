@@ -1,0 +1,92 @@
+{
+ "tool": "tools/tune_judge_60k.py",
+ "condition": {
+  "dim": 3,
+  "gamma": 6.0,
+  "f_star": 0.84,
+  "N": 60000,
+  "L": 100,
+  "depth": 5.42
+ },
+ "baseline": {
+  "artifact": "A0706",
+  "blocks": 10,
+  "threshold": 3.62
+ },
+ "run": {
+  "artifact": "A0663",
+  "code": "grapenuts tune 8ae75b5, stiffness 1e8, 20 kicks"
+ },
+ "inputs": [
+  {
+   "path": "tmp/fetch/A0706/out/run/quantities.npz",
+   "bytes": 2352714,
+   "sha256": "c815272c061348cf7291d3d46ba82c605e5f523679190d0d0e387fa2121519fa"
+  },
+  {
+   "path": "tmp/fetch/A0663/out/run/quantities.npz",
+   "bytes": 279114,
+   "sha256": "04c03d12d14a6935c19c4f65a3dc7db5a696627693ac590a9a7f6f050cbe0baf"
+  }
+ ],
+ "bulk_passes": false,
+ "worst_sigmas": 5.229047352120536,
+ "quantities": {
+  "zcm": {
+   "baseline_mean": 4.677901216918778,
+   "baseline_sd": 0.0035133675560521977,
+   "candidate_mean": 4.6736037444919605,
+   "sigmas": -1.2231775805565719,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "thickness": {
+   "baseline_mean": 2.1199447924341293,
+   "baseline_sd": 0.0030454513767764774,
+   "candidate_mean": 2.1199295115835635,
+   "sigmas": -0.005017597943712768,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "ke_vertical": {
+   "baseline_mean": 1.1496714462700595,
+   "baseline_sd": 0.0004901070114933544,
+   "candidate_mean": 1.1491125302511438,
+   "sigmas": -1.1403958845898818,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "ke_horizontal": {
+   "baseline_mean": 0.09659851709905223,
+   "baseline_sd": 0.0012823015651599631,
+   "candidate_mean": 0.09690716463092068,
+   "sigmas": 0.24069808557860137,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "temp_vertical": {
+   "baseline_mean": 0.21419513415260938,
+   "baseline_sd": 0.00047189142501922977,
+   "candidate_mean": 0.21500346875334167,
+   "sigmas": 1.7129673434929469,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "temp_horizontal": {
+   "baseline_mean": 0.09657336180377091,
+   "baseline_sd": 0.0012825019802376475,
+   "candidate_mean": 0.09688803189878677,
+   "sigmas": 0.24535642039129715,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "plate_contact": {
+   "baseline_mean": 0.020349522395833333,
+   "baseline_sd": 2.215757728534365e-05,
+   "candidate_mean": 0.020465385416666666,
+   "sigmas": 5.229047352120536,
+   "threshold": 3.62,
+   "passes": false
+  }
+ }
+}
