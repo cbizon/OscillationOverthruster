@@ -155,6 +155,32 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
+## Status (Dec 1, 11:04Z run: started by E0172 job 166635 FAILED)
+
+E0172 seed-2 unmodified baseline (166635, A0716) FAILED: sphere pair
+overlaps at the start of cycle 843 (phase 0.006) after 842 cycles; audit
+clean; 234 slow episodes, 22.4 of 23.7 CPU-h. bulk.py baseline then failed
+(needs 1020 cycles). Not restarted (BRIEF: non-physical stop).
+Descriptive (D0180): 8-block baseline, cycles 20-820, threshold 3.97
+(evidence/E0172-seed2-baseline.json, contains the baseline and the judge):
+- ride v2.2 seed 2 PASSES all seven (worst +2.82 sd, ke_h 1.736 vs 1.708,
+  block sd 0.0101); seed 3 FAILS (5.74 sd).
+- unmodified seed 2 (8 blocks) vs seed 3 (10 blocks): all within 1.15 seed-3
+  sd; seed 2's ke_h/temp_h block sd is 1.7x seed 3's.
+- So seed 2's earlier fail (+4.21 vs seed-3 baseline) = baseline scatter
+  (checker's challenge 2: start-up selection reading is for v2 and seed 3's
+  early spell only; seed 2 is a separate matter, now looks like scatter).
+- E0172 cannot take a second outcome record (program check refuses); I
+  appended one, check refused, removed the uncommitted line; disclosed under
+  B0012 (carried record appended). Its content is in D0180 and the evidence.
+E0171 166950 at 11:00Z: replaying the cycle-219 stall (phase 0.9626, 8.6
+CPU-h). D0181: check-in ~Dec 3 02:30Z (wake timer set, 2360 min); if no
+cycle past 219, `program cancel 166950` and record E0171 outcome
+inconclusive from the interim 99 cycles (evidence/E0171-unmodified-interim.json),
+unless Chris answered otherwise.
+Asked Chris now (checker's challenge 1): may the bulk check start from a
+settled unmodified state?
+
 ## Status (Dec 1, 02:20Z run: started by E0171 job 166633 TIMEOUT)
 
 E0171 unmodified continuation (166633, A0671) hit its 12 h limit: 219 of 320
@@ -260,27 +286,22 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 
 ## Next
 
-1. Collect E0171 job 166950. If it passes cycle 320: judge with
+1. ~Dec 3 02:30Z (wake timer): E0171 job 166950. If it passed cycle 320:
    `uv run python tools/ride_window_judge.py E0171 220 evidence/E0171-results.json seed3=<mirror E0151/hatteras-166348/out/run/baseline.json>`
-   (it picks up the job with >=320 cycles) and record E0171's outcome. If it
-   times out again stuck: outcome from the interim file + question to Chris.
-2. When 166635 (seed-2 baseline, 1020 cycles) lands: judge seed 2 against
-   ITS OWN baseline, rerun
-   `tools/ride_window_judge.py E0172 20 evidence/E0172-results.json seed3=... seed2=<its baseline.json>`
-   and append a note to E0172's outcome. Also unmodified seed 3 vs seed-2 baseline.
-3. Since the low state lasts without the method (interim): the method's role
-   is choosing it during start-up. Ask Chris (with the E0171 result) whether
-   the bulk check may start from a settled unmodified state (change of
-   comparison -> Chris).
-4. Watch for Chris's answers on D0144 (both-codes-stall widening) and
-   B0012 (in-place ledger repair); apply them.
-5. Freeze type 2 (capture rule: only a sphere really on top) remains; then
+   and record E0171's outcome. If still in cycle 219: `program cancel 166950
+   --reason "D0181"` and record E0171 outcome inconclusive from
+   evidence/E0171-unmodified-interim.json. If it ended earlier, the job end
+   starts the line anyway.
+2. E0172 is closed (outcome falsified, seed 3 fails everywhere); the seed-2
+   8-block result is descriptive only. No new seed-2 baseline unless Chris
+   asks (a fresh 1020-cycle unmodified run may also overlap).
+3. Apply Chris's answers: settled-state start for the bulk check; D0144
+   (both-codes-stall widening); B0012 (ledger repairs).
+4. Freeze type 2 (capture rule: only a sphere really on top) remains; then
    3D Gamma 5 f* 0.44.
 
 ## Jobs in flight
 
 - E0171 166950 (Hatteras, unmodified continuation from cycle 210, 7-day
-  limit, submitted 2026-12-01T02:24Z).
-- E0172 166635 (Hatteras, unmodified seed-2 baseline to 1020 cycles, no cap,
-  4-day limit, submitted 2026-11-30T14:08Z).
-- Both restart this line when they end.
+  limit, submitted 2026-12-01T02:24Z). Stuck replaying cycle 219 at 11:00Z.
+  Its end restarts the line; a wake timer is set for Dec 3 02:29Z (D0181).

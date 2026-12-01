@@ -1539,6 +1539,26 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
 
+### Second-seed baseline ended on an overlap, Dec 1 11:04Z (L0019)
+
+Session summary: `sessions/2026-12-01-L0019.json`. No instruction; started
+by the service because the unmodified engine's second-seed baseline run
+(E0172, A0716) failed.
+
+- **The unmodified engine overlapped** at Gamma 3.5, f* 0.3, depth 10,
+  seed 2, at the start of cycle 843 of 1020 (audit clean), so the
+  registered 10-block baseline does not exist; the run is not restarted.
+- **Descriptive, from its 8 completed blocks** (D0180,
+  `evidence/E0172-seed2-baseline.json`): ride version 2.2 seed 2 passes all
+  seven quantities against its own seed (worst 2.8 block standard
+  deviations, threshold 4.0); seed 3 still fails (5.7). The two unmodified
+  seeds agree, but seed 2's blocks scatter 1.7 times more in horizontal
+  kinetic energy, so ride seed 2's earlier failure looks like scatter.
+- **The stuck continuation (E0171)** is replaying the same stall; it will be
+  cancelled on Dec 3 if still stuck and E0171 recorded from its 99 completed
+  cycles (D0181). Chris is asked now whether the bulk check may start from a
+  settled state.
+
 ### Unmodified continuation timed out in a stall, Dec 1 02:20Z (L0019)
 
 Session summary: `sessions/2026-11-30-L0019-3.json`. No instruction; started

@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0019",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the unmodified engine's second-seed baseline run at Gamma 3.5, f* 0.3, depth 10 failed: it hit a sphere overlap in cycle 843 of 1020, so the registered 10-block baseline for that seed does not exist. From the 8 blocks it did complete (a descriptive comparison, not the registered judge), ride version 2.2's seed 2 passes all seven bulk quantities against its own seed, so its earlier failure looks like seed-to-seed scatter; seed 3 still fails. The continuation testing the low-energy state is stuck replaying the same stall and will be cancelled on Dec 3 if still stuck.",
+ "experiments": [
+  {
+   "experiment_id": "E0172",
+   "question": "Does ride version 2.2 at Gamma 3.5, f* 0.3, depth 10 pass the bulk check against a baseline made from the unmodified engine with the same seed (seed 2), rather than against the seed-3 baseline it failed by 4.2 block standard deviations?",
+   "what_was_done": "Collected the unmodified seed-2 run (it ended early). Since only cycles 20 to 820 exist, built a baseline from 8 blocks of 100 cycles with the referee's own baseline tool, whose pass threshold for 8 blocks is 4.0 block standard deviations instead of 3.6 for 10, and judged both ride seeds against it. Also compared the two unmodified seeds with each other. Labelled descriptive, because the rules fix baselines at 10 blocks.",
+   "result": "The unmodified engine stopped on a sphere overlap at the very start of cycle 843 after 842 cycles, with a clean energy audit and 234 slow episodes that took 22.4 of its 23.7 CPU-hours. Against the 8-block seed-2 baseline, ride seed 2 passes all seven quantities: horizontal kinetic energy 1.736 against 1.708, 2.8 block standard deviations high, the worst of the seven. Ride seed 3 fails, 5.7 standard deviations low. The two unmodified seeds agree with each other: every quantity's seed-2 mean is within 1.2 seed-3 block standard deviations of seed 3's, but seed 2's 100-cycle blocks scatter 1.7 times more in horizontal kinetic energy and temperature than seed 3's.",
+   "takeaway": "Ride seed 2's failure against the seed-3 baseline is most likely the narrow block scatter of that one baseline run, not the method; seed 3's failure, its start-up low-energy spell, stands against every baseline. The unmodified engine itself overlapped here after 842 cycles, so even the condition that has a baseline is not safe for it over long runs. The experiment's recorded outcome (falsified, because seed 3 fails) does not change; the ledger allows one outcome per experiment, so this collection is recorded in a decision (D0180) and evidence/E0172-seed2-baseline.json.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0171",
+   "question": "Is the unmodified engine's continuation from ride version 2's low-energy state getting past its stall in cycle 219?",
+   "what_was_done": "Read the job's mirrored summary. No new computation.",
+   "result": "At 11:00Z, 8.6 CPU-hours in, it was replaying the same stall in cycle 219, at drive phase 0.9626; the first job reached 0.9635 in 11.9 CPU-hours. Audit clean.",
+   "takeaway": "As the checker predicted, it can only finish if the stall breaks by itself. Following the checker, I brought the fallback forward (D0181): on about Dec 3 02:30Z, if it has not passed cycle 219, the line cancels it and records the experiment as inconclusive from the 99 cycles it completed. A timer is set for that check.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "At Gamma 3.5, f* 0.3, depth 10, may the bulk check for the ride method start from a settled state of the unmodified engine (run it for a while without the method, then switch the method on and compare), instead of starting the method from the initial layer?",
+   "why_it_matters": "The unmodified engine, started from ride version 2's low-energy state, stayed in it for all 99 cycles it ran (horizontal kinetic energy 1.28 against 1.71), so the layer has two lasting states here and which one it settles in during start-up decides pass or fail. The ride method acts almost only during start-up (most captures in the first 10 cycles). Starting from a settled state would test whether the method changes the physics once running, but it is a change of comparison, which is yours to make. This depends only on the 99 cycles already in hand.",
+   "default_if_unanswered": "Keep the comparison as it is (start from the initial layer, settle 20 cycles, measure 100) and report the two-state condition separately, as now."
+  },
+  {
+   "question": "The unmodified engine's second-seed run at this condition ended on a sphere overlap after 842 of 1020 cycles. Should a fresh unmodified run (another seed) be started to get a second 10-block baseline, or is the 8-block comparison enough?",
+   "why_it_matters": "Ride seed 2 passes against the 8-block seed-2 baseline but failed against the seed-3 baseline; only a second full baseline can make that comparison count under the rules. A fresh run costs about 24 CPU-hours on Hatteras and may overlap again.",
+   "default_if_unanswered": "No new baseline run; seed 2's result stays descriptive and the line moves on to the Gamma 5 freezes."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Move to the remaining Gamma 5 freezes: change the capture rule so only a sphere really resting on top of another is captured, and rerun the four conditions that freeze.",
+   "rationale": "The bulk check at the one condition with a baseline is now as settled as the data allow (one clear failure, seed 3's start-up low-energy spell); the acceptance bar also needs ride to complete every grid condition, and four still freeze."
+  },
+  {
+   "direction": "Report to the program that the unmodified engine overlaps at Gamma 3.5, f* 0.3, depth 10 after 842 cycles at seed 2, so baselines there are not guaranteed to complete 1020 cycles.",
+   "rationale": "Other lines (L0020's grapenuts) use the same condition and engine as their reference; a baseline run that ends early changes what comparisons are possible."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 760.088,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0014"
+ ],
+ "decisions_needing_you": [
+  "D0144"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T11:04:00Z",
+  "actual_start": "2026-12-01T11:04:06Z",
+  "ended": "2026-12-01T11:14:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.001,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0171",
+    "reason": "Hatteras 166950, unmodified continuation, stuck replaying the cycle-219 stall; check-in and probable cancel on Dec 3 (D0181), wake timer set."
+   }
+  ],
+  "limits_hit": "The registered 10-block seed-2 baseline could not be built because the unmodified engine overlapped in cycle 843; 8 blocks used, descriptively. Not a machine limit. Sleep and wake not checkable (no pmset on this Linux machine); cores_available is 40 (nproc) less the load average of about 4 (/proc/loadavg). scheduled_start is the minute the run began (the service passed no time); ended is the time written just before the final commit. cpu_hours: local analysis only (seconds); the collected Hatteras job used 20.82 CPU-hours, all before this run. One slip: a second outcome record for E0172 was appended, program check refused it, and the uncommitted line was removed before any commit; disclosed under B0012."
+ }
+}
