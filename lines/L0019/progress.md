@@ -155,6 +155,29 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
+## Status (Dec 1, 02:20Z run: started by E0171 job 166633 TIMEOUT)
+
+E0171 unmodified continuation (166633, A0671) hit its 12 h limit: 219 of 320
+cycles, then one stall in cycle 219 (phase 0.9617 -> 0.9635 in 11.9 CPU-h,
+19.8e9 events; audit clean). evidence/E0171-unmodified-interim.json
+(tools/ride_interim_bins.py, descriptive, NOT the registered judge):
+over cycles 120-218 ke_h 1.277 (baseline 1.712, -75 sd), every 10-cycle bin
+1.24-1.33, no drift; all seven quantities like ride v2.2's continuation over
+220-320 (ke_h 1.279). So v2's low state lasts ~100 cycles without the method.
+Registered window 220-320 not reached -> no outcome yet.
+Continued per BRIEF as job 166950 (7-day limit, no cap, input A0671:out/run,
+checkpoint cycle 210; D0172). Checkpoints are skipped inside a stall, so it
+replays ~12 h first. Local pilot of the resume (210->212) worked.
+Fallback (D0172): if 166950 ends again without passing cycle 219, judge from
+the 99 completed cycles and ask Chris; don't continue again.
+E0172 seed-2 baseline 166635: cycle 512 of 1020 at 02:21Z, 15.1 CPU-h; its
+cycle-134 stall (checker's worry) ended after 3.9 CPU-h
+(evidence/E0172-progress.json). 4-day limit, fine.
+Slip: D0172 was first appended with a 'line_id' field the schema forbids;
+corrected in place before any commit (disclosed in summary).
+Checker's open item: when the 40-120 window is used again, compute it for the
+unmodified control seed too.
+
 ## Status (Nov 30, 15:08Z run: checker's challenges only)
 
 No new experiments; jobs 166633 and 166635 still running at 15:10Z.
@@ -237,18 +260,18 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 
 ## Next
 
-1. Collect E0171 job 166633 (unmodified continuation) and judge:
-   `uv run python tools/ride_window_judge.py E0171 220 evidence/E0171-results.json seed3=<mirror E0151/hatteras-166348/out/run/baseline.json>`.
-   Outcome for E0171.
+1. Collect E0171 job 166950. If it passes cycle 320: judge with
+   `uv run python tools/ride_window_judge.py E0171 220 evidence/E0171-results.json seed3=<mirror E0151/hatteras-166348/out/run/baseline.json>`
+   (it picks up the job with >=320 cycles) and record E0171's outcome. If it
+   times out again stuck: outcome from the interim file + question to Chris.
 2. When 166635 (seed-2 baseline, 1020 cycles) lands: judge seed 2 against
-   ITS OWN baseline (checker's request), rerun
+   ITS OWN baseline, rerun
    `tools/ride_window_judge.py E0172 20 evidence/E0172-results.json seed3=... seed2=<its baseline.json>`
-   and append a note to E0172's outcome.
-3. If the low state needs the method: find what in start-up captures does it
-   (captures match horizontal velocity to the supporter: v1 "fully
-   inelastic" removes horizontal energy). If it does not: ask Chris whether
-   the bulk check should start from a settled unmodified state rather than
-   from the initial condition (a change of comparison -> Chris).
+   and append a note to E0172's outcome. Also unmodified seed 3 vs seed-2 baseline.
+3. Since the low state lasts without the method (interim): the method's role
+   is choosing it during start-up. Ask Chris (with the E0171 result) whether
+   the bulk check may start from a settled unmodified state (change of
+   comparison -> Chris).
 4. Watch for Chris's answers on D0144 (both-codes-stall widening) and
    B0012 (in-place ledger repair); apply them.
 5. Freeze type 2 (capture rule: only a sphere really on top) remains; then
@@ -256,7 +279,8 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 
 ## Jobs in flight
 
-- E0171 166633 (Hatteras, unmodified continuation, 12 h limit).
-- E0172 166635 (Hatteras, unmodified seed-2 baseline continuation to 1020
-  cycles, no cap, 4-day limit; ~20 CPU-h expected).
-- Both restart this line when they end. Fallback wake timer set (see summary).
+- E0171 166950 (Hatteras, unmodified continuation from cycle 210, 7-day
+  limit, submitted 2026-12-01T02:24Z).
+- E0172 166635 (Hatteras, unmodified seed-2 baseline to 1020 cycles, no cap,
+  4-day limit, submitted 2026-11-30T14:08Z).
+- Both restart this line when they end.
