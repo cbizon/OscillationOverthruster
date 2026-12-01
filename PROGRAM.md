@@ -946,6 +946,13 @@ with no code and no runs: `lines/L0009/design.md`.
     and its energy return are dropped.
 - Five choices for Chris end the design.
 
+### L0009, leftover timer, nothing to collect; two explanations corrected (ran Dec 1 06:33Z)
+
+Started by the service: a fallback timer for overlap-depth jobs collected on Nov 30. Summary: `sessions/2026-12-01-L0009.json`.
+
+- Current state: seed 1's stop is rounding error in a contact held through 498 short pieces of a stack's motion (the contact equations predict a change of about 1e-19, the positions moved 3.7e-14), not drift from the equations. The opening rule's velocity test runs only on contacts that would pull, narrower than Chris's words (D0177); that is what lets the risen spheres behind the hand-back snap stay on their plate contacts. f* 0.4 stops on the snap, seed 1 on the rounding error, seed 2 untraced.
+- Next: Chris to say whether the velocity test applies to every contact at a stack start. The line's own work: measure the rounding error per piece and choose a fix, trace seed 2's stop, replace the failing test.
+
 ### L0009, Chris's instruction of Nov 30 23:20: the hand-off bug, every handler checked (ran Dec 1 04:30Z)
 
 Started by the service (timers) and Chris. Summary: `sessions/2026-11-30-L0009-5.json`.

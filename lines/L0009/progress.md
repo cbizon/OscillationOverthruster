@@ -1,5 +1,33 @@
 # L0009 Option four — progress
 
+## Current state (after the Dec 1 06:33Z service run, summary sessions/2026-12-01-L0009.json)
+
+Started by the leftover E0165 fallback timer (jobs 166498/166501/166503 were collected on Nov 30): nothing
+to collect, no jobs, no code change (method/rest tip 6c2750c). Answered the checker's review
+reviews/2026-11-30-L0009-5.json in part:
+- Seed 1 stop = ROUND-OFF build-up, not equation drift: lines/L0009/scripts/s1_drift_decompose.py ->
+  evidence/E0195/s1_drift_decomposition.json: 498 pieces, predicted change -1.3e-19, inside pieces -1.53e-14,
+  joins -2.15e-14, max/piece 5.1e-15, max/join 6.4e-15, deepest -3.77e-14 vs threshold 1.65e-14.
+- D0177: opening rule's velocity test runs only on pulling contacts (_settle/_settle_keep/_stack_span call
+  _opens only on a negative push). Question to Chris restated: apply the rule as written or keep on plate.
+- Line state updated: f* 0.4 stops on snap, seed 1 on round-off, seed 2 untraced; snap also in two side runs.
+
+## What's next (checker challenges still open, do them at the next run)
+
+1. Round-off per piece in held contact gaps, all three layers, growth with piece count; then a recorded
+   decision: threshold scaling with pieces vs reset held gaps to zero at joins (numerics, not for Chris).
+2. Trace seed 2's 6.6158 25-36 stop with TRACE_DT stepping like run_on (diag/pair_span_trace.py).
+3. Count, at stack starts, listed contacts with positive push and gap velocity above _vtol, all three layers.
+4. Start candidates: report counts from E0195 logs (s1 wall-off: 5 sphere-sphere + 1 plate offered, 4 touches;
+   s1 both on: 1 sphere-sphere, 7 touches) and show one sphere-sphere offer's effect.
+5. Replace the failing pinned-trajectory test (decision); report counts from the full test folder (159+1+1).
+6. f* 0.4 replay near 5.30 with SEQ_HANDOFF_FIX=0 + audit: plate hand-off in past runs, old 41-42 overlap.
+7. Chris's answer on the rule question. No Hatteras runs from time zero until Chris has seen results.
+
+## Jobs in flight
+
+- None. No timers set by this run.
+
 ## Current state (after the Dec 1 04:30Z service run, summary sessions/2026-11-30-L0009-5.json)
 
 Chris's Nov 30 23:20 instruction (hand-off bug: check every handler, fix, test seed 1 two ways).

@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0009",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by a leftover fallback timer for three overlap-depth jobs that were already collected on Nov 30, so there was nothing to collect and no experiment was run. The run corrected two points from the checker's last review: seed 1's stop is rounding error building up over 498 short pieces of a stack's motion, not drift from the stack's equations, and the opening rule's velocity test runs only on contacts that would pull, a narrower reading than Chris's words. The question to Chris is restated accordingly; the rest of the checker's challenges wait for the next run with an instruction.",
+ "experiments": [
+  {
+   "experiment_id": "E0195",
+   "question": "Why did seed 1's held contact between spheres 93 and 94 cross the overlap check at 5.936? (Checker challenge to the last run's explanation.)",
+   "what_was_done": "No new run. Split the change in that contact's gap over the stack's last stretch, from the trace saved by the last run, into the change inside each piece of motion, the change at the joins between pieces, and the change the contact's own equations predict.",
+   "result": "Over 498 pieces the equations predict a change of about one ten-millionth of a trillionth (1.3e-19). The gap read from the positions instead fell by 1.5e-14 inside pieces and 2.2e-14 at the joins, at most about 5e-15 in any one piece and 6e-15 at any one join, reaching -3.8e-14 against a check limit of 1.65e-14.",
+   "takeaway": "The last summary's explanation was wrong: this is rounding error in coordinates of order ten, piling up over many short pieces, and the check this tight will stop any contact held long enough. It is a numerics problem for the line to settle, not a question for Chris."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Your rule of Nov 30 says a contact opens at a stack start if its gap grows with a positive velocity beyond round-off. The code applies that velocity test only to contacts that would pull; a plate contact that still pushes is never tested, even when the sphere is moving up off the plate at 1e-11 to 1e-5 per unit time. Those spheres rise inside their stacks and are set back onto the plate when the stack ends, which pushes them into a neighbour: this stops f* 0.4 and two side runs. Should the code apply your rule as written (every listed contact at a stack start is tested, and a rising one opens), or keep such a sphere on the plate?",
+   "why_it_matters": "It decides whether these spheres leave the plate, and either answer removes the stop at f* 0.4. The last summary put this as an open choice; it is really a narrower reading of a rule you already gave.",
+   "default_if_unanswered": "Leave the code as it is and do the line's own work: measure the rounding error in held contacts in all three layers, trace seed 2's stop, and replace the failing test."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Measure the rounding error per piece in held contact gaps in all three layers, and its growth with the number of pieces, then decide (as a recorded numerics choice) between an overlap limit that grows with the number of pieces and putting held contacts back to zero gap at each join.",
+   "rationale": "It is what now stops seed 1, and the checker showed any long-held contact will cross the current limit; it is the line's own problem."
+  },
+  {
+   "direction": "Trace seed 2's 6.616 stop (spheres 25 and 36) with the replay stepped exactly like the run.",
+   "rationale": "It is the only stop of the three layers not traced; step ends change the trajectory."
+  },
+  {
+   "direction": "Replay f* 0.4 around 5.30 with the hand-off fix off and its audit on; replace the method test that pins the old trajectory.",
+   "rationale": "Settles whether the plate hand-off ever happened (and the old 41-42 overlap), and makes the method tests pass as Chris required."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 687.8,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 2.6,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T06:33:00Z",
+  "actual_start": "2026-12-01T06:33:48Z",
+  "ended": "2026-12-01T06:38:32Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. This Linux worker has no pmset, uptime or ps, so sleep could not be checked; load from /proc/loadavg was about 3.5 of 40 cores. No jobs were run; the only computation was a seconds-long analysis of an existing trace."
+ }
+}
