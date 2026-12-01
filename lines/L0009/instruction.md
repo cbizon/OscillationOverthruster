@@ -183,3 +183,50 @@ Finding and fixing bugs like this is your job, not mine. When an event the searc
 3. **Test the fix on seed 1 in two ways.** First, rerun seed 1 from its saved state at t = 5.90 with the stack-start wall contact turned off. Show that the wall cycle is gone because of the fix, not because of the stack-start contact. Then rerun with both in place, and report how far seed 1, seed 2 and f* 0.4 get from their saved states and what stops them, with the same overlap and loop reporting as before.
 
 Do not run the layers from time zero on Hatteras until I have seen these results. Method tests must pass.
+
+## 2026-12-01 15:47, Chris, from a discussion
+
+The stack method is stopped. Integrating a network of contacts is a soft-sphere code under another name, and most of its rules exist to deal with slip left over when a slow touch is made to stick. Do not fix or extend it. The code stays on its branch as it is.
+
+A different method replaces it, in a new line. This run closes out the stack work, opens that line, and prepares its branch. It builds none of the new method.
+
+**Asked:**
+
+1. **Close out the stack work.** Update this line's state to say, in a few plain statements, how far the stack method got and that I stopped it and why. For each of the checker's open challenges, say in one line that it is withdrawn because the method is stopped; do not work on them. My answer to the opening-rule question is that it no longer matters. I will pause this line after this run.
+
+2. **Open a new line, a child of this one, for the method below.** Name it "Option four, rolling contacts". Write its purpose from the section below. Copy the section "The rolling-contact method" below, word for word, into the new line's instruction file as its first entry, saying it is my text from this entry. Write the method as that line's pinned algorithm. The line starts as proposed; I will make it active.
+
+3. **Prepare its branch.** Make `method/roll` from `main`. Bring over from the stack branch only the part for a ball stuck to the plate: capture, the closed-form ride with plate friction, release, the collision search against a stuck ball, zero-gap booking and the round-off overlap check. Bring no stack code. List what you copied and what you left. Its own tests must pass, and the frozen tests must pass with the rest speed at zero.
+
+### The rolling-contact method
+
+2D only for now.
+
+**The idea.** A slow touch ends the approach and the slip at once. What is left is rolling, which is slow: a ball goes over the ball under it on about the time scale of the plate. So a ball in lasting contact is in one of three states.
+
+- **Stuck to the plate.** As built: it follows the plate, and slides against plate friction until it rolls.
+- **Rolling on one ball.** It keeps its distance from the ball under it and moves on an arc around it. Its spin follows from rolling.
+- **Frozen.** It moves rigidly with the plate.
+
+**Rules.**
+
+1. Every touch is judged by its approach speed, whatever state the two balls are in. The rest speed stays 0.01.
+2. A fast touch is an ordinary collision between the two balls, by the engine's own law. If a ball in it has supports, its new velocity is then resolved against each support at the same instant, by this same speed rule, before anything else is handled.
+3. A slow touch removes the approach and the slip at that contact, and the contact holds. The energy removed is booked. A free ball that slowly touches the plate is stuck. A free ball that slowly touches a stuck, rolling or frozen ball rolls on it.
+4. A rolling ball does not move the ball under it. The lower ball's path is taken as given, the way a ball stuck to the plate does not move the plate. Then the rolling ball has one unknown, its angle, and one equation: a pendulum upside down, driven by the lower ball's acceleration. For a lower ball that only follows the plate it is θ'' = (5 / 7D) · (g + plate acceleration) · sin θ. Write the general form, with the lower ball's own acceleration and spin, in the pinned file.
+5. That equation is integrated once, when the contact forms, to round-off tolerance, and stored as a path for the collision search. It is integrated again only when the lower ball's path changes. Nothing is solved jointly, however many balls are piled up: each is solved alone, from the bottom up.
+6. Rolling ends when the push between the two balls reaches zero (the ball is free), at a fast touch (rule 2), or when the ball freezes (rule 7). The friction limit is not applied to a rolling contact; count how often rolling would have needed more than 0.5 × the push.
+7. A ball freezes when it holds two slow contacts that prop it up: straight down lies between the two contact directions, and it is not moving away from either. The plate and a side wall count as contacts.
+8. A frozen ball is released with the plate, when the plate's downward acceleration reaches g. If one of its supports leaves, it is looked at again: with one support left it rolls on it, with none it is free.
+9. If a ball's second support is itself still rolling, nothing special is done. That support running into the frozen ball is a touch like any other. That support rolling away is a support leaving.
+
+**Not allowed.** No joint solve over several balls. No sliding state between balls. No tolerance beyond round-off; the overlap check stays as it is. Where the rules above do not say what happens, write the case down in the pinned file with the choice you made, and tell me; do not add a rule quietly. A handler that loops or leaves a found event undone is a bug for you to trace and fix in the same run.
+
+**Asked:**
+
+1. **Small cases first.** One ball rolling on a ball stuck to the plate: compare its angle against time, and its lift-off, with a separate integration of the equation, and report how well the energy books close. Then three balls: a ball landing slowly on a rolling ball; a rolling ball reaching a second support and freezing; a frozen ball losing a support.
+2. **Then the three 2D test layers** (seed 1 and seed 2 at f* 0.3, seed 1 at f* 0.4) from time zero, on this computer, with a CPU cap. For each: how far it gets and what stops it; the CPU cost per cycle against the unmodified engine; the share of balls free, stuck, rolling and frozen through a cycle.
+3. **Does freezing climb from the plate?** Count how often a ball lands slowly on a ball that is still rolling, how often a frozen ball's support is still rolling, and how often a frozen ball loses a support.
+4. **Where does the known error show?** A rolling ball does not press on the ball under it. Say where that shows up in what you measured.
+
+No Hatteras runs until I have seen the small cases. For each rule, show that it acted: how often its path ran, and the first place a layer differs from the unmodified engine.
