@@ -1,6 +1,6 @@
 # Wider box: how far each loop got in Gamma, width 200 against the paper's width 100
 
-Updated 2026-11-30 from evidence/E0076-results.json, evidence/E0075-results.json and evidence/E0074-results.json, by tools/l0018_pinned_ranges.py. One seed per box and f*.
+Updated 2026-12-01 from evidence/E0076-results.json, evidence/E0075-results.json and evidence/E0074-results.json, by tools/l0018_pinned_ranges.py. One seed per box and f*.
 
 Each loop changes Gamma (peak plate acceleration over gravity) in steps of 0.05 and holds 25 cycles a step. The *floor* is the lowest Gamma completed going down, the *top* the highest completed going up; in brackets is why the next step stopped and at what Gamma: a CPU cap (the step ran out of its CPU-time allowance, so the stop measures the budget, not the physics), an overlap (two spheres found overlapping) or a stall (simulated time stopped advancing). Width 200 holds four times as many spheres (240000 against 60000) at the same depth.
 
@@ -48,8 +48,8 @@ Width 100 completed all 213 steps at every f*. No step has stopped at width 200 
 | 0.74 | all 213 steps | 1.7 (down) | 89.9 | 10.1 |
 | 0.65 | all 213 steps | 1.7 (down) | 101.0 | 9.9 |
 | 0.57 | all 213 steps (finished after resuming) | 1.7 (down) | 110.1 | 10.1 |
-| 0.50 | 187 of 213 steps, cancelled with no stop; running again | 3.0 (down) | 101.1 | 9.9 |
-| 0.44 | 164 of 213 steps, cancelled with no stop; running again | 4.15 (down) | 101.1 | 9.8 |
+| 0.50 | all 213 steps (finished after resuming) | 1.7 (down) | 117.3 | 9.9 |
+| 0.44 | all 213 steps (finished after resuming) | 1.7 (down) | 127.5 | 9.8 |
 | 0.38 | 141 of 213 steps, cancelled with no stop; running again | 5.3 (down) | 101.1 | 9.7 |
 | 0.33 | 116 of 213 steps, cancelled with no stop; running again | 6.55 (down) | 101.1 | 9.7 |
 | 0.30 | 100 of 213 steps, cancelled with no stop; running again | 6.65 (up) | 101.1 | 11.1 |
