@@ -29,3 +29,7 @@ You asked:
 Answer:
 
 Keep it going, see below
+
+## 2026-12-01 16:02:07, Chris, from the dashboard
+
+These patterns really don't match what I expect.   See the 1998 paper for an experimental diagram, and also a set of points made with (basicallly) this algorithm.  Compare the patterns by eye.  Make pictures at nearby points for me to evaluate.  Also show me pictures of the patterns at a grid of points so we can see if what the pattern looks like matches the patten finder's approach.  Also, try to fill in the sub-sub-harmonic patterns at higher gamma.. You may not be able to go from the flat state, but can start in a patterned state and go up and down.
