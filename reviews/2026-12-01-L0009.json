@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0009",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This five-minute run, started by a leftover timer with no instruction, can be trusted on what it did: its account of seed 1's stop now matches the data (I reproduced the split exactly, and it behaves like a random walk of rounding error), and the code does run the opening rule's velocity test only on contacts that would pull, as its new decision says. Chris should know two things. First, the question put to him asks whether to apply a rule he already gave in words that cover these contacts, and the default if he does not answer is to keep the code narrower than his rule. Second, four of the seven challenges from the last review, and part of a fifth, were put off to 'the next run with an instruction' although this run had most of an hour left and needed no instruction to do them.",
+ "findings": [
+  {
+   "title": "The default for the question to Chris keeps the code narrower than the rule Chris already gave.",
+   "detail": "Chris's Nov 30 18:10 rule says a contact opens at a stack start if its gap grows with a positive velocity beyond round-off, and that the same rule applies at every stack start. The new decision (D0177) records that the code tests this only on contacts that would pull. The summary's question asks Chris whether to apply the rule as written or to keep risen spheres on the plate, and its default, if he does not answer, is to 'leave the code as it is'. So the default keeps a known departure from an instruction in place. The question also says either answer 'removes the stop at f* 0.4'; that is plausible but not shown by any run.",
+   "action": "If Chris does not answer, apply the rule as worded (test every listed contact at a stack start, open the rising ones), say so as the default, and report where the replay first differs from the current code and how often the new path ran. Do not state that either option removes the f* 0.4 stop until a replay shows it."
+  },
+  {
+   "title": "Four of the last review's seven challenges, and part of a fifth, were put off with no reason except that no instruction came.",
+   "detail": "The run ended at 06:38, five minutes after it started, with the line's usual hour mostly unused and the machine idle. It corrected the seed 1 explanation and recorded the opening-rule decision, and the line's state now says correctly which layer stops on what (that challenge is closed). Not done: counting, at stack starts, contacts that push but whose gap grows faster than round-off; tracing seed 2's stop at 6.616 (spheres 25 and 36); reporting the start-candidate counts already in the logs (these sit only in the progress file, not in the summary); replacing the failing method test; and the f* 0.4 replay near 5.30 with the audit on. CLAUDE.md asks each run to answer every open challenge on its line. Several of these are short replays or reading existing logs, and none needs Chris.",
+   "action": "At the next run, do these before anything else, or for each one give the reason it cannot be done in that run. The start-candidate counts and the failing-test replacement need no new simulation."
+  },
+  {
+   "title": "The run says a check this tight will stop any long-held contact, from one contact in one layer.",
+   "detail": "The split of seed 1's 93-94 gap supports the claim for that contact: the 498 changes inside pieces and 497 at joins are balanced in sign (238 down and 233 up inside, 136 down and 117 up at joins), and their totals, about -1.5e-14 and -2.2e-14, are within one typical spread of a random walk of that many steps (about 3.7e-14 and 4.2e-14). At about 2.5e-15 a piece, a random walk crosses the 1.65e-14 threshold within tens to a few hundred pieces, so the line's wording 'can cross' is fair. The summary's stronger 'will stop any contact held long enough' rests on this one contact. More than half the total comes from the joins, where a held gap should not change at all if positions are carried over exactly.",
+   "action": "In the planned per-piece measurement in all three layers, report the inside-piece and join parts separately, and check whether the join part can be removed by carrying positions over exactly before choosing a looser threshold."
+  }
+ ],
+ "checked": [
+  "Rerunning the run's script on its saved seed 1 trace reproduces the drift split file exactly: 498 pieces, predicted change about 1.3e-19, about -1.5e-14 inside pieces, -2.2e-14 at joins, deepest -3.8e-14 against a threshold of 1.65e-14.",
+  "Every number in the summary appears in that file or in the last run's evidence.",
+  "The method branch calls the opening test only when the contact modes solve to a negative push or a push reaches zero inside a span, in all three places the new decision names, while the test's own docstring states the full rule.",
+  "The line's new state says that f* 0.4 stops on the hand-back snap, seed 1 on rounding error in a held contact, and that seed 2 is untraced, as the last review asked.",
+  "The leftover timer's overlap-depth experiment (E0165) has its outcome recorded on Nov 30, so there was nothing to collect.",
+  "No claims were proposed or changed, and none is open on this line.",
+  "Program check passes; the latest approval (Nov 30 04:39) predates this run.",
+  "The data folder is 2.6 GB of 15 allowed, 59 GB of disk is free (40 required), the scratch folder is empty, no jobs are listed as running, and nothing was written outside the two program folders except tool caches."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Open challenges from the checker's review of the last run (reviews/2026-11-30-L0009-5.json).",
+   "verdict": "partly",
+   "finding": "The run had no instruction, so the open challenges were its only work. Two were answered well: the seed 1 explanation, and the opening-rule decision with a restated question. A third, the line note's wording, was closed through the new state. The other four, and the counting part of the opening-rule challenge, were put off. Nothing in the run went to work nobody asked for."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started within a minute of its 06:33 schedule and ended at 06:38 with everything committed. It used only seconds of CPU on an idle machine, so the machine limited nothing. What limited the work was the run's own choice to stop early.",
+  "discrepancies": [
+    "This worker has no pmset, so sleep could not be checked here either; the run lasted five minutes, so little could have been missed."
+  ]
+ }
+}

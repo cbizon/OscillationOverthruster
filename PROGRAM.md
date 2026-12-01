@@ -298,6 +298,20 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0021 (checking Moon et al. 2004): nothing new finished; checker's wording points answered (ran Dec 1 06:24Z)
+
+Started by the service (timer for the settled onset loop, already
+collected). Summary: `sessions/2026-12-01-L0021-2.json`.
+
+- The two-start holds at the onset (E0197, 18 Hatteras jobs) and the squares
+  jump test (E0188) are still running, audits clean.
+- The line's state now calls the settled loop mostly 200 to 300 cycles a
+  step near the onset (a modest slowing, not a slow limit), names the holds
+  as the slow-ramp check, and says two settled seeds went down with 9 waves
+  and came up with 8.
+- Next: E0188 timer 07:09Z; collect and judge E0197 at 09:45Z or when its
+  jobs end.
+
 ### L0021 (checking Moon et al. 2004): settled onset loop also shows no hysteresis; holds at the onset running (ran Dec 1 05:16Z)
 
 Started by the service (timer, jobs ended). Summary: `sessions/2026-12-01-L0021.json`.
@@ -945,6 +959,13 @@ with no code and no runs: `lines/L0009/design.md`.
   - the paper's restitution of 0.4 on frozen spheres, its periodic check
     and its energy return are dropped.
 - Five choices for Chris end the design.
+
+### L0009, leftover timer, nothing to collect; two explanations corrected (ran Dec 1 06:33Z)
+
+Started by the service: a fallback timer for overlap-depth jobs collected on Nov 30. Summary: `sessions/2026-12-01-L0009.json`.
+
+- Current state: seed 1's stop is rounding error in a contact held through 498 short pieces of a stack's motion (the contact equations predict a change of about 1e-19, the positions moved 3.7e-14), not drift from the equations. The opening rule's velocity test runs only on contacts that would pull, narrower than Chris's words (D0177); that is what lets the risen spheres behind the hand-back snap stay on their plate contacts. f* 0.4 stops on the snap, seed 1 on the rounding error, seed 2 untraced.
+- Next: Chris to say whether the velocity test applies to every contact at a stack start. The line's own work: measure the rounding error per piece and choose a fix, trace seed 2's stop, replace the failing test.
 
 ### L0009, Chris's instruction of Nov 30 23:20: the hand-off bug, every handler checked (ran Dec 1 04:30Z)
 
