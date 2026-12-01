@@ -1,0 +1,190 @@
+{
+ "experiment_id": "E0195",
+ "code": "method/rest bbd8c23 (E0194's hand-off fix + the inner-pair tie fix)",
+ "inputs": "runs/E0194/{s1,s2,f4}_start.pkl (= E0192 start states: seed 1 t 5.90, seed 2 6.33, f* 0.4 5.33)",
+ "artifact": "A0676 (runs/E0195)",
+ "tests": "134 pass, 1 fails (test_a_slow_touch_on_a_rider_hands_a_stack_to_python, the old pinned-trajectory test; unchanged, it pins the first stack event of an older build)",
+ "runs": {
+  "s1_fix": {
+   "stopped_by": "overlap",
+   "cpu_s": 49.307066801,
+   "handler_calls": 61,
+   "report": {
+    "found_by": "scan after handler",
+    "kind": "pair",
+    "who": [
+     83,
+     93
+    ],
+    "depth": 4.618527782440651e-14,
+    "threshold": 1.5754409279009097e-14,
+    "t": 5.9074385252397725,
+    "last_call": {
+     "name": "_on_span_end",
+     "t": 5.9074385252397725,
+     "i": 83,
+     "j": -1,
+     "moved": {
+      "broken": 1,
+      "sphere_time": 0.0005931638557079566,
+      "handoff_done_plate": 1
+     }
+    }
+   },
+   "new_paths": {
+    "handoff_done_wall": 1,
+    "handoff_log": [
+     [
+      5.904301844772393,
+      92,
+      "wall",
+      0.010739562816710261
+     ],
+     [
+      5.9074385252397725,
+      83,
+      "plate",
+      0.026256606128558662
+     ]
+    ],
+    "inner_ties": 3,
+    "inner_ties_won": 3,
+    "handoff_done_plate": 1
+   },
+   "pulls": 15,
+   "sliding_stopped_within_1e9": 0
+  },
+  "s1": {
+   "stopped_by": "overlap",
+   "cpu_s": 351.258223243,
+   "handler_calls": 228,
+   "report": {
+    "found_by": "scan after handler",
+    "kind": "pair",
+    "who": [
+     93,
+     94
+    ],
+    "depth": 2.9976021664879227e-14,
+    "threshold": 1.653408686829394e-14,
+    "t": 5.936227139077624,
+    "last_call": {
+     "name": "_on_span_end",
+     "t": 5.936227139077624,
+     "i": 82,
+     "j": -1,
+     "moved": {
+      "spans": 1,
+      "segments": 201,
+      "sphere_time": 0.00443688368323869,
+      "floor_rolled": 7,
+      "held_projected": 1,
+      "wall_cuts": 1,
+      "inner_joined": 1
+     }
+    }
+   },
+   "new_paths": {
+    "inner_ties": 3,
+    "inner_ties_won": 3,
+    "wall_plate_ties": 1,
+    "handoff_done_plate": 2,
+    "handoff_log": [
+     [
+      5.923066888381409,
+      83,
+      "plate",
+      0.015771946873347487
+     ],
+     [
+      5.925713101071165,
+      92,
+      "plate",
+      0.012739558249427551
+     ]
+    ]
+   },
+   "pulls": 21,
+   "sliding_stopped_within_1e9": 0
+  },
+  "s2": {
+   "stopped_by": "overlap",
+   "cpu_s": 157.486214057,
+   "handler_calls": 166,
+   "report": {
+    "found_by": "scan after handler",
+    "kind": "pair",
+    "who": [
+     25,
+     36
+    ],
+    "depth": 6.030953514368775e-12,
+    "threshold": 1.0607599421432486e-14,
+    "t": 6.6157820218165115,
+    "last_call": {
+     "name": "_on_span_end",
+     "t": 6.6157820218165115,
+     "i": 25,
+     "j": -1,
+     "moved": {
+      "split": 1,
+      "sphere_time": 0.0014259732051797869
+     }
+    }
+   },
+   "new_paths": {},
+   "pulls": 6,
+   "sliding_stopped_within_1e9": 0
+  },
+  "f4": {
+   "stopped_by": "overlap",
+   "cpu_s": 206.701210595,
+   "handler_calls": 56,
+   "report": {
+    "found_by": "scan after handler",
+    "kind": "pair",
+    "who": [
+     20,
+     29
+    ],
+    "depth": 3.0972446829480305e-11,
+    "threshold": 8.076428017909851e-15,
+    "t": 5.33243872337518,
+    "last_call": {
+     "name": "_on_stack_hit",
+     "t": 5.33243872337518,
+     "i": 30,
+     "j": 37,
+     "moved": {
+      "broken": 1,
+      "sphere_time": 0.003024142923756301
+     }
+    }
+   },
+   "new_paths": {},
+   "pulls": 6,
+   "sliding_stopped_within_1e9": 0
+  }
+ },
+ "switches": {
+  "s1_fix": "hand-off fix on, stack-start wall contact off",
+  "s1": "both on",
+  "s2": "both on",
+  "f4": "both on"
+ },
+ "traces": {
+  "s1_fix_83_93": {
+   "file": "evidence/E0194/trace_s1_fix.json (after_tie_fix)",
+   "summary": "Stop 5.9074385252 83-93 4.6e-14 (threshold 1.6e-14). The span from 83's join is cut at the plate (83 reaches it); the stack breaks; sphere 93, which has a plate contact in the stack, is handed back as a rider and its height set onto the plate: it was 1.69e-11 above it, so it moves down 1.69e-11, into 83 (their contact gap was +2.3e-14 at the cut). Same mechanism as the f* 0.4 stop (sphere 20, 4.1e-9 above the plate, into 29). The plate hit of 83 itself was carried out by the new path."
+  },
+  "s2_replay_one_shot": {
+   "file": "evidence/E0195/s2_trace.json",
+   "summary": "A replay of seed 2 from 6.33 to 6.62 in one run_to call (no 0.01 step ends, so stacks are not paused and restarted at step ends) follows another trajectory and stops earlier: 6.365982885189205, 54-60 4.3e-13, after a fast hit 54-61 broke a stack; 54 was handed back 3.4e-10 above the plate and set down into 60. So the hand-back snap also appears in seed 2; the run's own stop (25-36 at 6.6158, after a split at an opening contact) is not yet traced."
+  },
+  "step_boundaries": "Trajectories depend on where run_to's steps end (stacks paused and restarted at each step end); a replay must use the same steps to reproduce a stop.",
+  "s1_93_94": {
+   "file": "evidence/E0195/s1_trace.json",
+   "summary": "Stop 5.936227139077624, 93-94 3.0e-14 (threshold 1.65e-14), after an inner join of another pair in a 10-sphere stack. 93 and 94 have a contact in that stack throughout. Over the span from 5.9357834507093 to 5.936227139077624 (498 pieces) their contact gap, read from the stored motion, drifts from +5.3e-15 to -3.0e-14 (-3.5e-14 at its deepest). The overlap check runs after each handler call, so it sees this at the span end. Not a hand-off and not a missed crossing: drift of a held contact's gap inside a long-lived stack, at about twice the round-off threshold. Reproduced exactly by pair_span_trace.py with TRACE_DT=0.01."
+  }
+ }
+}
