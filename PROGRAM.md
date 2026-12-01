@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0021 (checking Moon et al. 2004): squares jump test reached Gamma 3.0 in one seed; four holds done (ran Dec 1 07:29Z)
+
+Started by the service (timer to follow E0188; four E0197 jobs ended).
+Summary: `sessions/2026-12-01-L0021-3.json`.
+
+- Squares jump test (E0188): seed 21 is at Gamma 3.0 with a finite pattern
+  and ends about Dec 2 16:00Z; Gamma 3.0 runs at about 41 s a cycle, so the
+  5-day job limit suffices and no continuation is needed. Seeds 22 and 23
+  are still settling the flat layer at Gamma 1.5.
+- Two-start holds (E0197): 4 of 18 finished cleanly; judged at 09:45Z or
+  when the rest end.
+- Next: timers 09:45Z (E0197) and 15:32Z (E0188).
+
 ### L0021 (checking Moon et al. 2004): nothing new finished; checker's wording points answered (ran Dec 1 06:24Z)
 
 Started by the service (timer for the settled onset loop, already

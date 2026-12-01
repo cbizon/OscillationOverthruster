@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0021",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It was a seven-minute progress check, and every number in it matches the mirrored job files, whose checksums are unchanged. Nothing was judged and no claim changed. Chris should know two things. The earlier worry that the squares jump test would need several continued jobs was wrong: the jobs have a five-day limit, and the run corrects this. Two of the three seeds are stuck settling a flat layer, because the settle rule compares noise with noise. That costs about two and a half hours per extra block, and nothing yet says what happens if they are still stuck in three days.",
+ "findings": [
+  {
+   "title": "The two jump-test seeds still settling have about three days left before they could run out of job time, and the line has no plan for that",
+   "detail": "Seeds 22 and 23 failed the settle rule at 200 cycles. I recomputed the rule from their block amplitudes. Each pair of earlier blocks happened to agree closely (0.0124 and 0.0105; 0.0266 and 0.0275), so the allowed change was tiny (about 0.002 and 0.001). The later blocks are higher by 0.016 and 0.007, all at noise level (the pattern at Gamma 3.0 is about 1.3). The run's explanation is right. The arithmetic of its 'about 1400 more settling cycles' also holds: five days minus 12.4 hours elapsed, minus 3000 cycles at 41 seconds, is about 73 hours, or about 1390 cycles at 190 seconds. A seed must therefore be at Gamma 3.0 by about Dec 4 08:00 UTC, or it times out before finishing its 3000 cycles. The rule usually passes within a few blocks, so this is probably fine, but it is not guaranteed. The 'next' field says nothing about it.",
+  "action": "Add to 'next': if seed 22 or 23 has not reached Gamma 3.0 by about Dec 3 12:00 UTC, restart it from its last Gamma 1.5 checkpoint with the jump forced (a decision record, applied to all seeds that have not yet jumped). Report the jump cycle of every seed with the result."
+ },
+  {
+   "title": "The line's note and state are stamped six minutes after the commit that contains them, the same slip flagged in the Nov 30 review",
+   "detail": "The note and update in the line ledger carry 07:40:00 UTC. They were committed at 07:34:14, and the summary gives 07:36 as the end. A round, future time again stands in for the clock. The order is harmless here because nothing was registered. But the Nov 30 review asked for timestamps taken from the clock, and this run did not do that.",
+  "action": "Take every record's 'at' from the clock at the moment of writing (for example, `date -u +%FT%TZ`), never a planned or rounded time."
+ },
+  {
+   "title": "The wake time for following the jump test differs between the line's 'next' (15:30) and the progress file and summary (15:32)",
+   "detail": "Minor. The two-minute difference has no effect, but the line's 'next' is what Chris reads.",
+  "action": "Use one time in both places at the next update."
+ }
+ ],
+ "checked": [
+  "The run had no instruction (the timer and four ended jobs started it), so the empty answers list is right. All of its work served the line's own plan.",
+  "No claims were proposed or changed. The line has no open claims or challenges. The open blockers listed are unchanged.",
+  "My Dec 1 review was answered in the line's state. The settled loop is called 'mostly 200 to 300 cycles a step... a modest slowing rather than a slow limit'. The 9-wave-down, 8-wave-up wording is in the state. The holds' conclusion is worded in 'next' as I asked.",
+  "All 28 mirrored files cited by the progress evidence match their recorded SHA-256.",
+  "Seed 21's figures match the job logs: 200 settling cycles in 37,257 seconds (186 seconds a cycle), then 150 cycles at Gamma 3.0 in 6,201 seconds (41 seconds a cycle). Block amplitudes are 1.31, 1.36 and 1.29 at Gamma 3.0 against about 0.03 flat. Every block's energy audit is clean (worst residual below one part in ten million million) and there are no slow episodes.",
+  "Seed 21 passes the settle rule at 200 cycles and seeds 22 and 23 fail it, as stated (recomputed from the rule's code).",
+  "The five-day job limit is in the job records (time limit five days for all three jump-test jobs). The end estimate of about Dec 2 16:00 UTC follows from a 05:27 UTC jump and 41 seconds a cycle.",
+  "The four finished holds are the pattern starts at Gamma 2.0 (seeds 51, 52, 53) and Gamma 2.1 (seed 51), per the job map. Their last blocks at 2.0 lie between 0.34 and 0.60 (from about 0.7), and at 2.1 they stay at 0.86, as stated. The run correctly withholds a verdict until the flat-start partners finish.",
+  "program check passes. The weekly CPU budget is at 7% (688 of 10000 hours). The only approval in the last day (Nov 30 04:39) predates this run.",
+  "Disk is 59 GB free (floor 40), sequel-data is 2.6 GB (ceiling 15), and sequel-data/tmp is empty. Nothing new outside the program folders except tool caches and sockets."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A seven-minute read-only run that started on time and did what the timer asked: read progress, recorded the ended jobs, updated the line. Nothing on the machine limited the science. The long jobs run on Hatteras within their limits.",
+  "discrepancies": [
+   "The start (07:29:06) and end (07:36) agree with the commit at 07:34:14. The line records' 07:40 stamp does not (see findings).",
+   "Sleep and wake could not be checked: pmset does not exist on this Linux machine, as the summary says. The load average is now about 4.5 on 40 cores, consistent with the 37 cores recorded as available."
+  ]
+ }
+}
