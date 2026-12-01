@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0016",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because six of the twenty baseline loops started at Gamma 6 failed. All six are the unmodified engine stopping on two overlapping spheres within the first 13 cycles of the Gamma 6 start, at f* 0.30, 0.33 and 0.38, on both the down and the up loop. The other fourteen loops are running; at f* 0.74 the start held 100 cycles and the loops are stepping down and up.",
+ "experiments": [
+  {
+   "experiment_id": "E0206",
+   "question": "Can the unmodified engine reach the patterns that repeat every four cycles, above Gamma 5.5, if it starts at Gamma 6 instead of climbing from below?",
+   "what_was_done": "Collected the six jobs that ended and read their outputs; checked the progress of the fourteen still running.",
+   "result": "At f* 0.30 the layer ran thirteen cycles at Gamma 6 and then the engine found two spheres overlapping and stopped; at f* 0.33 and 0.38 it stopped in the first cycle. Before stopping, the layer spent most of its events on very small bounces against the plate: at f* 0.33 about seventeen thousand events per sphere in one cycle, more than a hundred times the usual rate. Every energy check on those cycles passed. The down and up loops at each frequency failed at the same moment, as expected from the same start. At f* 0.74 the start finished all 100 cycles and the loops had reached Gamma 5.5 going down and 6.3 going up; the other six frequencies were still in their start.",
+   "takeaway": "Three of the ten frequencies get no high-Gamma data from the loose start. One more failure would falsify the expectation that at least seven of ten starts complete. These three will be restarted from a settled patterned layer taken from a neighbouring frequency, as the instruction suggested, once one exists.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Start f* 0.30, 0.33 and 0.38 at Gamma 6 from the patterned layer of f* 0.27 or 0.44 after its 100-cycle start, and run the same down and up loops",
+   "rationale": "The loose drop at Gamma 6 fails at these frequencies; a settled layer avoids the drop and is the start Chris suggested. Six Hatteras jobs, a few CPU-hours each."
+  },
+  {
+   "direction": "Hold the baseline for 300 cycles at four points where it disagrees with the paper: f* 0.30 at Gamma 3.6 and 4.0, and f* 0.74 at Gamma 3.2 and 4.0",
+   "rationale": "Separates unsettled 25-cycle steps from a real difference with the paper, and tests the onset lag the checker pointed out."
+  },
+  {
+   "direction": "Relabel the fast-pass diagrams with a strength threshold relative to the near-flat level at each frequency",
+   "rationale": "The fixed 0.5 D^2 threshold hides patterns at f* 0.5 and above in every line that uses it."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 773.6,
+   "limit": 10000
+  },
+  "disk_gb": {
+   "spent": 2.6,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T23:18:00Z",
+  "actual_start": "2026-12-01T23:18:07Z",
+  "ended": "2026-12-01T23:22:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 34.4,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0206",
+    "reason": "Fourteen Hatteras loops still running (expected 3 to 10 hours each); a job ending or the existing wake timer restarts the line."
+   }
+  ],
+  "limits_hit": "none. pmset is not available on this machine (Linux), so sleep and wake could not be checked; command times show no gap. The six failed jobs used 2.96 CPU-hours on Hatteras together. At the end the shared scratch folder was emptied with rm; it had been empty at 23:20Z, but other lines share it (B0014), so anything another line put there in between would have been removed."
+ }
+}
