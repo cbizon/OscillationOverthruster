@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the continuation of the Gamma 1.95 quench run finished. The question was whether the weaker, wandering square pattern left after dropping a settled pattern from Gamma 2.2 to 1.95 (f* 0.27, no friction) would lock into a steady lattice given more time, as the 1.8 run did. It did not: 800 cycles after the drop it is still a patterned but rearranging state, far from flat, so the registered 'locks' hypothesis is falsified for this seed. Nothing is called hysteresis until the settled way up of the f* 0.27 loop is read.",
+ "experiments": [
+  {
+   "experiment_id": "E0203",
+   "question": "Is the weaker, wandering pattern after the drop to Gamma 1.95 just a slow transient that ends in a steady square lattice, as the 1.8 run turned out to be?",
+   "what_was_done": "Continued the 1.95 run for exactly 400 more cycles from its last saved state on the cluster (cycles 400 to 800 after the drop), recording the pattern amplitude in 25-cycle blocks and height snapshots. The continuation starts exactly where the old run ended: the first stored height map is identical to the last one.",
+   "result": "It did not lock. Over the last 100 cycles the amplitude averaged 1.16 sphere diameters but moved by 0.16 between 25-cycle blocks (the registered limit for a steady lattice was 0.05); over the 400 new cycles the blocks went between 1.06 and 1.32 with no trend. The shape is between squares and stripes: snapshots show square cells with defects that keep moving, some joined into short stripes. Energy bookkeeping clean, no slowdowns, 4.8 CPU-hours.",
+   "takeaway": "At 1.95 the dropped pattern survives as a pattern but is not steady, unlike the clean, locked lattices at 1.8, 1.85 and 1.9. Why is unexplained, and it is one seed. It does not change what the quench test can say yet: the dropped pattern is alive at 1.8 to 1.95 and dead at 1.7, and whether the slow way up is flat at those Gammas is known only when the f* 0.27 loop's job ends, around Dec 4."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "Once the 1.85 seed repeats are in, run one quench drop to 1.85 in a box whose width is not a whole number of 33-diameter wavelengths (for example 115 diameters).",
+   "rationale": "All quench runs so far fit exactly three wavelengths across the box; the locked lattices at 1.8 to 1.9 could be helped by that fit, and the unsteady state at 1.95 could be the box frustrating a slightly different wavelength. A frustrating box would show whether survival depends on the fit before anything is called hysteresis."
+  },
+  {
+   "direction": "Repeat the 1.95 drop with a second seed for a fixed 800 cycles.",
+   "rationale": "Only one seed shows the unsteady state at 1.95; a second seed tells whether it is a property of Gamma 1.95 or of this run. Low priority: it does not decide the hysteresis question, which rests on the comparison with the settled way up."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 773.548,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T16:56:00Z",
+  "actual_start": "2026-12-01T16:56:25Z",
+  "ended": "2026-12-01T17:01:20Z",
+  "interruptions": [],
+  "cpu_hours": 4.843,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 59,
+   "end": 59
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0202",
+    "reason": "Running on Hatteras (jobs 167121 and 167123): Gamma 1.85 quench repeats with seeds 16 and 17, about 10 CPU-hours each. Their ends restart the line."
+   },
+   {
+    "experiment_id": "E0147",
+    "reason": "Running on Hatteras (job 166325). Ends at its 95 CPU-hour total cap around Dec 4 and is then continued."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "Running on Hatteras (job 166324)."
+   },
+   {
+    "experiment_id": "E0145",
+    "reason": "Running on Hatteras (job 166323)."
+   },
+   {
+    "experiment_id": "E0163",
+    "reason": "Running on Hatteras (job 166481)."
+   }
+  ],
+  "limits_hit": "none. No local simulations; cpu_hours is the finished cluster job collected this run (E0203, 4.84 CPU-hours on Hatteras). pmset is not available (this machine runs Linux), so sleep gaps can't be read; no stalls were seen. Cores available: 40 cores less a load average of about 2. 'ended' is the time the summary was finalised, just before the last commit."
+ }
+}

@@ -74,6 +74,17 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
   fixed 400 cycles after the drop (D0182).
   The 1.95 range "1.03 to 1.27" is over all 400 cycles after the drop; the
   last-100 range is 1.04 to 1.25 (checker, Dec 1).
+  **1.95 resolved: not locked (E0203, collected Dec 1 16:58Z, job 167125,
+  A0776, 4.84 CPU-h; outcome falsified).** Continued 400 cycles (cycles 400 to
+  800 after the drop; continuity exact, copied steps' checksums match E0162).
+  Last 100 cycles A 1.157, wander 0.158 (limit 0.05), band var 4.53, shape
+  'mixed' (psi4 0.76, psi2 0.43); 25-cycle blocks 1.055 to 1.316 over the new
+  400 cycles, 1.03 to 1.32 over all 800, no trend. Snapshots
+  (evidence/E0203-snapshots.png): square cells with defects, still moving,
+  some joined into short stripes. Patterned but unsteady. Plot uses 1.157.
+- Checker (Dec 1 11:47Z run review): legend no longer says 'held' (fixed this
+  run); state now quotes the 25-cycle 0.66 low / 0.81 end for the 1.8 dip
+  instead of the 10-cycle 0.74; take every 'at' from date -u when written.
 - Analysis recipe used for E0196 (works): `program fetch A....:out/loop`, make
   tmp/<X>job/out and symlink out/loop -> tmp/fetch/<A>/out/loop/loop, then
   `uv run python tools/l0017_quench.py tmp/<X>-quench.json tmp/<X>job` and
@@ -97,7 +108,6 @@ chaotically.
 | E0146 | 0.33 | 166324 | 1.6 to 2.2 and back, step 0.05 (25 steps) | 95 CPU-h total and 20 CPU-h per step |
 | E0147 | 0.27 | 166325 | 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2 and back (17 steps) | 95 CPU-h total and 20 CPU-h per step |
 | E0202 | 0.27 | 167121 (seed 16), 167123 (seed 17), submitted Dec 1 11:53Z from fda59cf, 3-day limit, about 10 CPU-h each | 2.2 settled, then 1.85 for a fixed 400 cycles (--blocks-json) | per step 200 CPU-h (guard only) |
-| E0203 | 0.27 | 167125 (submitted Dec 1 11:53Z, input A0460:out/loop) | continues E0162's 1.95 run (seed 15) 400 cycles | per step 200 CPU-h (guard only) |
 | E0163 | 0.30 | 166481 | 1.6 to 2.2 and back, step 0.05 (25 steps) | none (60 per step) |
 
 E0145 to E0147 were submitted Nov 30 01:45Z from commit 2959c0d; E0162 and
@@ -159,21 +169,21 @@ zlib scan in tmp (Greek symbols lost).
 
 ## Next
 
-1. When E0202 / E0203 end (job ends restart the line; about 10-12 h after
-   Dec 1 11:53Z): fetch each (`A....:out/loop`), run the recipe above. E0202:
-   judge each seed by its registration (flat / held / unresolved, last 100 of
-   400 cycles) and also report A over cycles 100-200 after the drop (blocks
-   5-8 of A_by_25_cycles) to compare with seed 13 (1.52 over cycles 100-200).
-   Check step 0 at 2.2 settled into squares. E0203: locked if last-100 wander
-   < 0.05 and shape squares. Write outcomes + evidence, update the state's
-   quench statements and the plot (add E0202/E0203 to quench_points in
-   tools/l0017_amplitude_plot.py: several seeds at 1.85 -> draw each).
+1. When E0202 ends (job ends restart the line; about 10-12 h after Dec 1
+   11:53Z): fetch each seed (`A....:out/loop`), run the recipe above (use a
+   tmp subfolder named L0017-...). Judge each seed by its registration (flat /
+   held / unresolved, last 100 of 400 cycles) and also report A over cycles
+   100-200 after the drop (blocks 5-8 of A_by_25_cycles) to compare with seed
+   13 (1.52 over cycles 100-200). Check step 0 at 2.2 settled into squares.
+   Write outcomes + evidence, update the state's quench statements and the
+   plot (add E0202 to quench_points in tools/l0017_amplitude_plot.py: several
+   seeds at 1.85 -> draw each).
 2. When E0147 ends (95 CPU-h cap, about Dec 4): fetch it and the five E0162
    artifacts (A0456, A0458, A0455, A0454, A0460; stamps in the "artifacts"
    map of evidence/E0162-interim.json), compare each quench target's
    last-100 amplitude with E0147's way-up value at the same Gamma (1.7, 1.8,
    1.85, 1.9, 1.95 are its 2nd to 6th steps), write E0162's outcome (using
-   E0196 for 1.8: held, 1.38; E0202 seeds for 1.85; E0203 for 1.95), redraw the pinned amplitude plot. The tool rewrites the
+   E0196 for 1.8: held, 1.38; E0202 seeds for 1.85; E0203 for 1.95: patterned, not locked, 1.157), redraw the pinned amplitude plot. The tool rewrites the
    interim file, so add back "artifacts", "snapshots", "made", "note_*".
 3. On collection of the loops: `program fetch`, tools/settle_loop_gap.py
    (check its branch assignment handles these Gamma lists), then
