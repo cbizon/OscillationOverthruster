@@ -34,7 +34,7 @@
 
 | f* | job | input | starts at |
 |---|---|---|---|
-| 0.27 | 166896 | none (from scratch; Gamma list in sequel-data/logs/E0185-gammas-027.txt) | step 0, Gamma 3.0 |
+| 0.27 | ~~166896~~ ENDED Dec 1 19:41Z (A0781): frozen time at step 21 (Gamma 2.05 going up). Now **E0204, job 167224** (input A0781:out/loop; Gamma list sequel-data/logs/E0204-gammas-027.txt = E0185's minus index 21; script logs/E0204-submit.sh) | from step 20's state (Gamma 2.0), new step 21 = Gamma 2.1 |
 | 0.30 | 166895 | A0061:nudge-3d-f0.30 | step 79, Gamma 4.35 |
 | 0.33 | 166882 | A0177:out/loop | step 84, Gamma 4.6 |
 | 0.38 | 166884 | A0180:out/loop | step 83, Gamma 4.55 |
@@ -56,6 +56,24 @@ A job killed inside a step leaves that step "running" with no ramp.jsonl
 row: continue_loop.sh keeps it (it only removes steps with a non-completed
 ramp.jsonl row), and ramp.py (commit cc58ee7 on) resumes it from its last
 whole-cycle checkpoint. Tested on a tiny 2D ramp only.
+
+## Dec 1 19:46Z run (service: 166896 ended FAILED)
+
+- f* 0.27 (E0185, job 166896, A0781): way down 3.0 -> 2.0 clean (21 steps,
+  no gains/audit failures/slow stretches); step 21 = 2.05 going UP froze
+  (frozen_time, 18 whole cycles, phase 0.978, 2.6 CPU-h). "FAILED" = ramp.py
+  exits 1 when an up-branch step does not complete. Table:
+  `evidence/E0185-f027-ended.json`. E0185 expectation (i) fails at f* 0.27.
+- D0183: continue from step 20 (Gamma 2.0) straight to 2.1 (deterministic
+  engine: 2.05 would freeze again). E0204 registered, job 167224 submitted
+  19:51Z; slurm log confirms "removed failed step 21". Timer set for +300 min
+  (tool printed "19:53 EST on Dec 2"; may be a day off).
+- NEXT for f* 0.27: check step-021-g2.1 summary in the mirror
+  (`mirror/E0204/hatteras-167224/out/loop/step-021-g2.1/summary.json`): its
+  `ramp.previous_gamma` should be 2.0. If it completed, E0204's expectation (i) holds.
+  If it froze, record it in an E0204 outcome; the loop ends there.
+- Diagram: when redrawn, draw f* 0.27's 2.05-up as a frozen (stopped) step
+  (survey on A0781 for 0.27's steps 0-21; later E0204's artifact).
 
 ## Patterns on the diagram (DONE for steps up to 4.55/4.6, Dec 1)
 

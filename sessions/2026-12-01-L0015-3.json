@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started by the service because the f* 0.27 nudge loop ended. It had come down cleanly from Gamma 3.0 to 2.0 and then froze on its first step back up, at Gamma 2.05: simulated time stopped advancing in the 19th cycle, so the run could not go on (frozen time). The loop has been restarted from its completed Gamma 2.0 state straight to 2.1, so it can still reach 7.0 and come back down as asked. The frozen step stays on record.",
+ "experiments": [
+  {
+   "experiment_id": "E0185",
+   "question": "Why did the f* 0.27 loop end, and is its data usable?",
+   "what_was_done": "Read the job's log and every step's summary and energy audit from the mirror; tabulated them in evidence/E0185-f027-ended.json.",
+   "result": "The way down from Gamma 3.0 to 2.0 is complete: 21 steps, each of 25 cycles (50 at the start), with no energy gains, no audit failures and no slow stretches. Each step cost about a third of a CPU-hour above Gamma 2.35, rising to 4.4 CPU-hours at 2.0. The first step back up, at Gamma 2.05, froze after 18 whole cycles, near the end of the 19th (drive phase 0.98), after 2.6 CPU-hours. The same Gamma had completed on the way down. The job was marked failed only because the ramp stops when a step on the way up does not complete. It used 25.2 CPU-hours.",
+   "takeaway": "This is the first frozen step in this line's nudge loops. It sets against the registered expectation that no step freezes, so that expectation fails at f* 0.27. The way-down data is usable for the diagram. The freeze happens at low Gamma, where the layer spends long stretches touching the plate. That is the regime the nudge method exists to handle."
+  },
+  {
+   "experiment_id": "E0204",
+   "question": "Can the f* 0.27 loop still go up to Gamma 7.0 and back down, as the instruction to complete the runs asks?",
+   "what_was_done": "Registered a continuation on Hatteras (job 167224) that uses the frozen loop as its input. The frozen step is dropped, and the loop goes from the completed Gamma 2.0 state straight to 2.1. It uses the same Gamma list minus that one step and the same settings, code and seed. The engine is deterministic, so rerunning 2.05 would freeze again at the same moment.",
+   "result": "The job started. Its log shows the frozen step was removed ('removed failed step 21 (Gamma 2.05, outcome frozen_time)') and the 21 completed steps were carried over. The first new step, Gamma 2.1, was running when this run ended, so there is no result yet.",
+   "takeaway": "If Gamma 2.1 completes, f* 0.27 gets its way up and the hysteresis loop like the other frequencies, with one gap at 2.05. If it freezes too, the nudge cannot climb out of the bottom of the range at this frequency, and that is a method finding in its own right."
+  },
+  {
+   "experiment_id": "E0185",
+   "question": "Have the other nine loops moved?",
+   "what_was_done": "Ran the job status command and listed each loop's latest step in the mirror.",
+   "result": "All nine are still running after about 25 hours. f* 0.30 is in Gamma 4.5. f* 0.38 is in 4.55. The others are in 4.6. None has a new completed step showing an energy gain or audit failure.",
+   "takeaway": "Nothing new to label yet."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The f* 0.27 loop froze at Gamma 2.05 on its way back up. I restarted it from Gamma 2.0 straight to 2.1, skipping that step. Should it instead stay stopped until the freeze is understood?",
+   "why_it_matters": "Skipping a step keeps the run going toward the diagram you asked for. But it starts the way up 0.1 in Gamma above the floor instead of 0.05.",
+   "default_if_unanswered": "Keep the continuation running. Draw 2.05 going up as a stopped (frozen) step on the diagram, and say in the line's state that the nudge froze there."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Replay the frozen Gamma 2.05 step from its last whole-cycle checkpoint and record the last few hundred events before time stops: which spheres, how close together, and how close to the plate.",
+   "rationale": "A freeze is a contact-method failure at low Gamma with long contacts, the case the nudge is meant to handle. This belongs to a method line (L0001), not this one, and costs about half a CPU-hour."
+  },
+  {
+   "direction": "When the nine other loops reach the 7-day cluster limit (about Dec 7), continue each from its checkpoint, label the new steps, and redraw the diagram.",
+   "rationale": "Completes the upper half of the diagram Chris asked for."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 773.548,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-01T19:46:06Z",
+  "actual_start": "2026-12-01T19:46:06Z",
+  "ended": "2026-12-01T19:55:37Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0185",
+    "reason": "Nine nudge loops on Hatteras with no CPU cap. By design they run for days to weeks."
+   },
+   {
+    "experiment_id": "E0204",
+    "reason": "The f* 0.27 continuation was submitted this run. It has 99 steps up and 100 down to go, which will take days."
+   }
+  ],
+  "limits_hit": "none. This host runs Linux, so there is no pmset or uptime. cores_available comes from /proc/loadavg (load 3.1 to 3.9 on 40 cores), and sleep could not be checked. No local jobs ran. Weekly CPU is 773.5 of 10,000 CPU-hours (8%), under 50%. scheduled_start is the time this run noted at its start, because the runner's own start time was not given. The wake timer was set for 300 minutes ahead, but the tool printed '19:53 EST on Dec 2', which may be a day late. The job's end will start this line anyway."
+ }
+}
