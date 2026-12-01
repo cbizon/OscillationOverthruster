@@ -876,6 +876,15 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): f* 0.27 loop froze at Gamma 2.05 going up; continued past it (ran Dec 1 19:46Z)
+
+The f\* 0.27 nudge loop (E0185) came down cleanly from Gamma 3.0 to 2.0, then
+froze (frozen time) on its first step back up, at 2.05, in its 19th cycle. This is the first
+frozen step in this line's loops (`evidence/E0185-f027-ended.json`).
+Restarted from its Gamma 2.0 state straight to 2.1 and on up to 7.0 and
+back (E0204, job 167224; D0183). The other nine loops are still running.
+Summary: `sessions/2026-12-01-L0015-3.json`.
+
 ### L0015 (nudge fast pass): nothing new to collect; label count corrected (ran Dec 1 07:37Z)
 
 Started by the service for six pattern-labelling jobs (E0198) that the
