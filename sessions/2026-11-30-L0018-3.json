@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-30",
+  "line_id": "L0018",
+  "instruction": "none: started by the service for job",
+  "answers": [],
+  "headline": "The service started this run because the resumed friction-off loop at f* 0.44 in the wider box ended; the f* 0.50 loop had also ended and was collected with it. Both finished all 213 steps with no stop, as at the paper's width, with friction zero in every resumed step and no step near its CPU cap. Six of ten friction-off loops at width 200 are now complete; four are still running with no stop.",
+  "experiments": [
+    {
+      "experiment_id": "E0149",
+      "question": "Do the seven friction-off loops at twice the paper's box width, cancelled part-way, complete their remaining steps as the other three did and as all ten did in the paper's box?",
+      "what_was_done": "Collected the two loops that had ended (f* 0.50 and 0.44) from the cluster's copy of their step summaries with the collector script, which checks friction zero in every resumed step, the cost of the first resumed step against the step before the cancel, the CPU total, and each step's CPU use against its 4 CPU-hour cap. Regenerated the pinned table of working ranges and looked at how far the four still-running loops have got.",
+      "result": "Both loops are complete: all 213 steps finished their 25 cycles, with no stop, no energy-audit failure and no slow stretch. The f* 0.50 loop resumed for its last 26 steps and the f* 0.44 loop for its last 49, all with friction zero; the first resumed step cost 0.93 and 0.78 times the step before the cancel; the costliest resumed step took 1.21 and 1.36 CPU-hours (both at Gamma 1.7 at the end of the way down) against the 4-hour cap. Whole loops took 117.3 and 127.5 CPU-hours. A step costs about 10 times the same step at the paper's width going up (median 9.95 and 9.75) and about 8 times going down. The four loops still running have finished 191, 154, 138 and 121 of their 213 steps, all completed, the costliest resumed step about 1.0 CPU-hours (evidence/E0149-results.json).",
+      "takeaway": "Six of the ten friction-off loops at width 200 are complete and all six behave like width 100: no step stopped anywhere in Gamma 1.7 to 7.0 and back. The full answer waits for the remaining four, the last in about three days."
+    }
+  ],
+  "claims_changed": [],
+  "questions": [],
+  "proposed_directions": [
+    {
+      "direction": "When all ten friction-off loops are collected, measure where the pattern appears at both widths for all three width-200 passes (the experiments' registered test) as one Hatteras job next to the data.",
+      "rationale": "All three passes are registered on pattern onset, not on how far a loop reaches; with the friction-off loops complete, that test can be applied to every model at once."
+    },
+    {
+      "direction": "Have the service start a line once per ended job even when two of its jobs end close together, or say in the start message every ended job not yet collected.",
+      "rationale": "The f* 0.50 job ended about twelve hours before this run and no run was started for it; it was found only because this run checked every job record."
+    }
+  ],
+  "budget": {
+    "cpu_hours_week": {
+      "spent": 739.386,
+      "limit": 10000
+    },
+    "cpu_hours_per_run": {
+      "spent": 0.0,
+      "limit": 100
+    }
+  },
+  "open_blockers": [
+    "B0010",
+    "B0012",
+    "B0013",
+    "B0014"
+  ],
+  "run_conditions": {
+    "scheduled_start": "2026-12-01T04:54:13Z",
+    "actual_start": "2026-12-01T04:54:13Z",
+    "ended": "2026-12-01T05:02:00Z",
+    "interruptions": [],
+    "cpu_hours": 0.0,
+    "cores_available": 34.8,
+    "disk_free_gb": {
+      "start": 59,
+      "end": 59
+    },
+    "unfinished_runs": [
+      {
+        "experiment_id": "E0149",
+        "reason": "Four resumed friction-off loops still running on Hatteras (jobs 166349, 166354, 166357, 166359); f* 0.38 should end in about half a day, f* 0.27 in about three days, all inside their wall times. A job ending starts this line again."
+      }
+    ],
+    "limits_hit": "none. This run started no jobs and used no local CPU; the two jobs it collected (started on Nov 30) used 16.2 and 26.3 CPU-hours on Hatteras, so those loops total 117.3 and 127.5 CPU-hours, past the 100 CPU-hour per-run limit as Chris allowed. Weekly CPU 739 of 10000 (7%). Host is Linux: pmset is unavailable, so sleep was not measured; cores_available is 40 minus the load average from /proc/loadavg. The shared scratch folder holds other lines' files (B0014); this run wrote nothing there and left it alone."
+  }
+}
