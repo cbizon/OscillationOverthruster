@@ -616,6 +616,21 @@ Started by the service (job 166343 of E0149 ended). Summary:
   pinned table, then write the friction-off outcomes and measure pattern
   onset at both widths.
 
+### L0018 (wider box), two more resumed friction-off loops collected (ran Dec 1 04:54Z)
+
+Started by the service (job 166345 of E0149 ended). Summary:
+`sessions/2026-11-30-L0018-3.json`.
+
+- Current state: the f\* 0.50 and 0.44 friction-off loops at width 200 are
+  complete: all 213 steps each with no stop, as at width 100; every resumed
+  step ran with friction zero, the costliest at 1.36 CPU-hours (cap 4);
+  117.3 and 127.5 CPU-hours a loop (evidence/E0149-results.json, artifacts
+  A0657 and A0677). Six of ten friction-off loops are complete; four (f\*
+  0.38 to 0.27) are running with no stop so far.
+- Next: collect those four with `tools/collect_e0149.py` as they end (f\*
+  0.38 in about half a day, f\* 0.27 in about three days), then write the
+  friction-off outcomes and measure pattern onset at both widths.
+
 ### L0017 (slow loops), two more quench runs collected (ran Nov 30 10:16Z)
 
 Started by the service (quench jobs 166476 and 166477 ended). Summary:

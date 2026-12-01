@@ -21,6 +21,14 @@ Checker Nov 29 findings answered: D0136 corrects D0117's "about 1 CPU-hour"
 with a larger cap); E0149 outcome must say engine main + SEQUEL_MU=0 (D0118),
 not 765c1f0; count own cluster jobs' CPU up to run end in cpu_hours.
 
+Dec 1 04:54Z run (service, 166345 ended): collected f* 0.50 (166344, A0657,
+ended earlier and not yet collected) and f* 0.44 (166345, A0677). Both
+COMPLETE, 213/213, no stop, checks 1-4 pass: resumed steps 26 and 49, all mu
+0; first resumed step 0.93 and 0.78 times the step before the cancel;
+loops 101.1+16.2 = 117.34 and 101.1+26.3 = 127.45 CPU-h; costliest resumed
+step 1.207 and 1.359 CPU-h (both Gamma 1.7 down); up-leg cost ratio median
+9.95 and 9.75, down 8.2 and 7.6. Pinned table regenerated.
+
 ## What is done
 
 - Cost holds (E0070, Nov 18): twice as wide costs 4.7 to 5.6 times the
@@ -115,12 +123,17 @@ steps): about 6, 13, 27, 35, 57, 120, 144 CPU-hours.
 | f* | input | job | wall time | resumes at |
 | --- | --- | --- | --- | --- |
 | 0.57 | A0204:out | 166343 | 1 day | DONE Nov 30 11:24Z, A0459, collected |
-| 0.50 | A0205:out | 166344 | 30 h | after Gamma 3.0 down |
-| 0.44 | A0206:out | 166345 | 2 days | after Gamma 4.15 down |
+| 0.50 | A0205:out | 166344 | 30 h | DONE, A0657, collected Dec 1 |
+| 0.44 | A0206:out | 166345 | 2 days | DONE Dec 1 ~04:40Z, A0677, collected |
 | 0.38 | A0207:out | 166349 | 2.5 days | after Gamma 5.3 down |
 | 0.33 | A0208:out | 166354 | 4 days | after Gamma 6.55 down |
 | 0.30 | A0209:out | 166357 | 7 days | after Gamma 6.65 up |
 | 0.27 | A0210:out | 166359 | 7 days (may need one more resume) | after Gamma 5.95 up |
+
+Progress at 05:00Z Dec 1 (steps done, all completed, largest resumed step
+1.0 CPU-h): 0.38 191/213 (Gamma 2.8 down); 0.33 154 (4.65 down); 0.30 138
+(5.45 down); 0.27 121 (6.3 down; ~25 steps per 17 h, ~64 h left, inside 7
+days). Mirror step dirs sit beside step-*.log files: glob step-*/ only.
 
 Progress at 11:30Z Nov 30 (resumed steps done, all completed): 0.50 at
 step 203 (Gamma 2.15 down, 10 left, ~9 h); 0.44 at 186 (3.0 down); 0.38 at
@@ -148,8 +161,8 @@ E0074 jobs 164668 to 164674 cancelled Nov 26 (artifacts A0204 to A0210);
 
 ## What is next
 
-- Collect E0149 as its jobs end (f* 0.57 done; f* 0.50 next, ~9 h; f* 0.27
-  last, about 6 days or a wall-time resume). If a step ends on a cap stop,
+- Collect E0149 as its jobs end (f* 0.57, 0.50, 0.44 done; f* 0.38 next,
+  ~half a day; f* 0.27 last, ~3 days, inside its wall time). If a step ends on a cap stop,
   resume that step with a larger cap (D0136). Then rewrite the E0074 results
   over all ten loops and regenerate the pinned table.
 - LESSON: a Hatteras job with a wall time over 100 hours on one core can pass
