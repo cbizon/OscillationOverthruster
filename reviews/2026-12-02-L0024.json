@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-02",
+  "line_id": "L0024",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. The movie and frames exist, both codes were drawn from recorded sphere positions, and I recomputed the main finding from the saved positions and got the same result: in these runs the Calm state is a heap wave with four half-wavelengths across the box and the Usual state one with three. Chris should know two things. First, this rests on one Calm run and one Usual run per code, and the line's state and the headline word it as a fact about the Calm state in general. Second, the experiment was registered after its data existed.",
+  "findings": [
+    {
+      "title": "The line's state calls 'four against three half-wavelengths' a property of the Calm state, but only one run of each state per code was looked at",
+      "detail": "The line's first state sentence and the headline read 'The Calm state is a standing wave of heaps with 4 half-wavelengths across the walled box'. That sentence does go on to say 'one run of each state per code'. But the earlier two-state study (E0175) has six Calm runs from grapenuts and two from the engine, and only one of each was examined. A physical result in DIRECTION.md needs at least three random initial conditions. No claim was filed, so no rule was broken. Still, the line's state reads as a settled description of the state when it is a reading of four runs. The other Calm runs' cycle-120 checkpoints already exist, and one frame from each would show whether they also have four half-wavelengths.",
+      "action": "Before going further, measure the wave number from the saved cycle-120 checkpoint of every run in the two-state study: eight Calm runs and six Usual runs across both codes. Use the same surface-height projection (tools/l0024_wavelength.py works on one frame). Report how many Calm runs have four half-wavelengths and how many Usual runs have three. Until then, change the first state sentence to 'In the one Calm and one Usual run examined per code, ...'."
+    },
+    {
+      "title": "The experiment was registered after its data had been produced",
+      "detail": "The registration of the position-recording runs (E0220) is stamped 21:20. All four continuations had finished by 21:07: the run folders and positions files are timestamped 21:06 to 21:07, and the data artifact (A0857) was created at 21:06. The first, discarded attempt ran before that. The registration was committed together with the outcome at 21:41, as were the recorder and drawing tools that produced the data. Its 'judged_by' and 'falsified_if' are mechanical (did each run stay in its state, do the recorded positions reproduce the script's own quantities), so little could have been tuned. The registration also says the spheres would be 'coloured by speed', but they were drawn coloured by sideways velocity, as the later drawing decision (D0206) records.",
+      "action": "From the next run on, append the registration and commit it, with the tools it names, before starting any run. Say in the next summary that this experiment was registered after the fact."
+    },
+    {
+      "title": "The 'one wave held in all but one of the 80 cycles' figure depends on how the surface is measured; the Calm runs are less clean at the very top",
+      "detail": "With the agent's surface (the mean height of the spheres in each column) I reproduce the figures exactly. The power shares are 65 and 74 percent for four half-wavelengths in the Calm runs, and 75 and 76 percent for three in the Usual runs. The same wave number wins in 39 of 40 Calm cycles and 40 of 40 Usual cycles, and it does not change with 25 or 50 columns. I then used the top of the layer instead: the height below which 90 percent of each column's spheres sit. The Usual runs still pick three half-wavelengths in 19 to 20 of 20 cycles. The Calm runs still pick four overall, but in only 12 and 14 of their 20 cycles; five half-wavelengths win most of the rest. The four-against-three distinction survives, but the Calm surface is more irregular than 'kept its wave in every cycle but one' suggests.",
+      "action": "When the wave number is used as a state label (third proposed direction), state which surface measure it uses, and report the per-cycle count under a top-surface measure as well."
+    }
+  ],
+  "checked": [
+    "The asked item in the summary is Chris's Dec 1 wording, word for word, as it appears in the grapenuts evaluation's instruction (lines/L0020/instruction.md).",
+    "All 33 files of the data folder (A0857), including the 50 MB movie, match their recorded SHA-256 checksums.",
+    "Each continuation's mean sideways kinetic energy over cycles 120 to 140, recomputed from the saved positions and diameters, matches the summary: 1.285 and 1.259 in the Calm runs, 1.724 and 1.713 in the Usual runs.",
+    "All four runs stayed on their side of the two-state study's thresholds (Calm below 1.45, Usual above 1.5), and the engine logs show 140 cycles, no slow episodes and a clean energy audit.",
+    "The sideways energy by height reproduces. Within ten sphere diameters of the plate the two states differ by under ten percent (about 2.1 against 2.0). From ten to twenty diameters the Usual state carries about 1.7 times as much, and from twenty to thirty about 2.7 times, within the reported 1.6 to 3.",
+    "The heaps swapping each cycle holds: the surface shape at the roughest moment of each cycle is anticorrelated with the next cycle's in all four runs (correlation about minus 0.35 to minus 0.47), and the pinned frames show it.",
+    "The box has side walls in both codes, so projecting the surface onto wall-fitting cosines is the right choice; adding sine terms does not change which wave number dominates.",
+    "The recorder ran on every frame (640 of 640 per run), so the positions behind the movies are the scripts' own frames.",
+    "The engine runs used the line's worktree at a clean, unmodified commit, and the grapenuts runs used the same grapenuts commit as the two-state study.",
+    "Continuing settled runs rather than making fresh starts, and using grapenuts at stiffness 1e8 with 20 kicks, are both recorded as decisions (D0205) and listed as departures.",
+    "The pinned frames image stands alone: it has a title, a colour scale, the phase of each panel, axes in sphere diameters, its source and the movie's path, and it is under 500 KB.",
+    "program check passes. The only approval in the last day is dated Dec 2 00:50, before this run, and program check accepts its signature.",
+    "This line left no scratch: what is in sequel-data/tmp/ belongs to two other lines (L0019, L0023) running at the same time. sequel-data is 2.8 GB against a 15 GB limit, 56 GB of disk is free against a 40 GB floor, and no L0024 job is left in active.jsonl."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "Start a new line investigating the calm state at Gamma 3.5, f* 0.3, depth 10: what the hell is it? The first thing to do is generate it and make some movies so that we can see what is happening.",
+      "verdict": "partly",
+      "finding": "The first step asked for is done. The Calm state and the Usual state were both drawn from recorded sphere positions with both codes at depth 10: one four-panel movie of eight cycles and a pinned frames image. Both states were 'generated' by continuing runs that had reached them from fresh starts in the earlier study, not by new starts; this is disclosed and fits 'if we can generate it at depth 10 with both, that's sufficient'. 'What is it' has a first answer, a heap wave with four half-wavelengths against three, which I reproduce for these four runs. It is not yet shown to hold for other Calm runs. The agent's own 'partly' is right. No time went to work the item did not ask for."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started five seconds after its scheduled time and committed its records at 21:41, about 45 minutes in and well within the two-hour limit. The four continuations each took one to two minutes, so the machine did not limit the science; the single run per state was a choice, not a constraint.",
+    "discrepancies": [
+      "The recorded 0.08 CPU hours fits the evidence file's total of 277 CPU seconds for both attempts. The runs' own summary files report 83 to 449 CPU seconds each, but those totals include the first 120 cycles carried over from the checkpoints, so they are not this run's cost.",
+      "Sleep and wake could not be checked: pmset is not available on this host, which is Linux with 40 cores, not the Mac the budgets describe."
+    ]
+  }
+}
