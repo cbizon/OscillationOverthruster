@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0019",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the cluster job continuing the unmodified engine from ride version 2's calm state finished. It got through the slow stretch that had stopped it in cycle 219 and ran to cycle 320 with a clean energy audit. Over the registered window, cycles 220 to 320, the layer stayed in the calm state without the method (horizontal kinetic energy 1.26 against the baseline's 1.71, all seven bulk quantities failing). So the calm state is a lasting state of the layer, not something the ride method holds, and version 2's earlier bulk-check failure compares two states of the layer, not the method's effect on one. This is one seed and one starting state, and the method's start-up produced that state.",
+ "experiments": [
+  {
+   "experiment_id": "E0171",
+   "question": "Is ride version 2's calm state held by the method, or does the layer stay in it on its own? Test: continue the unmodified engine from version 2's state at cycle 120 and see whether it returns to the baseline state by cycles 220 to 320.",
+   "what_was_done": "Collected the second cluster job of the unmodified continuation, which had resumed from the first job's cycle-210 checkpoint, and judged cycles 220 to 320 with the program's bulk tool against the seed-3 baseline, exactly as registered, next to the ride method's own continuation over the same window. Also compared the two continuations frame by frame to confirm they really differ.",
+   "result": "The unmodified run completed all 320 cycles (18 slow stretches in all, energy audit clean, no energy gains). Over cycles 220 to 320 its horizontal kinetic energy is 1.264 against the baseline's 1.71, 77 block standard deviations low (threshold 3.62). The other six quantities fail as well: the layer is thicker and has more vertical energy. Every 10-cycle average from cycle 150 to 310 lies between 1.22 and 1.33, with no drift back up. The ride continuation sits at 1.279. The two continuations are identical until about cycle 152 and differ after that. The job cost 27.4 CPU-hours, and the experiment 39.4 in all against an estimate of 3, because of the stall.",
+   "takeaway": "The registered hypothesis (the method holds the state) is falsified. Without the method, the layer at Gamma 3.5, f* 0.3, depth 10 stays in the calm state for at least 200 cycles. Whether the ride method passes the bulk check there depends on which state the start-up lands in, not on what the method does once the layer is running. That is the case behind the open question about starting the check from a settled state. One mistake in the outcome record: it says the two runs part at the ride method's first capture after cycle 120. That is an inference I did not check, because these runs keep no per-cycle capture record. The evidence file says so."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "If Chris allows it, start the bulk check at this condition from a settled state of the unmodified engine, in the baseline state, then switch the ride method on and compare over the same window.",
+   "rationale": "With two lasting states, a start from the initial layer tests which state start-up picks, not whether the method changes the physics. This run's result makes that case directly."
+  },
+  {
+   "direction": "Measure how often the unmodified engine itself lands in the calm state from fresh starts, with several seeds over the first 120 cycles at this condition.",
+   "rationale": "If the unmodified engine sometimes lands there too, ride's start-up lands are not evidence against the method. If it never does, the method biases start-up. The overlap and stall risk of the unmodified engine at this condition makes each run uncertain."
+  },
+  {
+   "direction": "Return to the capture rule change for the Gamma 5 freezes, then the 3D Gamma 5 f* 0.44 case.",
+   "rationale": "Survival at Gamma 5 is the other half of the acceptance bar and has been waiting while the bulk-check question was settled."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 821.656,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T05:55:00Z",
+  "actual_start": "2026-12-02T05:55:00Z",
+  "ended": "2026-12-02T06:02:02Z",
+  "interruptions": [],
+  "cpu_hours": 0.003,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. scheduled_start is the minute the run began (the service passed no time). cores_available is 40 (nproc) less a load average of about 4 (/proc/loadavg). Sleep and wake can't be checked (no pmset on this Linux machine). cpu_hours is local analysis only; the cluster job's 27.4 CPU-hours ran before this run. Only this run's own fetched files were removed from sequel-data/tmp; another line's tmp/L0023 was left alone. sequel-data is 2.7 GB. The Dec 3 02:29Z wake timer is now stale and can't be cancelled; if it fires, there is nothing to do."
+ }
+}

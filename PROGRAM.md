@@ -749,6 +749,40 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), service run for thirteen failed Gamma-6 jobs (ran Dec 2 19:17Z)
+
+Started by the service. Summary: `sessions/2026-12-02-L0016.json`.
+
+- Current state: of the Gamma 6.0 starts of the unmodified engine, only
+  f\* 0.65, 0.74 and 0.84 completed. f\* 0.27 to 0.38, 0.50 and 0.57 failed
+  (frozen time or overlapping spheres), and f\* 0.44 is stuck. Restarting
+  f\* 0.30 and 0.38 from their own patterned layer also failed (E0214).
+  The f\* 0.74 and 0.84 up loops reached 7.0 and came back to about 5.5
+  (`evidence/E0206-interim-3.json`).
+- None of these jobs kept height fields: the loop scripts did not set
+  SEQUEL_FIELD_FRAMES. The scripts are fixed. Fifteen Hatteras jobs
+  continue the stored states between Gamma 5.5 and 7.0 with fields kept,
+  to get period and shape labels (E0218, D0200).
+- Next: label those states as they end; pictures next to the 1998
+  paper's high-Gamma points.
+
+### L0016 (baseline fast pass), service run for a failed Gamma-6 job (ran Dec 2 02:28Z)
+
+Started by the service (the f\* 0.74 down loop of E0206 ended FAILED).
+Summary: `sessions/2026-12-01-L0016-4.json`.
+
+- Current state: going down from its Gamma 6 start, f\* 0.74 completed
+  Gamma 5.9 to 5.6 and then stopped on overlapping spheres in the first
+  cycle at 5.5, after three CPU-hours in that one cycle
+  (`evidence/E0206-interim-2.json`). Starts at f\* 0.27, 0.44, 0.50 and
+  0.65 have written no checkpoint for about five hours, 0.57 for one; only
+  0.74 and 0.84 have finished theirs.
+- f\* 0.30, 0.33 and 0.38 restarted at Gamma 6 from their own patterned
+  layer of the baseline loops near Gamma 4 (D0195, E0214, six Hatteras
+  jobs), instead of waiting for a neighbouring frequency.
+- Next: a timer at about 08:40Z checks the stalls and the first restarted
+  holds; finished loops get period and shape labels and pictures.
+
 ### L0016 (baseline fast pass), service run for failed Gamma-6 jobs (ran Dec 1 23:18Z)
 
 Started by the service (six E0206 jobs ended FAILED). Summary:
@@ -1806,6 +1840,24 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   container), and a read-only Hatteras job (E0095, D0062) found no copy
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
+
+### The calm state lasts without the method, Dec 2 05:55Z (L0019)
+
+Session summary: `sessions/2026-12-02-L0019.json`. No instruction; started
+by the end of the unmodified-engine continuation (E0171, Hatteras 166950).
+
+- **E0171 falsified:** the unmodified engine, continued from ride version
+  2's state at cycle 120 (Gamma 3.5, f\* 0.3, depth 10, seed 1), got through
+  its cycle-219 stall and stayed in the calm state (T0066) to cycle 320.
+  Over the registered window, cycles 220 to 320, horizontal kinetic energy
+  is 1.26 against the baseline's 1.71 and all seven quantities fail; the
+  ride continuation sits at 1.28. So version 2's earlier failure there
+  compares two states of the layer, not the method's effect on one (one
+  seed, one starting state, which the method's start-up produced).
+  Evidence: `evidence/E0171-results-final.json`,
+  `evidence/E0171-divergence.json`.
+- Still waiting on Chris for the two open questions (settled-state start;
+  a third unmodified run); defaults apply. No jobs in flight.
 
 ### Checker's challenges answered, Dec 1 15:39Z (L0019)
 

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-02",
+  "line_id": "L0016",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Its table of the twenty-six high-Gamma jobs matches the job outputs: which failed, where, how, and with no energy gains. Its discovery that none of these jobs kept height fields is real, and the fifteen label jobs started at the right states. Chris should know one thing. 'Their steps cannot get period labels' is too strong. Each step's record of the layer's centre-of-mass height, which the period tool already reads, still shows whether the layer's flight repeats every four cycles. That covers every 0.1 in Gamma of every loop, not only the fifteen re-run states. A smaller problem: the new registration and decisions are timestamped about fifteen minutes after the jobs they govern started, though the commits show they came first.",
+  "findings": [
+    {
+      "title": "The loops are not label-free: the bulk 'repeats every four cycles' measure can still be computed for every step",
+      "detail": "The period tool (tools/l0014_period.py) works in two parts. It reads the layer's centre-of-mass height, 32 frames a cycle, from each step's quantities.npz and splits it into parts that repeat every cycle, every two and every four. It does this before it touches the height fields. Only its pattern label and shape need the fields that were not kept. Every completed step of the four loops that passed their start has a quantities.npz in its artifact manifest: 27 steps for f* 0.74 going up and 26 for f* 0.84 going up, for example. The field recorder also kept the pattern's variance and ring spectrum at every frame, even with no fields. In a pattern that repeats every four cycles, the variance at a fixed phase alternates from one cycle to the next, so it carries a second sign of four-cycle repetition. The summary, line note and state say instead that 'their steps have no period or shape labels', and the evidence file says the labels 'cannot be computed'. That is true only of the pattern label as registered. The continuation jobs (E0218) give pattern labels at fifteen states, each after 50 cycles at its Gamma rather than 25 (decision D0200). The bulk measure on the original steps is also the direct check of that decision's assumption that the state does not change between the two.",
+      "action": "Run the bulk part of the period tool over the completed steps of the loops that got past their start, as a short Hatteras job with those artifacts as input. Report the four-cycle share of the centre-of-mass motion for each step. Optionally add the frame-variance alternation. When the continuation jobs finish, compare each one's bulk four-cycle share with the original step's. Change 'no period or shape labels' in the line's state to 'no pattern labels' until then."
+    },
+    {
+      "title": "The new registration and both decisions carry times after the jobs they govern had started",
+      "detail": "The registration of the label jobs (E0218) and decisions D0200 and D0201 are stamped 19:40:00Z. The commit that added them is at 19:24:54Z, and the first label job's run folder is stamped 19:25:04Z. The line's update and note are stamped 19:50:00Z but were committed at 19:38:33Z. The commits show the registration came before the data. The ledger itself shows the reverse, and it is the record a reader trusts. The program has seen hand-typed times like this before (decision D0122).",
+      "action": "Stamp records with the clock time at which they are written, not a rounded or planned time. The ledger is append-only, so record the true times of these four records in this line's next decision or progress notes."
+    },
+    {
+      "title": "'Failed the same way' understates how differently the patterned restarts behaved",
+      "detail": "The line's state says starting f* 0.30 and 0.38 from their own patterned layer near Gamma 4 (E0214) 'failed the same way'. From the engine's default start, those frequencies ended with overlapping spheres after 13 and 1 finished cycles. From the patterned layer, they ended with the simulation clock stuck (frozen time) after 59 and 23 cycles, on both twins. The patterned start lasted four to twenty times longer and failed in a different way. Neither got through the 100-cycle start, so the falsification of that experiment's first expectation stands. The summary's 'does not get the unmodified engine through Gamma 6.0 at these frequencies' also includes f* 0.33, which is still running, stuck at cycle 40.",
+      "action": "In the next state update, say that the patterned restarts at f* 0.30 and 0.38 lasted longer, 59 and 23 cycles against 13 and 1, but ended with the clock stuck, and that f* 0.33 is undecided."
+    },
+    {
+      "title": "Small loose ends in the new script and records",
+      "detail": "The new script tools/l0016_relabel_run.sh names its experiment as E0215 in its header. That id belongs to another line's experiment; this script serves E0218. The local one-cycle test (5 fields kept, 19.6 CPU-seconds, clean audit) is reported only inside the registration text, with no output or evidence file. The recorder's docstring still promises four fields a cycle by default, though the code keeps none. The run put fixing this under proposed directions, but the file is in this line's own repository.",
+      "action": "Correct the script header and the recorder's docstring, or its default, on the line's branch, and mention both in the next summary."
+    }
+  ],
+  "checked": [
+    "Every one of the 78 step summary files in the mirror for the twenty failed jobs matches the SHA-256 in its artifact's manifest.",
+    "The evidence table agrees with the job outputs: f* 0.27 and 0.57 stopped with the clock stuck after 31 and 34 cycles, f* 0.50 with overlapping spheres after 24, f* 0.65 going down at Gamma 5.8, f* 0.74 going down at 5.5, f* 0.74 going up at 5.4, and f* 0.84 going up at 5.5.",
+    "The patterned restarts (E0214) at f* 0.30 and 0.38 stopped with the clock stuck after 59 and 23 cycles. Their two twins agree, and f* 0.33 has written nothing since 15:57Z.",
+    "Across all 2,644 audited cycles of these jobs, there are no energy gains and no failed audits. The worst relative energy residual is about one part in a hundred billion.",
+    "Thirteen jobs ended since the previous run, nine of the first experiment and four of the restarts, as the headline says.",
+    "The missing fields are real. The recorder keeps no fields unless SEQUEL_FIELD_FRAMES is set, and the loop scripts did not set it. The loops' fields.npz files are about 67 KB per 25-cycle step, consistent with spectra only. The scripts now set the variable.",
+    "All fifteen label jobs started at their source checkpoint's own Gamma and frequency, with the intended source states: Gamma 6.0 after the 100-cycle start, and the 25-cycle step ends at 6.5, 7.0, 6.5, 6.0, 5.5 and 5.6. The registration was committed before the first job started.",
+    "The run read the first experiment's expectations correctly. Three of ten starts completed and f* 0.44 is stalled, so at most four can, against seven expected.",
+    "All three challenges from the previous review were answered in the run before this one. The failures at f* 0.33 and 0.38 were corrected to cycle 2. Stalled starts were timed and counted. The restart used each frequency's own patterned layer, with a wavelength check registered.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge.",
+    "program check passes. The cluster budget is at 832.5 of 10,000 CPU-hours this week (8%). An approval was made at 00:50Z today, which Chris should confirm was theirs.",
+    "sequel-data is 2.7 GB of 15 GB, and 56 GB of disk is free (the floor is 40). The scratch folder holds only another line's folder. Nothing was written outside the program folders except the harness's and uv's own cache files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A 22-minute service run, from 19:17 to its last commit at 19:39:30. It collected thirteen ended jobs, found the field defect, fixed the scripts and submitted fifteen jobs. It used almost no local CPU, and nothing on the machine limited it.",
+    "discrepancies": [
+      "pmset is not available on this Linux machine, so sleep and wake cannot be checked. Commit times show no gap.",
+      "The recorded end, 19:39:00, is half a minute before the final commit. That is negligible."
+    ]
+  }
+}
