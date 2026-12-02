@@ -407,13 +407,13 @@ Chris's second entry in `lines/L0023/instruction.md` (Dec 1 19:54). Summary:
   end; seed 2 stops at 6.82 and f* 0.4 at 5.36 of 5.59 on round-off overlaps of
   1e-14 and 4e-15. Each layer equals the method-off engine event for event
   until its first slow plate touch. About half of all rolling starts are on a
-  ball that is itself rolling. The energy books close, but 150 to 1,927 touches
-  per layer gained energy in their own frame, not yet traced.
+  ball that is itself rolling. The energy books close, and after one
+  correction of the books (work of a spinning lower ball's surface had been
+  booked as loss) no touch gains energy in its own frame.
 - The known error in the hand-built case (E0209): lift-off 0.0040 time units
   earlier, angle up to 0.0122 rad. The fast-touch small case (E0210) fails its
   own test: the pair above is left approaching after the downward resolution.
-- **Next.** Trace the energy-gaining touches; let a rolling ball give way to a
-  free ball it presses on; trace the two overlap stops; run the layers again
+- **Next.** Let a rolling ball give way to a free ball it presses on; trace the two overlap stops; run the layers again
   here. Two questions are with Chris (what gives way; a support that drifts
   away slowly).
 

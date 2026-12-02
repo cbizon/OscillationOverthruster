@@ -8,8 +8,9 @@
   "engine_form_from_the_cut_off_run": "192285a (committed untested by the service)",
   "first_code": "58ec83e",
   "final_code": "7b1b28a",
-  "tools": "d7f9c69 (tools/roll_layer.py, tools/roll_layer_summary.py, tools/roll_first_difference.py)",
-  "run": "from the roll worktree: PYTHONPATH=. python tools/roll_layer.py --fstar F --seed S --vrest 0.01 --max-cpu-s 600 --cycles 100000 --out roll2_fF_sS.json; method off: --vrest 0 --max-cpu-s 400 --cycles 300; first code ran with --max-cpu-s 900"
+  "tools": "tools/roll_layer.py, tools/roll_layer_summary.py, tools/roll_first_difference.py, tools/roll_energy_gains.py (head of method/roll)",
+  "run": "from the roll worktree: PYTHONPATH=. python tools/roll_layer.py --fstar F --seed S --vrest 0.01 --max-cpu-s 600 --cycles 100000 --out roll2_fF_sS.json; method off: --vrest 0 --max-cpu-s 400 --cycles 300; first code ran with --max-cpu-s 900",
+  "final_code_with_surface_work_split": "51b4ff1 (bookkeeping only: same events, same stops)"
  },
  "units": "ball diameter, gravity, ball mass; time in sqrt(D/g); one drive cycle T is 7.4536 at f* 0.3 and 5.5902 at f* 0.4",
  "what_changed_between_first_and_final_code": "final code adds: rolling arc drawn at the booked centre distance; a stuck ball freezes on a slow touch with a free ball that cannot rest on it; audit inside a cycle counts work not yet booked (decisions D0212, D0213)",
@@ -177,6 +178,172 @@
       "friction_above_half_push_episodes": 258,
       "stuck_ball_frozen_on_a_free_ball": 12,
       "slow_touch_without_push": 707580,
+      "free_ball_under_a_rolling_ball": 26,
+      "slow_touch_left_to_the_collision_law": 26,
+      "fast_touch_on_a_supported_ball": 282,
+      "fast_against_a_support_in_the_downward_resolution": 239,
+      "paths_integrated_again": 155
+     }
+    },
+    "final_code_with_surface_work_split": {
+     "file": "roll3_f0.3_s1.json",
+     "code": "surface-work split",
+     "stop": "cpu cap",
+     "t_stop": 5.990411981256436,
+     "T": 7.4535599249993005,
+     "fraction_of_first_cycle": 0.803698104199115,
+     "cycles_done": 0,
+     "cpu_s": 240.028142246,
+     "first_phase_with_a_lasting_ball_t": 5.823093691405703,
+     "phases_recorded": 51,
+     "shares_over_recorded_phases_since_first_lasting_ball": {
+      "free": 0.97,
+      "stuck": 0.025,
+      "rolling": 0.005,
+      "frozen": 0.0
+     },
+     "share_by_phase": [
+      {
+       "t": 5.823093691405703,
+       "free": 98,
+       "stuck": 2,
+       "rolling": 0,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 5.9395555652338174,
+       "free": 96,
+       "stuck": 3,
+       "rolling": 1,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      }
+     ],
+     "audit_max_abs_residual_with_unbooked_work": 2.2737367544323206e-13,
+     "at_last_recorded_phase": {
+      "t": 5.9395555652338174,
+      "cpu_s": 1.0072657179999998,
+      "dE_layer": -632.2151966727374,
+      "terms": {
+       "EN_PLATE_WORK": -41.94345031561556,
+       "EN_PLATE_DISS": -100.45941425442051,
+       "EN_PP_DISS": -470.3422092402942,
+       "EN_WALL_DISS": -19.684633532397665,
+       "EN_LOWER_WORK": 0.1962065778484875,
+       "EN_FROZEN_WORK": 0.023853548780288683,
+       "EN_ROLL_DISS": -0.013489833217343988,
+       "EN_FREEZE_DISS": -0.0015049015473889284
+      },
+      "unbooked_work": 0.009445278126591905,
+      "lower_path_work_over_plate_work": -0.004677883587832538
+     },
+     "lower_path_work_by_phase": [
+      {
+       "t": 5.823093691405703,
+       "lower_path_work": 0.02624402113947124,
+       "plate_work": -63.699230155549074
+      },
+      {
+       "t": 5.9395555652338174,
+       "lower_path_work": 0.1962065778484875,
+       "plate_work": -41.94345031561556
+      }
+     ],
+     "max_position_move_when_a_contact_forms": 9.547918011776346e-15,
+     "first_seen_t": {
+      "C_ADV": 0.11646187382811407,
+      "C_CELL": 0.11646187382811407,
+      "C_EVENTS": 0.11646187382811407,
+      "C_PAIRS": 0.11646187382811407,
+      "C_PLATE": 0.11646187382811407,
+      "C_PP": 0.11646187382811407,
+      "C_PREDICT": 0.11646187382811407,
+      "C_ROOTCALL": 0.11646187382811407,
+      "C_WALL": 0.8152331167967986,
+      "C_CAPTURE": 5.240784322265133,
+      "C_FAST_ON_SUPPORT": 5.240784322265133,
+      "C_FAST_SUPPORTED": 5.240784322265133,
+      "C_RIDERSEARCH": 5.240784322265133,
+      "C_FRIC_OVER": 5.823093691405703,
+      "C_FRIC_ROWS": 5.823093691405703,
+      "C_LOWER_FREE": 5.823093691405703,
+      "C_ROLL_END_FAST": 5.823093691405703,
+      "C_ROLL_ROWS": 5.823093691405703,
+      "C_ROLL_START": 5.823093691405703,
+      "C_SLOW_ON_SUPPORT": 5.823093691405703,
+      "C_SLOW_PAIRS": 5.823093691405703,
+      "C_FREEZE": 5.9395555652338174,
+      "C_FREE_UNDER": 5.9395555652338174,
+      "C_LAND_ROLLING": 5.9395555652338174,
+      "C_REINTEG": 5.9395555652338174,
+      "C_RETOUCH_FAST": 5.9395555652338174,
+      "C_RIDERHIT": 5.9395555652338174,
+      "C_ROLL_END_FREEZE": 5.9395555652338174,
+      "C_SEP_FROM_SUPPORT": 5.9395555652338174,
+      "C_SLOW_FALLBACK": 5.9395555652338174,
+      "C_SLOW_NOPUSH": 5.9395555652338174,
+      "C_STUCK_ON_FREE": 5.9395555652338174,
+      "C_WALL_LASTING": 5.9395555652338174
+     },
+     "counts": {
+      "C_ADV": 1064,
+      "C_CAPTURE": 197,
+      "C_CELL": 936,
+      "C_EVENTS": 580293,
+      "C_FAST_ON_SUPPORT": 239,
+      "C_FAST_SUPPORTED": 282,
+      "C_FREEZE": 55,
+      "C_FREEZE_ROLLSUP": 2,
+      "C_FREE_UNDER": 26,
+      "C_FRIC_OVER": 258,
+      "C_FRIC_ROWS": 912,
+      "C_FROZEN_LOSE": 22,
+      "C_FROZEN_ROLLSUP_LOSE": 1,
+      "C_LAND_ROLLING": 131,
+      "C_LOWER_FREE": 53,
+      "C_PAIRS": 5306479,
+      "C_PLATE": 1950,
+      "C_PP": 9389,
+      "C_PREDICT": 873619,
+      "C_REINTEG": 155,
+      "C_RETOUCH_FAST": 9,
+      "C_RIDERHIT": 2,
+      "C_RIDERSEARCH": 2843336,
+      "C_ROLL_END_FAST": 184,
+      "C_ROLL_END_FREEZE": 26,
+      "C_ROLL_ROWS": 1503,
+      "C_ROLL_START": 273,
+      "C_ROOTCALL": 871463,
+      "C_SEP_FROM_SUPPORT": 59,
+      "C_SLOW_FALLBACK": 26,
+      "C_SLOW_NOPUSH": 283330,
+      "C_SLOW_ON_SUPPORT": 114,
+      "C_SLOW_PAIRS": 283577,
+      "C_STUCK_ON_FREE": 12,
+      "C_SUPOFF": 19,
+      "C_TINYPP": 13,
+      "C_WALL": 283616,
+      "C_WALL_LASTING": 8
+     },
+     "asked": {
+      "slow_landing_on_a_rolling_ball": 131,
+      "ball_frozen_with_a_rolling_support": 2,
+      "frozen_ball_loses_a_support": 22,
+      "of_which_the_lost_support_was_rolling": 1,
+      "rolling_starts": 273,
+      "rolling_ends_lift_off_total": 0,
+      "rolling_ends_by_plate_release": 0,
+      "rolling_ends_rolled_over": 0,
+      "rolling_ends_by_freezing": 26,
+      "rolling_ends_by_fast_touch": 184,
+      "rolling_ends_lower_ball_became_free": 53,
+      "two_stuck_balls_freeze_each_other": 0,
+      "longest_frozen_run_on_plate": 0,
+      "freezes": 55,
+      "friction_above_half_push_episodes": 258,
+      "stuck_ball_frozen_on_a_free_ball": 12,
+      "slow_touch_without_push": 283330,
       "free_ball_under_a_rolling_ball": 26,
       "slow_touch_left_to_the_collision_law": 26,
       "fast_touch_on_a_supported_ball": 282,
@@ -542,6 +709,252 @@
       "C_CAPTURE": 681,
       "C_CELL": 1093,
       "C_EGAIN": 199,
+      "C_EVENTS": 31471,
+      "C_FAST_ON_SUPPORT": 714,
+      "C_FAST_SUPPORTED": 808,
+      "C_FREEZE": 111,
+      "C_FREEZE_ROLLSUP": 23,
+      "C_FREE_UNDER": 61,
+      "C_FRIC_OVER": 606,
+      "C_FRIC_ROWS": 1901,
+      "C_FROZEN_LOSE": 61,
+      "C_FROZEN_ROLLSUP_LOSE": 14,
+      "C_LAND_ROLLING": 240,
+      "C_LOWER_FREE": 187,
+      "C_PAIRS": 490192,
+      "C_PLATE": 5047,
+      "C_PLATE_ROLL": 4,
+      "C_PP": 22178,
+      "C_PREDICT": 55197,
+      "C_REINTEG": 383,
+      "C_RETOUCH_FAST": 5,
+      "C_RIDERSEARCH": 34938,
+      "C_ROLL_END_FAST": 360,
+      "C_ROLL_END_FREEZE": 72,
+      "C_ROLL_FAIL": 5,
+      "C_ROLL_ROWS": 3703,
+      "C_ROLL_START": 609,
+      "C_ROOTCALL": 52026,
+      "C_SEP_FROM_SUPPORT": 184,
+      "C_SLOW_FALLBACK": 64,
+      "C_SLOW_NOPUSH": 27,
+      "C_SLOW_ON_SUPPORT": 217,
+      "C_SLOW_PAIRS": 686,
+      "C_STUCK_ON_FREE": 6,
+      "C_SUPOFF": 51,
+      "C_TWO_STUCK": 1,
+      "C_WALL": 668
+     },
+     "asked": {
+      "slow_landing_on_a_rolling_ball": 240,
+      "ball_frozen_with_a_rolling_support": 23,
+      "frozen_ball_loses_a_support": 61,
+      "of_which_the_lost_support_was_rolling": 14,
+      "rolling_starts": 609,
+      "rolling_ends_lift_off_total": 0,
+      "rolling_ends_by_plate_release": 0,
+      "rolling_ends_rolled_over": 0,
+      "rolling_ends_by_freezing": 72,
+      "rolling_ends_by_fast_touch": 360,
+      "rolling_ends_lower_ball_became_free": 187,
+      "two_stuck_balls_freeze_each_other": 1,
+      "longest_frozen_run_on_plate": 0,
+      "freezes": 111,
+      "friction_above_half_push_episodes": 606,
+      "stuck_ball_frozen_on_a_free_ball": 6,
+      "slow_touch_without_push": 27,
+      "free_ball_under_a_rolling_ball": 61,
+      "slow_touch_left_to_the_collision_law": 64,
+      "fast_touch_on_a_supported_ball": 808,
+      "fast_against_a_support_in_the_downward_resolution": 714,
+      "paths_integrated_again": 383
+     }
+    },
+    "final_code_with_surface_work_split": {
+     "file": "roll3_f0.3_s2.json",
+     "code": "surface-work split",
+     "stop": "OverlapStop: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [41, 37], 'depth': 0.0, 't': 6.823906566337795, 'ovl_factor': 8.881784197001252e-16, 'scan_at_t': {'pair': (1.1213252548714081e-14, (37, 41), 1.2401129358557629e-14), 'plate': (-0.0, 5, 2.6780741211491128e-14), 'wall': (-6.03006001231865e-06, (99, '0hi'), 1.7763568394002505e-14)}, 'book_counts': {'before_co",
+     "t_stop": 6.823906566337795,
+     "T": 7.4535599249993005,
+     "fraction_of_first_cycle": 0.9155231372663091,
+     "cycles_done": 0,
+     "cpu_s": 1.4226948779999997,
+     "first_phase_with_a_lasting_ball_t": 5.706631817577589,
+     "phases_recorded": 58,
+     "shares_over_recorded_phases_since_first_lasting_ball": {
+      "free": 0.9725,
+      "stuck": 0.0225,
+      "rolling": 0.005,
+      "frozen": 0.0
+     },
+     "share_by_phase": [
+      {
+       "t": 5.706631817577589,
+       "free": 99,
+       "stuck": 1,
+       "rolling": 0,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 5.823093691405703,
+       "free": 98,
+       "stuck": 1,
+       "rolling": 1,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 6.1724793128900455,
+       "free": 98,
+       "stuck": 2,
+       "rolling": 0,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 6.2889411867181595,
+       "free": 99,
+       "stuck": 1,
+       "rolling": 0,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 6.4054030605462735,
+       "free": 97,
+       "stuck": 3,
+       "rolling": 0,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 6.521864934374388,
+       "free": 95,
+       "stuck": 3,
+       "rolling": 2,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 6.638326808202502,
+       "free": 94,
+       "stuck": 5,
+       "rolling": 1,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 6.754788682030616,
+       "free": 98,
+       "stuck": 2,
+       "rolling": 0,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      }
+     ],
+     "audit_max_abs_residual_with_unbooked_work": 2.4513724383723456e-13,
+     "at_last_recorded_phase": {
+      "t": 6.754788682030616,
+      "cpu_s": 1.12803058,
+      "dE_layer": -360.7685057158036,
+      "terms": {
+       "EN_PLATE_WORK": 308.2788154838977,
+       "EN_PLATE_DISS": -99.99804856798096,
+       "EN_PP_DISS": -533.8960499468377,
+       "EN_WALL_DISS": -37.09906287183354,
+       "EN_LOWER_WORK": 2.0409641202777724,
+       "EN_FROZEN_WORK": 0.08917419558542711,
+       "EN_ROLL_DISS": -0.26280489660151013,
+       "EN_FREEZE_DISS": -0.005287855076678991
+      },
+      "unbooked_work": 0.08379462276567584,
+      "lower_path_work_over_plate_work": 0.006620513696583793
+     },
+     "lower_path_work_by_phase": [
+      {
+       "t": 5.706631817577589,
+       "lower_path_work": 0.0,
+       "plate_work": -54.932147836614526
+      },
+      {
+       "t": 5.823093691405703,
+       "lower_path_work": 0.0023665484498189586,
+       "plate_work": -40.42784074062959
+      },
+      {
+       "t": 6.1724793128900455,
+       "lower_path_work": 0.05946325411379273,
+       "plate_work": 53.83741764993161
+      },
+      {
+       "t": 6.2889411867181595,
+       "lower_path_work": 0.06801622576236702,
+       "plate_work": 97.65027863497568
+      },
+      {
+       "t": 6.4054030605462735,
+       "lower_path_work": 0.16808341087463785,
+       "plate_work": 151.985371390294
+      },
+      {
+       "t": 6.521864934374388,
+       "lower_path_work": 0.2948126577353718,
+       "plate_work": 205.5039653885684
+      },
+      {
+       "t": 6.638326808202502,
+       "lower_path_work": 1.6306744357538603,
+       "plate_work": 261.3533833141217
+      },
+      {
+       "t": 6.754788682030616,
+       "lower_path_work": 2.0409641202777724,
+       "plate_work": 308.2788154838977
+      }
+     ],
+     "max_position_move_when_a_contact_forms": 6.150635556423367e-14,
+     "first_seen_t": {
+      "C_ADV": 0.11646187382811407,
+      "C_CELL": 0.11646187382811407,
+      "C_EVENTS": 0.11646187382811407,
+      "C_PAIRS": 0.11646187382811407,
+      "C_PLATE": 0.11646187382811407,
+      "C_PREDICT": 0.11646187382811407,
+      "C_ROOTCALL": 0.11646187382811407,
+      "C_PP": 0.23292374765622814,
+      "C_WALL": 0.4658474953124563,
+      "C_CAPTURE": 5.706631817577589,
+      "C_RIDERSEARCH": 5.706631817577589,
+      "C_FAST_ON_SUPPORT": 5.823093691405703,
+      "C_FAST_SUPPORTED": 5.823093691405703,
+      "C_FRIC_OVER": 5.823093691405703,
+      "C_FRIC_ROWS": 5.823093691405703,
+      "C_ROLL_ROWS": 5.823093691405703,
+      "C_ROLL_START": 5.823093691405703,
+      "C_SLOW_ON_SUPPORT": 5.823093691405703,
+      "C_SLOW_PAIRS": 5.823093691405703,
+      "C_LOWER_FREE": 5.9395555652338174,
+      "C_ROLL_END_FAST": 5.9395555652338174,
+      "C_SEP_FROM_SUPPORT": 6.2889411867181595,
+      "C_FREE_UNDER": 6.4054030605462735,
+      "C_PLATE_ROLL": 6.4054030605462735,
+      "C_REINTEG": 6.4054030605462735,
+      "C_SLOW_FALLBACK": 6.4054030605462735,
+      "C_LAND_ROLLING": 6.521864934374388,
+      "C_RETOUCH_FAST": 6.521864934374388,
+      "C_FREEZE": 6.638326808202502,
+      "C_FREEZE_ROLLSUP": 6.638326808202502,
+      "C_FROZEN_LOSE": 6.638326808202502,
+      "C_ROLL_END_FREEZE": 6.638326808202502,
+      "C_SLOW_NOPUSH": 6.638326808202502,
+      "C_SUPOFF": 6.638326808202502,
+      "C_STUCK_ON_FREE": 6.754788682030616
+     },
+     "counts": {
+      "C_ADV": 2524,
+      "C_CAPTURE": 681,
+      "C_CELL": 1093,
       "C_EVENTS": 31471,
       "C_FAST_ON_SUPPORT": 714,
       "C_FAST_SUPPORTED": 808,
@@ -1054,6 +1467,239 @@
       "paths_integrated_again": 299
      }
     },
+    "final_code_with_surface_work_split": {
+     "file": "roll3_f0.4_s1.json",
+     "code": "surface-work split",
+     "stop": "OverlapStop: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [20, 14], 'depth': 0.0, 't': 5.359449449672238, 'ovl_factor': 8.881784197001252e-16, 'scan_at_t': {'pair': (4.107825191113079e-15, (14, 20), 8.187023940801137e-15), 'plate': (-0.0, 0, 1.665726038847381e-14), 'wall': (-1.3490537883464881e-06, (99, '0hi'), 1.7763568394002505e-14)}, 'book_counts': {'before_con",
+     "t_stop": 5.359449449672238,
+     "T": 5.5901699437494745,
+     "fraction_of_first_cycle": 0.9587274633152769,
+     "cycles_done": 0,
+     "cpu_s": 1.540429672,
+     "first_phase_with_a_lasting_ball_t": 4.454666673925362,
+     "phases_recorded": 61,
+     "shares_over_recorded_phases_since_first_lasting_ball": {
+      "free": 0.9585714285714285,
+      "stuck": 0.024285714285714285,
+      "rolling": 0.014285714285714285,
+      "frozen": 0.002857142857142857
+     },
+     "share_by_phase": [
+      {
+       "t": 4.454666673925362,
+       "free": 99,
+       "stuck": 1,
+       "rolling": 0,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 4.89139870078079,
+       "free": 98,
+       "stuck": 2,
+       "rolling": 0,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 4.978745106151876,
+       "free": 98,
+       "stuck": 1,
+       "rolling": 1,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 5.066091511522961,
+       "free": 99,
+       "stuck": 1,
+       "rolling": 0,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 5.153437916894047,
+       "free": 98,
+       "stuck": 2,
+       "rolling": 0,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 5.2407843222651325,
+       "free": 96,
+       "stuck": 3,
+       "rolling": 1,
+       "frozen": 0,
+       "longest_frozen_run_on_plate": 0
+      },
+      {
+       "t": 5.328130727636218,
+       "free": 83,
+       "stuck": 7,
+       "rolling": 8,
+       "frozen": 2,
+       "longest_frozen_run_on_plate": 2
+      }
+     ],
+     "audit_max_abs_residual_with_unbooked_work": 2.5579538487363607e-13,
+     "at_last_recorded_phase": {
+      "t": 5.328130727636218,
+      "cpu_s": 1.07215443,
+      "dE_layer": -291.0279643461924,
+      "terms": {
+       "EN_PLATE_WORK": 275.64171125361145,
+       "EN_PLATE_DISS": -86.3884676052954,
+       "EN_PP_DISS": -449.54483190294104,
+       "EN_WALL_DISS": -32.9000255416735,
+       "EN_LOWER_WORK": 1.3862479540392456,
+       "EN_FROZEN_WORK": 0.11178765154026063,
+       "EN_ROLL_DISS": -0.01829231348521205,
+       "EN_FREEZE_DISS": -0.00823159037680168
+      },
+      "unbooked_work": 0.6921377483888833,
+      "lower_path_work_over_plate_work": 0.00502916611471691
+     },
+     "lower_path_work_by_phase": [
+      {
+       "t": 4.454666673925362,
+       "lower_path_work": 0.0,
+       "plate_work": -6.874394853563074
+      },
+      {
+       "t": 4.89139870078079,
+       "lower_path_work": 0.0,
+       "plate_work": 118.1048705041348
+      },
+      {
+       "t": 4.978745106151876,
+       "lower_path_work": 0.07916901409165791,
+       "plate_work": 152.2845082674868
+      },
+      {
+       "t": 5.066091511522961,
+       "lower_path_work": 0.1034188734261002,
+       "plate_work": 191.9143030613056
+      },
+      {
+       "t": 5.153437916894047,
+       "lower_path_work": 0.1241639840860548,
+       "plate_work": 223.49559399476408
+      },
+      {
+       "t": 5.2407843222651325,
+       "lower_path_work": 0.2016873481674314,
+       "plate_work": 251.89211952287746
+      },
+      {
+       "t": 5.328130727636218,
+       "lower_path_work": 1.3862479540392456,
+       "plate_work": 275.64171125361145
+      }
+     ],
+     "max_position_move_when_a_contact_forms": 3.376856086423352e-14,
+     "first_seen_t": {
+      "C_ADV": 0.08734640537108554,
+      "C_EVENTS": 0.08734640537108554,
+      "C_PAIRS": 0.08734640537108554,
+      "C_PLATE": 0.08734640537108554,
+      "C_PREDICT": 0.08734640537108554,
+      "C_ROOTCALL": 0.08734640537108554,
+      "C_CELL": 0.17469281074217108,
+      "C_PP": 0.17469281074217108,
+      "C_WALL": 0.960810459081941,
+      "C_CAPTURE": 4.454666673925362,
+      "C_RIDERSEARCH": 4.454666673925362,
+      "C_FAST_ON_SUPPORT": 4.542013079296448,
+      "C_FAST_SUPPORTED": 4.542013079296448,
+      "C_SEP_FROM_SUPPORT": 4.629359484667534,
+      "C_SLOW_ON_SUPPORT": 4.89139870078079,
+      "C_FRIC_OVER": 4.978745106151876,
+      "C_FRIC_ROWS": 4.978745106151876,
+      "C_LAND_ROLLING": 4.978745106151876,
+      "C_LOWER_FREE": 4.978745106151876,
+      "C_REINTEG": 4.978745106151876,
+      "C_ROLL_END_FAST": 4.978745106151876,
+      "C_ROLL_ROWS": 4.978745106151876,
+      "C_ROLL_START": 4.978745106151876,
+      "C_SLOW_PAIRS": 4.978745106151876,
+      "C_FREEZE": 5.2407843222651325,
+      "C_SLOW_NOPUSH": 5.2407843222651325,
+      "C_STUCK_ON_FREE": 5.2407843222651325,
+      "C_FREEZE_ROLLSUP": 5.328130727636218,
+      "C_FREE_UNDER": 5.328130727636218,
+      "C_FROZEN_LOSE": 5.328130727636218,
+      "C_RETOUCH_FAST": 5.328130727636218,
+      "C_ROLL_END_FREEZE": 5.328130727636218,
+      "C_SLOW_FALLBACK": 5.328130727636218,
+      "C_SUPOFF": 5.328130727636218,
+      "C_TWO_STUCK": 5.328130727636218,
+      "C_WALL_LASTING": 5.328130727636218
+     },
+     "counts": {
+      "C_ADV": 1709,
+      "C_CAPTURE": 1104,
+      "C_CELL": 798,
+      "C_EVENTS": 24646,
+      "C_FAST_ON_SUPPORT": 2869,
+      "C_FAST_SUPPORTED": 1148,
+      "C_FREEZE": 64,
+      "C_FREEZE_ROLLSUP": 7,
+      "C_FREE_UNDER": 622,
+      "C_FRIC_OVER": 2189,
+      "C_FRIC_ROWS": 2743,
+      "C_FROZEN_LOSE": 26,
+      "C_LAND_ROLLING": 1382,
+      "C_LOWER_FREE": 117,
+      "C_PAIRS": 389316,
+      "C_PLATE": 4445,
+      "C_PLATE_ROLL": 3,
+      "C_PP": 17857,
+      "C_PREDICT": 45270,
+      "C_REINTEG": 299,
+      "C_RETOUCH_FAST": 4,
+      "C_RIDERSEARCH": 54800,
+      "C_ROLL_END_FAST": 2030,
+      "C_ROLL_END_FREEZE": 34,
+      "C_ROLL_ROWS": 9034,
+      "C_ROLL_START": 2189,
+      "C_ROOTCALL": 39994,
+      "C_SEP_FROM_SUPPORT": 123,
+      "C_SLOW_FALLBACK": 626,
+      "C_SLOW_NOPUSH": 23,
+      "C_SLOW_ON_SUPPORT": 191,
+      "C_SLOW_PAIRS": 2816,
+      "C_STUCK_ON_FREE": 8,
+      "C_SUPOFF": 23,
+      "C_TWO_STUCK": 4,
+      "C_WALL": 491,
+      "C_WALL_LASTING": 4
+     },
+     "asked": {
+      "slow_landing_on_a_rolling_ball": 1382,
+      "ball_frozen_with_a_rolling_support": 7,
+      "frozen_ball_loses_a_support": 26,
+      "of_which_the_lost_support_was_rolling": 0,
+      "rolling_starts": 2189,
+      "rolling_ends_lift_off_total": 0,
+      "rolling_ends_by_plate_release": 0,
+      "rolling_ends_rolled_over": 0,
+      "rolling_ends_by_freezing": 34,
+      "rolling_ends_by_fast_touch": 2030,
+      "rolling_ends_lower_ball_became_free": 117,
+      "two_stuck_balls_freeze_each_other": 4,
+      "longest_frozen_run_on_plate": 2,
+      "freezes": 64,
+      "friction_above_half_push_episodes": 2189,
+      "stuck_ball_frozen_on_a_free_ball": 8,
+      "slow_touch_without_push": 23,
+      "free_ball_under_a_rolling_ball": 622,
+      "slow_touch_left_to_the_collision_law": 626,
+      "fast_touch_on_a_supported_ball": 1148,
+      "fast_against_a_support_in_the_downward_resolution": 2869,
+      "paths_integrated_again": 299
+     }
+    },
     "first_code": {
      "file": "roll_f0.4_s1.json",
      "code": "58ec83e",
@@ -1357,6 +2003,16 @@
     "sha256": "5be5be8eef15640d3f19ddada8bd3e3a04afcfda164940eec56ac12e4d357399"
    },
    {
+    "path": "sequel-data/runs/E0211/egain_f0.4_s1.json",
+    "bytes": 4020,
+    "sha256": "429953abf7131b06d5e193b43838b97748764dfb7f5d284fed9b3528884d2b9d"
+   },
+   {
+    "path": "sequel-data/runs/E0211/egain_f0.4_s1_surface_work_split.json",
+    "bytes": 128,
+    "sha256": "1055e15def1059a9e901be41d237b65a657271a9353be7610ddfbf552428bf01"
+   },
+   {
     "path": "sequel-data/runs/E0211/firstdiff_f0.3_s1.json",
     "bytes": 638,
     "sha256": "8aed61e8a1a3b8ade4d0e43e599cf34ba564b243b6006b6852681130254fea1d"
@@ -1422,6 +2078,36 @@
     "sha256": "956860699baa21c205182269f37ae66cbd1bca279a97bed444b2f4c37b946392"
    },
    {
+    "path": "sequel-data/runs/E0211/roll3_f0.3_s1.json",
+    "bytes": 26160,
+    "sha256": "faf5d2ac07d504efb95ef656064fbf6175c4c5a1bd862f9e4b557d67f517a53f"
+   },
+   {
+    "path": "sequel-data/runs/E0211/roll3_f0.3_s1.log",
+    "bytes": 62,
+    "sha256": "e6e111da48eef7a6926c5a788fb6ff04e5bc099efe44bb92fb3636ffbca93211"
+   },
+   {
+    "path": "sequel-data/runs/E0211/roll3_f0.3_s2.json",
+    "bytes": 31822,
+    "sha256": "c734c3cabe19f195e63d730c006f30fb57b65286181eb2648daa6d16ab44e9d0"
+   },
+   {
+    "path": "sequel-data/runs/E0211/roll3_f0.3_s2.log",
+    "bytes": 564,
+    "sha256": "7857140f1314858cb4d01e391e4b3b6a27b7b9f3962f4b8aea64d5ac15860eff"
+   },
+   {
+    "path": "sequel-data/runs/E0211/roll3_f0.4_s1.json",
+    "bytes": 33018,
+    "sha256": "5a98d7304e550b635c30f5795f4ccf55a9d8136d05b723568de1a1b154be2694"
+   },
+   {
+    "path": "sequel-data/runs/E0211/roll3_f0.4_s1.log",
+    "bytes": 557,
+    "sha256": "9c1c125ed2648c9cf6c8b0469f5c6a7ffc09bf7c0b67457cf2434ab461db8c47"
+   },
+   {
     "path": "sequel-data/runs/E0211/roll_f0.3_s1.json",
     "bytes": 25389,
     "sha256": "5fb41cd4ca5663811d2dcc3dcc0075e36bd14ee41dc2578d92adc1bbe092eae5"
@@ -1452,6 +2138,197 @@
     "sha256": "0f0d46e488bce971e5968160963a4351f19af37212e70d6bff763ab3e6733024"
    }
   ],
+  "energy_gaining_touches_traced": {
+   "egain_f0.4_s1": {
+    "fstar": 0.4,
+    "seed": 1,
+    "t_end": 5.3594,
+    "events": 21607,
+    "gain_events": 131,
+    "largest_gain_engine": 0.0011174488514345,
+    "groups": {
+     "pair event, stuck ball and free ball, gain in EN_ROLL_DISS": {
+      "count": 31,
+      "largest_gain": 0.0006148623834321791,
+      "sum_gain": 0.003807578583450694,
+      "example": {
+       "t": 5.328983668259526,
+       "balls": [
+        83,
+        84
+       ],
+       "spin_before": [
+        -0.13641849299800243,
+        -0.07558404291402507
+       ],
+       "changes": {
+        "EN_PLATE_DISS": 0.0,
+        "EN_PP_DISS": 0.0,
+        "EN_WALL_DISS": 0.0,
+        "EN_ROLL_DISS": 0.0006148623834321791,
+        "EN_FREEZE_DISS": 0.0
+       },
+       "states_after": [
+        "stuck",
+        "rolling"
+       ],
+       "lower_work_change": 0.04287148906211402
+      }
+     },
+     "pair event, free ball and stuck ball, gain in EN_ROLL_DISS": {
+      "count": 23,
+      "largest_gain": 0.0006090222422114808,
+      "sum_gain": 0.0035822422790330577,
+      "example": {
+       "t": 5.332815045241816,
+       "balls": [
+        69,
+        74
+       ],
+       "spin_before": [
+        0.10338135521995881,
+        -0.14279048480421488
+       ],
+       "changes": {
+        "EN_PLATE_DISS": -3.091758600248795e-07,
+        "EN_PP_DISS": 0.0,
+        "EN_WALL_DISS": 0.0,
+        "EN_ROLL_DISS": 0.0006090222422114808,
+        "EN_FREEZE_DISS": 0.0
+       },
+       "states_after": [
+        "rolling",
+        "stuck"
+       ],
+       "lower_work_change": 0.0005876749698239259
+      }
+     },
+     "pair event, rolling ball and free ball, gain in EN_ROLL_DISS": {
+      "count": 41,
+      "largest_gain": 0.0002634823575466917,
+      "sum_gain": 0.0014626053488427542,
+      "example": {
+       "t": 5.214801578422095,
+       "balls": [
+        80,
+        81
+       ],
+       "spin_before": [
+        -0.11132310333457437,
+        0.06344742902361153
+       ],
+       "changes": {
+        "EN_PLATE_DISS": 0.0,
+        "EN_PP_DISS": 0.0,
+        "EN_WALL_DISS": 0.0,
+        "EN_ROLL_DISS": 0.0002634823575466917,
+        "EN_FREEZE_DISS": 0.0
+       },
+       "states_after": [
+        "rolling",
+        "rolling"
+       ],
+       "lower_work_change": 0.007946468975590815
+      }
+     },
+     "pair event, free ball and rolling ball, gain in EN_ROLL_DISS": {
+      "count": 29,
+      "largest_gain": 0.0011174488514344993,
+      "sum_gain": 0.004170997474705588,
+      "example": {
+       "t": 5.331458096091841,
+       "balls": [
+        58,
+        69
+       ],
+       "spin_before": [
+        -0.01260777428945372,
+        0.18408877627833822
+       ],
+       "changes": {
+        "EN_PLATE_DISS": 0.0,
+        "EN_PP_DISS": 0.0,
+        "EN_WALL_DISS": 0.0,
+        "EN_ROLL_DISS": 0.0011174488514344993,
+        "EN_FREEZE_DISS": 0.0
+       },
+       "states_after": [
+        "rolling",
+        "rolling"
+       ],
+       "lower_work_change": 0.03545427787214894
+      }
+     },
+     "pair event, rolling ball and free ball, gain in EN_PLATE_DISS": {
+      "count": 1,
+      "largest_gain": 0.0,
+      "sum_gain": 0.0,
+      "example": null
+     },
+     "pair event, rolling ball and stuck ball, gain in EN_ROLL_DISS": {
+      "count": 1,
+      "largest_gain": 0.000507468207442692,
+      "sum_gain": 0.000507468207442692,
+      "example": {
+       "t": 5.323642234460294,
+       "balls": [
+        79,
+        83
+       ],
+       "spin_before": [
+        0.14316783700985658,
+        -0.16423207882696955
+       ],
+       "changes": {
+        "EN_PLATE_DISS": -4.933874629386992e-05,
+        "EN_PP_DISS": -6.0260187012772803e-05,
+        "EN_WALL_DISS": 0.0,
+        "EN_ROLL_DISS": 0.000507468207442692,
+        "EN_FREEZE_DISS": 0.0
+       },
+       "states_after": [
+        "free",
+        "stuck"
+       ],
+       "lower_work_change": 0.005711295849342601
+      }
+     },
+     "pair event, rolling ball and frozen ball, gain in EN_WALL_DISS": {
+      "count": 1,
+      "largest_gain": 0.0,
+      "sum_gain": 0.0,
+      "example": null
+     },
+     "pair event, rolling ball and stuck ball, gain in EN_WALL_DISS": {
+      "count": 1,
+      "largest_gain": 0.0,
+      "sum_gain": 0.0,
+      "example": null
+     },
+     "pair event, free ball and stuck ball, gain in EN_WALL_DISS": {
+      "count": 1,
+      "largest_gain": 0.0,
+      "sum_gain": 0.0,
+      "example": null
+     },
+     "pair event, rolling ball and stuck ball, gain in EN_PLATE_DISS": {
+      "count": 1,
+      "largest_gain": 0.0,
+      "sum_gain": 0.0,
+      "example": null
+     }
+    }
+   },
+   "egain_f0.4_s1_surface_work_split": {
+    "fstar": 0.4,
+    "seed": 1,
+    "t_end": 5.3594,
+    "events": 21607,
+    "gain_events": 0,
+    "largest_gain_engine": 0.0,
+    "groups": {}
+   }
+  },
   "first_difference_from_method_off": {
    "f0.3_s1": {
     "fstar": 0.3,
@@ -1604,10 +2481,15 @@
     0.92,
     0.78,
     9.65
+   ],
+   "final_code_with_surface_work_split": [
+    240.0,
+    0.6,
+    0.8
    ]
   },
-  "trials_traces_and_tests_cpu_s_about": 2600,
-  "total_cpu_hours_about": 1.15,
+  "trials_traces_and_tests_cpu_s_about": 3000,
+  "total_cpu_hours_about": 1.35,
   "note": "layer figures are the drivers' own process times; the trials and traces are summed from the shell's reported times where printed (134.6, 189.0, 150.0, 54.6, 194 to 200 twice) and about 60 to 100 CPU seconds of compilation per start otherwise"
  },
  "not_measured": [
@@ -1618,26 +2500,64 @@
  ],
  "energy_gaining_touches": {
   "what": "touches whose energy change in their own frame is a gain beyond round-off, counted by the engine",
-  "count": {
-   "f0.3_s1": 150,
-   "f0.3_s2": 199,
-   "f0.4_s1": 1927
+  "with_final_code_7b1b28a": {
+   "count": {
+    "f0.3_s1": 150,
+    "f0.3_s2": 199,
+    "f0.4_s1": 1927
+   },
+   "largest_single_gain": {
+    "f0.3_s1": 0.0027207688896280016,
+    "f0.3_s2": 0.0006589099169234947,
+    "f0.4_s1": 0.0011174488514345
+   },
+   "slow_touch_loss_term_at_last_phase": {
+    "f0.3_s1": 0.0015199572172611127,
+    "f0.3_s2": -0.20885815081233383,
+    "f0.4_s1": -0.01778956720151587
+   }
   },
-  "largest_single_gain": {
-   "f0.3_s1": 0.0027207688896280016,
-   "f0.3_s2": 0.0006589099169234947,
-   "f0.4_s1": 0.0011174488514345
-  },
-  "slow_touch_loss_term_at_last_phase": {
-   "f0.3_s1": 0.0015199572172611127,
-   "f0.3_s2": -0.20885815081233383,
-   "f0.4_s1": -0.01778956720151587
+  "trace": "f* 0.4 seed 1 stepped event by event to t = 5.3594 (21,607 events; runs/E0211/egain_f0.4_s1.json): 131 gaining touches up to there, all but a handful slow touches booked in the slow-touch loss term: 41 rolling ball with free ball (largest 2.6e-4), 31 stuck with free (6.1e-4), 29 free with rolling (1.1e-3), 23 free with stuck (6.1e-4); the lower ball spins at about 0.06 to 0.18 in the examples kept.",
+  "cause": "A slow touch removes the slip against the lower ball's surface, which moves at (lower ball's radius x its spin) along the arc. The impulse times that surface velocity is work done by the lower ball's given spin; it was inside the slow-touch loss term, measured in the frame of the lower ball's centre, where it can be a gain.",
+  "after_the_split_51b4ff1": {
+   "what": "that work is booked under work by a given lower-ball path; the slow-touch loss is what is left, the impulse times half the removed relative velocity, which cannot be a gain",
+   "count": {
+    "f0.3_s1": 0,
+    "f0.3_s2": 0,
+    "f0.4_s1": 0
+   },
+   "largest_single_gain": 0.0,
+   "same_stop_times": true,
+   "slow_touch_loss_term_at_last_phase": {
+    "f0.3_s1": -0.013489833217343988,
+    "f0.3_s2": -0.26280489660151013,
+    "f0.4_s1": -0.01829231348521205
+   },
+   "lower_path_work_at_last_phase": {
+    "f0.3_s1": 0.1962065778484875,
+    "f0.3_s2": 2.0409641202777724,
+    "f0.4_s1": 1.3862479540392456
+   },
+   "plate_work_at_last_phase": {
+    "f0.3_s1": -41.94345031561556,
+    "f0.3_s2": 308.2788154838977,
+    "f0.4_s1": 275.64171125361145
+   },
+   "lower_path_work_over_plate_work": {
+    "f0.3_s1": -0.004677883587832538,
+    "f0.3_s2": 0.006620513696583793,
+    "f0.4_s1": 0.00502916611471691
+   },
+   "audit_max_abs_residual": {
+    "f0.3_s1": 2.2737367544323206e-13,
+    "f0.3_s2": 2.4513724383723456e-13,
+    "f0.4_s1": 2.5579538487363607e-13
+   }
   },
   "method_off_f0.4_s1": {
    "count": 0,
    "largest": 0.0
-  },
-  "status": "not traced. The books close because the gain is booked, but a loss term that gains is energy put in by the method. Suspected, not shown: slow touches on a lower ball that spins, where the slip is removed against the lower ball's surface and the energy is measured in the frame of its centre; that energy would belong under work by a given lower-ball path."
+  }
  },
  "derived": {
   "f0.3_s1_final_code_states_at_cpu_cap": {

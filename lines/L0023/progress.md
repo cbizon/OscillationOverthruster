@@ -3,7 +3,7 @@
 ## Current state (after the Dec 2 21:24Z run)
 
 - Instruction: `lines/L0023/instruction.md`, two entries (Chris, Dec 1 15:47 and Dec 1 19:54). Both are
-  dealt with in `sessions/2026-12-02-L0023.json`. Chris made cases 1 to 9 rules; cases 10 to 18 in the
+  dealt with in `sessions/2026-12-02-L0023.json`. Chris made cases 1 to 9 rules; cases 10 to 19 in the
   pinned file are new and wait for Chris. Two questions are open (what gives way when a rolling ball
   presses on a free ball that cannot move; what a frozen ball does when a support drifts away slowly).
 - A run between the Dec 1 summary and this one (about Dec 2 00:50Z to 01:55Z) was cut off at the old
@@ -24,14 +24,14 @@
   - Method off (same branch, rest speed 0): f* 0.4 runs 116 cycles (0.083 CPU s per cycle) then an
     overlap stop; f* 0.3 seeds 1 and 2 stop at the start of cycle 2 (plate overlap 1e-15).
   - First difference from method off: the first slow plate touch, t = 5.1399, 5.7064, 4.4028.
-- **Not traced, do first:** touches that gain energy in their own frame (C_EGAIN 150, 199, 1,927;
-  largest 2.7e-3; in seed 1 the slow-touch loss term is net +0.0015). Suspect `roll_on` on a spinning
-  lower ball: f0 and f1 are taken in the frame of the lower ball's centre, slip is removed against its
-  surface. If so the gain belongs under work by a given lower-ball path, and the split must be redone.
+- Energy-gaining touches (C_EGAIN 150, 199, 1,927 with 7b1b28a; largest 2.7e-3): traced and
+  corrected in 51b4ff1. They were slow touches on a spinning lower ball; the impulse times the lower
+  ball's surface velocity (rB wB along the arc) is now booked under work by a given lower-ball path,
+  and the slow-touch loss is what is left. Reruns (`roll3_*.json`): same events and stops, 0 gains.
 - Also odd, not looked at: in one trace a ball was in the rolling state on a ball that was free
   (ball 85 on 84 at t = 6.0129, first code), inside a same-instant exchange.
 
-## What this run changed in the engine (decisions D0212, D0213)
+## What this run changed in the engine (decisions D0212, D0213, D0214)
 
 - `roll_on`: if the push would not be positive and the touch is fresh, the approach and slip are removed
   and the ball is free at once (counter C_SLOW_NOPUSH). Before: ordinary collision.
@@ -46,7 +46,7 @@
 
 ## How to run
 
-From `~/Projects/experiments/sequel-data/worktrees/roll` (branch `method/roll`, head d7f9c69):
+From `~/Projects/experiments/sequel-data/worktrees/roll` (branch `method/roll`, head: see `git log -1` there (51b4ff1 plus the summary-tool fix)):
 
     export NUMBA_CACHE_DIR=<sequel-data>/tmp/L0023/nc PYTHONPATH=.
     PY=<line worktree>/.venv/bin/python        (run `uv sync` in the line worktree first)
@@ -59,13 +59,12 @@ assertions). Frozen engine tests on main: 74 pass. To trace a stop, step with
 
 ## Next (default if Chris does not answer)
 
-1. Trace the energy-gaining touches.
-2. A rolling ball pressing on a free ball that cannot rest on it gives way everywhere (ordinary
+1. A rolling ball pressing on a free ball that cannot rest on it gives way everywhere (ordinary
    collision, rolling ball leaves its state), not only when the free ball is under it. Watch for a
    same-instant loop: the freed ball re-lands on its old support at zero approach speed.
-3. Trace the two overlap stops to the events that build the overlap.
-4. Run the three layers again here. No Hatteras until a layer completes cycles.
-5. Still owed from the instruction once layers run through a cycle: CPU per cycle, shares through a
+2. Trace the two overlap stops to the events that build the overlap.
+3. Run the three layers again here. No Hatteras until a layer completes cycles.
+4. Still owed from the instruction once layers run through a cycle: CPU per cycle, shares through a
    cycle, rolling ended by rolling over against by the plate's release, lower-path work cycle by cycle.
 
 ## Jobs in flight
