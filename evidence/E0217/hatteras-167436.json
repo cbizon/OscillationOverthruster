@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "167436",
+  "experiment_id": "E0217",
+  "line_id": "L0020",
+  "commit": "27c8bf1ca85dde7291416ea84c9a8c889ddfd740",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0020",
+      "commit": "27c8bf1ca85dde7291416ea84c9a8c889ddfd740",
+      "branch": "line/L0020"
+    },
+    "grapenuts": {
+      "repo": "/Users/bizon/Projects/experiments/sequel-data/grapenuts",
+      "commit": "8ae75b5b3d1041c955db674656e7f6b82dfa5588",
+      "branch": null
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "162270bf5d8e4bd1ad9e27b8648530ffc3436091",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1; B=$PWD/referee/bulk.py; cd ../grapenuts && uv run python scripts/sequel_long_contact.py --bulk $B --dim 3 --gamma 6 --fstar 0.84 --N 60000 --L 100 --seed 1 --mode tc --stiffness 1e8 --steps-per-contact 10 --cycles 120 --checkpoint-every 2 --max-cpu-hours 1e9 --outdir \"$ROBOROBO_OUT/run\" --resume",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0020"
+  ],
+  "sbatch": {
+    "time": "1-00:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0217/20261202T063948Z",
+  "submitted_at": "2026-12-02T06:39:48Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "02:52:10",
+  "cpu_hours": 2.869,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0217/hatteras-167436",
+  "synced_at": "2026-12-02T09:29:41Z",
+  "ended_at": "2026-12-02T09:32:56Z",
+  "artifact_id": "A0832",
+  "record": "evidence/E0217/hatteras-167436.json"
+}
