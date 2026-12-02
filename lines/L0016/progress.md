@@ -2,18 +2,21 @@
 
 ## Status
 
-Dec 1 service run (23:18Z, summary `sessions/2026-12-01-L0016-3.json`): six
-E0206 jobs failed at the Gamma 6.0 start, all "sphere pair overlaps"
-(f* 0.30 at cycle 13, f* 0.33 and 0.38 in cycle 1; down and up identical).
-Details in `evidence/E0206-interim.json`. Not resubmitted (D0192). Line
-state corrected for the checker's Dec 1 review (hexagon point (c)/(d) is at
-f* 0.38 and only partly hexagonal there; onset 2.6-2.8 vs paper 2.3-2.45;
-f* 0.30-0.33 stripes below 3.8 are in the paper's transition band).
+Dec 2 service run (19:17Z, summary `sessions/2026-12-02-L0016.json`), started
+by 13 failed jobs. Step table of all E0206/E0214 jobs:
+`evidence/E0206-interim-3.json`. Starts completed: E0206 0.65, 0.74, 0.84;
+failed 0.27 (frozen c31), 0.30, 0.33, 0.38, 0.50 (overlap c24), 0.57 (frozen
+c34); 0.44 stalled since Dec 1 21:21Z. E0214 0.30 (frozen c59) and 0.38
+(frozen c23) failed; 0.33 at c40. Expectation (i) falsified for both.
 
-Dec 1 run (instruction `lines/L0016/instruction.md`, Chris Nov 30 12:50 and
-Dec 1 15:52 to 16:02): pictures drawn and compared by eye with the 1998 paper
-(E0207); twenty high-Gamma loops running on Hatteras (E0206). A wake timer
-(420 min from 21:30Z) restarts the line to collect them.
+DEFECT FOUND: no E0206/E0214 job kept height fields. tools/field_recorder.py
+keeps fields only if SEQUEL_FIELD_FRAMES is set (default "none", although its
+docstring says 0,8,16,24). Loop scripts now export it (commit 1042403). The
+period tool fails on these fields.npz (empty field array).
+Fix for labels: E0218 (D0200), 15 Hatteras jobs continuing each kept
+end-of-step checkpoint 25 cycles at its own Gamma with fields kept
+(`tools/l0016_relabel_run.sh FSTAR GAMMA $ROBOROBO_IN/checkpoint.npz`).
+Wake timer set for ~01:33Z Dec 3.
 
 ## What is done
 
@@ -21,76 +24,71 @@ Dec 1 15:52 to 16:02): pictures drawn and compared by eye with the 1998 paper
   start, Gamma 3.0 down to the floor, up until a step fails, 25 cycles a
   step, N 60000, box 100 D, depth 5.42 D, seed 1). f* 0.27 failed at its
   first step; the others stop going up at Gamma 4.05 to 4.4. Data A0068
-  (Hatteras). Evidence `evidence/E0073-results.json`.
-- E0170: every step labelled (shape, band variance) by
-  `tools/l0016_step_survey.py` on Hatteras; `evidence/E0170-steps.json`.
-  The label uses 24 to 25 of the last 25 cycles (checker, Nov 30).
+  (Hatteras, folders `main-3d-f0.XX/step-NNN-gG/`, final checkpoints of
+  every step kept: checked for f* 0.30 step 77, 0.33 step 79, 0.38 step 72).
+  Evidence `evidence/E0073-results.json`.
+- E0170: every step labelled (shape, band variance, wavelength) by
+  `tools/l0016_step_survey.py`; `evidence/E0170-steps.json`.
 - Pinned `phase-diagram.svg` (`tools/l0016_phase_diagram.py`, D0133).
-- E0207 (Dec 1): `tools/l0016_pattern_grid.py SNAP_DIR evidence/E0170-steps.json lines/L0016/pinned`
-  draws pinned `pattern-grid.png` and `near-paper-points.png` from the
-  E0187 snapshots (A0632, local at sequel-data/runs/E0187/period, 40x40
-  bins of 2.5 D, last 4 cycles of each step). Run with
+- E0207: `tools/l0016_pattern_grid.py SNAP_DIR evidence/E0170-steps.json lines/L0016/pinned`
+  draws pinned `pattern-grid.png` and `near-paper-points.png` from E0187
+  snapshots (A0632, local at sequel-data/runs/E0187/period). Run with
   `MPLCONFIGDIR=~/Projects/experiments/sequel-data/tmp/mpl uv run --no-project --with matplotlib --with numpy --with pillow python ...`.
-  Greyscale PNG to stay under 500 KB. By-eye comparison table and
-  pattern-finder check in `evidence/E0207-results.json`. Reading of the
-  instruction: D0187 (paper Fig. 3 = experimental diagram, Fig. 1 =
-  simulated points (a)-(h), "figure B" = Fig. 1(b)).
-- Findings (by eye, one seed): squares at f* 0.30-0.33 near Gamma 3,
-  stripes at 0.38-0.50, hexagonal cells at Gamma ~4.0 at f* 0.44-0.84 all
-  match the paper; stripes instead of squares/hexagons at f* 0.30-0.33
-  from Gamma 3.2 to 4.2, and unordered cells instead of stripes at f*
-  0.57-0.84, do not. The 0.5 D^2 threshold hides visible patterns at f*
-  >= 0.5 (their wavelengths 17-25 D are inside the label's band).
-- Paper: PRL 80, 57 (1998), copy from the Shattuck group's publication page
-  (gibbs.ccny.cuny.edu/publications/shattuck/pdf/PRL80(1)1998.pdf); read
-  into tmp and deleted, not kept. Render pages with pymupdf (no poppler).
+  Greyscale PNG to stay under 500 KB. By-eye table in `evidence/E0207-results.json`.
+- Findings (by eye, one seed): see the line state in `ledger/lines.jsonl`.
+- Paper: PRL 80, 57 (1998), Shattuck group's publication page; render with
+  pymupdf; not kept.
 
 ## Jobs in flight
 
-FAILED (collected, records in `evidence/E0206/`): 167248/167249 (f* 0.30,
-A0784/A0785), 167250/167251 (0.33, A0789/A0790), 167252/167253 (0.38,
-A0786/A0787). At 23:20Z: f* 0.74 past its start (down at 5.5, up at 6.3),
-the other twelve still in the 100-cycle start (only the 0.74 step-0 folder
-has counters/audit in the mirror so far).
+All on Hatteras, 1 CPU, 4G, 2-day limit. Mirrors in
+`sequel-data/mirror/<E>/hatteras-<job>/out/loop/step-*/summary.json`.
 
-E0206, Hatteras, submitted Dec 1 21:15-21:22Z from commit 5446ec9,
-`tools/l0016_highg_loop.sh FSTAR GAMMAS` (ramp.py, field recorder,
-checkpoint every 5 cycles, no CPU cap, 2-day Slurm limit). Start Gamma 6.0
-held 100 cycles, then 25-cycle steps of 0.1.
+E0218 (commit 1042403, submitted 19:25-19:32Z Dec 2), input = checkpoint of
+the named step of the named artifact; each job writes `out/loop/step-000-gG/`:
 
-| f* | down 6.0 -> 4.0 | up 6.0 -> 7.0 -> 5.0 |
-| --- | --- | --- |
-| 0.27 | 167246 | 167247 |
-| 0.30 | 167248 | 167249 |
-| 0.33 | 167250 | 167251 |
-| 0.38 | 167252 | 167253 |
-| 0.44 | 167254 | 167255 |
-| 0.50 | 167256 | 167257 |
-| 0.57 | 167258 | 167259 |
-| 0.65 | 167260 | 167261 |
-| 0.74 | 167262 | 167263 |
-| 0.84 | 167264 | 167265 |
+| job | f* | Gamma | source |
+| --- | --- | --- | --- |
+| 167638 | 0.74 | 6.0 | A0840 step-000 (after hold) |
+| 167639 | 0.74 | 6.5 | A0840 step-005 (up) |
+| 167640 | 0.74 | 7.0 | A0840 step-010 (top) |
+| 167641 | 0.74 | 6.5 | A0840 step-015 (down) |
+| 167642 | 0.74 | 6.0 | A0840 step-020 (down) |
+| 167644 | 0.74 | 5.5 | A0840 step-025 (down) |
+| 167646 | 0.84 | 6.0 | A0837 step-000 (after hold) |
+| 167647 | 0.84 | 6.5 | A0837 step-005 (up) |
+| 167648 | 0.84 | 7.0 | A0837 step-010 (top) |
+| 167650 | 0.84 | 6.5 | A0837 step-015 (down) |
+| 167651 | 0.84 | 6.0 | A0837 step-020 (down) |
+| 167652 | 0.84 | 5.6 | A0837 step-024 (down) |
+| 167653 | 0.74 | 5.6 | A0797 step-004 (down loop) |
+| 167654 | 0.65 | 6.0 | A0841 step-000 (after hold) |
+| 167655 | 0.65 | 5.9 | A0841 step-001 (down loop) |
 
-First progress (21:28Z): 10-15 cycles done in each, 17 to 55 CPU-seconds a
-cycle (slowest at f* 0.27-0.30), so about 3 to 9 hours a loop if steps
-don't slow. The down and up jobs at one f* are identical for their first
-100 cycles (same start, same seed); that duplicate is accepted (D0186).
+Still running from before (no fields kept; D0201 keeps them for where loops
+stop and for kept checkpoints): E0206 167254/167255 (0.44 down/up, stalled in
+start since Dec 1 21:21Z, 2-day limit ends ~Dec 3 21:20Z), 167261 (0.65 up,
+at 6.3), 167264 (0.84 down, at 5.3); E0214 167381/167382 (0.33 down/up, c40).
+
+Ended E0206 artifacts: 0.27 A0825/A0826, 0.30 A0784/A0785, 0.33 A0789/A0790,
+0.38 A0786/A0787, 0.50 A0810/A0811, 0.57 A0805/A0806, 0.65 down A0841, 0.74
+down A0797, 0.74 up A0840, 0.84 up A0837. E0214: 0.30 A0809/A0808, 0.38
+A0803/A0804.
 
 ## What is next
 
-0. (D0192) When f* 0.27 or 0.44 has finished its Gamma 6.0 start, register a
-   new experiment: start f* 0.30, 0.33, 0.38 from that 6.0 checkpoint
-   (kept every 0.5 in Gamma; pass with `--input A....:path`), same
-   down/up loops. Expectation (i) of E0206 is falsified if one more start
-   fails (3 of 10 failed so far).
-
-1. `program jobs`; for each finished loop, label every step with
-   `tools/l0014_period.py` (period f/f/2/f/4) and the shape tool, as E0187
-   did (`tools/l0014_period_all.sh OUTDIR ARTIFACT PREFIX` may need a
-   variant for these artifacts); judge E0206's registered expectations.
-2. Pictures of the high-Gamma steps next to the paper's points (e) to (h)
-   (5.0/0.44 flat, 5.79/0.47 squares f/4, 6.0/0.84 stripes f/4, 7.0/0.75
-   hexagons f/4); add rows above Gamma 4.4 to the grid and to the phase
-   diagram.
-3. Ask/propose: relabel with a strength threshold relative to each
-   frequency (the 0.5 D^2 threshold misses patterns at f* >= 0.5).
+1. `program jobs`; for each ended E0218 job `program fetch A....:out/loop`,
+   move out of tmp/fetch at once, then
+   `uv run python tools/l0014_period.py OUT.json OUT.npz ledger/manifests/<A>-1.tsv out/loop step-000-gG=<dir>/step-000-gG`
+   (prefix `out/loop`, label = step dir name). Output to
+   `sequel-data/runs/E0218/period/`, `program record` it. Act check: fields
+   array non-empty (~100 fields). Judge E0218 expectations (i)-(v) in
+   `evidence/E0218-results.json`.
+2. Pictures of the labelled states next to the paper's points (g) 6.0/0.84
+   stripes f/4 and (h) 7.0/0.75 hexagons f/4; rows above Gamma 4.4 in the
+   pinned grid and phase diagram.
+3. Outcomes for E0206 and E0214 when their last jobs end: (i) falsified,
+   (ii)/(iii) not judgeable from their data (E0218 instead), (iv)/(v) from
+   the step table.
+4. Propose: relabel with a strength threshold relative to each frequency
+   (the 0.5 D^2 threshold misses patterns at f* >= 0.5).

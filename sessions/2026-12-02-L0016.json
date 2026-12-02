@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0016",
+ "instruction": "none: started by the service for job, timer",
+ "answers": [],
+ "headline": "Started because thirteen of this line's Gamma-6 jobs failed. Most of the twenty-six high-Gamma loops died in their Gamma 6.0 start, either because the simulation clock stopped advancing (frozen time) or because spheres overlapped. Only f* 0.65, 0.74 and 0.84 got through, and the up loops at f* 0.74 and 0.84 went up to Gamma 7.0 and back down to about 5.5. A script defect also surfaced: none of these jobs kept height fields, so their steps cannot get period or shape labels. Fifteen short Hatteras jobs now re-run the stored states between Gamma 5.5 and 7.0 with fields kept, to get those labels.",
+ "experiments": [
+  {
+   "experiment_id": "E0206",
+   "question": "Started at Gamma 6.0, does the unmodified engine get through a 100-cycle start and then run loops up to 7.0 and down, showing patterns that repeat every four cycles?",
+   "what_was_done": "Collected the nine jobs that ended since the last run and tabulated every step of all twenty loops from their outputs.",
+   "result": "Three of the ten frequencies got through the start (f* 0.65, 0.74, 0.84). Six failed in it: f* 0.27 and 0.57 by frozen time after 31 and 34 cycles, f* 0.50 by overlapping spheres after 24, and f* 0.30 to 0.38 as reported before. At f* 0.44 both jobs have written nothing since Dec 1 21:21Z. The f* 0.74 up loop went from 6.0 to 7.0 and back down to 5.5, then failed by overlap at 5.4. The f* 0.84 up loop did the same and failed by overlap at 5.5. Going down, f* 0.65 failed at 5.8 and f* 0.74 at 5.5; f* 0.84 down is still running, last finished at 5.4. No energy gains or audit failures. None of the jobs kept height fields: the loop script never set the variable that makes the recorder keep them, and the recorder keeps none by default although its description says four a cycle.",
+   "takeaway": "The expectation that 7 of 10 starts would complete is falsified: at most 4 can. The period and shape expectations cannot be judged from these jobs. The loop's own stored states, kept every 0.5 in Gamma, are being labelled instead. The expectation that every down loop stops above Gamma 4.4 still holds."
+  },
+  {
+   "experiment_id": "E0214",
+   "question": "Starting f* 0.30, 0.33 and 0.38 at Gamma 6.0 from their own patterned layer near Gamma 4, do they get through the 100-cycle start?",
+   "what_was_done": "Collected the four jobs that ended.",
+   "result": "f* 0.30 ended by frozen time after 59 cycles and f* 0.38 after 23, on both the down and up jobs, which are identical up to that point. f* 0.33 is at 40 cycles and has written nothing since Dec 2 15:57Z. These jobs also kept no height fields.",
+   "takeaway": "The expectation that 2 of 3 starts complete is falsified. Starting from a patterned layer does not get the unmodified engine through Gamma 6.0 at these frequencies."
+  },
+  {
+   "experiment_id": "E0218",
+   "question": "What period and shape do the stored high-Gamma states of the unmodified engine have, at f* 0.65, 0.74 and 0.84 between Gamma 5.5 and 7.0?",
+   "what_was_done": "Fixed the loop scripts so they keep height fields. Submitted fifteen one-CPU Hatteras jobs, each continuing one stored end-of-step state for 25 more cycles at that state's own Gamma with fields kept four times a cycle. The states: f* 0.74 and 0.84 at 6.0 after the start, 6.5 and 7.0 going up, then 6.5, 6.0 and 5.5 (5.6 for 0.84) coming down; f* 0.74 at 5.6 on its down loop; f* 0.65 at 6.0 and 5.9. A local one-cycle test kept 5 fields, used 20 CPU-seconds and had a clean audit. Every job's log shows it started at its source's own Gamma.",
+   "result": "All fifteen are running; no results yet.",
+   "takeaway": "These jobs will give the first period and shape labels above Gamma 4.4, near the 1998 paper's points at Gamma 6.0, f* 0.84 (stripes repeating every four cycles) and 7.0, f* 0.75 (hexagons repeating every four cycles)."
+  }
+ ],
+ "claims_changed": [],
+ "questions_closed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "After the continuations are labelled, draw the high-Gamma states next to the 1998 paper's points at Gamma 6.0 and 7.0, and add rows above Gamma 4.4 to the pinned grid and phase diagram.",
+   "rationale": "These are the only states above Gamma 4.4 the unmodified engine has reached. Comparing them with the paper is what Chris's Dec 1 instruction asked for."
+  },
+  {
+   "direction": "Make tools/field_recorder.py's description match its default (no fields kept unless SEQUEL_FIELD_FRAMES is set), or change the default to four a cycle, on whatever branch owns it.",
+   "rationale": "The mismatch cost this line's twenty-six loops their labels. Other lines that use the recorder can fall into the same trap."
+  },
+  {
+   "direction": "Do not start more high-Gamma loops of the unmodified engine at f* 0.50 and below.",
+   "rationale": "At those frequencies every Gamma 6.0 start failed (frozen time or overlap), whether it began from the engine's default start or from a patterned layer. More of the same would spend Hatteras hours without new information about the patterns."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 832.5,
+   "limit": 10000
+  },
+  "disk_gb": {
+   "spent": 2.7,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T19:17:00Z",
+  "actual_start": "2026-12-02T19:17:31Z",
+  "ended": "2026-12-02T19:39:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.01,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0218",
+    "reason": "fifteen 25-cycle continuations submitted at 19:25 to 19:32Z, minutes to hours each"
+   },
+   {
+    "experiment_id": "E0206",
+    "reason": "f* 0.44 down and up stalled in the start since Dec 1 21:21Z; f* 0.65 up at Gamma 6.3; f* 0.84 down at 5.3"
+   },
+   {
+    "experiment_id": "E0214",
+    "reason": "f* 0.33 down and up at cycle 40 of the start, no checkpoint since Dec 2 15:57Z"
+   }
+  ],
+  "limits_hit": "none from the machine. The science was limited by the missing height fields in the high-Gamma loops (a script defect, now fixed for later jobs). pmset is not available here, so sleep and wake could not be checked."
+ }
+}
