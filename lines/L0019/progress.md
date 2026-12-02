@@ -194,14 +194,23 @@ Took the next open item, the Gamma 5 freezes (D0208).
   side-on at 1e-11 frees it (any collision frees a rider), recapture, repeat.
   Sensitivity runs 0.25/0.75 skipped (D0208).
 - E0222 v2.5 cluster bounce: INTERIM (evidence/E0222-results.json, A0861).
-  Bounce off reproduces v2.4's trace freeze to the instant; bounce on: trace
-  driver passed 30 cycles at f0.3 d10. lc runs: f0.3 d5 completed (never
-  bounced; identical to v2.4, tests nothing); f0.3 d10 froze in cycle 51
-  (807k bounces, 1.7M sphere captures, 0.97M cascades in 50 cycles: heavy
-  churn); f0.5 d10 froze in cycle 43; f0.3 d15 and f0.5 d15 still running
-  at 22:02Z (100 and 54 cycles; v2.4 froze at 17 and 9). No energy gains
-  anywhere, audit clean. Registered falsification (no more completions than
-  v2.4's one) to be judged when the depth-15 runs end.
+  Bounce off reproduces v2.4's trace freeze to the instant. lc runs:
+  f0.3 d5 completed (never bounced; identical to v2.4, tests nothing);
+  f0.3 d15 COMPLETED 120 (v2.4 froze in 17); f0.3 d10 froze in cycle 51
+  (v2.4: 11; 807k bounces, 1.7M sphere captures, 0.97M cascades in 50
+  cycles: heavy churn); f0.5 d10 froze in cycle 43 (v2.4: 31); f0.5 d15
+  still running at 22:09Z (80 cycles; v2.4 froze in 9). No energy gains,
+  audit clean. 2 of 5 complete vs v2.4's 1, so registered falsification not
+  met so far; outcome when f0.5 d15 ends.
+  Trace to 120 cycles (runs/E0222/trace_b1_c120) froze in cycle 47
+  (t 9.757004093072705, phase 0.9256): free sphere 579 WEDGED in a pocket of
+  one cluster (root 483), resting on riders 472 and 578 at normals 0.44 and
+  0.23 vertical (under the 0.5 on-top threshold, so never captured) with
+  rider 524 above (0.56); bounces between the three at 1e-6, restitution ~1,
+  no state change, 100 events per pair. NEXT VERSION (v2.6): also capture a
+  free sphere touching >= 2 riders of the same cluster (wedged), any angle;
+  'touching' with an existing engine tolerance (no new constant). Onto
+  which supporter: the one with the largest normal vertical component.
 - E0223 submitted: v2.5 on Hatteras, 12 grid conditions seed 1 + Gamma 3.5
   f0.3 d10 seeds 2, 3, no cap, 8G, 2-day limit, checkpoints every 10.
   Jobs 167673 (G5 f0.3 d10), 167674 (G5 0.3 5), 167675 (G5 0.3 15),
@@ -384,13 +393,14 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 1. Collect E0223 (Hatteras) when jobs end: survival per condition, audit,
    bulk check at G3.5 f0.3 d10 seeds 1-3 (seed-3 baseline, window 20-120),
    and at the three conditions with baselines (E0150 way). Write outcome.
-2. Collect E0222 local: the two depth-15 runs (pids 1650/1652 wrappers) and
-   the trace to 120 cycles (pid 3326, runs/E0222/trace_b1_c120); recollect
-   with `python3 tools/e0221_collect.py E0222`, write E0222's outcome.
-   Then read the loop where v2.5 still freezes (trace) and decide the next
-   change. Note the churn: hundreds of thousands of captures and bounces per
-   cycle at d10 means riders are freed and recaptured constantly by
-   something other than touches (cascades 0.97M): check what frees them.
+2. Collect E0222 local: the f0.5 d15 run (wrapper pid 1652); recollect
+   with `python3 tools/e0221_collect.py E0222` (it overwrites the evidence:
+   re-add the 'interim'/'trace_b1_c120_loop' notes or move them), write
+   E0222's outcome. Then v2.6 (wedged capture, see status) on a branch from
+   method/ride-bounce, local trace at G5 f0.3 d10 (trace driver froze v2.5
+   in cycle 47) and the five Gamma 5 conditions, max 2-3 local processes.
+   Also explain the churn at d10 (0.97M cascades in 50 cycles): what frees
+   riders besides touches.
 3. Apply Chris's answers when they come (settled-state start; third
    unmodified seed; D0144; B0012). Defaults stand meanwhile.
 4. Then 3D Gamma 5 f* 0.44.
@@ -398,6 +408,5 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 ## Jobs in flight
 
 - Hatteras E0223: 14 jobs listed above.
-- Local E0222 (in sequel-data/runs/active.jsonl): two lc runs at depth 15
-  (cap 0.4 CPU-h each) and the 120-cycle trace (no cap; stops at first
-  freeze). All nice'd; together they fill the 2 CPUs.
+- Local E0222 (in sequel-data/runs/active.jsonl): the lc run at Gamma 5
+  f* 0.5 depth 15 (cap 0.4 CPU-h, nice'd).

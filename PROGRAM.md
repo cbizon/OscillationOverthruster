@@ -298,7 +298,7 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
-### L0019 (ride method), Gamma 5 freezes: two capture rule changes tried, freezes pushed later, not removed; whole grid on Hatteras (ran Dec 2 21:02Z)
+### L0019 (ride method), Gamma 5 freezes: bouncing slow touches off riding groups completes one more condition and delays the others; whole grid on Hatteras (ran Dec 2 21:02Z)
 
 Session summary: `sessions/2026-12-02-L0019-2.json`. No new instruction
 (Chris pressed Start); worked the line's next open item under the Nov 29
@@ -311,13 +311,14 @@ instruction (make it faster, don't stall).
 - **On-top capture (E0221): falsified locally.** Capturing only spheres
   sitting on top (contact within 60 degrees of vertical) still froze at
   three of five Gamma 5 conditions, one in the same cycle as version 2.2.
-- **Cluster bounce (E0222): later freezes, not none.** Letting slow
-  touches bounce off the riding group instead of freeing the rider moved
-  the local freezes from cycle 11 to 51 (f\* 0.3 depth 10) and from 31 to
-  43 (f\* 0.5 depth 10); the depth-15 runs were still going past where
-  version 2.4 froze. Energy audit clean, no gains, frozen tests pass. Riders
-  are still freed and recaptured hundreds of thousands of times per cycle
-  at depth 10.
+- **Cluster bounce (E0222): helps, not yet a fix.** Letting slow touches
+  bounce off the riding group instead of freeing the rider completed
+  Gamma 5 f\* 0.3 depth 15 (previously frozen in cycle 17) and moved the
+  depth-10 freezes from cycle 11 to 51 (f\* 0.3) and 31 to 43 (f\* 0.5).
+  Energy audit clean, no gains, frozen tests pass. Its next loop: a sphere
+  wedged in a pocket of one riding group, on contacts too steep for the
+  on-top rule, bouncing at one instant. Next version: capture a sphere that
+  touches two or more riders of the same group.
 - **Running:** cluster bounce on Hatteras at all twelve 2D grid conditions
   plus two more seeds of the bulk-check condition (E0223, 14 jobs).
 - **Machine:** this computer gives the run 2 CPUs, not the 40 `nproc`
