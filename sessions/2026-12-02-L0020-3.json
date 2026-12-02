@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0020",
+ "instruction": "none: started by the service for job",
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "status": "partly",
+   "answer": "Still partly, unchanged in substance: stiffness 1e10 with 20 kicks survives everywhere it has finished (three seeds of the 2D grid and the 2400-sphere 3D case, 60,000 spheres at Gamma 6 and Gamma 3); 60,000 spheres at Gamma 5 is still running. Its pass at 60,000 spheres, Gamma 6 is provisional: its vertical kinetic energy over cycles 60 to 120 is 3.57 engine seed-to-seed standard deviations low against a limit of 3.61 set after the numbers were seen, and a two-sample test gives about a 5 percent chance that the 0.05 percent gap is seed noise. Five engine seeds will decide. The stiff reference setting, 1e10 with 320 kicks, completed a fifth deep Gamma 5 run (depth 15, seed 2): 120 cycles, no slowdown.",
+   "departures": "As before (D0197): at 60,000 spheres, settings are judged against the spread of the engine's fresh starts over the same cycles, a rule set after the numbers were seen; block-rule numbers are reported too. Energy is reported, not a gate."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "status": "partly",
+   "answer": "Not settled yet. Stiffness 1e8 with 20 kicks is out on physics as well as on cost: at 60,000 spheres, Gamma 6 it misses the line's rule in vertical kinetic energy (-8.1 engine seed deviations) and vertical temperature (+3.9) over cycles 60 to 120, and costs about 51 CPU hours per grid seed plus the 60,000-sphere conditions against about 26 for 1e10 with 20 kicks. The remaining candidate cheaper than 1e10 with 20 kicks is 1e8 with 10 kicks, now running at 60,000 spheres; it will be judged on every bulk quantity, not plate contact alone.",
+   "departures": "As before (D0198): 'cheapest' is the smallest CPU-hour total over one seed of the 2D grid plus the three 60,000-sphere conditions; stiffness 3e7 and 1e10 with 10 kicks are not candidates."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "status": "partly",
+   "answer": "The pinned tables (lines/L0020/pinned/tuning-tables.md) were rebuilt with the new deep run; one seed of the whole grid at 1e10 with 320 kicks now averages 59.3 CPU hours against 6.7 at 1e10 with 20 kicks. The final statement waits for the cheapest setting.",
+   "departures": "None: the tables are the ones asked for; only the final cost statement is still missing."
+  },
+  {
+   "asked": "Start a new line investigating the calm state at Gamma 3.5, f* 0.3, depth 10: what the hell is it? The first thing to do is generate it and make some movies so that we can see what is happening.",
+   "status": "answered",
+   "answer": "Unchanged: opened as 'The calm state at depth 10' (L0024), proposed, waiting for you to make it active. Nothing was done on it here.",
+   "departures": "None: no work on the calm state was done by this line this run."
+  },
+  {
+   "asked": "Run two or three more seeds of sequel's engine at 60,000 spheres, Gamma 6, f* 0.84, to measure the engine's own seed-to-seed spread. Then say whether grapenuts' 0.5 percent plate-contact excess there is outside that spread or not.",
+   "status": "partly",
+   "answer": "Corrected from the last run: grapenuts' plate-contact excess at stiffness 1e8 with 20 kicks is at the edge of sequel's engine's spread, not inside it. Over cycles 20 to 120 it is +0.28 percent, 2.1 engine seed-to-seed standard deviations, and every grapenuts seed lies above every engine seed; an ordinary two-sample test puts the chance that a gap this large is seed noise at about 5 percent (10 percent over cycles 60 to 120, +0.30 percent). The excess shrinks as the spring stiffens (+0.02 percent at stiffness 1e10 with 20 kicks, -0.02 at 1e10 with 320 kicks), so it looks like a small real effect of the soft spring. The original 0.5 percent compared different stretches of the runs. With three engine seeds it is not settled; two more engine seeds are running and the final answer comes with them.",
+   "departures": "Engine seed 3 stopped with overlapping spheres and is left out of the spread, as registered. The two-sample test was promised in the engine-seed experiment's registration and was missing from the last run; it is now computed by the spread tool."
+  }
+ ],
+ "headline": "Started because one deep 2D grapenuts run at the stiff reference setting finished: it completed 120 cycles with no slowdown, like every finished grid run. Following the checker's review, the answer on grapenuts' plate-contact excess at 60,000 spheres is corrected to 'at the edge of the engine's seed spread, not settled by three seeds', and stiffness 1e8 with 20 kicks is recorded as failing the line's own rule in two quantities there.",
+ "experiments": [
+  {
+   "experiment_id": "E0201",
+   "question": "Does grapenuts pass every check across the whole grid at stiffness 1e10, with 320 kicks per contact time as the stiff setting?",
+   "what_was_done": "Collected and judged one more finished run: Gamma 5, f* 0.5, depth 15, seed 2, stiffness 1e10 with 320 kicks.",
+   "result": "It completed all 120 cycles with no slowdown, at 558 CPU seconds per cycle; energy error over the run -12 millionths of the energy flow, largest overlap about a ten-thousandth of a diameter. No baseline exists at this condition, so only survival is judged.",
+   "takeaway": "Twenty-three of the twenty-six extra-seed runs at this setting are done and all survive; three deep runs remain before the experiment can be closed."
+  },
+  {
+   "experiment_id": "E0212",
+   "question": "Is grapenuts' plate-contact excess at 60,000 spheres, Gamma 6, outside sequel's engine's own seed-to-seed spread?",
+   "what_was_done": "Added the two-sample test promised at registration to the spread tool and re-ran it on the three engine seeds and the grapenuts seeds.",
+   "result": "At stiffness 1e8 with 20 kicks the chance that the plate-contact gap is seed noise is about 5 percent over cycles 20 to 120 and 10 percent over 60 to 120; for vertical kinetic energy over cycles 60 to 120 it is about 0.2 percent. At stiffness 1e10 with 20 kicks every quantity is above 15 percent except vertical kinetic energy over cycles 60 to 120 (about 5 percent).",
+   "takeaway": "The soft spring leaves a small, probably real, offset; the stiffer spring is close to the engine but not clearly indistinguishable in one quantity. Two more engine seeds will firm this up."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Look into why sequel's engine stopped with overlapping spheres at 60,000 spheres, Gamma 6, seed 3, in cycle 69 (work for a line on the engine's 3D behaviour, not this one).",
+   "rationale": "The baseline itself failing at a referee condition limits every comparison there; the stop came after its events per sphere per cycle rose to 1,428, seven times the other seeds, which looks like a run-away collision cluster."
+  },
+  {
+   "direction": "Use fresh-start seed spreads of the baseline, measured over the same cycles, as the referee's standard at 60,000 spheres instead of blocks of one long run.",
+   "rationale": "One engine fresh start fails the block rule against the engine's own long run, so that rule flags differences between fresh starts that are not differences between codes."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 796.8,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.01,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T07:31:00Z",
+  "actual_start": "2026-12-02T07:31:09Z",
+  "ended": "2026-12-02T07:40:00Z",
+  "interruptions": [
+   {
+    "start": "2026-12-02T07:31:09Z",
+    "end": "2026-12-02T07:40:00Z",
+    "cause": "None observed. Sleep and wake cannot be checked here (no pmset on this Linux container). Line records were first stamped 07:55Z by mistake and corrected to 07:37Z before commit. Weekly CPU is the sum of job records that ended since Monday Nov 30 00:00Z on main (796.8 CPU hours); the last summary's 832.5 used a different count."
+   }
+  ],
+  "cpu_hours": 0.01,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0216",
+    "reason": "Engine seeds 5 and 6 at 60,000 spheres (167434, 167435), running since 06:39Z."
+   },
+   {
+    "experiment_id": "E0217",
+    "reason": "Grapenuts at stiffness 1e8 with 10 kicks at 60,000 spheres (167436 to 167440), running since 06:40Z."
+   },
+   {
+    "experiment_id": "E0213",
+    "reason": "Gamma 5 at stiffness 1e10 with 20 kicks (167375), about 6 hours of its run so far."
+   },
+   {
+    "experiment_id": "E0201",
+    "reason": "Three deep Gamma 5 runs at 320 kicks (167109, 167128, 167131), about 20 hours in."
+   }
+  ],
+  "limits_hit": "None: all heavy work runs on Hatteras and nothing was cut down."
+ }
+}
