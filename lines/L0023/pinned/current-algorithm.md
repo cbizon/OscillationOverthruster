@@ -5,9 +5,10 @@ dimensions only: balls move in the x–z plane (z up) and spin about the y axis.
 ball diameter D, gravity g, ball mass.
 
 What exists in code (branch `method/roll`), as of 2026-12-02: all three lasting states
-(stuck, rolling, frozen) and every rule below are in the event engine; the hand-built
+(stuck, rolling, frozen) and every rule below are in the event engine. The hand-built
 small cases are in `evidence/E0208-results.json`, `evidence/E0209-results.json` and
-`evidence/E0210-results.json`, the test layers in `evidence/E0211-results.json`.
+`evidence/E0210-results.json`; the three 2D test layers, none of which completes its
+first drive cycle with the method, are in `evidence/E0211-results.json`.
 
 ## The problem it solves
 
@@ -113,6 +114,11 @@ for the ball above, so a pile is integrated from the bottom up, each ball alone.
 Lift-off is the first time the push N reaches zero, found by bisection on the stored
 polynomial to the last bit of time.
 
+The arc is drawn at the centre distance the two balls had when the touch was booked
+(zero gap, or the round-off-sized gap just before it), not at the sum of the radii, so
+forming a rolling contact moves no ball. The equation itself uses the sum of the radii;
+the two differ by round-off.
+
 ## Parameters
 
 | Name | Value | What it controls |
@@ -188,10 +194,13 @@ Each with the choice made in the engine; told to Chris on 2026-12-02 and not yet
 11. **A slow touch between two free balls.** Rule 3 speaks of a free ball touching the
     plate or a ball in a lasting state. Two free balls touching slowly collide by the
     engine's own law, as in the unmodified engine.
-12. **A slow touch where the arriving ball would not press on the other.** If the push
-    on the arriving ball would not be positive at the touch (it touches the lower half
-    of the other ball, say), it cannot roll there; the touch is an ordinary collision by
-    the engine's law, and its supports are resolved as in rule 2.
+12. **A slow touch where the free ball cannot rest on the other ball** (the push on it
+    would not be positive: it touches the side or the lower half). Rule 3 and then rule 6
+    at the same instant: its approach and slip at the contact are removed and booked, the
+    other ball is not moved, and the free ball is free at once. One exception: when the
+    free ball is under a *rolling* ball (its centre is lower), the rolling ball would
+    press on it along its given path with nothing to stop it, so that touch is an
+    ordinary collision by the engine's law and the rolling ball leaves its state.
 13. **The lower ball's path changes without a jump in its velocity** (its own path is
     integrated again, or a ball under it changes state). The upper ball is judged as a
     touch on it (case 8). Its normal velocity is then round-off; a normal velocity
@@ -204,4 +213,27 @@ Each with the choice made in the engine; told to Chris on 2026-12-02 and not yet
 16. **Rolling over or released with the plate.** A rolling episode counts as ended by the
     plate's release when its lift-off falls within 1% of a plate period before the plate's
     release; otherwise as rolled over. The lift-off times themselves are recorded.
+17. **A stuck ball slowly touched by a free ball that cannot rest on it** (the free ball
+    is beside it or lower, case 12). The stuck ball then holds two slow contacts, the
+    plate and this one, and straight down is the plate's direction, so it freezes (rule
+    7 with the edge counting, as in case 3), with the plate recorded as its only
+    support, until the plate's release. Without this a stuck ball that is still sliding
+    presses into the free ball again at once, at zero approach speed, without end.
+18. **A rolling ball slowly touches a second ball in a lasting state that does not prop
+    it, while its push on its present support is still positive** (case 2 cannot choose).
+    An ordinary collision by the engine's law, and its supports are resolved as in rule 2.
 
+## Where the rules, as they stand, do not get through
+
+Seen in the three 2D test layers on 2026-12-02 (`evidence/E0211-results.json`); told to
+Chris the same day.
+
+- **Freeze ratchet.** A ball frozen on two supports, one of them a stuck ball that drifts
+  along the plate at a very small speed (about 1e-7 √(gD), left over from its capture).
+  The support leaves (rule 8), the ball rolls on its other support, reaches the drifting
+  ball again within about 3e-7 time units, and freezes again (rule 7); each round costs
+  two events and a new stored path. The rules say each step; they give no state for a
+  ball that leans on a slowly moving support.
+- **Round-off overlap after many re-touches.** A pair that has formed and lost its
+  contact many times drifts to an overlap of about 1e-14 D, which the engine's own
+  search refuses.
