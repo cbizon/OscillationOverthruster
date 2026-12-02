@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "167701",
+  "experiment_id": "E0226",
+  "line_id": "L0019",
+  "commit": "bb56d379a10259f22d30c9b3c8ea48861c40007f",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0019",
+      "commit": "bb56d379a10259f22d30c9b3c8ea48861c40007f",
+      "branch": "line/L0019"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0019",
+      "commit": "9609e6671530685d3aa3834fa2b5c2220d8e4325",
+      "branch": "method/ride-bounce"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "0289be0600c3b310d821522dd273acb7f291effa",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1; C=\"--dim 2 --gamma 3.5 --fstar 0.3 --N 1000 --L 100 --depth 10 --seed 2\"; R=\"SEQUEL_V_CAPTURE=1e-4 SEQUEL_CAPTURE_NZ=0.5 SEQUEL_CLUSTER_BOUNCE=1\"; env $R uv run python tools/lc_counters.py --engine ../engine $C --cycles 20 --max-cpu-hours 100000 --outdir \"$ROBOROBO_OUT/start\" || exit 1; cp -r \"$ROBOROBO_OUT/start\" \"$ROBOROBO_OUT/ride\"; cp -r \"$ROBOROBO_OUT/start\" \"$ROBOROBO_OUT/unmod\"; env $R uv run python tools/lc_counters.py --engine ../engine $C --cycles 60 --max-cpu-hours 100000 --resume --outdir \"$ROBOROBO_OUT/ride\"; uv run python tools/ride_ckpt_to_engine.py \"$ROBOROBO_OUT/unmod\" && uv run python referee/long_contact.py --engine . $C --cycles 60 --max-cpu-hours 100000 --resume --outdir \"$ROBOROBO_OUT/unmod\"",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0019"
+  ],
+  "sbatch": {
+    "time": "1-00:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0226/20261202T232226Z",
+  "submitted_at": "2026-12-02T23:22:26Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:03:06",
+  "cpu_hours": 0.052,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0226/hatteras-167701",
+  "synced_at": "2026-12-02T23:26:22Z",
+  "ended_at": "2026-12-02T23:26:24Z",
+  "artifact_id": "A0885",
+  "record": "evidence/E0226/hatteras-167701.json"
+}
