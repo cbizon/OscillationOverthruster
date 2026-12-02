@@ -155,6 +155,24 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
+## Status (Dec 2, 05:55Z run: started by E0171 job 166950 COMPLETED)
+
+E0171 DONE, outcome falsified (calm state is NOT held by the method).
+166950 (A0812, 27.4 CPU-h) got through the cycle-219 stall and completed 320
+cycles; 18 slow episodes over both jobs, audit clean (worst 5.1e-12).
+Judge (evidence/E0171-results-final.json; the old E0171-results.json left
+as committed): unmodified over 220-320 ke_h 1.264 vs seed-3 baseline 1.71,
+-77.2 sd, all seven fail; 10-cycle bins 150-310 all 1.22-1.33. Ride v2.2
+continuation same window 1.279, -74.7 sd.
+The two continuations are identical up to frame 4866 (~cycle 152) and differ
+after (evidence/E0171-divergence.json). The outcome record says the
+divergence is the first ride capture after 120: that is an INFERENCE, not
+checked (no per-cycle capture data); disclosed in the evidence file and
+summary. The unmodified run's counters.json is the copied cycle-120 ride
+file (159 captures = ride v2's, cycles 0-120).
+E0171 cost 39.4 CPU-h against an estimate of 3.
+The Dec 3 02:29Z wake timer (D0181) is now stale: if it fires, nothing to do.
+
 ## Status (Dec 1, 15:39Z run: started by a stale fallback timer)
 
 Nothing to collect: 166633 and 166635 were collected earlier. E0171 166950
@@ -304,23 +322,18 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 
 ## Next
 
-1. ~Dec 3 02:30Z (wake timer): E0171 job 166950. If it passed cycle 320:
-   `uv run python tools/ride_window_judge.py E0171 220 evidence/E0171-results.json seed3=<mirror E0151/hatteras-166348/out/run/baseline.json>`
-   and record E0171's outcome. If still in cycle 219: `program cancel 166950
-   --reason "D0181"` and record E0171 outcome inconclusive from
-   evidence/E0171-unmodified-interim.json. If it ended earlier, the job end
-   starts the line anyway.
+1. E0171 is closed (falsified). If the Dec 3 timer fires: nothing to collect.
 2. E0172 is closed (outcome falsified, seed 3 fails everywhere); the seed-2
    8-block result is descriptive only. No new seed-2 baseline unless Chris
-   asks (a fresh 1020-cycle unmodified run may also overlap).
-3. Apply Chris's answers: settled-state start for the bulk check; third
-   unmodified seed for seed 2's verdict; D0144
-   (both-codes-stall widening); B0012 (ledger repairs).
+   asks (default of the third-run question).
+3. Apply Chris's answers when they come: settled-state start for the bulk
+   check (default: keep initial-layer start, report the calm state
+   separately); third unmodified seed for seed 2's verdict (default: none);
+   D0144 (both-codes-stall widening); B0012 (ledger repairs).
 4. Freeze type 2 (capture rule: only a sphere really on top) remains; then
-   3D Gamma 5 f* 0.44.
+   3D Gamma 5 f* 0.44. Not started without an instruction (service runs only
+   deal with what started them).
 
 ## Jobs in flight
 
-- E0171 166950 (Hatteras, unmodified continuation from cycle 210, 7-day
-  limit, submitted 2026-12-01T02:24Z). Stuck replaying cycle 219 at 11:00Z.
-  Its end restarts the line; a wake timer is set for Dec 3 02:29Z (D0181).
+None. (Stale wake timer for Dec 3 02:29Z.)

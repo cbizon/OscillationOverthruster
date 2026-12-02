@@ -1708,6 +1708,24 @@ Session summary: `sessions/2026-11-23-L0020.json`.
   there either. Plan for the review, energies against baseline and phase
   diagram: `lines/L0020/progress.md`.
 
+### The calm state lasts without the method, Dec 2 05:55Z (L0019)
+
+Session summary: `sessions/2026-12-02-L0019.json`. No instruction; started
+by the end of the unmodified-engine continuation (E0171, Hatteras 166950).
+
+- **E0171 falsified:** the unmodified engine, continued from ride version
+  2's state at cycle 120 (Gamma 3.5, f\* 0.3, depth 10, seed 1), got through
+  its cycle-219 stall and stayed in the calm state (T0066) to cycle 320.
+  Over the registered window, cycles 220 to 320, horizontal kinetic energy
+  is 1.26 against the baseline's 1.71 and all seven quantities fail; the
+  ride continuation sits at 1.28. So version 2's earlier failure there
+  compares two states of the layer, not the method's effect on one (one
+  seed, one starting state, which the method's start-up produced).
+  Evidence: `evidence/E0171-results-final.json`,
+  `evidence/E0171-divergence.json`.
+- Still waiting on Chris for the two open questions (settled-state start;
+  a third unmodified run); defaults apply. No jobs in flight.
+
 ### Checker's challenges answered, Dec 1 15:39Z (L0019)
 
 Session summary: `sessions/2026-12-01-L0019-2.json`. No instruction; started
