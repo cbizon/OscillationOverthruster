@@ -298,6 +298,16 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### Dec 1 findings, late run (L0018, started by the service for job hatteras-166349)
+
+No instruction. Session summary: `sessions/2026-12-01-L0018.json`.
+The resumed friction-off loop at f\* 0.38 in the width-200 box (E0149)
+finished all 213 steps with no stop; its 72 resumed steps ran with friction
+zero, the costliest at 1.35 of 4 CPU-hours; whole loop 146.3 CPU-hours,
+about 9.7 times the width-100 cost a step going up
+(`evidence/E0149-results.json`). Seven of ten width-200 friction-off loops
+are complete; f\* 0.33, 0.30 and 0.27 are still running with no stop.
+
 ### Dec 1 findings (L0023, started by the service for Start)
 
 Chris's instruction `lines/L0023/instruction.md` (the rolling-contact
@@ -2921,9 +2931,9 @@ These are findings, not edits; the referee is his.
   f\* 0.3, depth 10 with friction on (the mu=0 test shows the hold method
   passes).
 - **Width-200 friction-off loops resumed** (E0149, L0018, Nov 30): seven
-  Hatteras jobs finishing the loops cancelled Nov 26; f\* 0.57 should end
-  in about a day, f\* 0.27 in about six. Then the E0074 results over all
-  ten loops.
+  Hatteras jobs finishing the loops cancelled Nov 26; four done (f\* 0.57
+  to 0.38), f\* 0.33 to 0.27 should end within about two days. Then the
+  E0074 results over all ten loops.
 - **Width-200 passes running** (E0074-E0076, L0018): 30 loops on Hatteras
   (jobs 164665-164694), submitted Nov 21. As of Nov 26, all ten E0076
   (baseline) and all ten E0075 (nudge) loops and two E0074 (friction off)

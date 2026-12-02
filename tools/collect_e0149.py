@@ -103,6 +103,31 @@ for job in sys.argv[1:]:
     res["loops"] = [l for l in res["loops"] if l["f_star"] != fstar] + [L]
     res["loops"].sort(key=lambda l: -float(l["f_star"]))
 
+# Running loops (checker Nov 30): progress read from the mirror, so it can be cited.
+RUNNING = {"hatteras-166354": "0.33", "hatteras-166357": "0.30", "hatteras-166359": "0.27"}
+done_f = {l["f_star"] for l in res["loops"]}
+prog = []
+for job, fs in RUNNING.items():
+    d = M / job / "out" / "loop"
+    if fs in done_f or not d.exists():
+        continue
+    st = []
+    for sd in sorted(p for p in d.iterdir() if p.is_dir() and p.name.startswith("step-")):
+        s = json.load(open(sd / "summary.json")) if (sd / "summary.json").exists() else {}
+        if "outcome" in s:
+            st.append(dict(step=int(sd.name.split("-")[1]), gamma=s["gamma"], outcome=s["outcome"],
+                           cpu_h=round(s["cpu_seconds"] / 3600, 3), branch=s["engine"]["branch"]))
+    last = max(st, key=lambda x: x["step"]) if st else None
+    res_st = [x for x in st if x["branch"] == "main"]
+    big = max(res_st, key=lambda x: x["cpu_h"]) if res_st else None
+    prog.append(dict(f_star=fs, job=job, read_at=__import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+                     steps_finished=len(st), steps_planned=213,
+                     last_step=last and dict(step=last["step"], gamma=last["gamma"],
+                                             leg="up" if last["step"] <= 106 else "down"),
+                     stops=[x for x in st if x["outcome"] != "completed"],
+                     largest_resumed_step=big and dict(step=big["step"], gamma=big["gamma"], cpu_h=big["cpu_h"])))
+res["in_progress"] = prog
+
 json.dump(res, open(OUT, "w"), indent=1)
 for L in res["loops"]:
     print(json.dumps({k: v for k, v in L.items() if k != "steps"}, indent=1))

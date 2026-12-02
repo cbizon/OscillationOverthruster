@@ -28,8 +28,8 @@ def bend(side, key):
 L = []
 L.append("# Wider box: how far each loop got in Gamma, width 200 against the paper's width 100")
 L.append("")
-L.append("Updated %s from evidence/E0076-results.json, evidence/E0075-results.json and "
-         "evidence/E0074-results.json, by tools/l0018_pinned_ranges.py. One seed per box and f*." % datetime.date.today())
+L.append("Updated %s from evidence/E0076-results.json, evidence/E0075-results.json, "
+         "evidence/E0074-results.json and evidence/E0149-results.json (friction-off loops resumed after the cancel), by tools/l0018_pinned_ranges.py. One seed per box and f*." % datetime.date.today())
 L.append("")
 L.append("Each loop changes Gamma (peak plate acceleration over gravity) in steps of 0.05 and holds 25 cycles a step. "
          "The *floor* is the lowest Gamma completed going down, the *top* the highest completed going up; in brackets is why the "
