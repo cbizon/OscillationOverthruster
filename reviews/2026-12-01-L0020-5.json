@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "Mostly trustworthy. Every 2D count and cost in the summary matches the line's own judge file, and the right jobs were submitted with the registered settings. But the 60,000-sphere plate-contact excess is overstated, because grapenuts' cycles 20 to 120 are compared with the engine's whole 1,020-cycle run. Over those same cycles the engine itself sits two block deviations high. Against the engine's same cycles, stiffness 1e10 with 320 kicks is 0.04 percent off, not 0.26, and stiffness 1e8 with 20 kicks is 0.35 percent off, not 0.57. The engine-seed question Chris asked (item 5 of the night) is correctly marked not answered: its jobs are still running.",
+ "findings": [
+  {
+   "title": "The 60,000-sphere plate-contact excess compares different stretches of the run: grapenuts' cycles 20 to 120 against the engine's whole 1,020 cycles",
+   "detail": "The judge files for Gamma 6, f* 0.84 (evidence/E0178-E0179-g6-judge-w20.json and the matching stiffness-1e10 file from the stiffer-spring test, E0199) already hold the engine's own mean over the same window. For the share of spheres touching the plate it is 0.020393 over cycles 20 to 120, against the 0.02035 baseline mean the summary quotes. So the engine sits 2.0 block standard deviations above its own baseline over the very cycles grapenuts is judged on, and 0.8 over cycles 60 to 120. Measured against the engine's same cycles, the offsets change. Stiffness 1e10 with 320 kicks: +0.04 percent (0.4 block deviations), not +0.26 percent (+2.4). Stiffness 1e8 with 20 kicks: +0.35 percent (+3.3), not +0.57 percent (+5.2); over cycles 60 to 120, +4.1 instead of +4.9. The referee's rule itself is applied correctly. But the summary, the line's state and the stiffer-spring test's outcome present the 0.26 and 0.57 percent as differences between the codes, and referee/checker.md asks for the same comparison windows for method and baseline. About half of the stiffness-1e8 excess, and nearly all of the stiffness-1e10 one, is the early part of the run, which both codes share. The planned engine-seed comparison (E0212) uses matching windows, so it will fix this, provided it is also used for the grapenuts numbers.",
+  "action": "In the next run, report each 60,000-sphere grapenuts mean beside the engine's mean over the same cycles, as well as the referee's numbers. When the engine seeds arrive, compare grapenuts with the seed means over matching windows only, and correct the line's state and the pinned 60,000-sphere paragraph."
+ },
+  {
+   "title": "The summary's energy note understates the net gain at 20 kicks by about a factor of three",
+   "detail": "Item 1's departures say that at stiffness 1e10 with 20 kicks the shallow layers end with a net gain of 'about +2.7 millionths' of the energy flow. That is true at Gamma 3.5, depth 5. At Gamma 5, f* 0.5, depth 5 the three seeds gain +8.4 to +8.8 millionths, and at Gamma 5, f* 0.3, depth 5 they gain +3.2 to +6.2 millionths (pinned tuning tables). Energy is reported, not a gate, as Chris decided, so this changes no verdict.",
+  "action": "Give the range of net gains across shallow conditions (+1.6 to +8.8 millionths), not the Gamma 3.5 value alone."
+ },
+  {
+   "title": "The backed-off search names only stiffness-1e8 settings as the alternative, though stiffness 3e7 with 20 kicks also passes the 2D grid at three seeds",
+   "detail": "Item 2 says stiffness 1e10 with 20 kicks (6.7 CPU hours per grid seed) is the cheapest only if the stiffness-1e8 settings fail at 60,000 spheres. Stiffness 3e7 with 20 kicks costs 3.5 CPU hours per grid seed and passes 9 of 9 at three seeds in the overview table. A softer spring is likely to do worse at 60,000 spheres if the excess comes from softness, so leaving it out is reasonable. But that reasoning is not written down in the summary, and decision D0193 lists the cost without explaining why the setting is dropped.",
+  "action": "Say in the line's state why the stiffness-3e7 settings are not candidates at 60,000 spheres, or include them if the stiffness-1e8 excess turns out to lie inside the engine's spread."
+ },
+  {
+   "title": "The run's CPU hours are still only partly measured",
+   "detail": "run_conditions gives 0.01 CPU hours but says the judge and tables passes 'were not timed separately'. My last review asked for a measurement. Only the trend rebuild was measured (3.6 CPU seconds). The amount is tiny.",
+  "action": "Wrap each local tool in /usr/bin/time and sum the totals."
+ }
+ ],
+ "checked": [
+  "Each of the five 'asked' entries is Chris's wording from lines/L0020/instruction.md word for word (the three items of Nov 29 and the two of Dec 1).",
+  "From the line's judge file (evidence/L0020-judge-2026-12-02.json): stiffness 1e10 with 20 kicks has 39 of 39 runs complete at 120 cycles. Every run has zero slow episodes, so none survived only because a slowdown cleared.",
+  "Cost per grid seed recomputed from the judge file: 8.56, 5.58 and 6.01 CPU hours for the three seeds at stiffness 1e10 with 20 kicks (mean 6.7), 5.1 at stiffness 1e8 with 20 kicks and 2.7 with 10 kicks. All match the summary.",
+  "At 320 kicks, 37 runs have completed, matching the summary. The other eight entries are cancelled or failed earlier attempts at seed-1 conditions that were later rerun to completion. The worst pass at a one-state condition is 2.83. The two-state pass at -3.3 is under the 3.62 limit.",
+  "The stiffer-spring test's outcome (E0199) matches its judge files: worst +2.95 (vertical kinetic energy) and plate contact +2.39 over cycles 20 to 120, worst +1.38 over cycles 60 to 120. Its numbers are correct against the referee's baseline, but see the first finding.",
+  "The three engine seeds (E0212) were submitted as registered: unmodified engine, Gamma 6, f* 0.84, 60,000 spheres, seeds 2 to 4, 120 cycles, resumable. The seven grapenuts jobs (E0213) carry the registered stiffness, kicks, seeds and conditions. All ten jobs are still running.",
+  "Both registrations and decision D0193 were committed before their jobs were submitted.",
+  "The calm-state line (L0024) was opened as a child of this line, as Chris asked. It has a reason, purpose, closes-when and pinned plan, and it is limited to depth 10. Its 'engine calm in 2 of 4 (seeds 7 and 8)' matches evidence/E0175-states.json, where the engine's other six fresh starts never finished a cycle, as the pinned tables say.",
+  "Last review's findings were acted on. The pinned tables now carry the corrected wording on kicks and pooled offsets, plus the horizontal drift at 60,000 spheres. The two jobs missed last time are now in the tables.",
+  "No claims were proposed or changed, and no claim on this line is under challenge.",
+  "The energy audit is reported, not used as a gate, following Chris's answer of Nov 29.",
+  "program check passes. The only approval in the last day (00:50Z, Chris raising a line's run limit to 120 minutes) is from before this run. The weekly budget is 782 of 10,000 CPU hours (8 percent).",
+  "Disk: 56 GB free (floor 40). sequel-data is 2.7 GB (ceiling 15). The only thing in tmp/ is a folder belonging to line L0023, which was running at the same time. Outside the program folders I found only tool caches and sockets, plus a pytest folder at 01:23Z that could be this run's or another line's."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "Correctly partly. Stiffness 1e10 with 20 kicks and with 320 kicks survive every finished run and pass the bulk check wherever there is a baseline. At 60,000 spheres only the 320-kick setting has a result, and that pass looks stronger once windows match (first finding). The 20-kick runs there are still running."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "Correctly partly. The corrected cost (6.7 rather than 1.5 CPU hours per grid seed) is right, and it honestly turns the choice over to the stiffness-1e8 settings and the 60,000-sphere check. The stiffness-1e8 excess that decides this is overstated by the window mismatch, and stiffness 3e7 with 20 kicks is passed over without saying why."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The tables exist and their per-condition numbers and costs check out. The final statement waits on the cheapest setting."
+  },
+  {
+   "asked": "Start a new line investigating the calm state at Gamma 3.5, f* 0.3, depth 10: what the hell is it? The first thing to do is generate it and make some movies so that we can see what is happening.",
+   "verdict": "answered",
+   "finding": "The line was started as asked, with Chris's details carried over. It is proposed, so nothing has been generated or filmed yet. Chris must make it active before 'what is it' can begin to be answered. The summary says this in its answer but asks no question about it."
+  },
+  {
+   "asked": "Run two or three more seeds of sequel's engine at 60,000 spheres, Gamma 6, f* 0.84, to measure the engine's own seed-to-seed spread. Then say whether grapenuts' 0.5 percent plate-contact excess there is outside that spread or not.",
+   "verdict": "not_answered",
+   "finding": "Correctly not answered. Three seeds were submitted with the registered settings and are running, and the summary calls the excess neither a pass nor a fail, as Chris asked. When it is answered, the excess should be measured against the engine over the same cycles: about 0.35 percent, not 0.57."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on time at 01:21Z and recorded its end at 01:50Z, well within its limit, with the heavy work on Hatteras. It was limited only by jobs still running there, which it submitted as registered. Nothing on this machine limited the science.",
+  "discrepancies": [
+   "The recorded end (01:50:23Z) comes before the run's last two commits (01:50:50Z and 01:55:37Z, the second fixing the summary to fit the schema).",
+   "cpu_hours is only partly measured; the judge and tables passes were not timed.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}
