@@ -88,7 +88,9 @@ L.append("")
 L.append("## Friction off (E0074 at width 200, E0060 at width 100), Gamma 1.7 to 7.0 and back")
 L.append("")
 p = R / "evidence" / "E0149-results.json"
-res = {l["f_star"]: l for l in json.load(open(p))["loops"]} if p.exists() else {}
+e149 = json.load(open(p)) if p.exists() else {}
+res = {l["f_star"]: l for l in e149.get("loops", [])}
+prog = {q["f_star"]: q for q in e149.get("in_progress", [])}
 L.append("Width 100 completed all 213 steps at every f*. No step has stopped at width 200 either. Seven width-200 loops were "
          "cancelled when they passed the 100 CPU-hour per-run limit and are being run to the end from their last completed "
          "step (E0149, friction set to zero at run time in the main engine); a row says \"running again\" until its loop is collected.")
@@ -103,6 +105,12 @@ for t in z["summary_table"]:
             "%d of %d steps, %s" % (r["steps_completed"], r["steps_planned"], "stopped" if r["stops"] else "cut short")
         L.append("| %s | %s | %s (%s) | %.1f | %.1f |" % (t["fstar"], w, last["gamma"], last["leg"],
                  r["check3_cpu_hours"]["loop_total"], r["cost_ratio_up_leg_median"]))
+        continue
+    q = prog.get(t["fstar"])
+    if q and t["steps_completed"] != t["steps_planned"]:
+        L.append("| %s | running again: %d of %d steps done at %s, no stop | %s (%s) | %.1f before the cancel | %.1f (before the cancel) |" % (
+                 t["fstar"], q["steps_finished"], q["steps_planned"], q["read_at"], q["last_step"]["gamma"],
+                 q["last_step"]["leg"], t["job_cpu_hours"], t["cost_ratio_median"]["up"]))
         continue
     w = "all %d steps" % t["steps_planned"] if t["steps_completed"] == t["steps_planned"] else \
         "%d of %d steps, cancelled with no stop; running again" % (t["steps_completed"], t["steps_planned"])
