@@ -298,6 +298,20 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### Dec 2 findings (L0020, soft spring with fewer kicks ruled out at 60,000 spheres; started by the service, Dec 2 09:10Z)
+
+- Grapenuts at stiffness 1e8 with 10 kicks (three seeds, 60,000 spheres,
+  Gamma 6) survives but sits outside sequel's engine's seed spread in plate
+  contact, vertical temperature and vertical kinetic energy, and costs more
+  per cycle than 1e10 with 20 kicks: out (E0217).
+- With four engine fresh starts, the 1e8 with 20 kicks plate-contact excess
+  is 0.25 percent, 2.0 engine seed deviations: at the edge of the spread.
+  Stiffness 1e10 with 20 kicks agrees in 13 of 14 comparisons; its vertical
+  kinetic energy late in the run is 0.05 percent low (E0216). It stays the
+  cheapest passing candidate; its Gamma 5 run at 60,000 spheres decides.
+- Engine seed 5 at that condition has written no checkpoint in 3 hours
+  (D0199).
+
 ### Dec 2 findings (L0020, a deep 320-kick run collected; started by the service, Dec 2 07:31Z)
 
 - A fifth deep 2D run at stiffness 1e10 with 320 kicks (Gamma 5, f* 0.5,

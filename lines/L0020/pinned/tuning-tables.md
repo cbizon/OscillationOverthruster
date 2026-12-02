@@ -1,6 +1,6 @@
 # Grapenuts tuning: results per setting
 
-Updated 2026-12-02 07:34Z from evidence/L0020-judge-2026-12-02b.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
+Updated 2026-12-02 09:39Z from evidence/L0020-judge-2026-12-02b.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
 
 Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **bulk** = the referee's rule (each quantity's 100-cycle mean, cycles 20 to 120, within 3.62 block standard deviations of a 10-block baseline) against sequel's unmodified engine; 'no baseline yet' where no run of sequel's engine or of the 1998 C code has completed the condition. **worst** = the bulk quantity furthest from the baseline, in block standard deviations, with grapenuts' and the baseline's means. **net** and **cycles** = energy error (energy change minus all booked energy flows, springs' dissipation counted) as a fraction of the booked throughput: summed over the run, and the smallest and largest single cycle; negative is a loss. **gaining contacts** = share of whole spring contacts that ended with more energy than they started with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts then the baseline engine at the same condition on Hatteras.
 
@@ -10,25 +10,25 @@ Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **b
 
 **Gamma 3.5, f* 0.3, depth 15 also has two states, and neither baseline code runs there.** A grapenuts run settles either hot (horizontal kinetic energy about 2.95, layer about 13.3 thick) or cool (about 1.94, about 14.9 thick), judged over cycles 20 to 120 (hot above 2.6, cool below 2.2). Both states occur at stiffness 1e8 with 20 and with 80 kicks, so the seed decides; the softer and coarser settings were hot more often. Runs per setting: stiffness 1e+10, 320 kicks: 0 hot, 1 cool; stiffness 1e+09, 80 kicks: 0 hot, 1 cool; stiffness 1e+08, 80 kicks: 2 hot, 3 cool, 1 between; stiffness 1e+08, 40 kicks: 0 hot, 3 cool; stiffness 1e+08, 20 kicks: 5 hot, 1 cool; stiffness 1e+08, 10 kicks: 3 hot, 0 cool; stiffness 1e+08, 5 kicks: 1 hot, 0 cool; stiffness 3e+07, 20 kicks: 3 hot, 0 cool; stiffness 3e+07, 10 kicks: 1 hot, 0 cool.
 
-**3D, 60,000 spheres (width 100, depth 5.42), Gamma 6, f* 0.84.** Each grapenuts setting is set against fresh starts of sequel's engine (seeds 1, 2, 4), every run measured over the same cycles (20 to 120, and 60 to 120). The table gives each setting's mean over its seeds as the difference from the engine seeds' mean, in percent and in engine seed-to-seed standard deviations (sd); a setting passes if every quantity is within 3.61 sd in both windows. With 3 engine seeds the standard deviation is itself rough (it could be half to several times larger). The engine's own seed 4 fails the referee's rule against its seed-1 long run in plate-contact fraction (+3.98 block standard deviations), so that rule alone overstates differences between fresh starts at this size. The engine's seed 3 stopped in cycle 69 with overlapping spheres (a non-physical state of the engine).
+**3D, 60,000 spheres (width 100, depth 5.42), Gamma 6, f* 0.84.** Each grapenuts setting is set against fresh starts of sequel's engine (seeds 1, 2, 4, 6), every run measured over the same cycles (20 to 120, and 60 to 120). The table gives each setting's mean over its seeds as the difference from the engine seeds' mean, in percent and in engine seed-to-seed standard deviations (sd); a setting passes if every quantity is within 3.61 sd in both windows. With 4 engine seeds the standard deviation is itself rough (it could be half to several times larger). Judged with the referee's rule against the engine's seed-1 long run (cycles 20 to 120), the engine's own fresh seeds fail 2 of 3 (plate-contact fraction seed 2 +1.73, seed 4 +3.98, seed 6 +3.70 block standard deviations), so that rule alone overstates differences between fresh starts at this size. The engine's seed 3 stopped in cycle 69 with overlapping spheres (a non-physical state of the engine); its seed 5 had written no checkpoint after almost 3 hours when the table was built.
 
-| quantity | engine seed sd, % (20-120 / 60-120) | stiffness 1e8/20 kicks, seeds 1, 2, 3 (20-120 / 60-120) | stiffness 1e10/20 kicks, seeds 1, 2, 3 (20-120 / 60-120) | stiffness 1e10/320 kicks, seeds 1 (20-120 / 60-120) |
-|---|---|---|---|---|
-| height of the centre of mass | 0.046 / 0.056 | +0.00% (+0.0 sd) / -0.00% (-0.0 sd) | -0.00% (-0.0 sd) / -0.01% (-0.1 sd) | -0.02% (-0.5 sd) / -0.00% (-0.1 sd) |
-| thickness | 0.135 / 0.109 | +0.11% (+0.8 sd) / +0.11% (+1.0 sd) | +0.05% (+0.4 sd) / +0.09% (+0.8 sd) | -0.14% (-1.0 sd) / -0.09% (-0.8 sd) |
-| vertical kinetic energy | 0.034 / 0.013 | -0.09% (-2.7 sd) / -0.11% (-8.1 sd) | -0.03% (-1.0 sd) / -0.05% (-3.6 sd) | +0.06% (+1.8 sd) / +0.01% (+1.0 sd) |
-| horizontal kinetic energy | 0.997 / 1.085 | +1.56% (+1.6 sd) / +1.76% (+1.6 sd) | +0.04% (+0.0 sd) / +0.20% (+0.2 sd) | -0.50% (-0.5 sd) / +0.12% (+0.1 sd) |
-| vertical temperature | 0.256 / 0.113 | +0.52% (+2.0 sd) / +0.44% (+3.9 sd) | +0.25% (+1.0 sd) / +0.32% (+2.8 sd) | -0.33% (-1.3 sd) / -0.25% (-2.2 sd) |
-| horizontal temperature | 0.998 / 1.087 | +1.55% (+1.6 sd) / +1.76% (+1.6 sd) | +0.04% (+0.0 sd) / +0.21% (+0.2 sd) | -0.51% (-0.5 sd) / +0.11% (+0.1 sd) |
-| plate-contact fraction | 0.134 / 0.105 | +0.28% (+2.1 sd) / +0.30% (+2.8 sd) | +0.02% (+0.2 sd) / +0.12% (+1.1 sd) | -0.02% (-0.1 sd) / -0.02% (-0.2 sd) |
+| quantity | engine seed sd, % (20-120 / 60-120) | stiffness 1e8/20 kicks, seeds 1, 2, 3 (20-120 / 60-120) | stiffness 1e10/20 kicks, seeds 1, 2, 3 (20-120 / 60-120) | stiffness 1e10/320 kicks, seeds 1 (20-120 / 60-120) | stiffness 1e8/10 kicks, seeds 1, 2, 3 (20-120 / 60-120) |
+|---|---|---|---|---|---|
+| height of the centre of mass | 0.038 / 0.046 | -0.00% (-0.1 sd) / -0.00% (-0.1 sd) | -0.00% (-0.1 sd) / -0.01% (-0.2 sd) | -0.03% (-0.7 sd) / -0.01% (-0.1 sd) | +0.02% (+0.4 sd) / +0.02% (+0.5 sd) |
+| thickness | 0.116 / 0.098 | +0.09% (+0.8 sd) / +0.08% (+0.9 sd) | +0.03% (+0.3 sd) / +0.07% (+0.7 sd) | -0.16% (-1.4 sd) / -0.11% (-1.1 sd) | +0.22% (+1.9 sd) / +0.23% (+2.4 sd) |
+| vertical kinetic energy | 0.028 / 0.013 | -0.09% (-3.2 sd) / -0.11% (-8.6 sd) | -0.03% (-1.1 sd) / -0.05% (-3.9 sd) | +0.06% (+2.3 sd) / +0.01% (+0.8 sd) | -0.10% (-3.7 sd) / -0.11% (-8.8 sd) |
+| horizontal kinetic energy | 0.852 / 0.929 | +1.43% (+1.7 sd) / +1.62% (+1.7 sd) | -0.09% (-0.1 sd) / +0.06% (+0.1 sd) | -0.63% (-0.7 sd) / -0.02% (-0.0 sd) | +1.41% (+1.7 sd) / +1.65% (+1.8 sd) |
+| vertical temperature | 0.227 / 0.156 | +0.47% (+2.1 sd) / +0.38% (+2.4 sd) | +0.21% (+0.9 sd) / +0.25% (+1.6 sd) | -0.38% (-1.7 sd) / -0.31% (-2.0 sd) | +0.92% (+4.0 sd) / +0.95% (+6.1 sd) |
+| horizontal temperature | 0.853 / 0.929 | +1.43% (+1.7 sd) / +1.62% (+1.7 sd) | -0.08% (-0.1 sd) / +0.07% (+0.1 sd) | -0.63% (-0.7 sd) / -0.03% (-0.0 sd) | +1.41% (+1.7 sd) / +1.65% (+1.8 sd) |
+| plate-contact fraction | 0.126 / 0.124 | +0.25% (+2.0 sd) / +0.25% (+2.0 sd) | -0.01% (-0.1 sd) / +0.07% (+0.6 sd) | -0.05% (-0.4 sd) / -0.06% (-0.5 sd) | +0.40% (+3.2 sd) / +0.41% (+3.3 sd) |
 
 Survival and CPU seconds per cycle on Hatteras (one value per seed). Every grapenuts run listed completed 120 cycles with no slow episode.
 
-| condition | sequel's engine | grapenuts 1e10, 20 kicks | grapenuts 1e8, 20 kicks |
-|---|---|---|---|
-| Gamma 6, f* 0.84 | 60 (seed 1), 38, 21 | 45, 43, 45 | 139, 142, 150 |
-| Gamma 3, f* 0.44 | stops in cycle 1 (3 seeds); no baseline | 68 | 190 |
-| Gamma 5, f* 0.44 | no baseline | running | 1056 |
+| condition | sequel's engine | grapenuts 1e10, 20 kicks | grapenuts 1e8, 20 kicks | grapenuts 1e8, 10 kicks |
+|---|---|---|---|---|
+| Gamma 6, f* 0.84 | 60 (seed 1), 38, 21, 84 | 45, 43, 45 | 139, 142, 150 | 86, 87, 69 |
+| Gamma 3, f* 0.44 | stops in cycle 1 (3 seeds); no baseline | 68 | 190 | running |
+| Gamma 5, f* 0.44 | no baseline | running | 1056 | running |
 
 Stiffness 1e10 with 320 kicks (seed 1) cost 254 CPU seconds per cycle at Gamma 6.
 
