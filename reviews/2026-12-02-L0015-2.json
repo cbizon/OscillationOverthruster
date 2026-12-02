@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-02",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this short timer run. Every step count, cost and clean audit in its snapshot matches the job mirror, and all three challenges from the last review were answered. Two counts in the prose that Chris reads first are wrong. The headline says eight of the ten loops are inside their Gamma 4.6 step, but only seven are. The line note says eight loops are 10 to 24 cycles into a step, but only six are. The other three are still in the second cycle of their step. The run made no claims and labelled nothing, because no loop has passed Gamma 4.6 yet.",
+  "findings": [
+    {
+      "title": "The headline and the line note overcount the loops: seven are inside Gamma 4.6, not eight, and six are 10 to 24 cycles into their step, not eight.",
+      "detail": "Of the nine uncapped nudge loops (E0185), the snapshot puts seven inside Gamma 4.6 (f* 0.33, 0.44, 0.50, 0.57, 0.65, 0.74, 0.84) and two inside 4.55 (f* 0.30, 0.38). The tenth, the f* 0.27 continuation (E0204), is at Gamma 2.35. The headline says 'eight of the ten loops are still inside their Gamma 4.6 step and two inside 4.55', which adds up to eleven of ten. The line note says 'eight loops are 10 to 24 cycles into a 25-cycle step', but only six are: f* 0.84 at 24, 0.33 at 20, 0.57 at 19, 0.74 at 18, 0.38 at 12 and 0.65 at 10. At f* 0.30, 0.44 and 0.50, one cycle is done and the second is still running. The experiment's own account and the line state give the right numbers. Only the two short texts are wrong.",
+      "action": "In the next line note, correct both counts: seven loops inside Gamma 4.6, two inside 4.55, and six of them 10 to 24 cycles into the step."
+    },
+    {
+      "title": "The recorded end time, 07:23:02Z, was written before the run ended.",
+      "detail": "The summary that gives this end time was committed at 07:20:06Z and was not changed afterwards. The run's last commit, a merge of main, is at 07:21:49Z. So the end time now comes after the commits, as the last review asked. But it was an estimate written in advance, not a measured time.",
+      "action": "Write the end time after the last record is committed, then commit the summary on its own as the final step."
+    }
+  ],
+  "checked": [
+    "In the snapshot, the newest and last finished step of every loop matches its step summary in the mirror: step, Gamma, outcome, cycles done, CPU hours, energy gains (zero) and audit failures (none). Nineteen of the twenty recorded files still match their checksums. The twentieth is the f* 0.27 Gamma 2.35 step, which is still running. It was rewritten at the minute the snapshot was taken, and its summary is rewritten after every cycle.",
+    "The f* 0.27 continuation completed Gamma 2.1, 2.15, 2.2, 2.25 and 2.3. Each step ran 25 cycles, with no energy gains and no audit failures. Costs fell from 3.4 to 1.4 CPU-hours a step, as stated.",
+    "The step costs at Gamma 4.55 and 4.6 are 31.3 to 37.1 CPU-hours so far, matching 'about 31 to 37'. The step summaries at f* 0.44 and 0.50 were last written on Nov 30 at 17:47Z and 17:58Z, about 37 hours before this run.",
+    "The f* 0.44 and 0.50 jobs are really computing: the cluster reports about 37.5 CPU-hours over the same number of hours elapsed. Their long second cycle is busy, not stalled.",
+    "Last review's challenges were answered. The line state now says that the uncapped loops' prediction that no step freezes has already failed at f* 0.27. Gamma 2.1 was treated as an open test. The line's next step says the diagram will mark the 2.1 step as following a double step.",
+    "The line update keeps the statements that still hold word for word. It changes only the progress statement and the f* 0.44/0.50 cost statement, and it adds the two f* 0.27 statements.",
+    "No claims were proposed or changed, and no claim on this line is open. Both experiments belong to this line.",
+    "There was no instruction and there were no Asked items (a timer start). The run did what its timer was set for and nothing else. It added one small read-only script for progress snapshots.",
+    "program check passes. Weekly CPU is 832.5 of 10,000 hours (8 percent). The one approval in the last day (Dec 2 00:50Z) carries Chris's signature.",
+    "Housekeeping: sequel-data is 2.7 GB against a 15 GB ceiling, free disk is 56 GB against a 40 GB floor, and runs/active.jsonl is empty. Nothing was written outside the allowed folders except the harness's own files. tmp/ is not empty, but what it holds was left by line L0023's run at about 01:56Z, not by this run."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "This was an eight-minute monitoring run with no local computing, so the machine limited nothing. Free disk of 56 GB matches the record, and the host is Linux, so sleep can't be checked with pmset, as the summary says. The line now waits on the loops: four of them should finish Gamma 4.6 within a day at their current cost a cycle, f* 0.38 and 0.65 need about one and a half to two days, and f* 0.44 and 0.50 are on a timescale of weeks.",
+    "discrepancies": [
+      "The end time, 07:23:02Z, was written into a summary committed at 07:20:06Z, so it was estimated rather than measured."
+    ]
+  }
+}
