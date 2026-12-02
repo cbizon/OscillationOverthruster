@@ -2,21 +2,22 @@
 
 ## Status
 
-Dec 2 service run (19:17Z, summary `sessions/2026-12-02-L0016.json`), started
-by 13 failed jobs. Step table of all E0206/E0214 jobs:
-`evidence/E0206-interim-3.json`. Starts completed: E0206 0.65, 0.74, 0.84;
-failed 0.27 (frozen c31), 0.30, 0.33, 0.38, 0.50 (overlap c24), 0.57 (frozen
-c34); 0.44 stalled since Dec 1 21:21Z. E0214 0.30 (frozen c59) and 0.38
-(frozen c23) failed; 0.33 at c40. Expectation (i) falsified for both.
+Dec 2 service run 2 (20:25Z, summary `sessions/2026-12-02-L0016-2.json`),
+started by 10 ended E0218 jobs. Labels: `evidence/E0218-interim-1.json`.
+9 completed (all short-band f/4, share 0.92-0.96; zcm repeats every two
+cycles), 1 failed (167652, f* 0.84 Gamma 5.6, frozen time at cycle 2).
+E0218 expectations: (ii) holds (both 0.84/6.0 f/4, both mixed), (iv) holds
+for good, (v) holds so far; (i) and (iii) wait for the 5 running jobs.
+Review 2026-12-02 answered: bulk zcm measure does not carry the pattern
+period (D0204); docstring of tools/field_recorder.py and header of
+tools/l0016_relabel_run.sh fixed; true record times written into D0204.
+Older wake timer (~01:33Z Dec 3) still set; job ends start the line anyway.
 
-DEFECT FOUND: no E0206/E0214 job kept height fields. tools/field_recorder.py
-keeps fields only if SEQUEL_FIELD_FRAMES is set (default "none", although its
-docstring says 0,8,16,24). Loop scripts now export it (commit 1042403). The
-period tool fails on these fields.npz (empty field array).
-Fix for labels: E0218 (D0200), 15 Hatteras jobs continuing each kept
-end-of-step checkpoint 25 cycles at its own Gamma with fields kept
-(`tools/l0016_relabel_run.sh FSTAR GAMMA $ROBOROBO_IN/checkpoint.npz`).
-Wake timer set for ~01:33Z Dec 3.
+Earlier (19:17Z run): step table of all E0206/E0214 jobs in
+`evidence/E0206-interim-3.json`. E0206 starts completed only at 0.65, 0.74,
+0.84; 0.44 stalled since Dec 1 21:21Z. E0214 0.30/0.38 failed (frozen), 0.33
+at c40. Expectation (i) falsified for both. No E0206/E0214 job kept height
+fields (SEQUEL_FIELD_FRAMES unset; scripts fixed in 1042403).
 
 ## What is done
 
@@ -45,7 +46,11 @@ All on Hatteras, 1 CPU, 4G, 2-day limit. Mirrors in
 `sequel-data/mirror/<E>/hatteras-<job>/out/loop/step-*/summary.json`.
 
 E0218 (commit 1042403, submitted 19:25-19:32Z Dec 2), input = checkpoint of
-the named step of the named artifact; each job writes `out/loop/step-000-gG/`:
+the named step of the named artifact; each job writes `out/loop/step-000-gG/`.
+ENDED (collected Dec 2 20:25Z, artifacts A0846-A0855, labels in
+`sequel-data/runs/E0218/period/` = A0856): 167638, 39, 41, 42, 46, 47, 50,
+51, 53 completed; 167652 frozen. STILL RUNNING: 167640, 167644, 167648,
+167654 (no cycle done after 55 min), 167655.
 
 | job | f* | Gamma | source |
 | --- | --- | --- | --- |
@@ -77,18 +82,18 @@ A0803/A0804.
 
 ## What is next
 
-1. `program jobs`; for each ended E0218 job `program fetch A....:out/loop`,
-   move out of tmp/fetch at once, then
-   `uv run python tools/l0014_period.py OUT.json OUT.npz ledger/manifests/<A>-1.tsv out/loop step-000-gG=<dir>/step-000-gG`
-   (prefix `out/loop`, label = step dir name). Output to
-   `sequel-data/runs/E0218/period/`, `program record` it. Act check: fields
-   array non-empty (~100 fields). Judge E0218 expectations (i)-(v) in
-   `evidence/E0218-results.json`.
+1. `program jobs`; for each ended E0218 job (167640, 167644, 167648, 167654,
+   167655): `program fetch A....:out/loop/step-000-gG/fields.npz` and
+   `quantities.npz`, move to `sequel-data/runs/E0218/fetched/<A>/out/loop/<step>/`
+   at once, then
+   `uv run python tools/l0014_period.py sequel-data/runs/E0218/period/<A>.json <A>.npz ledger/manifests/<A>-1.tsv out/loop <step>=<dir>`;
+   `program record` runs/E0218 again. Judge E0218 (i) and (iii) and write
+   `evidence/E0218-results.json` (start from E0218-interim-1.json) and the outcome.
 2. Pictures of the labelled states next to the paper's points (g) 6.0/0.84
-   stripes f/4 and (h) 7.0/0.75 hexagons f/4; rows above Gamma 4.4 in the
-   pinned grid and phase diagram.
+   stripes f/4 and (h) 7.0/0.75 hexagons f/4 (period tool's SNAP npz files
+   in runs/E0218/period/); rows above Gamma 4.4 in the pinned grid and
+   phase diagram.
 3. Outcomes for E0206 and E0214 when their last jobs end: (i) falsified,
-   (ii)/(iii) not judgeable from their data (E0218 instead), (iv)/(v) from
-   the step table.
+   (ii)/(iii) from E0218 instead, (iv)/(v) from the step table.
 4. Propose: relabel with a strength threshold relative to each frequency
    (the 0.5 D^2 threshold misses patterns at f* >= 0.5).

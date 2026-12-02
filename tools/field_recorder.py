@@ -21,7 +21,9 @@ fields.npz:
                  3D: the same summed over rings of |k| = 1..nb/2 (width one)
   field_time[G], field[G, nb] or field[G, nb, nb]
                  the field itself (float32) at the frames listed in
-                 SEQUEL_FIELD_FRAMES (default 0,8,16,24: four per cycle)
+                 SEQUEL_FIELD_FRAMES, comma-separated frame numbers
+                 within a cycle (0,8,16,24 keeps four per cycle).
+                 Default "none": NO fields are kept unless it is set.
   L, dim, nb, T  box width, dimension, bins per side, drive period
 
 Resume: when the referee resumes from a checkpoint, frames later than the

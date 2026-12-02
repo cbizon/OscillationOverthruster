@@ -1,6 +1,6 @@
 #!/bin/bash
 # l0016_relabel_run.sh FSTAR GAMMA SOURCE_CHECKPOINT [CYCLES]
-# E0215: continue one stored high-Gamma state of the baseline engine (this
+# E0218: continue one stored high-Gamma state of the baseline engine (this
 # repository's granular/, unmodified, friction on) for CYCLES (default 25)
 # more cycles at the SAME Gamma, keeping the height field four times a cycle,
 # so the period and shape tool (tools/l0014_period.py) can label it.
