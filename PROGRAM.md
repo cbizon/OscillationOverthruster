@@ -298,6 +298,31 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0019 (ride method), Gamma 5 freezes: two capture rule changes tried, freezes pushed later, not removed; whole grid on Hatteras (ran Dec 2 21:02Z)
+
+Session summary: `sessions/2026-12-02-L0019-2.json`. No new instruction
+(Chris pressed Start); worked the line's next open item under the Nov 29
+instruction (make it faster, don't stall).
+
+- **What the freezes are.** A per-event trace shows each Gamma 5 freeze is a
+  rider freed and recaptured over and over at one instant: a sphere touching
+  a rider, side-on and very slowly, knocks it loose, and it is captured
+  again at once.
+- **On-top capture (E0221): falsified locally.** Capturing only spheres
+  sitting on top (contact within 60 degrees of vertical) still froze at
+  three of five Gamma 5 conditions, one in the same cycle as version 2.2.
+- **Cluster bounce (E0222): later freezes, not none.** Letting slow
+  touches bounce off the riding group instead of freeing the rider moved
+  the local freezes from cycle 11 to 51 (f\* 0.3 depth 10) and from 31 to
+  43 (f\* 0.5 depth 10); the depth-15 runs were still going past where
+  version 2.4 froze. Energy audit clean, no gains, frozen tests pass. Riders
+  are still freed and recaptured hundreds of thousands of times per cycle
+  at depth 10.
+- **Running:** cluster bounce on Hatteras at all twelve 2D grid conditions
+  plus two more seeds of the bulk-check condition (E0223, 14 jobs).
+- **Machine:** this computer gives the run 2 CPUs, not the 40 `nproc`
+  reports; local trials crawl beyond two processes.
+
 ### Dec 2 findings (L0020, soft spring with fewer kicks ruled out at 60,000 spheres; started by the service, Dec 2 09:10Z)
 
 - Grapenuts at stiffness 1e8 with 10 kicks (three seeds, 60,000 spheres,

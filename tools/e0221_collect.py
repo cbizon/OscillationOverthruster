@@ -60,6 +60,22 @@ for d in sorted(R.iterdir()):
         "C_EVENTS", "C_PP", "C_TINYPP", "C_CAPTURE", "C_SCAPTURE", "C_CASCADE",
         "C_RELEASE", "C_ROOTIT", "C_BOUNCE")}
     rec["files"] = [filerec(d / "summary.json"), filerec(d / "quantities.npz")]
+    if EXP == "E0222":
+        # first cycle whose counters differ from v2.4's run of the same
+        # condition (E0221, threshold 0.5), C_BOUNCE left out
+        ref = R.parent / "E0221" / ("nz0.5_" + d.name.split("_", 1)[1]) / "counters_by_cycle.jsonl"
+        a = [json.loads(x)["counters"] for x in (d / "counters_by_cycle.jsonl").read_text().splitlines()]
+        b = [json.loads(x)["counters"] for x in ref.read_text().splitlines()] if ref.exists() else []
+        first = None
+        for k in range(min(len(a), len(b))):
+            # slot 25 is unnamed ("c25") in v2.4 and C_BOUNCE in v2.5
+            if ({q: v for q, v in a[k].items() if q != "C_BOUNCE"}
+                    != {q: v for q, v in b[k].items() if q != "c25"}):
+                first = k + 1
+                break
+        rec["first_cycle_differing_from_v24"] = first
+        rec["first_cycle_with_bounce"] = next((k + 1 for k, c in enumerate(a) if c.get("C_BOUNCE", 0) > 0), None)
+        rec["v24_cycles_compared"] = len(b)
     runs[d.name] = rec
 
 traces = {}
