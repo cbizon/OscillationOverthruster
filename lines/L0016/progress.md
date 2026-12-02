@@ -2,18 +2,24 @@
 
 ## Status
 
-Dec 2 service run 3 (21:27Z, summary `sessions/2026-12-02-L0016-3.json`),
-started by E0218 jobs 167648 (0.84, 7.0, completed, A0858) and 167655 (0.65,
-5.9, clock stuck in cycle 14, A0860). Both labelled f/4 mixed (167655 from its
-13 cycles, D0207). Evidence `evidence/E0218-interim-2.json` (11 labelled
-states; expectation (ii) split into (ii-a) period, holds, and (ii-b) shape,
-undecided pending Chris's look at `evidence/E0218-states.png`, drawn by
-`tools/l0016_e0218_states.py PERIOD_DIR evidence/E0218-interim-2.json OUT.png`).
-(i) needs all 3 running jobs to complete; (iii) waits for 167640; (iv) holds
-for good; (v) holds so far. At 0.84/7.0 the bulk zcm has a four-cycle part
-0.56 of its two-cycle part (elsewhere <= 0.04). Review 2026-12-02-L0016-2
-answered in interim-2 `challenge_response_2` (local smoke test no longer cited).
+Dec 2 service run 4 (23:12Z, summary `sessions/2026-12-02-L0016-4.json`),
+started by E0218 jobs 167640 (0.74, 7.0, completed, A0879) and 167654 (0.65,
+6.0, completed, A0881). Both labelled f/4 mixed. Evidence
+`evidence/E0218-interim-3.json` (13 labelled states, all f/4; built from
+interim-2 by a scratch script adding rows; `written` is real clock time now).
+(i) HOLDS (12 completed; the run-3 claim "needs all 3" was wrong, review
+2026-12-02-L0016-3 finding 1, answered in interim-3 `challenge_response_3`);
+(iii) holds (share 0.916); (iv) holds for good; (v) holds so far (167644 left);
+(ii-a) holds; (ii-b) undecided pending Chris's look at
+`evidence/E0218-states.png` (redrawn from interim-3; marks the 13-cycle row).
+At 0.74/7.0 bulk zcm four-cycle part is 0.066 of the two-cycle part (0.84/7.0:
+0.558; elsewhere <= 0.037). Bulk check outputs:
+`sequel-data/runs/E0218/period/bulk_vs_pattern-3.json`.
 Older wake timer (~01:33Z Dec 3) still set; job ends start the line anyway.
+
+Earlier (21:27Z run): 167648 (0.84/7.0) and 167655 (0.65/5.9, clock stuck
+after 13 cycles, labelled from them, D0207) labelled f/4 mixed
+(`evidence/E0218-interim-2.json`).
 
 Earlier (20:25Z run): 9 completed E0218 jobs labelled, all f/4
 (`evidence/E0218-interim-1.json`); 167652 frozen at cycle 2; bulk zcm cannot
@@ -56,8 +62,8 @@ the named step of the named artifact; each job writes `out/loop/step-000-gG/`.
 ENDED (collected Dec 2 20:25Z, artifacts A0846-A0855; 21:27Z, A0858 and
 A0860; labels in `sequel-data/runs/E0218/period/` = A0856): 167638, 39, 41,
 42, 46, 47, 48, 50, 51, 53 completed; 167652 and 167655 frozen. STILL
-RUNNING: 167640 (5 cycles at 21:00Z), 167644 (10), 167654 (no cycle done
-after 2 h).
+RUNNING: 167644 only (10 cycles; no checkpoint since 20:34Z). 167640 (A0879)
+and 167654 (A0881) collected Dec 2 23:12Z.
 
 | job | f* | Gamma | source |
 | --- | --- | --- | --- |
@@ -89,15 +95,15 @@ A0803/A0804.
 
 ## What is next
 
-1. `program jobs`; for each ended E0218 job (167640, 167644, 167654): `program fetch A....:out/loop/step-000-gG/fields.npz` and
-   `quantities.npz`, move to `sequel-data/runs/E0218/fetched/<A>/out/loop/<step>/`
+1. `program jobs`; when 167644 ends (if completed): `program fetch A....:out/loop/step-000-g5.5/fields.npz`
+   and `quantities.npz`, move to `sequel-data/runs/E0218/fetched/<A>/out/loop/<step>/`
    at once, then
-   `uv run python tools/l0014_period.py sequel-data/runs/E0218/period/<A>.json <A>.npz ledger/manifests/<A>-1.tsv out/loop <step>=<dir>`;
-   `program record` runs/E0218 again. Add rows to a copy of interim-2 (the
-   builder was a scratch script; rows carry source_short for the picture
-   tool), redraw `evidence/E0218-states.png`. Judge E0218 (i) and (iii),
-   keep (ii-b) undecided unless Chris judged the picture, and write
-   `evidence/E0218-results.json` and the outcome.
+   `uv run python tools/l0014_period.py sequel-data/runs/E0218/period/<A>.json sequel-data/runs/E0218/period/<A>.npz ledger/manifests/<A>-1.tsv out/loop <step>=<dir>`
+   and `tools/l0016_bulk_vs_pattern.py OUT.json PERIOD_DIR STEPDIR`;
+   `program record` runs/E0218 again. Write `evidence/E0218-results.json`
+   from interim-3 plus that row, and the outcome: (i), (iii), (iv), (ii-a)
+   hold; (v) from all 15; (ii-b) undecided unless Chris judged the picture.
+   If 167644 fails, it changes only (v) (if energy gain/audit) and nothing else.
 2. Rows above Gamma 4.4 in the pinned grid and phase diagram (the states
    picture is drawn; paper points (g) 6.0/0.84 stripes f/4 and (h) 7.0/0.75
    hexagons f/4).
