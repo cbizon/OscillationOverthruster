@@ -18,65 +18,61 @@ runs. Three seeds for any setting reported as passing.
   N 2400, L 20), then the 3D 60,000-sphere conditions (N 60000, L 100, depth
   5.42; Gamma 3 f* 0.44 and Gamma 6 f* 0.84 bulk, Gamma 5 f* 0.44 survival).
 
-## State (Dec 1, 11:45Z run; summary sessions/2026-12-01-L0020-4.json)
+## State (Dec 2, 01:21Z run; summary sessions/2026-12-01-L0020-5.json)
+
+Instruction entries: Nov 29 21:56 (three items, still standing), answers
+Nov 29 23:19/23:21, Dec 1 16:23 ("don't get legalistic... don't fail things
+because of noise"), **Dec 1 20:16** (new Asked: 1 open the calm-state line;
+2 engine seeds at 60k G6 to measure the engine's spread; calm-state runs do
+not count as bulk fails (settles D0145); the engine's first-cycle stops stay
+here and are reported as 'no baseline'; don't call the 60k 1e8 excess
+pass/fail until engine seeds are in).
 
 Code: clone `~/Projects/experiments/sequel-data/grapenuts`, branch **tune**
 (8ae75b5; engine 486d8eb unchanged).
 
-Tools (sequel repo, tools/; run judge-type tools from tools/ or repo root with
-`uv run --frozen`):
-- `tune_judge.py E... --out` (2D grid bulk judge; ~4 min for 300 jobs)
-- `tune_trend.py JUDGE --out evidence/L0020-no-baseline-trend.json` (from tools/)
-- `tune_tables.py JUDGE --trend TREND --states evidence/E0175-states.json --out
-  lines/L0020/pinned/tuning-tables.md` (repo root; ~1 min). Its
-  notes read E0184-offsets.json, E0200-offsets.json, E0183-results.json and
-  E0178-E0179-g6-judge-w20/-w60.json; the 60k paragraph text is in `big_text()`.
-- `tune_scatter.py E --out`, `tune_offsets.py RESULTS... --out`,
-  `tune_judge_60k.py --run A.... [--from-cycle 60 --cycles 60] [--code ...] --out`
-  (60k Gamma 6 vs engine A0706; D0179: judge both windows),
-  `tune_d15.py`, `tune_submit_grid.sh E K N "SEEDS"`, `tune_submit_scatter.sh`.
-- The judge fetches into sequel-data/tmp/fetch/A*; delete those at the end.
-
-Last judge: evidence/L0020-judge-2026-12-01c.json (E0160 E0161 E0173 E0168
-E0174 E0183 E0180 E0201; 294 completed runs, all 120 cycles, none slow).
-E0201 alone: evidence/E0201-judge.json.
-
-Results:
-- E0201 1e10/20 kicks: 30/39 finished, all 120 cycles, no slow; nine
-  one-state bulk runs pass (worst 2.22); G3.5 f0.3 d10 seeds 1, 2 calm
-  (76.3, 76.8; D0145), seed 3 passes 2.41. Cost so far 1.5 CPU-h per grid
-  seed for 10 of 13 conditions. Running: G5 f0.3 d10 x3, G5 d15 x6.
-- E0201 1e10/320 seeds 2-3: all 26 submitted 11:46-11:57Z (167100-167132);
-  9 finished, all 120 cycles; 5 judged pass (worst 2.83 at G3.5 f0.5 d5).
-- Stiffness fixes the offset at G3.5 f0.5 d5 (E0199 2D part, E0200) only
-  as a pooled result: 1e8 pooled +1.53/+1.62, 1e10 pooled (20,80,320)
-  +0.63/+0.64; single 1e10 settings scatter 0.0-1.2 in thickness; 10 kicks
-  left out of the pool post hoc. Do not say "kicks don't matter" (review
-  2026-12-01-L0020-3).
-- 60k G6 1e8/20: plate_contact +5.2 (20-120), +4.9 (60-120): fail,
-  provisional (one seed each code; horizontal KE/temperature still drift in
-  60-120 at ~3 SE).
-- Outcomes written: E0180, E0200. Due: E0201, E0199 (wait for 167026), E0178.
+Done this run:
+- Opened L0024 "The calm state at depth 10" (proposed, parent L0020). This
+  line does not make the movies.
+- E0212 registered and submitted: engine seeds 2, 3, 4 at 60k G6 f0.84,
+  120 cycles (hatteras 167366, 167367, 167368). ~2 CPU-h each.
+- E0213 registered and submitted: grapenuts 60k, 1e10/20 G6 seeds 1-3
+  (167369-167371), 1e8/20 G6 seeds 2-3 (167372, 167373), 1e10/20 G3 f0.44
+  seed 1 (167374), 1e10/20 G5 f0.44 seed 1 (167375, 3-day limit).
+- E0199 outcome written: 60k G6 1e10/320 passes in both windows (plate contact
+  +2.39 / +1.34; 254 CPU-s/cycle vs engine 60).
+- D0193: the 60k conditions count in the cheapest-setting search; 1e10/20
+  costs 6.7 CPU-h per 2D grid seed (all 13 conditions; the 1.5 earlier was 10
+  conditions), more than 1e8/20 (5.1), 1e8/10 (2.7), 3e7/10 (2.3), 1e8/5
+  (1.4). So 1e10/20 is cheapest only if the 1e8 settings fail at 60k.
+- tools/tune_tables.py prose fixed (review 2026-12-01-L0020-4): pooled
+  offset wording, 60k paragraph (both settings, horizontal drift, no pass/fail
+  for 1e8 yet), calm runs 'calm state (not counted)', cost = mean over seeds.
+- Judge: evidence/L0020-judge-2026-12-02.json. E0201 1e10/20 complete: 39/39
+  runs, 120 cycles, no slow; one-state bulk 9/9 pass (worst 2.22); depth-10
+  two-state: seeds 1, 2 calm, seed 3 baseline state (2.41). 1e10/320 seeds
+  2-3: 22 of 26 in, all 120 cycles; one-state 6/6 pass (worst 2.83); depth 10
+  both calm.
 
 ## Plan (decide alone; don't ask Chris between steps)
 
-1. Collect E0201 as jobs end (deepest 320-kick ones up to ~22 h):
-   `program jobs`, merge main, `tools/tune_judge.py` (full list above, E0201
-   included) then tables. When all 65 are in, write E0201's outcome.
-2. Collect E0199 (b) 167026 (60k G6 1e10/320, ~30 of 120 cycles at 11:45Z):
-   `tune_judge_60k.py --run <A> --code "grapenuts tune 8ae75b5, stiffness 1e10, 320 kicks"`
-   at both windows. Then E0199's outcome.
-3. If 1e10/20 passes all for 3 seeds: cheapest passing setting found; final
-   tables and cost statement (vs 1e10/320 and engine), go to Chris.
-   Possibly a 1e9/20 six-seed test as a further back-off (proposed).
-   If a seed fails: report beside the engine's fail rate (D0178 default).
-4. E0178 G5 (166817, 64 of 120 cycles at 11:45Z) outcome.
-5. Before writing the summary: `program jobs` last, judge everything ended,
-   list every job of open experiments with its state (checker asks this).
+1. When E0212 ends: measure engine seeds 2-4 (bulk.py measure, windows 20-120
+   and 60-120) plus seed 1's same windows from A0706; seed-to-seed SD of
+   plate contact; place grapenuts 1e8/20 (seeds 1-3) and 1e10/20 (1-3) and
+   1e10/320 against it. Write a small tool (tools/tune_spread_60k.py). Then
+   E0212 outcome; answer Chris's item 2.
+2. When E0213 G6 ends: tune_judge_60k.py per seed both windows. If engine
+   spread shows the 1e8 excess is within noise -> test 1e8/10 at 60k (three
+   seeds, G6) as the cheaper candidate (D0193). Otherwise 1e10/20 is the
+   cheapest passing setting once G3/G5 60k survive.
+3. Collect E0201's last four 320-kick jobs (167109, 167112, 167128, 167131;
+   G5 depth 15) -> rejudge, tables, E0201 outcome.
+4. E0178 G5 60k 1e8/20 (166817, ~114/120 cycles at 01:30Z) -> outcome.
+5. Final: tables for 1e10/320 and the cheapest, cost statement vs 1e10/320
+   and the engine; go to Chris.
 
-Open questions to Chris: D0145 (calm-state runs at depth 10), D0178 (bulk
-check per run or as a rate). Proposed: hand the engine's first-cycle
-failures to L0019.
+Open question to Chris: none new. D0145 settled by Chris Dec 1 20:16 (calm
+runs not counted). D0178 answered Dec 1 16:23 (report, don't fail on noise).
 
 ## Notes
 
@@ -94,10 +90,9 @@ failures to L0019.
 
 ## Jobs (Hatteras), in flight
 
-- E0178: 166817 (60k G5 f0.44 1e8/20, from A0580), running since Nov 30 17:26Z.
-- E0199: 167026 (60k G6 1e10/320), running since Dec 1 09:4xZ.
-- E0201 1e10/20: running 167059 167060 167063 167076 167077 167080 167089
-  167090 167093 (G5 depth 10 f0.3 and depth 15).
-- E0201 1e10/320 seeds 2-3: 167100 to 167132 (26 jobs; `program jobs`).
+- E0178: 166817 (60k G5 f0.44 1e8/20), running since Nov 30 17:26Z, ~114/120.
+- E0201 1e10/320: 167109 167112 167128 167131 (G5 depth 15, seeds 2-3).
+- E0212: 167366 167367 167368 (engine 60k G6 seeds 2-4), from Dec 2 01:24Z.
+- E0213: 167369-167375 (grapenuts 60k), from Dec 2 01:33Z.
 
 No timer set; job ends start the line.
