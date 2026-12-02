@@ -1,4 +1,4 @@
-"""Draw the calm-state and usual-state movies and frame figures from recorded
+"""Draw the Wave-4-state (formerly Calm) and Wave-3-state (formerly Usual) movies and frame figures from recorded
 sphere positions (positions.npz written by tools/l0024_record_positions.py).
 
 usage:
@@ -129,7 +129,7 @@ def frames(out, runs, cycle, nphase=8, step=None, dpi=60):
             p["title"].set_text((r["label"] + "\n" if k == 0 else "") + phase_text(r, i))
             if k < nphase - 1:
                 ax.set_xticks([])
-    fig.suptitle("Calm state against usual state, Gamma 3.5, f* 0.3, depth 10 (1000 spheres, "
+    fig.suptitle("Wave-4 state (formerly Calm) against Wave-3 state (formerly Usual), Gamma 3.5, f* 0.3, depth 10 (1000 spheres, "
                  "width 100 sphere diameters): side views over two drive cycles.\n"
                  "Colour: sideways velocity, blue = left, red = right, scale -1.5 to +1.5 "
                  "sqrt(g D). Grey band: the plate. x in sphere diameters.", fontsize=9)
@@ -162,7 +162,7 @@ def profile(out, runs):
     a1.legend(fontsize=7)
     a2.set_xlabel("cycles since the continuation began")
     a2.set_ylabel("spread of the layer's surface height h(x)\n(standard deviation over 2 D columns, D)")
-    fig.suptitle("Where the calm and usual states differ (Gamma 3.5, f* 0.3, depth 10), "
+    fig.suptitle("Where the Wave-4 and Wave-3 states differ (Gamma 3.5, f* 0.3, depth 10), "
                  "from recorded sphere positions over 20 cycles", fontsize=9)
     fig.tight_layout()
     fig.savefig(out, dpi=80)
