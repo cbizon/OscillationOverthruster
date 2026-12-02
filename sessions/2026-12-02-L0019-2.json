@@ -3,7 +3,7 @@
  "line_id": "L0019",
  "instruction": "none: started by the service for start",
  "answers": [],
- "headline": "Chris pressed Start without a new instruction, so this run took the line's next open item: the Gamma 5 freezes, where the ride method's simulated time stops. Tracing showed each freeze is a loop at one instant around riding spheres. Capturing only spheres that sit on top did not help. Letting slow touches bounce off the riding group instead of freeing the rider did help in local trials: it completed Gamma 5, f* 0.3, depth 15, where the previous version froze in cycle 17, and pushed two other freezes later (cycle 11 to 51, and 31 to 43), but did not remove them. The next loop is a sphere wedged in a pocket of one riding group, and the bounce version is now running on Hatteras across the whole twelve-condition 2D grid.",
+ "headline": "Chris pressed Start without a new instruction, so this run took the line's next open item: the Gamma 5 freezes, where the ride method's simulated time stops. Tracing showed each freeze is a loop at one instant around riding spheres. Capturing only spheres on top did not help. Letting slow touches bounce off the riding group instead of freeing the rider did: on Hatteras that version has so far completed 120 cycles at 9 of the 12 2D grid conditions (best before: 8), froze at one, and two are still running. At the one bulk-check condition it passes at one seed and fails at two, which sit in the long-lived calm state.",
  "experiments": [
   {
    "experiment_id": "E0221",
@@ -23,8 +23,8 @@
    "experiment_id": "E0223",
    "question": "On Hatteras, the record for this line, at how many of the twelve 2D grid conditions does the bounce version complete 120 cycles? And how does it do on the bulk check at Gamma 3.5, f* 0.3, depth 10 with three seeds?",
    "what_was_done": "Registered and submitted 14 single-core jobs without a CPU cap: the twelve grid conditions at seed 1, plus seeds 2 and 3 at the bulk-check condition.",
-   "result": "Running; nothing collected yet.",
-   "takeaway": "From the local trials, expect the Gamma 5 depth-10 runs to freeze. The jobs still give the full record and the first bulk check of this version."
+   "result": "Twelve of fourteen jobs had ended by the end of the run (interim evidence/E0223-grid.json). 9 of the 12 grid conditions completed 120 cycles: all six at Gamma 3.5, and at Gamma 5 f* 0.3 depths 5 and 10 and f* 0.5 depth 5. f* 0.3 depth 10 froze in the local trial, so the two machines follow different trajectories again. Gamma 5 f* 0.5 depth 10 froze in cycle 25. The two Gamma 5 depth-15 runs were still going at cycles 110 and 90. Energy audit clean and no energy gains in every ended job; the jobs used 0.01 to 0.13 CPU-hours each. Bulk check at Gamma 3.5 f* 0.3 depth 10, cycles 20 to 120, against the seed-3 unmodified baseline (evidence/E0223-bulk-g35-f03-d10.json): seed 1 passes all seven quantities (worst 1.1 block standard deviations, horizontal kinetic energy 1.718 against 1.71). Seed 2 fails (horizontal kinetic energy 1.437, 47 standard deviations low). Seed 3 fails (1.273, 76 low, the calm-state level).",
+   "takeaway": "The survival count is the best this line has had, and it may reach 11 of 12 if both depth-15 runs finish; the registered expectation of at least ten would then be met, but not 'all twelve', because of the f* 0.5 depth 10 freeze. The bulk check splits by seed as before: at two of three seeds start-up leaves the layer in the calm state. Whether that counts against the method still turns on the open question about starting from a settled state."
   }
  ],
  "claims_changed": [],
@@ -41,7 +41,7 @@
   },
   {
    "direction": "Use L0020's finding that the unmodified engine also reaches the calm state to settle the open question about starting the bulk check from a settled state.",
-   "rationale": "If the engine lands in the calm state from fresh starts too, then ride landing there is not evidence against ride, and the bulk check at Gamma 3.5, f* 0.3, depth 10 should compare like states."
+   "rationale": "Cluster bounce now passes at one seed and lands in the calm state at two (E0223). If the engine lands there from fresh starts too, ride landing there is not evidence against ride, and the check should compare like states."
   }
  ],
  "budget": {
@@ -57,7 +57,7 @@
  "run_conditions": {
   "scheduled_start": "2026-12-02T21:02:00Z",
   "actual_start": "2026-12-02T21:02:34Z",
-  "ended": "2026-12-02T22:09:01Z",
+  "ended": "2026-12-02T22:12:37Z",
   "interruptions": [],
   "cpu_hours": 2.0,
   "cores_available": 2,
@@ -72,7 +72,7 @@
    },
    {
     "experiment_id": "E0223",
-    "reason": "14 Hatteras jobs were submitted this run and are still running; a job ending starts the line again (fallback timer Dec 3 10:01Z)."
+    "reason": "Two Hatteras jobs (Gamma 5 depth 15, f* 0.3 and 0.5) were still running at the end; when they end, the line starts again and writes E0223's outcome."
    },
    {
     "experiment_id": "E0221",

@@ -211,16 +211,21 @@ Took the next open item, the Gamma 5 freezes (D0208).
   free sphere touching >= 2 riders of the same cluster (wedged), any angle;
   'touching' with an existing engine tolerance (no new constant). Onto
   which supporter: the one with the largest normal vertical component.
-- E0223 submitted: v2.5 on Hatteras, 12 grid conditions seed 1 + Gamma 3.5
-  f0.3 d10 seeds 2, 3, no cap, 8G, 2-day limit, checkpoints every 10.
-  Jobs 167673 (G5 f0.3 d10), 167674 (G5 0.3 5), 167675 (G5 0.3 15),
-  167677 (G5 0.5 5), 167678 (G5 0.5 10), 167680 (G5 0.5 15),
-  167682 (G3.5 0.3 5), 167684 (G3.5 0.3 10 s1), 167685 (G3.5 0.3 15),
-  167686 (G3.5 0.5 5), 167687 (G3.5 0.5 10), 167688 (G3.5 0.5 15),
-  167689 (G3.5 0.3 10 s2), 167690 (G3.5 0.3 10 s3).
-  Collect: program jobs; survival with tools/ride_grid_collect.py (extend to
-  E0223), bulk with tools/ride_window_judge.py as E0172. Expect the Gamma 5
-  d10 runs to freeze (local pilot); the record still matters.
+- E0223 (v2.5 on Hatteras, 12 grid conditions seed 1 + Gamma 3.5 f0.3 d10
+  seeds 2, 3; no cap, 8G). 12 of 14 ended by 22:12Z, recorded by the
+  service on main (merged into line/L0019). evidence/E0223-grid.json
+  (tools/ride_grid_collect.py, now with seed and C_BOUNCE): 9 of 12 grid
+  conditions COMPLETED 120 (all six G3.5; G5 f0.3 d5, f0.3 d10, f0.5 d5);
+  G5 f0.5 d10 (167678) froze in cycle 25; still running: 167675 (G5 f0.3
+  d15, 110 cycles) and 167680 (G5 f0.5 d15, 90). Audit clean, no gains.
+  Bulk (evidence/E0223-bulk-g35-f03-d10.json; tools/ride_window_judge.py
+  with new RIDE_JUDGE_MATCH="--gamma 3.5 --fstar 0.3 --N 1000" filter,
+  window 20-120, seed-3 baseline from E0151 166348): seed 1 PASSES (worst
+  1.1 sd, ke_h 1.718; 5 sphere captures); seed 2 FAILS (ke_h 1.437, -47 sd);
+  seed 3 FAILS (ke_h 1.273, -76 sd, calm state). Bulk at the three
+  conditions with unmodified baselines (E0150's) not yet done.
+  Outcome when 167675 and 167680 end: (ii) >=10 of 12 met if both complete;
+  (i) all twelve already failed (f0.5 d10).
 - Fallback wake timer: Dec 3 10:01Z. Old Dec 3 02:29Z timer is stale.
 
 ## Status (Dec 2, 05:55Z run: started by E0171 job 166950 COMPLETED)
@@ -390,9 +395,9 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 
 ## Next
 
-1. Collect E0223 (Hatteras) when jobs end: survival per condition, audit,
-   bulk check at G3.5 f0.3 d10 seeds 1-3 (seed-3 baseline, window 20-120),
-   and at the three conditions with baselines (E0150 way). Write outcome.
+1. Collect E0223's last two jobs (167675, 167680), rerun
+   `uv run python tools/ride_grid_collect.py E0223`, bulk at the three
+   conditions with unmodified baselines (E0150's way), write the outcome.
 2. Collect E0222 local: the f0.5 d15 run (wrapper pid 1652); recollect
    with `python3 tools/e0221_collect.py E0222` (it overwrites the evidence:
    re-add the 'interim'/'trace_b1_c120_loop' notes or move them), write
@@ -407,6 +412,6 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 
 ## Jobs in flight
 
-- Hatteras E0223: 14 jobs listed above.
+- Hatteras E0223: 167675 and 167680 (Gamma 5 depth 15).
 - Local E0222 (in sequel-data/runs/active.jsonl): the lc run at Gamma 5
   f* 0.5 depth 15 (cap 0.4 CPU-h, nice'd).

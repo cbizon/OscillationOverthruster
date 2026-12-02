@@ -298,7 +298,7 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
-### L0019 (ride method), Gamma 5 freezes: bouncing slow touches off riding groups completes one more condition and delays the others; whole grid on Hatteras (ran Dec 2 21:02Z)
+### L0019 (ride method), Gamma 5 freezes: bouncing slow touches off riding groups completes 9 of 12 grid conditions on Hatteras so far; bulk check passes at one seed of three (ran Dec 2 21:02Z)
 
 Session summary: `sessions/2026-12-02-L0019-2.json`. No new instruction
 (Chris pressed Start); worked the line's next open item under the Nov 29
@@ -319,8 +319,12 @@ instruction (make it faster, don't stall).
   wedged in a pocket of one riding group, on contacts too steep for the
   on-top rule, bouncing at one instant. Next version: capture a sphere that
   touches two or more riders of the same group.
-- **Running:** cluster bounce on Hatteras at all twelve 2D grid conditions
-  plus two more seeds of the bulk-check condition (E0223, 14 jobs).
+- **On Hatteras (E0223, interim):** cluster bounce completed 120 cycles at
+  9 of the 12 2D grid conditions (best before: 8); Gamma 5 f\* 0.5 depth
+  10 froze in cycle 25; the two Gamma 5 depth-15 runs are still going.
+  Bulk check at Gamma 3.5 f\* 0.3 depth 10: seed 1 passes (worst 1.1 block
+  standard deviations), seeds 2 and 3 fail in the calm state (horizontal
+  kinetic energy 1.44 and 1.27 against 1.71).
 - **Machine:** this computer gives the run 2 CPUs, not the 40 `nproc`
   reports; local trials crawl beyond two processes.
 ### L0024 (the calm state at depth 10): the calm state is a shorter standing wave (ran Dec 2 21:00Z, started by Chris)
