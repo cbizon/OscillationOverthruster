@@ -8,6 +8,9 @@
 # No CPU cap (BRIEF: Hatteras jobs run until they answer); stops at the first
 # step that does not complete.  Output: $ROBOROBO_OUT/loop.
 set -e
+# keep the height field four times a cycle (field_recorder.py keeps none unless
+# this is set; E0206 and E0214 ran without it)
+export SEQUEL_FIELD_FRAMES="${SEQUEL_FIELD_FRAMES:-0,8,16,24}"
 f="$1"; g="$2"
 exec uv run python tools/ramp.py . "${ROBOROBO_OUT:-/tmp}/loop" \
   --dim 3 --fstar "$f" --N 60000 --L 100 --seed 1 \
