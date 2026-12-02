@@ -96,29 +96,49 @@ Nov 30 17:42Z. No line instruction file yet.
   evidence files). To look at an SVG: `uv run --no-project --with resvg-py`
   (no fonts, text missing; cairo is absent).
 
+## E0197 result (collected Dec 2 05:10Z)
+
+- All 18 holds judged: `evidence/E0197-results.json` by
+  `tools/l0021_e0197_hold.py OUT KEY=DIR@A....` (DIR = fetched
+  `out/hold/hold`, doubled). Keys/artifacts: flat 1.9: 51 A0701, 52 A0702,
+  53 A0703; flat 2.0: A0700, A0694, A0705; flat 2.1: A0695, A0698, A0704;
+  pattern 1.9: A0696, A0697, A0699; pattern 2.0: A0688, A0689, A0690;
+  pattern 2.1: A0691, A0692, A0693 (seeds 51, 52, 53 in that order).
+- Verdict "no hysteresis": all nine pairs "same". Last-500 means pattern/flat:
+  1.9: 0.61/0.61 (all seeds); 2.0: 0.47/0.43, 0.46/0.44, 0.53/0.45;
+  2.1: 0.86/0.86. Meet within 50-250 cycles at 1.9 and 2.1 (pattern-2.1-51
+  dipped to 0.3 for ~500 cycles, back by 1250). At 2.0 blocks swing
+  0.33-0.77 all hold from both starts.
+- Wave pattern (`tools/l0021_e0197_modes.py`, `evidence/E0197-modes.json`,
+  added after the data): 1.9 -> 9 waves in all six runs; 2.1 -> 8 waves in
+  all six (even from a 9-wave start, seed 53); 2.0 -> 8 and 9 share power.
+- Amplitude not monotonic: 0.61 at 1.9, 0.45 at 2.0, 0.86 at 2.1.
+- Cost 45.4 CPU-h (job records). Pinned plot
+  `lines/L0021/pinned/two-start-holds.svg` by `tools/l0021_hold_plot.py`
+  (reads the two evidence files only).
+- Fetching: `program fetch` of many artifacts in a row lost the first two
+  from tmp/fetch before the copy (A0688, A0689); copy each one right after
+  its fetch.
+
 ## Jobs in flight (Hatteras)
 
 | experiment | jobs | what | started | expected end |
 | --- | --- | --- | --- | --- |
-| E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, main engine (walls) | Nov 30 19:06Z | sbatch limit 5 days (no continuation needed). Settling ~190 s/cycle; Gamma 3.0 ~41 s/cycle. Seed 21 at 3.0 since 05:27Z Dec 1, 150 cycles by 07:10Z, amplitude 1.29-1.36, ends ~Dec 2 16:00Z. Seeds 22, 23 failed the settle rule at 200 cycles (noise-level amplitudes 0.01-0.04), still settling at 07:29Z; each block 2.6 h. Evidence `evidence/E0188-progress-2026-12-01.json` |
-| E0197 | 166968-166985 (see below) | two-start holds: settle at S (1.5 flat / 2.8 pattern), then exactly 3000 cycles at G; periodic branch 525065f, line commit d446c4b, --max-cpu-hours-per-step 1e6 (no cap, D0176) | Dec 1 05:22-05:32Z | ~3 CPU-h each (6300-6450 CPU-s per hold). Ended by 07:29Z: 166975 (A0688), 166977 (A0689), 166979 (A0690), 166981 (A0691), all pattern-start, clean; hold amplitudes at 2.0 drift 0.7 -> 0.35-0.6, at 2.1 stay 0.86 |
+| E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, main engine (walls) | Nov 30 19:06Z | jumped after 200/250/250 settling cycles; ~39 s/cycle at 3.0; at Dec 2 ~04:55Z: 2150/1900/1800 cycles, last-10-block amp 1.39/1.54/1.96. Ends ~14:30Z (21), ~17:00-18:00Z (22, 23) Dec 2. Evidence `evidence/E0188-progress-2026-12-02.json` |
+| E0215 | 167421-167432 | two-start holds at Gamma 1.8, 1.85, seeds 61-63, same protocol as E0197 (commit a258d41, periodic branch 525065f) | Dec 2 05:17-05:26Z | ~3 h each, ~08:30Z |
 
-E0197 job map (G, seed, start): 166968 1.9/51/flat, 166969 1.9/51/pattern,
-166970 1.9/52/flat, 166971 1.9/52/pattern, 166972 1.9/53/flat,
-166973 1.9/53/pattern, 166974 2.0/51/flat, 166975 2.0/51/pattern,
-166976 2.0/52/flat, 166977 2.0/52/pattern, 166978 2.0/53/flat,
-166979 2.0/53/pattern, 166980 2.1/51/flat, 166981 2.1/51/pattern,
-166982 2.1/52/flat, 166983 2.1/52/pattern, 166984 2.1/53/flat,
-166985 2.1/53/pattern. Output `$ROBOROBO_OUT/hold/` (fetched: probably
-`out/hold/hold`). Judge: `tools/l0021_e0197_hold.py OUT flat-2.0-51=DIR@A....
-pattern-2.0-51=DIR@A.... ...` (keys start-gamma-seed). Fetch into tmp/fetch
-then copy to a private `tmp/L0021-*` folder at once (other lines empty
-tmp/fetch).
+E0215 job map (G, seed, start): 167421 1.8/61/flat, 167422 1.8/61/pattern,
+167423 1.8/62/flat, 167424 1.8/62/pattern, 167425 1.8/63/flat,
+167426 1.8/63/pattern, 167427 1.85/61/flat, 167428 1.85/61/pattern,
+167429 1.85/62/flat, 167430 1.85/62/pattern, 167431 1.85/63/flat,
+167432 1.85/63/pattern. Judge with the same two tools, keys like
+flat-1.85-61; write `evidence/E0215-results.json`, `evidence/E0215-modes.json`;
+extend the pinned hold plot to five panels (tool has a fixed Gamma list).
 
 ## Timers
 
-- Dec 1 09:45Z: collect and judge E0197.
-- Dec 1 15:32Z: follow E0188 (have seeds 22, 23 left settling?).
+- Dec 2 ~08:56Z: collect and judge E0215.
+- Dec 2 18:26Z: collect E0188.
 
 ## Checker's Dec 1 review (answered Dec 1 06:27Z in the line state)
 
@@ -132,15 +152,13 @@ tmp/fetch).
 
 ## Next
 
-1. E0197: collect when done (program jobs), judge by the registered rule,
-   write outcome; add the holds to the pinned plot or a second pinned plot
-   (amplitude through the hold, both starts, per Gamma). If "no
-   hysteresis", the onset-loop part of the line has its answer for this
-   engine; the physical claim still needs a second contact method.
-2. E0188: runs to the end within its 5-day limit (no continuation); seed 21
-   finite at 3.0 (confirmed); confirm 22, 23 once they reach 3.0; when done, label last 500 cycles with
-   tools/pattern_shape.py, pictures at 80, 500, 1000, 2000, 3000. If squares:
-   repeat with periodic sides and from a flat state at a different f*.
+1. E0215: judge by the registered rule; if "same" again, the onset loop has
+   no hysteresis anywhere in Moon's band (1.7 is flat in both loops) in this
+   engine. Update the pinned hold plot.
+2. E0188: when all seeds end, label last 500 cycles with
+   tools/pattern_shape.py, pictures at 80, 500, 1000, 2000, 3000. Report the
+   jump cycles (200, 250, 250). If squares: repeat with periodic sides and
+   from a flat state at a different f*.
 3. Before any frictional run on the periodic branch: repeat the checker's
    stall comparison (sequel-data/checker/L0021-2/probe3.py) with >= 10 seeds
    per geometry; find whether stuck pairs meet through a periodic side.
@@ -148,3 +166,4 @@ tmp/fetch).
    contact method (friction stalls without it); belongs with L0022.
 5. A physical claim ("Moon's frictionless hysteresis is not reproduced")
    needs a second contact method or insensitivity shown; not proposed yet.
+6. Take every record's `at` from `date -u` (checker, twice).

@@ -371,6 +371,23 @@ method is stopped. Summary: `sessions/2026-12-01-L0009-2.json`.
   search books 3.3e-15 inside the plate, which the overlap check refuses
   (D0185).
 
+### L0021 (checking Moon et al. 2004): no bistability at Gamma 1.9 to 2.1 in 3000-cycle holds; holds at 1.8 and 1.85 running (ran Dec 2 05:08Z)
+
+Started by the service (14 E0197 jobs ended; timers). Summary:
+`sessions/2026-12-02-L0021.json`.
+
+- Two-start holds (E0197, all 18 collected): by the registered rule "no
+  hysteresis": at Gamma 1.9, 2.0 and 2.1 the flat and the patterned start
+  end in the same state in all nine pairs. End state set by Gamma alone:
+  9-wave pattern at 1.9 (amplitude 0.61), 8-wave at 2.1 (0.86); at 2.0 the
+  two patterns compete and the amplitude swings 0.33 to 0.77 for the whole
+  hold. 45.4 CPU-hours. Plot `lines/L0021/pinned/two-start-holds.svg`.
+- This engine's onset (between 1.8 and 1.9) was not covered: the same holds
+  at 1.8 and 1.85 with fresh seeds are running (E0215, 12 jobs, D0196).
+- Squares jump test (E0188): all three seeds at Gamma 3.0 with finite
+  patterns (jumped after 200, 250, 250 settling cycles); end about 14:30Z
+  and 17:00 to 18:00Z Dec 2.
+
 ### L0021 (checking Moon et al. 2004): squares jump test reached Gamma 3.0 in one seed; four holds done (ran Dec 1 07:29Z)
 
 Started by the service (timer to follow E0188; four E0197 jobs ended).
@@ -2892,6 +2909,9 @@ These are findings, not edits; the referee is his.
   states into the event engine on `method/roll`, then run the three 2D
   test layers locally with a CPU cap (Asked 2 to 4). No Hatteras runs
   until Chris has seen the small cases.
+- **Moon check (L0021, Dec 2 05:08Z run):** judge the holds at Gamma 1.8
+  and 1.85 (E0215, timer about 08:56Z Dec 2); collect the squares jump test
+  (E0188, timer 18:26Z Dec 2), label its last 500 cycles and draw pictures.
 - **Moon check (L0021, Dec 1 05:16Z run):** collect the two-start holds
   (E0197, wake timer 09:45Z) and judge them; continue the jump test (E0188)
   from its checkpoints at the 2-day limit (timer 07:09Z).
