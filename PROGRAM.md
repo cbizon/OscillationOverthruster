@@ -298,6 +298,33 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### For all lines: the two states at Gamma 3.5, f\* 0.3, depth 10 are renamed (Dec 2, Chris's instruction to L0024)
+
+- The **Calm state** (T0066) is now the **Wave-4 state**, and the **Usual
+  state** (T0091) is now the **Wave-3 state**. The old names stay as aliases
+  in `ledger/terms.jsonl`, so old records still link, but every line using
+  them (L0019, L0020 and any other) uses the new names from now on.
+- Why: the two states are the same standing wave of heaps (swapping places
+  every drive cycle) with 4 or 3 half-wavelengths across the 100-diameter
+  walled box. Chris's explanation: the layer's natural heap wavelength does
+  not fit the box, so it settles into one of the two nearest box-fitting
+  waves, and the start decides which. Every settled run of the two-state
+  study fits at cycle 120: 8 of 8 former Calm runs have 4 half-wavelengths,
+  6 of 6 former Usual runs have 3, in both codes and on two surface measures
+  (E0224). The sideways kinetic energy (about 1.27 against 1.71) is a
+  consequence, not the definition.
+
+### L0024 (the calm state at depth 10): every settled run fits 4 or 3 half-wavelengths; states renamed; line closed (ran Dec 2 23:10Z, started by Chris)
+
+- Measured the wave number in the cycle after cycle 120 of all 14 settled
+  runs of the two-state study (E0175; grapenuts 6 Wave-4 and 4 Wave-3, engine
+  2 and 2), continuing each two cycles with positions recorded (E0224). All
+  fit, on the mean-column surface and on a top-of-layer surface; weakest
+  case grapenuts seed 8 on the top surface (4 half-wavelengths lead with 29
+  percent of the surface power).
+- Renamed the states as Chris asked (entry above); pinned frames redrawn with
+  the new names. Line closed at Chris's instruction.
+
 ### L0019 (ride method), Gamma 5 freezes: bouncing slow touches off riding groups completes 9 of 12 grid conditions on Hatteras so far; bulk check passes at one seed of three (ran Dec 2 21:02Z)
 
 Session summary: `sessions/2026-12-02-L0019-2.json`. No new instruction
@@ -3134,7 +3161,7 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
-- L0024 (calm state): first stage done; waits for Chris to look at the movie. If it goes on, ask what picks 4 or 3 half-wavelengths (box width, fresh starts recorded from cycle 0).
+- L0024 (calm state): closed Dec 2 at Chris's instruction. The states are now the Wave-4 state and the Wave-3 state (see Current state).
 
 - **Grapenuts (L0020), from the Dec 2 06:30Z run:** when two more engine
   seeds at 60,000 spheres end (E0216), recompute the engine's spread from
