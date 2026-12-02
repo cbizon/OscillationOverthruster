@@ -222,6 +222,11 @@ Each with the choice made in the engine; told to Chris on 2026-12-02 and not yet
 18. **A rolling ball slowly touches a second ball in a lasting state that does not prop
     it, while its push on its present support is still positive** (case 2 cannot choose).
     An ordinary collision by the engine's law, and its supports are resolved as in rule 2.
+19. **Energy at a slow touch on a lower ball that spins.** The slip is removed against
+    the lower ball's surface, which moves along the arc at the lower ball's radius times
+    its spin. The impulse times that surface velocity is work done by the lower ball's
+    given spin and is booked under work by a given lower-ball path (case 9); the loss
+    booked for the touch is the rest, which is never a gain.
 
 ## Where the rules, as they stand, do not get through
 
