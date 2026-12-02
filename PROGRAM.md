@@ -298,6 +298,26 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### Dec 2 findings (L0020, grapenuts at 60,000 spheres; started by the service, Dec 2 06:30Z)
+
+- Over the same cycles as three fresh starts of sequel's engine (seeds 1, 2,
+  4) at 60,000 spheres, Gamma 6, f* 0.84, grapenuts at stiffness 1e8 with 20
+  kicks has a plate-contact excess of +0.28 percent (cycles 20 to 120) and
+  +0.30 percent (60 to 120), 2.1 and 2.8 engine seed-to-seed standard
+  deviations: inside the engine's spread (E0212). The 0.57 percent quoted
+  before compared different stretches of the runs. Its vertical kinetic
+  energy over cycles 60 to 120 is 0.11 percent low, 8.1 engine seed
+  deviations, on a spread from three seeds only.
+- Stiffness 1e10 with 20 kicks (three seeds) is within 1.1 engine seed
+  deviations in every quantity over cycles 20 to 120 and within 3.6 over 60
+  to 120, and costs 43 to 45 CPU seconds per cycle there against 139 to 150
+  at 1e8 with 20 kicks (E0213).
+- The engine's own fresh seed 4 fails the referee's block rule (plate contact
+  +3.98), and its seed 3 stopped in cycle 69 with overlapping spheres.
+- Running: two more engine seeds (E0216) and stiffness 1e8 with 10 kicks at
+  the three 60,000-sphere conditions (E0217), to name the cheapest passing
+  setting.
+
 ### Dec 2 findings (L0020, grapenuts tuning; started by the service, Dec 2 01:21Z)
 
 - Opened the calm-state line Chris asked for (The calm state at depth 10,
@@ -2882,6 +2902,13 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Grapenuts (L0020), from the Dec 2 06:30Z run:** when two more engine
+  seeds at 60,000 spheres end (E0216), recompute the engine's spread from
+  five seeds and judge both grapenuts settings again; when stiffness 1e8 with
+  10 kicks ends at 60,000 spheres (E0217), name the cheapest passing setting;
+  collect Gamma 5 at 1e10 with 20 kicks (E0213) and the deep 320-kick runs
+  (E0201); then the final tables and cost statement
+  (`lines/L0020/progress.md`).
 - **Grapenuts (L0020), from the Dec 2 01:21Z run:** when the engine seeds at
   60,000 spheres end (E0212), measure the engine's seed-to-seed spread and
   place grapenuts' plate-contact excess against it (Asked 2 of Dec 1); judge
