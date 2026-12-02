@@ -120,25 +120,58 @@ Nov 30 17:42Z. No line instruction file yet.
   from tmp/fetch before the copy (A0688, A0689); copy each one right after
   its fetch.
 
+## E0215 result (collected Dec 2 19:20Z)
+
+- "no hysteresis": all six pairs same. `evidence/E0215-results.json`,
+  `evidence/E0215-modes.json` by the two E0197 tools, keys/artifacts:
+  flat-1.8-61 A0829, pattern-1.8-61 A0822, flat-1.8-62 A0827,
+  pattern-1.8-62 A0823, flat-1.8-63 A0830, pattern-1.8-63 A0824,
+  flat-1.85-61 A0833, pattern-1.85-61 A0817, flat-1.85-62 A0821,
+  pattern-1.85-62 A0818, flat-1.85-63 A0820, pattern-1.85-63 A0819.
+- Last-500 amplitude 0.071-0.075 at 1.8 (5 waves, 73-76%), 0.111-0.114 at
+  1.85 (6 waves, 81-87%), from either start, reached in the first 1-2
+  blocks. Five-times floor: 1.8 below in all; 1.85 seed 62 above (quiet
+  flat start 0.016). 33.5 CPU-h. Audits clean.
+- Pinned hold plot: five panels; `tools/l0021_hold_plot.py` reads E0215 and
+  E0197 evidence; seeds drawn by order (first/second/third).
+
+## E0188 result (collected Dec 2 19:25Z)
+
+- `evidence/E0188-results.json` by `tools/l0021_e0188_shapes.py OUT PNGDIR
+  21=DIR@A0839 22=DIR@A0842 23=DIR@A0844` (DIR = fetched `out/jump/jump`;
+  windows built in memory). Pictures `evidence/E0188-pictures/s<seed>-c<C>.png`.
+- Verdict: "stripes or disordered moving (Moon supported)": registered
+  doubt prediction falsified. 21, 22 mixed, k 2 (50 D), corr_2 0.68,
+  corr_100 0.05/0.06; 23 squares k 3 (diagonal (2,2) lattice ~35 D),
+  psi4 0.77, corr_100 0.81, squares from cycle 500. At 80 all mixed.
+  Moving rule (mixed and corr_100 < 0.5) is D0202, fixed after first
+  values; any threshold 0.06-0.81 gives the same count.
+- Seed 21 unsettled at end (1.27 -> 1.40 last 200 cycles). Jump after 200,
+  250, 250 cycles. 136.0 CPU-h. Audits clean.
+
 ## Jobs in flight (Hatteras)
 
 | experiment | jobs | what | started | expected end |
 | --- | --- | --- | --- | --- |
-| E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, main engine (walls) | Nov 30 19:06Z | jumped after 200/250/250 settling cycles; ~39 s/cycle at 3.0; at Dec 2 ~04:55Z: 2150/1900/1800 cycles, last-10-block amp 1.39/1.54/1.96. Ends ~14:30Z (21), ~17:00-18:00Z (22, 23) Dec 2. Evidence `evidence/E0188-progress-2026-12-02.json` |
-| E0215 | 167421-167432 | two-start holds at Gamma 1.8, 1.85, seeds 61-63, same protocol as E0197 (commit a258d41, periodic branch 525065f) | Dec 2 05:17-05:26Z | ~3 h each, ~08:30Z |
+| E0219 | 167643 (seed 24), 167645 (25), 167649 (26) | squares jump test with periodic sides: periodic branch 525065f, SEQUEL_PERIODIC=1, square box, otherwise as E0188 (N 65500, L 100, depth 5.92, f* 0.27, 1.5 -> 3.0, 3000 cycles, SEQUEL_MU=0); line commit 41823ce | Dec 2 19:28Z | settle ~11-13 h at ~190 s/cycle, then ~36 h: ~Dec 4 20:00Z |
 
-E0215 job map (G, seed, start): 167421 1.8/61/flat, 167422 1.8/61/pattern,
-167423 1.8/62/flat, 167424 1.8/62/pattern, 167425 1.8/63/flat,
-167426 1.8/63/pattern, 167427 1.85/61/flat, 167428 1.85/61/pattern,
-167429 1.85/62/flat, 167430 1.85/62/pattern, 167431 1.85/63/flat,
-167432 1.85/63/pattern. Judge with the same two tools, keys like
-flat-1.85-61; write `evidence/E0215-results.json`, `evidence/E0215-modes.json`;
-extend the pinned hold plot to five panels (tool has a fixed Gamma list).
+Judge with `tools/l0021_e0188_shapes.py` (step folder names are the same:
+step-001-g3.0), compare with E0188 side by side; output
+`evidence/E0219-results.json`, pictures `evidence/E0219-pictures/`.
 
 ## Timers
 
-- Dec 2 ~08:56Z: collect and judge E0215.
-- Dec 2 18:26Z: collect E0188.
+- Dec 3 12:00Z: check E0219 seeds jumped to 3.0 (mirror blocks.json of
+  step-001). If a seed still settles at 1.5, force the jump from its last
+  1.5 checkpoint (decision record), since the job must have ~38 h left for
+  3000 cycles (5-day limit, ends Dec 7 19:28Z).
+
+## Disk
+
+- `~/Projects` is a 10 GB network volume (`df -h ~/Projects`), separate
+  from `~` (196 GB). Only 0.7-2 GB free on Dec 2 19:30Z. Fetch one artifact
+  at a time, copy what is needed, delete `tmp/fetch/<A>` and copies
+  promptly. E0219 fetch: ~108 MB per seed.
 
 ## Checker's Dec 1 review (answered Dec 1 06:27Z in the line state)
 
@@ -152,18 +185,16 @@ extend the pinned hold plot to five panels (tool has a fixed Gamma list).
 
 ## Next
 
-1. E0215: judge by the registered rule; if "same" again, the onset loop has
-   no hysteresis anywhere in Moon's band (1.7 is flat in both loops) in this
-   engine. Update the pinned hold plot.
-2. E0188: when all seeds end, label last 500 cycles with
-   tools/pattern_shape.py, pictures at 80, 500, 1000, 2000, 3000. Report the
-   jump cycles (200, 250, 250). If squares: repeat with periodic sides and
-   from a flat state at a different f*.
+1. E0219: check jump at Dec 3 12:00Z; collect ~Dec 4; judge; if periodic
+   sides give squares in 2 of 3, walls decided E0188's outcome; otherwise
+   this engine agrees with Moon's Fig. 4a after long runs.
+2. The onset part is answered for this engine (no hysteresis 1.8-2.1). A
+   physical claim ("Moon's frictionless hysteresis is not reproduced")
+   needs a second contact method or insensitivity; not proposed yet; waits
+   on L0022's nudge method.
 3. Before any frictional run on the periodic branch: repeat the checker's
    stall comparison (sequel-data/checker/L0021-2/probe3.py) with >= 10 seeds
-   per geometry; find whether stuck pairs meet through a periodic side.
-4. Later: the frictional onset loop (3.5 -> 2.1 -> 3.5) needs the nudge
-   contact method (friction stalls without it); belongs with L0022.
-5. A physical claim ("Moon's frictionless hysteresis is not reproduced")
-   needs a second contact method or insensitivity shown; not proposed yet.
-6. Take every record's `at` from `date -u` (checker, twice).
+   per geometry.
+4. Later: frictional onset loop (3.5 -> 2.1 -> 3.5) needs the nudge
+   contact method; belongs with L0022.
+5. Take every record's `at` from `date -u`.

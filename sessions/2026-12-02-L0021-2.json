@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0021",
+ "instruction": "none: started by the service for job, timer",
+ "answers": [],
+ "headline": "This run collected the last two-start holds at Moon's frictionless onset and the squares jump test. Held 3000 cycles at Gamma 1.8 and 1.85, a layer started flat and one started fully patterned end alike in all six pairs, so this engine shows no bistability anywhere from Gamma 1.8 to 2.1, which covers its onset. Moon's squares jump test run for 3000 cycles instead of their 80 agrees with Moon in two of three seeds (a rearranging pattern, not squares); the third formed standing squares, so the same test with periodic sides, as Moon had, was started.",
+ "experiments": [
+  {
+   "experiment_id": "E0215",
+   "question": "Just below the pattern in this engine (Gamma 1.8 and 1.85, Moon's box, no friction), does a layer started flat end differently from one started fully patterned after 3000 cycles?",
+   "what_was_done": "Fetched the twelve finished holds (two Gamma, three new seeds, flat and patterned starts) and judged them with the rule and tools registered before the runs, unchanged from the holds at Gamma 1.9 to 2.1; also read off the wave pattern each ends in.",
+   "result": "All six pairs are 'same', none 'bistable': registered verdict 'no hysteresis'. The patterned start loses its pattern within the first fifty or hundred cycles; both starts then hold a weak long-wave state, five waves across the box at Gamma 1.8 (amplitude about 0.07) and six at 1.85 (about 0.11), against about 0.03 for a flat layer and 0.61 for the full nine-wave pattern at 1.9. Energy audits clean, no slow episodes. Cost 33.5 CPU-hours.",
+   "takeaway": "Together with the earlier holds, a flat and a patterned start end alike at every Gamma from 1.8 to 2.1, which includes this engine's onset (between 1.85 and 1.9). In this engine Moon's frictionless onset is not hysteretic; whether that is physics or this collision handling needs a second contact method."
+  },
+  {
+   "experiment_id": "E0188",
+   "question": "Does Moon's frictionless squares jump test (Gamma 3.0, f* 0.27, 65500 spheres, 100 D box), run 3000 cycles instead of the 80 they show, end in squares, as Chris suspected, or in stripes or a disordered moving pattern, as Moon reported?",
+   "what_was_done": "Fetched the three finished runs (side walls, flat layer at Gamma 1.5 then a jump to 3.0), labelled the pattern shape over the last 500 cycles and at cycles 80, 500, 1000, 2000 and 3000 with the program's pattern-shape tool, measured whether the height map stays put over 100 cycles, and saved pictures.",
+   "result": "Two seeds end in a rearranging pattern: heaps about half the box apart whose arrangement keeps changing (the height map correlates 0.05 and 0.06 with itself a hundred cycles later). The third forms standing squares from cycle 500 on, a diagonal lattice about 35 diameters apart that holds still (correlation 0.81). At cycle 80 all three look like the rearranging pattern, as in Moon's frame. One of the two rearranging seeds was still growing in amplitude at the end. The rule for calling a pattern 'moving' was fixed after the first values were seen, but any threshold between the observed values gives the same count. Audits clean. Cost 136 CPU-hours.",
+   "takeaway": "The registered prediction from Chris's doubt (squares in at least two of three seeds) is falsified: with side walls, a long run mostly agrees with Moon's figure. But the outcome depends on the seed, so Moon's single run could not settle it either, and the walls (Moon had periodic sides) may decide between the two states."
+  },
+  {
+   "experiment_id": "E0219",
+   "question": "Do periodic sides, as Moon had, change the outcome of the squares jump test?",
+   "what_was_done": "Registered and submitted the same jump test with periodic sides on the periodic-box engine, three fresh seeds, on Hatteras.",
+   "result": "Running; about two days.",
+   "takeaway": "If two of three seeds form squares, the walls decided the earlier outcome; otherwise this engine agrees with Moon's jump test after long runs."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When the periodic jump test ends, test the onset with a second contact method (L0022's nudge method, once it handles frictionless layers) before proposing the physical claim that Moon's frictionless hysteresis is not reproduced.",
+   "rationale": "Every onset result so far, now covering Gamma 1.8 to 2.1, is a statement about this engine's collision handling; the claim class needs a second method or shown insensitivity."
+  },
+  {
+   "direction": "Run Moon's other two frictionless jump tests (stripes at Gamma 3.0, f* 0.44; moving peaks at Gamma 4.0, f* 0.40) for 3000 cycles in the periodic box.",
+   "rationale": "The squares case came out seed-dependent; the other two cases would show whether long runs ever change Moon's frictionless picture, at about 150 CPU-hours each."
+  },
+  {
+   "direction": "Map how long the rearranging state lasts in a larger periodic box (Moon's Fig. 3, 200 D).",
+   "rationale": "Moon say the stripe-like structure becomes disordered in larger containers; the 100 D box holds only two or three wavelengths, which may be what lets one seed lock into squares."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1047,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T19:19:00Z",
+  "actual_start": "2026-12-02T19:19:37Z",
+  "ended": "2026-12-02T19:34:17Z",
+  "interruptions": [],
+  "cpu_hours": 0.02,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0219",
+    "reason": "Three Hatteras jobs submitted this run (periodic-sides jump test), about two days; wake timer Dec 3 12:00 UTC to check that all have jumped to Gamma 3.0."
+   }
+  ],
+  "limits_hit": "One analysis step failed with 'no space left on device': the ~/Projects volume holding sequel-data is a separate 10 GB network volume, with about 0.7 GB free at the time (the 56 GB figure is the home disk). Deleting this line's scratch copies freed space and the step was redone with in-memory windows; nothing in the science was reduced. sequel-data 2.8 GB (limit 15), but that limit cannot be reached on a 10 GB volume. Local CPU was analysis only (frozen tests 38 s plus judging), estimated from wall time since no job ran. pmset does not exist on this Linux machine, so sleep and wake could not be checked; no stalls seen. Weekly cluster CPU 1047 of 10000 hours (10%). program check failed at the start on another line's unrecorded folder created a minute earlier (runs/E0206, L0016); it passed later."
+ }
+}

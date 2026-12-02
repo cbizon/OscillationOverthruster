@@ -418,6 +418,30 @@ method is stopped. Summary: `sessions/2026-12-01-L0009-2.json`.
   search books 3.3e-15 inside the plate, which the overlap check refuses
   (D0185).
 
+### L0021 (checking Moon et al. 2004): no bistability anywhere from Gamma 1.8 to 2.1; squares jump test agrees with Moon in two of three seeds (ran Dec 2 19:19Z)
+
+Started by the service (12 E0215 and 3 E0188 jobs ended; timers). Summary:
+`sessions/2026-12-02-L0021-2.json`.
+
+- Two-start holds at Gamma 1.8 and 1.85 (E0215, seeds 61 to 63): "no
+  hysteresis" by the registered rule, all six pairs "same". Both starts
+  reach within 50 to 100 cycles a weak long-wave state: 5 waves at 1.8
+  (amplitude 0.07), 6 at 1.85 (0.11); flat layer about 0.03. With E0197:
+  no bistability from 1.8 to 2.1. 33.5 CPU-hours. Pinned hold plot now has
+  five panels.
+- Squares jump test, 3000 cycles, side walls (E0188): registered
+  prediction (squares in two of three seeds) falsified. Seeds 21, 22: a
+  rearranging pattern (label mixed, wavelength 50 D, height maps
+  correlate 0.05 to 0.06 a hundred cycles apart); seed 23: standing
+  squares from cycle 500 (psi4 0.77). All three rearranging at cycle 80.
+  Counting rule for "moving" fixed after the first values (D0202).
+  Pictures `evidence/E0188-pictures/`. 136 CPU-hours.
+- Started the same jump test with periodic sides (E0219, jobs 167643,
+  167645, 167649, about 150 CPU-hours, about two days; D0203).
+- The `~/Projects` volume is 10 GB (about 0.7 to 2 GB free during the
+  run), tighter than the 15 GB budget; a fetch-heavy step ran out of space
+  once.
+
 ### L0021 (checking Moon et al. 2004): no bistability at Gamma 1.9 to 2.1 in 3000-cycle holds; holds at 1.8 and 1.85 running (ran Dec 2 05:08Z)
 
 Started by the service (14 E0197 jobs ended; timers). Summary:
@@ -2974,6 +2998,9 @@ These are findings, not edits; the referee is his.
   states into the event engine on `method/roll`, then run the three 2D
   test layers locally with a CPU cap (Asked 2 to 4). No Hatteras runs
   until Chris has seen the small cases.
+- **Moon check (L0021, Dec 2 19:19Z run):** check Dec 3 12:00Z that the
+  periodic jump-test seeds (E0219) have reached Gamma 3.0; collect and
+  judge them with `tools/l0021_e0188_shapes.py` when they end (about Dec 4).
 - **Moon check (L0021, Dec 2 05:08Z run):** judge the holds at Gamma 1.8
   and 1.85 (E0215, timer about 08:56Z Dec 2); collect the squares jump test
   (E0188, timer 18:26Z Dec 2), label its last 500 cycles and draw pictures.
