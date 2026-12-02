@@ -2,18 +2,21 @@
 
 ## Status
 
-Dec 2 service run (02:28Z, summary `sessions/2026-12-01-L0016-4.json`):
-E0206 f* 0.74 down (hatteras-167262, A0797) completed Gamma 6.0 (100
-cycles), 5.9, 5.8, 5.7, 5.6, then failed "sphere pair overlaps" in cycle 1
-of Gamma 5.5 after 3.18 CPU-hours in that unfinished cycle (5.9e9 events,
-4.0e9 tiny plate collisions). Stall table for every running E0206 job in
-`evidence/E0206-interim-2.json` (answers the checker's Dec 1 review).
-Restart of f* 0.30/0.33/0.38 submitted as E0214 (D0195, supersedes D0192):
-each from its OWN baseline layer near Gamma 4 jumped to 6.0. Wake timer set
-for 08:39Z (360 min).
+Dec 2 service run (19:17Z, summary `sessions/2026-12-02-L0016.json`), started
+by 13 failed jobs. Step table of all E0206/E0214 jobs:
+`evidence/E0206-interim-3.json`. Starts completed: E0206 0.65, 0.74, 0.84;
+failed 0.27 (frozen c31), 0.30, 0.33, 0.38, 0.50 (overlap c24), 0.57 (frozen
+c34); 0.44 stalled since Dec 1 21:21Z. E0214 0.30 (frozen c59) and 0.38
+(frozen c23) failed; 0.33 at c40. Expectation (i) falsified for both.
 
-Earlier: Dec 1 runs drew the pictures (E0207) and submitted E0206 (twenty
-loops from the engine's default start at Gamma 6.0).
+DEFECT FOUND: no E0206/E0214 job kept height fields. tools/field_recorder.py
+keeps fields only if SEQUEL_FIELD_FRAMES is set (default "none", although its
+docstring says 0,8,16,24). Loop scripts now export it (commit 1042403). The
+period tool fails on these fields.npz (empty field array).
+Fix for labels: E0218 (D0200), 15 Hatteras jobs continuing each kept
+end-of-step checkpoint 25 cycles at its own Gamma with fields kept
+(`tools/l0016_relabel_run.sh FSTAR GAMMA $ROBOROBO_IN/checkpoint.npz`).
+Wake timer set for ~01:33Z Dec 3.
 
 ## What is done
 
@@ -39,53 +42,53 @@ loops from the engine's default start at Gamma 6.0).
 ## Jobs in flight
 
 All on Hatteras, 1 CPU, 4G, 2-day limit. Mirrors in
-`sequel-data/mirror/<E>/hatteras-<job>/out/loop/step-*/summary.json`
-(summary and audit rewritten at each 5-cycle checkpoint; a job stuck in an
-event burst writes nothing for hours).
+`sequel-data/mirror/<E>/hatteras-<job>/out/loop/step-*/summary.json`.
 
-E0206 (commit 5446ec9, `tools/l0016_highg_loop.sh FSTAR GAMMAS`, default
-start at Gamma 6.0 held 100 cycles, then 25-cycle steps of 0.1; DOWN 6.0 ->
-4.0, UP 6.0 -> 7.0 -> 5.0):
+E0218 (commit 1042403, submitted 19:25-19:32Z Dec 2), input = checkpoint of
+the named step of the named artifact; each job writes `out/loop/step-000-gG/`:
 
-| f* | down | up | at 02:16Z Dec 2 |
+| job | f* | Gamma | source |
 | --- | --- | --- | --- |
-| 0.27 | 167246 | 167247 | start, 10 cycles, no checkpoint since 21:25Z |
-| 0.30 | 167248 F | 167249 F | failed in start (A0784/A0785) |
-| 0.33 | 167250 F | 167251 F | failed in start (A0789/A0790) |
-| 0.38 | 167252 F | 167253 F | failed in start (A0786/A0787) |
-| 0.44 | 167254 | 167255 | start, 10 cycles, none since 21:21Z |
-| 0.50 | 167256 | 167257 | start, 10 cycles, none since 21:22Z |
-| 0.57 | 167258 | 167259 | start, 30 cycles, none since 01:11Z |
-| 0.65 | 167260 | 167261 | start, 20 cycles, none since 21:27Z |
-| 0.74 | 167262 F | 167263 | down failed at 5.5 (A0797); up at 6.9 going down |
-| 0.84 | 167264 | 167265 | down at 5.7 (15 cycles); up at 5.5 going down |
+| 167638 | 0.74 | 6.0 | A0840 step-000 (after hold) |
+| 167639 | 0.74 | 6.5 | A0840 step-005 (up) |
+| 167640 | 0.74 | 7.0 | A0840 step-010 (top) |
+| 167641 | 0.74 | 6.5 | A0840 step-015 (down) |
+| 167642 | 0.74 | 6.0 | A0840 step-020 (down) |
+| 167644 | 0.74 | 5.5 | A0840 step-025 (down) |
+| 167646 | 0.84 | 6.0 | A0837 step-000 (after hold) |
+| 167647 | 0.84 | 6.5 | A0837 step-005 (up) |
+| 167648 | 0.84 | 7.0 | A0837 step-010 (top) |
+| 167650 | 0.84 | 6.5 | A0837 step-015 (down) |
+| 167651 | 0.84 | 6.0 | A0837 step-020 (down) |
+| 167652 | 0.84 | 5.6 | A0837 step-024 (down) |
+| 167653 | 0.74 | 5.6 | A0797 step-004 (down loop) |
+| 167654 | 0.65 | 6.0 | A0841 step-000 (after hold) |
+| 167655 | 0.65 | 5.9 | A0841 step-001 (down loop) |
 
-E0214 (commit 34847ee, `tools/l0016_jump_loop.sh FSTAR GAMMAS $ROBOROBO_IN/checkpoint.npz`,
-input A0068:main-3d-f0.XX/step-NNN-gG/checkpoint.npz; same loops as E0206).
-All six logs show the jump from the source Gamma to 6.0.
+Still running from before (no fields kept; D0201 keeps them for where loops
+stop and for kept checkpoints): E0206 167254/167255 (0.44 down/up, stalled in
+start since Dec 1 21:21Z, 2-day limit ends ~Dec 3 21:20Z), 167261 (0.65 up,
+at 6.3), 167264 (0.84 down, at 5.3); E0214 167381/167382 (0.33 down/up, c40).
 
-| f* | source | down | up |
-| --- | --- | --- | --- |
-| 0.30 | step 77, Gamma 4.25 (stripes, 33 D) | 167379 | 167380 |
-| 0.33 | step 79, Gamma 4.35 (mixed, 25 D) | 167381 | 167382 |
-| 0.38 | step 72, Gamma 4.0 (mixed, 25 D) | 167383 | 167384 |
-
-Stalled E0206 jobs are deliberately not cancelled (D0195: budget allows,
-0.84 up got through a stall).
+Ended E0206 artifacts: 0.27 A0825/A0826, 0.30 A0784/A0785, 0.33 A0789/A0790,
+0.38 A0786/A0787, 0.50 A0810/A0811, 0.57 A0805/A0806, 0.65 down A0841, 0.74
+down A0797, 0.74 up A0840, 0.84 up A0837. E0214: 0.30 A0809/A0808, 0.38
+A0803/A0804.
 
 ## What is next
 
-1. `program jobs`; update the stall table (time since last checkpoint for
-   each running job). E0206 expectation (i) (7 of 10 starts complete) is
-   falsified once one more start fails or the 2-day limit ends a stalled one.
-2. For each finished loop (E0206 and E0214), label every step with
-   `tools/l0014_period.py` (period f/f/2/f/4) and the shape tool, as E0187
-   did (`tools/l0014_period_all.sh OUTDIR ARTIFACT PREFIX` may need a
-   variant); run it as a Hatteras job next to the data. For E0214 compare
-   the wavelength at the end of the 100-cycle hold with the source's (33 D
-   / 25 D / 25 D; expectation iii). Judge both experiments' expectations.
-3. Pictures of the high-Gamma steps next to the paper's points (e) to (h)
-   (5.0/0.44 flat, 5.79/0.47 squares f/4, 6.0/0.84 stripes f/4, 7.0/0.75
-   hexagons f/4); add rows above Gamma 4.4 to the grid and phase diagram.
+1. `program jobs`; for each ended E0218 job `program fetch A....:out/loop`,
+   move out of tmp/fetch at once, then
+   `uv run python tools/l0014_period.py OUT.json OUT.npz ledger/manifests/<A>-1.tsv out/loop step-000-gG=<dir>/step-000-gG`
+   (prefix `out/loop`, label = step dir name). Output to
+   `sequel-data/runs/E0218/period/`, `program record` it. Act check: fields
+   array non-empty (~100 fields). Judge E0218 expectations (i)-(v) in
+   `evidence/E0218-results.json`.
+2. Pictures of the labelled states next to the paper's points (g) 6.0/0.84
+   stripes f/4 and (h) 7.0/0.75 hexagons f/4; rows above Gamma 4.4 in the
+   pinned grid and phase diagram.
+3. Outcomes for E0206 and E0214 when their last jobs end: (i) falsified,
+   (ii)/(iii) not judgeable from their data (E0218 instead), (iv)/(v) from
+   the step table.
 4. Propose: relabel with a strength threshold relative to each frequency
    (the 0.5 D^2 threshold misses patterns at f* >= 0.5).
