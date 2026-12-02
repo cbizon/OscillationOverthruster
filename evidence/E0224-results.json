@@ -1,0 +1,494 @@
+{
+ "experiment": "E0224",
+ "artifact": "A0882",
+ "tools": [
+  "tools/l0024_e0224_run.sh",
+  "tools/l0024_record_positions.py",
+  "tools/l0024_wave_at_120.py"
+ ],
+ "condition": {
+  "dim": 2,
+  "gamma": 3.5,
+  "f_star": 0.3,
+  "N": 1000,
+  "L": 100,
+  "depth": 10
+ },
+ "method": "Wave number of the layer's surface in the first two drive cycles after the\ncycle-120 checkpoint (cycles 120 to 121 and 121 to 122), for each run.\n\nTwo surfaces, both over 50 columns 2 D wide across the walled box:\n  mean-column  the mean height above the plate of the spheres in each column\n               (the surface of tools/l0024_wavelength.py, E0220)\n  top          the height above the plate below which 90 percent of each\n               column's spheres sit (the top-of-layer surface the checker\n               used in its review of E0220)\nEmpty columns take the mean of the others (as in E0220). Each surface, minus\nits mean, is projected onto the wall-fitting cosines cos(n pi x / L),\nn = 1..12 (n = number of half-wavelengths across the box).\n\nPer run, cycle and surface: the dominant n at the frame of the cycle where that\nsurface is roughest (E0220's per-cycle rule), the power share of each n summed\nover the cycle's 32 frames, and the dominant n at the first frame (1/32 cycle\nafter the checkpoint, the frame nearest cycle 120).",
+ "reading_of_cycle_120": "the drive cycle from the cycle-120 checkpoint to cycle 121, at the moment the surface is roughest (D0216); top-of-layer surface per D0215",
+ "wave_at_120": {
+  "path": "runs/E0224/wave_at_120.json",
+  "bytes": 31140,
+  "sha256": "55baf7acb820b87a7919503e0d88e5757c7fb2810ce8efe9313df96d4c64c9db"
+ },
+ "tally_cycle_120_121_roughest_frame": {
+  "mean-column": {
+   "calm_n4": 8,
+   "calm_total": 8,
+   "usual_n3": 6,
+   "usual_total": 6,
+   "neither": []
+  },
+  "top": {
+   "calm_n4": 8,
+   "calm_total": 8,
+   "usual_n3": 6,
+   "usual_total": 6,
+   "neither": []
+  }
+ },
+ "other_readings": "Dominant n of power summed over cycle 120 to 121 and at the roughest frame of cycle 121 to 122 agree with the main reading for all 14 runs on both surfaces. At the first recorded frame (1/32 cycle after cycle 120) all agree except grapenuts seed 7 (Calm) on the top surface, where n = 2 leads.",
+ "weakest_case": "grapenuts seed 8 (Calm), top surface: n = 4 dominates the roughest frame of cycle 120 to 121 with only 29 percent of the surface power (55 percent summed over the cycle); every other run and surface has 56 percent or more at its roughest frame.",
+ "reproduction_check": "The four runs already continued in E0220 (engine seeds 7 and 5, grapenuts seeds 4 and 5) were redone; their 64 recorded frames are bit-identical to E0220's first 64 frames (largest position difference 0.0, same frame times).",
+ "cpu_seconds_total": "106 user + 6 system CPU seconds for all 14 continuations (two cycles each), measured with time; the runs' own summaries count the first 120 cycles too, so their totals are not this run's cost.",
+ "runs": [
+  {
+   "run": "engine-s5-usual",
+   "code": "engine",
+   "seed": 5,
+   "state_in_E0175": "usual",
+   "continued_from": "A0466",
+   "frames": 64,
+   "log": "completed 122 cycles; 0 slow episodes; energy audit clean (worst residual 7.2e-14); 82 s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/engine-s5-usual/run",
+   "positions": {
+    "path": "runs/E0224/engine-s5-usual/run/positions.npz",
+    "bytes": 974964,
+    "sha256": "4e167cb74977132c32a5a43e2f7653d1faf934dbbef2def6f121413a1d865513"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.722,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.742,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   }
+  },
+  {
+   "run": "engine-s6-usual",
+   "code": "engine",
+   "seed": 6,
+   "state_in_E0175": "usual",
+   "continued_from": "A0467",
+   "frames": 64,
+   "log": "completed 122 cycles; 0 slow episodes; energy audit clean (worst residual 2.8e-14); 81 s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/engine-s6-usual/run",
+   "positions": {
+    "path": "runs/E0224/engine-s6-usual/run/positions.npz",
+    "bytes": 973309,
+    "sha256": "29ab28fa1ec1da42443f6ac9a324da9fc0a0d8f8b2beebc1aef50e5dca0ba699"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.77,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.632,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   }
+  },
+  {
+   "run": "engine-s7-calm",
+   "code": "engine",
+   "seed": 7,
+   "state_in_E0175": "calm",
+   "continued_from": "A0472",
+   "frames": 64,
+   "log": "completed 122 cycles; 0 slow episodes; energy audit clean (worst residual 3.7e-14); 77 s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/engine-s7-calm/run",
+   "positions": {
+    "path": "runs/E0224/engine-s7-calm/run/positions.npz",
+    "bytes": 967400,
+    "sha256": "35b04d7870cca810892793d3c972c71e647c77d1428c15009a0e324c7b98a290"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.617,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.606,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   }
+  },
+  {
+   "run": "engine-s8-calm",
+   "code": "engine",
+   "seed": 8,
+   "state_in_E0175": "calm",
+   "continued_from": "A0474",
+   "frames": 64,
+   "log": "completed 122 cycles; 0 slow episodes; energy audit clean (worst residual 3.7e-14); 77 s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/engine-s8-calm/run",
+   "positions": {
+    "path": "runs/E0224/engine-s8-calm/run/positions.npz",
+    "bytes": 971831,
+    "sha256": "d83a8c0ae09a64045e7ebb1707b70d796233e8cbfbf3ff529a693f533862250e"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.626,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.557,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   }
+  },
+  {
+   "run": "grapenuts-s10-calm",
+   "code": "grapenuts",
+   "seed": 10,
+   "state_in_E0175": "calm",
+   "continued_from": "A0479",
+   "frames": 64,
+   "log": "completed: 122 cycles; 0 slow episodes; worst residual with springs 8.4e-04, referee's 2.3e-01; 459 CPU s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/grapenuts-s10-calm/run",
+   "positions": {
+    "path": "runs/E0224/grapenuts-s10-calm/run/positions.npz",
+    "bytes": 969923,
+    "sha256": "cd2945b325181b1bf0080b1999d7521df135cfdd7f8fbbf18d2dc328967419d2"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.858,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.753,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   }
+  },
+  {
+   "run": "grapenuts-s11-calm",
+   "code": "grapenuts",
+   "seed": 11,
+   "state_in_E0175": "calm",
+   "continued_from": "A0480",
+   "frames": 64,
+   "log": "completed: 122 cycles; 0 slow episodes; worst residual with springs 1.0e-03, referee's 2.5e-01; 427 CPU s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/grapenuts-s11-calm/run",
+   "positions": {
+    "path": "runs/E0224/grapenuts-s11-calm/run/positions.npz",
+    "bytes": 971078,
+    "sha256": "488ffb40f9de5ae375cac0f681440db7c15b18f152dc3102840c20b9aec36135"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.833,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.787,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   }
+  },
+  {
+   "run": "grapenuts-s12-usual",
+   "code": "grapenuts",
+   "seed": 12,
+   "state_in_E0175": "usual",
+   "continued_from": "A0481",
+   "frames": 64,
+   "log": "completed: 122 cycles; 0 slow episodes; worst residual with springs 7.3e-04, referee's 2.0e-01; 402 CPU s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/grapenuts-s12-usual/run",
+   "positions": {
+    "path": "runs/E0224/grapenuts-s12-usual/run/positions.npz",
+    "bytes": 973709,
+    "sha256": "21ddb7cd1a8282baa9966b1d21dfce72a79f97c508a7d425f9b17aabb8398d74"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.643,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.611,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   }
+  },
+  {
+   "run": "grapenuts-s13-usual",
+   "code": "grapenuts",
+   "seed": 13,
+   "state_in_E0175": "usual",
+   "continued_from": "A0482",
+   "frames": 64,
+   "log": "completed: 122 cycles; 0 slow episodes; worst residual with springs 8.2e-04, referee's 2.2e-01; 408 CPU s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/grapenuts-s13-usual/run",
+   "positions": {
+    "path": "runs/E0224/grapenuts-s13-usual/run/positions.npz",
+    "bytes": 972488,
+    "sha256": "3c89d6f9e6ecd7a3820f41ed42f62aa11843c071ca0eab29af95dc7bcec291f6"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.711,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.661,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   }
+  },
+  {
+   "run": "grapenuts-s4-calm",
+   "code": "grapenuts",
+   "seed": 4,
+   "state_in_E0175": "calm",
+   "continued_from": "A0468",
+   "frames": 64,
+   "log": "completed: 122 cycles; 0 slow episodes; worst residual with springs 8.7e-04, referee's 2.3e-01; 379 CPU s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/grapenuts-s4-calm/run",
+   "positions": {
+    "path": "runs/E0224/grapenuts-s4-calm/run/positions.npz",
+    "bytes": 970684,
+    "sha256": "f5db8cbc57c69be4f1bcc71ad4042bcfeed7294f89002a1a3baf1ac2ca4fb8be"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.782,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.793,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   }
+  },
+  {
+   "run": "grapenuts-s5-usual",
+   "code": "grapenuts",
+   "seed": 5,
+   "state_in_E0175": "usual",
+   "continued_from": "A0469",
+   "frames": 64,
+   "log": "completed: 122 cycles; 0 slow episodes; worst residual with springs 8.7e-04, referee's 2.0e-01; 399 CPU s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/grapenuts-s5-usual/run",
+   "positions": {
+    "path": "runs/E0224/grapenuts-s5-usual/run/positions.npz",
+    "bytes": 971832,
+    "sha256": "d64b36e4b0c99ddab0e1965766859bd0c9ace3815caf2fbf7a8ec77b5b42d90a"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.824,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.738,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   }
+  },
+  {
+   "run": "grapenuts-s6-calm",
+   "code": "grapenuts",
+   "seed": 6,
+   "state_in_E0175": "calm",
+   "continued_from": "A0470",
+   "frames": 64,
+   "log": "completed: 122 cycles; 0 slow episodes; worst residual with springs 6.7e-04, referee's 1.9e-01; 364 CPU s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/grapenuts-s6-calm/run",
+   "positions": {
+    "path": "runs/E0224/grapenuts-s6-calm/run/positions.npz",
+    "bytes": 971453,
+    "sha256": "5a297edba59ecf998210ffeddb943c4c0c7ea5a9d6b935db8780255927670713"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.777,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.71,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   }
+  },
+  {
+   "run": "grapenuts-s7-calm",
+   "code": "grapenuts",
+   "seed": 7,
+   "state_in_E0175": "calm",
+   "continued_from": "A0471",
+   "frames": 64,
+   "log": "completed: 122 cycles; 0 slow episodes; worst residual with springs 7.5e-04, referee's 2.1e-01; 367 CPU s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/grapenuts-s7-calm/run",
+   "positions": {
+    "path": "runs/E0224/grapenuts-s7-calm/run/positions.npz",
+    "bytes": 968586,
+    "sha256": "8f26a1bfa4f6bbee4ebcb6f47cbcd30778a6edb374efcc8c59ae22efa4054a87"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.708,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.564,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 2
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   }
+  },
+  {
+   "run": "grapenuts-s8-calm",
+   "code": "grapenuts",
+   "seed": 8,
+   "state_in_E0175": "calm",
+   "continued_from": "A0473",
+   "frames": 64,
+   "log": "completed: 122 cycles; 0 slow episodes; worst residual with springs 9.6e-04, referee's 2.7e-01; 369 CPU s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/grapenuts-s8-calm/run",
+   "positions": {
+    "path": "runs/E0224/grapenuts-s8-calm/run/positions.npz",
+    "bytes": 971028,
+    "sha256": "4c0fc5c168e0e7edc02db51e95903bf2f3766a9438b1bef42a49e402bd15888f"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.616,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 4,
+     "share_of_that_n_at_roughest_frame": 0.29,
+     "dominant_n_cycle_power": 4,
+     "dominant_n_first_frame": 4
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 4
+   }
+  },
+  {
+   "run": "grapenuts-s9-usual",
+   "code": "grapenuts",
+   "seed": 9,
+   "state_in_E0175": "usual",
+   "continued_from": "A0475",
+   "frames": 64,
+   "log": "completed: 122 cycles; 0 slow episodes; worst residual with springs 6.3e-04, referee's 1.9e-01; 397 CPU s -> /Users/bizon/Projects/experiments/sequel-data/runs/E0224/grapenuts-s9-usual/run",
+   "positions": {
+    "path": "runs/E0224/grapenuts-s9-usual/run/positions.npz",
+    "bytes": 974451,
+    "sha256": "3e09ac916f9b3abf341b7417879dfa5f4355dd03e1dc844c803da93232f6750d"
+   },
+   "mean-column": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.786,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   },
+   "top": {
+    "cycle_120_121": {
+     "dominant_n_roughest_frame": 3,
+     "share_of_that_n_at_roughest_frame": 0.788,
+     "dominant_n_cycle_power": 3,
+     "dominant_n_first_frame": 3
+    },
+    "cycle_121_122_dominant_n_roughest_frame": 3
+   }
+  }
+ ]
+}

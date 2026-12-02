@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0024",
+ "instruction": "lines/L0024/instruction.md",
+ "answers": [
+  {
+   "asked": "The two states at Gamma 3.5, f* 0.3, depth 10 are understood: the layer's natural heap wavelength doesn't fit the 100-diameter box, so it settles into one of the two box modes nearest to it, 4 or 3 half-wavelengths across, and the start decides which. Nothing more needs to be found out about what picks one. Record this as my explanation, not as a result of the line.",
+   "status": "answered",
+   "answer": "Done. It is recorded as your explanation, credited to you, in both state definitions in the terms list, in the shared entry in PROGRAM.md, and in the line's state, which says it is not a result of the line. No work was done on what picks a state.",
+   "departures": "No departure: recorded as asked, and nothing was run on what picks a state."
+  },
+  {
+   "asked": "Check the wave number at cycle 120 of every settled run in the two-state study (E0175), both codes, using the same mean-column surface as before and also a top-of-layer surface. Report how many Calm runs have 4 half-wavelengths and how many Usual runs have 3, and any that have neither.",
+   "status": "answered",
+   "answer": "8 of 8 Calm runs have 4 half-wavelengths and 6 of 6 Usual runs have 3, on both surfaces; none has neither. The 14 settled runs are grapenuts seeds 4, 6, 7, 8, 10, 11 (Calm) and 5, 9, 12, 13 (Usual), and the engine's seeds 7, 8 (Calm) and 5, 6 (Usual). The same holds for the power summed over the whole cycle and for the next cycle. The weakest case is grapenuts seed 8 on the top-of-layer surface: 4 half-wavelengths lead there with only 29 percent of the surface's power at the roughest moment (55 percent over the cycle). Every other run and surface is at 56 percent or more.",
+   "departures": "The runs saved only a checkpoint at cycle 120, and the scripts record no frame at the restart time. So 'at cycle 120' was read as the drive cycle from 120 to 121, measured at its roughest moment (the rule used before), by continuing each run two cycles from its checkpoint with positions recorded (decision D0216). In the frame nearest cycle 120 (1/32 cycle later) all runs fit except grapenuts seed 7's top-of-layer surface, where 2 half-wavelengths lead at that moment, when the heaps are low. You did not define the top-of-layer surface. I used the height below which 90 percent of each 2-diameter column's spheres sit, the measure the checker used on the earlier runs (D0215)."
+  },
+  {
+   "asked": "If they all fit, rename the states everywhere by replacing the term records: Calm state (T0066) becomes \"Wave-4 state\", Usual state (T0091) becomes \"Wave-3 state\". Keep the old names as aliases. Each definition should say what the state is (a standing wave of heaps with 4 or 3 half-wavelengths across the walled box, swapping every cycle), why there are two (the explanation above), and only then the sideways energy. If any run doesn't fit, don't rename; tell me what it looks like.",
+   "status": "answered",
+   "answer": "All fit, so both are renamed. T0066 is now the Wave-4 state and T0091 the Wave-3 state, with Calm state and Usual state (and their earlier aliases) kept as aliases. Each definition gives, in this order, what the state is, why there are two (your explanation), and the sideways energy. This line's current state, PROGRAM.md entries, pinned figure and drawing-tool titles now use the new names.",
+   "departures": "Records already written (earlier summaries, outcomes, notes) were not changed: the ledger is append-only, and the aliases keep them linked. The pinned file keeps its name, calm-vs-usual-frames.png, so its history stays together; its title and labels are new. The 50 MB movie from the first run was not redrawn, so its path still says calm-vs-usual."
+  },
+  {
+   "asked": "Add a short entry to the shared part of PROGRAM.md saying the names changed and why, so that the other lines using them (L0019, L0020) use the new names from now on.",
+   "status": "answered",
+   "answer": "Added at the top of Current state in PROGRAM.md. It is headed 'For all lines: the two states at Gamma 3.5, f* 0.3, depth 10 are renamed', gives both renamings and your explanation, and asks L0019 and L0020 to use the new names.",
+   "departures": "Text other lines wrote in PROGRAM.md was left unchanged, including their uses of 'calm state', as the run's rules require."
+  },
+  {
+   "asked": "Then close the line.",
+   "status": "answered",
+   "answer": "Closed: the line's last update has status closed.",
+   "departures": "No departure: closed after the four items above were done."
+  }
+ ],
+ "headline": "Last run of the calm-state line. Every settled run of the two-state study has the wave the earlier movies showed: all 8 Calm runs have 4 half-wavelengths across the box and all 6 Usual runs have 3, in both codes, on the mean-column surface and on a top-of-layer surface. The states are renamed the Wave-4 state and the Wave-3 state, the change is announced to the other lines in PROGRAM.md, and the line is closed.",
+ "experiments": [
+  {
+   "experiment_id": "E0224",
+   "question": "Does every settled run of the two-state study have 4 half-wavelengths across the box if it is in the Calm state and 3 if it is in the Usual state, at cycle 120?",
+   "what_was_done": "Took all fourteen runs of that study that ran their full 120 cycles: ten of grapenuts, four of sequel's unmodified engine. Restarted each from its cycle-120 save for two more cycles while recording every sphere's position thirty-two times a cycle. Measured the surface in two ways: the mean height of each narrow column, and the height under which nine-tenths of each column's spheres sit. For each, found the strongest wave fitting between the side walls at the roughest moment of the first cycle. The experiment was registered and committed before any run started. The movie experiment of the previous run was registered only after its data existed, as the checker found. CPU time this run was about three minutes: the fourteen restarts, the frozen engine tests (all 74 passed) and the analysis. Some ledger times were first written as guesses and corrected to the real times before committing.",
+   "result": "All eight Calm runs have four half-wavelengths and all six Usual runs have three, on both surfaces and in both codes, and again in the following cycle. The clearest wave carries between about half and six-sevenths of the surface's power. The one weak case is a grapenuts Calm run whose top surface has the four-half-wavelength wave at under a third of the power. The four runs that had already been restarted for the movies gave exactly the same positions as before, so the restart method works.",
+   "takeaway": "The wave count labels the two states without exception in this study. That is what the renaming rests on. Why a start picks one wave is Chris's explanation and was not tested."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [
+  "The Calm state turns out to be the same heap pattern as the Usual state with four half-wavelengths across the box instead of three. Do you want the line to go on to what makes a start pick one or the other (for example, boxes of other widths, and fresh starts recorded from the first cycle), or stop at the movies?"
+ ],
+ "proposed_directions": [
+  {
+   "direction": "L0019 and L0020 could label runs at Gamma 3.5, f* 0.3, depth 10 by wave count (tools/l0024_wave_at_120.py on any recorded positions) rather than by sideways energy alone.",
+   "rationale": "Wave count separated the two states in all 14 runs, while sideways energy has runs in between: L0019's seed 2 is at 1.44, between the two states' 1.27 and 1.71. A wave count would say which state such a run is in, or show that it is in neither."
+  },
+  {
+   "direction": "If the explanation ever needs a test, a box of width where only one wave fits near the natural wavelength should give one state from every start.",
+   "rationale": "Recorded only so it isn't lost; Chris has said nothing more needs to be found out, so nothing is planned."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1089.14,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.05,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T23:10:00Z",
+  "actual_start": "2026-12-02T23:10:19Z",
+  "ended": "2026-12-02T23:25:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.05,
+  "cores_available": 35,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "None: the fourteen two-cycle runs took under a minute of wall time, seven at a time. Sleep and wake could not be checked: pmset is not available on this host (Linux, 40 cores); there were no stalls or prompts."
+ }
+}
