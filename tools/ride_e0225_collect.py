@@ -9,7 +9,10 @@ where the two continuations differ, and the bulk judge over cycles 20-120
 against the seed-3 unmodified baseline (E0151 hatteras-166348's
 baseline.json), as descriptive context.
 
-    uv run python tools/ride_e0225_collect.py A_E0225 A0874
+    uv run python tools/ride_e0225_collect.py A_FIRST_JOB A_UNMOD_JOB A0874
+
+The first job (start + ride; its unmodified stage failed on the counter
+length) and the resubmitted unmodified continuation are separate artifacts.
 """
 import hashlib
 import json
@@ -38,17 +41,18 @@ def bins(bulk, d):
             for k in range(0, int(cyc.max()) + 1, 10) if np.any((cyc >= k) & (cyc < k + 10))}
 
 
-def main(art, orig):
+def main(art, art_unmod, orig, exp="E0225"):
     bulk = load_bulk()
     base = json.loads(BASE.read_text())
-    out = dict(experiment_id="E0225", tool="tools/ride_e0225_collect.py", artifact=art,
-               original_run=orig, baseline=dict(path=str(BASE),
+    out = dict(experiment_id=exp, tool="tools/ride_e0225_collect.py", artifact=art,
+               unmod_artifact=art_unmod, original_run=orig, baseline=dict(path=str(BASE),
                sha256=hashlib.sha256(BASE.read_bytes()).hexdigest()), runs={})
     data = {}
     for name in ["start", "ride", "unmod"]:
         row = {}
         try:
-            s = json.loads(get(art, f"out/{name}/summary.json").read_text())
+            a = art_unmod if name == "unmod" else art
+            s = json.loads(get(a, f"out/{name}/summary.json").read_text())
         except subprocess.CalledProcessError:
             out["runs"][name] = dict(note="no summary.json (run did not start or wrote nothing)")
             continue
@@ -56,12 +60,12 @@ def main(art, orig):
                    cpu_seconds=s.get("cpu_seconds"), audit_failures=len(s.get("audit_failures", [])),
                    energy_gains=s.get("energy_gains"), worst_energy_residual=s.get("worst_energy_residual"),
                    engine_commit=s.get("engine", {}).get("commit"))
-        q = get(art, f"out/{name}/quantities.npz")
+        q = get(a, f"out/{name}/quantities.npz")
         row["quantities_sha256"] = hashlib.sha256(q.read_bytes()).hexdigest()
         d = dict(np.load(q))
         data[name] = d
         row["ke_horizontal_by_10_cycles"] = bins(bulk, d)
-        if (s.get("cycles_completed") or 0) >= 120:
+        if (s.get("cycles_completed") or 0) >= 120:  # bulk window 20-120 needs 120
             meas = bulk.measure(q, 20, 100, 2)
             v = bulk.judge(base, meas)
             row["bulk_vs_seed3_baseline_20_120"] = dict(
@@ -84,7 +88,7 @@ def main(art, orig):
         T = bulk.drive_period(r["time"], r["drive_phase"])
         out["continuations_first_differ"] = (dict(frame=int(neq[0]), time=float(r["time"][neq[0]]),
                                                   cycle=float(r["time"][neq[0]] / T)) if len(neq) else None)
-    p = HERE / "evidence" / "E0225-results.json"
+    p = HERE / "evidence" / f"{exp}-results.json"
     p.write_text(json.dumps(out, indent=1, default=float) + "\n")
     print(json.dumps({k: (v.get("ke_horizontal_by_10_cycles"), v.get("outcome")) for k, v in out["runs"].items()}))
     print("orig", out["original_ke_horizontal_by_10_cycles"])
@@ -92,4 +96,4 @@ def main(art, orig):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:5])
