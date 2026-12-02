@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0021",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. Both verdicts follow from the recorded data by the registered rules. At Gamma 1.8 and 1.85, the flat and patterned starts end alike in all six pairs. In the walled squares jump test, two of three seeds end in a rearranging pattern and one in standing squares. One stated fact is wrong: seed 21 was not 'still growing' at the end. Its amplitude has no trend over the 3000 cycles, so that caveat should come out of the line's state. Chris should also know that the program's data lives on a 10 GB network volume with only about 2.6 GB free. That made one analysis step fail during the run, and the disk budgets, which are measured on the home disk, do not watch this volume.",
+ "findings": [
+  {
+   "title": "The line's state, the outcome and the summary say seed 21 of the jump test was still growing at the end, but its amplitude has no trend",
+   "detail": "The claim rests on the last two 100-cycle means (1.27, then 1.40) and on the settle rule failing. The mirrored block amplitudes at Gamma 3.0 show sixty 50-cycle blocks that swing between 1.22 and 1.73 throughout. The mean of the first thirty blocks is 1.41 and of the last thirty 1.39. The last-200-cycle rise is an ordinary swing of a rearranging pattern, not growth. Seed 22 behaves the same way (1.43 then 1.44). The error goes against the line's own result, but the state is what Chris reads, and the sentence suggests seed 21's verdict could still change. Nothing in the data says that.",
+  "action": "At the next update, drop 'seed 21 was still growing at the end' from the state. Say instead that seed 21's amplitude fluctuates about a steady mean of 1.4 for all 3000 cycles (from its blocks.json), and that the settle rule fails on that fluctuation."
+ },
+  {
+   "title": "The data volume is 10 GB with about 2.6 GB free; it made a step fail this run, and no blocker or question records it",
+   "detail": "df shows ~/Projects as a separate 10 GB network volume: 7.5 GB used, 2.6 GB free now, and about 0.7 GB free during the run by the summary's account. The budget's 40 GB free-disk floor is checked on the home disk (56 GB free), so it never sees this volume. The 15 GB ceiling for sequel-data cannot be reached on a 10 GB volume. The run explains this well in limits_hit, but it opened no blocker and asked no question. The next collection alone is about 108 MB per seed, for three seeds. Other lines also put scratch on this volume: another line's folder is in sequel-data/tmp right now.",
+  "action": "Record a blocker (kind compute) that names the volume, its size and free space, and says the budgets in budgets.yaml do not watch it. Check df on ~/Projects/experiments/sequel-data, not ~, at every start and end. Fetch and judge one seed at a time."
+ },
+  {
+   "title": "'Mostly agrees with Moon' reads more into three seeds than they hold; the result is that both states occur",
+   "detail": "The registered rule does give 'Moon supported' (two of three seeds are mixed and moving), and the outcome status 'falsified' for Chris's doubt is correct by that rule. But one seed of three in standing squares is fully consistent with squares being as likely as the moving pattern. The two states also differ in wavelength: 50 D, two waves across the 100 D box, for the moving seeds, against a diagonal lattice of about 35 D for the squares seed. So box quantisation may be choosing between them, and that holds with periodic sides too. The summary's experiment text says 'mostly agrees' and the line note says 'agrees with Moon in two of three seeds'. Both are accurate as counts, but neither supports a conclusion that Moon was right.",
+  "action": "When the periodic-sides repeat is judged, report the six seeds together as the count of each state, with the wavelength of each. Phrase the line's conclusion as 'both a rearranging pattern and standing squares occur at Moon's squares condition in a 100 D box' unless a larger sample or box settles which one dominates."
+ },
+  {
+   "title": "The evidence files carry stale or meaningless fields: the hold results are stamped with the earlier experiment's id, and the jump-test file records object names and deleted paths",
+   "detail": "evidence/E0215-results.json and evidence/E0215-modes.json both say experiment_id 'E0197', because the reused scripts hardcode it. The registration did name those scripts unchanged, so the data is right; only the label is wrong. evidence/E0188-results.json gives the 'fields' of each checkpoint window as a Python object name ('<_io.BytesIO object ...>'), and the last-500 path points into sequel-data/tmp, which has since been emptied. The artifact ids and SHA-256 recorded beside them are correct, and they match the manifests.",
+  "action": "Pass the experiment id to the hold scripts as an argument. In the jump-test tool, record the artifact and window instead of the object. Apply both before judging the periodic-sides repeat with the same tool."
+ }
+ ],
+ "checked": [
+  "The run had no instruction (the timer and ended jobs started it), so the empty answers list is right. All of its work served the line's registered experiments and its closing condition.",
+  "Starting the periodic-sides repeat without asking was a recorded decision. The line's closing condition asks whether side walls explain a difference from Moon. The run's top-ranked earlier direction, a second contact method, waits on another line. The cost of about 150 CPU-hours keeps the weekly budget at about 12%.",
+  "The periodic-sides registration was committed at 19:28:00, before the three jobs were submitted (19:28:07 to 19:29:00). The jobs run the registered engine commit, and the settle tool in that commit has the flags the command uses.",
+  "Every hold number in the summary and outcome matches the evidence: last-500-cycle amplitudes of 0.071 to 0.075 at Gamma 1.8 and 0.111 to 0.114 at 1.85, all six pairs 'same' and far below their thresholds of 0.46 to 0.54. The end states have 5 waves at 1.8 (73 to 76% of band power) and 6 at 1.85 (81 to 87%) in all twelve runs. The patterned starts began at 0.92 to 1.08.",
+  "The jump-test numbers match the evidence. Seeds 21 and 22 are labelled 'mixed' with 100-cycle correlations of 0.05 and 0.06. Seed 23 is labelled 'squares' from cycle 500 on (4-fold order 0.77, correlation 0.81). The jumps came after 200, 250 and 250 settling cycles.",
+  "Seed 23's mirrored block amplitudes independently confirm a standing pattern: it locks at 1.95 within 200 cycles and varies by about 1% after that. Seeds 21 and 22 swing by about 20% block to block, as a rearranging pattern would.",
+  "The SHA-256 of each seed's height-field file in the jump-test evidence matches the artifact manifests.",
+  "Energy audits are clean in all 30 mirrored steps (24 for the holds, 6 for the jump test). The worst relative residual is 2e-12. Every summary has zero slow episodes, so the runs never slowed down.",
+  "The 'moving' rule was fixed after the first values were seen, and the run says so in a recorded decision. The verdict does not depend on it: any threshold between 0.06 and 0.81 gives the same count.",
+  "My previous review's challenges are answered. The force-the-jump fallback is now in the line's 'next', with one wake time (Dec 3 12:00Z) in both 'next' and progress. The jump cycles are reported. The record timestamps fall between the start and the commits.",
+  "No claims were proposed or changed. The line has no open claims. The open blockers listed match the ledger.",
+  "program check passes. The only approval in the last day (Dec 2 00:50) predates this run. The weekly CPU budget is at 10% (1047 of 10000 hours).",
+  "sequel-data is 2.7 GB. Its tmp holds only another line's folder, dated Dec 2 01:56, from before this run. Nothing new was written outside the program folders except the checker's own tool caches."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "strained",
+  "assessment": "A fifteen-minute collection run that started on time and did its work. But the nearly full 10 GB data volume made one analysis step fail, and the run had to delete scratch and redo the step in memory. The science was not reduced, but the margin is thin.",
+  "discrepancies": [
+   "The summary gives 19:34:17 as the end, but the run's last commit is at 19:37:16. That is a three-minute difference with no effect.",
+   "The summary's free disk (56 GB at start and end) is for the home disk. The volume holding sequel-data had about 0.7 GB free during the run and has 2.6 GB free now. The summary says this in limits_hit.",
+   "Local CPU of 0.02 hours is estimated from wall time, as the summary says. No local job ran, which is consistent with the load average of about 3 on 40 cores.",
+   "Sleep and wake could not be checked: pmset does not exist on this Linux machine."
+  ]
+ }
+}
