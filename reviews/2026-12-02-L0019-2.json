@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The survival results can be trusted: I reproduced the Hatteras grid counts (nine of twelve conditions completed in the run, and a tenth, Gamma 5 f* 0.3 depth 15, completed minutes after it ended) and the clean energy audit from the raw files. The bulk-check account cannot be trusted as written. Seed 2 of the new version is not in the calm state: it spends cycles 10 to 50 at a horizontal kinetic energy of about 0.94, far below the calm state (about 1.27) and below every ten-cycle average of eleven runs without the method (lowest 1.20), and then settles in the usual state. So 'seeds 2 and 3 sit in the calm state' and 'start-up, not the method' are wrong for seed 2, and that low spell may be something the method does. Also, the bounce rule never ran at the bulk-check condition (zero bounces at all three seeds), so that check says nothing about cluster bounce itself.",
+ "findings": [
+  {
+   "title": "Seed 2 of the cluster-bounce bulk check is not in the calm state; it has a 40-cycle spell far lower than either known state, then sits in the usual state",
+   "detail": "The bulk-check evidence's own ten-cycle averages of horizontal kinetic energy for seed 2 (job hatteras-167689, artifact A0874) are 0.94, 0.94, 0.95 and 0.94 for cycles 10 to 50, then 1.29, 1.60, and 1.71 to 1.76 from cycle 70 on. I fetched its quantities file (checksum matches the evidence) and recomputed these: the mean is 0.94 over cycles 20 to 50 and 1.73 over cycles 70 to 120. The window mean of 1.44 that fails the check is an average of these two levels. The calm state sits at 1.26 to 1.28. In the two-state study (E0175), no ten-cycle average of any of eleven runs, unmodified engine or grapenuts, fell below 1.20. Ride version 2.2's own low spell at seed 3 was about 1.30, calm-like. So the 0.94 level has not been seen without the ride method. Yet the headline says the failing seeds 'sit in the long-lived calm state', the line state says 'seeds 2 and 3 fail, with horizontal kinetic energy 1.44 and 1.27 against 1.71, the calm-state level', the late note says both 'sit in the calm state', and the third proposed direction argues ride landing there 'is not evidence against ride'. For seed 2 that reading is wrong. A state lower than any the unmodified layer reaches is the 'contact-method artifact' failure DIRECTION.md warns about, until shown otherwise.",
+   "action": "Correct the line state, PROGRAM.md and progress.md: seed 2 has a low spell at about 0.94 in cycles 10 to 50, below both known states, then recovers to the usual state; only seed 3 is at the calm level. Then find out what the spell is: look at the captured-sphere counts by cycle for seed 2 (it has 47 plate captures and 3 sphere captures in all) and whether the spell lines up with captures. If possible, run the unmodified engine from seed 2's cycle-10 or cycle-20 checkpoint to see whether it stays at 0.94 without the method. Until then, don't attribute this failure to start-up."
+  },
+  {
+   "title": "The bulk check reported as 'cluster bounce' never ran the bounce: zero bounces at all three seeds",
+   "detail": "The bounce counter is zero in all three bulk-check runs at Gamma 3.5 f* 0.3 depth 10 (seeds 1 to 3), and at five of the six Gamma 3.5 grid conditions (130 bounces at depth 15). There, sphere captures are 5, 3 and 22 in total. So what these runs differ from version 2.2 by is the on-top capture rule and whatever the trajectory does afterwards, not the bounce. The summary and line state call this the 'bulk check of cluster bounce'. That is accurate only as the name of the version. The program's rule asks to show a change acted before reporting a result for it. Here it didn't act.",
+   "action": "In the state and E0223's outcome, say that the bounce never fired at the bulk-check condition, so the check there tests the on-top capture rule and the base ride method, not cluster bounce."
+  },
+  {
+   "title": "Two speeds in the summary's prose are off by factors of thousands",
+   "detail": "The on-top capture result says a free sphere touches a rider 'at about one part in a hundred billion of the capture speed'. The traced closing speed is about 5e-11 (evidence E0222 trace, absolute units), and the capture speed is 1e-4. So the ratio is about one part in two million. The absolute speed was reported as if it were the ratio. The cluster-bounce result says the wedged sphere bounces 'at about a millionth of the capture speed'. The traced closing speeds are 1.1e-6 to 2.9e-6, so that is one to three hundredths of the capture speed. Neither error changes a conclusion, but both sit in prose Chris reads.",
+   "action": "Correct both in progress.md (and anywhere else they were copied) at the next run: about one part in two million of the capture speed for the first, and one to three hundredths for the second, or give the absolute speeds."
+  },
+  {
+   "title": "The on-top threshold the current version depends on was never tested for sensitivity, and the new freeze sits right at it",
+   "detail": "E0221 registered threshold runs at 0.25 and 0.75 to show the 0.5 on-top threshold is not a tuned constant. They were skipped (decision D0208) because on-top capture alone had failed. But cluster bounce keeps the rule at 0.5, and E0223 runs with it. The new freeze traced in cluster bounce is a sphere resting on two riders at contacts with vertical components 0.44 and 0.23, which is just under the 0.5 cut-off. The next proposed version adds a rule that works around exactly this. So the threshold matters to the survival result, and acceptance criterion 3 (no tuned constants the result depends on) is open for this rule. Also, the summary's account of on-top capture leaves out that at f* 0.3 depth 15 it froze in cycle 17, while the unmodified version 2.2 run beside it passed 68 cycles without freezing. The rule made that condition worse locally. That is recorded only in the outcome record and the unfinished-runs list. Cluster bounce's 'completed 120, previous version froze in 17' at that condition is therefore partly a recovery of what on-top capture broke.",
+   "action": "When the next version is tried, either run the 0.25 and 0.75 thresholds on the Gamma 5 conditions, or state in the line's state that the 0.5 threshold is untested and the freeze mechanism depends on it."
+  },
+  {
+   "title": "'Froze in cycle 51 instead of 11' compares against an on-top capture run that never froze",
+   "detail": "The on-top capture run at Gamma 5 f* 0.3 depth 10 was stopped by the agent, still in cycle 11 and undecided (evidence E0221). The summary's own on-top capture paragraph says so. But the cluster-bounce paragraph and the line state say this condition 'froze in cycle 51 instead of 11', which reads as an earlier freeze. Version 2.2 did freeze in cycle 11 locally, so the comparison holds against version 2.2, not against the previous version.",
+   "action": "Say 'instead of version 2.2's cycle 11 (the on-top capture run was stopped undecided at cycle 11)' in the state."
+  },
+  {
+   "title": "The local data folders of on-top capture and cluster bounce were never recorded after their runs finished",
+   "detail": "program check reports both folders (A0859 for runs/E0221 and A0861 for runs/E0222) as changed since they were recorded: recorded with 0 files, now 43 and 41 files. E0221 has a written outcome, so its folder is finished and should have been recorded again. The evidence files do carry per-file checksums of the summaries and quantities, and those that I compared match.",
+   "action": "Run program record on both folders at the next run (E0222's last local run has now ended)."
+  }
+ ],
+ "checked": [
+  "The run worked without a new instruction ('started for start'), so there were no Asked items and `answers` is correctly empty. Working the Gamma 5 freezes follows the line's next item and Chris's Nov 29 instruction, as decision D0208 argues.",
+  "My last review's one challenge is answered: the line's 'next' now lists the question about a third unmodified seed among the things waiting on Chris.",
+  "Every registration came before its data. On-top capture was registered at 21:10:53 and its first files appeared at 21:11. Cluster bounce was registered at 21:29 and its first files at 21:35. The Hatteras grid was registered at 21:50:55 and submitted at 21:52.",
+  "The Hatteras grid counts hold, from the mirrored summary files. All six Gamma 3.5 conditions completed 120 cycles, plus Gamma 5 f* 0.3 depths 5 and 10 and f* 0.5 depth 5. Gamma 5 f* 0.5 depth 10 froze after 24 cycles, in cycle 25. Every one of these has zero slow episodes, so none completed by waiting out a slow stretch.",
+  "I recomputed the energy audit from every Hatteras job's per-cycle audit file. Every cycle passes, there are no energy gains, plate and pair dissipation never turn positive, and the worst relative residual is 9e-13.",
+  "After the run ended, the Gamma 5 f* 0.3 depth 15 Hatteras job completed 120 cycles with no slow episodes (job record A0876). The run could not report it, but the grid now stands at ten of twelve, with Gamma 5 f* 0.5 depth 15 at cycle 100 and still running. The local cluster-bounce run at f* 0.5 depth 15 also completed 120 cycles, at 1418 CPU-seconds, just under its 1440-second cap.",
+  "The seed-1 bulk check holds. Horizontal kinetic energy is 1.718 against the baseline's 1.71, worst deviation 1.1 block standard deviations, and the ten-cycle averages stay at 1.66 to 1.76 from cycle 20. Seed 3 sits at 1.24 to 1.31 throughout, the calm level, as stated.",
+  "The checksum of seed 2's quantities file, which I fetched, matches the bulk-check evidence.",
+  "The 'show it acted' checks hold. Depth 5 has identical event counts (10,161,516) and an identical quantities-file checksum under on-top capture and cluster bounce, so it tested nothing, as the summary says. Where runs differ, the first differing cycle equals the first cycle with a bounce (15, 17 and 7).",
+  "The local cycle numbering is consistent. Version 2.2's local f* 0.5 depth 10 run completed 30 cycles, as did on-top capture's, so 'froze in the same cycle' is right, and the registered falsification of on-top capture was met.",
+  "Cluster bounce's counts of 1.7 million sphere captures and 0.97 million release chains in 50 cycles at depth 10 match its counters. So do the trace numbers: 46 cycles before the freeze, and contacts at 64 and 76 degrees from vertical (vertical components 0.44 and 0.23).",
+  "The run made and changed no claims. The line state's older statements are unchanged word for word, and the new ones are true apart from the seed-2 and 'instead of 11' wording above.",
+  "program check passes. It reports one approval in the last day, Dec 2 at 00:50Z, newer than the Nov 30 one my last review noted. Chris should confirm it was theirs. CPU budget: 1088 of 10,000 hours this week (11%).",
+  "The machine is clean. 56 GB is free (floor 40), sequel-data is 2.8 GB (limit 15), and sequel-data/tmp holds only another line's folder. active.jsonl lists one local run, which has since ended. Outside the project folders, only the harness's own temp folders changed, including pytest folders from the frozen-test runs."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "strained",
+  "assessment": "The run started on time (21:02:34) and committed its last records at 22:12:52, 70 minutes in, within the 120-minute limit. The container gives this run 2 CPUs, which I confirmed (quota 200000 per 100000 period, while nproc says 40), and up to ten local processes shared them. That forced two on-top capture runs to be stopped undecided and left a depth-15 cluster-bounce run unfinished at the end, so the machine did limit the local science. The Hatteras grid was unaffected.",
+  "discrepancies": [
+   "The summary cites cgroup 'cpu.max'. This machine uses the older cgroup layout (cpu.cfs_quota_us = 200000), but the 2-CPU figure is right.",
+   "'ended' is 22:12:37Z, while the commit holding the final records is 22:12:52Z: fifteen seconds apart, immaterial.",
+   "Sleep and wake can't be checked (no pmset on this Linux machine). The run disclosed this."
+  ]
+ }
+}
