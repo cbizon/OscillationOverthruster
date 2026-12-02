@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-02",
+  "line_id": "L0016",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. All nine finished continuations have patterns that repeat every four cycles, and that holds up under every check I tried: at every quarter-cycle phase, in the first eight cycles as well as the last eight, and by simple correlation between cycles, not only by the period tool. The run was also right to turn down my previous review's main suggestion. In a pattern that repeats every four cycles the layer's flight repeats every two, so the centre-of-mass motion was never going to show the pattern's period. Chris should know that the shape result at the paper's stripe point is still open. That expectation counted 'mixed' as a pass, and the automatic label is known to call visible stripes mixed.",
+  "findings": [
+    {
+      "title": "The expectation for the paper's stripe point passes on 'mixed', so the stripes comparison there has not been tested",
+      "detail": "The registration's expectation for f* 0.84, Gamma 6.0 (E0218) was that both states repeat every four cycles and at least one has shape 'stripes or mixed'. Both are labelled mixed, so it passes. But the line's own state says the automatic shape label calls visible stripes and hexagons 'mixed'. A pass that accepts 'mixed' therefore cannot tell stripes from disorder. The summary is honest about this: it says neither state is stripes and asks for pictures. Still, the evidence file's 'holds' for that expectation and 'three of the five expectations ... all three hold' read as more agreement with the paper than the shape data give. The four-cycle half of that expectation is solid.",
+      "action": "In the final results file, split that expectation in two: the period half holds, and the shape half is undecided until Chris judges a picture of the two f* 0.84, Gamma 6.0 states. Draw that picture with the proposed comparison figure."
+    },
+    {
+      "title": "The quoted wavelengths are box-mode counts, not measured wavelengths",
+      "detail": "'Wavelengths are 25 sphere diameters at f* 0.74 and 20 at f* 0.84' comes from the strongest ring of the box's Fourier modes: four waves across the 100 D box at f* 0.74, and five at f* 0.84. Any true wavelength between about 22 and 28 D reads as 25, and between about 18 and 22 D reads as 20. The difference between the two frequencies is real, but 25 and 20 are not precise values.",
+      "action": "When comparing with the paper, say 'four (five) waves across the box, about 25 (20) D', or fit the peak between rings."
+    },
+    {
+      "title": "One loose end from the last review is still open: the local one-cycle test has no evidence file",
+      "detail": "The script header and the field recorder's docstring are now fixed, and the commit message says so. But the summary does not mention either fix. The local test (five fields kept, 19.6 CPU-seconds, clean audit) is still reported only inside the registration text.",
+      "action": "Either add the test's output to evidence or stop citing it. Mention the code fixes in the next summary."
+    }
+  ],
+  "checked": [
+    "The nine labels reproduce. At all four quarter-cycle phases the pattern correlates with itself four cycles later at 0.85 to 0.98, and with itself two cycles later at minus 0.4 to minus 0.94. The four-cycle share is 0.91 to 0.97 in both the first and last eight cycles of every run, so it is not an artefact of the chosen window or phase.",
+    "The up and down states at the same Gamma are different states (their fields correlate at only minus 0.2 to 0.2), started from the intended checkpoints, so nine states were not just four duplicated.",
+    "Every fetched fields.npz and quantities.npz matches its job artifact's manifest. The A0856 folder matches its manifest. All 19 evidence-file hashes and sizes match.",
+    "Every number in the summary appears in the evidence file: four-cycle shares 0.917 to 0.959, centre-of-mass four-cycle to two-cycle ratio 0.001 to 0.037, and variance alternation 0.947 to 0.959. So do the shapes, one stripes and eight mixed, and the f* 0.84, Gamma 5.6 state stopping with the clock stuck after 2 cycles.",
+    "The reply to my previous main finding is correct, and that finding's premise was wrong. The flight repeats every two cycles in all nine, with almost no four-cycle part. So the bulk measure cannot label the pattern period, and decision D0204 not to run it is sound.",
+    "My previous review's other findings were acted on. D0204 records the true write times of the earlier records and carries its own clock time. The line's state now gives the patterned restarts' 59 and 23 cycles against 13 and 1, and calls f* 0.33 undecided. The script header and docstring are corrected.",
+    "The five running jobs are as described. In the mirror, f* 0.74 at Gamma 7.0 has 5 audited cycles, f* 0.74 at 5.5, f* 0.84 at 7.0 and f* 0.65 at 5.9 have 10 each, and f* 0.65 at 6.0 has none.",
+    "The line's new state and note match the evidence. The old sentence 'no period or shape labels' is now 'no pattern labels', as asked.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge. The run followed no 'Asked' items (it was started by finished jobs), so there are no answers to judge.",
+    "program check passes. The cluster budget is at 1,087 of 10,000 CPU-hours this week (11%). The one approval in the last day, at 00:50Z, was already flagged in the previous review.",
+    "sequel-data is 2.7 GB of 15 GB, and 56 GB of disk is free (the floor is 40). The scratch folder holds only another line's folder, and no local jobs are listed as active. Nothing was written outside the program folders except the harness's and uv's own cache files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "An eight-minute service run, from 20:25 to 20:33, with its commit at 20:34. It collected ten jobs, labelled nine, and tested and answered the review's suggestion. It used almost no local CPU, and nothing on the machine limited it.",
+    "discrepancies": [
+      "pmset and uptime are not available on this Linux machine. The run said so and took the load from /proc/loadavg instead. Sleep and wake cannot be checked.",
+      "The recorded end, 20:33, is about one and a half minutes before the commit. That is negligible."
+    ]
+  }
+}
