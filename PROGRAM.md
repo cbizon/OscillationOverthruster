@@ -298,6 +298,53 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### Dec 2 findings (L0020, soft spring with fewer kicks ruled out at 60,000 spheres; started by the service, Dec 2 09:10Z)
+
+- Grapenuts at stiffness 1e8 with 10 kicks (three seeds, 60,000 spheres,
+  Gamma 6) survives but sits outside sequel's engine's seed spread in plate
+  contact, vertical temperature and vertical kinetic energy, and costs more
+  per cycle than 1e10 with 20 kicks: out (E0217).
+- With four engine fresh starts, the 1e8 with 20 kicks plate-contact excess
+  is 0.25 percent, 2.0 engine seed deviations: at the edge of the spread.
+  Stiffness 1e10 with 20 kicks agrees in 13 of 14 comparisons; its vertical
+  kinetic energy late in the run is 0.05 percent low (E0216). It stays the
+  cheapest passing candidate; its Gamma 5 run at 60,000 spheres decides.
+- Engine seed 5 at that condition has written no checkpoint in 3 hours
+  (D0199).
+
+### Dec 2 findings (L0020, a deep 320-kick run collected; started by the service, Dec 2 07:31Z)
+
+- A fifth deep 2D run at stiffness 1e10 with 320 kicks (Gamma 5, f* 0.5,
+  depth 15, seed 2) completed 120 cycles with no slowdown, 558 CPU seconds
+  per cycle; no baseline exists there (E0201). Three more are running.
+- Corrected wording (checker review): at 60,000 spheres, Gamma 6, grapenuts
+  at stiffness 1e8 with 20 kicks is at the edge of sequel's engine's seed
+  spread in plate contact, not inside it: every grapenuts seed lies above
+  every engine seed, about a 5 percent chance of seed noise (E0212). It fails
+  the line's 60,000-sphere rule in vertical kinetic energy and vertical
+  temperature; stiffness 1e10 with 20 kicks passes it only provisionally.
+  Two more engine seeds (E0216) decide.
+
+### Dec 2 findings (L0020, grapenuts at 60,000 spheres; started by the service, Dec 2 06:30Z)
+
+- Over the same cycles as three fresh starts of sequel's engine (seeds 1, 2,
+  4) at 60,000 spheres, Gamma 6, f* 0.84, grapenuts at stiffness 1e8 with 20
+  kicks has a plate-contact excess of +0.28 percent (cycles 20 to 120) and
+  +0.30 percent (60 to 120), 2.1 and 2.8 engine seed-to-seed standard
+  deviations: inside the engine's spread (E0212). The 0.57 percent quoted
+  before compared different stretches of the runs. Its vertical kinetic
+  energy over cycles 60 to 120 is 0.11 percent low, 8.1 engine seed
+  deviations, on a spread from three seeds only.
+- Stiffness 1e10 with 20 kicks (three seeds) is within 1.1 engine seed
+  deviations in every quantity over cycles 20 to 120 and within 3.6 over 60
+  to 120, and costs 43 to 45 CPU seconds per cycle there against 139 to 150
+  at 1e8 with 20 kicks (E0213).
+- The engine's own fresh seed 4 fails the referee's block rule (plate contact
+  +3.98), and its seed 3 stopped in cycle 69 with overlapping spheres.
+- Running: two more engine seeds (E0216) and stiffness 1e8 with 10 kicks at
+  the three 60,000-sphere conditions (E0217), to name the cheapest passing
+  setting.
+
 ### Dec 2 findings (L0020, grapenuts tuning; started by the service, Dec 2 01:21Z)
 
 - Opened the calm-state line Chris asked for (The calm state at depth 10,
@@ -1000,6 +1047,17 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
   `lines/L0017/pinned/amplitude-vs-gamma.svg`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
+
+### L0015 (nudge fast pass): no loop past Gamma 4.6 yet; f* 0.27 climbing cleanly (ran Dec 2 07:15Z)
+
+Timer check. No nudge loop has finished its Gamma 4.6 step yet (f\* 0.30 and
+0.38 are inside 4.55), so there are no new steps above 4.6 to label. The
+expensive cycles at f\* 0.44 and 0.50 have still not finished after about 37
+hours. The f\* 0.27 loop, restarted from Gamma 2.0 straight to 2.1 (E0204), has
+completed 2.1 to 2.3, with no energy gains or audit failures
+(`evidence/E0185/progress-20261202.json`, `evidence/E0204/progress-20261202.json`).
+The uncapped loops' prediction that no step freezes has already failed at
+f\* 0.27. Next check in 24 hours (timer). Summary: `sessions/2026-12-02-L0015-2.json`.
 
 ### L0015 (nudge fast pass): f* 0.27 loop froze at Gamma 2.05 going up; continued past it (ran Dec 1 19:46Z)
 
@@ -2899,6 +2957,13 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Grapenuts (L0020), from the Dec 2 06:30Z run:** when two more engine
+  seeds at 60,000 spheres end (E0216), recompute the engine's spread from
+  five seeds and judge both grapenuts settings again; when stiffness 1e8 with
+  10 kicks ends at 60,000 spheres (E0217), name the cheapest passing setting;
+  collect Gamma 5 at 1e10 with 20 kicks (E0213) and the deep 320-kick runs
+  (E0201); then the final tables and cost statement
+  (`lines/L0020/progress.md`).
 - **Grapenuts (L0020), from the Dec 2 01:21Z run:** when the engine seeds at
   60,000 spheres end (E0212), measure the engine's seed-to-seed spread and
   place grapenuts' plate-contact excess against it (Asked 2 of Dec 1); judge
@@ -2925,6 +2990,10 @@ These are findings, not edits; the referee is his.
 - **Fast pass, friction off (L0014, Nov 30 05:43Z run):** nothing
   running; both pinned figures drawn. Waiting for Chris: close the line, or
   keep it for redrawing with a better pattern measure.
+- **Nudge fast pass (L0015, Dec 2 07:15Z run):** nine loops (E0185) and
+  the f\* 0.27 continuation (E0204) running on Hatteras. Next: follow them
+  (timer Dec 3 ~07:18Z), continue any at the 7-day limit (~Dec 7 17:50Z),
+  then label their new steps and redraw the diagram.
 - **Nudge fast pass (L0015, Nov 30 17:39Z run):** all ten loops running
   on Hatteras without a cap (E0185). Next: follow them, continue any that
   reach the 7-day limit, draw the pattern-type diagram once L0013's survey
