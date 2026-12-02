@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-02",
+  "line_id": "L0024",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted, and all five asked items were done as worded. I recounted the wave number from the recorded sphere positions of all fourteen settled runs and got the same answer: every Wave-4 (formerly Calm) run has 4 half-wavelengths across the box and every Wave-3 (formerly Usual) run has 3. The count also holds when the columns are made coarser or the top surface is set higher, so the renaming stands on solid ground. The one thing to know: on the strictest top-surface measures, one grapenuts Wave-4 run (seed 8) is ambiguous at its single roughest moment. It still has 4 half-wavelengths over the cycle as a whole and in most frames.",
+  "findings": [
+    {
+      "title": "One Wave-4 run's top surface is ambiguous at its roughest moment when the top is measured higher than the agent's 90 percent level",
+      "detail": "The agent's own evidence shows grapenuts seed 8 as the weakest case: on its top-of-layer surface the 4-half-wavelength wave carries only 29 percent of the power at the roughest moment. I recomputed it with the top set at 95 percent of each column's spheres instead of 90, with 25, 40 and 50 columns. At the roughest moment of the cycle after cycle 120, 2 half-wavelengths lead, not 4. With the single highest sphere per column, 7 lead. Over the whole cycle, 4 still lead on every one of these measures. Frame by frame, 4 lead in 56 of the run's 64 recorded frames on the 90 percent surface. The single-highest-sphere surface is noisy for every run (grapenuts seeds 6, 7 and 11 also flip at some column counts), so it is not a fair test. Even so, the line's sentence 'all 14 fit on a top-of-layer surface' depends on the 90 percent choice and on the roughest-moment rule for this one run. The line's state already names seed 8 as the weak case.",
+      "action": "Nothing is needed for this closed line. If L0019 or L0020 take up the proposal to label runs by wave count, they should use whole-cycle power or the dominant count across frames, not the single roughest frame, and name the surface measure."
+    },
+    {
+      "title": "The summary says ledger times were corrected 'before committing', but the registration was first committed with a time twenty minutes in the future",
+      "detail": "The registration of the wave-number check (E0224) and its two decisions on how to read 'cycle 120' and how to define the top surface were committed at 23:14:53 stamped 23:35:00. The next commit changed all three stamps to 23:14:30. Neither commit had reached main, which CLAUDE.md allows. What matters held: the registration was committed before any data existed (the first positions file is from 23:15:17). The wording in the summary is still inaccurate.",
+      "action": "Write each ledger record's real time when appending it, not a guess, so that no committed record needs editing."
+    },
+    {
+      "title": "The pinned frames image prints the state names in capitals ('WAVE-4 state') in every panel title",
+      "detail": "The figure's main title and caption use 'Wave-4 state' and 'Wave-3 state', but each panel heading reads 'WAVE-4 state' or 'WAVE-3 state'. This looks like an upper-casing left over from the old 'calm'/'usual' labels in the drawing tool. It is cosmetic, but the panel headings no longer match the term records exactly.",
+      "action": "The line is closed. Fix it only if the image is redrawn for another reason."
+    },
+    {
+      "title": "The frozen engine tests left a temporary folder outside the two allowed directories",
+      "detail": "Running pytest created ~/.tmp/pytest-of-roborobo/pytest-27 at 23:13, during this run. Earlier runs did the same (pytest-25 and pytest-26). The folder is small and harmless, but CLAUDE.md says to write nothing outside sequel and sequel-data.",
+      "action": "Programme-wide: run the frozen tests with pytest's --basetemp pointing under sequel-data/tmp."
+    }
+  ],
+  "checked": [
+    "Each 'asked' entry in the summary is Chris's Dec 2 wording, word for word, from lines/L0024/instruction.md.",
+    "The fourteen runs are exactly the runs of the two-state study (E0175) that completed 120 cycles: grapenuts seeds 4 and 6 to 13, and the engine's seeds 5 to 8. Their Calm and Usual labels match that study's own classification by sideways energy. The engine's other six starts never finished cycle 1.",
+    "The registration, the two tools and the two decisions were committed at 23:14:53, before the first positions file was written at 23:15:17.",
+    "All 99 files of the data folder (A0882) match their recorded SHA-256 checksums.",
+    "Recomputed independently with the mean-column surface and the 90 percent top surface, at 25, 40 and 50 columns: all eight Wave-4 runs have 4 half-wavelengths and all six Wave-3 runs have 3, at the roughest moment of the cycle after cycle 120 and in the power summed over that cycle.",
+    "Frame by frame over the two recorded cycles, the state's own wave count leads in 51 to 62 of 64 frames in every run, on both surfaces. Most of the other frames are the flat moments when the heaps swap.",
+    "The power shares in the summary match the evidence file: the weakest is 29 percent, for grapenuts seed 8 on the top surface, every other case is 56 percent or more, and the highest is 86 percent.",
+    "The continuations restarted at cycle 120: the frame times run from 1/32 of a cycle after cycle 120 to the end of cycle 122. The engine logs show no slow episodes and a clean energy audit.",
+    "Reading 'at cycle 120' as the drive cycle from 120 to 121, taken at its roughest moment, is recorded as a decision (D0216) and stated as a departure. The one frame where it matters (grapenuts seed 7's top surface just after cycle 120) is reported.",
+    "Both term records were replaced as asked. The Wave-4 state record keeps the id T0066 and the Wave-3 state record keeps T0091. Calm state, Usual state and their earlier aliases are kept. Each definition gives what the state is, then Chris's explanation of why there are two, credited to Chris, then the sideways energy, in that order.",
+    "The half-wavelength arithmetic in the definitions is right: 4 half-wavelengths in 100 diameters is a wavelength of 50, and 3 is about 67.",
+    "The shared PROGRAM.md entry heads Current state, gives both renamings and the reason, and asks L0019 and L0020 to use the new names. Other lines' text was not touched.",
+    "The line's last update has status closed. Its state statements match the evidence, including the weak case and the earlier review's 12 to 14 of 20 cycles. No time went to work that no item asked for.",
+    "program check passes. The only approval in the last day is dated Dec 2 00:50, well before this run.",
+    "sequel-data is 2.8 GB against a 15 GB limit. 56 GB of disk is free against a 40 GB floor. sequel-data/tmp holds only an empty fetch folder, and no L0024 job is in active.jsonl."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "The two states at Gamma 3.5, f* 0.3, depth 10 are understood: the layer's natural heap wavelength doesn't fit the 100-diameter box, so it settles into one of the two box modes nearest to it, 4 or 3 half-wavelengths across, and the start decides which. Nothing more needs to be found out about what picks one. Record this as my explanation, not as a result of the line.",
+      "verdict": "answered",
+      "finding": "The explanation is attributed to Chris in both term definitions, the PROGRAM.md entry and the line's state, which says it is not a result of the line. No experiment touched what picks a state. A possible test is recorded only as a proposed direction, marked as not planned."
+    },
+    {
+      "asked": "Check the wave number at cycle 120 of every settled run in the two-state study (E0175), both codes, using the same mean-column surface as before and also a top-of-layer surface. Report how many Calm runs have 4 half-wavelengths and how many Usual runs have 3, and any that have neither.",
+      "verdict": "answered",
+      "finding": "8 of 8 and 6 of 6, none with neither, and I reproduce this. 'At cycle 120' was read as the following drive cycle, measured at its roughest moment, because the runs stored no positions apart from the checkpoint. This is a defensible reading, recorded as a decision and disclosed. The top-surface choice (90 percent of each column's spheres) is also recorded. A higher top surface makes one run ambiguous at its roughest moment (first finding)."
+    },
+    {
+      "asked": "If they all fit, rename the states everywhere by replacing the term records: Calm state (T0066) becomes \"Wave-4 state\", Usual state (T0091) becomes \"Wave-3 state\". Keep the old names as aliases. Each definition should say what the state is (a standing wave of heaps with 4 or 3 half-wavelengths across the walled box, swapping every cycle), why there are two (the explanation above), and only then the sideways energy. If any run doesn't fit, don't rename; tell me what it looks like.",
+      "verdict": "answered",
+      "finding": "Both term records were replaced under their old ids, with the old names as aliases and the definitions in the order asked. The line's own state, PROGRAM.md and the pinned figure use the new names; the figure's panel headings are in capitals. Earlier ledger records keep the old names, because the ledger is append-only; the aliases link them."
+    },
+    {
+      "asked": "Add a short entry to the shared part of PROGRAM.md saying the names changed and why, so that the other lines using them (L0019, L0020) use the new names from now on.",
+      "verdict": "answered",
+      "finding": "The entry is at the top of Current state, addressed to all lines, and names L0019 and L0020."
+    },
+    {
+      "asked": "Then close the line.",
+      "verdict": "answered",
+      "finding": "The line's final update has status closed, with closes_when and next saying why."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started nineteen seconds after it was scheduled and committed everything within about fifteen minutes. The fourteen two-cycle continuations took under a minute of wall time, seven at a time, within the ten-core limit, so the machine did not limit the science.",
+    "discrepancies": [
+      "Sleep and wake could not be checked: pmset is not available on this host, which is Linux with 40 cores, not the Mac the budgets describe. The summary says so.",
+      "The recorded 0.05 CPU hours is about 180 CPU seconds. That fits the evidence file's 112 seconds for the continuations plus the tests and analysis the summary lists."
+    ]
+  }
+}
