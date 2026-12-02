@@ -1,14 +1,13 @@
 # Rolling-contact method: the algorithm
 
-As specified by Chris on 2026-12-01 15:47 (`lines/L0023/instruction.md`). Two dimensions
-only: balls move in the x–z plane (z up) and spin about the y axis. Units: ball diameter
-D, gravity g, ball mass.
+As specified by Chris on 2026-12-01 15:47 and 19:54 (`lines/L0023/instruction.md`). Two
+dimensions only: balls move in the x–z plane (z up) and spin about the y axis. Units:
+ball diameter D, gravity g, ball mass.
 
-What exists in code (branch `method/roll`): the stuck state, inside the event engine;
-the rolling state (equation, stored path, lift-off, slow touch, a ball rolling on a
-rolling ball) as a separate module, checked in hand-built small cases. Freezing and the
-fast-touch rule are checked only in those small cases, not yet in the event engine.
-As of 2026-12-01; the small-case checks are in `evidence/E0208-results.json`.
+What exists in code (branch `method/roll`), as of 2026-12-02: all three lasting states
+(stuck, rolling, frozen) and every rule below are in the event engine; the hand-built
+small cases are in `evidence/E0208-results.json`, `evidence/E0209-results.json` and
+`evidence/E0210-results.json`, the test layers in `evidence/E0211-results.json`.
 
 ## The problem it solves
 
@@ -135,10 +134,10 @@ above. Runs of this method report where that shows: the push the upper ball woul
 the lower one, against the lower ball's own push on its support, and the work booked as
 work by a given lower-ball path (case 9).
 
-## Cases the rules do not settle
+## Settled cases
 
-Each with the choice made. Cases 1 to 5 were put to Chris on Dec 1 and have no answer
-yet, so the proposals are used.
+Cases 1 to 9 were cases the rules did not settle; Chris made all nine rules, as written
+here, on 2026-12-01 19:54.
 
 1. **How fast the ball rolls just after a slow touch.** The impulse acts on the arriving
    ball only, at the contact point (the lower ball is not moved), so the arriving ball
@@ -168,10 +167,41 @@ yet, so the proposals are used.
    For a free lower ball (acceleration −g, no spin change) the push on the upper ball is
    −m d θ'², so it is free at the same instant; no rule is added.
 8. **A frozen ball whose remaining support is still rolling.** Rule 8 says it rolls on
-   it, but its velocity (the plate's) is not then along the rolling arc. Proposed: treat
-   it as a slow touch on that support (case 1), so the normal part is removed and booked;
-   if that touch would be fast, it is a fast touch (rule 2). Not yet met in a case.
+   it, but its velocity (the plate's) is not then along the rolling arc. It is treated
+   as a touch on that support judged by its approach speed: slow, the normal part is
+   removed and booked as in case 1; fast, it is a fast touch (rule 2); moving away, it
+   is free.
 9. **Energy that crosses a rolling contact.** The lower ball does not feel the push, so
    the work done on the upper ball through the lower ball's surface comes from no ball's
    books. It is booked as its own term, work by a given lower-ball path, so that the
    books close and the known error is a visible number.
+
+## New cases the rules do not settle
+
+Each with the choice made in the engine; told to Chris on 2026-12-02 and not yet answered.
+
+10. **A pair above left approaching after a fast touch.** Rule 2 resolves a fast touch
+    downwards, against supports. The support can bounce back up (off the plate, say) and
+    approach the ball that hit it again at the same instant (found in the fast-touch
+    small case). The engine's search finds such a pair at contact and closing, and books
+    it as a touch at the same instant, judged by its approach speed like any other.
+11. **A slow touch between two free balls.** Rule 3 speaks of a free ball touching the
+    plate or a ball in a lasting state. Two free balls touching slowly collide by the
+    engine's own law, as in the unmodified engine.
+12. **A slow touch where the arriving ball would not press on the other.** If the push
+    on the arriving ball would not be positive at the touch (it touches the lower half
+    of the other ball, say), it cannot roll there; the touch is an ordinary collision by
+    the engine's law, and its supports are resolved as in rule 2.
+13. **The lower ball's path changes without a jump in its velocity** (its own path is
+    integrated again, or a ball under it changes state). The upper ball is judged as a
+    touch on it (case 8). Its normal velocity is then round-off; a normal velocity
+    smaller than 1e-12 √(gD) counts as held, and the touch rule keeps its rolling rate
+    exactly. A larger separating velocity frees it, a fast one is a fast touch.
+14. **No prop, and no push on the new contact** (case 2 cannot choose). An ordinary
+    collision by the engine's law.
+15. **A stuck ball reaching a side wall slowly.** The plate and the wall prop it (the
+    edge counts, as in case 3), so it freezes. Fast, it bounces as before.
+16. **Rolling over or released with the plate.** A rolling episode counts as ended by the
+    plate's release when its lift-off falls within 1% of a plate period before the plate's
+    release; otherwise as rolled over. The lift-off times themselves are recorded.
+
