@@ -52,3 +52,23 @@ You asked:
 Answer:
 
 Don't get legalistic.   Just report what happens.  Don't fail things because of noise.
+
+## 2026-12-01 20:16:18, Chris, from a discussion
+
+The three items of Nov 29 still stand. Keep going on them as before. These are added.
+
+Asked:
+
+1. Start a new line investigating the calm state at Gamma 3.5, f* 0.3, depth 10: what the hell is it? The first thing to do is generate it and make some movies so that we can see what is happening.
+2. Run two or three more seeds of sequel's engine at 60,000 spheres, Gamma 6, f* 0.84, to measure the engine's own seed-to-seed spread. Then say whether grapenuts' 0.5 percent plate-contact excess there is outside that spread or not.
+
+Details:
+
+- The new line:
+  - Open it as a child of this line. It is its own line: this line does not make the movies.
+  - Depth 10 only. Leave depth 15 out.
+  - Generate the calm state with both codes, grapenuts and sequel's engine. If we can generate it at depth 10 with both, that's sufficient.
+  - Movies of the calm state and of the other state at the same condition, so the difference can be seen. Draw them from recorded sphere positions.
+- A grapenuts run that settles in the calm state does not count as failing the bulk check. Report each run at that condition by the state it reached. This settles your calm-state question (D0145).
+- The engine's first-cycle stops (60,000 spheres at Gamma 3, f* 0.44, and the fresh starts at Gamma 3.5, f* 0.3, depth 10) stay in this line. Don't hand them to L0019. If there's not a baseline there's not a baseline: report the condition as having none.
+- For the 60,000-sphere Gamma 6 result, don't call the plate-contact excess a fail or a pass until the engine seeds are in. Until then report the number as it is.

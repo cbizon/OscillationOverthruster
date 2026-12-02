@@ -9,7 +9,8 @@ throughput with the springs' dissipation counted), the share of whole
 contacts that gained energy, the largest overlap, and CPU seconds per cycle
 beside the baseline's (sequel's engine on Hatteras, from its own run summary).
 
-    uv run python tools/tune_tables.py evidence/E0160-E0161-judge.json [...] --out lines/L0020/pinned/tuning-tables.md
+    uv run python tools/tune_tables.py evidence/L0020-judge-2026-12-02.json --trend evidence/L0020-no-baseline-trend.json \
+        --states evidence/E0175-states.json --out lines/L0020/pinned/tuning-tables.md
 """
 
 import argparse
@@ -47,7 +48,8 @@ def two_state_text(states):
     text = ("**Gamma 3.5, f* 0.3, depth 10 has two states.** A run there settles either into the state of the "
             "baseline (horizontal kinetic energy about 1.71) or into a calmer one (about 1.27, with every bulk "
             "quantity 10 to 78 block standard deviations off). Which one depends on the seed, at every setting "
-            "tried. A 'fail (calm state)' there says which state the run reached.")
+            "tried. As Chris decided (Dec 1), a run that settles in the calm state does not count as failing the "
+            "bulk check; the table reports it as 'calm state' with its distance from the baseline.")
     if states:
         d = json.loads(states.read_text())
         c = d["counts"]
@@ -108,11 +110,15 @@ def stiffness_text():
                     f"{v['per_quantity']['temp_vertical']['difference']:+.2f}"
                     for k, v in st.items() if not k.startswith("1e+08"))
     p = o["pooled"]["stiffness 1e10 (20, 80, 320 kicks)"]["per_quantity"]
-    return (f" **A stiffer spring removes most of the offset; above 10 kicks the kicks do not matter.** Six fresh "
-            f"seeds per setting, offsets from the engine's fresh seeds in block standard deviations: {per}. Six seeds "
-            f"resolve an offset to about 0.5. Pooled over 20, 80 and 320 kicks at stiffness 1e10 (18 seeds): thickness "
+    th = sorted(v['per_quantity']['thickness']['difference'] for k, v in st.items()
+                if k.startswith("1e+10") and not k.endswith("/10"))
+    return (f" **Pooled, a stiffer spring makes the offset smaller; single settings scatter.** Six fresh "
+            f"seeds per setting, offsets from the engine's fresh seeds in block standard deviations: {per}. Single "
+            f"settings at stiffness 1e10 with 20 kicks or more scatter from {th[0]:+.1f} to {th[-1]:+.1f} in thickness. "
+            f"Pooled over 20, 80 and 320 kicks at stiffness 1e10 (18 seeds): thickness "
             f"{p['thickness']['difference']:+.2f} (Welch t {p['thickness']['welch_t']:.1f}), vertical temperature "
-            f"{p['temp_vertical']['difference']:+.2f} (t {p['temp_vertical']['welch_t']:.1f}).")
+            f"{p['temp_vertical']['difference']:+.2f} (t {p['temp_vertical']['welch_t']:.1f}), against about +1.5 at "
+            f"stiffness 1e8; 10 kicks was left out of that pool after the data had been seen.")
 
 
 def d15_text():
@@ -132,27 +138,65 @@ def d15_text():
 
 
 def big_text():
-    """60,000-sphere 3D bulk (evidence/E0178-E0179-g6-judge-w20.json and -w60.json)."""
-    path = HERE / "evidence" / "E0178-E0179-g6-judge-w20.json"
-    late = HERE / "evidence" / "E0178-E0179-g6-judge-w60.json"
-    if not path.exists():
+    """60,000-sphere 3D results (newest of evidence/E0216-spread.json, E0212-spread.json; runs from
+    E0213-results.json and E0217-g6-results.json)."""
+    ev = HERE / "evidence"
+    spf = next((ev / f for f in ("E0216-spread.json", "E0212-spread.json") if (ev / f).exists()), None)
+    if spf is None:
         return ""
-    j = json.loads(path.read_text())
-    pc = j["quantities"]["plate_contact"]
-    others = max(abs(v["sigmas"]) for k, v in j["quantities"].items() if k != "plate_contact")
-    lt = json.loads(late.read_text())["quantities"]["plate_contact"]
-    return ("**3D, 60,000 spheres (width 100, depth 5.42).** Gamma 6, f* 0.84: grapenuts at stiffness 1e8 with 20 "
-            "kicks, seed 1, against sequel's engine over 1,020 cycles: every bulk quantity within "
-            f"{others:.1f} block standard deviations except the plate-contact fraction, "
-            f"{pc['sigmas']:+.1f} ({pc['candidate_mean']:.5f} against {pc['baseline_mean']:.5f}, "
-            f"{100 * (pc['candidate_mean'] / pc['baseline_mean'] - 1):+.2f} percent): **fail**. Over cycles 20 to 120 "
-            "both runs are still drifting in centre-of-mass height and thickness; judged over cycles 60 to 120 (baseline "
-            "blocks of 60 cycles), where neither drifts in plate contact, it is "
-            f"{lt['sigmas']:+.1f}, still a fail. One seed of each code; the engine's seed-to-seed spread at this size "
-            "is not measured. A run at stiffness 1e10 with 320 kicks is running. CPU seconds per "
-            "cycle: grapenuts 139, engine 60. Gamma 3, f* 0.44: grapenuts completes 120 cycles (190 CPU seconds per "
-            "cycle); sequel's engine stops in cycle 1 at all three seeds tried and there is no 3D C code, so there is "
-            "no baseline. Gamma 5, f* 0.44: grapenuts still running.")
+    sp = json.loads(spf.read_text())
+    runs = json.loads((ev / "E0213-results.json").read_text())["runs"]
+    if (ev / "E0217-g6-results.json").exists():
+        runs += json.loads((ev / "E0217-g6-results.json").read_text())["runs"]
+    names = dict(zcm="height of the centre of mass", thickness="thickness", ke_vertical="vertical kinetic energy",
+                 ke_horizontal="horizontal kinetic energy", temp_vertical="vertical temperature",
+                 temp_horizontal="horizontal temperature", plate_contact="plate-contact fraction")
+    w20, w60 = sp["windows"]
+    eng = sorted(int(s) for s in sp["engine_seeds"])
+    lines = ["**3D, 60,000 spheres (width 100, depth 5.42), Gamma 6, f* 0.84.** Each grapenuts setting is set against "
+             f"fresh starts of sequel's engine (seeds {', '.join(map(str, eng))}), every run measured over the same "
+             "cycles (20 to 120, and 60 to 120). The table gives each setting's mean over its seeds as the difference "
+             "from the engine seeds' mean, in percent and in engine seed-to-seed standard deviations (sd); a setting "
+             "passes if every quantity is within 3.61 sd in both windows. With "
+             f"{len(eng)} engine seeds the standard deviation is itself rough (it could be half to several times "
+             "larger). Judged with the referee's rule against the engine's seed-1 long run (cycles 20 to 120), the "
+             "engine's own fresh seeds fail "
+             f"{sum(not v['passes'] for v in w20['engine_seed_judged'].values())} of {len(w20['engine_seed_judged'])}"
+             " (plate-contact fraction "
+             + ", ".join(f"seed {s} {v['sigmas']['plate_contact']:+.2f}" for s, v in sorted(w20['engine_seed_judged'].items()))
+             + " block standard deviations), so that rule alone overstates differences between fresh starts at this "
+             "size. The engine's seed 3 stopped in cycle 69 with overlapping spheres (a non-physical state of the "
+             "engine); its seed 5 had written no checkpoint after almost 3 hours when the table was built.", "",
+             "| quantity | engine seed sd, % (20-120 / 60-120) | " +
+             " | ".join(f"stiffness {k} kicks, seeds {', '.join(str(x) for x in v)} (20-120 / 60-120)"
+                        for k, v in sp["grapenuts"].items()) + " |",
+             "|---|---|" + "---|" * len(sp["grapenuts"])]
+    for q in w20["quantities"]:
+        a, b = w20["quantities"][q], w60["quantities"][q]
+        cells = []
+        for k in sp["grapenuts"]:
+            x, y = a["settings"][k], b["settings"][k]
+            cells.append(f"{x['diff_percent']:+.2f}% ({x['mean_sds_from_engine']:+.1f} sd) / "
+                         f"{y['diff_percent']:+.2f}% ({y['mean_sds_from_engine']:+.1f} sd)")
+        lines.append(f"| {names.get(q, q)} | {a['engine_seed_sd_percent']:.3f} / {b['engine_seed_sd_percent']:.3f} | "
+                     + " | ".join(cells) + " |")
+
+    def cost(code, k, kicks, g):
+        rs = [r for r in runs if r["code"] == code and r["stiffness"] == k and r["kicks"] == kicks and r["gamma"] == g
+              and r["outcome"] == "completed"]
+        return ", ".join(f"{r['cpu_seconds_per_cycle']:.0f}" for r in sorted(rs, key=lambda r: r["seed"])) or "-"
+    lines += ["", "Survival and CPU seconds per cycle on Hatteras (one value per seed). Every grapenuts run listed "
+              "completed 120 cycles with no slow episode.", "",
+              "| condition | sequel's engine | grapenuts 1e10, 20 kicks | grapenuts 1e8, 20 kicks | grapenuts 1e8, 10 kicks |",
+              "|---|---|---|---|---|",
+              f"| Gamma 6, f* 0.84 | 60 (seed 1), {cost('engine', None, None, 6)} | {cost('grapenuts', 1e10, 20, 6)} | "
+              f"{cost('grapenuts', 1e8, 20, 6)} | {cost('grapenuts', 1e8, 10, 6)} |",
+              f"| Gamma 3, f* 0.44 | stops in cycle 1 (3 seeds); no baseline | {cost('grapenuts', 1e10, 20, 3)} | "
+              f"{cost('grapenuts', 1e8, 20, 3)} | {cost('grapenuts', 1e8, 10, 3).replace('-', 'running')} |",
+              f"| Gamma 5, f* 0.44 | no baseline | {cost('grapenuts', 1e10, 20, 5).replace('-', 'running')} | "
+              f"{cost('grapenuts', 1e8, 20, 5)} | {cost('grapenuts', 1e8, 10, 5).replace('-', 'running')} |",
+              "", "Stiffness 1e10 with 320 kicks (seed 1) cost 254 CPU seconds per cycle at Gamma 6."]
+    return "\n".join(lines)
 
 
 def trend_tables(trend):
@@ -224,7 +268,7 @@ def main():
            d15_text(), "",
            big_text(), "",
            "## Overview", "",
-           "| setting | seeds | survived 120 cycles | bulk at the three conditions with a one-state baseline | two-state condition (baseline state / calm state) | CPU hours for one seed of the grid |",
+           "| setting | seeds | survived 120 cycles | bulk at the three conditions with a one-state baseline | two-state condition (baseline state / calm state) | CPU hours for one seed of the grid (mean over seeds) |",
            "|---|---|---|---|---|---|"]
     for k, n in settings:
         sel = [r for r in rows if (r["stiffness"], r["steps"]) == (k, n)]
@@ -234,12 +278,15 @@ def main():
                   and (r["cond"]["gamma"], r["cond"]["f_star"], r["cond"]["depth"]) != TWO_STATE]
         two = [r for r in sel if r.get("bulk_passes") is not None
                and (r["cond"]["gamma"], r["cond"]["f_star"], r["cond"]["depth"]) == TWO_STATE]
-        s1 = [r for r in sel if r["seed"] == min(seeds)]
-        cpu = sum(r["run"]["cpu_seconds"] for r in s1) / 3600
+        per_cond = {}
+        for r in sel:
+            per_cond.setdefault((r["dim"], r["cond"]["gamma"], r["cond"]["f_star"], r["cond"]["depth"]), []).append(
+                r["run"]["cpu_seconds"])
+        cpu = sum(sum(v) / len(v) for v in per_cond.values()) / 3600
         out.append(f"| stiffness {k:.0e}, {n:.0f} kicks | {', '.join(map(str, seeds))} | {len(done)} of {len(sel)} | "
                    f"{sum(r['bulk_passes'] for r in judged)} of {len(judged)} pass | "
                    f"{sum(r['bulk_passes'] for r in two)} / {sum(not r['bulk_passes'] for r in two)} | "
-                   f"{cpu:.1f} ({len(s1)} of 13 conditions finished) |")
+                   f"{cpu:.1f} ({len(per_cond)} of 13 conditions finished) |")
     out.append("")
     for k, n in settings:
         out += [f"## Stiffness {k:.0e}, {n:.0f} kicks per contact time", "",
@@ -260,7 +307,7 @@ def main():
                 else:
                     bulk = "pass" if r["bulk_passes"] else "**fail**"
                     if (g, f, d) == TWO_STATE and not r["bulk_passes"]:
-                        bulk = "**fail** (calm state)"
+                        bulk = "calm state (not counted)"
                     q, v = max(r["quantities"].items(), key=lambda kv: abs(kv[1]["sigmas"]))
                     worst = f"{NAMES[q]} {v['sigmas']:+.1f} ({v['candidate_mean']:.3g} vs {v['baseline_mean']:.3g})"
                 share, _, _ = contacts(ru["path"])

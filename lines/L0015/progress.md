@@ -57,6 +57,25 @@ row: continue_loop.sh keeps it (it only removes steps with a non-completed
 ramp.jsonl row), and ramp.py (commit cc58ee7 on) resumes it from its last
 whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
+## Dec 2 07:15Z run (service timer)
+
+- Snapshot: `evidence/E0185/progress-20261202.json`,
+  `evidence/E0204/progress-20261202.json` (script `tools/l0015_loop_progress.py
+  OUT EXP NOTE <mirror job dirs>`; reads each step's summary.json, which is
+  rewritten at every cycle end, so `cycles_completed` gives in-step progress).
+- No loop past 4.6. In-step cycles (of 25): 0.33 20, 0.38 (4.55) 12, 0.57 19,
+  0.65 10, 0.74 18, 0.84 24; 0.44/0.50 still in cycle 2 of 4.6 (summary last
+  written Nov 30 17:47Z/17:58Z, ~37 h); 0.30 in cycle 2 of 4.55 since Dec 1 22:12Z.
+  Zero gains/audit failures anywhere.
+- E0204 (f* 0.27): 2.1 COMPLETED (E0204 expectation (i) holds), then 2.15,
+  2.2, 2.25, 2.3; in 2.35. Per-step cost falling (3.4 h at 2.1 -> 1.4 h at 2.3).
+- Line state now has the checker's statement: E0185's 'no step freezes'
+  prediction already failed (f* 0.27, 2.05 up). When writing E0185's outcome:
+  falsified on frozen time, cite step-021-g2.05 of A0781.
+- When redrawing: f* 0.27 up-branch 2.1 is marked as following a double step
+  (checker, Dec 1 review).
+- Timer set for Dec 3 ~07:18Z.
+
 ## Dec 1 19:46Z run (service: 166896 ended FAILED)
 
 - f* 0.27 (E0185, job 166896, A0781): way down 3.0 -> 2.0 clean (21 steps,
@@ -114,12 +133,8 @@ whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
 ## What's next
 
-1. `program jobs`: follow E0185 (mirror: out/loop/step-*/summary.json and
-   audit.json; ramp.jsonl itself is not mirrored). Dec 1 06:40Z state in
-   `evidence/E0185/progress-20261201.json`: no energy gains, no audit
-   failures; 0.30 done 4.35-4.45, at 4.5; 0.27 at step 18 (2.1, first way
-   down); others in step 83/84 (4.55/4.6), 1.2-2.1 CPU-h per cycle;
-   0.44/0.50 still in cycle 2 (expensive, >= ~59 CPU-h).
+1. `program jobs`, then `tools/l0015_loop_progress.py` on the mirror dirs
+   (E0185 and E0204); compare with the Dec 2 snapshot above.
 2. Label new E0185 steps (above 4.6 and f* 0.27/0.30's new steps) once
    several exist: running jobs have no artifact yet, so wait for an end
    (7-day limit ~Dec 7 17:50Z) or a continuation, then run
