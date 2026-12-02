@@ -7,6 +7,9 @@
 # height field four times a cycle, checkpoint every 5 cycles, no CPU cap.
 # Output: $ROBOROBO_OUT/loop.  (E0214 restart of f* 0.30, 0.33, 0.38; D0195.)
 set -e
+# keep the height field four times a cycle (field_recorder.py keeps none unless
+# this is set; E0206 and E0214 ran without it)
+export SEQUEL_FIELD_FRAMES="${SEQUEL_FIELD_FRAMES:-0,8,16,24}"
 f="$1"; g="$2"; src="$3"
 out="${ROBOROBO_OUT:-/tmp}/loop"
 uv run python tools/l0016_jump_start.py "$src" "$out" --gamma "${g%%,*}" --fstar "$f"
