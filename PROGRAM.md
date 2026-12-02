@@ -661,6 +661,23 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), service run for a failed Gamma-6 job (ran Dec 2 02:28Z)
+
+Started by the service (the f\* 0.74 down loop of E0206 ended FAILED).
+Summary: `sessions/2026-12-01-L0016-4.json`.
+
+- Current state: going down from its Gamma 6 start, f\* 0.74 completed
+  Gamma 5.9 to 5.6 and then stopped on overlapping spheres in the first
+  cycle at 5.5, after three CPU-hours in that one cycle
+  (`evidence/E0206-interim-2.json`). Starts at f\* 0.27, 0.44, 0.50 and
+  0.65 have written no checkpoint for about five hours, 0.57 for one; only
+  0.74 and 0.84 have finished theirs.
+- f\* 0.30, 0.33 and 0.38 restarted at Gamma 6 from their own patterned
+  layer of the baseline loops near Gamma 4 (D0195, E0214, six Hatteras
+  jobs), instead of waiting for a neighbouring frequency.
+- Next: a timer at about 08:40Z checks the stalls and the first restarted
+  holds; finished loops get period and shape labels and pictures.
+
 ### L0016 (baseline fast pass), service run for failed Gamma-6 jobs (ran Dec 1 23:18Z)
 
 Started by the service (six E0206 jobs ended FAILED). Summary:

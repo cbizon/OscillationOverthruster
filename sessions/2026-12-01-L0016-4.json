@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-01",
+ "line_id": "L0016",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the f* 0.74 down loop of the Gamma-6 baseline runs failed. After completing its 100-cycle start and the steps from Gamma 5.9 to 5.6, the layer hit overlapping spheres in the first cycle at Gamma 5.5, so a layer that already has a pattern can still fail this way. Five other frequencies have written no checkpoint for one to five hours in their Gamma 6 start. So instead of waiting on them, f* 0.30, 0.33 and 0.38 were restarted at Gamma 6 from their own patterned layers near Gamma 4.",
+ "experiments": [
+  {
+   "experiment_id": "E0206",
+   "question": "Can the unmodified engine reach the patterns that repeat every four cycles, above Gamma 5.5, if it starts at Gamma 6 instead of climbing from below?",
+   "what_was_done": "Collected the failed f* 0.74 down loop and read each of its steps. For every loop still running, read how many cycles it has done and when it last wrote a checkpoint (the checker's request).",
+   "result": "At f* 0.74 going down, the start held its 100 cycles and the steps at Gamma 5.9, 5.8, 5.7 and 5.6 completed with clean energy checks. The layer alternated between about 47 and 200 collisions per sphere from one cycle to the next. At Gamma 5.5 the first cycle took 3.2 CPU-hours, with about 98 thousand collisions per sphere, most of them tiny plate collisions, and ended with two spheres overlapping at 98% of the cycle. Only f* 0.74 and 0.84 have finished the Gamma 6 start. The starts at f* 0.27, 0.44, 0.50 and 0.65 wrote their last checkpoint 4.8 to 4.9 hours before the check, after their first 10 to 20 cycles had taken a few CPU-minutes. f* 0.57 had gone 1.1 hours without one. The f* 0.84 up loop, which the checker saw stuck, got through and has gone up to 7.0 and back down to 5.6.",
+   "takeaway": "The down loop at f* 0.74 stopped at 5.5, above 4.4, as expected. The expectation that at least seven of ten starts complete now needs four of the five stalled frequencies to get through, so it will likely fail. The failure is not only a problem of the loose start: a patterned layer fails the same way when Gamma is lowered."
+  },
+  {
+   "experiment_id": "E0214",
+   "question": "Started at Gamma 6 from their own patterned layer instead of the engine's loose start, can f* 0.30, 0.33 and 0.38 hold Gamma 6 for 100 cycles and run the same down and up loops, and does their pattern there differ from the one they started with?",
+   "what_was_done": "Took the final state of each frequency's highest completed step on the way up in the baseline loops (f* 0.30 at Gamma 4.25, stripes 33 sphere diameters apart; f* 0.33 at 4.35 and f* 0.38 at 4.0, mixed, 25 diameters). Each was set directly to Gamma 6.0 the same way the ramp changes Gamma between steps, and six Hatteras jobs run the same down and up loops as before. A local test of two cycles from the f* 0.30 state at Gamma 6.0 completed with a clean energy check.",
+   "result": "Submitted. All six job logs show the jump from the starting Gamma to 6.0. No results yet.",
+   "takeaway": "This answers the checker's concern that borrowing a neighbouring frequency's pattern would carry its wavelength along. Whether the start was simply kept will be judged by comparing the wavelength at the end of the 100-cycle hold with the starting one."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Label every completed high-Gamma step of the f* 0.74 and 0.84 loops now, as a Hatteras job next to the data, rather than waiting for the loops to end",
+   "rationale": "These two frequencies already have about 30 completed steps between Gamma 5.6 and 7.0. That is enough to check the paper's every-four-cycle points (f) to (h), whatever happens to the stalled frequencies."
+  },
+  {
+   "direction": "Hold the baseline for 300 cycles at four points where it disagrees with the paper: f* 0.30 at Gamma 3.6 and 4.0, and f* 0.74 at Gamma 3.2 and 4.0",
+   "rationale": "Separates unsettled 25-cycle steps from a real difference with the paper, and tests the onset lag the checker pointed out."
+  },
+  {
+   "direction": "Relabel the fast-pass diagrams with a strength threshold relative to the near-flat level at each frequency",
+   "rationale": "The fixed 0.5 D^2 threshold hides patterns at f* 0.5 and above in every line that uses it."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 782.2,
+   "limit": 10000
+  },
+  "disk_gb": {
+   "spent": 2.7,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T02:28:00Z",
+  "actual_start": "2026-12-02T02:28:37Z",
+  "ended": "2026-12-02T02:44:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.018,
+  "cores_available": 34.1,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0206",
+    "reason": "Thirteen Hatteras loops still running, eight of them in starts with no checkpoint for hours; a job ending or the 08:39Z wake timer restarts the line."
+   },
+   {
+    "experiment_id": "E0214",
+    "reason": "Six Hatteras loops submitted this run (2-day limit)."
+   }
+  ],
+  "limits_hit": "none. pmset is not available on this Linux machine, so sleep and wake could not be checked; command times show no gap. Local CPU was a 64-second test of the jumped start. The failed job used 5.02 CPU-hours on Hatteras; the weekly figure, 782.2 CPU-hours (8% of 10,000), is the one program check reports. Scratch: only this run's own files in sequel-data/tmp were removed (another line's L0023 folder was left alone, B0014). A temporary stall table was written to /tmp outside the program folders and deleted within the run."
+ }
+}
