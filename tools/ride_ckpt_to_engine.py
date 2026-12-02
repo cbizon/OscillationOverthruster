@@ -42,6 +42,15 @@ def main(folder):
     en = np.zeros(8)
     en[:7] = d["en"][:7]
     d["en"] = en
+    # counters: the first 14 (C_PP .. C_EGAIN) mean the same in both engines;
+    # the unmodified engine has 20 slots (granular/edmd.py NCOUNT), ride
+    # versions 19 to 26. Keep the shared 14, zero the rest (counts only; the
+    # audit and energy-gain check use per-cycle changes).
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from granular import edmd
+    cnt = np.zeros(edmd.NCOUNT, dtype=np.int64)
+    cnt[:14] = d["cnt"][:14]
+    d["cnt"] = cnt
     np.savez(src, **d)
     print(f"converted {src}: cycle {int(d['cycle'])}, {S.shape[0] - 1} spheres, all free")
 

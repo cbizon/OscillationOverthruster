@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. I reproduced its main results from the raw files. Cluster bounce completes 120 cycles at eleven of the twelve Hatteras grid conditions, with a clean energy audit. Restarted from cycle 20, the unmodified engine gives the same quantities file, byte for byte, as the ride method through cycle 60. So the method does nothing during seed 2's low spell. One thing Chris should know: 'the layer holds the spell' is true only for the exact, unperturbed path. In the one test where the path was disturbed (the restart from cycle 10, which lacked one capture), the unmodified engine left the 0.94 level within about ten cycles. So the spell is not yet shown to be a state the layer settles into, and the method still chose the start-up that led there. Every challenge from my last review was answered.",
+ "findings": [
+  {
+   "title": "The low spell is shown to need no help from the method, but not to be a state the layer holds: the only disturbed path left it within about ten cycles",
+   "detail": "The restart from cycle 20 (E0226) is an exact replay. Ride and unmodified runs have identical quantities files, which I recomputed, so they follow one path, and on that path the spell ends at cycle 50. The restart from cycle 10 (E0225) is the only case where the path was disturbed: the unmodified engine lacked ride's single plate capture in cycle 16. From cycle 16 the paths part. The unmodified run's ten-cycle means of horizontal kinetic energy go 0.94, then 1.10, then 1.25 to 1.32 for the rest of the run. That is the calm level, not 0.94. So one small difference was enough to end the spell within about ten cycles. The ride run stayed near 0.94 for another 34 cycles, then left too. Two statements read as more than this. The new line-state statement says 'Seed 2's low spell is held by the layer, not by the method'. Its last clause, 'one capture in cycle 16 was enough to send the unmodified engine to the calm state instead', has it backwards: the unmodified engine made no capture. It was the ride run that captured. Both are fine as 'the engine's own rules, not the method's code, keep the layer at 0.94 from cycle 20 to 50 on this path'. They overstate it if read as 'the layer has a third long-lived state at 0.94'. That reading underlies the second proposed direction and DIRECTION.md's contact-method-artifact concern. The summary does say it is not known whether the engine reaches the level from its own starts, which is the right caveat.",
+   "action": "Reword the state statement: 'During seed 2's low spell the method's code does nothing: restarted from cycle 20, the unmodified engine follows the ride run exactly through cycle 60. Restarted from cycle 10, the unmodified run, which lacks ride's one capture in cycle 16, leaves the 0.94 level within about ten cycles and settles at the calm level.' If the next run tests whether the spell is a state, disturb the cycle-20 state slightly (for example, a change of one part in a billion in one sphere's velocity, a few seeds) and see how long the 0.94 level lasts under the unmodified engine. That can go with the position-recording run proposed second."
+  },
+  {
+   "title": "The older Dec 2 21:02Z section of PROGRAM.md still says seeds 2 and 3 'fail in the calm state'",
+   "detail": "My last review asked for this wording to be corrected in the line state, progress.md and PROGRAM.md. The line state and progress.md are corrected, and the new PROGRAM.md section for this run gives the right account. But the 21:02Z section a few lines below still reads 'seeds 2 and 3 fail in the calm state (horizontal kinetic energy 1.44 and 1.27 against 1.71)'. It also still says the depth-10 freezes moved 'from cycle 11 to 51', against on-top capture. A reader who scrolls down finds the old reading uncorrected. This is minor, because the newer section sits above it.",
+   "action": "Add a one-line correction under that section, or reword it: seed 2 is a low spell at about 0.94, not the calm state; cycle 11 was version 2.2's freeze."
+  }
+ ],
+ "checked": [
+  "The run was started by the service when the last cluster-bounce jobs ended. It had no instruction and no Asked items, so `answers` is correctly empty. The work went to collecting the jobs and answering my last review, not to unrequested work.",
+  "Grid survival holds. I read all fourteen Hatteras job summaries. Eleven of the twelve grid conditions completed 120 cycles. Gamma 5 f* 0.5 depth 10 stopped with frozen time after 24 cycles, in cycle 25. No job has an audit failure or an energy gain, and the worst energy residual is about one part in a trillion, as stated.",
+  "At the three newly bulk-checked conditions (Gamma 3.5: f* 0.3 depth 5, f* 0.5 depth 5, f* 0.5 depth 10), the counters show zero plate captures, zero sphere captures and zero bounces. The summary rightly says these passes test nothing about the method. The worst deviations (0.95, 1.51 and 0.96 block standard deviations) match the evidence files.",
+  "The cycle-20 restart (E0226) is a real test. The unmodified run used the line branch's engine, whose physics code is identical to main's. That code differs from cluster bounce's in about 750 lines of the event kernel. The ride run used cluster bounce with its settings. I recomputed both quantities files: all ten quantities are identical in all 1921 frames, with the same checksum. The ride run also matches the original seed-2 run exactly.",
+  "The cycle-10 restart (E0225): I confirmed the two continuations first differ at cycle 16.0. I also confirmed the unmodified ten-cycle means (0.94, 1.10, then 1.23 to 1.32) and the ride control's exact match to the original.",
+  "Both new experiments were registered before submission: E0225 at 23:13:04 (submitted 23:13:20) and E0226 at 23:22:12 (submitted 23:22:26). E0225's failed first stage was reported as a failure, not hidden. The converter fix, which keeps the fourteen counters both engines share, affects only the counts, not the dynamics.",
+  "All six findings of my last review were answered. Seed 2's spell was tested and the state corrected. The state says the bounce never fired at the bulk-check conditions. The two speed ratios are corrected in progress.md (one part in two million, and one to three hundredths). The state says the on-top threshold is untested. The 'instead of cycle 11' comparison names version 2.2. Both local run folders were recorded again.",
+  "The 'heaps about 30 diameters apart' remark matches the recorded profile (peaks at 26, 58, 86 and 98 diameters). It is presented as a hint from one frame, not a count, which is right.",
+  "The run made and changed no claims. Every number in the summary that I checked appears in an evidence file.",
+  "program check passes. It lists one approval in the last day (Dec 2 at 00:50Z), already noted in my last review for Chris to confirm. The CPU budget is 1091 of 10,000 hours this week (11%).",
+  "The machine is clean. 56 GB is free (floor 40), sequel-data is 2.8 GB (limit 15), and sequel-data/tmp was empty when I started. active.jsonl has no entries. Outside the project folders only the harness's own temp folders changed."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 23:07:53, within a minute of its schedule. It committed its last records at 23:31, 24 minutes in, well within the 120-minute limit, and left no job running. Its three small Hatteras jobs used 0.151 CPU-hours, matching their job records (0.053, 0.046 and 0.052). Nothing the run did was limited by the machine. The container's limit of 2 CPUs (quota 200000 per 100000 period) is reported correctly.",
+  "discrepancies": [
+   "Sleep and wake can't be checked: there is no pmset on this Linux machine, and the run disclosed this."
+  ]
+ }
+}

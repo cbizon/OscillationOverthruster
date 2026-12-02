@@ -179,6 +179,45 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
+## Status (Dec 2, 23:07Z run: started by the service, E0223 jobs ended)
+
+All collected; nothing in flight.
+- E0222 (local v2.5) DONE, supported: 3 of 5 Gamma 5 complete (f0.3 d5,
+  d15; f0.5 d15), v2.4 1 (f0.3 d10 v2.4 run was STOPPED UNDECIDED in cycle
+  11; v2.2 froze there in 11 -- compare against v2.2, not v2.4). f0.3 d15:
+  v2.4 froze in 17 but v2.2 had passed 68 when stopped (bounce partly
+  recovers what on-top broke). Froze: f0.3 d10 cycle 51, f0.5 d10 cycle 43.
+  Evidence recollected (tools/e0221_collect.py), old notes kept under
+  'interim_note_...' and 'trace_b1_c120_loop', plus 'final'. A0859, A0861
+  re-recorded (checker's item).
+- E0223 (Hatteras v2.5) DONE, supported by the registered rule: 11 of 12
+  grid conditions complete; G5 f0.5 d10 froze cycle 25 (167678). Audit
+  clean, no gains, 1.2 CPU-h. Bulk at the three E0100-baseline conditions
+  (G3.5 f0.3 d5, f0.5 d5, f0.5 d10): pass, but 0 captures 0 bounces there:
+  tests nothing (evidence/E0223-bulk-g35-*.json; baselines rebuilt with new
+  tools/ride_make_baseline.py into runs/E0223 = A0880).
+  Bounce never fired at G3.5 f0.3 d10 either (checker's item).
+- E0225/E0226 (checker's item: seed 2's 0.94 spell). Seed 2's captures:
+  cycles 1-2 (46 plate, 3 sphere), one plate capture cycle 16, nothing after.
+  E0225 (restart at cycle 10): ride control identical to A0874; unmodified
+  identical until cycle 16.0 (the capture), then 1.10, then calm ~1.27 to 120.
+  Inconclusive by registration. E0226 (restart at cycle 20, to 60):
+  unmodified IDENTICAL to ride frame by frame, 0.94 to cycle 50. So the
+  spell is held by the unmodified rules; the method only made the start.
+  Open: is 0.94 a 5-half-wavelength pattern (L0024: calm 4, usual 3)? Needs
+  positions (long_contact records no positions).
+- tools/ride_ckpt_to_engine.py now converts counters too (v2.5 has 26,
+  engine 20; keep first 14). First E0225 job 167699 FAILED on that.
+- tools/ride_e0225_collect.py A_START A_UNMOD A0874 [EXP]: continuation
+  comparisons.
+- Checker's speed wording (Dec 2 21:02Z summary): touch at ~5e-11 is one part
+  in two million of v_capture 1e-4 (not 'one in a hundred billion'); wedged
+  bounces 1.1e-6 to 2.9e-6 = 1-3 hundredths of v_capture (not 'a millionth').
+  Corrected in this run's summary; old summary not rewritten.
+- On-top threshold 0.5 untested at 0.25/0.75: now in line state; run them
+  when v2.6 is tried.
+- Old wake timers (Dec 3 02:29Z, Dec 3 10:01Z) are stale: nothing to do.
+
 ## Status (Dec 2, 21:02Z run: Chris pressed Start, no new instruction)
 
 Took the next open item, the Gamma 5 freezes (D0208).
@@ -395,23 +434,17 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
 
 ## Next
 
-1. Collect E0223's last two jobs (167675, 167680), rerun
-   `uv run python tools/ride_grid_collect.py E0223`, bulk at the three
-   conditions with unmodified baselines (E0150's way), write the outcome.
-2. Collect E0222 local: the f0.5 d15 run (wrapper pid 1652); recollect
-   with `python3 tools/e0221_collect.py E0222` (it overwrites the evidence:
-   re-add the 'interim'/'trace_b1_c120_loop' notes or move them), write
-   E0222's outcome. Then v2.6 (wedged capture, see status) on a branch from
-   method/ride-bounce, local trace at G5 f0.3 d10 (trace driver froze v2.5
-   in cycle 47) and the five Gamma 5 conditions, max 2-3 local processes.
-   Also explain the churn at d10 (0.97M cascades in 50 cycles): what frees
-   riders besides touches.
+1. v2.6 (wedged capture, see Dec 2 21:02Z status) on a branch from
+   method/ride-bounce: local trace at G5 f0.3 d10 and the five Gamma 5
+   conditions (max 2-3 local processes); with it the on-top threshold at
+   0.25 and 0.75. Then the G5 f0.5 d10 freeze (Hatteras 167678, cycle 25).
+   Explain the churn at d10 (0.97M cascades in 50 cycles).
+2. Seed 2's 0.94 spell: what pattern is it (needs a position-recording run
+   from A0885's cycle-20 checkpoint, like L0024's E0220)? Proposed only.
 3. Apply Chris's answers when they come (settled-state start; third
    unmodified seed; D0144; B0012). Defaults stand meanwhile.
 4. Then 3D Gamma 5 f* 0.44.
 
 ## Jobs in flight
 
-- Hatteras E0223: 167675 and 167680 (Gamma 5 depth 15).
-- Local E0222 (in sequel-data/runs/active.jsonl): the lc run at Gamma 5
-  f* 0.5 depth 15 (cap 0.4 CPU-h, nice'd).
+None (Hatteras or local).

@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "167700",
+  "experiment_id": "E0225",
+  "line_id": "L0019",
+  "commit": "b44cc2d305c1348fdf495f739aa4ef0d872acf4d",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0019",
+      "commit": "b44cc2d305c1348fdf495f739aa4ef0d872acf4d",
+      "branch": "line/L0019"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "0289be0600c3b310d821522dd273acb7f291effa",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0883",
+      "path": "out/start"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1; R=$(dirname \"$(find \"$ROBOROBO_IN\" -name checkpoint.npz | head -1)\"); cp -r \"$R\" \"$ROBOROBO_OUT/unmod\"; uv run python tools/ride_ckpt_to_engine.py \"$ROBOROBO_OUT/unmod\" && uv run python referee/long_contact.py --engine . --dim 2 --gamma 3.5 --fstar 0.3 --N 1000 --L 100 --depth 10 --seed 2 --cycles 120 --max-cpu-hours 100000 --resume --outdir \"$ROBOROBO_OUT/unmod\"",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0019"
+  ],
+  "sbatch": {
+    "time": "1-00:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0225/20261202T231752Z",
+  "submitted_at": "2026-12-02T23:17:52Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:02:45",
+  "cpu_hours": 0.046,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0225/hatteras-167700",
+  "synced_at": "2026-12-02T23:20:37Z",
+  "ended_at": "2026-12-02T23:20:56Z",
+  "artifact_id": "A0884",
+  "record": "evidence/E0225/hatteras-167700.json"
+}

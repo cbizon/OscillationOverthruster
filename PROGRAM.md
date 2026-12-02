@@ -298,6 +298,27 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0019 (ride method), cluster bounce completes 11 of 12 grid conditions; seed 2's low spell is held by the unmodified rules once start-up puts the layer there (ran Dec 2 23:07Z, started by the service for E0223's jobs)
+
+Session summary: `sessions/2026-12-02-L0019-3.json`. No new instruction.
+
+- Letting slow touches bounce off a riding group (cluster bounce, E0223)
+  completes 120 cycles at 11 of the 12 2D grid conditions on Hatteras (the
+  ride method's version 2.2: 7). Gamma 5 f* 0.5 depth 10 still freezes, in
+  cycle 25. Energy audit clean everywhere. Locally it completes 3 of the 5
+  Gamma 5 conditions (E0222).
+- The bounce never fired at any condition where an unmodified-engine
+  baseline exists. At three of those conditions the method made no capture
+  either, so their passes test nothing.
+- Seed 2 of the bulk check spends cycles 10 to 50 with horizontal kinetic
+  energy near 0.94, below both known states. When restarted from cycle 20,
+  the unmodified engine follows the ride run frame for frame through cycle
+  60 (E0226). So the engine's own rules hold that spell; the method's part
+  was the start-up captures that led there. Restarted from cycle 10, a
+  single capture in cycle 16 sent the unmodified run to the calm state
+  instead (E0225).
+- One frame of the spell shows heaps about 30 diameters apart, against
+  50 to 60 in the other states: a hint of a shorter wave, not a count.
 ### For all lines: the two states at Gamma 3.5, f\* 0.3, depth 10 are renamed (Dec 2, Chris's instruction to L0024)
 
 - The **Calm state** (T0066) is now the **Wave-4 state**, and the **Usual
