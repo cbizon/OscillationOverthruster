@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### Dec 2 findings (L0020, a deep 320-kick run collected; started by the service, Dec 2 07:31Z)
+
+- A fifth deep 2D run at stiffness 1e10 with 320 kicks (Gamma 5, f* 0.5,
+  depth 15, seed 2) completed 120 cycles with no slowdown, 558 CPU seconds
+  per cycle; no baseline exists there (E0201). Three more are running.
+- Corrected wording (checker review): at 60,000 spheres, Gamma 6, grapenuts
+  at stiffness 1e8 with 20 kicks is at the edge of sequel's engine's seed
+  spread in plate contact, not inside it: every grapenuts seed lies above
+  every engine seed, about a 5 percent chance of seed noise (E0212). It fails
+  the line's 60,000-sphere rule in vertical kinetic energy and vertical
+  temperature; stiffness 1e10 with 20 kicks passes it only provisionally.
+  Two more engine seeds (E0216) decide.
+
 ### Dec 2 findings (L0020, grapenuts at 60,000 spheres; started by the service, Dec 2 06:30Z)
 
 - Over the same cycles as three fresh starts of sequel's engine (seeds 1, 2,

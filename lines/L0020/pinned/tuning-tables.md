@@ -1,6 +1,6 @@
 # Grapenuts tuning: results per setting
 
-Updated 2026-12-02 06:42Z from evidence/L0020-judge-2026-12-02.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
+Updated 2026-12-02 07:34Z from evidence/L0020-judge-2026-12-02b.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
 
 Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **bulk** = the referee's rule (each quantity's 100-cycle mean, cycles 20 to 120, within 3.62 block standard deviations of a 10-block baseline) against sequel's unmodified engine; 'no baseline yet' where no run of sequel's engine or of the 1998 C code has completed the condition. **worst** = the bulk quantity furthest from the baseline, in block standard deviations, with grapenuts' and the baseline's means. **net** and **cycles** = energy error (energy change minus all booked energy flows, springs' dissipation counted) as a fraction of the booked throughput: summed over the run, and the smallest and largest single cycle; negative is a loss. **gaining contacts** = share of whole spring contacts that ended with more energy than they started with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts then the baseline engine at the same condition on Hatteras.
 
@@ -36,7 +36,7 @@ Stiffness 1e10 with 320 kicks (seed 1) cost 254 CPU seconds per cycle at Gamma 6
 
 | setting | seeds | survived 120 cycles | bulk at the three conditions with a one-state baseline | two-state condition (baseline state / calm state) | CPU hours for one seed of the grid (mean over seeds) |
 |---|---|---|---|---|---|
-| stiffness 1e+10, 320 kicks | 1, 2, 3 | 37 of 37 | 9 of 9 pass | 1 / 4 | 61.0 (13 of 13 conditions finished) |
+| stiffness 1e+10, 320 kicks | 1, 2, 3 | 38 of 38 | 9 of 9 pass | 1 / 4 | 59.3 (13 of 13 conditions finished) |
 | stiffness 1e+10, 20 kicks | 1, 2, 3 | 39 of 39 | 9 of 9 pass | 1 / 2 | 6.7 (13 of 13 conditions finished) |
 | stiffness 1e+09, 80 kicks | 1, 2, 3 | 15 of 15 | 3 of 3 pass | 0 / 3 | 16.2 (13 of 13 conditions finished) |
 | stiffness 1e+08, 80 kicks | 1, 2, 3, 4, 5, 6 | 42 of 42 | 9 of 9 pass | 1 / 2 | 15.1 (13 of 13 conditions finished) |
@@ -85,6 +85,7 @@ Stiffness 1e10 with 320 kicks (seed 1) cost 254 CPU seconds per cycle at Gamma 6
 | Gamma 5, f* 0.5, depth 10 | 2 | 120/120 (0) | no baseline yet |  | -4.8e-06 | -1.4e-05 to +4.6e-06 | 0.041 | 8.5e-05 | 179 / – |
 | Gamma 5, f* 0.5, depth 10 | 3 | 120/120 (0) | no baseline yet |  | -5.3e-06 | -2.4e-05 to +1.0e-06 | 0.059 | 7.8e-05 | 157 / – |
 | Gamma 5, f* 0.5, depth 15 | 1 | 120/120 (0) | no baseline yet |  | -1.3e-05 | -2.8e-05 to +2.3e-05 | 0.048 | 1.3e-04 | 663 / – |
+| Gamma 5, f* 0.5, depth 15 | 2 | 120/120 (0) | no baseline yet |  | -1.2e-05 | -2.8e-05 to +2.6e-06 | 0.046 | 1.1e-04 | 558 / – |
 | Gamma 5, f* 0.44, 3D | 1 | 120/120 (0) | no baseline yet |  | -1.0e-06 | -1.6e-06 to +1.7e-07 | 0.0036 | 5.0e-05 | 48.5 / – |
 | Gamma 5, f* 0.44, 3D | 2 | 120/120 (0) | no baseline yet |  | -9.4e-07 | -1.6e-06 to +5.8e-07 | 0.0036 | 5.7e-05 | 46.3 / – |
 | Gamma 5, f* 0.44, 3D | 3 | 120/120 (0) | no baseline yet |  | -1.0e-06 | -1.7e-06 to +3.0e-07 | 0.0037 | 4.8e-05 | 50.1 / – |

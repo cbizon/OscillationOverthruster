@@ -18,12 +18,25 @@ runs. Three seeds for any setting reported as passing.
   N 2400, L 20), then the 3D 60,000-sphere conditions (N 60000, L 100, depth
   5.42; Gamma 3 f* 0.44 and Gamma 6 f* 0.84 bulk, Gamma 5 f* 0.44 survival).
 
-## State (Dec 2, 06:30Z run; summary sessions/2026-12-02-L0020-2.json)
+## State (Dec 2, 07:31Z run; summary sessions/2026-12-02-L0020-3.json)
+
+This run (started by E0201 job 167112 ending): judged 167112 (G5 f0.5 depth 15
+seed 2, 1e10/320: 120 cycles, 0 slow, 558 CPU s/cycle, no baseline) ->
+evidence/E0201-judge-2026-12-02.json; combined judge file now
+evidence/L0020-judge-2026-12-02b.json (use this for tables). Tables rebuilt.
+Checker review 2026-12-02-L0020-2 acted on: state says 1e8/20 plate contact is
+"at the edge" of the engine spread (every gn seed above every engine seed;
+two-sample t p 0.049 w20, 0.099 w60), 1e8/20 fails D0197 in ke_vertical AND
+temp_vertical (w60), 1e10/20 Gamma 6 pass provisional (ke_vertical w60
+-3.57, p 0.049). tools/tune_spread_60k.py now reports a pooled two-sample
+t-test per setting (t_test field); 3-seed output evidence/E0212-spread-ttest.json.
+
+## Previous run (Dec 2, 06:30Z; summary sessions/2026-12-02-L0020-2.json)
 
 Instruction entries: Nov 29 21:56 (three items, still standing), answers
 Nov 29 23:19/23:21, Dec 1 16:23 ("don't get legalistic... don't fail things
 because of noise"), Dec 1 20:16 (item 1 calm-state line opened as L0024;
-item 2 engine seeds at 60k G6: answered partly this run, see below).
+item 2 engine seeds at 60k G6: answered partly, see below).
 
 Code: clone `~/Projects/experiments/sequel-data/grapenuts`, branch **tune**
 (8ae75b5; engine 486d8eb unchanged).
@@ -58,18 +71,21 @@ Done this run:
 
 1. E0216 ends (~1-2 h): add seeds 5=A?, 6=A? to ENGINE in
    tools/tune_spread_60k.py (or --engine 1=A0706 2=A0798 4=A0796 5=.. 6=..),
-   rerun -> evidence/E0216-spread.json; E0216 outcome; final answer to Chris's
-   Dec 1 item 2 (is the 1e8 excess outside the spread).
+   rerun -> evidence/E0216-spread.json (has t-test now); E0216 outcome; final
+   answer to Chris's Dec 1 item 2 (is the 1e8 excess outside the spread),
+   giving both the 3.61 rule and the t-test p, and the stiffness trend.
 2. E0217 G6 ends (a few hours): add "1e8/10" via --grapenuts
    1e8/10:1=..,2=..,3=..; per-seed tune_judge_60k.py; costs. Then G3, G5.
 3. E0213 G5 1e10/20 (167375, 38/120 at 06:45Z, ~476 s/cycle -> ~11 h more):
    survival, cost -> E0213 outcome.
-4. E0201's last four 320-kick jobs (167109, 167112, 167128, 167131; G5 depth
-   15) -> rejudge (tune_collect/tune_judge), tables, E0201 outcome.
+4. E0201's last three 320-kick jobs (167109, 167128, 167131; G5 depth 15)
+   -> uv run --frozen python tools/tune_judge.py E0201 --out
+   evidence/E0201-judge-<date>.json, merge into a new L0020-judge file (rows of
+   other experiments from L0020-judge-2026-12-02b.json), tables, E0201 outcome.
 5. Final: name cheapest passing setting (1e10/20 vs 1e8/10 by total cost,
    both passing 60k), tables + cost statement vs 1e10/320 and the engine.
    Rebuild tables: uv run --frozen python tools/tune_tables.py
-   evidence/L0020-judge-2026-12-02.json --trend evidence/L0020-no-baseline-trend.json
+   evidence/L0020-judge-2026-12-02b.json --trend evidence/L0020-no-baseline-trend.json
    --states evidence/E0175-states.json --out lines/L0020/pinned/tuning-tables.md
    (without --trend/--states it drops sections).
 
@@ -92,7 +108,8 @@ Open question to Chris: none.
 
 ## Jobs (Hatteras), in flight
 
-- E0201 1e10/320: 167109 167112 167128 167131 (G5 depth 15, seeds 2-3).
+- E0201 1e10/320: 167109 167128 167131 (G5 depth 15, seeds 2-3; ~20 h in at
+  07:35Z, seed 1 took 15-22 h, so ending soon). 167112 collected (A0814).
 - E0213: 167375 (60k G5 f0.44 1e10/20 seed 1, 3-day limit).
 - E0216: 167434 167435 (engine 60k G6 seeds 5, 6), from Dec 2 06:39Z.
 - E0217: 167436-167438 (1e8/10 60k G6 seeds 1-3), 167439 (G3), 167440 (G5),

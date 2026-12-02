@@ -5,7 +5,8 @@ is measured with bulk.py measure over the same cycles (20 to 120 and 60 to 120,
 period 2), so method and baseline share their comparison window. For each bulk
 quantity the engine seeds give a mean and a seed-to-seed standard deviation;
 each grapenuts run is placed against them (difference / seed SD), and its
-setting's mean over seeds likewise. Each engine seed is also judged with the
+setting's mean over seeds likewise, and an ordinary two-sample t-test
+(pooled variance) of the setting's seeds against the engine seeds is given. Each engine seed is also judged with the
 referee's rule (bulk.py judge) against the seed-1 10-block baseline (blocks as
 long as the window, from its first cycle), to show
 whether the engine itself passes seed to seed.
@@ -15,6 +16,7 @@ whether the engine itself passes seed to seed.
 
 import argparse
 import json
+import math
 import statistics as st
 from pathlib import Path
 
@@ -27,6 +29,27 @@ GRAPENUTS = {
     "1e10/320": {1: "A0779"},
 }
 WINDOWS = [(20, 100), (60, 60)]
+
+
+def t_two_sided_p(t, df, n=4000):
+    """Two-sided p-value of Student's t with df degrees of freedom (Simpson's rule on the density)."""
+    t = abs(t)
+    c = math.exp(math.lgamma((df + 1) / 2) - math.lgamma(df / 2)) / math.sqrt(df * math.pi)
+    f = lambda x: c * (1 + x * x / df) ** (-(df + 1) / 2)
+    h = t / n
+    area = f(0) + f(t) + sum((4 if i % 2 else 2) * f(i * h) for i in range(1, n))
+    return max(0.0, 1 - 2 * area * h / 3)
+
+
+def two_sample_t(a, b):
+    """Ordinary two-sample t-test (pooled variance), grapenuts seeds a against engine seeds b."""
+    na, nb = len(a), len(b)
+    if na < 2 or nb < 2:
+        return None
+    sp2 = ((na - 1) * st.variance(a) + (nb - 1) * st.variance(b)) / (na + nb - 2)
+    t = (st.mean(a) - st.mean(b)) / math.sqrt(sp2 * (1 / na + 1 / nb))
+    df = na + nb - 2
+    return dict(t=t, df=df, p_two_sided=t_two_sided_p(t, df))
 
 
 def parse_pairs(items):
@@ -78,7 +101,8 @@ def main():
                     seed_means=gm, mean=m, diff_percent=100 * (m - mu) / abs(mu),
                     seed_sds_from_engine={s: (v - mu) / sd for s, v in gm.items()},
                     mean_sds_from_engine=(m - mu) / sd,
-                    seed_sd=st.stdev(gm.values()) if len(gm) > 1 else None)
+                    seed_sd=st.stdev(gm.values()) if len(gm) > 1 else None,
+                    t_test=two_sample_t(list(gm.values()), list(em.values())))
             w["quantities"][q] = row
         out["windows"].append(w)
     args.out.write_text(json.dumps(out, indent=1, default=float) + "\n")
@@ -87,7 +111,8 @@ def main():
               {s: v["passes"] for s, v in w["engine_seed_judged"].items()})
         for q, r in w["quantities"].items():
             print(f"  {q:15s} engine {r['engine_mean']:.6g} sd {r['engine_seed_sd_percent']:.3f}%  " +
-                  "  ".join(f"{n}: {v['diff_percent']:+.3f}% ({v['mean_sds_from_engine']:+.1f} sd)"
+                  "  ".join(f"{n}: {v['diff_percent']:+.3f}% ({v['mean_sds_from_engine']:+.1f} sd" +
+                            (f", p {v['t_test']['p_two_sided']:.3f})" if v["t_test"] else ")")
                             for n, v in r["settings"].items()))
 
 
