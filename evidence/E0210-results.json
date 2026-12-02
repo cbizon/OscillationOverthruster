@@ -1,0 +1,382 @@
+{
+ "experiment_id": "E0210",
+ "line_id": "L0023",
+ "question": "Asked 3 of Chris's 2026-12-01 19:54 entry: a fast touch on a supported ball (rule 2), with its own pass and fail test written before it runs.",
+ "code": {
+  "branch": "method/roll",
+  "test_and_case_commit": "b518355 (committed with the registration, before running)",
+  "exploratory_followup_commit": "7855f57 (added after the test failed; not part of the registered test)",
+  "script": "tools/roll_fast_touch.py",
+  "test": "tests/test_roll_fast_touch.py"
+ },
+ "artifact": "A0795",
+ "outputs": [
+  {
+   "path": "sequel-data/runs/E0210/fast_touch.json",
+   "bytes": 6668,
+   "sha256": "e6b6df22dcca13eeb7145955d0d9eaf83f5df241973ef4f0dd5916e7dbe56c86"
+  },
+  {
+   "path": "sequel-data/runs/E0210/pytest.txt",
+   "bytes": 2013,
+   "sha256": "2f74a856fc2b3b3b97305a89c63097d38c7f1b8b9bdc2e4761778255046d2f56"
+  }
+ ],
+ "test_result": {
+  "passed": 2,
+  "failed": 2,
+  "failures": [
+   {
+    "test": "fast variant",
+    "assertion": "vn_AB_after >= -1e-14",
+    "value": -0.5874315632656771,
+    "meaning": "After C hits A, A is fast against B (approach 0.85), A and B collide, B leaves the stuck state and is fast against the plate (approach 0.70) and bounces; B then approaches A again at 0.587 at the same instant (and C approaches A at 0.037). The downward resolution of rule 2 and pinned case 4 leaves the pair above approaching. The rules do not say what happens to it; this is a case for Chris."
+   },
+   {
+    "test": "slow variant",
+    "assertion": "CA_approach >= 10 * rest speed",
+    "value": 0.09999999999999998,
+    "meaning": "The variant was set to approach 0.1 exactly, at the test's own threshold; it came out at 0.1 minus one rounding unit. A flaw of the test, not of the rule; every later assertion of this variant holds in the output file (branch slow, A rolling, approach to B 0.005, normal velocity after 6.1e-17, books 3.8e-17, slow-touch loss against the pinned formula 9.4e-17, momentum 6.9e-18), but pytest stops at the first failure, so the test as written fails."
+   }
+  ],
+  "passed_tests": [
+   "the Python collision equals the engine's collide_pp: largest difference 8.9e-16 over 300 random pairs",
+   "separating variant: all assertions"
+  ]
+ },
+ "cases": {
+  "fast": {
+   "variant": "fast",
+   "t": 1.6666666666666667,
+   "CA_approach": 1.0000000000000002,
+   "A_approach_to_B": 0.8499999999999998,
+   "A_vs_B": "fast",
+   "B_approach_to_plate": 0.7025594842542822,
+   "A_mode": "free",
+   "B_mode": "free",
+   "B_vs_plate": "fast",
+   "vn_AB_after": -0.5874315632656771,
+   "vn_Bplate_after": 0.5408197663242795,
+   "vn_CA_after": -0.03713107750745231,
+   "B_unchanged": false,
+   "books": {
+    "ke_before": 3.379752562238118,
+    "ke_after": 1.7430686451525776,
+    "losses": [
+     -0.12812678571428576,
+     -0.08325164378402952,
+     -0.10603912847072819
+    ],
+    "plate_work": -1.3192663591164966,
+    "work_through_stuck_ball_contact": 0.0,
+    "residual": -4.440892098500626e-16,
+    "slow_loss_formula_diff": 0.0
+   },
+   "momentum_x_residual": 0.0,
+   "plate_jx": 0.08069888232232053,
+   "max_gain": -0.08325164378402952,
+   "paths": {
+    "pp_collisions": 2,
+    "plate_collisions": 1,
+    "plate_captures": 0,
+    "slow_touches": 0
+   },
+   "before": {
+    "A": [
+     0.29552020666133955,
+     1.4553364891256062,
+     0.09553364891256061,
+     -1.090584974612103,
+     0.2
+    ],
+    "B": [
+     0.0,
+     0.5000000000000001,
+     0.0,
+     -1.061032953945969,
+     0.0
+    ],
+    "C": [
+     0.5910404133226791,
+     2.4106729782512124,
+     -0.008919259923657719,
+     -2.105025505069977,
+     0.0
+    ]
+   },
+   "after": {
+    "A": [
+     0.29552020666133955,
+     1.4553364891256062,
+     0.08593284844739799,
+     -1.2057608243859117,
+     0.2685331632653061
+    ],
+    "B": [
+     0.0,
+     0.5000000000000001,
+     -0.14246814629866156,
+     -0.5202131876216896,
+     -0.43138981977486784
+    ],
+    "C": [
+     0.5910404133226791,
+     2.4106729782512124,
+     0.223848569162487,
+     -1.287290171041886,
+     0.09642857142857136
+    ]
+   }
+  },
+  "slow": {
+   "variant": "slow",
+   "t": 1.6666666666666667,
+   "CA_approach": 0.09999999999999998,
+   "A_approach_to_B": 0.004999999999999968,
+   "A_vs_B": "slow",
+   "A_theta_dot_after": 0.030568521145078,
+   "A_mode": "rolling",
+   "B_mode": "stuck",
+   "B_vs_plate": null,
+   "vn_AB_after": -6.071532165918825e-17,
+   "vn_Bplate_after": 0.0,
+   "vn_CA_after": 0.06667238773083427,
+   "B_unchanged": true,
+   "books": {
+    "ke_before": 1.7343037776921912,
+    "ke_after": 1.736321910486879,
+    "losses": [
+     -0.0002596267867704567,
+     -0.0013623044716747218
+    ],
+    "plate_work": 0.0,
+    "work_through_stuck_ball_contact": 0.0036400640531329825,
+    "residual": -3.8163916471489756e-17,
+    "slow_loss_formula_diff": 9.432558900623889e-17
+   },
+   "momentum_x_residual": -6.938893903907228e-18,
+   "plate_jx": 0.02800977113093068,
+   "max_gain": -0.0002596267867704567,
+   "paths": {
+    "pp_collisions": 1,
+    "plate_collisions": 0,
+    "plate_captures": 0,
+    "slow_touches": 1
+   },
+   "before": {
+    "A": [
+     0.29552020666133955,
+     1.4553364891256062,
+     0.09553364891256061,
+     -1.090584974612103,
+     0.2
+    ],
+    "B": [
+     0.0,
+     0.5000000000000001,
+     0.0,
+     -1.061032953945969,
+     0.0
+    ],
+    "C": [
+     1.2647762925192871,
+     1.20928234868629,
+     -0.001391959673234161,
+     -1.0659795605681714,
+     -0.2
+    ]
+   },
+   "after": {
+    "A": [
+     0.29552020666133955,
+     1.4553364891256062,
+     0.029203223668500665,
+     -1.0700665696320941,
+     0.061137042290156
+    ],
+    "B": [
+     0.0,
+     0.5000000000000001,
+     0.0,
+     -1.061032953945969,
+     0.0
+    ],
+    "C": [
+     1.2647762925192871,
+     1.20928234868629,
+     0.09294823670175646,
+     -1.089928645094556,
+     -0.19999999999999996
+    ]
+   }
+  },
+  "separating": {
+   "variant": "separating",
+   "t": 1.6666666666666667,
+   "CA_approach": 0.5,
+   "A_approach_to_B": -0.15501881884068897,
+   "A_vs_B": "separating",
+   "A_mode": "free",
+   "B_mode": "stuck",
+   "B_vs_plate": null,
+   "vn_AB_after": 0.15501881884068897,
+   "vn_Bplate_after": 0.0,
+   "vn_CA_after": 0.41080946637479576,
+   "B_unchanged": true,
+   "books": {
+    "ke_before": 1.5390972415511632,
+    "ke_after": 1.5181615602526635,
+    "losses": [
+     -0.020935681298499598
+    ],
+    "plate_work": 0.0,
+    "work_through_stuck_ball_contact": 0.0,
+    "residual": -1.6653345369377348e-16,
+    "slow_loss_formula_diff": 0.0
+   },
+   "momentum_x_residual": 0.0,
+   "plate_jx": 0.0,
+   "max_gain": -0.020935681298499598,
+   "paths": {
+    "pp_collisions": 1,
+    "plate_collisions": 0,
+    "plate_captures": 0,
+    "slow_touches": 0
+   },
+   "before": {
+    "A": [
+     0.29552020666133955,
+     1.4553364891256062,
+     0.09553364891256061,
+     -1.090584974612103,
+     0.2
+    ],
+    "B": [
+     0.0,
+     0.5000000000000001,
+     0.0,
+     -1.061032953945969,
+     0.0
+    ],
+    "C": [
+     1.118197072183887,
+     0.8868272324428355,
+     -0.3158047838487131,
+     -0.8063303462707176,
+     0.0
+    ]
+   },
+   "after": {
+    "A": [
+     0.29552020666133955,
+     1.4553364891256062,
+     -0.2681531824370122,
+     -0.8158172572799851,
+     0.10357142857142856
+    ],
+    "B": [
+     0.0,
+     0.5000000000000001,
+     0.0,
+     -1.061032953945969,
+     0.0
+    ],
+    "C": [
+     1.118197072183887,
+     0.8868272324428355,
+     0.047882047500859726,
+     -1.0810980636028356,
+     -0.09642857142857145
+    ]
+   }
+  }
+ },
+ "port_check_max_diff": 8.881784197001252e-16,
+ "exploratory_cascade_fast": {
+  "touches": 5,
+  "first_touches": [
+   [
+    "A-B",
+    0.5874315632656771,
+    "fast collision"
+   ],
+   [
+    "C-A",
+    0.5654382749668851,
+    "fast collision"
+   ],
+   [
+    "A-B",
+    0.040950320114495564,
+    "fast collision"
+   ],
+   [
+    "B-plate",
+    0.025133509319929415,
+    "plate collision"
+   ],
+   [
+    "A-B",
+    0.01509236853271105,
+    "fast collision"
+   ]
+  ],
+  "last_touches": [
+   [
+    "A-B",
+    0.5874315632656771,
+    "fast collision"
+   ],
+   [
+    "C-A",
+    0.5654382749668851,
+    "fast collision"
+   ],
+   [
+    "A-B",
+    0.040950320114495564,
+    "fast collision"
+   ],
+   [
+    "B-plate",
+    0.025133509319929415,
+    "plate collision"
+   ],
+   [
+    "A-B",
+    0.01509236853271105,
+    "fast collision"
+   ]
+  ],
+  "finished": true,
+  "books_residual": 1.942890293094024e-16,
+  "smallest_approach": 0.01509236853271105,
+  "slow_free_free": 0,
+  "B_stuck_at_end": false,
+  "after": {
+   "A": [
+    0.29552020666133955,
+    1.4553364891256062,
+    -0.004403217579415124,
+    -1.100817465569092,
+    0.5235503959206603
+   ],
+   "B": [
+    0.0,
+    0.5000000000000001,
+    -0.209665754287227,
+    -1.0529162079592171,
+    -0.13507330897644973
+   ],
+   "C": [
+    0.5910404133226791,
+    2.4106729782512124,
+    0.4062777759060955,
+    -0.8097394440647181,
+    -0.0693483703556422
+   ]
+  }
+ },
+ "exploratory_note": "Not part of the registered test. Contacts left approaching after the fast variant's resolution were handled as the engine's search would find them (touches at zero gap, each judged by approach speed, most approaching first): 5 more touches at the same instant (A-B 0.587, C-A 0.565, A-B 0.041, B-plate 0.025, A-B 0.015, all fast), then nothing approaches; books close to 1.9e-16. A slow touch between two free balls would not be covered by rule 3; it did not occur here.",
+ "summary": "Fast branch: C hits A at approach 1.0; A is fast against B (0.85); A-B collide; B is fast against the plate (0.70) and collides with it; books close to 4.4e-16, horizontal momentum exactly, every collision loses energy (largest single change -0.083). Slow branch: A's approach to B 0.005; A rolls on B again; books 3.8e-17. Separating branch: A leaves B at 0.155; B unchanged. The registered test fails on two assertions: the fast variant leaves B approaching A again at 0.587 after B bounces off the plate (a case the rules do not settle), and the slow variant's approach sits one rounding unit below the test's threshold (a test flaw)."
+}

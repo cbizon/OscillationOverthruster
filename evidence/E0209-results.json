@@ -1,0 +1,78 @@
+{
+ "experiment_id": "E0209",
+ "line_id": "L0023",
+ "question": "Asked 2 of Chris's 2026-12-01 19:54 entry: how large is the known error (a rolling ball does not press on the ball under it)?",
+ "code": {
+  "branch": "method/roll",
+  "commit": "28337bf",
+  "script": "tools/roll_known_error.py",
+  "run": "uv run --project <line worktree> --with mpmath python tools/roll_known_error.py OUT.json (from the roll worktree)"
+ },
+ "artifact": "A0794",
+ "outputs": [
+  {
+   "path": "sequel-data/runs/E0209/known_error.json",
+   "bytes": 1281,
+   "sha256": "fc9a08d6060b10620b71461f857b6ed4f5715466df82e86223d508ffb962e68c"
+  },
+  {
+   "path": "sequel-data/runs/E0209/log.txt",
+   "bytes": 1818,
+   "sha256": "5415349654186b70521b19b8448017768188735d4d1aba1aa2741869f6cb15fa"
+  }
+ ],
+ "case": "Case (a) of E0208: ball A lands slowly on ball B (stuck to the plate) at t = 1.6667 (plate phase pi), angle 0.05; ball C lands slowly on A at t = 2.8190 (60% of A's rolling span), angle -0.1. Gamma 2, f* 0.3, all diameters 1, K = 0.4.",
+ "loaded_equation": {
+  "A": "(1 + K) m d a'' = m G sin a - N_C sin(c - a) - F_C (1 + cos(c - a))",
+  "C": "(1 + K) d c'' = G sin c - d a'' cos(a - c) + d a'^2 sin(a - c) + K d a''  (the method's general form, unchanged)",
+  "N_C": "m [G cos c + d a'' sin(c - a) - d a'^2 cos(c - a) - d c'^2]",
+  "F_C": "-K m d (c'' - a'')",
+  "N_A": "m (G cos a - d a'^2) + N_C cos(c - a) - F_C sin(c - a)  (the method keeps only the first term)",
+  "derivation": "Newton's law along A's arc, m d a'' = m G sin a + F_A - f.e_a, with f = N_C n_c + F_C e_c the force of A on C (so -f acts on A at its contact with C); torque on A, K m r^2 w_A' = -r F_A - r F_C with w_A' = d a''/r (B does not spin); eliminating F_A gives the equation. G = g + plate acceleration; a, c angles from straight up of A on B and C on A.",
+  "solve": "The fixed point of 'A with C's force, then C on the new A, repeated' is the solution of the two equations together; it is solved jointly by mpmath odefun at 30 digits, solving the 2 x 2 linear system for a'', c'' at each evaluation. A reference used only to size the error, not part of the method.",
+  "check": "Energy in B's frame, E = T + m G(t)(z_A + z_C), must change only by the integral of m G'(t)(z_A + z_C): residual of the loaded system over t = 2.8190 to 3.5068 is 7.9e-31 (30-digit round-off), so the loaded equations are consistent. The unloaded system misses the same balance by -0.0114 (energy units of one ball's weight times one diameter): the energy the missing load accounts for over that span."
+ },
+ "results": {
+  "t_A_contact": 1.6666666666666667,
+  "t_C_contact": 2.819003898458008,
+  "A_liftoff_method": 3.587228719652235,
+  "C_end_method": 3.587228719652235,
+  "C_end_reason_method": "lower_path_end",
+  "unloaded_ref_first_zero": {
+   "ball": "A",
+   "t": 3.5872287196522357
+  },
+  "loaded_first_zero": {
+   "ball": "A",
+   "t": 3.5832285761869422
+  },
+  "unloaded_ref_check": {
+   "first_zero_is_A": true,
+   "liftoff_diff_vs_method": 4.440892098500626e-16,
+   "max_angle_diff_A": 1.6653345369377348e-16,
+   "max_angle_diff_C": 6.245004513516506e-17
+  },
+  "A_liftoff_loaded": 3.5832285761869422,
+  "A_liftoff_shift": -0.004000143465292982,
+  "A_angle_max_abs_shift": 0.012216333589734119,
+  "A_angle_max_abs_shift_at_t": 3.5832285761869422,
+  "A_angle_shift_at_common_end": 0.012216333589734119,
+  "A_angle_at_liftoff_method": 0.285658882776273,
+  "A_angle_at_liftoff_loaded": 0.2967743353705204,
+  "C_rolling_end_loaded": 3.5832285761869422,
+  "C_rolling_end_shift": -0.004000143465292982,
+  "C_angle_max_abs_shift": 0.004900143141342489,
+  "C_angle_shift_at_common_end": -0.004900143141342489,
+  "loaded_max_ratio_C_load_to_A_own_push": 1.2112981208708469,
+  "loaded_energy_check_residual": 7.888609052210118e-31,
+  "unloaded_energy_check_residual": -0.011357664979672385,
+  "energy_check_t_end": 3.506806108414049
+ },
+ "derived": {
+  "plate_release_time_after_contact": 3.611111111111111,
+  "A_liftoff_before_plate_release_method": 0.02388239145887594,
+  "A_liftoff_before_plate_release_loaded": 0.027882534924168922
+ },
+ "summary": "With C's load, A lifts off 0.0040 time units earlier (3.5832 instead of 3.5872); A's angle moves by up to 0.0122 rad, largest at the end of the common span (0.2968 rad at lift-off instead of 0.2857); C's angle moves by up to 0.0049 rad; C's rolling ends 0.0040 earlier with A. In both runs A lifts off 0.024 to 0.028 time units before the plate would release the stuck ball (t = 3.6111), so this lift-off is mostly the plate's falling acceleration, not A rolling over. The load C puts on A reaches 1.21 times A's own push (A's push without C) in the loaded run. The unloaded reference agrees with the method's stored paths to 1.7e-16 in angle and 4.4e-16 in lift-off.",
+ "judgement": "Falsification test (lift-off shift below 1e-3 and angle shift below 1e-3 rad) not met: both shifts exceed it (0.0040 and 0.0122). Energy check passed (7.9e-31)."
+}
