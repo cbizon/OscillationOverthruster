@@ -1,0 +1,54 @@
+{
+  "host": "hatteras",
+  "job_id": "166817",
+  "experiment_id": "E0178",
+  "line_id": "L0020",
+  "commit": "cc6cf6641583bf78ae36dda91145e9abfcbc6d0b",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0020",
+      "commit": "cc6cf6641583bf78ae36dda91145e9abfcbc6d0b",
+      "branch": "line/L0020"
+    },
+    "grapenuts": {
+      "repo": "/Users/bizon/Projects/experiments/sequel-data/grapenuts",
+      "commit": "8ae75b5b3d1041c955db674656e7f6b82dfa5588",
+      "branch": "tune"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "5736d1302137021135603df12eedb07a97382977",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0580",
+      "path": "out/run"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1; R=$(dirname \"$(find $ROBOROBO_IN -name checkpoint.npz | head -1)\"); cp -r \"$R\" \"$ROBOROBO_OUT/run\"; chmod -R u+w \"$ROBOROBO_OUT/run\"; B=$PWD/referee/bulk.py; cd ../grapenuts && uv run python scripts/sequel_long_contact.py --bulk $B --dim 3 --gamma 5 --fstar 0.44 --N 60000 --L 100 --seed 1 --mode tc --stiffness 1e8 --steps-per-contact 20 --cycles 120 --checkpoint-every 2 --max-cpu-hours 1e9 --outdir \"$ROBOROBO_OUT/run\" --resume",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0020"
+  ],
+  "sbatch": {
+    "time": "2-00:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0178/20261130T172608Z",
+  "submitted_at": "2026-11-30T17:26:08Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "1-09:24:10",
+  "cpu_hours": 33.403,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0178/hatteras-166817",
+  "synced_at": "2026-12-02T02:45:15Z",
+  "ended_at": "2026-12-02T02:53:05Z",
+  "artifact_id": "A0799",
+  "record": "evidence/E0178/hatteras-166817.json"
+}
