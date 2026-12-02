@@ -1004,6 +1004,17 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): no loop past Gamma 4.6 yet; f* 0.27 climbing cleanly (ran Dec 2 07:15Z)
+
+Timer check. No nudge loop has finished its Gamma 4.6 step yet (f\* 0.30 and
+0.38 are inside 4.55), so there are no new steps above 4.6 to label. The
+expensive cycles at f\* 0.44 and 0.50 have still not finished after about 37
+hours. The f\* 0.27 loop, restarted from Gamma 2.0 straight to 2.1 (E0204), has
+completed 2.1 to 2.3, with no energy gains or audit failures
+(`evidence/E0185/progress-20261202.json`, `evidence/E0204/progress-20261202.json`).
+The uncapped loops' prediction that no step freezes has already failed at
+f\* 0.27. Next check in 24 hours (timer). Summary: `sessions/2026-12-02-L0015-2.json`.
+
 ### L0015 (nudge fast pass): f* 0.27 loop froze at Gamma 2.05 going up; continued past it (ran Dec 1 19:46Z)
 
 The f\* 0.27 nudge loop (E0185) came down cleanly from Gamma 3.0 to 2.0, then
@@ -2935,6 +2946,10 @@ These are findings, not edits; the referee is his.
 - **Fast pass, friction off (L0014, Nov 30 05:43Z run):** nothing
   running; both pinned figures drawn. Waiting for Chris: close the line, or
   keep it for redrawing with a better pattern measure.
+- **Nudge fast pass (L0015, Dec 2 07:15Z run):** nine loops (E0185) and
+  the f\* 0.27 continuation (E0204) running on Hatteras. Next: follow them
+  (timer Dec 3 ~07:18Z), continue any at the 7-day limit (~Dec 7 17:50Z),
+  then label their new steps and redraw the diagram.
 - **Nudge fast pass (L0015, Nov 30 17:39Z run):** all ten loops running
   on Hatteras without a cap (E0185). Next: follow them, continue any that
   reach the 7-day limit, draw the pattern-type diagram once L0013's survey

@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "This run was started by this line's own timer to check whether the nudge loops have added steps above Gamma 4.6 and, if several were added, to label their patterns. None has: eight of the ten loops are still inside their Gamma 4.6 step and two inside 4.55, so there was nothing to label. The f* 0.27 loop, restarted from Gamma 2.0 straight to 2.1, has climbed cleanly to 2.3.",
+ "experiments": [
+  {
+   "experiment_id": "E0185",
+   "question": "Have the nine uncapped nudge loops added new steps above Gamma 4.6 that need pattern labels?",
+   "what_was_done": "Collected job status, then read every step summary in the mirror of the nine running jobs with a new small script; the snapshot is in evidence/E0185/progress-20261202.json.",
+   "result": "No loop has finished Gamma 4.6 yet. The only step finished since Dec 1 morning is Gamma 4.5 at f* 0.30, and it has a label from the earlier survey. Of the 25 cycles a step: f* 0.84 has done 24 at Gamma 4.6, 0.33 has done 20, 0.57 has done 19, 0.74 has done 18 and 0.65 has done 10. f* 0.38 is at 12 of 25 at Gamma 4.55. At f* 0.44 and 0.50 the second cycle at Gamma 4.6, the expensive one, has been running for about 37 hours and has not finished. f* 0.30 has been in its second cycle at Gamma 4.55 for about nine hours. There are no energy gains or audit failures in any step. Each step at 4.55 or 4.6 has cost about 31 to 37 CPU-hours so far.",
+   "takeaway": "There is nothing to label yet. At this cost, a loop adds about one step above 4.6 every day and a half, and the cheap and expensive cycles alternate at f* 0.44 and 0.50. Labels need each loop's data as a stored folder (artifact), which a loop gets when its job ends at the 7-day limit around Dec 7. The prediction that no step freezes has already failed at f* 0.27, and the line's state now says so."
+  },
+  {
+   "experiment_id": "E0204",
+   "question": "Does the f* 0.27 loop, restarted from Gamma 2.0 straight to 2.1, get past the point where it froze?",
+   "what_was_done": "Read its step summaries in the mirror (evidence/E0204/progress-20261202.json).",
+   "result": "Gamma 2.1 completed in 3.4 CPU-hours. So did 2.15, 2.2, 2.25 and 2.3, with costs falling to 1.4 CPU-hours at 2.3. None has an energy gain or audit failure. It is now running Gamma 2.35.",
+   "takeaway": "The first expectation of the continuation holds: the step after the skipped one completed. This was treated as an open test, as the checker asked. On the diagram, the Gamma 2.1 step on the way up is to be marked as following a step of 0.1 instead of the usual 0.05."
+  }
+ ],
+ "claims_changed": [],
+ "questions_closed": [],
+ "questions": [],
+ "proposed_directions": [
+  {
+   "direction": "When the loops reach the 7-day cluster limit (about Dec 7 17:50Z), continue each from its checkpoint, label the new steps with the same survey, and redraw the pinned diagram, marking the frozen f* 0.27 step and the step after it.",
+   "rationale": "This completes the upper half of the diagram Chris asked for. Labels need stored data, and running jobs don't have any yet."
+  },
+  {
+   "direction": "Replay the frozen f* 0.27 Gamma 2.05 step from its last whole-cycle checkpoint in a method line (L0001), recording the last events before time stops.",
+   "rationale": "This is still the only nudge freeze on record. Understanding it bears on whether skipping the step was safe."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 832.538,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T07:15:11Z",
+  "actual_start": "2026-12-02T07:15:11Z",
+  "ended": "2026-12-02T07:23:02Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0185",
+    "reason": "Nine uncapped nudge loops on Hatteras. By design they take days to weeks."
+   },
+   {
+    "experiment_id": "E0204",
+    "reason": "The f* 0.27 continuation is going up. It is at Gamma 2.35 of 7.0 and then has to come back down."
+   }
+  ],
+  "limits_hit": "none. Weekly CPU is 832.5 of 10,000 CPU-hours (8%), under 50%. This host runs Linux, so there is no pmset or uptime: cores come from /proc/loadavg (load 3.0 on 40 cores), and sleep could not be checked. No local jobs ran. scheduled_start is the time this run noted, because the runner's start time was not given. The next timer is set for Dec 3 at about 07:18Z."
+ }
+}
