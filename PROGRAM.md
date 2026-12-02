@@ -298,6 +298,26 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### Dec 2 findings (L0020, grapenuts tuning; started by the service, Dec 2 01:21Z)
+
+- Opened the calm-state line Chris asked for (The calm state at depth 10,
+  L0024), as proposed, child of L0020; this line does not make its movies.
+- Stiffness 1e10 with 20 kicks per contact time has all 39 of its 2D-grid and
+  2,400-sphere runs in (three seeds): every run completes 120 cycles with no
+  slow episode; all 9 runs at the three one-state conditions pass the bulk
+  rule (worst 2.22); at the two-state condition two seeds settle in the calm
+  state (not counted, as Chris decided) and one passes.
+- Over the whole grid it costs 6.7 CPU hours per seed (not 1.5: that was 10
+  of 13 conditions), more than several stiffness-1e8 settings that also pass
+  the 2D grid (1e8 with 10 kicks: 2.7). Which setting is cheapest therefore
+  depends on the 60,000-sphere check (D0193).
+- At 60,000 spheres, Gamma 6, f* 0.84, stiffness 1e10 with 320 kicks passes
+  the bulk rule (plate contact +2.4 block deviations, +0.26 percent; 254
+  CPU seconds per cycle against the engine's 60), against +5.2 (0.57 percent)
+  at stiffness 1e8 with 20 kicks (E0199). Three more seeds of sequel's engine
+  there (E0212), to say whether the 1e8 excess is outside the engine's
+  spread, and grapenuts at stiffness 1e10 with 20 kicks (E0213) are running.
+
 ### Dec 1 findings, late run (L0018, started by the service for job hatteras-166349)
 
 No instruction. Session summary: `sessions/2026-12-01-L0018.json`.
@@ -2862,6 +2882,12 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Grapenuts (L0020), from the Dec 2 01:21Z run:** when the engine seeds at
+  60,000 spheres end (E0212), measure the engine's seed-to-seed spread and
+  place grapenuts' plate-contact excess against it (Asked 2 of Dec 1); judge
+  grapenuts at stiffness 1e10 with 20 kicks there (E0213); collect the last
+  four deep 320-kick runs (E0201) and the Gamma 5 run (E0178); then the
+  final tables and cost statement (`lines/L0020/progress.md`).
 - **Rolling contacts (L0023, Dec 1 run):** put the rolling and frozen
   states into the event engine on `method/roll`, then run the three 2D
   test layers locally with a CPU cap (Asked 2 to 4). No Hatteras runs
