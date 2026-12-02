@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-02",
+  "line_id": "L0016",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Both new labels reproduce: the state at f* 0.74, Gamma 7.0 (near the 1998 paper's hexagon point) and the one at f* 0.65, Gamma 6.0 both repeat every four cycles. Twelve of fifteen continuations have now completed, so the completion expectation holds whatever the last job does. Every finding from my previous review was corrected. The one open item is the last continuation (f* 0.74, Gamma 5.5). It has not moved since cycle 10, about three hours before this run, so it is probably stuck. It can now change only the energy check.",
+  "findings": [
+    {
+      "title": "The last running continuation has probably stalled, but it is still reported as running",
+      "detail": "The continuation at f* 0.74, Gamma 5.5 (Hatteras job 167644) last wrote its audit and summary at 20:34Z, after 10 cycles. By the end of the run that was almost three hours with no progress. The same state stalled twice in the earlier loops of this line, with the clock stuck. The run reports the stall accurately ('no new checkpoint since 20:34Z'), and it rightly says the job can no longer change the completion or period expectations. Nothing here is wrong. But leaving the job to run its full time limit only delays writing the experiment's outcome.",
+      "action": "At the next run, if the job still shows no new cycle, cancel it with program cancel and a reason ('clock stuck since cycle 10'). Record it as a frozen-time failure, then write the experiment's results and outcome."
+    }
+  ],
+  "checked": [
+    "The two new labels reproduce by plain correlation between cycles over the last eight cycles, independent of the period tool. At f* 0.74, Gamma 7.0 the pattern correlates 0.86 to 0.94 with itself four cycles later, and minus 0.64 to minus 0.84 two cycles later. At f* 0.65, Gamma 6.0 the figures are 0.80 to 0.93 and minus 0.43 to minus 0.84. Rechecked the same way, the earlier f* 0.84, Gamma 7.0 state gives 0.67 to 0.82 and minus 0.45 to minus 0.72.",
+    "Every number in the summary is in the evidence file (evidence/E0218-interim-3.json). That includes the four-cycle shares of 0.916 and 0.912, quoted as 92 and 91 percent, and the flight ratio of 0.066 at f* 0.74, Gamma 7.0 against 0.558 at f* 0.84, Gamma 7.0.",
+    "The completion count is now right. Fourteen of fifteen jobs have ended: twelve completed and two stopped with the clock stuck. That meets the 'at least twelve of fifteen' expectation whatever the last job does. The summary says plainly that the previous run's 'all three must finish' was wrong.",
+    "The line's new state, 'every continued state that could be labelled (13 of the 14 continuations that ended)', matches the evidence. So do the 0.87 to 0.96 range of four-cycle shares and the Gamma 7.0 statements for f* 0.74 and f* 0.84. The note matches too.",
+    "The picture of the labelled states (evidence/E0218-states.png) now marks the f* 0.65, Gamma 5.9 row as 13 cycles (clock stuck), and its title says '25 cycles unless marked'. The f* 0.74, Gamma 7.0 row shows polygonal cells in alternate cycles and faint spots in between, as the summary describes.",
+    "The evidence file's 'written' time (23:15Z) now comes before the commit (23:19Z) and the recorded end (23:20Z).",
+    "All 57 files in the re-recorded data folder (A0856) match its new manifest's SHA-256 hashes, and the manifest's own hash matches the artifact record.",
+    "The job logs of both new continuations show source_gamma equal to gamma (7.0 and 6.0), and each kept 101 height fields.",
+    "No claims were proposed or changed, and none on this line is under challenge. The run was started by ended jobs and had no 'Asked' items, so there are no answers to judge.",
+    "program check passes. The cluster budget is 1,089 of 10,000 CPU-hours this week (11 percent). The only approval in the last day is the one at 00:50Z that earlier reviews already flagged. The two changed-folder notices are another line's (L0019).",
+    "sequel-data is 2.8 GB of 15 GB, and 56 GB of disk is free (the floor is 40). The scratch folder holds only other lines' files (an E0222 file and an E0225 test folder). No local jobs are listed as active. Nothing was written outside the program folders except the harness's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A service run of about eight minutes, from 23:12 to 23:20 with its commit at 23:19. It collected two ended jobs, labelled both, redrew the picture and answered every point of the previous review. It used almost no CPU, and the machine did not limit the science.",
+    "discrepancies": [
+      "pmset and uptime do not exist on this Linux machine, so sleep and wake cannot be checked. The run said so and took the load from /proc/loadavg."
+    ]
+  }
+}
