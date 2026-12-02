@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The numbers can be trusted. I recomputed the four-seed engine spread from the checksummed run data and got every figure the run reports. The verdict on stiffness 1e10 with 20 kicks cannot be trusted yet. At 60,000 spheres, Gamma 6, it fails the line's own pass rule in vertical kinetic energy. That deficit has grown more significant with the fourth engine seed: about a 5 percent chance of seed noise with three engine seeds, about 2 percent with four. The agent counts it as passing anyway, on its own judgement, without a recorded decision. Chris should decide whether a 0.05 percent deficit that the agent itself calls 'probably a small real effect of the spring' counts as passing bulk physics. The rest of the account holds: stiffness 1e8 with 10 kicks is clearly out, and the 1e8 with 20 kicks plate-contact excess is fairly described as 'at the edge'.",
+ "findings": [
+  {
+   "title": "Stiffness 1e10 with 20 kicks is called passing at Gamma 6 although it fails the line's pass rule, and no decision records the override",
+   "detail": "The line's own rule (D0197) says a setting passes at 60,000 spheres if every bulk quantity's seed mean is within 3.61 engine seed-to-seed standard deviations. The rule was itself set after the numbers were seen. Vertical kinetic energy over cycles 60 to 120 sits at -3.9 deviations. My independent recomputation gives -3.94, a 0.051 percent deficit, and a two-sample p of 0.018. Two of its three seeds are individually beyond the limit (-3.3 and -6.2). Last run, with three engine seeds, this was -3.57 with p 0.049, so adding a seed moved it further out, not back toward noise. The summary says 'I count it as passing' on the strength of Chris's 'don't fail things because of noise'. In the same breath it calls the deficit 'probably a small real effect of the spring', and a real effect is not noise. Counting it as passing is a judgement about materiality, not about noise, and it changes what 'passes all of our checks' means. Yet it appears only in the answer text and the progress file. There is no decision record, it is not listed among the departures, and it is not put to Chris as a question. This is the 'agreement from tolerances' risk in DIRECTION.md: the bar moved after the data were seen, for the second time on this condition. The 14-test correction does not rescue it outright (fourteen times 0.018 is about 0.26), but neither does it make the rule's failure go away.",
+  "action": "Record the choice as a decision with status 'proposed'. Ask Chris one question: does a 0.05 percent deficit in vertical kinetic energy, outside the line's 3.61-deviation rule, count as passing bulk physics? Until Chris answers, the line's state and the pinned tables should say '1e10 with 20 kicks fails the line's rule at Gamma 6 by 0.3 deviations in one quantity; counted as passing pending Chris', not that it remains the cheapest passing setting. If engine seed 5 finishes, report how the deviation moves with five seeds."
+ },
+  {
+   "title": "The line's state still gives the engine's Gamma 6 cost as 21 to 60 CPU seconds per cycle; with seed 6 it is 21 to 84",
+   "detail": "The new engine seed costs 84 CPU seconds per cycle, as the evidence for the Gamma 6 runs (E0217-g6-results.json) records. The summary and the pinned table both say 21 to 84. The line's state was rewritten in this run, but the statement 'At 60,000 spheres the softer spring costs far more: ... sequel's engine 21 to 60 at Gamma 6' was left unchanged, so the program map shows the stale range. The four-fold spread of the engine's own cost between seeds also means 'grapenuts 1e10/20 at 43 to 45 against the engine' cannot be called cheaper or dearer than the engine at this condition.",
+  "action": "In the next state update, change that statement to 21 to 84, and say the engine's own cost varies about four-fold between seeds there."
+ },
+  {
+   "title": "The experiment record for the engine-seed comparison still says 'supported' and 'inside the limit', two reviews on",
+   "detail": "My last two reviews asked for an outcome that supersedes the engine-seed experiment's (E0212) 'supported / inside the 3.61 limit' result. The progress file says this is deferred until engine seed 5 ends, because only one outcome per experiment is allowed. The run has now judged on four seeds by decision (D0199), and seed 5 may never finish. Its Slurm limit runs out at about 18:39Z today. The stale record stays on the experiment's page meanwhile.",
+  "action": "Write the outcome for the extra engine seeds (E0216), with the correction to E0212, at the next run after seed 5 completes or times out, whichever comes first. Do not let it wait on a later job."
+ },
+  {
+   "title": "The script that collected the Gamma 6 survival and cost evidence ran from /tmp and was never committed",
+   "detail": "The file evidence/E0217-g6-results.json gives its tool as '/tmp inline collection ... (script text in the run summary)'. The run summary contains no script. /tmp is outside the two folders the program may write to. The values themselves hold: each comes from a mirrored summary.json whose SHA-256 matches the one recorded. So this is a provenance gap, not a wrong number.",
+  "action": "Keep collection scripts under tools/ in the worktree (as tools/tune_spread_60k.py is), and correct the tool field in the next file written for this experiment."
+ },
+  {
+   "title": "The recorded end time is a forecast: 09:58Z, written into a summary committed at 09:48Z",
+   "detail": "The summary was committed at 09:48:49Z and the merge at 09:51Z. The checker was started at 09:55Z, so the run had already ended before the 09:58Z it records. The same thing happened in the last two runs, in the other direction.",
+  "action": "Write 'ended' from the clock at the time of the final commit."
+ }
+ ],
+ "checked": [
+  "Each of the five 'asked' entries is word for word the same as in the last summary, which matched lines/L0020/instruction.md.",
+  "All ten fetched quantities files (four engine seeds, three seeds of 1e10 with 20 kicks, three of 1e8 with 10 kicks) match the SHA-256 values recorded in evidence/E0216-spread.json.",
+  "Recomputing the window means with the referee's own measurement code, I reproduced the engine's plate-contact spread (0.126 and 0.124 percent). For 1e10 with 20 kicks I got plate contact -0.01 and +0.07 percent, vertical kinetic energy -0.05 percent (-3.94 deviations, p 0.018) and vertical temperature +1.62 deviations. For 1e8 with 10 kicks I got plate contact +3.15 and +3.34 deviations, vertical temperature +4.05 and +6.05, and vertical kinetic energy -3.74 and -8.81, with p-values matching to four places.",
+  "Every other spread figure in the summary and the line's state is in evidence/E0216-spread.json: 1e8 with 20 kicks at +0.25 percent plate contact, 2.0 deviations, p 0.041 and 0.105; 13 of 14 comparisons for 1e10 with 20 kicks within 1.62 deviations; engine seed 6 at +3.70 block deviations against seed 1's long run.",
+  "The mirrored summary.json files of the four new runs match their recorded SHA-256. They give 120 cycles, no slow episodes and no energy-gaining contacts for every run, and 84, 86, 87 and 69 CPU seconds per cycle.",
+  "Stiffness 1e8 with 10 kicks is correctly ruled out. It is outside the line's rule in three quantities (and near it in thickness, +2.4 deviations) and costs more per cycle than 1e10 with 20 kicks. The registered hypothesis is correctly called falsified at Gamma 6.",
+  "Two findings from the last review were acted on: the budget figure is now the one program check reports (832.5 of 10,000 CPU hours), and the number of tests (14 per setting) is stated beside the p-values.",
+  "Judging on four engine seeds rather than waiting for seed 5 is recorded as a decision (D0199) with its alternatives. The mirror for seed 5 holds only its Slurm start-up log, consistent with 'no checkpoint written'.",
+  "No claims were proposed or changed, and no claim on this line is under challenge.",
+  "program check passes. The only approval in the last day (00:50Z) is from before this run.",
+  "Disk: 56 GB free (floor 40), sequel-data 2.7 GB (ceiling 15). tmp/ holds only line L0023's folder from 01:56Z, and /tmp is empty apart from a tool socket. The one write outside the program folders is the /tmp collection script noted above."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "Partly, as stated. 1e10 with 20 kicks survives everywhere it has finished, and Gamma 5 at 60,000 spheres is still running. Its 'passing' at Gamma 6 rests on the agent's own decision to overlook a failure of the line's rule, which is not recorded as a decision (first finding)."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "Partly. Ruling out 1e8 with 10 kicks is sound on both physics and cost. That makes 1e10 with 20 kicks the cheapest candidate, but whether it passes depends on the same unrecorded judgement."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The pinned tables were rebuilt with the four-seed spread and a column for 1e8 with 10 kicks, and they agree with the evidence. The line's state has a stale engine cost range (second finding). The final statement waits on Gamma 5."
+  },
+  {
+   "asked": "Start a new line investigating the calm state at Gamma 3.5, f* 0.3, depth 10: what the hell is it? The first thing to do is generate it and make some movies so that we can see what is happening.",
+   "verdict": "answered",
+   "finding": "Unchanged: the calm-state line (L0024) is open as proposed and waits for Chris. No time went to it here."
+  },
+  {
+   "asked": "Run two or three more seeds of sequel's engine at 60,000 spheres, Gamma 6, f* 0.84, to measure the engine's own seed-to-seed spread. Then say whether grapenuts' 0.5 percent plate-contact excess there is outside that spread or not.",
+   "verdict": "partly",
+   "finding": "One of two new seeds finished; the other appears stuck. 'At the edge' (2.0 deviations, p 0.04 and 0.10) is a fair reading of four seeds, and I reproduced it. All of the run's work served the asked items."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on time at 09:10Z and finished in about 40 minutes, about 24 of them waiting for two runs on Hatteras to finish, with all heavy work there. It is waiting on engine seed 5, two runs at 1e8 with 10 kicks, Gamma 5 at 1e10 with 20 kicks and three deep runs. The machine did not limit the science; the missing fifth engine seed is a stuck job, not a resource limit.",
+  "discrepancies": [
+   "The recorded end (09:58Z) is after the checker was started (09:55Z), so it was written ahead of time.",
+   "The 09:13 to 09:37Z 'interruption' was the agent waiting on its own jobs, not a stall.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}
