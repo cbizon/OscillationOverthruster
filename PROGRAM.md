@@ -298,6 +298,22 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0024 (the calm state at depth 10): the calm state is a shorter standing wave (ran Dec 2 21:00Z, started by Chris)
+
+- One Calm-state and one Usual-state run of each code (sequel's unmodified engine
+  seeds 7 and 5; grapenuts at stiffness 1e8 with 20 kicks seeds 4 and 5) were
+  continued 20 cycles from their settled states in the two-state study (E0175) with
+  every sphere's position recorded, 32 frames per cycle (E0220). All four stayed in
+  their state.
+- In both states the layer is a standing wave of heaps that swap places every
+  drive cycle. The Calm state has 4 half-wavelengths across the walled box
+  (wavelength 50 sphere diameters), the Usual state 3 (about 67), in both codes.
+- The Usual state's extra sideways energy is in the upper layer: within 10
+  diameters of the plate the states differ by under 10 percent; from 10 to 30
+  diameters the Usual state has 1.6 to 3 times as much.
+- Movie: sequel-data/runs/E0220/figures/calm-vs-usual-8cycles.gif; pinned frames:
+  lines/L0024/pinned/calm-vs-usual-frames.png. Waiting for Chris to look.
+
 ### Dec 2 findings (L0020, soft spring with fewer kicks ruled out at 60,000 spheres; started by the service, Dec 2 09:10Z)
 
 - Grapenuts at stiffness 1e8 with 10 kicks (three seeds, 60,000 spheres,
@@ -3049,6 +3065,8 @@ These are findings, not edits; the referee is his.
   settled layers instead of 5% (E0027).
 
 ## Next
+
+- L0024 (calm state): first stage done; waits for Chris to look at the movie. If it goes on, ask what picks 4 or 3 half-wavelengths (box width, fresh starts recorded from cycle 0).
 
 - **Grapenuts (L0020), from the Dec 2 06:30Z run:** when two more engine
   seeds at 60,000 spheres end (E0216), recompute the engine's spread from

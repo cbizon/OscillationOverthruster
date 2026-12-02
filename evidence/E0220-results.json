@@ -1,0 +1,521 @@
+{
+ "experiment": "E0220",
+ "artifact": "A0857",
+ "tools": [
+  "tools/l0024_record_positions.py",
+  "tools/l0024_movies.py",
+  "tools/l0024_wavelength.py"
+ ],
+ "condition": {
+  "dim": 2,
+  "gamma": 3.5,
+  "f_star": 0.3,
+  "N": 1000,
+  "L": 100,
+  "depth": 10,
+  "plate_amplitude_D": 9.85
+ },
+ "notes": [
+  "Grapenuts' energy audit flags every cycle in these runs, as it did in all of cycles 1 to 120 of the same runs (E0175); the recorder only copies arrays and does not cause it.",
+  "A first attempt saved one list of diameters for all frames; both codes re-sort spheres at checkpoints and diameters vary from 0.99 to 1.01, so recomputed mass-weighted quantities were off by up to 0.7 percent. Diameters are now saved frame by frame and the four runs were redone; the numbers here are from the redo.",
+  "Rows of the saved arrays are not sphere identities (re-sorting at checkpoints)."
+ ],
+ "wavelength_method": "Which standing wave each run's layer forms: project the surface height h(x)\n(mean height above the plate of the spheres in 2 D wide columns, minus its\nmean) onto the wall-fitting cosines cos(n pi x / L), n = 1..12 (n = number of\nhalf-wavelengths across the box, wavelength 2 L / n), at every recorded frame.\nReports, per run, the power share of each n over all frames and the dominant\nn in each cycle at the frame of that cycle where the surface is roughest.",
+ "runs": [
+  {
+   "run": "engine-s7-calm",
+   "code": "engine",
+   "seed": 7,
+   "continued_from": "A0472",
+   "state_in_E0175": "calm",
+   "state_cycles_120_140": "calm",
+   "outcome": "completed",
+   "cycles_completed": 140,
+   "slow_episodes": 0,
+   "audit_failures_cycles_121_140": 0,
+   "cpu_seconds_this_continuation": 11.7,
+   "ke_horizontal_cycles_20_120": 1.2636227414308943,
+   "ke_horizontal_cycles_120_140": 1.2853447194147676,
+   "ke_horizontal_10cycle_means_120_130_140": [
+    1.2745254670702717,
+    1.2961639717592637
+   ],
+   "bulk_means_cycles_120_140": {
+    "zcm": 15.09664279507685,
+    "thickness": 8.703822962584495,
+    "ke_vertical": 6.121896004568639,
+    "ke_horizontal": 1.2853447194147676,
+    "temp_vertical": 3.221751094354686,
+    "temp_horizontal": 1.2805253576193443,
+    "plate_contact": 0.0169671875
+   },
+   "recorder": {
+    "frames": 640,
+    "calls": 640,
+    "worst_frame_time_offset_in_periods": 2.1570560830935247e-14,
+    "worst_relative_difference_of_recomputed_quantities": {
+     "zcm": 8.063498308448559e-09,
+     "thickness": 1.9228712680360743e-08,
+     "ke_vertical": 1.3433505502247087e-08,
+     "ke_horizontal": 4.279452678239208e-08,
+     "temp_vertical": 1.849874851574611e-08,
+     "temp_horizontal": 4.266692676684393e-08,
+     "plate_contact": 0.0
+    }
+   },
+   "standing_wave": {
+    "dominant_half_wavelengths": 4,
+    "wavelength_D": 50.0,
+    "power_share_by_half_wavelengths": {
+     "1": 0.0292,
+     "2": 0.0489,
+     "3": 0.079,
+     "4": 0.6466,
+     "5": 0.0423,
+     "6": 0.0149,
+     "7": 0.0261,
+     "8": 0.0689,
+     "9": 0.0166,
+     "10": 0.0077,
+     "11": 0.0069,
+     "12": 0.013
+    },
+    "dominant_each_cycle": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   },
+   "positions": {
+    "path": "runs/E0220/engine-s7-calm/run/positions.npz",
+    "bytes": 9670855,
+    "sha256": "5c910748136224fa4d50768e053c3015c4a5bff329626103d0d76b0f7c1047a9"
+   },
+   "sideways_ke_by_height": {
+    "0-5 D": {
+     "mean_per_sphere": 1.412,
+     "share_of_sphere_frames": 0.189
+    },
+    "5-10 D": {
+     "mean_per_sphere": 2.551,
+     "share_of_sphere_frames": 0.2
+    },
+    "10-15 D": {
+     "mean_per_sphere": 1.393,
+     "share_of_sphere_frames": 0.189
+    },
+    "15-20 D": {
+     "mean_per_sphere": 0.753,
+     "share_of_sphere_frames": 0.149
+    },
+    "20-25 D": {
+     "mean_per_sphere": 0.495,
+     "share_of_sphere_frames": 0.1
+    },
+    "25-30 D": {
+     "mean_per_sphere": 0.339,
+     "share_of_sphere_frames": 0.066
+    },
+    "30-40 D": {
+     "mean_per_sphere": 0.341,
+     "share_of_sphere_frames": 0.072
+    }
+   }
+  },
+  {
+   "run": "engine-s5-usual",
+   "code": "engine",
+   "seed": 5,
+   "continued_from": "A0466",
+   "state_in_E0175": "usual",
+   "state_cycles_120_140": "usual",
+   "outcome": "completed",
+   "cycles_completed": 140,
+   "slow_episodes": 0,
+   "audit_failures_cycles_121_140": 0,
+   "cpu_seconds_this_continuation": 13.1,
+   "ke_horizontal_cycles_20_120": 1.7132411812049235,
+   "ke_horizontal_cycles_120_140": 1.7244766710548334,
+   "ke_horizontal_10cycle_means_120_130_140": [
+    1.73529505762125,
+    1.7136582844884163
+   ],
+   "bulk_means_cycles_120_140": {
+    "zcm": 15.460782200410188,
+    "thickness": 7.9995877962486475,
+    "ke_vertical": 5.925523139520571,
+    "ke_horizontal": 1.7244766710548334,
+    "temp_vertical": 2.889210611631246,
+    "temp_horizontal": 1.6170011701024016,
+    "plate_contact": 0.015445312500000002
+   },
+   "recorder": {
+    "frames": 640,
+    "calls": 640,
+    "worst_frame_time_offset_in_periods": 2.1570560830935247e-14,
+    "worst_relative_difference_of_recomputed_quantities": {
+     "zcm": 7.473778262177936e-09,
+     "thickness": 1.8719612553100838e-08,
+     "ke_vertical": 1.988643090143316e-08,
+     "ke_horizontal": 1.8696615641145663e-08,
+     "temp_vertical": 2.2231707047719314e-08,
+     "temp_horizontal": 1.9307781252587134e-08,
+     "plate_contact": 0.0
+    }
+   },
+   "standing_wave": {
+    "dominant_half_wavelengths": 3,
+    "wavelength_D": 66.7,
+    "power_share_by_half_wavelengths": {
+     "1": 0.0187,
+     "2": 0.0553,
+     "3": 0.746,
+     "4": 0.0243,
+     "5": 0.0151,
+     "6": 0.0948,
+     "7": 0.0093,
+     "8": 0.0083,
+     "9": 0.0157,
+     "10": 0.0046,
+     "11": 0.0037,
+     "12": 0.0043
+    },
+    "dominant_each_cycle": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   },
+   "positions": {
+    "path": "runs/E0220/engine-s5-usual/run/positions.npz",
+    "bytes": 9697641,
+    "sha256": "376d9c465ce8122ef0544598463a571b0f30b6f87b3b56df78ce03582d263f6b"
+   },
+   "sideways_ke_by_height": {
+    "0-5 D": {
+     "mean_per_sphere": 1.506,
+     "share_of_sphere_frames": 0.178
+    },
+    "5-10 D": {
+     "mean_per_sphere": 2.771,
+     "share_of_sphere_frames": 0.179
+    },
+    "10-15 D": {
+     "mean_per_sphere": 2.174,
+     "share_of_sphere_frames": 0.188
+    },
+    "15-20 D": {
+     "mean_per_sphere": 1.496,
+     "share_of_sphere_frames": 0.161
+    },
+    "20-25 D": {
+     "mean_per_sphere": 1.296,
+     "share_of_sphere_frames": 0.116
+    },
+    "25-30 D": {
+     "mean_per_sphere": 0.951,
+     "share_of_sphere_frames": 0.074
+    },
+    "30-40 D": {
+     "mean_per_sphere": 0.636,
+     "share_of_sphere_frames": 0.075
+    }
+   }
+  },
+  {
+   "run": "grapenuts-s4-calm",
+   "code": "grapenuts",
+   "seed": 4,
+   "continued_from": "A0468",
+   "state_in_E0175": "calm",
+   "state_cycles_120_140": "calm",
+   "outcome": "completed",
+   "cycles_completed": 140,
+   "slow_episodes": 0,
+   "audit_failures_cycles_121_140": 20,
+   "cpu_seconds_this_continuation": 54.9,
+   "ke_horizontal_cycles_20_120": 1.269700357829268,
+   "ke_horizontal_cycles_120_140": 1.2592372618699677,
+   "ke_horizontal_10cycle_means_120_130_140": [
+    1.2938580217948148,
+    1.2246165019451205
+   ],
+   "bulk_means_cycles_120_140": {
+    "zcm": 15.043884495054868,
+    "thickness": 8.621213582014608,
+    "ke_vertical": 6.13578423028727,
+    "ke_horizontal": 1.2592372618699677,
+    "temp_vertical": 3.213824151226409,
+    "temp_horizontal": 1.2551745231321345,
+    "plate_contact": 0.01705
+   },
+   "recorder": {
+    "frames": 640,
+    "calls": 640,
+    "worst_frame_time_offset_in_periods": 2.1570560830935247e-14,
+    "worst_relative_difference_of_recomputed_quantities": {
+     "zcm": 8.77488340936948e-09,
+     "thickness": 1.3864453969012754e-08,
+     "ke_vertical": 1.3996372899176712e-08,
+     "ke_horizontal": 2.5953895088657435e-08,
+     "temp_vertical": 1.6686981566881376e-08,
+     "temp_horizontal": 2.6368708054691245e-08,
+     "plate_contact": 0.0
+    }
+   },
+   "standing_wave": {
+    "dominant_half_wavelengths": 4,
+    "wavelength_D": 50.0,
+    "power_share_by_half_wavelengths": {
+     "1": 0.0213,
+     "2": 0.0324,
+     "3": 0.0245,
+     "4": 0.7439,
+     "5": 0.0288,
+     "6": 0.0232,
+     "7": 0.0084,
+     "8": 0.0824,
+     "9": 0.0088,
+     "10": 0.0074,
+     "11": 0.0053,
+     "12": 0.0134
+    },
+    "dominant_each_cycle": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   },
+   "positions": {
+    "path": "runs/E0220/grapenuts-s4-calm/run/positions.npz",
+    "bytes": 9673097,
+    "sha256": "fa62dc73b80286f20439cecbcab072761bfa7dc501fe00c309a3a0fe437f413d"
+   },
+   "sideways_ke_by_height": {
+    "0-5 D": {
+     "mean_per_sphere": 1.374,
+     "share_of_sphere_frames": 0.189
+    },
+    "5-10 D": {
+     "mean_per_sphere": 2.514,
+     "share_of_sphere_frames": 0.2
+    },
+    "10-15 D": {
+     "mean_per_sphere": 1.382,
+     "share_of_sphere_frames": 0.19
+    },
+    "15-20 D": {
+     "mean_per_sphere": 0.737,
+     "share_of_sphere_frames": 0.151
+    },
+    "20-25 D": {
+     "mean_per_sphere": 0.484,
+     "share_of_sphere_frames": 0.099
+    },
+    "25-30 D": {
+     "mean_per_sphere": 0.317,
+     "share_of_sphere_frames": 0.065
+    },
+    "30-40 D": {
+     "mean_per_sphere": 0.319,
+     "share_of_sphere_frames": 0.071
+    }
+   }
+  },
+  {
+   "run": "grapenuts-s5-usual",
+   "code": "grapenuts",
+   "seed": 5,
+   "continued_from": "A0469",
+   "state_in_E0175": "usual",
+   "state_cycles_120_140": "usual",
+   "outcome": "completed",
+   "cycles_completed": 140,
+   "slow_episodes": 0,
+   "audit_failures_cycles_121_140": 20,
+   "cpu_seconds_this_continuation": 58.8,
+   "ke_horizontal_cycles_20_120": 1.718259911990836,
+   "ke_horizontal_cycles_120_140": 1.713303066162447,
+   "ke_horizontal_10cycle_means_120_130_140": [
+    1.7420221545535703,
+    1.6845839777713238
+   ],
+   "bulk_means_cycles_120_140": {
+    "zcm": 15.416371755337124,
+    "thickness": 8.037748342166996,
+    "ke_vertical": 5.941182422659244,
+    "ke_horizontal": 1.713303066162447,
+    "temp_vertical": 2.8951149237882574,
+    "temp_horizontal": 1.6026628254722657,
+    "plate_contact": 0.015784375
+   },
+   "recorder": {
+    "frames": 640,
+    "calls": 640,
+    "worst_frame_time_offset_in_periods": 2.1570560830935247e-14,
+    "worst_relative_difference_of_recomputed_quantities": {
+     "zcm": 8.347716263977967e-09,
+     "thickness": 1.6600895574263563e-08,
+     "ke_vertical": 1.5429372827447817e-08,
+     "ke_horizontal": 2.1406374363784243e-08,
+     "temp_vertical": 1.9037891365446025e-08,
+     "temp_horizontal": 2.0133565613680926e-08,
+     "plate_contact": 0.0
+    }
+   },
+   "standing_wave": {
+    "dominant_half_wavelengths": 3,
+    "wavelength_D": 66.7,
+    "power_share_by_half_wavelengths": {
+     "1": 0.0183,
+     "2": 0.0401,
+     "3": 0.7591,
+     "4": 0.0198,
+     "5": 0.0103,
+     "6": 0.1059,
+     "7": 0.0083,
+     "8": 0.0046,
+     "9": 0.0221,
+     "10": 0.0044,
+     "11": 0.0031,
+     "12": 0.0042
+    },
+    "dominant_each_cycle": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   },
+   "positions": {
+    "path": "runs/E0220/grapenuts-s5-usual/run/positions.npz",
+    "bytes": 9702125,
+    "sha256": "e8f233362f9c1fe7d9af225bfb2518d3e1b839c3cff6f199804afff65bbeef2b"
+   },
+   "sideways_ke_by_height": {
+    "0-5 D": {
+     "mean_per_sphere": 1.466,
+     "share_of_sphere_frames": 0.179
+    },
+    "5-10 D": {
+     "mean_per_sphere": 2.775,
+     "share_of_sphere_frames": 0.18
+    },
+    "10-15 D": {
+     "mean_per_sphere": 2.165,
+     "share_of_sphere_frames": 0.189
+    },
+    "15-20 D": {
+     "mean_per_sphere": 1.508,
+     "share_of_sphere_frames": 0.161
+    },
+    "20-25 D": {
+     "mean_per_sphere": 1.299,
+     "share_of_sphere_frames": 0.115
+    },
+    "25-30 D": {
+     "mean_per_sphere": 0.911,
+     "share_of_sphere_frames": 0.073
+    },
+    "30-40 D": {
+     "mean_per_sphere": 0.581,
+     "share_of_sphere_frames": 0.074
+    }
+   }
+  }
+ ],
+ "cpu_seconds_total_including_first_attempt": 276.9,
+ "figures": [
+  {
+   "path": "runs/E0220/figures/calm-vs-usual-8cycles.gif",
+   "bytes": 49938578,
+   "sha256": "4cb4bbc8eb52490ec1daa6e4ee0951821ccc818c4458d29737a2739678fd5d6b"
+  },
+  {
+   "path": "runs/E0220/figures/frames.png",
+   "bytes": 877069,
+   "sha256": "80692ad0f0b00ddfaddbb5b17b9b136289eb54361745b9b2987a010cdee72bbe"
+  },
+  {
+   "path": "runs/E0220/figures/profile.png",
+   "bytes": 117986,
+   "sha256": "19fae596c74ee66b13be1bd762fbb483870405021f4c935aa78c3ccc08a1a8c1"
+  },
+  {
+   "path": "runs/E0220/figures/wavelength.json",
+   "bytes": 2923,
+   "sha256": "79748f8d0ccbc14f23f16a2f0da73079bab2e842f15c24c38fce78756301dd1a"
+  },
+  {
+   "path": "lines/L0024/pinned/calm-vs-usual-frames.png"
+  }
+ ],
+ "sideways_ke_by_height_method": "Mean of (1/2) m v_x^2 per sphere (m = diameter cubed) over all 640 recorded frames, binned by the sphere's height above the plate."
+}
