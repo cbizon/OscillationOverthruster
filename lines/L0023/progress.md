@@ -1,47 +1,72 @@
 # L0023 Option four, rolling contacts — progress
 
-## Current state (after the Dec 1 22:16Z run, the first since Chris made the line active)
+## Current state (after the Dec 2 21:24Z run)
 
-- Instruction: `lines/L0023/instruction.md`, one entry (Chris, Dec 1 15:47). No answers yet to
-  the five cases put to Chris in `sessions/2026-12-01-L0009-2.json`; the proposals are used.
-- Asked 1 (small cases): done, E0208, `evidence/E0208-results.json`, artifact A0788
-  (`sequel-data/runs/E0208/case1.json`, `case3.json`). Stored path within round-off of a
-  30-digit mpmath integration, books close to round-off, three-ball cases behave per the rules.
-  These cases are built by hand around the stored path, not found by the engine's search.
-- Asked 2 to 4: not started. They need the method in the event engine.
-- Pinned `lines/L0023/pinned/current-algorithm.md`: up to date (how the path is stored, nine
-  unsettled cases with the choices used). Decisions D0188 to D0191.
+- Instruction: `lines/L0023/instruction.md`, two entries (Chris, Dec 1 15:47 and Dec 1 19:54). Both are
+  dealt with in `sessions/2026-12-02-L0023.json`. Chris made cases 1 to 9 rules; cases 10 to 19 in the
+  pinned file are new and wait for Chris. Two questions are open (what gives way when a rolling ball
+  presses on a free ball that cannot move; what a frozen ball does when a support drifts away slowly).
+- A run between the Dec 1 summary and this one (about Dec 2 00:50Z to 01:55Z) was cut off at the old
+  60-minute limit with no summary. It did the known-error case (E0209) and the fast-touch case (E0210),
+  both with outcomes, and wrote the engine form untested. This run reported all of it.
+- The engine form: the rolling and frozen states and every rule are in `granular/edmd.py` and
+  `granular/roll_engine.py` on `method/roll`. It runs. **No test layer completes its first cycle**
+  (E0211, outcome falsified, `evidence/E0211-results.json`, artifact A0862):
+  - f* 0.3 seed 1: CPU cap at t = 5.990 (cycle 7.454). Free ball 98 between the right wall and rolling
+    ball 89: wall collision, slow touch without push, wall collision, 707,580 times. Traced, not fixed.
+    With the earlier code (58ec83e): CPU cap at t = 6.039 in the freeze ratchet (ball 75 rolling on
+    frozen 79 freezes on stuck 74, which drifts away at about 1e-7; support leaves; again every 3e-7).
+  - f* 0.3 seed 2: overlap stop at t = 6.8239, balls 37 and 41, 1.12e-14. Not traced.
+  - f* 0.4 seed 1: overlap stop at t = 5.35945, ball 20 becomes stuck with ball 14 resting on it;
+    overlap 3.4e-15 before, 4.1e-15 after; the stuck-ball search (rest_kernel) refuses it though the
+    full scan's limit is 8.2e-15 (the search uses relative speed x time, the scan each ball's own).
+    Chris: the overlap check stays as it is, so the fix must be in how the overlap builds up.
+  - Method off (same branch, rest speed 0): f* 0.4 runs 116 cycles (0.083 CPU s per cycle) then an
+    overlap stop; f* 0.3 seeds 1 and 2 stop at the start of cycle 2 (plate overlap 1e-15).
+  - First difference from method off: the first slow plate touch, t = 5.1399, 5.7064, 4.4028.
+- Energy-gaining touches (C_EGAIN 150, 199, 1,927 with 7b1b28a; largest 2.7e-3): traced and
+  corrected in 51b4ff1. They were slow touches on a spinning lower ball; the impulse times the lower
+  ball's surface velocity (rB wB along the arc) is now booked under work by a given lower-ball path,
+  and the slow-touch loss is what is left. Reruns (`roll3_*.json`): same events and stops, 0 gains.
+- Also odd, not looked at: in one trace a ball was in the rolling state on a ball that was free
+  (ball 85 on 84 at t = 6.0129, first code), inside a same-instant exchange.
 
-## Code (branch method/roll, worktree ~/Projects/experiments/sequel-data/worktrees/roll)
+## What this run changed in the engine (decisions D0212, D0213, D0214)
 
-- `granular/roll.py` (Python): `RollPath` (Taylor order 24, stored pieces, lift-off by bisection,
-  `end_reason` liftoff / horizon / lower_path_end), `plate_forcing`, `rolling_forcing` (lower ball
-  rolling: its acceleration and spin series from its own polynomial), `slow_touch` (choice 1).
-- `granular/roll_kernel.py` (numba): row layout R_T0, R_H, R_U, R_G, R_AX, R_WB; `build_plate_path`
-  for a lower ball following the plate. Identical to roll.py (tests/test_roll.py, 3 pass).
-- `tools/roll_small_case1.py`, `tools/roll_small_case3.py`: the E0208 cases. Run with
-  `uv run --project /Users/bizon/Projects/experiments/sequel.L0023 --with mpmath python tools/...`
-  from the worktree.
-- Tests: `PYTHONPATH=.:tests NUMBA_CACHE_DIR=<sequel-data>/tmp/L0023/nc <line worktree>/.venv/bin/python
-  -m pytest -q -p no:cacheprovider tests/test_roll.py` (run `uv sync` in the line worktree first).
+- `roll_on`: if the push would not be positive and the touch is fresh, the approach and slip are removed
+  and the ball is free at once (counter C_SLOW_NOPUSH). Before: ordinary collision.
+- `lasting_event`, slow pair with one free ball: stuck ball + free ball that cannot rest on it -> the
+  stuck ball freezes with the plate as only support (C_STUCK_ON_FREE); free ball under a rolling ball ->
+  the engine's law, rolling ball leaves its state (C_FREE_UNDER); frozen ball -> `roll_on`.
+- Rolling arc drawn at the booked centre distance (`RF_D`), so forming a contact moves nothing.
+- `first_contact_any`: no search for two balls that both move rigidly with the plate at the same velocity.
+- `tools/roll_layer.py`: 64 phases per cycle, each recorded with shares, energy terms, unbooked work
+  (`pending`); the CPU cap is checked every 500 events. `tools/roll_layer_summary.py` builds the
+  evidence summary; `tools/roll_first_difference.py` compares with the method off event by event.
 
-## What's next: the engine form (plan)
+## How to run
 
-1. Modes MODE_ROLL and MODE_FROZEN next to MODE_RIDER in `granular/edmd.py`; per-ball row block of
-   stored steps (e.g. 64 rows × NROW), support index, list of balls resting on each ball.
-2. Position-at-time for any mode, and a conservative-advancement search of a rolling ball against
-   free, stuck, rolling and frozen balls, plate, walls and cell faces (like `first_contact_rider_*`).
-3. EV_PP: judge every touch by approach speed (rule 1); slow → roll / freeze (case 1, 6, 7);
-   fast → `collide_pp`, then resolve each support at the same instant (rule 2, case 4).
-4. Lift-off event (EV_REL for a rolling ball), freeze release with the plate, support leaving.
-5. When a ball's path changes, re-integrate every ball resting on it, bottom up (case 7).
-   Forcing of a ball on a sliding stuck ball (a_x from plate friction) still to write.
-6. Energy terms: roll-touch loss, freeze loss, work by a given lower-ball path (D0191).
-7. Counters per rule, plus the Asked 3 counts (slow landing on a rolling ball, frozen ball with a
-   rolling support, frozen ball losing a support) and the friction > 0.5 push count.
-8. Then the three test layers (N 100, L 20, Gamma 2, f* 0.3 seeds 1 and 2, f* 0.4 seed 1) from
-   t = 0 locally with a CPU cap; compare with main for cost per cycle and first difference.
+From `~/Projects/experiments/sequel-data/worktrees/roll` (branch `method/roll`, head: see `git log -1` there (51b4ff1 plus the summary-tool fix)):
+
+    export NUMBA_CACHE_DIR=<sequel-data>/tmp/L0023/nc PYTHONPATH=.
+    PY=<line worktree>/.venv/bin/python        (run `uv sync` in the line worktree first)
+    $PY tools/roll_layer.py --fstar 0.3 --seed 1 --vrest 0.01 --max-cpu-s 600 --cycles 100000 --out X.json
+    $PY -m pytest -q -p no:cacheprovider --basetemp=<sequel-data>/tmp/L0023/pt tests/test_roll.py tests/test_roll_fast_touch.py
+
+A first start compiles for about 60 to 100 CPU seconds. Tests: 5 pass, 2 fail (the two E0210
+assertions). Frozen engine tests on main: 74 pass. To trace a stop, step with
+`sim.run_to(t, max_events=1)` and print `sim.mode`, `sim.RI`, `sim.ev_type[sim.tree[1]]`.
+
+## Next (default if Chris does not answer)
+
+1. A rolling ball pressing on a free ball that cannot rest on it gives way everywhere (ordinary
+   collision, rolling ball leaves its state), not only when the free ball is under it. Watch for a
+   same-instant loop: the freed ball re-lands on its old support at zero approach speed.
+2. Trace the two overlap stops to the events that build the overlap.
+3. Run the three layers again here. No Hatteras until a layer completes cycles.
+4. Still owed from the instruction once layers run through a cycle: CPU per cycle, shares through a
+   cycle, rolling ended by rolling over against by the plate's release, lower-path work cycle by cycle.
 
 ## Jobs in flight
 
-- None. A wake timer restarts the line to start the engine form.
+- None. A wake timer (the service reported 19:04 EST on Dec 3) restarts the line to go on with the defaults under "Next".

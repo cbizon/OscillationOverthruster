@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0023",
+ "instruction": "lines/L0023/instruction.md",
+ "answers": [
+  {
+   "asked": "**Items 2, 3 and 4 of my Dec 1 entry still stand, as worded there.** Put the rolling and frozen states into the event engine and run the three 2D test layers. If the layers cannot run within one run, say in the summary and the progress file how far the engine form got.",
+   "status": "partly",
+   "answer": "The rolling and frozen states are in the event engine and the three layers ran, but none completes its first drive cycle. How far and what stops it: f* 0.3 seed 1 reaches t = 5.990 of a 7.454 cycle and spends its whole CPU cap (600 s) there, where a rolling ball keeps its given path and presses a free ball on the right side wall without end (707,580 slow touches); f* 0.3 seed 2 stops at t = 6.824 on the round-off overlap check (two balls 1.1e-14 into each other) after 0.6 CPU seconds; f* 0.4 seed 1 stops at t = 5.359 of a 5.590 cycle on the same check (4.1e-15, when a ball with another resting on it becomes stuck) after 0.8 CPU seconds. CPU cost per cycle: not measurable with the method, since no cycle completes; with the method off the f* 0.4 layer costs 0.083 CPU seconds per cycle for 116 cycles and the two f* 0.3 layers stop at the start of their second cycle. State shares through a cycle: not measurable; over the stretch between the first ball in a lasting state and the stop, seed 2 is 97.3% free, 2.3% stuck, 0.5% rolling, none frozen, and f* 0.4 is 95.9% free, 2.4% stuck, 1.4% rolling, 0.3% frozen; at its stop seed 1 has 78 free, 5 stuck, 16 rolling, 1 frozen. Does freezing climb from the plate (item 3)? No, not in order: a ball landed slowly on a ball that was still rolling 131, 240 and 1,382 times (seed 1, seed 2, f* 0.4) out of 273, 609 and 2,189 rolling starts; a ball froze with a support that was still rolling 2, 23 and 7 times out of 55, 111 and 64 freezes; a frozen ball lost a support 22, 61 and 26 times. Where the known error shows (item 4): in a rolling ball that cannot give way. Because nothing presses back on it, it squeezes a free ball against a wall or against another rolling ball, which is what stalls seed 1; the energy that comes from no ball's books (work by a given lower-ball path) is positive and about half a percent of plate work up to the stop (+2.04 against +308.3 in seed 2, +1.39 against +275.6 at f* 0.4; in seed 1 it is +0.20 while plate work is still negative, -41.9).",
+   "departures": "Each layer ran with a CPU cap of 600 s (seed 1 also once at 900 s with the earlier code), not the registered 0.5 CPU hours; two layers stop within one CPU second and the third does not advance, so a longer cap would not have changed the answer. The unmodified engine here is the line's branch with the rest speed at zero, as Chris asked on Dec 1 17:09; each layer is identical to it, event for event, until its first slow plate touch (t = 5.1399, 5.7064, 4.4028). Shares and energy terms are given phase by phase (64 per cycle) inside the first cycle because no cycle completes. I changed three choices in the engine to get past endless exchanges at tiny speeds, and added two rules-level choices of my own (pinned cases 12, 17, 18; decision D0212); cases 10 to 19 in the pinned file are new cases the rules do not settle, told here. One endless exchange (a free ball between a wall and a rolling ball) is traced but not fixed. The energy audit closes to 2.6e-13. At first 150, 199 and 1,927 touches gained energy in their own frame (largest 2.7e-3); I traced them to slow touches on a spinning lower ball, where the work of the lower ball's moving surface was booked inside the slow-touch loss, moved that work to work by a given lower-ball path, and reran the layers: same events and stops, and no touch gains energy. Two rule paths never ran in any layer: rolling ended by lift-off, and release of a frozen ball with the plate."
+  },
+  {
+   "asked": "**How large is the known error?** Run the hand-built case of a ball landing on a rolling ball twice: once as now, once with the top ball's load added to the path of the ball under it. Report how far the middle ball's angle and lift-off move.",
+   "status": "answered",
+   "answer": "The middle ball lifts off 0.0040 time units earlier (at 3.5832 instead of 3.5872) and its angle moves by up to 0.0122 rad, largest at the end of the span the two runs share. The top ball's angle moves by up to 0.0049 rad and its rolling ends 0.0040 earlier, with the middle ball. The top ball's load reaches 1.21 times the middle ball's own push on its support.",
+   "departures": "The run with the load added is a joint 30-digit solve of the two balls' equations, used only to size the error; it is not part of the method. In both runs the middle ball lifts off 0.024 to 0.028 time units before the plate would release the stuck ball, so this lift-off is mostly the plate's falling acceleration, not rolling over. This was run by the earlier run of this line that was cut off before its summary."
+  },
+  {
+   "asked": "**A fast touch on a supported ball.** Add one small case for it (rule 2), with its own pass and fail test written before it runs.",
+   "status": "answered",
+   "answer": "Added, and it fails its own test on two of its assertions. The real failure: a free ball hits a ball rolling on a stuck ball at approach 1.0; the rolling ball is fast against the stuck ball (0.85), the stuck ball is fast against the plate (0.70) and bounces, and then approaches the ball above it again at 0.587 at the same instant. Resolving downward, as rule 2 and case 4 say, leaves the pair above approaching, which the rules do not settle. The other failure is a flaw in the test (a threshold set exactly at the value it tests). Energy books (4.4e-16), horizontal momentum and no energy gain all hold.",
+   "departures": "The engine's choice for the pair left approaching is pinned case 10: the search finds it at contact and closing and books it as a touch at the same instant, judged by its approach speed. Tried by hand after the failure, that takes 5 more fast touches at the same instant and then nothing approaches. In the layers a fast touch on a supported ball ran 282, 808 and 1,148 times. This case was run by the earlier run that was cut off."
+  },
+  {
+   "asked": "**How does rolling end?** In the layers, count the rolling episodes that end by rolling over and those that end by the plate's release, separately.",
+   "status": "partly",
+   "answer": "Zero and zero in all three layers, because no layer got as far as a lift-off: no rolling ball's push reached zero before the layers stopped, all of them before the plate's release in the first cycle. The endings that did occur (seed 1, seed 2, f* 0.4): a fast touch 184, 360, 2,030; the ball under it becoming free 53, 187, 117; freezing 26, 72, 34.",
+   "departures": "The counts asked for need layers that run through the plate's release. Rolled over and released with the plate are told apart by pinned case 16 (lift-off within 1% of a period before the plate's release counts as release), a choice of the earlier run that Chris has not seen."
+  },
+  {
+   "asked": "**How often do two stuck balls freeze each other?** In the layers, count how often two stuck balls touching slowly side by side both become frozen (case 3), and how long a run of frozen balls along the plate gets.",
+   "status": "partly",
+   "answer": "0, 1 and 4 times (seed 1, seed 2, f* 0.4) in the part of the first cycle each layer ran; the longest run of frozen balls along the plate was 0, 0 and 2 balls. Also 12, 6 and 8 times a stuck ball froze on a slow touch with a free ball beside it (my new case 17).",
+   "departures": "Counted only up to each layer's stop inside its first cycle. The run length is sampled 64 times per cycle, not at every event."
+  }
+ ],
+ "headline": "The rolling and frozen states are now in the event engine, and the three 2D test layers ran with them: none completes its first drive cycle. One stalls where a rolling ball, which cannot give way, presses a free ball on a side wall without end; the other two stop on round-off overlaps of 1e-14 or less. The known error in the hand-built case is 0.0040 time units in lift-off and 0.0122 rad in angle, and the fast-touch small case fails its own test.",
+ "experiments": [
+  {
+   "experiment_id": "E0211",
+   "question": "With the rolling and frozen states in the event engine, how far do the three 2D test layers get, what stops them, and how often does each rule act?",
+   "what_was_done": "Finished the engine form an earlier, cut-off run had left untested. Ran the first layer, traced each stop to the events that caused it, changed the engine, and ran again, five rounds in all; then ran all three layers under a CPU cap, together with the same code with the method off, and compared the two event by event from time zero.",
+   "result": "Every layer matches the method-off engine exactly until its first slow plate touch, late in the first cycle. After that the layers last between about a tenth and a sixth of a cycle. The first-seed layer at the lower frequency ends up repeating one exchange hundreds of thousands of times: a free ball bounces off the side wall into a rolling ball that keeps coming. The other two stop within a second of computing when the engine's own search finds two balls overlapping by about a hundred-trillionth of a diameter. Three other endless exchanges were found on the way; two were removed by new choices and one, a frozen ball that keeps losing and regaining a slowly drifting support, was only traced. The energy books close to round-off. A few hundred to two thousand slow touches per layer at first showed an energy gain in their own frame; they were touches on a spinning lower ball, whose moving surface does work that had been booked as loss, and with that booked where it belongs no touch gains energy.",
+   "takeaway": "The rules run but do not carry a layer through its first landing on the plate. What stops them is not the rolling equation but touches the rules do not settle: a ball on a given path pressing on a ball that cannot move away, and supports that drift slowly. About half of all rolling starts are on a ball that is itself rolling, so the picture of freezing climbing in order from the plate does not hold in these layers."
+  },
+  {
+   "experiment_id": "E0209",
+   "question": "How large is the method's known error in the hand-built case of a ball landing on a rolling ball?",
+   "what_was_done": "Ran the case twice: as the method does it, and with the top ball's contact force added to the middle ball's equation, solved for both balls together at thirty digits.",
+   "result": "With the load the middle ball lifts off four thousandths of a time unit earlier and its angle differs by up to twelve thousandths of a radian; the top ball's load grows to more than the middle ball's own push on its support.",
+   "takeaway": "The error is not small in this case, though here the lift-off is set mostly by the plate's falling acceleration."
+  },
+  {
+   "experiment_id": "E0210",
+   "question": "Does a fast touch on a supported ball resolve at one instant as rule 2 says, with nothing left approaching?",
+   "what_was_done": "Built a free ball hitting a ball that rolls on a stuck ball, in three variants so that each branch of the speed rule runs, with a pass and fail test committed before the case ran.",
+   "result": "The test fails. In the fast variant the stuck ball bounces off the plate and comes back up at the ball that hit it, at the same instant, after the downward resolution has finished. A second failure is a flaw in the test itself. Energy and momentum books hold.",
+   "takeaway": "Resolving downward is not enough when the lowest ball bounces back; the engine treats the pair as a new touch at the same instant, which is a choice Chris has not made."
+  }
+ ],
+ "claims_changed": [],
+ "questions_closed": [
+  "When a ball lands slowly on a ball that is itself rolling (and spinning), I keep the landing ball's spin about the contact point in the frame moving with the lower ball's centre, and measure its slip against the lower ball's surface. Is that what you meant by removing the slip?",
+  "A frozen ball whose one remaining support is still rolling moves with the plate, which is not along the rolling arc on that support. Should that be treated as a slow touch on the support (normal part removed and booked, or an ordinary collision if fast)?",
+  "The five cases put to you on Dec 1 (rolling speed after a slow touch, two contacts that do not prop, two stuck balls side by side, a fast touch on a supported ball, what a frozen ball keeps) are still open; are the proposals in the pinned algorithm right?"
+ ],
+ "questions": [
+  {
+   "question": "When a rolling ball presses on a free ball that cannot move away (in the layers: a free ball against a side wall, and a free ball under two rolling balls), which one gives way? The rules keep the rolling ball on its given path, so the exchange never ends.",
+   "why_it_matters": "It is what stalls the f* 0.3 seed 1 layer at t = 5.99, and it is the known error (nothing presses back on a rolling ball) in its plainest form.",
+   "default_if_unanswered": "The rolling ball gives way: a slow touch between a rolling ball and a free ball that cannot rest on it is an ordinary collision by the engine's law and the rolling ball leaves its state, wherever the free ball is (now done only when the free ball is under it, pinned case 12)."
+  },
+  {
+   "question": "A stuck ball that has stopped sliding still rolls along the plate at its leftover speed, often near 1e-7. A ball frozen against it loses it as a support and reaches it again about every 3e-7 time units, without end. What should a frozen ball do when a support drifts away this slowly?",
+   "why_it_matters": "With the earlier code this ratchet held the f* 0.3 seed 1 layer at t = 6.04 at about 0.1 CPU seconds per event; the rules say each step but give no state for it.",
+   "default_if_unanswered": "Leave the rules as they are, count the rounds, and report where they hold a layer up."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Apply the default for a rolling ball pressing on a free ball (the rolling ball gives way), then run the three layers again here.",
+   "rationale": "It removes the stall that now stops the first layer and shows what the next stop is; the layers cost seconds until they stall."
+  },
+  {
+   "direction": "Trace the two round-off overlap stops (seed 2 at t = 6.82, f* 0.4 at t = 5.36) to the events that build the overlap up.",
+   "rationale": "Both follow a pair forming and losing its contact many times; if each round adds a rounding error in the same direction, the fix is in how a contact is re-formed, not in the overlap check, which stays as it is."
+  },
+  {
+   "direction": "Count the rounds of the freeze ratchet per layer and the speed of the drifting support in each, once a layer runs far enough to show them.",
+   "rationale": "It tells Chris how often a frozen ball leans on a slowly drifting support, which is what a rule for that case would have to cover."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1088.0,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 1.35,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 2.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T21:24:00Z",
+  "actual_start": "2026-12-02T21:24:45Z",
+  "ended": "2026-12-02T22:52:00Z",
+  "interruptions": [],
+  "cpu_hours": 1.35,
+  "cores_available": 32,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none from the machine. This Linux worker has no pmset, uptime, ps or memory_pressure; load was 8.1 of 40 cores at the start (/proc/loadavg), memory 686 GB available of 754 GB (/proc/meminfo). CPU is from the drivers' process times and the shell's reported times, partly estimated for the traces (about 60 to 100 CPU seconds of compilation per start). The service's own start time is not visible to the run; scheduled_start is the minute the run began. Not an interruption of this run, but it shaped it: an earlier run of this line (about 00:50Z to 01:55Z on Dec 2) was stopped at the old 60-minute limit before it wrote a summary; its two experiments and its untested engine code were committed, and this summary reports them."
+ }
+}

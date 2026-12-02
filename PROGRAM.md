@@ -439,6 +439,29 @@ method, copied from L0009's of Dec 1 15:47). Summary:
   run with the method (Asked 2 to 4 open). Nine cases the rules do not
   settle are in `lines/L0023/pinned/current-algorithm.md`.
 
+### Dec 2 findings (L0023, rolling contacts in the engine; ran Dec 2 21:24Z)
+
+Chris's second entry in `lines/L0023/instruction.md` (Dec 1 19:54). Summary:
+`sessions/2026-12-02-L0023.json`. Algorithm and every unsettled case:
+`lines/L0023/pinned/current-algorithm.md`.
+
+- **Current state.** The rolling and frozen states are in the event engine on
+  `method/roll`. None of the three 2D test layers completes its first drive
+  cycle (E0211): f* 0.3 seed 1 spends its CPU cap at t = 5.99 of 7.45, where a
+  rolling ball that cannot give way presses a free ball on a side wall without
+  end; seed 2 stops at 6.82 and f* 0.4 at 5.36 of 5.59 on round-off overlaps of
+  1e-14 and 4e-15. Each layer equals the method-off engine event for event
+  until its first slow plate touch. About half of all rolling starts are on a
+  ball that is itself rolling. The energy books close, and after one
+  correction of the books (work of a spinning lower ball's surface had been
+  booked as loss) no touch gains energy in its own frame.
+- The known error in the hand-built case (E0209): lift-off 0.0040 time units
+  earlier, angle up to 0.0122 rad. The fast-touch small case (E0210) fails its
+  own test: the pair above is left approaching after the downward resolution.
+- **Next.** Let a rolling ball give way to a free ball it presses on; trace the two overlap stops; run the layers again
+  here. Two questions are with Chris (what gives way; a support that drifts
+  away slowly).
+
 ### Dec 1 findings, second run (L0009, started by the service for Start)
 
 Chris's entry of Dec 1 15:47 in `lines/L0009/instruction.md`: the stack

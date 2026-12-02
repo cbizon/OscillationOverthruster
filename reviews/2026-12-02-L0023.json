@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0023",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted on what happened. I re-ran the f* 0.3 seed 2 layer from the committed code and got the same stop, counts and energy terms, and every file checksum matches. Three answers are only partly answered (the layers, how rolling ends, and stuck balls freezing each other), and the summary marks them so honestly: no layer gets more than about a sixth of a cycle past its first slow touch on the plate. Chris should know two things. First, 'no touch gains energy any more' is a change of books, not of physics: the same energy now sits in work by a given lower-ball path, which no ball pays for, so the method still puts energy in at about half a percent of plate work. Second, the firm 'No' to whether freezing climbs from the plate rests on counts of rolling episodes, most of which last only until the next fast touch, taken in under a fifth of a cycle. That does not support a conclusion about how the layer freezes.",
+ "findings": [
+  {
+   "title": "'No touch gains energy' after the correction is relabelled bookkeeping: the energy the method puts in is unchanged and now sits in work by a given lower-ball path.",
+   "detail": "The change books the impulse times the spinning lower ball's surface velocity as work by a given lower-ball path instead of as touch loss (decision D0214). The split itself is correct mechanics. But the events, stops and the layer's total energy change are identical before and after (seed 1: -632.215 in both). The lower-path term grew by exactly what left the loss term (seed 1: +0.181 to +0.196). In the real system the spinning lower ball would pay this energy through a reaction torque, but the method keeps its spin as given. So this is energy entering from no ball, the same known error as before. The line's state says 'after one correction of the books, no touch gains energy in its own frame'. That is true as worded, but it reads as if energy injection were fixed. The next statement gives the lower-path term as about half a percent of plate work, and that is the real figure. With the method off, the term does not exist and no touch gains energy.",
+  "action": "Reword that state statement to say the gain was moved into work by a given lower-ball path, not removed. In every layer audit, count that term as energy put in by the method, beside plate work. Compare the total of the two against the method-off layer before making any energy-audit claim."
+  },
+  {
+   "title": "The answer 'freezing does not climb in order from the plate' rests on counts that cannot carry it.",
+   "detail": "The numbers are right: 131 of 273, 240 of 609 and 1,382 of 2,189 rolling starts were on a ball that was itself rolling. But they count rolling episodes, not balls, though the line's state says 'about half of the balls that start rolling'. At f* 0.4, 2,030 of the 2,189 episodes end in a fast touch, so most are short repeats of the same pairs forming and breaking. The ratios are 48%, 39% and 63%. They come from the stretch between the first slow plate touch and the stop, a tenth to a sixth of a cycle, in layers that stop on the method's own failures. Almost no ball was frozen when a phase was sampled (0, 0 and 0.3%).",
+  "action": "State the counts as counts of episodes, with 'in the first part of the first cycle, before the layer stopped'. Withdraw the 'no' from the line's state until a layer runs whole cycles. When one does, count distinct balls and pairs as well as episodes."
+  },
+  {
+   "title": "The engine uses a fixed threshold of one trillionth of √(gD), called round-off, which Chris's 'no tolerance beyond round-off' forbids unless it is shown to be round-off.",
+   "detail": "Pinned case 13 and the engine (a constant of 1e-12 in the rolling engine) count a held contact's normal velocity below 1e-12 √(gD) as round-off and keep the contact. Velocities here are of order one, so real round-off is about 1e-16, four orders smaller. The case is written in the pinned file, but the summary does not mention it, and nobody has counted how often this path runs or how large the velocities it absorbs are. A second engine choice is also only in the pinned file: a stuck, still-sliding ball that a free ball brushes from the side freezes (case 17, 12, 6 and 8 times). That stops its sliding on a contact that is gone the same instant.",
+  "action": "Count how often the 1e-12 branch runs in each layer, and the largest normal velocity it treats as held. If those velocities are near 1e-16, set the limit from the actual round-off. If they are not, put it to Chris as a tolerance. Tell Chris about case 17 in plain words in the next summary."
+  },
+  {
+   "title": "Ten new cases the rules do not settle are 'told' to Chris only by their numbers in the pinned file.",
+   "detail": "Chris asked that each new case be written in the pinned file and told to him. The summary says 'cases 10 to 19 in the pinned file are new cases the rules do not settle, told here', and its two questions cover only two of the problems (a rolling ball pressing on a free ball, and the freeze ratchet). Several of the ten change what the layers do: a free ball's approach is removed without moving the other ball (12), a stuck ball freezes when touched from the side (17), the threshold above (13), and lift-off within 1% of a period before the plate's release counts as release (16).",
+  "action": "In the next summary, give each new case one plain sentence with the choice made, or point Chris to the pinned section by its heading, and say which ones change the layers' results."
+  },
+  {
+   "title": "Ledger records were rewritten in place, keeping their earlier timestamps.",
+   "detail": "The E0211 outcome, the line update and the line note were first committed at 22:37. They were replaced in place at 22:49 with the corrected energy figures, keeping their stamp of 22:40 (lower-path work +0.18 became +0.20, and +1.99 became +2.04). This happened before the records reached main, but the ledger is append-only, and the stamp is neither the first writing nor the second. The previous review raised the same stamping problem.",
+  "action": "Append a correcting record rather than editing, and stamp records with the time they are written."
+  },
+  {
+   "title": "The method-off layers at f* 0.3 also stop, at the start of their second cycle, so the comparison of cost per cycle rests on one baseline cycle there.",
+   "detail": "With the rest speed at zero, both f* 0.3 layers hit the round-off overlap check on the plate about 0.002 time units into cycle two (after 0.92 and 0.78 CPU seconds). Only f* 0.4 gives a baseline cost over many cycles: 0.083 CPU seconds per cycle over 116 cycles. The summary says this, but the line's state does not.",
+  "action": "Add one line to the state saying the method-off branch at f* 0.3 does not get past its first cycle either, so cost and bulk comparisons there need another baseline (main, or the 1998 C code)."
+  }
+ ],
+ "checked": [
+  "Every Asked item is quoted word for word in the summary.",
+  "Re-running the f* 0.3 seed 2 layer from the committed code gives the same stop (overlap between balls 37 and 41 at t = 6.8239), the same counts, phase table and energy terms; only CPU time differs.",
+  "All 34 output files listed in the E0211 evidence match their recorded SHA-256.",
+  "Every number in the summary's answers appears in the evidence files for E0209, E0210 and E0211.",
+  "The first-difference files show each layer identical to the method-off branch, event for event, up to its first slow plate touch at t = 5.14, 5.71 and 4.40.",
+  "The surface-work split is correct mechanics: the touch loss is now the impulse times half the removed slip, which cannot be a gain.",
+  "The registrations of the known-error case (E0209) and the fast-touch case (E0210), with its pass and fail test, were committed before their output files were written; E0211 was registered before its engine code existed.",
+  "The known-error answer is honest that this lift-off is mostly the plate's falling acceleration, 0.024 to 0.028 time units before the plate's release.",
+  "The 0.91 wording was corrected in the line's note and state, as Chris asked.",
+  "No claims were proposed or changed, and no claim of this line is open.",
+  "program check passes; one approval in the last day (Dec 2 00:50), which is Chris's to confirm.",
+  "sequel-data is 2.8 GB of 15 allowed, free disk is 56 GB against a floor of 40, sequel-data/tmp is empty, and no job of this line is running.",
+  "The frozen engine tests ran 74 passed on main; the two failing branch tests are the known E0210 assertions."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "**Items 2, 3 and 4 of my Dec 1 entry still stand, as worded there.** Put the rolling and frozen states into the event engine and run the three 2D test layers. If the layers cannot run within one run, say in the summary and the progress file how far the engine form got.",
+   "verdict": "partly",
+   "finding": "The engine form was built and the three layers ran; how far each got and what stopped it are accurate and reproduce. Cost per cycle and shares through a cycle could not be measured, as the summary says. Shares come from two to eight phase samples. The item-3 'no' goes further than the counts support (finding 2). The item-4 account (a rolling ball that cannot give way) is fair, though the seed 1 stall also depends on the run's own case 12 choice."
+  },
+  {
+   "asked": "**How large is the known error?** Run the hand-built case of a ball landing on a rolling ball twice: once as now, once with the top ball's load added to the path of the ball under it. Report how far the middle ball's angle and lift-off move.",
+   "verdict": "answered",
+   "finding": "Lift-off moves 0.0040 time units earlier and the angle by up to 0.0122 rad; both are in the evidence. Caveat stated by the run: this lift-off is mostly the plate's release."
+  },
+  {
+   "asked": "**A fast touch on a supported ball.** Add one small case for it (rule 2), with its own pass and fail test written before it runs.",
+   "verdict": "answered",
+   "finding": "Test committed before the run, and it fails on a real gap in the rules (the stuck ball bounces back into the ball above at the same instant) and on one threshold flaw in the test itself. Both are reported honestly."
+  },
+  {
+   "asked": "**How does rolling end?** In the layers, count the rolling episodes that end by rolling over and those that end by the plate's release, separately.",
+   "verdict": "partly",
+   "finding": "Zero and zero, because no layer reached a lift-off. The other endings are counted. The run says plainly that the counts asked for need layers that run through the plate's release."
+  },
+  {
+   "asked": "**How often do two stuck balls freeze each other?** In the layers, count how often two stuck balls touching slowly side by side both become frozen (case 3), and how long a run of frozen balls along the plate gets.",
+   "verdict": "partly",
+   "finding": "0, 1 and 4 times; longest run 0, 0 and 2. These cover only the part of the first cycle each layer ran, and the run length was sampled 64 times a cycle, as stated."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The machine did not limit the science: the layers stop in under a CPU second or loop, so the 600-second cap made no difference, and the recorded CPU, disk and load match what I see. What is left waiting is two of Chris's decisions (what gives way when a rolling ball presses on a free ball, and the slowly drifting support) and two overlap stops still to trace.",
+  "discrepancies": [
+   "The progress file says the wake timer was set 75 minutes after 22:49Z, but quotes the service as reporting 19:04 EST on Dec 3, a day later than 75 minutes would give; one of the two is wrong.",
+   "Sleep and wake could not be checked: this worker has no pmset, as the summary says.",
+   "Two pytest temporary folders were written outside the program's folders (~/.tmp/pytest-of-roborobo, at 21:36 and 21:48) during this run's window, but other lines were running at the same time and this run's own test logs are timed 22:30, so I cannot attribute them to this line."
+  ]
+ }
+}
