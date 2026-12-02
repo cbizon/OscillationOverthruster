@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "Trustworthy. This short run collected one finished deep run and corrected the line's account as my last review asked. Every number I checked matches its evidence, and the new two-sample test gives the same answers when I recompute it independently. Chris should know two things. At 60,000 spheres, Gamma 6, stiffness 1e8 with 20 kicks is now correctly called 'at the edge of the engine's spread, not settled', and it fails the line's own rule in two quantities. Stiffness 1e10 with 20 kicks passes there only provisionally until five engine seeds are in. Only small bookkeeping issues remain.",
+ "findings": [
+  {
+   "title": "The outcome recorded for the engine-seed experiment still says 'supported' and 'inside the limit', and nothing corrects it",
+   "detail": "My last review pointed out that the engine-seed experiment (E0212) is marked 'supported'. Its registered hypothesis predicted that grapenuts' plate-contact excess would lie outside the engine's spread. Its result text still calls the excess 'inside the 3.61 limit'. The line's state, note, summary and PROGRAM.md now give the corrected reading: at the edge of the spread, about a 5 percent chance of seed noise. But the ledger's outcome for the experiment was not touched, and no later record supersedes it. Anyone reading the experiment's page sees the old reading.",
+   "action": "When the two extra engine seeds (E0216) are judged, append an outcome that supersedes E0212's. It should state whether the excess is outside the five-seed spread, using both the 3.61 rule and the two-sample test, and say how this bears on the hypothesis as registered."
+  },
+  {
+   "title": "The summary's weekly CPU figure (796.8 hours) disagrees with the program's own count (832.5 hours)",
+   "detail": "program check reports 832.5 of 10,000 CPU hours this week. The summary gives 796.8, worked out by the agent's own method (job records ended since Monday on main). It says the last summary's 832.5 'used a different count'. Both are about 8 percent of the budget, so nothing hinges on it, but the budget figure in a summary should be the one the program enforces.",
+   "action": "Report the budget as program check reports it. If the agent thinks the program's count is wrong, say so separately."
+  },
+  {
+   "title": "The single 5 percent test result for stiffness 1e10 with 20 kicks is weak evidence of a difference, because fourteen tests were run per setting",
+   "detail": "The spread tool runs one two-sample test per quantity and window: seven quantities over two windows. For stiffness 1e10 with 20 kicks, one of the fourteen comes out near 5 percent (vertical kinetic energy, cycles 60 to 120, about 0.049). The rest are 17 percent or more. With fourteen partly overlapping tests, one this low could easily appear by chance. Stiffness 1e8 with 20 kicks is different: three separate quantities sit at or below 5 percent in both windows (plate contact, vertical kinetic energy at 0.2 percent, vertical temperature), and all three move steadily with stiffness. The summary's wording ('close to the engine but not clearly indistinguishable in one quantity') is fair, but the comparison is not mentioned.",
+   "action": "When the five-seed spread is in, say how many tests each setting had alongside the p-values. Judge 1e10 with 20 kicks on the pattern across quantities, not on its single lowest p."
+  }
+ ],
+ "checked": [
+  "Each of the five 'asked' entries matches Chris's wording in lines/L0020/instruction.md word for word, as in my last review.",
+  "All four findings of my last review were acted on: 'inside the spread' is reworded to 'at the edge', the failure of 1e8 with 20 kicks in vertical temperature is now stated, the 1e10/20 pass at Gamma 6 is marked provisional, and the finished deep job (hatteras-167112) was collected and judged.",
+  "The two-sample test added to tools/tune_spread_60k.py is a correct pooled-variance t-test. I recomputed its p-values with an independent incomplete-beta integration and got the same results: 0.049 for plate contact at 1e8/20 over cycles 20 to 120, 0.0016 for vertical kinetic energy over cycles 60 to 120, and 0.049 for 1e10/20 vertical kinetic energy over cycles 60 to 120.",
+  "Every p-value and deviation in the summary and the line's state is in evidence/E0212-spread-ttest.json: about 5 and 10 percent for plate contact at 1e8/20, 0.2 percent for its vertical kinetic energy, and all quantities above 15 percent at 1e10/20 except one at about 5 percent.",
+  "The deep run (Gamma 5, f* 0.5, depth 15, seed 2, stiffness 1e10 with 320 kicks) completed 120 cycles with no slow episodes and no energy-gaining contacts. It cost 558 CPU seconds per cycle, the energy error was -12 millionths, and the largest overlap was 1.1e-4 diameters. Four cycles had a small positive energy error (up to +2.6 millionths), as the pinned table's range shows.",
+  "The mirrored audit and summary files of that run match the SHA-256 values in its artifact manifest (A0814).",
+  "Run counts hold: 23 of the 26 seed-2 and seed-3 runs at 1e10 with 320 kicks (E0201) are finished and three are still running. The table's '38 of 38' adds seed 1's 13 and two runs from an earlier experiment.",
+  "The three deep runs and the seven jobs listed as still running have no job records yet, which is consistent with their still running.",
+  "No claims were proposed or changed, and no claim on this line is under challenge.",
+  "program check passes. The only approval in the last day (00:50Z) is from before this run.",
+  "Disk: 56 GB free (floor 40), sequel-data 2.7 GB (ceiling 15). tmp/ holds only a folder of line L0023 from 01:56Z. Outside the program folders I found only tool caches, sockets and an older pytest folder."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "Correctly partly. 1e10 with 20 kicks survives everywhere it has finished. Its Gamma 6 pass is honestly marked provisional, and Gamma 5 at 60,000 spheres is still running."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "Correctly partly. 1e8 with 20 kicks is now ruled out on physics as well as on cost, as it should be. 1e8 with 10 kicks is running and will be judged on every quantity."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The pinned tables were rebuilt with the new run, and the cost figure of 59.3 CPU hours per grid seed at 1e10 with 320 kicks matches them. The final statement waits on the cheapest setting."
+  },
+  {
+   "asked": "Start a new line investigating the calm state at Gamma 3.5, f* 0.3, depth 10: what the hell is it? The first thing to do is generate it and make some movies so that we can see what is happening.",
+   "verdict": "answered",
+   "finding": "Unchanged: the line was opened earlier as proposed and waits for Chris. No time went to it here."
+  },
+  {
+   "asked": "Run two or three more seeds of sequel's engine at 60,000 spheres, Gamma 6, f* 0.84, to measure the engine's own seed-to-seed spread. Then say whether grapenuts' 0.5 percent plate-contact excess there is outside that spread or not.",
+   "verdict": "partly",
+   "finding": "Now answered honestly as 'at the edge, not settled by three seeds', with the promised two-sample test added and checked. Two more engine seeds are running. All of the run's work served the asked items."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on time at 07:31Z and took about ten minutes, well within its limit, with all heavy work on Hatteras. It waits on two engine seeds, five runs at 1e8 with 10 kicks, one Gamma 5 run and three deep runs, and the machine did not limit the science.",
+  "discrepancies": [
+   "The recorded end (07:40:00Z) comes before the run's last commit (07:40:40Z), as in the last run.",
+   "The weekly CPU figure differs from program check (796.8 against 832.5 hours).",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}
