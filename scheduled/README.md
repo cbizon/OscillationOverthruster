@@ -11,7 +11,7 @@ It starts no new line after 05:00.
 | What | When | Prompt |
 | --- | --- | --- |
 | Night runner | 23:00, launchd job | `run-night.plist` |
-| One line's run | started by the runner, up to about an hour each | `line.md` |
+| One line's run | started by the runner, up to 120 minutes each | `line.md` |
 | Checker, after each line | started by the runner, up to 45 minutes | `line-checker.md` |
 | Debrief | 07:00, Code tab scheduled task | `debrief.md` |
 
