@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0021",
+ "instruction": "none: started by the service for job, timer",
+ "answers": [],
+ "headline": "This run collected the 18 two-start holds at Moon's frictionless onset. At Gamma 1.9, 2.0 and 2.1, a layer started flat and a layer started fully patterned end each 3000-cycle hold in the same state in all nine pairs, so there is no bistability there in this engine. Because this engine's onset lies just below those values, between Gamma 1.8 and 1.9, the same holds were started at 1.8 and 1.85. All three seeds of the squares jump test are now at Gamma 3.0 and finish later today.",
+ "experiments": [
+  {
+   "experiment_id": "E0197",
+   "question": "Near the pattern onset in Moon's frictionless box (Gamma 1.9, 2.0 and 2.1), does a layer started flat end differently from one started fully patterned after 3000 cycles? That would be bistability, the root of a hysteretic onset loop.",
+   "what_was_done": "Fetched all eighteen finished runs (three Gamma, three seeds, two starts) and judged them with the rule registered before the runs. Afterwards, also read off which wave pattern each run ends in, as the line's plan asked.",
+   "result": "All nine pairs are 'same', none 'bistable', so the registered verdict is 'no hysteresis'. Mean amplitudes over the last 500 cycles, patterned start against flat start: about 0.61 against 0.61 at Gamma 1.9 in every seed; 0.47 against 0.43, 0.46 against 0.44 and 0.53 against 0.45 at 2.0; 0.86 against 0.86 at 2.1. At 1.9 and 2.1 the two starts meet within 50 to 250 cycles. One patterned start at 2.1 first dipped to about 0.3 for some 500 cycles. The end pattern depends only on Gamma: 9 waves across the box at 1.9 and 8 waves at 2.1 in all six runs each, even from a 9-wave start. At 2.0 the 8- and 9-wave patterns compete for the whole hold, so the amplitude keeps swinging between about 0.33 and 0.77 from both starts. The amplitude is not monotonic in Gamma: higher at 1.9 than at 2.0. The runs cost 45 CPU-hours.",
+   "takeaway": "On the patterned side of the onset, slowing the loop down to 3000 cycles a step does not create hysteresis in this engine. The intermediate state seen in the loops at 2.0 is two wave patterns competing, not two coexisting states. The holds did not reach the onset itself, so they were extended down."
+  },
+  {
+   "experiment_id": "E0215",
+   "question": "Is there bistability just below the onset, at Gamma 1.8 and 1.85, where this engine's pattern vanishes and which lies inside Moon's reported band (1.7 to 1.95)?",
+   "what_was_done": "Registered and submitted the same two-start holds at Gamma 1.8 and 1.85, using three fresh seeds and the same judging rule: twelve jobs on Hatteras.",
+   "result": "Running; started 05:17 to 05:26 UTC, about 3 hours each.",
+   "takeaway": "If both starts again end alike, this engine has no hysteresis anywhere in Moon's band."
+  },
+  {
+   "experiment_id": "E0188",
+   "question": "Does Moon's squares jump test without friction give stripes or squares in this engine over 3000 cycles?",
+   "what_was_done": "Read the block amplitudes and timing from the mirrored files of the three running jobs.",
+   "result": "All three seeds have jumped to Gamma 3.0, after 200, 250 and 250 cycles of settling the flat layer. They hold finite patterns at about 39 seconds a cycle: 2150, 1900 and 1800 cycles done, with mean amplitude over the last 500 cycles of 1.39, 1.54 and 1.96 (the flat layer is about 0.03). They end around 14:30 UTC and 17:00 to 18:00 UTC today. The checker's concern that the two late seeds might never leave the settling stage before the job limit no longer applies.",
+   "takeaway": "Shape labels and pictures come when all seeds end. The third seed's higher amplitude may mean a different pattern; that is for the labelling to show."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "If the holds at 1.8 and 1.85 also show no bistability, test the onset with a second contact method before proposing the physical claim that Moon's frictionless hysteresis is not reproduced.",
+   "rationale": "Every result so far is a statement about this engine's collision rule; the line's closing condition asks whether run length, step speed or side walls explain the difference, and the contact model is the remaining candidate."
+  },
+  {
+   "direction": "Map the competition between the 8- and 9-wave patterns around Gamma 2.0 (how long each lasts, whether box length sets it).",
+   "rationale": "It explains the swinging amplitude that confused the onset thresholds in both loops. A finite-box wavelength effect like this could also affect Moon's 200-diameter box, but nobody asked for it."
+  },
+  {
+   "direction": "Give the settle rule a floor (settled once block amplitudes are all below a few times the flat-layer noise).",
+   "rationale": "Two jump-test seeds spent 50 extra cycles (about 2.6 hours each) settling a layer whose amplitude was pure noise."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 782,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T05:08:00Z",
+  "actual_start": "2026-12-02T05:08:04Z",
+  "ended": "2026-12-02T05:29:07Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0215",
+    "reason": "12 Hatteras holds submitted this run, about 3 hours each; wake timer about 08:56 UTC."
+   },
+   {
+    "experiment_id": "E0188",
+    "reason": "Three Hatteras jobs at Gamma 3.0, ending about 14:30 and 17:00 to 18:00 UTC Dec 2; wake timer 18:26 UTC."
+   }
+  ],
+  "limits_hit": "none. No local computing; judging read 366 MB of fetched files. Load average 3.8 on 40 cores at the start (/proc/loadavg). sequel-data 3.1 GB (limit 15). Cluster CPU-hours this week 782 of 10000 (8%). pmset does not exist on this Linux machine, so sleep and wake could not be checked; no stalls seen. Two of the eighteen fetched artifacts (A0688, A0689) disappeared from the shared fetch folder before they were copied and were fetched again (shared scratch, blocker B0014)."
+ }
+}

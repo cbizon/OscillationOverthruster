@@ -96,29 +96,82 @@ Nov 30 17:42Z. No line instruction file yet.
   evidence files). To look at an SVG: `uv run --no-project --with resvg-py`
   (no fonts, text missing; cairo is absent).
 
+## E0197 result (collected Dec 2 05:10Z)
+
+- All 18 holds judged: `evidence/E0197-results.json` by
+  `tools/l0021_e0197_hold.py OUT KEY=DIR@A....` (DIR = fetched
+  `out/hold/hold`, doubled). Keys/artifacts: flat 1.9: 51 A0701, 52 A0702,
+  53 A0703; flat 2.0: A0700, A0694, A0705; flat 2.1: A0695, A0698, A0704;
+  pattern 1.9: A0696, A0697, A0699; pattern 2.0: A0688, A0689, A0690;
+  pattern 2.1: A0691, A0692, A0693 (seeds 51, 52, 53 in that order).
+- Verdict "no hysteresis": all nine pairs "same". Last-500 means pattern/flat:
+  1.9: 0.61/0.61 (all seeds); 2.0: 0.47/0.43, 0.46/0.44, 0.53/0.45;
+  2.1: 0.86/0.86. Meet within 50-250 cycles at 1.9 and 2.1 (pattern-2.1-51
+  dipped to 0.3 for ~500 cycles, back by 1250). At 2.0 blocks swing
+  0.33-0.77 all hold from both starts.
+- Wave pattern (`tools/l0021_e0197_modes.py`, `evidence/E0197-modes.json`,
+  added after the data): 1.9 -> 9 waves in all six runs; 2.1 -> 8 waves in
+  all six (even from a 9-wave start, seed 53); 2.0 -> 8 and 9 share power.
+- Amplitude not monotonic: 0.61 at 1.9, 0.45 at 2.0, 0.86 at 2.1.
+- Cost 45.4 CPU-h (job records). Pinned plot
+  `lines/L0021/pinned/two-start-holds.svg` by `tools/l0021_hold_plot.py`
+  (reads the two evidence files only).
+- Fetching: `program fetch` of many artifacts in a row lost the first two
+  from tmp/fetch before the copy (A0688, A0689); copy each one right after
+  its fetch.
+
+## E0215 result (collected Dec 2 19:20Z)
+
+- "no hysteresis": all six pairs same. `evidence/E0215-results.json`,
+  `evidence/E0215-modes.json` by the two E0197 tools, keys/artifacts:
+  flat-1.8-61 A0829, pattern-1.8-61 A0822, flat-1.8-62 A0827,
+  pattern-1.8-62 A0823, flat-1.8-63 A0830, pattern-1.8-63 A0824,
+  flat-1.85-61 A0833, pattern-1.85-61 A0817, flat-1.85-62 A0821,
+  pattern-1.85-62 A0818, flat-1.85-63 A0820, pattern-1.85-63 A0819.
+- Last-500 amplitude 0.071-0.075 at 1.8 (5 waves, 73-76%), 0.111-0.114 at
+  1.85 (6 waves, 81-87%), from either start, reached in the first 1-2
+  blocks. Five-times floor: 1.8 below in all; 1.85 seed 62 above (quiet
+  flat start 0.016). 33.5 CPU-h. Audits clean.
+- Pinned hold plot: five panels; `tools/l0021_hold_plot.py` reads E0215 and
+  E0197 evidence; seeds drawn by order (first/second/third).
+
+## E0188 result (collected Dec 2 19:25Z)
+
+- `evidence/E0188-results.json` by `tools/l0021_e0188_shapes.py OUT PNGDIR
+  21=DIR@A0839 22=DIR@A0842 23=DIR@A0844` (DIR = fetched `out/jump/jump`;
+  windows built in memory). Pictures `evidence/E0188-pictures/s<seed>-c<C>.png`.
+- Verdict: "stripes or disordered moving (Moon supported)": registered
+  doubt prediction falsified. 21, 22 mixed, k 2 (50 D), corr_2 0.68,
+  corr_100 0.05/0.06; 23 squares k 3 (diagonal (2,2) lattice ~35 D),
+  psi4 0.77, corr_100 0.81, squares from cycle 500. At 80 all mixed.
+  Moving rule (mixed and corr_100 < 0.5) is D0202, fixed after first
+  values; any threshold 0.06-0.81 gives the same count.
+- Seed 21 unsettled at end (1.27 -> 1.40 last 200 cycles). Jump after 200,
+  250, 250 cycles. 136.0 CPU-h. Audits clean.
+
 ## Jobs in flight (Hatteras)
 
 | experiment | jobs | what | started | expected end |
 | --- | --- | --- | --- | --- |
-| E0188 | 166900 (seed 21), 166901 (22), 166902 (23) | jump test: settle at Gamma 1.5, f* 0.27, then Gamma 3.0 for exactly 3000 cycles; N 65500, L 100, depth 5.92, SEQUEL_MU=0, main engine (walls) | Nov 30 19:06Z | sbatch limit 5 days (no continuation needed). Settling ~190 s/cycle; Gamma 3.0 ~41 s/cycle. Seed 21 at 3.0 since 05:27Z Dec 1, 150 cycles by 07:10Z, amplitude 1.29-1.36, ends ~Dec 2 16:00Z. Seeds 22, 23 failed the settle rule at 200 cycles (noise-level amplitudes 0.01-0.04), still settling at 07:29Z; each block 2.6 h. Evidence `evidence/E0188-progress-2026-12-01.json` |
-| E0197 | 166968-166985 (see below) | two-start holds: settle at S (1.5 flat / 2.8 pattern), then exactly 3000 cycles at G; periodic branch 525065f, line commit d446c4b, --max-cpu-hours-per-step 1e6 (no cap, D0176) | Dec 1 05:22-05:32Z | ~3 CPU-h each (6300-6450 CPU-s per hold). Ended by 07:29Z: 166975 (A0688), 166977 (A0689), 166979 (A0690), 166981 (A0691), all pattern-start, clean; hold amplitudes at 2.0 drift 0.7 -> 0.35-0.6, at 2.1 stay 0.86 |
+| E0219 | 167643 (seed 24), 167645 (25), 167649 (26) | squares jump test with periodic sides: periodic branch 525065f, SEQUEL_PERIODIC=1, square box, otherwise as E0188 (N 65500, L 100, depth 5.92, f* 0.27, 1.5 -> 3.0, 3000 cycles, SEQUEL_MU=0); line commit 41823ce | Dec 2 19:28Z | settle ~11-13 h at ~190 s/cycle, then ~36 h: ~Dec 4 20:00Z |
 
-E0197 job map (G, seed, start): 166968 1.9/51/flat, 166969 1.9/51/pattern,
-166970 1.9/52/flat, 166971 1.9/52/pattern, 166972 1.9/53/flat,
-166973 1.9/53/pattern, 166974 2.0/51/flat, 166975 2.0/51/pattern,
-166976 2.0/52/flat, 166977 2.0/52/pattern, 166978 2.0/53/flat,
-166979 2.0/53/pattern, 166980 2.1/51/flat, 166981 2.1/51/pattern,
-166982 2.1/52/flat, 166983 2.1/52/pattern, 166984 2.1/53/flat,
-166985 2.1/53/pattern. Output `$ROBOROBO_OUT/hold/` (fetched: probably
-`out/hold/hold`). Judge: `tools/l0021_e0197_hold.py OUT flat-2.0-51=DIR@A....
-pattern-2.0-51=DIR@A.... ...` (keys start-gamma-seed). Fetch into tmp/fetch
-then copy to a private `tmp/L0021-*` folder at once (other lines empty
-tmp/fetch).
+Judge with `tools/l0021_e0188_shapes.py` (step folder names are the same:
+step-001-g3.0), compare with E0188 side by side; output
+`evidence/E0219-results.json`, pictures `evidence/E0219-pictures/`.
 
 ## Timers
 
-- Dec 1 09:45Z: collect and judge E0197.
-- Dec 1 15:32Z: follow E0188 (have seeds 22, 23 left settling?).
+- Dec 3 12:00Z: check E0219 seeds jumped to 3.0 (mirror blocks.json of
+  step-001). If a seed still settles at 1.5, force the jump from its last
+  1.5 checkpoint (decision record), since the job must have ~38 h left for
+  3000 cycles (5-day limit, ends Dec 7 19:28Z).
+
+## Disk
+
+- `~/Projects` is a 10 GB network volume (`df -h ~/Projects`), separate
+  from `~` (196 GB). Only 0.7-2 GB free on Dec 2 19:30Z. Fetch one artifact
+  at a time, copy what is needed, delete `tmp/fetch/<A>` and copies
+  promptly. E0219 fetch: ~108 MB per seed.
 
 ## Checker's Dec 1 review (answered Dec 1 06:27Z in the line state)
 
@@ -132,19 +185,16 @@ tmp/fetch).
 
 ## Next
 
-1. E0197: collect when done (program jobs), judge by the registered rule,
-   write outcome; add the holds to the pinned plot or a second pinned plot
-   (amplitude through the hold, both starts, per Gamma). If "no
-   hysteresis", the onset-loop part of the line has its answer for this
-   engine; the physical claim still needs a second contact method.
-2. E0188: runs to the end within its 5-day limit (no continuation); seed 21
-   finite at 3.0 (confirmed); confirm 22, 23 once they reach 3.0; when done, label last 500 cycles with
-   tools/pattern_shape.py, pictures at 80, 500, 1000, 2000, 3000. If squares:
-   repeat with periodic sides and from a flat state at a different f*.
+1. E0219: check jump at Dec 3 12:00Z; collect ~Dec 4; judge; if periodic
+   sides give squares in 2 of 3, walls decided E0188's outcome; otherwise
+   this engine agrees with Moon's Fig. 4a after long runs.
+2. The onset part is answered for this engine (no hysteresis 1.8-2.1). A
+   physical claim ("Moon's frictionless hysteresis is not reproduced")
+   needs a second contact method or insensitivity; not proposed yet; waits
+   on L0022's nudge method.
 3. Before any frictional run on the periodic branch: repeat the checker's
    stall comparison (sequel-data/checker/L0021-2/probe3.py) with >= 10 seeds
-   per geometry; find whether stuck pairs meet through a periodic side.
-4. Later: the frictional onset loop (3.5 -> 2.1 -> 3.5) needs the nudge
-   contact method (friction stalls without it); belongs with L0022.
-5. A physical claim ("Moon's frictionless hysteresis is not reproduced")
-   needs a second contact method or insensitivity shown; not proposed yet.
+   per geometry.
+4. Later: frictional onset loop (3.5 -> 2.1 -> 3.5) needs the nudge
+   contact method; belongs with L0022.
+5. Take every record's `at` from `date -u`.

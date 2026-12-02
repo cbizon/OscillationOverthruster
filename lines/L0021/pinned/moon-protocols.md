@@ -1,6 +1,6 @@
 # Moon, Swift and Swinney (2004) and this program: protocols side by side
 
-As of 30 November 2026, 20:30 UTC. Sources: S. J. Moon, J. B. Swift and H. L. Swinney,
+As of 2 December 2026, 19:40 UTC. Sources: S. J. Moon, J. B. Swift and H. L. Swinney,
 "Role of friction in pattern formation in oscillated granular layers",
 Phys. Rev. E 69, 031301 (2004), arXiv cond-mat/0308541, read from the
 rendered pages including the figures (`evidence/E0188-moon-conditions.json`);
@@ -42,19 +42,19 @@ could still favour a square pattern.
 | Geometry | quasi-2D: 8900 spheres, 200 D by 10 D, periodic sides, H about 4 D | 3D: 60000 spheres, 100 D by 100 D, side walls, H 5.42 D | as Moon: 8900 spheres, 200 D by 10 D, periodic sides, depth 4.02 D |
 | Frequency | f* 0.3 | f* 0.44 (done); 0.38, 0.33, 0.30, 0.27 | f* 0.3 |
 | Gamma path | without friction 2.8 down to 1.5 and back up; with friction 3.5 down to 2.1 and back; steps of 0.1 | up from below onset to above it and back, steps of 0.05 (0.1 away from onset at f* 0.27) | as Moon without friction |
-| Time per step | 40 cycles for the amplitude to saturate, then the mean of ten frames strobed at f/2 (20 cycles): 60 cycles a step | until settled: at least 200 cycles, up to 3000; amplitude over the last 100 | as Moon (60 cycles, amplitude over the last 20), three seeds, running (E0190); a settle-then-step loop follows |
+| Time per step | 40 cycles for the amplitude to saturate, then the mean of ten frames strobed at f/2 (20 cycles): 60 cycles a step | until settled: at least 200 cycles, up to 3000; amplitude over the last 100 | as Moon (60 cycles, amplitude over the last 20), three seeds; and every step run until settled (mostly 200 to 300 cycles near the onset), three seeds; and 3000-cycle holds at Gamma 1.8 to 2.1 from a flat and from a patterned start, three seeds each |
 | Amplitude | largest Fourier mode of the layer's upper surface | noise-corrected power of the height field's modes | noise-corrected power of the height profile along the box (bins 2 D long across the 10 D width), modes 3 and up |
-| Found | onset hysteretic both with and without friction; read from their figure, without friction the pattern appears near Gamma 1.95 going up and disappears near 1.7 going down; with friction near 2.6 and 2.5; onset about 30% lower without friction | f* 0.44 without friction: no gap beyond the amplitude's wandering | pending |
+| Found | onset hysteretic both with and without friction; read from their figure, without friction the pattern appears near Gamma 1.95 going up and disappears near 1.7 going down; with friction near 2.6 and 2.5; onset about 30% lower without friction | f* 0.44 without friction: no gap beyond the amplitude's wandering | no hysteresis: onset between Gamma 1.85 and 1.9 on both branches at either step speed, and the flat and patterned starts end alike in every hold from 1.8 to 2.1 |
 
 ## Test 2: which pattern forms without friction? (jump tests, their Fig. 4)
 
-| | Moon et al. (2004) | This program (L0021, running) |
+| | Moon et al. (2004) | This program (L0021) |
 | --- | --- | --- |
-| Layer | 65500 spheres, 100 D by 100 D, periodic sides, H about 6 D | 65500 spheres, 100 D by 100 D, side walls, depth 5.92 D |
+| Layer | 65500 spheres, 100 D by 100 D, periodic sides, H about 6 D | 65500 spheres, 100 D by 100 D, depth 5.92 D; side walls (done), periodic sides (running) |
 | Squares case | jump from flat to Gamma 3.0, f* 0.27: with friction squares in 20 cycles; without, "an unstable stripe-like structure slowly forms"; last frame shown at **80 cycles** | flat at Gamma 1.5, then jump to Gamma 3.0, f* 0.27, run for **3000 cycles**, three seeds |
 | Stripes case | Gamma 3.0, f* 0.44: stripes form slowly without friction (last frame 132 cycles) | not repeated (this engine also makes stripes there) |
 | Hexagons case | Gamma 4.0, f* 0.40: moving peaks, sometimes stripes, sometimes cells (last frame 198 cycles) | not repeated yet |
-| Found | "only stripe patterns are stable" without friction; the squares case gives "an unstable stripe-like structure", which "in larger containers" becomes like the disordered pattern of their Fig. 3 | squares near onset at f* 0.27 and 0.30 in L0017's runs (Gamma 1.85 to 2.6); jump test pending |
+| Found | "only stripe patterns are stable" without friction; the squares case gives "an unstable stripe-like structure", which "in larger containers" becomes like the disordered pattern of their Fig. 3 | squares near onset at f* 0.27 and 0.30 in L0017's runs (Gamma 1.85 to 2.6); squares jump test with side walls, after 3000 cycles: two of three seeds a rearranging pattern (heaps half the box apart that keep moving, no squares), one seed standing squares from cycle 500 on; at cycle 80 all three rearranging. Periodic sides: running |
 
 Their Fig. 3 (181390 spheres, 200 D by 200 D, Gamma 3.0, f* 0.27): a square
 pattern made with friction loses order within about 20 cycles once the
