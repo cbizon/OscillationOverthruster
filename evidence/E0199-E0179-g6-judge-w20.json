@@ -1,0 +1,184 @@
+{
+ "tool": "tools/tune_judge_60k.py",
+ "condition": {
+  "dim": 3,
+  "gamma": 6.0,
+  "f_star": 0.84,
+  "N": 60000,
+  "L": 100,
+  "depth": 5.42
+ },
+ "baseline": {
+  "artifact": "A0706",
+  "blocks": 10,
+  "threshold": 3.62
+ },
+ "run": {
+  "artifact": "A0779",
+  "code": "grapenuts tune 8ae75b5, stiffness 1e10, 320 kicks"
+ },
+ "window": {
+  "from_cycle": 20,
+  "cycles": 100
+ },
+ "run_drift": {
+  "zcm": {
+   "mean": 4.670443705871215,
+   "trend": 0.020237484904503528,
+   "trend_se": 0.002416060202077738,
+   "drifting": true
+  },
+  "thickness": {
+   "mean": 2.113089580904841,
+   "trend": 0.013933073746992085,
+   "trend_se": 0.001916607496087388,
+   "drifting": true
+  },
+  "ke_vertical": {
+   "mean": 1.1511170556510364,
+   "trend": -0.004185535388294138,
+   "trend_se": 0.0014183924832824881,
+   "drifting": true
+  },
+  "ke_horizontal": {
+   "mean": 0.09391184807020277,
+   "trend": 0.007080950269989493,
+   "trend_se": 0.0006139985573706506,
+   "drifting": true
+  },
+  "temp_vertical": {
+   "mean": 0.21299353850092842,
+   "trend": 0.0009457117861050291,
+   "trend_se": 0.0007086778772827096,
+   "drifting": false
+  },
+  "temp_horizontal": {
+   "mean": 0.09388673924569563,
+   "trend": 0.007085195647081282,
+   "trend_se": 0.0006134797339653595,
+   "drifting": true
+  },
+  "plate_contact": {
+   "mean": 0.020402494791666666,
+   "trend": -0.00013333394607843095,
+   "trend_se": 5.511638623784952e-05,
+   "drifting": true
+  }
+ },
+ "baseline_drift_same_window": {
+  "zcm": {
+   "mean": 4.669079051004517,
+   "trend": 0.009391356694630653,
+   "trend_se": 0.003257070116857712,
+   "drifting": true
+  },
+  "thickness": {
+   "mean": 2.1135589283375094,
+   "trend": 0.008535432152576869,
+   "trend_se": 0.0022331021546206265,
+   "drifting": true
+  },
+  "ke_vertical": {
+   "mean": 1.1506496735247285,
+   "trend": -0.0029803324845168277,
+   "trend_se": 0.0018114270626338267,
+   "drifting": false
+  },
+  "ke_horizontal": {
+   "mean": 0.09330372096426086,
+   "trend": 0.003113185252707258,
+   "trend_se": 0.0006782242164920701,
+   "drifting": true
+  },
+  "temp_vertical": {
+   "mean": 0.21366201672369223,
+   "trend": 0.00088880806591137,
+   "trend_se": 0.000747900219003931,
+   "drifting": false
+  },
+  "temp_horizontal": {
+   "mean": 0.09328193147736019,
+   "trend": 0.003108244578401399,
+   "trend_se": 0.0006781292439448507,
+   "drifting": true
+  },
+  "plate_contact": {
+   "mean": 0.02039335416666667,
+   "trend": -7.669730392156484e-05,
+   "trend_se": 7.131186598454835e-05,
+   "drifting": false
+  }
+ },
+ "inputs": [
+  {
+   "path": "tmp/fetch/A0706/out/run/quantities.npz",
+   "bytes": 2352714,
+   "sha256": "c815272c061348cf7291d3d46ba82c605e5f523679190d0d0e387fa2121519fa"
+  },
+  {
+   "path": "tmp/fetch/A0779/out/run/quantities.npz",
+   "bytes": 279114,
+   "sha256": "f28e66cabdec27b03dcfbed7c258e1f08e68351f47d18d9b24cc0fe4a69c7395"
+  }
+ ],
+ "bulk_passes": true,
+ "worst_sigmas": 2.9495790655435927,
+ "quantities": {
+  "zcm": {
+   "baseline_mean": 4.677901216918778,
+   "baseline_sd": 0.0035133675560521977,
+   "candidate_mean": 4.670443705871215,
+   "sigmas": -2.1226105520091467,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "thickness": {
+   "baseline_mean": 2.1199447924341293,
+   "baseline_sd": 0.0030454513767764774,
+   "candidate_mean": 2.113089580904841,
+   "sigmas": -2.2509673218109905,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "ke_vertical": {
+   "baseline_mean": 1.1496714462700595,
+   "baseline_sd": 0.0004901070114933544,
+   "candidate_mean": 1.1511170556510364,
+   "sigmas": 2.9495790655435927,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "ke_horizontal": {
+   "baseline_mean": 0.09659851709905223,
+   "baseline_sd": 0.0012823015651599631,
+   "candidate_mean": 0.09391184807020277,
+   "sigmas": -2.0951928172327494,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "temp_vertical": {
+   "baseline_mean": 0.21419513415260938,
+   "baseline_sd": 0.00047189142501922977,
+   "candidate_mean": 0.21299353850092842,
+   "sigmas": -2.5463392381669014,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "temp_horizontal": {
+   "baseline_mean": 0.09657336180377091,
+   "baseline_sd": 0.0012825019802376475,
+   "candidate_mean": 0.09388673924569563,
+   "sigmas": -2.0948291694469345,
+   "threshold": 3.62,
+   "passes": true
+  },
+  "plate_contact": {
+   "baseline_mean": 0.020349522395833333,
+   "baseline_sd": 2.215757728534365e-05,
+   "candidate_mean": 0.020402494791666666,
+   "sigmas": 2.39071244798827,
+   "threshold": 3.62,
+   "passes": true
+  }
+ }
+}
