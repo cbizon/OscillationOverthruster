@@ -12,7 +12,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 DATA = Path("~/Projects/experiments/sequel-data").expanduser()
 KEYS = ["C_EVENTS", "C_PP", "C_TINYPP", "C_CAPTURE", "C_SCAPTURE", "C_RELEASE", "C_CASCADE",
-        "C_ROOTLIM", "C_ROOTIT", "C_ROOTIT_PRESS", "C_ROOTLIM_PRESS", "C_ROOTCALL_RR"]
+        "C_ROOTLIM", "C_ROOTIT", "C_ROOTIT_PRESS", "C_ROOTLIM_PRESS", "C_ROOTCALL_RR",
+        "C_BOUNCE"]   # C_BOUNCE exists from ride v2.5 (E0222 on); absent before
 
 
 def main(experiment):
@@ -33,6 +34,7 @@ def main(experiment):
         row = dict(job=f.stem, artifact=rec.get("artifact_id"), state=rec.get("state"),
                    engine_commit=rec["trees"].get("engine", {}).get("commit"),
                    gamma=float(arg("gamma")), f_star=float(arg("fstar")), depth=float(arg("depth")),
+                   seed=int(arg("seed")),
                    resumed="--resume" in cmd, cpu_hours_job=rec.get("cpu_hours"),
                    record=str(f.relative_to(HERE.parent)))
         if rec.get("state") == "FAILED":

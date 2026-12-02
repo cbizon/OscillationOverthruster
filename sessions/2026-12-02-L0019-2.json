@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0019",
+ "instruction": "none: started by the service for start",
+ "answers": [],
+ "headline": "Chris pressed Start without a new instruction, so this run took the line's next open item: the Gamma 5 freezes, where the ride method's simulated time stops. Tracing showed each freeze is a loop at one instant around riding spheres. Capturing only spheres on top did not help. Letting slow touches bounce off the riding group instead of freeing the rider did: on Hatteras that version has so far completed 120 cycles at 9 of the 12 2D grid conditions (best before: 8), froze at one, and two are still running. At the one bulk-check condition it passes at one seed and fails at two, which sit in the long-lived calm state.",
+ "experiments": [
+  {
+   "experiment_id": "E0221",
+   "question": "Does capturing a free sphere onto a riding sphere only when it sits on top (the line between centres within 60 degrees of vertical), rather than whenever its centre is slightly higher, remove the Gamma 5 freezes?",
+   "what_was_done": "First traced version 2.2's freeze at Gamma 5, f* 0.3, depth 10 event by event. The loop starts with a sphere captured onto a rider it only touches from the side. Then made the change on a trial branch, with the threshold as a setting, where zero gives the old rule exactly. Ran the five Gamma 5 conditions where version 2.2 froze on Hatteras, locally for up to 120 cycles each, and traced the new freeze.",
+   "result": "With the threshold at zero the trace reproduces version 2.2's freeze at the same instant, so the setting works as intended. At 0.5: depth 5 at f* 0.3 completed 120 cycles. f* 0.3 depth 15 froze in cycle 17. f* 0.5 depth 10 froze in cycle 31, the same cycle as version 2.2. f* 0.5 depth 15 froze in cycle 9 (version 2.2: cycle 7). f* 0.3 depth 10 was still in cycle 11, where version 2.2 froze, when I stopped it. The energy audit was clean everywhere. The new trace shows a different loop: a free sphere touching a rider side-on at about one part in a hundred billion of the capture speed knocks the rider loose, the rider is captured again on top, and this repeats.",
+   "takeaway": "Falsified as registered. The capture geometry is not the root of the freezes. The root is that, in every version so far, any collision at all frees a rider, however slight. I skipped the planned runs at thresholds 0.25 and 0.75: asking whether a rule that already failed depends on its threshold tells nothing."
+  },
+  {
+   "experiment_id": "E0222",
+   "question": "If a very slow touch on a riding sphere bounces off the rider's whole riding group instead of freeing it (the group moves with the plate vertically and recoils as one body horizontally), do the Gamma 5 freezes go away?",
+   "what_was_done": "Added the bounce on a second trial branch, with a switch where off gives the previous version exactly, and a counter for how often the bounce happens. Traced the f* 0.3 depth 10 case with the switch off and on. Ran the same five conditions locally. Ran the frozen engine tests.",
+   "result": "With the switch off, the trace reproduces the previous version's freeze at the same instant. With it on, the trace ran 46 cycles before freezing (previous version: 10). In the runs, f* 0.3 depth 15 completed 120 cycles (the previous version froze in cycle 17). f* 0.3 depth 10 froze in cycle 51 instead of 11, and f* 0.5 depth 10 in cycle 43 instead of 31. f* 0.5 depth 15 was still going past cycle 80 at the end of the run (previously cycle 9). Depth 5 never used the bounce and matched the previous version event for event, so it tests nothing. Wherever runs differ from the previous version, they first differ in the cycle of the first bounce. Energy audit clean, no energy gains, and the frozen tests pass (74 of 74). At depth 10 riders are still freed and recaptured constantly: about 1.7 million captures onto spheres and 0.97 million release chains in 50 cycles. The new freeze in the trace is a free sphere wedged in a pocket of one riding group. It rests on two riders at contact angles steeper than the on-top rule allows (64 and 76 degrees from vertical), with a third rider above it, and bounces between the three at about a millionth of the capture speed without losing energy, so time cannot advance.",
+   "takeaway": "A real improvement, not yet a fix, in local trials. Two of five conditions complete against one for the previous version, so the registered falsification (no more completions than the previous version) is not met; the outcome waits for the last depth-15 run. Not adopted yet. The next change is clear from the trace: capture a sphere that touches two or more riders of the same group, which supports it jointly even when no single contact is on top."
+  },
+  {
+   "experiment_id": "E0223",
+   "question": "On Hatteras, the record for this line, at how many of the twelve 2D grid conditions does the bounce version complete 120 cycles? And how does it do on the bulk check at Gamma 3.5, f* 0.3, depth 10 with three seeds?",
+   "what_was_done": "Registered and submitted 14 single-core jobs without a CPU cap: the twelve grid conditions at seed 1, plus seeds 2 and 3 at the bulk-check condition.",
+   "result": "Twelve of fourteen jobs had ended by the end of the run (interim evidence/E0223-grid.json). 9 of the 12 grid conditions completed 120 cycles: all six at Gamma 3.5, and at Gamma 5 f* 0.3 depths 5 and 10 and f* 0.5 depth 5. f* 0.3 depth 10 froze in the local trial, so the two machines follow different trajectories again. Gamma 5 f* 0.5 depth 10 froze in cycle 25. The two Gamma 5 depth-15 runs were still going at cycles 110 and 90. Energy audit clean and no energy gains in every ended job; the jobs used 0.01 to 0.13 CPU-hours each. Bulk check at Gamma 3.5 f* 0.3 depth 10, cycles 20 to 120, against the seed-3 unmodified baseline (evidence/E0223-bulk-g35-f03-d10.json): seed 1 passes all seven quantities (worst 1.1 block standard deviations, horizontal kinetic energy 1.718 against 1.71). Seed 2 fails (horizontal kinetic energy 1.437, 47 standard deviations low). Seed 3 fails (1.273, 76 low, the calm-state level).",
+   "takeaway": "The survival count is the best this line has had, and it may reach 11 of 12 if both depth-15 runs finish; the registered expectation of at least ten would then be met, but not 'all twelve', because of the f* 0.5 depth 10 freeze. The bulk check splits by seed as before: at two of three seeds start-up leaves the layer in the calm state. Whether that counts against the method still turns on the open question about starting from a settled state."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Next ride version: also capture a free sphere that is touching two or more riders of the same riding group (wedged in a pocket), whatever the contact angles, then rerun the Gamma 5 conditions.",
+   "rationale": "That is the loop the bounce version's trace froze on, and such a sphere is held by the group in reality. It adds no new constant if 'touching' uses the engine's existing contact tolerance. The release chains at depth 10 (0.97 million in 50 cycles) still need explaining in the same trace work."
+  },
+  {
+   "direction": "If another round of loop-by-loop fixes still leaves freezes, ask Chris whether to change the rule for when a rider is freed: free it only when a hit would actually lift it off its support, instead of on any hit or any slow touch.",
+   "rationale": "Four versions in a row each removed one loop and exposed the next, and each loop is a rider being freed too easily. A release rule based on the push the support can take would cover all of them at once, but it changes what the method is, so it is Chris's call."
+  },
+  {
+   "direction": "Use L0020's finding that the unmodified engine also reaches the calm state to settle the open question about starting the bulk check from a settled state.",
+   "rationale": "Cluster bounce now passes at one seed and lands in the calm state at two (E0223). If the engine lands there from fresh starts too, ride landing there is not evidence against ride, and the check should compare like states."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1087.66,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0012",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T21:02:00Z",
+  "actual_start": "2026-12-02T21:02:34Z",
+  "ended": "2026-12-02T22:12:37Z",
+  "interruptions": [],
+  "cpu_hours": 2.0,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0222",
+    "reason": "One local run (Gamma 5 f* 0.5 depth 15) was still running at the end. It is recorded in sequel-data/runs/active.jsonl and progress.md, and the next run collects it."
+   },
+   {
+    "experiment_id": "E0223",
+    "reason": "Two Hatteras jobs (Gamma 5 depth 15, f* 0.3 and 0.5) were still running at the end; when they end, the line starts again and writes E0223's outcome."
+   },
+   {
+    "experiment_id": "E0221",
+    "reason": "Two runs were stopped by me after the verdict was settled, to free CPU: f* 0.3 depth 10 (still in cycle 11) and the version 2.2 reference at f* 0.3 depth 15 (68 cycles)."
+   }
+  ],
+  "limits_hit": "This machine gives the run's container 2 CPUs (cgroup cpu.max 200000/100000), although nproc reports 40. Earlier summaries took cores from nproc and the load average, which was wrong. Up to ten local processes shared those 2 CPUs, so the local trials ran at about a quarter of a core each. One local run of the previous version took 37 minutes of wall time for 12 CPU-minutes. That is why two E0221 runs were stopped and why E0222's depth-15 runs did not finish in the run. cores_available is therefore 2. cpu_hours is local CPU from summary.json cpu_seconds and /proc: E0221 about 0.8, E0222 about 1.1 so far; the Hatteras jobs are not counted until collected. Sleep and wake can't be checked (no pmset on this Linux machine; it does not sleep). Memory: the container used 0.9 GB. sequel-data is 2.8 GB. Only this run's own tmp/L0019 was removed; another line's tmp/L0023 was left alone."
+ }
+}

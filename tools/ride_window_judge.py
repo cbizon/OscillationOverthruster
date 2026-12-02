@@ -9,7 +9,10 @@ continuations from ride v2's cycle 120) and E0172 (window 20-120, new seeds).
 Method runs: every job of EXPERIMENT (evidence/EXPERIMENT/hatteras-*.json)
 with an artifact whose summary reports at least FROM_CYCLE + 100 cycles and
 that wrote quantities.npz (jobs that write baseline.json are baselines, not
-method runs, and are skipped). The same referee/bulk.py measure and judge as
+method runs, and are skipped).  If the environment variable RIDE_JUDGE_MATCH
+is set (e.g. "--gamma 3.5 --fstar 0.3 --N 1000"), only jobs whose command
+contains that text are judged, so an experiment that ran several conditions
+is judged only at the baseline's own condition. The same referee/bulk.py measure and judge as
 tools/ride_bulk_judge.py; captures from counters.json when present.
 """
 import hashlib
@@ -41,11 +44,15 @@ def main():
         bases[label] = dict(path=str(p), sha256=hashlib.sha256(p.read_bytes()).hexdigest(),
                             base=json.loads(p.read_text()))
     bulk = load_bulk()
+    import os
+    match = os.environ.get("RIDE_JUDGE_MATCH")
     rows = []
     for f in sorted((HERE / "evidence" / exp).glob("hatteras-*.json")):
         rec = json.loads(f.read_text())
         cmd = rec["command"][2]
         if not rec.get("artifact_id") or "bulk.py baseline" in cmd:
+            continue
+        if match and match not in cmd:
             continue
         mirror = DATA / "mirror" / exp / f.stem / "out" / "run"
         summ = json.loads((mirror / "summary.json").read_text())

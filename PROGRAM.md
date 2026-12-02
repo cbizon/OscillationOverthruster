@@ -298,6 +298,35 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0019 (ride method), Gamma 5 freezes: bouncing slow touches off riding groups completes 9 of 12 grid conditions on Hatteras so far; bulk check passes at one seed of three (ran Dec 2 21:02Z)
+
+Session summary: `sessions/2026-12-02-L0019-2.json`. No new instruction
+(Chris pressed Start); worked the line's next open item under the Nov 29
+instruction (make it faster, don't stall).
+
+- **What the freezes are.** A per-event trace shows each Gamma 5 freeze is a
+  rider freed and recaptured over and over at one instant: a sphere touching
+  a rider, side-on and very slowly, knocks it loose, and it is captured
+  again at once.
+- **On-top capture (E0221): falsified locally.** Capturing only spheres
+  sitting on top (contact within 60 degrees of vertical) still froze at
+  three of five Gamma 5 conditions, one in the same cycle as version 2.2.
+- **Cluster bounce (E0222): helps, not yet a fix.** Letting slow touches
+  bounce off the riding group instead of freeing the rider completed
+  Gamma 5 f\* 0.3 depth 15 (previously frozen in cycle 17) and moved the
+  depth-10 freezes from cycle 11 to 51 (f\* 0.3) and 31 to 43 (f\* 0.5).
+  Energy audit clean, no gains, frozen tests pass. Its next loop: a sphere
+  wedged in a pocket of one riding group, on contacts too steep for the
+  on-top rule, bouncing at one instant. Next version: capture a sphere that
+  touches two or more riders of the same group.
+- **On Hatteras (E0223, interim):** cluster bounce completed 120 cycles at
+  9 of the 12 2D grid conditions (best before: 8); Gamma 5 f\* 0.5 depth
+  10 froze in cycle 25; the two Gamma 5 depth-15 runs are still going.
+  Bulk check at Gamma 3.5 f\* 0.3 depth 10: seed 1 passes (worst 1.1 block
+  standard deviations), seeds 2 and 3 fail in the calm state (horizontal
+  kinetic energy 1.44 and 1.27 against 1.71).
+- **Machine:** this computer gives the run 2 CPUs, not the 40 `nproc`
+  reports; local trials crawl beyond two processes.
 ### L0024 (the calm state at depth 10): the calm state is a shorter standing wave (ran Dec 2 21:00Z, started by Chris)
 
 - One Calm-state and one Usual-state run of each code (sequel's unmodified engine
