@@ -42,6 +42,17 @@ down), 0.30 170 (3.85 down), 0.27 141 (5.3 down); f* 0.27 step 130 (Gamma
 5.8 down) used 2.287 of 4 CPU-h, the largest resumed step so far: watch for
 a cap stop there (resume with larger cap, D0136).
 
+Dec 2 23:44Z run (service, 166354 ended): collected f* 0.33 (166354, A0886).
+COMPLETE, 213/213, no stop, checks 1-4 pass: 97 resumed steps, all mu 0;
+first resumed step (Gamma 6.5 down) 0.89 times the step before the cancel;
+loop 101.138 + 69.051 = 170.19 CPU-h; costliest step 2.531 (step 0),
+costliest resumed 1.697 (Gamma 1.7 down, last step); cost ratio median up
+9.68, down 8.685. Checker Dec 1 findings answered: time left now from the
+same steps of the finished f* 0.33 loop (evidence/E0149-time-left.json:
+0.30 ~16.3 h, 0.27 ~31.1 h); pinned table rows of running loops now filled
+from E0149-results.json "in_progress" (steps done, time read). In progress
+at 23:45Z: 0.30 199/213 (2.4 down), 0.27 178/213 (3.45 down), no stop.
+
 ## What is done
 
 - Cost holds (E0070, Nov 18): twice as wide costs 4.7 to 5.6 times the
@@ -139,7 +150,7 @@ steps): about 6, 13, 27, 35, 57, 120, 144 CPU-hours.
 | 0.50 | A0205:out | 166344 | 30 h | DONE, A0657, collected Dec 1 |
 | 0.44 | A0206:out | 166345 | 2 days | DONE Dec 1 ~04:40Z, A0677, collected |
 | 0.38 | A0207:out | 166349 | 2.5 days | DONE Dec 1 23:42Z, A0791, collected |
-| 0.33 | A0208:out | 166354 | 4 days | after Gamma 6.55 down |
+| 0.33 | A0208:out | 166354 | 4 days | DONE Dec 2, A0886, collected |
 | 0.30 | A0209:out | 166357 | 7 days | after Gamma 6.65 up |
 | 0.27 | A0210:out | 166359 | 7 days (may need one more resume) | after Gamma 5.95 up |
 
@@ -174,8 +185,9 @@ E0074 jobs 164668 to 164674 cancelled Nov 26 (artifacts A0204 to A0210);
 
 ## What is next
 
-- Collect E0149 as its jobs end (f* 0.57, 0.50, 0.44, 0.38 done; f* 0.33 next,
-  ~half a day; f* 0.30 ~1 day; f* 0.27 last, ~2 days, inside its wall time). If a step ends on a cap stop,
+- Collect E0149 as its jobs end (f* 0.57 to 0.33 done; f* 0.30 next, ~16 h;
+  f* 0.27 last, ~31 h; both inside wall time). Estimate time left from the
+  same steps of a finished loop (checker Dec 1), not a guess. If a step ends on a cap stop,
   resume that step with a larger cap (D0136). Then rewrite the E0074 results
   over all ten loops and regenerate the pinned table.
 - LESSON: a Hatteras job with a wall time over 100 hours on one core can pass
