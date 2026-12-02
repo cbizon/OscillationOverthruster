@@ -817,6 +817,23 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), service run for two more ended label jobs (ran Dec 2 23:12Z)
+
+Started by the service. Summary: `sessions/2026-12-02-L0016-4.json`.
+
+- Current state: thirteen stored high-Gamma states (f\* 0.65 to 0.84,
+  Gamma 5.6 to 7.0) continued with height fields kept and labelled all
+  have patterns repeating every four cycles
+  (`evidence/E0218-interim-3.json`). New: f\* 0.74 at Gamma 7.0, near the
+  1998 paper's hexagon point, repeats every four cycles (a network of
+  polygonal cells alternating with spots by eye, labelled mixed); f\* 0.65
+  at Gamma 6.0 completed and repeats every four cycles too.
+- Twelve of fifteen continuations completed, so E0218's "12 of 15
+  complete" holds; the previous run's "needs all three" was wrong (it
+  needed two).
+- Next: the last continuation (f\* 0.74, Gamma 5.5) is still running; then
+  E0218's results and outcome.
+
 ### L0016 (baseline fast pass), service run for two ended label jobs (ran Dec 2 21:27Z)
 
 Started by the service. Summary: `sessions/2026-12-02-L0016-3.json`.

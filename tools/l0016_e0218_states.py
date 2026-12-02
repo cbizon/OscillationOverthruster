@@ -41,17 +41,20 @@ def main():
                       extent=(0, 100, 0, 100))
             ax.set_xticks([]); ax.set_yticks([])
             if j == 0:
-                ax.set_ylabel(f"f* {r['f_star']}  Γ {r['gamma']}\n{r['source_short']}",
+                cyc = "" if r.get("cycles_completed", 25) >= 25 else \
+                    f"\nonly {r['cycles_completed']} cycles (clock stuck)"
+                ax.set_ylabel(f"f* {r['f_star']}  Γ {r['gamma']}\n{r['source_short']}{cyc}",
                               fontsize=6.5)
             if i == 0:
                 ax.set_title(f"cycle n{'' if j == 3 else f'-{3 - j}'}", fontsize=7)
         axes[i, 3].text(104, 50, f"{lab[step]['short_period']}\n{lab[step]['shape_short']}\n"
                         f"{100 / lab[step]['wavelength_short']:.0f} waves",
                         fontsize=6.5, va="center")
-    fig.suptitle("Unmodified engine, continued 25 cycles at each stored state's Gamma (E0218)\n"
+    fig.suptitle("Unmodified engine, each stored state continued at its own Gamma for 25 cycles\n"
+                 "unless marked (E0218); "
                  "height above plate, box 100 D, same phase in the last four cycles;"
-                 " right: period label, shape label, waves across box", fontsize=7)
-    fig.subplots_adjust(left=0.17, right=0.86, top=0.95, bottom=0.01, wspace=0.05, hspace=0.12)
+                 "\nright: period label, shape label, waves across box", fontsize=7)
+    fig.subplots_adjust(left=0.17, right=0.86, top=0.94, bottom=0.01, wspace=0.05, hspace=0.12)
     import io
     from PIL import Image
     buf = io.BytesIO()
