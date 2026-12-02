@@ -2,16 +2,22 @@
 
 ## Status
 
-Dec 2 service run 2 (20:25Z, summary `sessions/2026-12-02-L0016-2.json`),
-started by 10 ended E0218 jobs. Labels: `evidence/E0218-interim-1.json`.
-9 completed (all short-band f/4, share 0.92-0.96; zcm repeats every two
-cycles), 1 failed (167652, f* 0.84 Gamma 5.6, frozen time at cycle 2).
-E0218 expectations: (ii) holds (both 0.84/6.0 f/4, both mixed), (iv) holds
-for good, (v) holds so far; (i) and (iii) wait for the 5 running jobs.
-Review 2026-12-02 answered: bulk zcm measure does not carry the pattern
-period (D0204); docstring of tools/field_recorder.py and header of
-tools/l0016_relabel_run.sh fixed; true record times written into D0204.
+Dec 2 service run 3 (21:27Z, summary `sessions/2026-12-02-L0016-3.json`),
+started by E0218 jobs 167648 (0.84, 7.0, completed, A0858) and 167655 (0.65,
+5.9, clock stuck in cycle 14, A0860). Both labelled f/4 mixed (167655 from its
+13 cycles, D0207). Evidence `evidence/E0218-interim-2.json` (11 labelled
+states; expectation (ii) split into (ii-a) period, holds, and (ii-b) shape,
+undecided pending Chris's look at `evidence/E0218-states.png`, drawn by
+`tools/l0016_e0218_states.py PERIOD_DIR evidence/E0218-interim-2.json OUT.png`).
+(i) needs all 3 running jobs to complete; (iii) waits for 167640; (iv) holds
+for good; (v) holds so far. At 0.84/7.0 the bulk zcm has a four-cycle part
+0.56 of its two-cycle part (elsewhere <= 0.04). Review 2026-12-02-L0016-2
+answered in interim-2 `challenge_response_2` (local smoke test no longer cited).
 Older wake timer (~01:33Z Dec 3) still set; job ends start the line anyway.
+
+Earlier (20:25Z run): 9 completed E0218 jobs labelled, all f/4
+(`evidence/E0218-interim-1.json`); 167652 frozen at cycle 2; bulk zcm cannot
+label the loops (D0204).
 
 Earlier (19:17Z run): step table of all E0206/E0214 jobs in
 `evidence/E0206-interim-3.json`. E0206 starts completed only at 0.65, 0.74,
@@ -47,10 +53,11 @@ All on Hatteras, 1 CPU, 4G, 2-day limit. Mirrors in
 
 E0218 (commit 1042403, submitted 19:25-19:32Z Dec 2), input = checkpoint of
 the named step of the named artifact; each job writes `out/loop/step-000-gG/`.
-ENDED (collected Dec 2 20:25Z, artifacts A0846-A0855, labels in
-`sequel-data/runs/E0218/period/` = A0856): 167638, 39, 41, 42, 46, 47, 50,
-51, 53 completed; 167652 frozen. STILL RUNNING: 167640, 167644, 167648,
-167654 (no cycle done after 55 min), 167655.
+ENDED (collected Dec 2 20:25Z, artifacts A0846-A0855; 21:27Z, A0858 and
+A0860; labels in `sequel-data/runs/E0218/period/` = A0856): 167638, 39, 41,
+42, 46, 47, 48, 50, 51, 53 completed; 167652 and 167655 frozen. STILL
+RUNNING: 167640 (5 cycles at 21:00Z), 167644 (10), 167654 (no cycle done
+after 2 h).
 
 | job | f* | Gamma | source |
 | --- | --- | --- | --- |
@@ -82,17 +89,18 @@ A0803/A0804.
 
 ## What is next
 
-1. `program jobs`; for each ended E0218 job (167640, 167644, 167648, 167654,
-   167655): `program fetch A....:out/loop/step-000-gG/fields.npz` and
+1. `program jobs`; for each ended E0218 job (167640, 167644, 167654): `program fetch A....:out/loop/step-000-gG/fields.npz` and
    `quantities.npz`, move to `sequel-data/runs/E0218/fetched/<A>/out/loop/<step>/`
    at once, then
    `uv run python tools/l0014_period.py sequel-data/runs/E0218/period/<A>.json <A>.npz ledger/manifests/<A>-1.tsv out/loop <step>=<dir>`;
-   `program record` runs/E0218 again. Judge E0218 (i) and (iii) and write
-   `evidence/E0218-results.json` (start from E0218-interim-1.json) and the outcome.
-2. Pictures of the labelled states next to the paper's points (g) 6.0/0.84
-   stripes f/4 and (h) 7.0/0.75 hexagons f/4 (period tool's SNAP npz files
-   in runs/E0218/period/); rows above Gamma 4.4 in the pinned grid and
-   phase diagram.
+   `program record` runs/E0218 again. Add rows to a copy of interim-2 (the
+   builder was a scratch script; rows carry source_short for the picture
+   tool), redraw `evidence/E0218-states.png`. Judge E0218 (i) and (iii),
+   keep (ii-b) undecided unless Chris judged the picture, and write
+   `evidence/E0218-results.json` and the outcome.
+2. Rows above Gamma 4.4 in the pinned grid and phase diagram (the states
+   picture is drawn; paper points (g) 6.0/0.84 stripes f/4 and (h) 7.0/0.75
+   hexagons f/4).
 3. Outcomes for E0206 and E0214 when their last jobs end: (i) falsified,
    (ii)/(iii) from E0218 instead, (iv)/(v) from the step table.
 4. Propose: relabel with a strength threshold relative to each frequency
