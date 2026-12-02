@@ -41,3 +41,31 @@ changed nothing in it.
 4. **Where does the known error show?** A rolling ball does not press on the ball under it. Say where that shows up in what you measured.
 
 No Hatteras runs until I have seen the small cases. For each rule, show that it acted: how often its path ran, and the first place a layer differs from the unmodified engine.
+
+## 2026-12-01 19:54, Chris, from a discussion
+
+I have seen the small cases. They are what I asked for.
+
+**The unsettled cases.** All nine choices in the pinned file stand as written (cases 1 to 9 in `lines/L0023/pinned/current-algorithm.md`). That answers your three questions:
+
+- A slow landing on a ball that is itself rolling: yes. Keep the landing ball's spin about the contact point in the frame moving with the lower ball's centre, and measure slip against the lower ball's surface.
+- A frozen ball whose one remaining support is still rolling: yes. Treat it as a touch on that support, judged by its approach speed.
+- The five cases from Dec 1: the proposals are right. Use them.
+
+They are now rules, not open cases. Say so in the pinned file. A new case the rules do not settle is still written down there and told to me.
+
+**Hatteras.** The ban is lifted. Use Hatteras where a run is too long for this computer. The three test layers still run here first, as asked.
+
+**Time.** A run now has two hours, not one. Use it. Do not stop early while an Asked item is unstarted.
+
+**Asked:**
+
+1. **Items 2, 3 and 4 of my Dec 1 entry still stand, as worded there.** Put the rolling and frozen states into the event engine and run the three 2D test layers. If the layers cannot run within one run, say in the summary and the progress file how far the engine form got.
+2. **How large is the known error?** Run the hand-built case of a ball landing on a rolling ball twice: once as now, once with the top ball's load added to the path of the ball under it. Report how far the middle ball's angle and lift-off move.
+3. **A fast touch on a supported ball.** Add one small case for it (rule 2), with its own pass and fail test written before it runs.
+4. **How does rolling end?** In the layers, count the rolling episodes that end by rolling over and those that end by the plate's release, separately.
+5. **How often do two stuck balls freeze each other?** In the layers, count how often two stuck balls touching slowly side by side both become frozen (case 3), and how long a run of frozen balls along the plate gets.
+
+In the layers, report the work by a given lower-ball path on its own, cycle by cycle, with its sign and its size against plate work. The "0.91 of energy" in the Dec 1 summary is an amount, not a share, and most of it is the plate lifting the pile: correct that wording in the line's notes.
+
+Register each experiment before running it. Run pytest with its temporary folder under `sequel-data/tmp/`.
