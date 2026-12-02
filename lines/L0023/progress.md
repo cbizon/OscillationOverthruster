@@ -69,4 +69,4 @@ assertions). Frozen engine tests on main: 74 pass. To trace a stop, step with
 
 ## Jobs in flight
 
-- None. A wake timer (75 minutes after 22:49Z on Dec 2) restarts the line to go on with the defaults under "Next".
+- None. A wake timer (the service reported 19:04 EST on Dec 3) restarts the line to go on with the defaults under "Next".
