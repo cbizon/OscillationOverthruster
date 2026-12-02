@@ -749,6 +749,23 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), service run for ten ended label jobs (ran Dec 2 20:25Z)
+
+Started by the service. Summary: `sessions/2026-12-02-L0016-2.json`.
+
+- Current state: nine stored high-Gamma states (f\* 0.74 and 0.84, Gamma
+  5.6 to 6.5) continued 25 cycles with height fields kept all have
+  patterns repeating every four cycles (share 0.92 to 0.96), as in the
+  1998 paper; at its stripe point (Gamma 6.0, f\* 0.84) they are labelled
+  mixed, not stripes. f\* 0.84 at Gamma 5.6 stopped with the clock stuck
+  after 2 cycles (`evidence/E0218-interim-1.json`).
+- The centre-of-mass motion cannot stand in for the loops' missing pattern
+  labels: its four-cycle part is at most 4% of its two-cycle part even
+  where the pattern repeats every four cycles (D0204).
+- Next: five continuations still running (Gamma 7.0 at f\* 0.74 and 0.84;
+  f\* 0.74 at 5.5; f\* 0.65 at 6.0 and 5.9); then judge E0218 and draw the
+  states next to the paper's points.
+
 ### L0016 (baseline fast pass), service run for thirteen failed Gamma-6 jobs (ran Dec 2 19:17Z)
 
 Started by the service. Summary: `sessions/2026-12-02-L0016.json`.
