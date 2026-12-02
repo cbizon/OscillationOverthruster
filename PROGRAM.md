@@ -298,6 +298,51 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0019 (ride method), Gamma 5 freezes: bouncing slow touches off riding groups completes 9 of 12 grid conditions on Hatteras so far; bulk check passes at one seed of three (ran Dec 2 21:02Z)
+
+Session summary: `sessions/2026-12-02-L0019-2.json`. No new instruction
+(Chris pressed Start); worked the line's next open item under the Nov 29
+instruction (make it faster, don't stall).
+
+- **What the freezes are.** A per-event trace shows each Gamma 5 freeze is a
+  rider freed and recaptured over and over at one instant: a sphere touching
+  a rider, side-on and very slowly, knocks it loose, and it is captured
+  again at once.
+- **On-top capture (E0221): falsified locally.** Capturing only spheres
+  sitting on top (contact within 60 degrees of vertical) still froze at
+  three of five Gamma 5 conditions, one in the same cycle as version 2.2.
+- **Cluster bounce (E0222): helps, not yet a fix.** Letting slow touches
+  bounce off the riding group instead of freeing the rider completed
+  Gamma 5 f\* 0.3 depth 15 (previously frozen in cycle 17) and moved the
+  depth-10 freezes from cycle 11 to 51 (f\* 0.3) and 31 to 43 (f\* 0.5).
+  Energy audit clean, no gains, frozen tests pass. Its next loop: a sphere
+  wedged in a pocket of one riding group, on contacts too steep for the
+  on-top rule, bouncing at one instant. Next version: capture a sphere that
+  touches two or more riders of the same group.
+- **On Hatteras (E0223, interim):** cluster bounce completed 120 cycles at
+  9 of the 12 2D grid conditions (best before: 8); Gamma 5 f\* 0.5 depth
+  10 froze in cycle 25; the two Gamma 5 depth-15 runs are still going.
+  Bulk check at Gamma 3.5 f\* 0.3 depth 10: seed 1 passes (worst 1.1 block
+  standard deviations), seeds 2 and 3 fail in the calm state (horizontal
+  kinetic energy 1.44 and 1.27 against 1.71).
+- **Machine:** this computer gives the run 2 CPUs, not the 40 `nproc`
+  reports; local trials crawl beyond two processes.
+### L0024 (the calm state at depth 10): the calm state is a shorter standing wave (ran Dec 2 21:00Z, started by Chris)
+
+- One Calm-state and one Usual-state run of each code (sequel's unmodified engine
+  seeds 7 and 5; grapenuts at stiffness 1e8 with 20 kicks seeds 4 and 5) were
+  continued 20 cycles from their settled states in the two-state study (E0175) with
+  every sphere's position recorded, 32 frames per cycle (E0220). All four stayed in
+  their state.
+- In both states the layer is a standing wave of heaps that swap places every
+  drive cycle. The Calm state has 4 half-wavelengths across the walled box
+  (wavelength 50 sphere diameters), the Usual state 3 (about 67), in both codes.
+- The Usual state's extra sideways energy is in the upper layer: within 10
+  diameters of the plate the states differ by under 10 percent; from 10 to 30
+  diameters the Usual state has 1.6 to 3 times as much.
+- Movie: sequel-data/runs/E0220/figures/calm-vs-usual-8cycles.gif; pinned frames:
+  lines/L0024/pinned/calm-vs-usual-frames.png. Waiting for Chris to look.
+
 ### Dec 2 findings (L0020, soft spring with fewer kicks ruled out at 60,000 spheres; started by the service, Dec 2 09:10Z)
 
 - Grapenuts at stiffness 1e8 with 10 kicks (three seeds, 60,000 spheres,
@@ -772,6 +817,22 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), service run for two ended label jobs (ran Dec 2 21:27Z)
+
+Started by the service. Summary: `sessions/2026-12-02-L0016-3.json`.
+
+- Current state: eleven stored high-Gamma states (f\* 0.65 to 0.84, Gamma
+  5.6 to 7.0) continued with height fields kept all have patterns
+  repeating every four cycles (`evidence/E0218-interim-2.json`). At f\*
+  0.84, Gamma 7.0 the pattern is hexagonal cells with a band of stripes, and
+  the layer's flight there itself has a four-cycle part. f\* 0.65 at Gamma
+  5.9 stopped with the clock stuck after 13 cycles; it was labelled from
+  those (D0207).
+- Pictures of all eleven are in `evidence/E0218-states.png`, for Chris to
+  judge stripes at the 1998 paper's stripe point (Gamma 6.0, f\* 0.84).
+- Next: three continuations still running; if any fails, E0218's "12 of 15
+  complete" is falsified.
+
 ### L0016 (baseline fast pass), service run for ten ended label jobs (ran Dec 2 20:25Z)
 
 Started by the service. Summary: `sessions/2026-12-02-L0016-2.json`.
@@ -3072,6 +3133,8 @@ These are findings, not edits; the referee is his.
   settled layers instead of 5% (E0027).
 
 ## Next
+
+- L0024 (calm state): first stage done; waits for Chris to look at the movie. If it goes on, ask what picks 4 or 3 half-wavelengths (box width, fresh starts recorded from cycle 0).
 
 - **Grapenuts (L0020), from the Dec 2 06:30Z run:** when two more engine
   seeds at 60,000 spheres end (E0216), recompute the engine's spread from

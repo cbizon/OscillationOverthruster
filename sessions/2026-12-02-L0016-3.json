@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0016",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because two more of this line's fifteen continuation jobs ended. The f* 0.84 state at Gamma 7.0 completed and the f* 0.65 state at Gamma 5.9 stopped with the clock stuck after 13 cycles; both have patterns that repeat every four cycles, so all eleven labelled states between Gamma 5.6 and 7.0 do, as in the 1998 paper. A picture of all eleven is now in evidence/E0218-states.png for Chris to judge whether the paper's stripes appear at Gamma 6.0, f* 0.84, where the automatic label says mixed.",
+ "experiments": [
+  {
+   "experiment_id": "E0218",
+   "question": "What period and shape do the stored high-Gamma states of the unmodified engine have, at f* 0.65, 0.74 and 0.84 between Gamma 5.5 and 7.0?",
+   "what_was_done": "Collected two ended continuations: f* 0.84 at Gamma 7.0 (the top of its up loop) and f* 0.65 at Gamma 5.9 (its down loop). Ran the unchanged period tool on each. The second stopped early, so it was labelled from its last eight cycles before the stop, a choice recorded as a decision. Drew every labelled state at the same phase in its last four cycles, and split the stripe-point expectation in two as the checker asked.",
+   "result": "The f* 0.84 state at Gamma 7.0 completed all 25 cycles. 87 percent of its pattern's variation repeats every four cycles, there are five waves across the box, and the shape label is mixed. By eye it is hexagonal cells with a band of stripes along one edge. Unlike every state at lower Gamma, the layer's up-and-down flight there also has a four-cycle part, more than half the size of its two-cycle part, against at most four percent elsewhere. The f* 0.65 state at Gamma 5.9 stopped with the clock stuck in its fourteenth cycle. Over the eight cycles before that, 87 percent of its pattern repeats every four cycles, with four waves across the box, labelled mixed. No energy gains or audit failures. By eye, both f* 0.84 states at Gamma 6.0 look like stripes broken by many defects; that is the agent's reading, not a judgement.",
+   "takeaway": "All eleven labelled states repeat every four cycles. Ten have completed and two have failed out of fifteen, so the expectation that at least twelve complete now holds only if all three running jobs finish. The f* 0.74 state at Gamma 7.0, near the paper's hexagon point, is still running. The stripe-point shape expectation is now marked undecided until Chris looks at the picture: the label accepts 'mixed', which cannot tell stripes from disorder. One seed and one contact method, so this is not yet a physical result."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When the three running continuations end, add the high-Gamma states as rows above Gamma 4.4 to the pinned pattern grid and phase diagram.",
+   "rationale": "The pinned pictures stop at Gamma 4.4, while the line now has labelled states up to 7.0; Chris reads the pinned items first."
+  },
+  {
+   "direction": "Continue one or two of the f* 0.84 Gamma 6.0 states for another 100 cycles with fields kept, to see whether the defected stripes order.",
+   "rationale": "Unchanged from the last run: these states have had only 125 to 150 cycles at their Gamma, and an unsettled pattern is a known way the comparison with the paper goes wrong."
+  },
+  {
+   "direction": "Check whether the four-cycle part of the layer's flight at Gamma 7.0, f* 0.84, also appears at f* 0.74 when that job ends.",
+   "rationale": "A four-cycle flight would tie the hexagons near the paper's point (h) to the layer's own motion rather than to the pattern alone; this needs no new runs."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1086.86,
+   "limit": 10000
+  },
+  "disk_gb": {
+   "spent": 2.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-02T21:27:00Z",
+  "actual_start": "2026-12-02T21:27:15Z",
+  "ended": "2026-12-02T21:40:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.002,
+  "cores_available": 33,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0218",
+    "reason": "three continuations still running on Hatteras: f* 0.74 at Gamma 7.0 (5 of 25 cycles at 21:00Z) and 5.5 (10 of 25), f* 0.65 at 6.0 (no cycle finished after two hours)"
+   },
+   {
+    "experiment_id": "E0206",
+    "reason": "f* 0.44 down and up stalled in the start since Dec 1 21:21Z; f* 0.65 up and f* 0.84 down running"
+   },
+   {
+    "experiment_id": "E0214",
+    "reason": "f* 0.33 down and up stuck at cycle 40 of the start"
+   }
+  ],
+  "limits_hit": "none. pmset, uptime and free are not available on this Linux machine, so sleep and wake could not be checked; cores were taken from /proc/loadavg (load 7.2 of 40)."
+ }
+}

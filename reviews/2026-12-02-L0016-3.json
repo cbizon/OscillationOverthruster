@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-02",
+  "line_id": "L0016",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can mostly be trusted. Both new labels reproduce: the state at f* 0.84, Gamma 7.0 and the one at f* 0.65, Gamma 5.9 both repeat every four cycles. All eleven labelled states do. But the run got the count for its completion expectation wrong. Ten continuations have completed and three are still running, so the 'at least twelve of fifteen complete' expectation fails only if two of the three running jobs fail, not if any one does. The summary, the line's note and its 'next' all say the opposite, and the next run would wrongly call the expectation falsified if one job fails.",
+  "findings": [
+    {
+      "title": "The completion expectation is said to need all three running jobs to finish, but it needs only two",
+      "detail": "The registration for the continuations with height fields kept (E0218) expects at least 12 of the 15 to complete their 25 cycles. Ten have completed, two stopped with the clock stuck, and three are running, so at most 13 can complete. If one of the three fails, 12 complete and the expectation still holds. The evidence file says 'holds only if all 3 complete'. The summary says 'holds only if all three running jobs finish'. The line's note says 'two failures mean all three running jobs must finish'. The line's 'next' says 'If any of them fails, E0218's expectation that 12 of 15 complete is falsified.' All four are wrong in the same way. The error is cautious, but it would lead the next run to report a falsification that did not happen.",
+      "action": "In the next update of the line, correct 'next' to say the expectation is falsified only if two or more of the three running jobs fail. Do the same in the final results file, and say in the next summary that this run's statement was wrong."
+    },
+    {
+      "title": "The line's state says eleven states were continued, but twelve were; eleven were labelled",
+      "detail": "The new state sentence reads 'every stored state continued with fields kept (11 states, E0218) has a pattern that repeats every four cycles'. Twelve continuations have ended. The one at f* 0.84, Gamma 5.6 stopped after two cycles and has no label, so 'every stored state continued' is not true as written. The picture's title, 'continued 25 cycles at each stored state's Gamma', also covers the f* 0.65, Gamma 5.9 row, which ran only 13 cycles before its clock stuck.",
+      "action": "Reword it as 'every continued state that could be labelled (11 of the 12 that ended)'. When the picture is next redrawn, mark the Gamma 5.9 row as 13 cycles."
+    },
+    {
+      "title": "The evidence file's 'written' time is later than the commit that contains it",
+      "detail": "The new interim results file (evidence/E0218-interim-2.json) says it was written at 21:50Z. The commit holding it is at 21:34Z, and the summary says the run ended at 21:40Z. The previous run's decision (D0204) promised that records would carry the clock time at which they are written. The decision and line records of this run do: 21:31Z.",
+      "action": "Stamp evidence files with the real clock time, as the ledger records now are."
+    },
+    {
+      "title": "The f* 0.65, Gamma 5.9 label covers the cycles just before the clock stuck, a window the registration did not plan",
+      "detail": "The decision D0207 records this choice and keeps the state out of the completion count, which is right. The four-cycle repetition is clear in my own check: at all four quarter-cycle phases the pattern correlates with itself four cycles later at 0.75 to 0.93, and two cycles later at minus 0.38 to minus 0.85. The 'all eleven' result in the headline does not depend on this state: ten of ten completed states repeat every four cycles without it. So this needs no action beyond keeping the caveat.",
+      "action": "Keep reporting this state apart from the completed ones, as now."
+    }
+  ],
+  "checked": [
+    "The two new labels reproduce by plain correlation between cycles, independent of the period tool. At f* 0.84, Gamma 7.0 the pattern correlates 0.70 to 0.82 with itself four cycles later and minus 0.47 to minus 0.73 two cycles later. That is weaker than at lower Gamma, consistent with its lower four-cycle share of 0.866.",
+    "Every number in the summary is in the evidence file: four-cycle shares of 0.866 and 0.873, five and four waves across the box, the flight's four-cycle part at 0.56 of its two-cycle part against at most 0.037 elsewhere, and 13 cycles before the stuck clock.",
+    "All 24 output files the evidence file lists match their recorded sizes and SHA-256 hashes. All 48 files in the re-recorded data folder (A0856) match its manifest. The fetched fields and quantities match the job artifacts' manifests (A0858, A0860).",
+    "The picture of the eleven states (evidence/E0218-states.png) shows what the summary describes. At Gamma 7.0 there are spots and a cell network alternating, with a band of stripes along the lower edge. The two f* 0.84, Gamma 6.0 states read as curved, defected stripes or labyrinth, so leaving the shape for Chris to judge is the right call.",
+    "My previous review's findings were all acted on. The stripe-point expectation is split into a period half, which holds, and a shape half, which is undecided. Wavelengths are quoted as waves across the box. The untested local check is no longer cited.",
+    "No claims were proposed or changed, and none on this line is under challenge. The run was started by ended jobs and followed no 'Asked' items, so there are no answers to judge.",
+    "The three running continuations are on Hatteras as described, each started from a source at its own Gamma, as their logs show.",
+    "program check passes. The cluster budget is 1,087 of 10,000 CPU-hours this week (11%). The only approval in the last day is the one at 00:50Z that earlier reviews already flagged.",
+    "sequel-data is 2.8 GB of 15 GB, and 56 GB of disk is free (the floor is 40). The scratch folder holds only other lines' folders. This line has no local jobs listed as active. Nothing was written outside the program folders except the harness's and uv's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A service run of about thirteen minutes, from 21:27 to 21:40 with its commit at 21:34. It collected two ended jobs, labelled both, drew the requested picture and answered the previous review. It used almost no local CPU, and the machine did not limit the science.",
+    "discrepancies": [
+      "pmset and uptime do not exist on this Linux machine, so sleep and wake cannot be checked. The run said so, and took the load from /proc/loadavg, which matches what I see now.",
+      "The evidence file's 'written' time, 21:50Z, is after both the commit and the recorded end."
+    ]
+  }
+}
