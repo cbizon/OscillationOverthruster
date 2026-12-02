@@ -9,7 +9,8 @@ throughput with the springs' dissipation counted), the share of whole
 contacts that gained energy, the largest overlap, and CPU seconds per cycle
 beside the baseline's (sequel's engine on Hatteras, from its own run summary).
 
-    uv run python tools/tune_tables.py evidence/E0160-E0161-judge.json [...] --out lines/L0020/pinned/tuning-tables.md
+    uv run python tools/tune_tables.py evidence/L0020-judge-2026-12-02.json --trend evidence/L0020-no-baseline-trend.json \
+        --states evidence/E0175-states.json --out lines/L0020/pinned/tuning-tables.md
 """
 
 import argparse
@@ -137,34 +138,65 @@ def d15_text():
 
 
 def big_text():
-    """60,000-sphere 3D bulk (evidence/E0178-E0179-g6-judge-w20/-w60.json, E0199-E0179-g6-judge-w20/-w60.json)."""
+    """60,000-sphere 3D results (newest of evidence/E0216-spread.json, E0212-spread.json; runs from
+    E0213-results.json and E0217-g6-results.json)."""
     ev = HERE / "evidence"
-    if not (ev / "E0178-E0179-g6-judge-w20.json").exists():
+    spf = next((ev / f for f in ("E0216-spread.json", "E0212-spread.json") if (ev / f).exists()), None)
+    if spf is None:
         return ""
+    sp = json.loads(spf.read_text())
+    runs = json.loads((ev / "E0213-results.json").read_text())["runs"]
+    if (ev / "E0217-g6-results.json").exists():
+        runs += json.loads((ev / "E0217-g6-results.json").read_text())["runs"]
+    names = dict(zcm="height of the centre of mass", thickness="thickness", ke_vertical="vertical kinetic energy",
+                 ke_horizontal="horizontal kinetic energy", temp_vertical="vertical temperature",
+                 temp_horizontal="horizontal temperature", plate_contact="plate-contact fraction")
+    w20, w60 = sp["windows"]
+    eng = sorted(int(s) for s in sp["engine_seeds"])
+    lines = ["**3D, 60,000 spheres (width 100, depth 5.42), Gamma 6, f* 0.84.** Each grapenuts setting is set against "
+             f"fresh starts of sequel's engine (seeds {', '.join(map(str, eng))}), every run measured over the same "
+             "cycles (20 to 120, and 60 to 120). The table gives each setting's mean over its seeds as the difference "
+             "from the engine seeds' mean, in percent and in engine seed-to-seed standard deviations (sd); a setting "
+             "passes if every quantity is within 3.61 sd in both windows. With "
+             f"{len(eng)} engine seeds the standard deviation is itself rough (it could be half to several times "
+             "larger). Judged with the referee's rule against the engine's seed-1 long run (cycles 20 to 120), the "
+             "engine's own fresh seeds fail "
+             f"{sum(not v['passes'] for v in w20['engine_seed_judged'].values())} of {len(w20['engine_seed_judged'])}"
+             " (plate-contact fraction "
+             + ", ".join(f"seed {s} {v['sigmas']['plate_contact']:+.2f}" for s, v in sorted(w20['engine_seed_judged'].items()))
+             + " block standard deviations), so that rule alone overstates differences between fresh starts at this "
+             "size. The engine's seed 3 stopped in cycle 69 with overlapping spheres (a non-physical state of the "
+             "engine); its seed 5 had written no checkpoint after almost 3 hours when the table was built.", "",
+             "| quantity | engine seed sd, % (20-120 / 60-120) | " +
+             " | ".join(f"stiffness {k} kicks, seeds {', '.join(str(x) for x in v)} (20-120 / 60-120)"
+                        for k, v in sp["grapenuts"].items()) + " |",
+             "|---|---|" + "---|" * len(sp["grapenuts"])]
+    for q in w20["quantities"]:
+        a, b = w20["quantities"][q], w60["quantities"][q]
+        cells = []
+        for k in sp["grapenuts"]:
+            x, y = a["settings"][k], b["settings"][k]
+            cells.append(f"{x['diff_percent']:+.2f}% ({x['mean_sds_from_engine']:+.1f} sd) / "
+                         f"{y['diff_percent']:+.2f}% ({y['mean_sds_from_engine']:+.1f} sd)")
+        lines.append(f"| {names.get(q, q)} | {a['engine_seed_sd_percent']:.3f} / {b['engine_seed_sd_percent']:.3f} | "
+                     + " | ".join(cells) + " |")
 
-    def one(name, label, cpu):
-        j = json.loads((ev / f"{name}-w20.json").read_text())
-        lt = json.loads((ev / f"{name}-w60.json").read_text())
-        pc, lpc = j["quantities"]["plate_contact"], lt["quantities"]["plate_contact"]
-        others = max(abs(v["sigmas"]) for k, v in j["quantities"].items() if k != "plate_contact")
-        drift = lt["run_drift"]["ke_horizontal"]
-        return (f"{label}, seed 1: plate-contact fraction {pc['sigmas']:+.1f} block standard deviations over cycles "
-                f"20 to 120 ({pc['candidate_mean']:.5f} against {pc['baseline_mean']:.5f}, "
-                f"{100 * (pc['candidate_mean'] / pc['baseline_mean'] - 1):+.2f} percent) and {lpc['sigmas']:+.1f} over "
-                f"cycles 60 to 120; every other quantity within {others:.1f}; horizontal kinetic energy still rising "
-                f"over cycles 60 to 120 ({drift['trend'] / drift['trend_se']:.1f} standard errors), where the engine's "
-                f"is not; {cpu} CPU seconds per cycle")
-
-    return ("**3D, 60,000 spheres (width 100, depth 5.42).** Gamma 6, f* 0.84, against sequel's engine over "
-            "1,020 cycles (60 CPU seconds per cycle). "
-            + one("E0178-E0179-g6-judge", "Grapenuts at stiffness 1e8 with 20 kicks", 139) + ". "
-            + one("E0199-E0179-g6-judge", "At stiffness 1e10 with 320 kicks", 254) + ". "
-            "The 1e8 excess is not called a pass or a fail until three more seeds of sequel's engine (E0212) show "
-            "the engine's own seed-to-seed spread; those, three seeds at stiffness 1e10 with 20 kicks and two more "
-            "seeds at 1e8 with 20 kicks (E0213) are running. Gamma 3, f* 0.44: grapenuts at stiffness 1e8 with 20 "
-            "kicks completes 120 cycles (190 CPU seconds per cycle); sequel's engine stops in cycle 1 at all three "
-            "seeds tried and there is no 3D C code, so there is no baseline. Gamma 5, f* 0.44: grapenuts at 1e8 with "
-            "20 kicks still running.")
+    def cost(code, k, kicks, g):
+        rs = [r for r in runs if r["code"] == code and r["stiffness"] == k and r["kicks"] == kicks and r["gamma"] == g
+              and r["outcome"] == "completed"]
+        return ", ".join(f"{r['cpu_seconds_per_cycle']:.0f}" for r in sorted(rs, key=lambda r: r["seed"])) or "-"
+    lines += ["", "Survival and CPU seconds per cycle on Hatteras (one value per seed). Every grapenuts run listed "
+              "completed 120 cycles with no slow episode.", "",
+              "| condition | sequel's engine | grapenuts 1e10, 20 kicks | grapenuts 1e8, 20 kicks | grapenuts 1e8, 10 kicks |",
+              "|---|---|---|---|---|",
+              f"| Gamma 6, f* 0.84 | 60 (seed 1), {cost('engine', None, None, 6)} | {cost('grapenuts', 1e10, 20, 6)} | "
+              f"{cost('grapenuts', 1e8, 20, 6)} | {cost('grapenuts', 1e8, 10, 6)} |",
+              f"| Gamma 3, f* 0.44 | stops in cycle 1 (3 seeds); no baseline | {cost('grapenuts', 1e10, 20, 3)} | "
+              f"{cost('grapenuts', 1e8, 20, 3)} | {cost('grapenuts', 1e8, 10, 3).replace('-', 'running')} |",
+              f"| Gamma 5, f* 0.44 | no baseline | {cost('grapenuts', 1e10, 20, 5).replace('-', 'running')} | "
+              f"{cost('grapenuts', 1e8, 20, 5)} | {cost('grapenuts', 1e8, 10, 5).replace('-', 'running')} |",
+              "", "Stiffness 1e10 with 320 kicks (seed 1) cost 254 CPU seconds per cycle at Gamma 6."]
+    return "\n".join(lines)
 
 
 def trend_tables(trend):

@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "Mostly trustworthy, with one overstated answer. Every number in the summary matches its evidence files, and the window mismatch from my last review is fixed. But Chris's engine-seed question gets the answer 'inside the engine's spread', which the data do not support. Over both windows, grapenuts at stiffness 1e8 with 20 kicks averages higher plate contact than every one of the three engine seeds. The excess also shrinks steadily as the spring stiffens, so it looks like a small real effect of the soft spring rather than noise. The honest answer is 'at the edge of the spread, not settled by three seeds'. Separately, by the line's own new rule, stiffness 1e8 with 20 kicks fails at Gamma 6 in vertical kinetic energy and vertical temperature, and the summary leaves the second of these out.",
+ "findings": [
+  {
+   "title": "The answer to Chris's engine-seed question says the plate-contact excess is 'inside the engine's spread', but grapenuts' average lies above every engine seed",
+   "detail": "From the line's spread file (evidence/E0212-spread.json), the three engine seeds' plate-contact fractions over cycles 20 to 120 are 0.020388, 0.020393 and 0.020438. The three grapenuts seeds at stiffness 1e8 with 20 kicks are 0.020440, 0.020465 and 0.020486, so every grapenuts seed lies above every engine seed. Over cycles 60 to 120 the grapenuts average (0.020442) is again above the highest engine seed (0.020406). The '2.1 and 2.8 engine seed deviations' compare an average of three grapenuts seeds with the scatter of single engine seeds. I recomputed it as an ordinary two-sample t-test (three seeds against three). Over cycles 20 to 120 the chance of a gap this large from noise alone is about 5 percent; over cycles 60 to 120 it is about 10 percent. The offset also falls steadily as the spring stiffens: +0.28 percent at stiffness 1e8 with 20 kicks, +0.02 at 1e10 with 20 kicks, -0.02 at 1e10 with 320 kicks. Vertical kinetic energy moves the same way (-0.11, -0.05, +0.01 percent over cycles 60 to 120). This points to a small real effect of the soft spring, not seed noise. The excess does pass the 3.61 limit that the engine-seed experiment (E0212) registered in advance, so 'within the registered limit' is correct. 'Inside the spread' is not. The same experiment's outcome is marked 'supported', though its hypothesis predicted the excess would fall outside the spread. That registration also promised a t-based factor alongside the 3.61 one, and none was reported.",
+  "action": "Reword the answer, the headline, the line's state and the note. Grapenuts at stiffness 1e8 with 20 kicks is about 0.3 percent high in plate contact, two to three engine seed deviations, above every engine seed. It is within the registered 3.61 limit, and it shrinks as the spring stiffens. Whether that counts as noise is not settled by three seeds each. When the two new engine seeds (E0216) arrive, report the two-sample t-test that E0212 promised, alongside the 3.61 rule."
+ },
+  {
+   "title": "By the line's own new rule, stiffness 1e8 with 20 kicks fails at Gamma 6 in two quantities, but the summary names only one",
+   "detail": "The new rule (decision D0197) passes a setting only if every quantity's three-seed mean is within 3.61 engine seed deviations in both windows. Stiffness 1e8 with 20 kicks misses this in vertical kinetic energy (-8.1 over cycles 60 to 120) and in vertical temperature (+3.9 over cycles 60 to 120). The pinned table shows both, but the summary and the line's state mention only the first. The rationale for testing stiffness 1e8 with 10 kicks next (D0198) rests on 1e8 with 20 kicks lying 'inside the engine's spread in plate contact'. It does not say that the setting fails the line's own rule in two other quantities, or that 1e8 with 20 kicks is ruled out on physics as well as on cost. Under the referee's own block rule, all three 1e8 seeds also fail in plate contact (+5.2, +6.2 and +4.1 block deviations over cycles 20 to 120), against one of the two engine seeds tested (+3.98).",
+  "action": "In the next summary and the line's state, say that stiffness 1e8 with 20 kicks fails D0197 at Gamma 6 (vertical kinetic energy and vertical temperature), unless five engine seeds widen the spread enough. Judge stiffness 1e8 with 10 kicks (E0217) on every quantity, not on plate contact alone."
+ },
+  {
+   "title": "Stiffness 1e10 with 20 kicks passes at Gamma 6 by a margin of 0.04 under a limit chosen after the numbers were seen",
+   "detail": "Its vertical kinetic energy over cycles 60 to 120 is 3.57 engine seed deviations low, against the limit of 3.61. All three of its seeds lie below all three engine seeds (two-sample t-test, about 5 percent chance from noise). The run disclosed both the margin and that the rule was adopted after seeing the data. The difference is tiny (0.05 percent) and follows the same stiffness trend as the first finding. Five engine seeds could move the verdict either way.",
+  "action": "Treat 'passes at Gamma 6' as provisional until the five-seed spread (E0216) is in. Report the t-test beside the 3.61 rule there too."
+ },
+  {
+   "title": "One deep 320-kick job the summary lists as still running had already finished",
+   "detail": "The summary and the line's state list four deep Gamma 5 runs at stiffness 1e10 with 320 kicks as still running, about 18.5 hours in. Job 167112 completed 120 cycles at 06:32Z, 18 minutes before the summary was written. Its job record is in evidence/E0201/hatteras-167112.json. Its result was not collected or judged.",
+  "action": "Collect and judge it next run, and keep the 'still running' list in step with the job records."
+ }
+ ],
+ "checked": [
+  "Each of the five 'asked' entries is Chris's wording in lines/L0020/instruction.md, word for word.",
+  "Every figure in the summary's answers about the 60,000-sphere comparison is in evidence/E0212-spread.json: engine seed scatter of 0.13 and 0.10 percent, +0.28 and +0.30 percent (2.1 and 2.8 deviations), -8.1 in vertical kinetic energy, 1e10/20 within 1.0 and 3.57, 1e10/320 within 2.23.",
+  "The block-rule figures for the stiffness 1e10, 20-kick seed (+3.96 and +4.41) and for engine seed 4 (+3.98) match the judge files.",
+  "The ten input files of the spread analysis match their artifact manifests by SHA-256. The thirteen run summaries in evidence/E0213-results.json match their recorded checksums.",
+  "Survival holds as stated. Every 60,000-sphere grapenuts run collected completed 120 cycles with zero slow episodes and no energy-gaining cycles, and engine seed 3 ended as a physical failure after 68 complete cycles.",
+  "The per-cycle costs in the summary (43 to 45, 68, about 476, 139 to 150, 190, 1,056 CPU seconds) and the cost totals (about 26 and 51 CPU hours) match evidence/E0213-results.json.",
+  "Both new registrations (E0216, E0217) and decisions D0197 and D0198 were committed before their seven jobs were submitted, and each job carries the registered seed, condition, stiffness and kicks.",
+  "Registration times were edited in place after a first commit. Only the 'at' field changed, from guessed to true times, before reaching main, and the summary discloses it.",
+  "All of my last review's findings were acted on. The comparison now uses matching windows, the energy range is +1.6 to +8.8 millionths, D0198 says why stiffness 3e7 is dropped, and local CPU is mostly timed.",
+  "Over Gamma 3 and Gamma 5 the summary does not claim a bulk pass. There is no baseline there, and it reports survival only.",
+  "No claims were proposed or changed, and no claim on this line is under challenge.",
+  "program check passes. The only approval in the last day (00:50Z) is from before this run. The weekly budget stands at 833 of 10,000 CPU hours (8 percent).",
+  "Disk: 56 GB free (floor 40), sequel-data 2.7 GB (ceiling 15). tmp/ holds only a folder of line L0023 from 01:56Z, not this run's. Outside the program folders I found only tool caches and sockets."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "Correctly partly. Stiffness 1e10 with 20 kicks has three seeds at Gamma 6 and survives at Gamma 3, where there is no baseline. Gamma 5 is still running. Its Gamma 6 pass is provisional (third finding)."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "Correctly partly, and the cost comparison checks out. But stiffness 1e8 with 20 kicks is out on physics as well as on cost, by the line's own rule (second finding). The test of 1e8 with 10 kicks should be judged on every quantity."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The pinned tables now carry the 60,000-sphere comparison over matching cycles and the cost per condition. The numbers check out. The final statement waits on the cheapest setting."
+  },
+  {
+   "asked": "Start a new line investigating the calm state at Gamma 3.5, f* 0.3, depth 10: what the hell is it? The first thing to do is generate it and make some movies so that we can see what is happening.",
+   "verdict": "answered",
+   "finding": "Unchanged: the line was opened last run as proposed and waits for Chris to make it active. No time went to it here."
+  },
+  {
+   "asked": "Run two or three more seeds of sequel's engine at 60,000 spheres, Gamma 6, f* 0.84, to measure the engine's own seed-to-seed spread. Then say whether grapenuts' 0.5 percent plate-contact excess there is outside that spread or not.",
+   "verdict": "partly",
+   "finding": "The seeds were run: two finished and one stopped with overlapping spheres. The spread was measured correctly over matching cycles, and the run rightly corrects the 0.5 percent to about 0.3. But the answer 'inside the spread' overstates the result. Grapenuts' average lies above every engine seed, and the offset shrinks as the spring stiffens (first finding). With three seeds a side, the honest answer is 'at the edge, not settled'."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on time at 06:30Z and ended about 06:51Z, well within its limit, with all heavy work on Hatteras. Seven new jobs went out as registered. It waits on two engine seeds and five grapenuts runs, and the machine did not limit the science.",
+  "discrepancies": [
+   "The recorded end (06:51:00Z) comes before the run's last commit (06:51:31Z) and the merge (06:51:58Z).",
+   "Job 167112 is listed as running but completed at 06:32Z.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}
