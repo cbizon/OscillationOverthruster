@@ -1249,6 +1249,28 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f* 0.27 loop collected: squares, a gap at Gamma 1.8 only (ran Dec 3 07:55Z)
+
+Started by the service (job 166325 ended). Summary: `sessions/2026-12-03-L0017-2.json`.
+
+- Current state: the settle-then-step loop at f\* 0.27 without friction
+  (E0147, one seed) finished all 17 steps, every one settled (200 to 500
+  cycles), no slow episodes, clean energy audits. Every patterned step is
+  squares (13 of 13, wavelength 33 D). The way up and way down agree within
+  0.005 D over the last 100 cycles everywhere except Gamma 1.8: way up flat
+  (0.055 D, 300 cycles), way down squares (1.381, steady). The quench test
+  (E0162) agrees: the dropped square pattern holds at 1.8 (1.380) and dies at
+  1.7. Both are inconclusive by their registered rules (gap at one Gamma
+  only; the predictions fail at 1.8 as worded). Evidence
+  `evidence/E0147-results.json`, `-shape.json`, `-shape-strip.png`,
+  `evidence/E0162-results.json`.
+- The way up at 1.85 stayed flat for 200 cycles before squares formed, so
+  the flat way up at 1.8 may be too short: three runs of 1000 cycles at 1.8
+  test it (E0231, D0230; Hatteras jobs 167743 continuing the way up, 167744
+  and 167745 new seeds 2 and 3; about 65 CPU-hours).
+- Next: judge E0231 when it ends (about Dec 4 01:00 to 09:00Z); collect
+  E0228 and E0230 as they end today.
+
 ### L0017 (slow loops), f* 0.30 loop collected: a gap at Gamma 1.85 to 1.95 (ran Dec 3 05:28Z)
 
 Started by the service (job 166481 ended). Summary: `sessions/2026-12-03-L0017.json`.
