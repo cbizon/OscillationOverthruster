@@ -14,7 +14,8 @@ separate runs that settle a square pattern at Gamma 2.2 and then drop straight
 to one Gamma and settle again, drawn as diamonds at that Gamma (last 100
 cycles of the run after the drop).  Where a quench run was continued (E0196
 continues the Gamma 1.8 run, E0203 the Gamma 1.95 run), the continuation's last
-100 cycles replace the original's.
+100 cycles replace the original's.  Repeat seeds of a quench Gamma (E0202,
+seeds 16 and 17 at 1.85) are drawn as their own diamonds.
 """
 import json
 import sys
@@ -61,7 +62,7 @@ def new_series(fstar, exp):
         return [], f"{exp}: running on Hatteras, no steps collected yet"
     up = [(s["gamma"], s["A_last100"]) for s in d["steps"] if s["branch"] == "up"]
     dn = [(s["gamma"], s["A_last100"]) for s in d["steps"] if s["branch"] == "down"]
-    note = d.get("state_note", "")
+    note = d.get("state_note", "") or NOTES.get(exp, "")
     return [("settle-then-step (last 100)", COL["settle"], up, dn)], note
 
 
@@ -70,24 +71,33 @@ def quench_points():
     d = load("E0162-results.json") or load("E0162-interim.json")
     if not d:
         return []
-    pts = {st["gamma"]: st["A_last100"] for j in d["jobs"]
+    pts = {(st["gamma"], j.get("seed")): st["A_last100"] for j in d["jobs"]
            for st in j["steps"] if st["step"] > 0}
     for cont in ("E0196-results.json", "E0203-results.json"):  # continued quench runs
         c = load(cont)
         if c:
             last = max(c["steps"], key=lambda st: st["step"])
-            pts[last["gamma"]] = last["A_last100"]
-    return sorted(pts.items())
+            # replaces the run at that Gamma (one seed per Gamma in E0162)
+            key = next(k for k in pts if k[0] == last["gamma"])
+            pts[key] = last["A_last100"]
+    rep = load("E0202-results.json")  # repeat seeds at 1.85
+    if rep:
+        for sd in rep["seeds"]:
+            last = max(sd["steps"], key=lambda st: st["step"])
+            pts[(last["gamma"], sd["seed"])] = last["A_last100"]
+    return sorted((g, a) for (g, _), a in pts.items())
 
 
 QCOL = "#b8860b"
+
+NOTES = {"E0145": "way-down Gamma 2.0 step was still falling when it ended; 1000 more cycles running (E0228)"}
 
 PANELS = [
     dict(title="f* 0.44, no friction, N 60000, box 100 D, depth 5.42 D, seed 1",
          series=f044_series, note=""),
     dict(title="f* 0.38, no friction, same layer, seed 1", fstar=0.38, exp="E0145"),
     dict(title="f* 0.33, no friction, same layer, seed 1", fstar=0.33, exp="E0146"),
-    dict(title="f* 0.27, no friction, same layer, seed 1 (quench runs: seeds 11 to 15)",
+    dict(title="f* 0.27, no friction, same layer, seed 1 (quench runs: seeds 11 to 17)",
          fstar=0.27, exp="E0147", quench=True),
 ]
 
@@ -159,7 +169,10 @@ def svg(out):
             s.append(f'<text x="{x0 + 36}" y="{ly}">quench: square pattern settled at Gamma 2.2, dropped to this Gamma, '
                      'run 200 to 800 cycles after the drop (last 100 cycles)</text>')
             note = note and note + " (diamonds: quench runs)"
-        if note:
+        if note and series and not qp:
+            # a note beside data: bottom right, where the patterned branch is high
+            s.append(f'<text x="{x0 + PW - 10}" y="{top + PH - 34}" text-anchor="end" fill="#666">{note}</text>')
+        elif note:
             ny = top + PH - 34 if qp else top + PH / 2
             s.append(f'<text x="{x0 + PW / 2}" y="{ny}" text-anchor="middle" fill="#666">{note}</text>')
     s.append("</svg>")
