@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0019 (ride method), fallback timer, nothing to collect; Wave-4 wording narrowed (ran Dec 3 10:05Z, started by the service for a timer)
+
+Session summary: `sessions/2026-12-03-L0019-2.json`. No new instruction.
+
+- The fallback timer was for collecting the cluster-bounce grid jobs on
+  Hatteras (E0223) and the local Gamma 5 runs (E0222); both were collected
+  on Dec 2. No jobs in flight, no timers left.
+- Correction to the section below: the unmodified run restarted from cycle
+  10 (E0225) settles at the Wave-4 state's energy level (horizontal kinetic
+  energy 1.25 to 1.32); its number of waves was not counted, so it is not
+  shown to be the Wave-4 state. The same holds for version 2's long-lasting
+  low state (E0171).
+
 ### L0019 (ride method), stale timer, nothing to collect; checker's wording corrections (ran Dec 3 05:11Z, started by the service for a timer)
 
 Session summary: `sessions/2026-12-03-L0019.json`. No new instruction.
