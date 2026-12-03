@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the 1000-cycle continuation of the f* 0.38 loop's way-down Gamma 2.0 step finished. The stripes that step had kept melted within about 500 more cycles, ending at 0.10 diameters against 0.11 on the way up, so the one gap in the f* 0.38 loop was a slow transient. Without friction the two stripe frequencies (f* 0.38 and 0.44) show no hysteresis on one seed; the square frequencies (f* 0.30 and 0.27) are still being tested by runs on the cluster.",
+ "experiments": [
+  {
+   "experiment_id": "E0228",
+   "question": "In the slow settle-then-step loop at f* 0.38 without friction, the way down at Gamma 2.0 kept stripes (0.45 diameters) where the way up was nearly flat (0.11), but the step ended while still falling. Is that a real gap or a slow transient?",
+   "what_was_done": "Continued that step from its last saved state for a fixed 1000 cycles on the cluster (about seven CPU-hours), checked that the new step starts exactly where the old one ended and that the copied earlier steps are byte-identical, then measured the pattern amplitude over the last 100 cycles, over cycles 600 to 800 against 800 to 1000, in 25-cycle blocks, and the pattern shape, with height snapshots.",
+   "result": "The amplitude stayed near 0.44 diameters for about 150 cycles, then fell to about 0.10 by cycle 525 and stayed there (0.101 and 0.103 over the two late windows; 0.1005 over the last 100 cycles, against 0.110 on the way up). The snapshots go from stripes to fragments to a flat-looking layer; the pattern measure is the same as on the way up. Energy checks clean throughout.",
+   "takeaway": "By its registered rule (decayed if at most 0.17 diameters) the stripes decayed: the gap was a slow transient, and the f* 0.38 loop now shows no hysteresis anywhere, like f* 0.44. One seed and one contact method."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "If the way up at f* 0.27, Gamma 1.8 shows no squares within 1000 cycles in two of three runs, run a finer Gamma grid between 1.7 and 1.85 with long fixed steps in both directions.",
+   "rationale": "Stripes show no hysteresis at either frequency tried; any hysteresis without friction is now confined to the square frequencies, at one Gamma per loop, so the window's width is the number to set against the roughly 20 percent of the experiments."
+  },
+  {
+   "direction": "Give future settle-then-step loops a minimum step of about 500 cycles near onset, or a slope condition in the stopping rule.",
+   "rationale": "Both gaps resolved so far (f* 0.38 at 2.0 here, and the f* 0.27 quench at 1.8) came from steps the stopping rule ended while still changing; the melt here started only after 150 cycles of near-constant amplitude."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1140.33,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T09:18:27Z",
+  "actual_start": "2026-12-03T09:22:13Z",
+  "ended": "2026-12-03T09:29:31Z",
+  "interruptions": [],
+  "cpu_hours": 7.04,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0230",
+    "reason": "Running on Hatteras (jobs 167727, 167728): f* 0.30 Gamma 1.85 continuations, ending about 15:00 to 17:00Z Dec 3; their ends restart the line."
+   },
+   {
+    "experiment_id": "E0231",
+    "reason": "Running on Hatteras (jobs 167743, 167744, 167745): 1000 cycles at f* 0.27, Gamma 1.8, ending Dec 4."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "f* 0.33 loop still on its way down (job 166324)."
+   }
+  ],
+  "limits_hit": "none. No local simulations; cpu_hours is the cluster job collected this run (7.04, Slurm accounting). pmset is not available (Linux), so sleep gaps can't be read; no stalls seen. Cores: 40 less a load average of about 3. Weekly CPU 1140 of 10000 hours (11%), under 50%. Only this line's scratch files were removed from tmp/ (shared folder, B0014)."
+ }
+}

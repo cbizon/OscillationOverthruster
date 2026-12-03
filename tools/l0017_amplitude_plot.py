@@ -14,7 +14,8 @@ separate runs that settle a square pattern at Gamma 2.2 and then drop straight
 to one Gamma and settle again, drawn as diamonds at that Gamma (last 100
 cycles of the run after the drop).  Where a quench run was continued (E0196
 continues the Gamma 1.8 run, E0203 the Gamma 1.95 run), the continuation's last
-100 cycles replace the original's.  Repeat seeds of a quench Gamma (E0202,
+100 cycles replace the original's; the same for a loop step continued as its
+own run (E0228 continues the f* 0.38 way-down Gamma 2.0 step).  Repeat seeds of a quench Gamma (E0202,
 seeds 16 and 17 at 1.85) are drawn as their own diamonds.
 """
 import json
@@ -63,6 +64,13 @@ def new_series(fstar, exp):
     up = [(s["gamma"], s["A_last100"]) for s in d["steps"] if s["branch"] == "up"]
     dn = [(s["gamma"], s["A_last100"]) for s in d["steps"] if s["branch"] == "down"]
     note = d.get("state_note", "") or NOTES.get(exp, "")
+    for cont in LOOP_CONT.get(exp, []):  # a loop step continued as its own run
+        c = load(cont)
+        if c:
+            k = c["replaces"]
+            br = up if k["branch"] == "up" else dn
+            br[:] = [(g, c["A_last100"] if g == k["gamma"] else a) for g, a in br]
+            note = CONT_NOTES.get(cont, note)
     return [("settle-then-step (last 100)", COL["settle"], up, dn)], note
 
 
@@ -89,6 +97,9 @@ def quench_points():
 
 
 QCOL = "#b8860b"
+
+LOOP_CONT = {"E0145": ["E0228-results.json"]}
+CONT_NOTES = {"E0228-results.json": "way-down Gamma 2.0 point: last 100 of 1000 more cycles (E0228); the stripes melted"}
 
 NOTES = {"E0145": "way-down Gamma 2.0 step was still falling when it ended; 1000 more cycles running (E0228)",
          "E0163": "Gamma 1.85: way up still rising slowly, way down still falling; both continued 1000 cycles (E0230)",

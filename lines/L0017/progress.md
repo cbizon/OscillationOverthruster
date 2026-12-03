@@ -145,6 +145,25 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
   1.350 (tools/l0017_window_amp.py) vs seed 13's 1.52. Seed 16's 2.2 step
   ended 'mixed' (wavelength 50, psi4 0.20), so by registration not judged;
   seed 17 held. Outcome supported. evidence/E0202-results.json, -snapshots.png.
+- **E0228 (f* 0.38 way-down Gamma 2.0 continued 1000 cycles) collected Dec 3
+  09:25Z** (job 167706, A0898, 7.04 CPU-h). Fetched A0898:out/loop (loop dir
+  out/loop/loop). New tool tools/l0017_continuation.py OUT LOOPDIR PREV NEW
+  REF_EVIDENCE (continuity, copied checksums vs REF's "files", windows
+  last100/600-800/800-1000, 25-cycle blocks, slope over last 400 cycles) ->
+  evidence/E0228-results.json (+ l0017_quench.py, shape_survey :25,
+  quench_snapshots on steps 6, 18, 19 -> E0228-snapshots.png/.json).
+  Outcome **supported (decayed)**: continuity exact, 38 copied files match
+  A0891; last 100 0.1005 (way up 0.1104, gap -0.010); 600-800 0.101 vs
+  800-1000 0.103; blocks ~0.44 for 150 cycles, fall to ~0.10 by cycle 525,
+  then 0.075-0.118, slope +0.003/100; band var 0.081 (way up 0.080).
+  So f* 0.38 has no gap anywhere. Plot: tools/l0017_amplitude_plot.py now has
+  LOOP_CONT (loop-step continuations replace that branch's point; E0230,
+  E0231 (a) go there too).
+- Checker (Dec 3 07:55Z run review), answered Dec 3: D0231 -- when judging
+  E0231 report each run's slope_last400 next to the 1.85 build-up rate
+  (0.01-0.015 D per 100 cycles), word 'flat' as 'no squares within N
+  cycles', and call flat-but-rising runs unresolved in prose. Timestamps
+  from date -u at writing.
 - Checker (Dec 1 16:56Z run review): state's 1.95 sentence now says 'a moving
   pattern between squares and short stripes (shape label mixed)' (done Dec 3).
 - Checker (Dec 1 11:47Z run review): legend no longer says 'held' (fixed this
@@ -169,7 +188,6 @@ chaotically.
 
 | experiment | f* | job | Gammas | cap |
 | --- | --- | --- | --- | --- |
-| E0228 | 0.38 | 167706, submitted Dec 3 02:12Z from b38f940, 3-day limit, ~9 CPU-h, ends ~11:30Z Dec 3 | continues E0145's way-down Gamma 2.0 step (step 18) as new step 19 for a fixed 1000 cycles (input A0891:out/loop, steps 0-18 copied) | per step 200 CPU-h (guard) |
 | E0230 up | 0.30 | 167727, submitted Dec 3 05:33Z from a5d7830, 3-day limit, ~9 CPU-h | way-up Gamma 1.85 (step 5) continued as new step 6, fixed 1000 cycles (input A0892:out/loop, steps 0-5 copied); started step 6 OK | guard 200 CPU-h |
 | E0230 down | 0.30 | 167728, submitted Dec 3 05:33Z from a5d7830, ~11 CPU-h | way-down 1.85 (step 19) continued as new step 20, fixed 1000 cycles (steps 0-19 copied) | guard 200 CPU-h |
 | E0146 | 0.33 | 166324 | 1.6 to 2.2 and back, step 0.05 (25 steps) | 95 CPU-h total and 20 CPU-h per step |
@@ -237,7 +255,9 @@ last. E0228 started step 19 from step 18's checkpoint.
 
 ## Next
 
-000. When the E0231 jobs end: fetch each (A....:out/loop). For (a): continuity
+000. When the E0231 jobs end: fetch each (A....:out/loop). Use
+   tools/l0017_continuation.py for (a) (ref evidence/E0147-results.json if it
+   has a files list, else E0147-shape.json); report slope_last400 per D0231. For (a): continuity
    (first stored field of step 3 = last of step 2; copied steps' checksums =
    A0897's, in evidence/E0147-shape.json). For each run's 1.8 step: last-100
    amplitude, means of cycles 600-800 vs 800-1000, 25-cycle blocks, band
@@ -249,7 +269,9 @@ last. E0228 started step 19 from step 18's checkpoint.
    If flat in 2 of 3: propose the physical-result path (second contact
    method, finer grid 1.7-1.85), as closes_when says.
 
-00. When the E0230 jobs end: fetch both (A....:out/loop), continuity check
+00. When the E0230 jobs end: fetch both (A....:out/loop); tools/l0017_continuation.py
+   (LOOPDIR 5 6 / 19 20, ref evidence/E0163-results.json); add E0230 to LOOP_CONT
+   in the plot tool with a 'replaces' block in the evidence; continuity check
    (first stored field of the new step = last of step 5 / step 19; copied
    steps' checksums = A0892's, sha256 in evidence/E0163-shape.json), last-100
    amplitude, means of cycles 600-800 vs 800-1000, 25-cycle blocks, shape,
@@ -259,13 +281,7 @@ last. E0228 started step 19 from step 18's checkpoint.
    continuations replacing the 1.85 points (add to new_series, as for quench
    continuations) and drop the E0163 NOTE.
 
-0. When E0228 ends: fetch A....:out/loop, check continuity (first stored
-   field of step 19 equals the last of step 18; copied steps' checksums equal
-   A0891's), run tools/l0017_window_amp.py-style windows on step 19
-   (last 100; means of cycles 600-800 vs 800-1000) and the 25-cycle blocks,
-   shape over the last 25 cycles, snapshots. Judge by E0228's registration
-   (decayed <= 0.17, held >= 0.35 and level within 0.03). Redraw the pinned
-   plot (make the f* 0.38 down 2.0 point use step 19, like quench continuations).
+0. (Done Dec 3 09:25Z: E0228 collected, decayed; see Done.)
 
 1. (Done Dec 3: E0202 collected; kept for the recipe.) When E0202 ended: fetch each seed (`A....:out/loop`), run the recipe above (use a
    tmp subfolder named L0017-...). Judge each seed by its registration (flat /

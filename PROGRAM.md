@@ -1249,6 +1249,24 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f* 0.38 Gamma 2.0 continuation collected: the gap closed (ran Dec 3 09:22Z)
+
+Started by the service (job 167706 ended). Summary: `sessions/2026-12-03-L0017-3.json`.
+
+- Current state: the way-down Gamma 2.0 step of the f\* 0.38 loop, run
+  1000 cycles longer (E0228), lost its stripes in about 500 cycles: last
+  100 cycles 0.1005 D against 0.110 on the way up (registered 'decayed'
+  limit 0.17), cycles 600-800 and 800-1000 at 0.101 and 0.103. Continuation
+  exact; copied steps match the loop's checksums. So f\* 0.38 (stripes), like
+  0.44, shows no hysteresis without friction (one seed). Evidence
+  `evidence/E0228-results.json`, `-snapshots.png`. Pinned amplitude plot
+  redrawn with the continuation's point.
+- Checker's point on the 1000-cycle 'flat' rule answered by D0231: each
+  E0231 run's late slope is reported beside its verdict, and 'flat' is
+  worded as 'no squares within 1000 cycles'.
+- Next: collect E0230 (f\* 0.30, Gamma 1.85, both branches, today about
+  15:00 to 17:00Z) and E0231 (f\* 0.27, Gamma 1.8, Dec 4).
+
 ### L0017 (slow loops), f* 0.27 loop collected: squares, a gap at Gamma 1.8 only (ran Dec 3 07:55Z)
 
 Started by the service (job 166325 ended). Summary: `sessions/2026-12-03-L0017-2.json`.
