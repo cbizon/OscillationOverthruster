@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-03",
+  "line_id": "L0027",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. It answered both of my earlier challenges: it traced where the six stationary-wall runs stopped, found two of six at a side wall against four of six for the shaken box, and rightly withdrew the reading that the box moves the stalls to the walls. It also stated plainly that the previous run had edited two committed records against Chris's ruling, and opened a blocker (B0018) asking how such records should be repaired. The line's main answer is unchanged: the shaken box does not resolve the stalls. It is waiting on Chris to close the line and to answer that blocker.",
+  "findings": [
+    {
+      "title": "The 'at a wall' rule and the count of wall collisions disagree on two of the stationary-wall runs, so the wall counts are fragile in both directions.",
+      "detail": "The stationary-wall run with the method on, layer f* 0.3 seed 1, counts as 'at a wall' because one ball of the repeating cluster sits two millionths of a diameter from the right wall, but none of its last 2,000 events is a wall collision: the loop is among four balls and the plate. The method-off run on layer f* 0.4 seed 1 counts as 'not at a wall' (its named pair is 7 diameters in), yet 122 of its last 2,000 events are wall collisions. Counting by wall collisions instead still gives four box runs against two stationary-wall runs, but not the same two. This supports the run's conclusion ('not shown') rather than weakening it. But the pinned table and the summary describe the first run as a loop 'beside the right wall', which a reader will take to mean the wall is involved, and they say nothing about wall collisions in the second.",
+      "action": "No new run needed. If the pinned table is rewritten, note in those two rows that the first loop has no wall collisions and that the second stop's last events include many, or add the wall-collision share as a column. The evidence file already records it."
+    },
+    {
+      "title": "The CPU time is still not measured; it is an upper bound from wall-clock time.",
+      "detail": "Only the first replay's CPU was measured (85 seconds). The reported 0.41 CPU hours is the summed wall-clock time of the single-threaded replays. The run says this plainly and calls it an upper bound, which answers my earlier objection to an unlabelled estimate. Bash's built-in time worked for the first replay, so it could have wrapped every replay. The amount is tiny and does not affect the science.",
+      "action": "Wrap each process in bash's time (or read /proc/<pid>/stat at exit) so the run's CPU is measured, not bounded."
+    },
+    {
+      "title": "The trace tool was changed after a first pass had run, and the summary does not mention it.",
+      "detail": "A first pass of the replay script ended at 22:18. The tool was then changed and committed at 22:21: it now judges ball positions at the overlap report's own time rather than at the last event, and calls a replay 'reproduced' when the stop text is identical. The old rule also required the stop time to match. All twelve output files were then written again by the changed tool, between 22:21 and 22:22, and the evidence names that version. The judging rule registered for the experiment (E0251) did not change, and the first pass's output was overwritten, so I cannot tell whether it gave different counts. The registration (22:16) came before any output.",
+      "action": "In the line's progress notes, record that the first pass was discarded and why, and whether its wall counts differed."
+    }
+  ],
+  "checked": [
+    "The earlier challenge on 'the box moves the stalls to the walls' is answered: all six stationary-wall stops were traced with the same tool and rule as the box stops. The reading is withdrawn from the line's state, the pinned table and the summary.",
+    "The earlier challenge on editing committed records is answered: the summary's headline states the departure from Chris's ruling, and blocker B0018 asks how a schema-invalid committed record should be repaired, with a safe default (never edit, record a blocker and stop).",
+    "All eight overlap stops replay to an identical stop report (checked in each output file). The four runs that hit the CPU cap were traced for 20,000 events from their last phase boundary, as registered.",
+    "Every per-run verdict and distance in the summary, the outcome and the pinned table matches the evidence file. Four of six box stops and two of six stationary-wall stops involve a wall, the borderline one is 0.98 diameters from the wall, and the two settings agree in two of six pairs.",
+    "All 28 data files listed in the evidence match their recorded sizes and SHA-256 checksums.",
+    "The outcome is recorded as inconclusive. That is the honest reading: the registered falsifier ('as often, within one of six') was not met, but the run withdrew the stronger reading anyway because the margin rests on one borderline run.",
+    "The run made no claims, and none changed status. The one comparison is judged the same way on both wall settings.",
+    "The statement that the periodic-sides line (L0026) also finds most stops away from walls matches that line's current state.",
+    "The line's state has five statements, holds no history, and keeps the main finding first. 'next' holds no question. The two things it waits on Chris for (closing the line, and blocker B0018) are an earlier open question and an open blocker.",
+    "The new ledger records only append lines. The new decision (D0256) carries no forbidden field, and program check passes. The newest approval is from Dec 2, none in the last day. The two artifacts it flags belong to other lines.",
+    "Housekeeping: the data folder is 3.6 GB of the 15 GB limit and 56 GB of disk is free (floor 40). This line has no entries in active.jsonl. What is left in tmp/ belongs to other lines (L0019, L0025). Nothing was written outside the project folders apart from tool and harness caches."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The timer started the run; it finished in about 18 minutes, well inside its limit, and the replays needed under half a CPU hour, so the machine did not limit the science.",
+    "discrepancies": [
+      "The run started at 22:12, six minutes after its scheduled 22:06 start, and the summary does not explain the gap.",
+      "CPU is an upper bound from wall-clock time, not a measurement (disclosed).",
+      "This Linux worker has no pmset, so sleep and wake could not be checked. The load average at review time was about 3 to 5 on 40 cores, consistent with the 36 cores recorded as available."
+    ]
+  }
+}
