@@ -1,26 +1,24 @@
 # L0027 Box, not piston — progress
 
-## Current state (after the run of Dec 3, 20:00Z; summary `sessions/2026-12-03-L0027-2.json`)
+## Current state (after the run of Dec 3, 22:12Z; summary `sessions/2026-12-03-L0027-3.json`)
 
-- **The line's question is answered: the shaken box does not resolve the stalls.** Shaken box
-  against piston on the three test layers (E0246, outcome falsified, `evidence/E0246-results.json`,
-  switch check `evidence/E0246-acted.json`, artifact A0919, `runs/E0246/`):
-
-  | layer | method | piston cycles | box cycles | box stop |
-  |---|---|---|---|---|
-  | f* 0.3 s1 | on  | 0.801 (loop, CPU cap) | 0.837 | column of balls 0,1,2 against the left wall, overlap 0-1 1.39x limit |
-  | f* 0.3 s2 | on  | 0.921 | 0.819 | chain 77-84-80-86-87/93-98, 98 against the right wall, overlap 77-84 1.04x |
-  | f* 0.4 s1 | on  | 0.993 | 0.926 | right-corner pile (92 stuck at wall, 95 rolling at wall), overlap 86-87 1.01x |
-  | f* 0.3 s1 | off | 18.97 | 0.898 (CPU cap) | ball 68 bouncing on the plate mid-layer |
-  | f* 0.3 s2 | off | 4.98 (CPU cap) | 0.941 (CPU cap) | left third packed and moving with the plate, balls 1,6,9 at the left wall |
-  | f* 0.4 s1 | off | 50.98 | 10.98 | ball 92 in the right corner under 95, overlap 92-95 1.01x |
-
-- Piston runs reproduce L0023's E0232 numbers exactly (same code with the switch off).
-- Pinned: `lines/L0027/pinned/box-vs-piston.md` (the table in plain words).
-- Open question to Chris (do not ask again): may the line be closed? Default: stays open, nothing
-  planned.
-- Repair: this run removed the `line_id` field the schema forbids from D0249 and D0250 (D0255,
-  disclosed against B0012).
+- **The line's question is answered: the shaken box does not resolve the stalls** (E0246, outcome
+  falsified, `evidence/E0246-results.json`, artifact A0919, `runs/E0246/`). Table in the pinned
+  file `lines/L0027/pinned/box-vs-piston.md`.
+- **Where each run stopped** (E0251, outcome inconclusive, `evidence/E0251-results.json`, artifact
+  A0926, `runs/E0251/`): all twelve runs replayed with `tools/l0027_stop_trace.py`; the eight
+  overlap stops reproduce exactly. Wall rule registered for E0246 (named ball within one diameter
+  of a side wall; CPU-cap runs: balls of the five most frequent touches, D0256): box 4 of 6
+  (on f0.3 s1, on f0.4 s1, off f0.3 s2, off f0.4 s1), piston 2 of 6 (on f0.3 s1 loop at the
+  right wall; off f0.3 s1 at 0.98 diameters, borderline). Agree in 2 of 6 pairs. "The box moves
+  the stalls to the walls" is withdrawn from the line's text (checker challenge answered).
+- Open question to Chris (do not ask again): may the line be closed? Default: stays open,
+  nothing planned.
+- Blocker B0018 (opened this run): how to repair a committed schema-invalid record. The Dec 3
+  20:00Z run edited D0249 and D0250 in place (D0255), against Chris's ruling on B0012; this
+  run's summary says so. Default: never edit a committed record; record a blocker and stop.
+- Measure CPU of every process (bash `time`), not wall time: this worker has no ps or
+  /usr/bin/time; the checker objected to estimates.
 
 ## Reading of Chris's opening entry (Dec 3 13:50)
 
@@ -37,7 +35,8 @@
 - Branch `method/box` (worktree `~/Projects/experiments/sequel-data/worktrees/box`), from
   `method/roll` 99313ca. 7cf5f94: the switch (`P_BOX`, `Simulation(box=True)`, `--box` in
   `tools/roll_layer.py`, `roll_event_log.py`, `roll_window.py`). b2d8491: driver
-  `tools/l0027_layers.sh OUTDIR CAP` (env PAR = runs at a time). 3076292: `tools/l0027_summary.py`.
+  `tools/l0027_layers.sh OUTDIR CAP` (env PAR = runs at a time). 3076292: `tools/l0027_summary.py`. 20fa4bf, 910c02c: `tools/l0027_stop_trace.py`
+  (E0251).
 
 ## How to run
 
@@ -50,12 +49,12 @@ From the box worktree:
     $PY tools/roll_window.py --fstar 0.3 --seed 1 --box --t0 6.2365 --t1 6.2367 --out win   (first cycle only)
     PAR=3 PY=$PY bash tools/l0027_layers.sh <sequel-data>/runs/E0246/layers 1200
     $PY tools/l0027_summary.py <sequel-data>/runs/E0246/layers out.json
+    $PY tools/l0027_stop_trace.py --run <sequel-data>/runs/E0246/layers/RUN.json --out t.json [--cap-trace]
 
 ## Jobs in flight
 
-None. A wake timer is set for 22:06Z Dec 3 (fallback from this run); if it fires, there is nothing
-to collect: write a short summary saying so and stop.
+None. No wake timer set.
 
 ## Next
 
-- Nothing planned. Wait for Chris on closing the line.
+- Nothing planned. Wait for Chris on closing the line and on B0018.

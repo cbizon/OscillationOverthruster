@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0027",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's fallback timer, which found nothing to collect; the run answered the checker's challenge instead: replaying all twelve runs shows stationary walls also stall at a side wall (two of six stops, against four of six with the shaken box), so the earlier reading that the box moves the stalls to the walls is withdrawn, and the line's answer stands (the shaken box does not resolve the stalls). Stated plainly, as the checker asked: the previous run of this line edited two already-committed decision records in place (D0255), which goes against Chris's Dec 3 ruling that committed records are only corrected by appending; that run's summary did not say so. Because an appended correction cannot make an invalid record valid, blocker B0018 asks Chris how such records should be repaired; until then this line will not edit committed records.",
+ "experiments": [
+  {
+   "experiment_id": "E0251",
+   "question": "The checker pointed out that only the six shaken-box stops had been traced, so the claim that the box moves the stalls to the side walls had nothing to compare against. Where did the six runs with stationary walls stop?",
+   "what_was_done": "A new tool replays a run with exactly the same calls as the original, then steps one event at a time through the stretch holding the stop, and records where every ball is and which touches repeat. All twelve runs (both wall settings) were replayed and judged with the same rule, the one registered for the box experiment: a wall takes part if a ball named in the stop is within one diameter of a side wall; for runs that ended at the computing-time cap, which name no ball, the balls of the five most frequent touches.",
+   "result": "All eight stops caused by balls overlapping were reproduced exactly. With stationary walls, two of the six stops involve a wall: one run loops forever at one instant beside the right wall, and one stops on a pair just inside the rule's limit (0.98 of a diameter from the wall). The other four are two to nine diameters from any wall, including one ball bouncing ever faster on the plate. With the shaken box, four of six involve a wall. The two wall settings agree on wall or no wall in only two of the six layer-and-method pairs.",
+   "takeaway": "Both wall settings stall both at walls and away from them. Four against two, with one of the two borderline, on six pairs, does not show that the box moves the stalls to the walls, so that reading is withdrawn from the line's state and pinned table. The main answer is unchanged. The periodic-sides line (L0026), which removes the walls altogether, also reports stops mostly away from walls, which fits: the walls are not what causes the stalls."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Close this line (already asked) and keep the box switch and the stop-trace tool on their branch.",
+   "rationale": "The question is answered and the side reading is now checked; nothing on this line would change what the program does next."
+  },
+  {
+   "direction": "If any line comes back to the walls, use the stop-trace tool's like-for-like rule rather than hand descriptions of where a run stopped.",
+   "rationale": "Judging by rule moved one box stop out of and one into the wall set compared with the hand descriptions; only a rule applied to both sides gives a count worth comparing."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1145.0,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.41,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.6,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T22:06:00Z",
+  "actual_start": "2026-12-03T22:12:36Z",
+  "ended": "2026-12-03T22:30:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.41,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. This Linux worker has no pmset, ps, uptime, caffeinate or /usr/bin/time, so sleep and wake could not be checked, load came from /proc/loadavg (about 3 to 4 of 40 cores), and CPU was measured only for the first replay (85 s user time, from bash time). The 0.41 CPU hours is an upper bound: the wall-clock time of the single-threaded replay processes, which used at most that much CPU. The checker objected to estimates last time, so this is said plainly. Three records written this run (the new experiment's registration and outcome, and the line update) first carried times a few minutes in the future; they were corrected to the real times before any commit. The registration was written at 22:16, before the first replay at 22:17."
+ },
+ "decisions_needing_you": [
+  "D0255"
+ ]
+}
