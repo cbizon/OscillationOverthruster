@@ -1437,5 +1437,151 @@
     "EV_PP:C_PP+C_TINYPP": 6
    }
   }
+ },
+ "reported": {
+  "fraction_of_first_cycle_reached_with_both_changes": {
+   "f0.3_s1": 0.8,
+   "f0.3_s2": 0.92,
+   "f0.4_s1": 0.99
+  },
+  "fraction_stage_A": {
+   "f0.3_s1": 0.809,
+   "f0.3_s2": 0.913,
+   "f0.4_s1": 0.966
+  },
+  "fraction_stage_B": {
+   "f0.3_s2": 0.921,
+   "f0.4_s1": 0.993
+  },
+  "stage_A_depth_over_limit": [
+   1.29,
+   1.7,
+   1.1
+  ],
+  "method_off_depth_over_limit": [
+   1.07,
+   1.08
+  ],
+  "method_off_cycles": [
+   18,
+   4,
+   50
+  ],
+  "stage_B_depth_over_limit_percent": [
+   1,
+   2
+  ],
+  "stop_dead_rule_ran": [
+   3952,
+   383,
+   406
+  ],
+  "first_difference_before_to_stage_A_t": [
+   5.9719,
+   6.4749,
+   5.3296
+  ],
+  "first_difference_stage_A_to_B_t": [
+   5.7694,
+   5.8474,
+   4.4402
+  ],
+  "support_lost_events_A_to_B": {
+   "f0.3_s1_to_t_5.9685": [
+    10,
+    5
+   ],
+   "f0.3_s2": [
+    211,
+    10
+   ],
+   "f0.4_s1": [
+    124,
+    15
+   ]
+  },
+  "stage_A_stop_t": [
+   6.029,
+   6.8017,
+   5.4007
+  ],
+  "earlier_stop_t_E0227": [
+   6.0738,
+   6.813
+  ],
+  "f0.3_s1_loop": {
+   "t": 5.9685,
+   "events_at_one_instant": 367240,
+   "ratchet_stretch_t": [
+    5.97,
+    6.07
+   ],
+   "cpu_cap_s": 240
+  },
+  "lower_path_work_percent_of_plate_work": {
+   "f0.3_s2": 0.5,
+   "f0.4_s1": 1.8
+  },
+  "cpu_hours": {
+   "layer_runs_measured": 0.66,
+   "logs_traces_tests_estimated": 0.6,
+   "total": 1.25,
+   "E0232": 1.0,
+   "E0233": 0.25
+  },
+  "week_cpu_hours_after_run": 1140.75,
+  "data_folder_gb": 3.4,
+  "disk_free_gb": 56,
+  "load_at_start": 3.2,
+  "cores": 40,
+  "memory_available_gb": 688,
+  "data_folder_gb_at_end": 3.0
+ },
+ "stage_B_gap_drift_while_in_contact": {
+  "how": "from the two pair traces (runs/E0232/traceB_*): events from the first negative gap to the stop during which the watched pair's gap stays within 1e-12; the change of the gap between one watched event and the next, and inside events",
+  "f0.4_s1_pair_8_14": {
+   "events_in_contact": 2048,
+   "between_event_changes_nonzero": 586,
+   "in_event_changes_nonzero": 71,
+   "in_event_sum": -4.77e-15,
+   "gap_range_every_40th_event": [
+    -5.4e-15,
+    3.1e-14
+   ],
+   "time_span": [
+    5.5315,
+    5.5506
+   ],
+   "pair_states_after_events": {
+    "stuck / rolling on it": 807,
+    "stuck / free": 555,
+    "stuck / rolling on ball 20": 340,
+    "free / free": 142,
+    "stuck / frozen on it and ball 20": 123
+   }
+  },
+  "f0.3_s2_pair_56_51": {
+   "events_in_contact": 1376,
+   "between_event_changes_nonzero": 379,
+   "in_event_changes_nonzero": 98,
+   "in_event_sum": 4.33e-15,
+   "gap_first": -5e-16,
+   "gap_last": -1.3e-14,
+   "time_span": [
+    6.822,
+    6.8617
+   ],
+   "pair_states_after_events": {
+    "free / free": 704,
+    "rolling on ball 61 / free": 454,
+    "rolling on 61 / rolling on 56": 124,
+    "free / rolling on 56": 94
+   }
+  },
+  "reading": "no single kind of event carries the drift; the gap moves in steps of 1e-16 to 1e-15 of either sign over one to two thousand events while the pair changes state hundreds of times, and ends 1 to 2 percent past a limit that allows four roundings of the positions. Not traced to a step that moves a ball; the agent's reading, not a result: round-off accumulated over many changes of a ball's path while two balls stay in contact.",
+  "reported": {
+   "events": "one to two thousand",
+   "limit_roundings": 4
+  }
  }
 }
