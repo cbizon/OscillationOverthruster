@@ -112,6 +112,33 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
     +0.012 per 100 (last 100 / 200 cycles); down 350 cycles, 0.98 -> 0.886,
     slope -0.016 / -0.011. Down 1.85 picture: square patch beside flat area.
   - Both 1.85 branches continued 1000 cycles: E0230 (D0227).
+- **E0147 (f* 0.27 loop) collected Dec 3 08:00Z** (job 166325, A0897,
+  78.05 CPU-h, all 17 steps, 4300 cycles, no step near the 20 CPU-h cap).
+  Fetched A0897:out/loop (231 MB; loop dir out/loop/loop).
+  tools/settle_loop_gap.py DIR E0147 evidence/E0147-results.json WHAT;
+  tools/l0017_shape_survey.py f027=DIR:25 -> evidence/E0147-shape.json,
+  -shape-strip.png. Outcome **inconclusive** (falsify rule needs two
+  neighbouring Gammas; prediction's "largest gap <= 0.06" fails at 1.8).
+  - All settled (200 to 500 cycles), 0 slow episodes, worst residual 4.1e-12.
+  - Squares: 13 of 13 patterned steps, wavelength 33 D both branches.
+  - Last-100 gap 1.326 at 1.8 (up 0.0553 flat, 300 cycles, blocks 0.04-0.06;
+    down 1.3812, blocks 1.378-1.383); elsewhere |gap| <= 0.0041; 1.85 1.521
+    both ways.
+  - Way up 1.85 (500 cycles): flat 200 cycles (blocks 0.051 -> 0.077), then
+    squares over 175 cycles (0.22 -> 1.51), level 1.52. Down 1.7: 0.67 ->
+    0.017 within 50 cycles.
+  - So the 300-cycle flat way up at 1.8 may be too short -> E0231.
+- **E0162 judged Dec 3** (tools/l0017_quench_vs_loop.py ->
+  evidence/E0162-results.json, reads only committed evidence). Way up flat
+  at 1.7 and 1.8 only. Quench minus way up: 1.7 -0.006; 1.8 +1.325 (E0196
+  end state 1.380); 1.85 within 0.003 (three seeds); 1.9 +0.001; 1.95 -0.558
+  (E0203's moving pattern 1.157 vs the loop's locked 1.715). Outcome
+  **inconclusive**, same reason as E0147. The interim file is kept as is (the
+  plot reads its per-run steps).
+- Checker (Dec 3 05:32Z run review), answered Dec 3 08:30Z: state now says
+  any f* 0.30 hysteresis verdict rests on 1.85 alone; f* 0.30 way-down 1.9 and
+  1.85 squares have wavelength 25 D (verified in E0163-shape.json); tests run
+  with --basetemp under sequel-data/tmp; 'ended' taken after the last commit.
 - **E0202 (two more 1.85 quench seeds) collected Dec 3** (A0780 seed 16,
   A0782 seed 17; 7.39 + 7.88 CPU-h). Both 1.85: locked squares, A last 100
   1.520 / 1.523, wander 0.003 / 0.006; A cycles 100-200 after the drop 1.378 /
@@ -146,7 +173,9 @@ chaotically.
 | E0230 up | 0.30 | 167727, submitted Dec 3 05:33Z from a5d7830, 3-day limit, ~9 CPU-h | way-up Gamma 1.85 (step 5) continued as new step 6, fixed 1000 cycles (input A0892:out/loop, steps 0-5 copied); started step 6 OK | guard 200 CPU-h |
 | E0230 down | 0.30 | 167728, submitted Dec 3 05:33Z from a5d7830, ~11 CPU-h | way-down 1.85 (step 19) continued as new step 20, fixed 1000 cycles (steps 0-19 copied) | guard 200 CPU-h |
 | E0146 | 0.33 | 166324 | 1.6 to 2.2 and back, step 0.05 (25 steps) | 95 CPU-h total and 20 CPU-h per step |
-| E0147 | 0.27 | 166325 | 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2 and back (17 steps) | 95 CPU-h total and 20 CPU-h per step |
+| E0231 (a) | 0.27 | 167743, submitted Dec 3 08:02Z from 70cb5f2, 3-day limit, ~17 CPU-h, ends ~Dec 4 01:00Z | way-up Gamma 1.8 (E0147 step 2) continued as new step 3, fixed 1000 cycles (input A0897:out/loop, steps 0-2 copied, seed 1) | guard 200 CPU-h |
+| E0231 (b) | 0.27 | 167744, Dec 3 08:03Z, ~24 CPU-h, ends ~Dec 4 08:00Z | seed 2: fresh start 1.6 (settle rule), then 1.8 fixed 1000 cycles | guard 200 CPU-h |
+| E0231 (c) | 0.27 | 167745, Dec 3 08:03Z, ~24 CPU-h | seed 3, same as (b) | guard 200 CPU-h |
 
 E0145 to E0147 were submitted Nov 30 01:45Z from commit 2959c0d; E0162 and
 E0163 Nov 30 04:14Z from adee3fe. All have a 5-day wall limit, store height
@@ -170,13 +199,10 @@ once the next step's folder exists): E0145 (0.38) finished 1.7 and 1.75, on
 1.6, 100 cycles into 1.7 (about 81 CPU-s a cycle); E0163 (0.30) finished 1.6,
 50 cycles into 1.65.
 
-**The loops' step amplitudes are not in the mirror.** `program jobs` copies
+**The loops' step amplitudes are not in the mirror** (still true for E0146 and E0231). `program jobs` copies
 only *.json, *.log etc.; ramp.jsonl (with amplitude_mean_last100) and the
 npz files are not copied, and a running job is not an artifact, so it can't
-be fetched. E0147's way-up values for the quench comparison are readable only
-when the job ends: at its 95 CPU-h total cap, about Dec 4 01:45Z. Then fetch
-it, run settle_loop_gap.py on the finished steps, judge E0162, and continue
-the loop (see below).
+be fetched. Read them when each job ends.
 
 **Per-step cap (D0134).** E0145 to E0147 also stop a step at 20 CPU-hours:
 about 1300, 850 and 650 cycles at f* 0.38, 0.33, 0.27, not 3000. E0162 and
@@ -211,6 +237,18 @@ last. E0228 started step 19 from step 18's checkpoint.
 
 ## Next
 
+000. When the E0231 jobs end: fetch each (A....:out/loop). For (a): continuity
+   (first stored field of step 3 = last of step 2; copied steps' checksums =
+   A0897's, in evidence/E0147-shape.json). For each run's 1.8 step: last-100
+   amplitude, means of cycles 600-800 vs 800-1000, 25-cycle blocks, band
+   variance and shape (last 25 cycles), snapshots. Judge per run (formed >=
+   0.5 and patterned; flat < 0.1, band var < 0.5, means within 0.03; else
+   unresolved) and overall (2 of 3). For (b), (c) also check the 1.6 step
+   settled flat. Redraw the plot (the f* 0.27 1.8 way-up point should use
+   (a)'s step 3; draw seeds 2, 3 as extra points) and drop the E0147 NOTE.
+   If flat in 2 of 3: propose the physical-result path (second contact
+   method, finer grid 1.7-1.85), as closes_when says.
+
 00. When the E0230 jobs end: fetch both (A....:out/loop), continuity check
    (first stored field of the new step = last of step 5 / step 19; copied
    steps' checksums = A0892's, sha256 in evidence/E0163-shape.json), last-100
@@ -237,13 +275,7 @@ last. E0228 started step 19 from step 18's checkpoint.
    Write outcomes + evidence, update the state's quench statements and the
    plot (add E0202 to quench_points in tools/l0017_amplitude_plot.py: several
    seeds at 1.85 -> draw each).
-2. When E0147 ends (it is on its last step, 1.6, at Dec 3 02:13Z; may finish before its cap): fetch it and the five E0162
-   artifacts (A0456, A0458, A0455, A0454, A0460; stamps in the "artifacts"
-   map of evidence/E0162-interim.json), compare each quench target's
-   last-100 amplitude with E0147's way-up value at the same Gamma (1.7, 1.8,
-   1.85, 1.9, 1.95 are its 2nd to 6th steps), write E0162's outcome (using
-   E0196 for 1.8: held, 1.38; E0202 seeds for 1.85; E0203 for 1.95: patterned, not locked, 1.157), redraw the pinned amplitude plot. The tool rewrites the
-   interim file, so add back "artifacts", "snapshots", "made", "note_*".
+2. (Done Dec 3 08:00Z: E0147 collected, E0162 judged; see Done.)
 3. On collection of the loops: `program fetch`, tools/settle_loop_gap.py
    (check its branch assignment handles these Gamma lists), then
    tools/l0017_shape_survey.py LABEL=DIR:25 (the registered window; E0145 used 25). Redraw both pinned files

@@ -68,7 +68,7 @@ def new_series(fstar, exp):
 
 def quench_points():
     """(Gamma, A_last100) after the drop, from the quench test evidence."""
-    d = load("E0162-results.json") or load("E0162-interim.json")
+    d = load("E0162-interim.json")  # per-run steps (E0162-results.json is the judgement)
     if not d:
         return []
     pts = {(st["gamma"], j.get("seed")): st["A_last100"] for j in d["jobs"]
@@ -91,7 +91,8 @@ def quench_points():
 QCOL = "#b8860b"
 
 NOTES = {"E0145": "way-down Gamma 2.0 step was still falling when it ended; 1000 more cycles running (E0228)",
-         "E0163": "Gamma 1.85: way up still rising slowly, way down still falling; both continued 1000 cycles (E0230)"}
+         "E0163": "Gamma 1.85: way up still rising slowly, way down still falling; both continued 1000 cycles (E0230)",
+         "E0147": "Gamma 1.8: way up flat for its 300 cycles; 1000 more cycles and two more seeds running (E0231)"}
 
 PANELS = [
     dict(title="f* 0.44, no friction, N 60000, box 100 D, depth 5.42 D, seed 1",
