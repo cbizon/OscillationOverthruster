@@ -298,6 +298,21 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0026 (periodic sides), removing the walls doesn't help: no layer past the first cycle, stops mostly away from walls (ran Dec 3 19:54Z, repair run started by the service)
+
+Session summary: `sessions/2026-12-03-L0026-2.json`. The line's first run stopped on the usage
+limit after registering its experiments; this run finished the work.
+
+- Periodic sides in x are in the rolling-contact engine (branch `method/roll-periodic`). A walled
+  box runs exactly as before, event for event (E0247).
+- Method on: periodic sides take the three L0023 test layers to 0.879, 0.961 and 0.981 cycles
+  against 0.801, 0.921 and 0.993 with walls (E0249, E0248). Method off: periodic sides end earlier
+  in all three (1.0 against 19.0 cycles; stalls at 4.0 and 6.1 against a stall at 5.0 and 51.0).
+- Most stops are not at a wall; only the f* 0.3 seed 1 same-instant loop sits at a wall.
+- The stop report's full overlap check is evaluated at the search's look-ahead time, so it can
+  show overlaps that never existed (E0250): a 6e-6 "overlap" in one periodic stop was that.
+- Asked Chris whether to close the line.
+
 ### L0019 (ride method), wide box can't start without the method; wedged capture and narrow group merges freeze earlier (ran Dec 3 16:52Z, started by Chris)
 
 Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line instruction.
@@ -3521,6 +3536,9 @@ These are findings, not edits; the referee is his.
   settled layers instead of 5% (E0027).
 
 ## Next
+
+- **Periodic sides (L0026), from the Dec 3 19:54Z run:** the runs are done; waiting on Chris
+  about closing the line (`lines/L0026/progress.md`).
 
 - **Collision sticker (L0025), from the Dec 3 16:55Z run:** give a chattering
   contact between two free balls a rule (question to Chris in the summary;
