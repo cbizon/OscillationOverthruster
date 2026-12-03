@@ -1167,6 +1167,30 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f* 0.38 loop and the Gamma 1.85 repeat seeds collected (ran Dec 3 02:04Z)
+
+Started by the service (job 166323 ended). Summary: `sessions/2026-12-02-L0017-2.json`.
+
+- Current state: the settle-then-step loop at f* 0.38 without friction (E0145,
+  one seed) finished all 25 steps, every one settled (200 to 600 cycles), no
+  slow episodes, clean energy audits. It makes stripes (11 of 12 patterned
+  steps, wavelength 25 D). Way up and way down agree within 0.03 D over the
+  last 100 cycles everywhere except Gamma 2.0: way up 0.11 D (nearly flat),
+  way down 0.45 D (stripes). That way-down step was still fading (about
+  0.016 D per 100 cycles) when the stopping rule ended it. By the registered
+  rule (a gap at two neighbouring Gammas) the no-hysteresis prediction holds;
+  the single gap is under test (D0222). Evidence `evidence/E0145-results.json`,
+  shapes `evidence/E0145-shape.json` and `evidence/E0145-shape-strip.png`.
+- Two more seeds of the quench test to Gamma 1.85 at f* 0.27 (E0202) both end
+  as a locked square lattice, 1.52 D, the same as the first seed. In one seed
+  the 2.2 start was a mixed pattern, so by its registration it is not judged;
+  squares formed after the drop anyway. Evidence `evidence/E0202-results.json`.
+- Started: 1000 more cycles of the f* 0.38 way-down Gamma 2.0 step (E0228,
+  Hatteras job 167706, about 9 CPU-hours, ends about 11:30Z Dec 3; D0223).
+- Pinned amplitude plot redrawn with the f* 0.38 loop and the new seeds.
+- Next: collect E0228; the f* 0.27 and 0.30 loops (E0147, E0163) are on their
+  last step, so the settled way up for the quench comparison comes soon.
+
 ### L0017 (slow loops), Gamma 1.95 quench continuation collected: patterned but not locked (ran Dec 1 16:56Z)
 
 Started by the service (job 167125 ended). Summary: `sessions/2026-12-01-L0017-3.json`.

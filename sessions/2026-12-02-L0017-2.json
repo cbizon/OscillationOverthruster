@@ -1,0 +1,79 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the slow settle-then-step loop at f* 0.38 (no friction) finished. It makes stripes, and its way up and way down agree at every Gamma except 2.0, where the way down still had stripes (0.45 diameters against 0.11 on the way up) but was slowly fading when its step ended; by the registered rule that is not hysteresis, and 1000 more cycles of that step are now running to settle it. The two repeat seeds of the Gamma 1.85 quench at f* 0.27, finished since Dec 1 but not collected until now, both end as the same locked square lattice as the first seed.",
+ "experiments": [
+  {
+   "experiment_id": "E0145",
+   "question": "At f* 0.38 without friction, with each Gamma step run until it settles, does the way down differ from the way up (hysteresis), and what pattern forms?",
+   "what_was_done": "Collected the finished loop on the cluster (Gamma 1.7 up to 2.3 and back in steps of 0.05, twenty-five steps, about 72 CPU-hours), computed the pattern amplitude over the last 100 cycles of each step and over 25-cycle blocks, and labelled the pattern shape over the last 25 cycles of each step.",
+   "result": "Every step settled within 200 to 600 cycles with clean energy bookkeeping and no slowdowns. The pattern is stripes (eleven of the twelve patterned steps, the other mixed), wavelength 25 diameters. On the way up the stripes form between Gamma 2.0 and 2.05. Way up and way down agree within 0.03 diameters at every Gamma except 2.0, where the way down kept stripes at 0.45 diameters against 0.11 on the way up; at 1.95 the way down is flat again. But the way-down 2.0 step was still fading when the stopping rule ended it: near 0.54 for 300 cycles, then down to 0.44 over the last 250 cycles, about 0.016 diameters per 100 cycles at the end.",
+   "takeaway": "Stripes again, and no hysteresis by the rule registered beforehand (a gap at two neighbouring Gammas). One gap at a single Gamma remains, and it may be a slow transient; 1000 more cycles of that step decide it."
+  },
+  {
+   "experiment_id": "E0202",
+   "question": "Does the square pattern dropped from Gamma 2.2 to 1.85 at f* 0.27 survive for other seeds, as it did for the first one?",
+   "what_was_done": "Collected two cluster runs (seeds 16 and 17) that settle at Gamma 2.2 and then run a fixed 400 cycles at 1.85, and read the amplitude, its steadiness, the shape and height snapshots.",
+   "result": "Both end as a perfect, unchanging square lattice of amplitude 1.52 diameters, varying by less than 0.01 between 25-cycle blocks, wavelength 33 diameters, the same as the first seed. Right after the drop the layer shows long, irregular cells; the lattice forms by about cycle 200. In seed 16 the Gamma 2.2 start was itself a mixed pattern rather than squares, so the registration says that seed is reported, not judged; the squares formed after the drop anyway. Seed 17 counts as held.",
+   "takeaway": "Survival of a pattern at Gamma 1.85 does not depend on the seed. Whether it is hysteresis still depends on the settled way up of the f* 0.27 loop, whose job is on its last step."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When the f* 0.27 and 0.30 loops end, read their gaps the same way as at f* 0.38 and check every single-Gamma gap for a still-drifting step before judging.",
+   "rationale": "At f* 0.38 the only gap sat in a step the stopping rule ended mid-decay; with steps of 0.05, a narrow hysteresis and a slow transient look alike in one step, so each one needs its own continuation or a longer fixed hold."
+  },
+  {
+   "direction": "Once the 1.85 seed repeats are in, run one quench drop to 1.85 in a box whose width is not a whole number of 33-diameter wavelengths (for example 115 diameters).",
+   "rationale": "Still open from Dec 1: all locked lattices so far fit exactly three wavelengths across the box; a frustrating box would show whether survival depends on that fit before anything is called hysteresis."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1092.89,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T02:04:00Z",
+  "actual_start": "2026-12-03T02:04:35Z",
+  "ended": "2026-12-03T02:17:04Z",
+  "interruptions": [],
+  "cpu_hours": 87.418,
+  "cores_available": 34,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0228",
+    "reason": "Running on Hatteras (job 167706, started 02:12Z): 1000 more cycles of the f* 0.38 way-down Gamma 2.0 step, about 9 CPU-hours, ends about 11:30Z Dec 3; its end restarts the line."
+   },
+   {
+    "experiment_id": "E0147",
+    "reason": "Running on Hatteras (job 166325), on its last step (Gamma 1.6)."
+   },
+   {
+    "experiment_id": "E0163",
+    "reason": "Running on Hatteras (job 166481), on its last step (Gamma 1.6)."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "Running on Hatteras (job 166324), on step 17 of 25."
+   }
+  ],
+  "limits_hit": "none. No local simulations; cpu_hours is the three finished cluster jobs collected this run (72.15 for the f* 0.38 loop, 7.39 and 7.88 for the two 1.85 seeds). The two 1.85 seeds had ended on Dec 1 at 19:24Z and 19:50Z but were not collected until this run: the line had already run three times that day, so their ends did not restart it. pmset is not available (Linux), so sleep gaps can't be read; no stalls seen. Cores: 40 less a load average of about 6. Only this line's scratch files were removed from tmp/ (shared folder, B0014)."
+ }
+}

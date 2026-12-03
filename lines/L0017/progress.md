@@ -82,6 +82,27 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
   400 cycles, 1.03 to 1.32 over all 800, no trend. Snapshots
   (evidence/E0203-snapshots.png): square cells with defects, still moving,
   some joined into short stripes. Patterned but unsteady. Plot uses 1.157.
+- **E0145 (f* 0.38 loop) collected Dec 3 02:05Z** (job 166323, A0891,
+  72.15 CPU-h, all 25 steps, 7300 cycles). tools/settle_loop_gap.py (now takes
+  a 4th arg WHAT for loops other than f* 0.44; skips the E0069 comparison) ->
+  evidence/E0145-results.json; tools/l0017_shape_survey.py f038=DIR:25 (the
+  registered 25 cycles) -> evidence/E0145-shape.json, -shape-strip.png.
+  - All settled (200 to 600 cycles), 0 slow episodes, worst residual 7.3e-12.
+  - Stripes: 11 of 12 patterned steps (band var >= 0.5), one mixed (down
+    2.25); wavelength 25 D. Onset up between 2.0 and 2.05.
+  - Last-100 gap within -0.02..+0.03 except Gamma 2.0: up 0.110, down 0.450,
+    gap 0.34. Down 2.0 step (step 18, 550 cycles): 25-cycle blocks ~0.54 for
+    300 cycles then 0.53 -> 0.444, ~0.016 per 100 cycles at the end. Down 1.95
+    collapses 0.34 -> 0.06 in 100 cycles. Outcome 'supported' by the rule
+    (gap at one Gamma only), single gap continued as E0228 (D0222, D0223).
+- **E0202 (two more 1.85 quench seeds) collected Dec 3** (A0780 seed 16,
+  A0782 seed 17; 7.39 + 7.88 CPU-h). Both 1.85: locked squares, A last 100
+  1.520 / 1.523, wander 0.003 / 0.006; A cycles 100-200 after the drop 1.378 /
+  1.350 (tools/l0017_window_amp.py) vs seed 13's 1.52. Seed 16's 2.2 step
+  ended 'mixed' (wavelength 50, psi4 0.20), so by registration not judged;
+  seed 17 held. Outcome supported. evidence/E0202-results.json, -snapshots.png.
+- Checker (Dec 1 16:56Z run review): state's 1.95 sentence now says 'a moving
+  pattern between squares and short stripes (shape label mixed)' (done Dec 3).
 - Checker (Dec 1 11:47Z run review): legend no longer says 'held' (fixed this
   run); state now quotes the 25-cycle 0.66 low / 0.81 end for the 1.8 dip
   instead of the 10-cycle 0.74; take every 'at' from date -u when written.
@@ -104,10 +125,9 @@ chaotically.
 
 | experiment | f* | job | Gammas | cap |
 | --- | --- | --- | --- | --- |
-| E0145 | 0.38 | 166323 | 1.7 to 2.3 and back, step 0.05 (25 steps) | 95 CPU-h total and 20 CPU-h per step |
+| E0228 | 0.38 | 167706, submitted Dec 3 02:12Z from b38f940, 3-day limit, ~9 CPU-h, ends ~11:30Z Dec 3 | continues E0145's way-down Gamma 2.0 step (step 18) as new step 19 for a fixed 1000 cycles (input A0891:out/loop, steps 0-18 copied) | per step 200 CPU-h (guard) |
 | E0146 | 0.33 | 166324 | 1.6 to 2.2 and back, step 0.05 (25 steps) | 95 CPU-h total and 20 CPU-h per step |
 | E0147 | 0.27 | 166325 | 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2 and back (17 steps) | 95 CPU-h total and 20 CPU-h per step |
-| E0202 | 0.27 | 167121 (seed 16), 167123 (seed 17), submitted Dec 1 11:53Z from fda59cf, 3-day limit, about 10 CPU-h each | 2.2 settled, then 1.85 for a fixed 400 cycles (--blocks-json) | per step 200 CPU-h (guard only) |
 | E0163 | 0.30 | 166481 | 1.6 to 2.2 and back, step 0.05 (25 steps) | none (60 per step) |
 
 E0145 to E0147 were submitted Nov 30 01:45Z from commit 2959c0d; E0162 and
@@ -167,10 +187,21 @@ with and without friction. Their frictionless "stripes only" (Fig. 4) is 3D,
 lines/L0021/pinned/moon-protocols.md. The PDF text was extracted with a
 zlib scan in tmp (Greek symbols lost).
 
+Status at Dec 3 02:13Z (mirror): E0146 (0.33) on step 17 (1.95 down) of 25;
+E0147 (0.27) on step 16 (1.6), its last; E0163 (0.30) on step 24 (1.6), its
+last. E0228 started step 19 from step 18's checkpoint.
+
 ## Next
 
-1. When E0202 ends (job ends restart the line; about 10-12 h after Dec 1
-   11:53Z): fetch each seed (`A....:out/loop`), run the recipe above (use a
+0. When E0228 ends: fetch A....:out/loop, check continuity (first stored
+   field of step 19 equals the last of step 18; copied steps' checksums equal
+   A0891's), run tools/l0017_window_amp.py-style windows on step 19
+   (last 100; means of cycles 600-800 vs 800-1000) and the 25-cycle blocks,
+   shape over the last 25 cycles, snapshots. Judge by E0228's registration
+   (decayed <= 0.17, held >= 0.35 and level within 0.03). Redraw the pinned
+   plot (make the f* 0.38 down 2.0 point use step 19, like quench continuations).
+
+1. (Done Dec 3: E0202 collected; kept for the recipe.) When E0202 ended: fetch each seed (`A....:out/loop`), run the recipe above (use a
    tmp subfolder named L0017-...). Judge each seed by its registration (flat /
    held / unresolved, last 100 of 400 cycles) and also report A over cycles
    100-200 after the drop (blocks 5-8 of A_by_25_cycles) to compare with seed
@@ -178,7 +209,7 @@ zlib scan in tmp (Greek symbols lost).
    Write outcomes + evidence, update the state's quench statements and the
    plot (add E0202 to quench_points in tools/l0017_amplitude_plot.py: several
    seeds at 1.85 -> draw each).
-2. When E0147 ends (95 CPU-h cap, about Dec 4): fetch it and the five E0162
+2. When E0147 ends (it is on its last step, 1.6, at Dec 3 02:13Z; may finish before its cap): fetch it and the five E0162
    artifacts (A0456, A0458, A0455, A0454, A0460; stamps in the "artifacts"
    map of evidence/E0162-interim.json), compare each quench target's
    last-100 amplitude with E0147's way-up value at the same Gamma (1.7, 1.8,
@@ -187,7 +218,7 @@ zlib scan in tmp (Greek symbols lost).
    interim file, so add back "artifacts", "snapshots", "made", "note_*".
 3. On collection of the loops: `program fetch`, tools/settle_loop_gap.py
    (check its branch assignment handles these Gamma lists), then
-   tools/l0017_shape_survey.py LABEL=DIR:100. Redraw both pinned files
+   tools/l0017_shape_survey.py LABEL=DIR:25 (the registered window; E0145 used 25). Redraw both pinned files
    (generalise l0017_pattern_figure.py to the settled loops). Continue any
    loop stopped by a cap (see above).
 4. Judge: gap over the last 100 cycles against the wandering.
