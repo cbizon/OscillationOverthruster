@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0023",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "Mostly trustworthy. All four of Chris's Dec 3 entries were acted on, and I re-ran the f* 0.4 layer on the final code and got the same stop, with the same counts. The frozen engine tests pass on the method branch, and all 67 output files match their checksums. One headline sentence is wrong: the line state says all three layers now end in the 'rolling ball gives way' case, but that is true only of f* 0.3 seed 1. The event traces before the two overlap stops contain no gives-way event; those piles are freed by fast touches and by the new stop-dead rule's own handling of the ball above. Chris should also know that the answer to 'why doesn't the bottom ball stick' rests partly on a choice the agent made itself, that two free balls touching slowly simply collide, and that choice has never been put to Chris as a question.",
+ "findings": [
+  {
+   "title": "The line state and headline say all three layers end in the 'rolling ball gives way' case, but the two layers that stop on an overlap never reach it in the traced window before their stop.",
+   "detail": "The line's state (second statement) says: 'All three now end in one case: a rolling ball pressed on a free ball that cannot rest on it gives way and the pile under it is knocked free'. The headline and the pinned algorithm say the same. I read the agent's own traces of the two stopping pairs. One covers 2,148 events for f* 0.4, balls 8 and 14. The other covers 1,572 events for f* 0.3 seed 2, balls 56 and 51. Neither has a single event where a rolling ball gives way. In those windows the piles are freed by other things. In seed 2 there are 373 fast touches on a supported ball, which free the balls under it (378). There are also 101 cases of a ball rolling on a stuck ball that has just stopped dead being freed and landing again; that is case 23, part of tonight's new rule. In f* 0.4 the stop-dead rule fires 152 times and balls freeze 147 times. Over the whole run, gives-way events rose only from 7 to 10 at f* 0.4 and stayed at 8 in seed 2. Only f* 0.3 seed 1 ends in the gives-way case, as an endless repeat at one instant. The summary's experiment text is more careful ('inside a small pile that keeps being freed and formed again'), but the state, headline and pinned file are not. Question 2 to Chris rests on this sentence ('All three layers end in this case').",
+  "action": "Rewrite the state's second statement. Only f* 0.3 seed 1 ends in the gives-way case. The other two stop 1 to 2 percent over the round-off limit inside piles freed and re-formed by fast touches on supported balls and by the stop-dead rule's freeing of the ball above. Correct the 'Where the rules do not get through' section of the pinned algorithm the same way. Count each kind of event in the two stop windows and put the counts in the evidence."
+  },
+  {
+   "title": "The answer to why ball 6 does not stick depends on case 11, the agent's own unsettled choice that two free balls touching slowly collide by the engine's law, and the summary does not present it as an open choice.",
+   "detail": "The pictures and the outcome explain that ball 2 is free for 98% of the traced time (in a lasting state for 2.0e-5 of 9.9e-4 time units), because of rule 8. Whenever ball 6 touches it, at 7.7e-5 to 3.3e-3, far below the rest speed of 0.01, the two collide. That second step is not a rule Chris wrote. Rule 1 says every touch is judged by its approach speed 'whatever state the two balls are in', and rule 3 says a slow touch removes the approach and the contact holds. The pinned algorithm lists 'two free balls touching slowly collide' as case 11, one of the new cases told to Chris on Dec 2 and 'none is answered yet'. The summary's answer to the item states it as how the engine works ('two free balls touching slowly collide by the engine's law'). Its question to Chris asks only about rule 8. Chris asked 'why isn't it sticking to that thing'. Half of the reason is a choice he has not made.",
+  "action": "In the next summary, tell Chris plainly that ball 6 fails to stick for two reasons. One is his rule 8 (a support moving away at any speed has left). The other is the agent's case 11 (a slow touch between two free balls is an ordinary collision). Point out that case 11 is the agent's choice and still open, so he can decide both together."
+  },
+  {
+   "title": "Two of the previous review's challenges were not answered: the engine fix that may belong on main, and the method-off f* 0.3 seed 2 layer that stalls in its fifth cycle.",
+   "detail": "The Dec 2 review asked the line to tell Chris that re-predicting plate touches after the clock is set back at the end of a cycle (case 22) fixes the ordinary engine and may belong on main, and to put this in proposed_directions. Neither the summary nor its proposed directions mention it. The review also asked for a sentence that, with the method off, the f* 0.3 seed 2 layer stalls in its fifth cycle. It happened again tonight: 4 cycles and then the 300 CPU-second cap. Yet the summary's answer to item 1 and the line state still say 'the engine with the method off still stops after 18 and 50 cycles' and leave this layer out. Only the outcome record and progress file give it ('4 cycles to the 300 s CPU cap'), and neither says it was a stall.",
+  "action": "Add the case 22 engine fix to proposed_directions as a change to the ordinary engine for Chris to consider for main. Change the state's method-off sentence to cover all three layers: stops after 18 and 50 cycles at f* 0.3 seed 1 and f* 0.4; seed 2 stalls in its fifth cycle."
+  },
+  {
+   "title": "The f* 0.3 seed 1 layer now ends in a handler that loops at one instant, and the run left it unfixed, although Chris's standing instruction calls a looping handler a bug to fix in the same run.",
+   "detail": "Chris's first entry says: 'A handler that loops or leaves a found event undone is a bug for you to trace and fix in the same run.' With the final code, the f* 0.3 seed 1 layer spends its whole 240-second CPU cap at t = 5.9685. The trace shows 367,240 events at that one instant, the last 50,000 alternating between two touches (ball 92 with ball 94, and ball 93 with ball 94). The run traced it and chose not to fix it, because 'any fix is a rule'. That reason is arguable, and the summary says so openly. But it is a departure from a standing instruction and is not listed in the item's departures.",
+  "action": "List it as a departure under the stop-dead item. If no fix within the rules exists, say exactly which rule each possible fix would need, so Chris can decide it together with the gives-way question."
+  },
+  {
+   "title": "The state says the stop-dead rule 'removed the freeze ratchet' where the slow support was a stuck ball, but the registered test of that could not be run and the other counts show a reduction, not removal.",
+   "detail": "The registration judged the rule by the f* 0.3 seed 1 layer, where the ratchet had produced 11,540 freezes and 10,754 lost supports before t = 6.074. With the rule that layer stops at t = 5.9685, before the ratchet stretch, and the outcome is rightly 'inconclusive'. The state instead uses the other two layers, where events of a frozen ball losing a support fell from 211 to 10 and from 124 to 15. Those layers never had a ratchet of thousands of repeats. The counts do not separate stuck supports from rolling ones. In seed 2 freezes also fell, from 324 to 69. The drop is real, but 'removed' is more than it shows.",
+  "action": "Reword it to say the rule cut lost supports from 211 to 10 and from 124 to 15 in the two layers that get further, and that the registered test in f* 0.3 seed 1 could not be run because that layer now stops earlier."
+  },
+  {
+   "title": "One of the two questions to Chris repeats, nearly word for word, a question Chris already answered on Dec 3 at 11:21.",
+   "detail": "The second question ('When a rolling ball gives way to a free ball, what happens to the balls under it? ...') is the question Chris answered at 11:21 by asking for pictures. The summary explains it is asked again now that the pictures are pinned, which is reasonable. But the program's rule is that a question is asked once, and the re-asked question also carries the 'all three layers end in this case' sentence from the first finding.",
+  "action": "Don't ask it a third time. Once the first finding is corrected, if the reason for asking has changed, say so in the line's note."
+  },
+  {
+   "title": "Part of the CPU figure is again an estimate, as in the previous review.",
+   "detail": "Of 1.25 CPU hours, 0.66 come from the layer runs' own process times and 0.6 is an estimate for event logs, traces and tests. The previous review asked for the trace and test tools to report their own CPU.",
+  "action": "Have roll_window.py, roll_event_log.py and the pytest runs print their process time, and report only measured CPU."
+  }
+ ],
+ "checked": [
+  "Re-running the f* 0.4 seed 1 layer on the final code gives the same stop: t = 5.550567, balls 8 and 14, 8.9e-15 against a limit of 8.8e-15, with every counter identical (33,659 events, 406 stops by the new rule).",
+  "The frozen engine tests (74) pass on the method branch with the one round-off limit, not only on main.",
+  "All 60 output files of the round-off and stop-dead experiment (E0232) and all 7 of the picture traces (E0233) are present and match their recorded size and SHA-256.",
+  "The one round-off limit acted: each layer first differs from the earlier code at an event where a frozen ball's support leaves, after 13,052, 20,507 and 19,184 identical events.",
+  "With the one limit, every stop is a real overlap past the full check's limit (1.29, 1.70 and 1.10 times it); none is a search refusing what the check accepts.",
+  "The stop-dead rule acted: it ran 3,952, 383 and 406 times, and the layers first differ from the one-limit code at t = 5.7694, 5.8474 and 4.4402.",
+  "The two faulty first builds of the stop-dead rule are kept, labelled, and their huge 'overlaps' are correctly explained as searches stepping across a velocity jump, not overlaps in the layer.",
+  "Energy books close to about 3e-13 in every run; the energy the new rule removes is a few millionths of plate work; the work by a given lower-ball path is reported as 0.5% and 1.8% of plate work, matching the evidence.",
+  "Both registrations were committed three minutes into the run, before the first code commit and before any output file.",
+  "The pictures are drawn by a committed script from the recorded traces. They give each ball's state, number the contacts, and mark the five contacts that get the engine's law. The picture traces reproduce the earlier stops exactly.",
+  "The account of why ball 6 lets go is in the trace: the chain forms at t = 5.3954 with slow landings, ball 2 freezes at the wall at t = 5.39968 as ball 1 moves away at 2.8e-4, and after that ball 2 freezes and is freed 6 times.",
+  "Every number in the summary's answers appears in one of the two evidence files.",
+  "No claims were proposed or changed, and no claim of this line is open.",
+  "program check passes, and the latest approval is from Dec 2 at 00:50, more than a day ago.",
+  "sequel-data is 3.1 GB of 15 allowed, free disk is 56 GB against a floor of 40, this line left nothing in tmp (the items there belong to other lines running at the same time), no job of this line is in active.jsonl, and nothing was written outside the program's folders in the run's window."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Yes, if we are going to have an overlap for rounding, it should be the same everywhere.  In fact it should only be set in one place in the code.",
+   "verdict": "answered",
+   "finding": "Done as asked: the limit lives in one engine module, and the full check, the searches and the handlers call it. The run showed it acted, at the first differing event in each layer, and that no stop is any longer a search refusing what the check accepts. The run says openly that two layers now stop slightly earlier, and records its choice of which limit to keep as a decision. The method-off sentence leaves out the seed 2 layer that stalls."
+  },
+  {
+   "asked": "Look deeper into this case and return for me pictures showing the sequence of collisions and why the bottom ball doesn't stick.",
+   "verdict": "answered",
+   "finding": "A picture and a touch-by-touch trace answer it: ball 6 does stick at first, and lets go when the ball under it (ball 2) is freed by rule 8 and then stays free 98% of the time. The trace backs this. The explanation also depends on case 11 (two free balls touching slowly collide), which is the agent's own open choice, and the answer does not present it as one."
+  },
+  {
+   "asked": "I want a picture on this one too. Draw two pictures from your own recorded data (to scale, positions from the trace, nothing placed by hand), and pin them:\n1. The f* 0.3 seed 1 stall at t = 5.99 (as it was before the rolling ball gave way): free ball 98, rolling ball 89, the ball 89 rolls on, and the right side wall. Label each ball's state and number each contact in the order the touches repeat.\n2. The f* 0.4 pile knocked free: rolling ball 11, free ball 6, every ball 11 rests on down to the plate, and the pile of 20, 14, 25 and 22. Show it formed and knocked free, and mark which contacts get the engine's collision law when 11 touches 6.",
+   "verdict": "answered",
+   "finding": "Both pictures are pinned, drawn by a committed script from recorded traces. They label states, number the two alternating touches, show the pile before and after, and mark the five contacts that get the engine's law. The choice of which round to draw is recorded as a decision."
+  },
+  {
+   "asked": "Option: a stuck ball whose rolling speed along the plate is below the rest speed stops dead on the plate. This extends the slow-touch rule (slip below the rest speed is removed) to rolling: remove the leftover rolling speed and book its energy as a loss. Record it as a rule in the pinned algorithm and say where it departs from the ideal physics (it acts like rolling resistance at very low speed). Show that it acted: how often it ran, and the first event where each layer differs from the code before. Then report whether the freeze ratchet in the f* 0.3 seed 1 layer is gone, and what stops that layer next.",
+   "verdict": "partly",
+   "finding": "The rule is built, pinned with its departure from ideal physics, and shown to act (counts and first differing events). What stops seed 1 next is traced: an endless repeat at one instant. Whether the ratchet in seed 1 is gone cannot be read, because the layer stops first, and the run says so. Its substitute evidence from the other two layers shows a reduction, which the state overstates as 'removed'. The repeat at one instant was left unfixed, against the standing instruction about looping handlers."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started within half a minute of its scheduled time and ended after 50 minutes, well inside its two hours. Every layer stops or loops within a few CPU minutes, so the machine did not limit the science. The seed 1 layer's 240-second cap instead of 600 seconds changed nothing, because it was already looping at one instant. The line now waits on Chris's choices about the gives-way case and rule 8, and correctly set no timer.",
+  "discrepancies": [
+   "Sleep and wake cannot be checked: this Linux worker has no pmset, as the summary says.",
+   "0.6 of the 1.25 CPU hours is an estimate, not a measurement; the summary says so."
+  ]
+ }
+}
