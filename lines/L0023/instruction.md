@@ -69,3 +69,13 @@ They are now rules, not open cases. Say so in the pinned file. A new case the ru
 In the layers, report the work by a given lower-ball path on its own, cycle by cycle, with its sign and its size against plate work. The "0.91 of energy" in the Dec 1 summary is an amount, not a share, and most of it is the plate lifting the pile: correct that wording in the line's notes.
 
 Register each experiment before running it. Run pytest with its temporary folder under `sequel-data/tmp/`.
+
+## 2026-12-03 09:46:24, Chris, from the dashboard
+
+You asked:
+
+> The layers now stop where a search refuses a pair that the overlap check itself accepts. The search for a ball's next touch takes the two balls' relative speed times the time in its round-off limit; the overlap check takes each ball's own speed times the time (5e-15 refused where the check's limit is 8e-15). May the searches use the overlap check's limit, or does 'the overlap check stays as it is' mean their smaller limit stays too?
+
+Answer:
+
+Yes, if we are going to have an overlap for rounding, it should be the same everywhere.  In fact it should only be set in one place in the code.
