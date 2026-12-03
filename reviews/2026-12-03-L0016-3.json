@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-03",
+  "line_id": "L0016",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted, and it answered all of the previous review's findings. The f* 0.44 loop going up from Gamma 6.0 failed at cycle 71 of its 100-cycle start, at the same instant and with identical data as its twin going down. So exactly 3 of the 10 Gamma 6.0 starts completed, and the experiment's first expectation (seven would) is falsified. The experiment has used 236 CPU-hours against the 200 it registered, and the run now says so. The only weak spot is a guess about the f* 0.84 loop that is still running. It has written no progress for almost seven hours, and the run calls that 'probably a long burst'. That is a reasonable reading, but nothing shows it yet.",
+  "findings": [
+    {
+      "title": "'Probably a long burst' for the stalled f* 0.84 loop is a guess, and the comparison it rests on is loosely worded",
+      "detail": "The f* 0.84 loop going down (Hatteras job 167264) last wrote its step summary at 00:56Z, after 15 of its 25 cycles at Gamma 5.3. Its Slurm log has nothing after start-up. The run's evidence says this has 'the same signature as the f* 0.44 start's cycle-12 burst (627k events per sphere), which later completed'. That cycle did complete, but the f* 0.44 start as a whole later failed, and the sentence can be read as if the start had come through. The mirror only shows that no cycle has finished for about 6.7 hours. It cannot tell a long burst of collisions from a layer whose clock has nearly stopped below the engine's frozen-time threshold. The line's 'next' and PROGRAM.md repeat 'probably a long burst'. The wording is hedged and nothing is built on it.",
+      "action": "When the job ends, say which it was, from the step's audit and summary. If it ran out of time inside Gamma 5.3, say so plainly and don't count Gamma 5.3 as reached."
+    },
+    {
+      "title": "The weekly cluster budget the summary gives no longer matches program check",
+      "detail": "The summary gives 1,563 of 10,000 CPU-hours spent this week. That is the figure program check gave earlier this morning. At this review, a few minutes after the run, program check gives 1,026 (10 percent). Most likely the seven-day window moved past older jobs. Either figure is well under the 50 percent mark, so nothing changes.",
+      "action": "No action needed. Take the figure from program check at the end of the run."
+    }
+  ],
+  "checked": [
+    "The up loop's failure is as stated. Its step summary shows 70 complete cycles and 'sphere pair overlaps' at 0.926 of the next cycle, with no energy gains and no audit failures. It used 33.2 CPU-hours (33.3 by the job record).",
+    "The up and down f* 0.44 loops' audit and counter files have identical checksums, as the run said.",
+    "All nine checksummed files in the new interim evidence file (evidence/E0206-interim-5.json) match their recorded sizes and SHA-256.",
+    "The table of collisions per sphere in every cycle of the f* 0.44 start matches the audit file for all 70 cycles. It shows the burst of about 627,000 in cycle 12. Quiet cycles run from 52 to 328, and the cycles just before the failure had bursts of about 56,000 and 16,000. This answers the earlier request to put these counts in evidence.",
+    "The cost figures add up. The eighteen ended jobs' records sum to 174.8 CPU-hours. The two running loops add 33.7 and 27.5, for 236 in all. The two f* 0.44 starts took 66.4 of them. This answers the earlier finding that the overrun had not been reported.",
+    "The line's state now says 3 of 10 starts completed and that f* 0.44 failed identically in both directions. Its 'next' no longer lists f* 0.44 as running. Both answer the earlier finding that the state was out of date.",
+    "The run's second proposed direction now says the failure should be repeated on a different node before this state is used as a fixed test case, as the earlier review asked.",
+    "The record timestamps (evidence 07:39Z, line records 07:40Z, recorded end 07:43:00Z) come before the commit at 07:43:43Z, so the earlier timestamp problem is fixed.",
+    "The positions of the running loops match the mirrors. f* 0.65 going up is at cycle 20 of Gamma 6.8 on the way back down. f* 0.84 going down is at cycle 15 of Gamma 5.3.",
+    "No claims were proposed or changed, and none on this line is under challenge. The run was started by an ended job and had no 'Asked' items, so all of its work served the line's running experiment.",
+    "The four blockers the summary lists as open are the four open blockers in the ledger.",
+    "program check passes. The latest approval is still the one from Dec 2 00:50Z, so no approval was made in the last day.",
+    "sequel-data is 2.8 GB of the 15 GB limit, and 56 GB of disk is free (the floor is 40). The scratch folder is empty and no local jobs are listed as active. Nothing was written outside the program folders except the harness's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "This was a six-minute service run, from 07:37Z to its commit at 07:43Z. It collected one failed job, settled the start count, and answered every finding of the previous review. It used almost no local CPU, and the machine did not limit the science.",
+    "discrepancies": [
+      "pmset, uptime and free do not exist on this Linux machine, so sleep and memory cannot be checked. The run said so. The load average (about 3 of 40 cores busy) matches what it recorded.",
+      "The weekly cluster spend recorded (1,563 CPU-hours) differs from program check a few minutes later (1,026), most likely because the weekly window moved."
+    ]
+  }
+}
