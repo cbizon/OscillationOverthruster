@@ -2,21 +2,20 @@
 
 ## Status
 
-Dec 3 service run (05:09Z, summary `sessions/2026-12-03-L0016.json`), started
-by E0218 167644 (FAILED, frozen time at cycle 13, A0889), E0214 167381/167382
-(FAILED, overlapping spheres at cycle 95, A0888/A0887) and the timer.
-- E0218 CLOSED: outcome supported, `evidence/E0218-results.json` (15 rows;
-  14 labelled, all f/4, shares 0.866-0.959; 12 completed; 0 energy gains).
-  167644 labelled over its 13 cycles (D0224): f/4 0.937, mixed, 4 waves.
-  Fetched files in `sequel-data/runs/E0218/fetched/A0889/`, labels
-  `period/A0889.*`, `period/bulk_vs_pattern-4.json`; A0856 re-recorded.
-  `evidence/E0218-states.png` redrawn from the results file (14 rows).
-  (ii-b) passes as registered, picture left to Chris.
-- E0214 CLOSED: outcome falsified, `evidence/E0214-results.json` (0 of 3
-  holds complete: 0.30 frozen c59, 0.33 overlap c95, 0.38 frozen c23).
-- E0206 0.44 is NOT stalled: both jobs at cycle 65 of the 100-cycle hold
-  (29 CPU-h each, bursts of 9000-46000 events per sphere a cycle). Earlier
-  runs read "no summary since Dec 1 21:21Z" as stalled; it was only slow.
+Dec 3 service run (06:32Z, summary `sessions/2026-12-03-L0016-2.json`), started
+by E0206 job 167254 (f* 0.44 down) ending FAILED, artifact A0893.
+- 167254: Gamma 6.0 start failed at cycle 71 of 100, "sphere pair overlaps"
+  (physical_failure), 33.0 CPU-h, 0 energy gains, 0 audit failures. No steps
+  completed. Rows in `evidence/E0206-interim-4.json` (E0206 only; replaces
+  interim-3, whose E0214 rows are closed in `evidence/E0214-results.json`).
+- 167255 (f* 0.44 up) still RUNNING at cycle 70: its 70 audit rows equal
+  167254's exactly. Left to run (D0228); expect FAILED at cycle 71. When it
+  ends: add its row and confirm it failed at the same cycle (or, if not,
+  follow it as registered).
+- E0206 (i) is settled as falsified: 3 starts complete (0.65, 0.74, 0.84),
+  at most 4.
+- Earlier (05:09Z run): E0218 CLOSED (supported), E0214 CLOSED (falsified);
+  see their results files.
 
 ## What is done
 
@@ -45,16 +44,15 @@ All on Hatteras, 1 CPU, 4G, 2-day limit (ends ~Dec 3 21:20Z). Mirrors in
 `sequel-data/mirror/E0206/hatteras-<job>/out/loop/step-*/summary.json`.
 No fields kept (SEQUEL_FIELD_FRAMES unset in these scripts).
 
-| job | f* | loop | where on Dec 3 05:10Z |
+| job | f* | loop | where on Dec 3 06:24Z |
 | --- | --- | --- | --- |
-| 167254 | 0.44 | down | Gamma 6.0 hold, cycle 65 of 100 |
-| 167255 | 0.44 | up | Gamma 6.0 hold, cycle 65 of 100 (identical to 167254 so far) |
-| 167261 | 0.65 | up | step 9 (Gamma 6.9), cycle 5; finished 6.8 |
+| 167255 | 0.44 | up | Gamma 6.0 start, cycle 70 of 100 (identical to failed 167254) |
+| 167261 | 0.65 | up | step 12 (Gamma 6.8 on the way down); finished 7.0 and 6.9 |
 | 167264 | 0.84 | down | step 7 (Gamma 5.3), cycle 15; finished 5.4 |
 
 All of E0218 and E0214 ended. Ended E0206 artifacts: 0.27 A0825/A0826, 0.30
 A0784/A0785, 0.33 A0789/A0790, 0.38 A0786/A0787, 0.50 A0810/A0811, 0.57
-A0805/A0806, 0.65 down A0841, 0.74 down A0797, 0.74 up A0840, 0.84 up A0837.
+A0805/A0806, 0.44 down A0893, 0.65 down A0841, 0.74 down A0797, 0.74 up A0840, 0.84 up A0837.
 E0214: 0.30 A0809/A0808, 0.33 A0888/A0887, 0.38 A0803/A0804. E0218: A0846-A0855,
 A0858, A0860, A0879, A0881, A0889 (labels in A0856 = sequel-data/runs/E0218).
 
@@ -63,7 +61,7 @@ A0858, A0860, A0879, A0881, A0889 (labels in A0856 = sequel-data/runs/E0218).
 1. `program jobs`. When the E0206 jobs end (job end starts the line): if
    one ran out of time (TIMEOUT), continue it from its last checkpoint
    without a cap (BRIEF), under a new registration; if completed/failed,
-   add it to the step table (as `evidence/E0206-interim-3.json`) and write
+   add it to the step table (next `evidence/E0206-interim-5.json`, or the results file) and write
    E0206's outcome: (i) falsified (at most 4 of 10 starts complete), (ii)/(iii)
    from E0218 instead, (iv) from the down loops, (v) from all audits.
 2. Rows above Gamma 4.4 in the pinned phase diagram and pattern grid
