@@ -90,13 +90,15 @@ def quench_points():
 
 QCOL = "#b8860b"
 
-NOTES = {"E0145": "way-down Gamma 2.0 step was still falling when it ended; 1000 more cycles running (E0228)"}
+NOTES = {"E0145": "way-down Gamma 2.0 step was still falling when it ended; 1000 more cycles running (E0228)",
+         "E0163": "Gamma 1.85: way up still rising slowly, way down still falling; both continued 1000 cycles (E0230)"}
 
 PANELS = [
     dict(title="f* 0.44, no friction, N 60000, box 100 D, depth 5.42 D, seed 1",
          series=f044_series, note=""),
     dict(title="f* 0.38, no friction, same layer, seed 1", fstar=0.38, exp="E0145"),
     dict(title="f* 0.33, no friction, same layer, seed 1", fstar=0.33, exp="E0146"),
+    dict(title="f* 0.30, no friction, same layer, seed 1", fstar=0.30, exp="E0163"),
     dict(title="f* 0.27, no friction, same layer, seed 1 (quench runs: seeds 11 to 17)",
          fstar=0.27, exp="E0147", quench=True),
 ]
@@ -166,7 +168,7 @@ def svg(out):
                          f'fill="{QCOL}" stroke="#333" stroke-width="0.6"/>')
             ly = top + 34 + len(series) * 15
             s.append(f'<polygon points="{x0 + 20},{ly - 9} {x0 + 25},{ly - 4} {x0 + 20},{ly + 1} {x0 + 15},{ly - 4}" fill="{QCOL}"/>')
-            s.append(f'<text x="{x0 + 36}" y="{ly}">quench: square pattern settled at Gamma 2.2, dropped to this Gamma, '
+            s.append(f'<text x="{x0 + 36}" y="{ly}">quench: pattern from Gamma 2.2, dropped to this Gamma, '
                      'run 200 to 800 cycles after the drop (last 100 cycles)</text>')
             note = note and note + " (diamonds: quench runs)"
         if note and series and not qp:
