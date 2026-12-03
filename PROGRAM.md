@@ -298,6 +298,23 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0019 (ride method), stale timer, nothing to collect; checker's wording corrections (ran Dec 3 05:11Z, started by the service for a timer)
+
+Session summary: `sessions/2026-12-03-L0019.json`. No new instruction.
+
+- The timer was the check-in on the unmodified-engine continuation job
+  (E0171), which had already completed on Dec 2. No jobs in flight.
+- Correction to the two L0019 sections below: during seed 2's low spell the
+  method's code does nothing (the unmodified engine restarted from cycle 20
+  follows the ride run exactly through cycle 60), but the spell is not shown
+  to be a state the layer holds. Restarted from cycle 10, the unmodified run,
+  which lacks the ride run's one plate capture in cycle 16, leaves the 0.94
+  level within about ten cycles and settles in the Wave-4 state (E0225). The
+  23:07Z section's "a single capture sent the unmodified run to the calm
+  state" has it backwards: the ride run made the capture. In the 21:02Z
+  section, seed 2 is that low spell near 0.94, not the calm (Wave-4) state,
+  and "cycle 11" was version 2.2's freeze, not on-top capture's.
+
 ### L0019 (ride method), cluster bounce completes 11 of 12 grid conditions; seed 2's low spell is held by the unmodified rules once start-up puts the layer there (ran Dec 2 23:07Z, started by the service for E0223's jobs)
 
 Session summary: `sessions/2026-12-02-L0019-3.json`. No new instruction.
