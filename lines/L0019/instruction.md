@@ -29,3 +29,13 @@ Details:
 - D0144 (Gamma 3.5 f* 0.3 depth 15, Gamma 3.5 f* 0.5 depth 15, Gamma 5 f* 0.5 depth 5): not widening "both codes stall" yet. The plan is to run the 1998 C code on my Mac, where the pilot completed, by adding the Mac as a host. That is being built but isn't ready. Keep the default meanwhile (no baseline yet, no further baseline attempts there, no bulk statement there) and bring this back up at the next debrief.
 - B0012, ruling: before a commit, fixing or removing a record your own run wrote is allowed, disclosed in the summary. After a commit, append a correction and never rewrite history (no in-place edits, no squashing or amending, even on an unmerged branch). The Nov 30 repair is excused: first instance, nothing lost, and the renumbering rule in CLAUDE.md made it a reasonable reading. Keep the side branch line/L0019-submitted-1b74491, since job records point to it. Close B0012.
 - Close your questions from Nov 21 to Nov 29 (build v2 next; capture threshold 1e-4; diagnose before changing the capture rule; branch of record; cheaper search first; on-top angle; C baseline from stored source). The line moved past them on their defaults.
+
+## 2026-12-03 13:35:45, Chris, from the dashboard
+
+You asked:
+
+> In the 500-wide box the unmodified engine fails on the layer's first landing at five of six seeds (overlaps, frozen time), so it can't supply the wide-box seeds or baseline. Should the wide-box comparison wait for the 1998 C code on your Mac (once the Mac is a host), or should I start the unmodified engine from a state where the layer has already landed (for example after a few cycles of the ride method, then switched off)?
+
+Answer:
+
+Run the C baselines (referee/c_baseline.py) at the three 2D conditions on the Mac: register a new experiment with "host": "mac", say in the method why it runs there, and submit with program submit --host mac. Hatteras builds don't reproduce the Mac pilot.
