@@ -179,6 +179,23 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
+## Status (Dec 3, 05:11Z run: started by the stale D0181 timer)
+
+Nothing to collect; 166950 completed Dec 2. No jobs in flight. Answered the
+checker's review of the 23:07Z run (reviews/2026-12-02-L0019-3.json):
+- Line state reworded: the method's code does nothing during seed 2's spell
+  (E0226 exact replay), but the spell is NOT shown to be a held state: the
+  one disturbed path (E0225, unmodified lacks ride's cycle-16 capture) left
+  0.94 within ~10 cycles. Never write "held by the layer" again.
+- Old PROGRAM.md wording (21:02Z and 23:07Z sections) corrected in this
+  run's PROGRAM.md section (not rewritten in place).
+- States renamed program-wide on Dec 2: Calm = Wave-4 state (T0066), Usual =
+  Wave-3 state (T0091). Line state and next now use the new names; use them.
+- Next item 2 now includes the checker's test: restart the unmodified engine
+  from cycle 20 with a ~1e-9 velocity change in one sphere, a few seeds, and
+  see how long 0.94 lasts (with positions recorded).
+- Remaining wake timer (Dec 3 10:01Z) is stale: nothing to do if it fires.
+
 ## Status (Dec 2, 23:07Z run: started by the service, E0223 jobs ended)
 
 All collected; nothing in flight.
@@ -439,8 +456,10 @@ evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
    conditions (max 2-3 local processes); with it the on-top threshold at
    0.25 and 0.75. Then the G5 f0.5 d10 freeze (Hatteras 167678, cycle 25).
    Explain the churn at d10 (0.97M cascades in 50 cycles).
-2. Seed 2's 0.94 spell: what pattern is it (needs a position-recording run
-   from A0885's cycle-20 checkpoint, like L0024's E0220)? Proposed only.
+2. Seed 2's 0.94 spell: is it a held state (unmodified restart from cycle 20
+   with a ~1e-9 velocity nudge, a few seeds) and what pattern is it
+   (record positions, from A0885's cycle-20 checkpoint, like L0024's E0220)?
+   Proposed only.
 3. Apply Chris's answers when they come (settled-state start; third
    unmodified seed; D0144; B0012). Defaults stand meanwhile.
 4. Then 3D Gamma 5 f* 0.44.
