@@ -245,7 +245,8 @@ Pilots of next versions (local traces, G5 f0.3 d10; each control clean or same p
   dependent's group.
 - E0240 v2.8 (merge on >= 2 contacts between groups): FALSIFIED, froze cycle 26
   (t 9.9620): three groups in a ring, each pair touching once.
-- E0242 v2.9 (merge on any slow contact between groups): RUNNING at 18:05Z (pid 2250, 18 CPU-min, no freeze yet; earlier
+- E0242 v2.9 (merge on any slow contact between groups): TRACE COMPLETED 120 CYCLES, NO FREEZE
+  (18:13Z, evidence/E0242-trace.json). Was: RUNNING at 18:05Z (pid 2250, 18 CPU-min, no freeze yet; earlier
   versions froze within 2-5 min). runs/E0242/queue_lc.sh (pid 2774) then runs the five lc
   runs with tools/ride_g5_run.sh if it passed cycle 46. Outcome next run.
 

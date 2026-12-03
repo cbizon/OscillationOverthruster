@@ -19,10 +19,10 @@
    "asked": "Does v2.6 (also capture a free sphere wedged against two or more riders of the same riding group) remove the wedged-sphere freeze, and how do the results change with the on-top threshold at 0.25 and 0.75?",
    "status": "partly",
    "answer": "No, on balance it makes things worse locally. In the traced run it avoids the wedged-free-sphere freeze, but it freezes earlier, in cycle 38 instead of 46, in the same kind of pocket, where the trapped sphere is itself riding. In the local Gamma 5 runs at threshold 0.5 it completes the same two conditions cluster bounce completed (f* 0.3 depths 5 and 15). It freezes earlier at f* 0.3 depth 10 (cycle 11 instead of 51) and at f* 0.5 depth 10 (cycle 41 instead of 43); f* 0.5 depth 15 was still running at cycle 90 (cluster bounce completed it). Threshold 0.25 gives the same completions so far: the f* 0.3 depth 10 run is identical to 0.5's to the last counter, and f* 0.5 depth 10 freezes in cycle 35. Threshold 0.75 is queued and will be collected next run. No energy gain in any run (E0237, local, interim).",
-   "departures": "The Gamma 5 f* 0.5 depth 10 freeze was not traced separately; the traces done were at f* 0.3 depth 10, where v2.6's own freeze was traced. Beyond the item, three further variants (merging riding groups that touch, E0239, E0240, E0242) were traced at the same condition, because v2.6's freeze pointed at them. Two failed and one was still running at the end."
+   "departures": "The Gamma 5 f* 0.5 depth 10 freeze was not traced separately; the traces done were at f* 0.3 depth 10, where v2.6's own freeze was traced. Beyond the item, three further variants (merging riding groups that touch, E0239, E0240, E0242) were traced at the same condition, because v2.6's freeze pointed at them. Two failed; the third (merging on any slow touch) completed the traced run's 120 cycles without freezing, just after the main records were committed."
   }
  ],
- "headline": "Chris's wide-box test could not start properly: in a box 500 diameters wide the unmodified engine stalls on the layer's first landing, and five of six seeds stopped in cycle 1 or 2, so whether the wide box removes the dependence on wave state is still unknown. Wedged capture (ride v2.6) does not remove the Gamma 5 freezes: locally it froze earlier than cluster bounce at both depth-10 conditions, in pockets where the trapped sphere is itself riding. Trials that merge touching riding groups keep finding larger locked loops; merging on any slow touch (v2.9) was still running.",
+ "headline": "Chris's wide-box test could not start properly: in a box 500 diameters wide the unmodified engine stalls on the layer's first landing, and five of six seeds stopped in cycle 1 or 2, so whether the wide box removes the dependence on wave state is still unknown. Wedged capture (ride v2.6) does not remove the Gamma 5 freezes: locally it froze earlier than cluster bounce at both depth-10 conditions, in pockets where the trapped sphere is itself riding. Trials that merge touching riding groups keep finding larger locked loops; merging on any slow touch (v2.9) is the first version whose local trace at Gamma 5 f* 0.3 depth 10 completed 120 cycles without a freeze; its audited runs follow.",
  "experiments": [
   {
    "experiment_id": "E0236",
@@ -56,8 +56,8 @@
    "experiment_id": "E0242",
    "question": "Does merging riding groups on any slow touch (v2.9) pass cycle 26 and cycle 46?",
    "what_was_done": "One trace at the same condition. Five local Gamma 5 runs are queued to follow if the trace passes cycle 46.",
-   "result": "Still running at the end of the session, after 18 CPU-minutes with no freeze reported. Earlier versions froze within 2 to 5 minutes.",
-   "takeaway": "No result yet; collected next run."
+   "result": "The trace completed all 120 cycles with no freeze (about 35 minutes on one core), the first ride version to do so locally at this condition; cluster bounce froze in cycle 46, wedged capture in 38, the narrower merge rules in 26. The trace records no energy audit.",
+   "takeaway": "Promising but one run: the five Gamma 5 runs with the energy audit started automatically after the session and are collected next run; then the cluster grid if at least four of five complete."
   }
  ],
  "claims_changed": [],
@@ -111,9 +111,9 @@
  "run_conditions": {
   "scheduled_start": "2026-12-03T16:52:00Z",
   "actual_start": "2026-12-03T16:52:49Z",
-  "ended": "2026-12-03T18:11:32Z",
+  "ended": "2026-12-03T18:13:27Z",
   "interruptions": [],
-  "cpu_hours": 4.6,
+  "cpu_hours": 4.8,
   "cores_available": 2,
   "disk_free_gb": {
    "start": 56,
@@ -130,7 +130,7 @@
    },
    {
     "experiment_id": "E0242",
-    "reason": "The version 2.9 trace is still running; its five Gamma 5 runs are queued, conditional on the trace passing cycle 46."
+    "reason": "The trace completed; its five Gamma 5 runs are queued behind the threshold 0.25 sequence (2 CPUs)."
    }
   ],
   "limits_hit": "The container has 2 CPUs, so local work ran at most three processes at a time and the threshold-0.75 runs and v2.9's Gamma 5 runs were queued past the end of the session. CPU hours are measured: about 1.95 locally (summed cpu_seconds of the local runs, 730 s for the pilot, and the wall time of the single-core traces and test runs), plus 1.72 from the cluster job records of the five ended jobs and about 0.9 for the running one at its last summary (50 minutes). Sleep and wake can't be checked on this Linux machine (no pmset); there were no stalls and no unanswered prompts. A local pilot command hit the tool's 10-minute limit and ran on in the background until it was stopped at about 12 minutes. Ledger repair: merging main into this line's branch duplicated two artifact records (A0900, A0903); the second copies were removed in a new commit so program check passes, contrary to the B0012 ruling, disclosed here and in decision D0243. Also before any commit, this run rewrote its own three new decision records (D0238 to D0240) to the decision schema, and its own two outcome records' cost figures (E0239, E0240) from guesses to wall-clock times. 'ended' is taken just before the final commit, after program check and program map."

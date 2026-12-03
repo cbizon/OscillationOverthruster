@@ -312,7 +312,8 @@ Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line
   (41 against 43), and completed f* 0.3 depths 5 and 15. The on-top threshold at 0.25
   gives the same picture so far; the 0.75 runs and f* 0.5 depth 15 are still running.
 - Merging riding groups that touch (E0239, E0240): each narrower rule freezes in a larger
-  locked loop of groups. Merging on any slow touch (v2.9, E0242) was still being traced.
+  locked loop of groups. Merging on any slow touch (v2.9, E0242): its local trace completed 120 cycles
+  with no freeze, the first version to do so there; audited Gamma 5 runs follow.
 - B0012 closed per Chris's ruling. Two duplicate artifact records made by a git merge
   were removed so program check passes (D0243, disclosed).
 
