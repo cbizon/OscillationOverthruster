@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. Every number about the f* 0.27 loop and the quench test matches the evidence, all checksums match the cluster data, and the energy audit is clean when recomputed. Calling both 'inconclusive' is an honest reading of their registered rules. Chris should know one thing about the 1000-cycle test now running (E0231): its 'flat' verdict cannot tell a layer that stays flat from one that is slowly building toward squares. The way up at Gamma 1.85 was in exactly that slow build-up for its first 200 cycles, and the registered rule would have called it flat. So a 'flat' result means the squares did not form within 1300 cycles, not that they never form.",
+ "findings": [
+  {
+   "title": "The 1000-cycle test's 'flat' rule would have called the way up at Gamma 1.85 flat just before it formed squares.",
+   "detail": "The test of the flat way up at 1.8 (E0231) calls a run flat if three things hold: its amplitude over the last 100 cycles is below 0.1 diameters, its band variance is below 0.5, and the means of cycles 600 to 800 and 800 to 1000 differ by at most 0.03 diameters. In the f* 0.27 loop (E0147), the way-up step at 1.85 rose slowly in its 25-cycle blocks over its first 200 cycles, from 0.051 to 0.077 diameters. Its two 100-cycle means were 0.060 and 0.071, a difference of 0.011. Its amplitude was 0.077 at cycle 200 and its band variance was far below 0.5. Every 'flat' condition was met, and squares formed over the next 175 cycles. The way up at 1.8 drifted similarly, from 0.040 to 0.060 over its first 250 cycles, before dropping to 0.041 in the last block. The rule cannot tell this slow build-up from a steady flat layer. A 'flat' result shows only that squares did not form within the run (1300 cycles at 1.8 for the continuation, 1000 for the new seeds). Calling that hysteresis is a reasonable working definition, but it is weaker than the line's state and the registration imply.",
+   "action": "When E0231 is judged, report the slope of each run's 25-cycle blocks over its last 400 cycles next to the 1.85 build-up (about 0.01 to 0.015 diameters per 100 cycles). Word any 'flat' verdict as 'no squares within 1000 cycles' rather than 'stays flat'. If a run is flat by the rule but rising at a rate like the 1.85 build-up, call it unresolved in the prose, and say so."
+  },
+  {
+   "title": "Several records carry timestamps later than the commit that holds them.",
+   "detail": "The 1.8 test's registration and its decision (D0230) are stamped 08:05Z. The commit that holds them is from 08:02:16Z, and the first job was submitted at 08:02:26Z. The two outcomes are stamped 08:15Z and the line's note and update 08:30Z, but they were committed at 08:11:37Z. The real order is correct: the registration was committed before any job was submitted. Only the stamps are wrong, and they are now on main. A reader who goes by the stamps would think the jobs were submitted before their registration. The summary's 'ended' (08:11:43Z) is now within a minute of the final commit (08:12:45Z), better than before.",
+   "action": "Take each record's 'at' from date -u when it is written, never a rounded or future time."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the service started the run when the f* 0.27 loop ended. The empty answers list is right, and none of the run went to unasked work.",
+  "Previous challenges answered: the line's state now says any f* 0.30 hysteresis verdict rests on Gamma 1.85 alone and gives the 25-diameter wavelength of the way-down squares at 1.9 and 1.85. No new pytest folder appeared in the home directory during this run.",
+  "Every number in the summary, the outcomes and the state matches evidence/E0147-results.json and E0162-results.json: 17 of 17 steps settled in 200 to 500 cycles, 4300 cycles, the way up at 1.8 at 0.055 diameters (blocks 0.04 to 0.06), the way down at 1.381 (blocks 1.378 to 1.383), every other last-100 gap between -0.004 and +0.002, the 1.85 way up flat for 200 cycles then squares by 375, the 1.7 way-down collapse from 0.67 to 0.017, and the quench levels at all five targets.",
+  "Shape labels: all 13 patterned steps are squares with a wavelength of 33 diameters on both branches, as reported.",
+  "All 34 field and quantity checksums in the evidence and the 17 in the shape file match the cluster artifact's manifest (A0897).",
+  "Energy audit recomputed from all 17 steps' audit files: 4300 cycles, every one passes, no energy gains, worst relative residual 4.1e-12. No slow episodes. Friction is zero in every step's counters.",
+  "The quench comparison script and the pinned plot script both regenerate their committed outputs byte for byte.",
+  "'Inconclusive' fits both registrations. Their falsifying conditions need a gap at two or more neighbouring Gammas, and only 1.8 has one. Both predictions also fail as worded at 1.8. The summary says this plainly.",
+  "The 1.8 test was committed before its three jobs were submitted. The continuation job's new step starts from the checkpoint of the loop's way-up 1.8 step, and its first cycles pass the audit. Stepping the new seeds straight from 1.6 to 1.8 is recorded as a decision with the alternative.",
+  "No claims were proposed or changed, and none on this line is under an open challenge.",
+  "program check passes. The latest approval is still the one from Dec 2 at 00:50Z, already reported. The weekly CPU is 1133 of 10000 hours (11%), as the summary says.",
+  "sequel-data is 2.8 GB against the 15 GB ceiling, free disk is 56 GB against the 40 GB floor, and tmp/ is empty. Nothing was written outside the program folders."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 07:55Z, when its triggering job ended, and committed by 08:13Z. In those 17 minutes it collected and analysed the 78-CPU-hour loop, judged two experiments, redrew the plot and started three matched cluster jobs. Nothing ran locally, and the machine did not limit the science.",
+  "discrepancies": [
+   "Several record timestamps (08:05Z, 08:15Z, 08:30Z) are later than the commits that hold them (08:02Z and 08:11Z).",
+   "pmset doesn't exist on this Linux machine, so sleep can't be checked. The commit times show no gap."
+  ]
+ }
+}
