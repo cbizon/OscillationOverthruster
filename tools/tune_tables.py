@@ -138,16 +138,20 @@ def d15_text():
 
 
 def big_text():
-    """60,000-sphere 3D results (newest of evidence/E0216-spread.json, E0212-spread.json; runs from
-    E0213-results.json and E0217-g6-results.json)."""
+    """60,000-sphere 3D results (newest of evidence/E0216-spread-5seeds.json, E0216-spread.json,
+    E0212-spread.json; runs from E0213-results.json, E0217-g6-results.json, L0020-collect-2026-12-03.json)."""
     ev = HERE / "evidence"
-    spf = next((ev / f for f in ("E0216-spread.json", "E0212-spread.json") if (ev / f).exists()), None)
+    spf = next((ev / f for f in ("E0216-spread-5seeds.json", "E0216-spread.json", "E0212-spread.json")
+                if (ev / f).exists()), None)
     if spf is None:
         return ""
     sp = json.loads(spf.read_text())
     runs = json.loads((ev / "E0213-results.json").read_text())["runs"]
     if (ev / "E0217-g6-results.json").exists():
         runs += json.loads((ev / "E0217-g6-results.json").read_text())["runs"]
+    if (ev / "L0020-collect-2026-12-03.json").exists():
+        runs += [r for r in json.loads((ev / "L0020-collect-2026-12-03.json").read_text())["runs"]
+                 if r.get("particle_count") == 60000]
     names = dict(zcm="height of the centre of mass", thickness="thickness", ke_vertical="vertical kinetic energy",
                  ke_horizontal="horizontal kinetic energy", temp_vertical="vertical temperature",
                  temp_horizontal="horizontal temperature", plate_contact="plate-contact fraction")
@@ -166,7 +170,7 @@ def big_text():
              + ", ".join(f"seed {s} {v['sigmas']['plate_contact']:+.2f}" for s, v in sorted(w20['engine_seed_judged'].items()))
              + " block standard deviations), so that rule alone overstates differences between fresh starts at this "
              "size. The engine's seed 3 stopped in cycle 69 with overlapping spheres (a non-physical state of the "
-             "engine); its seed 5 had written no checkpoint after almost 3 hours when the table was built.", "",
+             "engine).", "",
              "| quantity | engine seed sd, % (20-120 / 60-120) | " +
              " | ".join(f"stiffness {k} kicks, seeds {', '.join(str(x) for x in v)} (20-120 / 60-120)"
                         for k, v in sp["grapenuts"].items()) + " |",
