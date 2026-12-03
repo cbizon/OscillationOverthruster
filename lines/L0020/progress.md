@@ -18,47 +18,48 @@ runs. Three seeds for any setting reported as passing.
   N 2400, L 20), then the 3D 60,000-sphere conditions (N 60000, L 100, depth
   5.42; Gamma 3 f* 0.44 and Gamma 6 f* 0.84 bulk, Gamma 5 f* 0.44 survival).
 
-## State (Dec 3, 05:06Z run; summary sessions/2026-12-03-L0020.json)
+## State (Dec 3, 07:39Z service run; summary sessions/2026-12-03-L0020-2.json)
 
-Started by seven jobs ending; all COMPLETED, all 120 cycles, 0 slow:
-E0216 engine seed 5 (A0838, 153 s/cycle), E0217 1e8/10 G3 (A0835, 95) and
-G5 (A0878, 479), E0213 1e10/20 60k G5 seed 1 (A0845, 524), E0201 1e10/320
-depth-15 G5 (A0843, A0871, A0836). Collected with tools/tune_collect_jobs.py ->
-evidence/L0020-collect-2026-12-03.json.
-- Five-seed spread: evidence/E0216-spread-5seeds.json (tune_spread_60k.py
-  --engine 1=A0706 2=A0798 4=A0796 5=A0838 6=A0831 --grapenuts
-  "1e8/10:1=A0832,2=A0834,3=A0828"). 1e10/20 within 2.4 sd in 14/14 (ke_vertical
-  w60 -2.4, p 0.029; was -3.9 with 4 seeds). 1e8/20 fails ke_vertical w60 -5.7;
-  plate +2.1/+2.3. 1e8/10 5 of 14 outside. D0226 records this (answers checker
-  review 2026-12-02-L0020-4 finding 1; no question to Chris needed).
-- E0201 judged: evidence/E0201-judge-2026-12-03.json; merged judge
-  evidence/L0020-judge-2026-12-03.json (tools/tune_merge_judges.py); no-baseline
-  trend evidence/L0020-no-baseline-trend-2026-12-03.json (E0201 rows rerun,
-  others from the old file: a full rerun failed when a shared tmp/fetch file
-  vanished, probably another line emptying tmp).
-- Costs: evidence/L0020-cost-summary-2026-12-03.json (tools/tune_cost_summary.py):
-  one seed of every check 1e10/20 27.9 CPU-h, 1e8/20 51.5, 1e8/10 24.5 (out on
-  physics); grid seed 1e10/20 6.7 vs 1e10/320 71.2.
-- Outcomes written: E0201 supported, E0213 supported (seed 1 fails the
-  referee block rule in both windows, +3.96/+4.41; registered falsification
-  needed both windows beyond engine scatter, only w60 is), E0216 supported
-  (with the E0212 correction and 14-tests note), E0217 falsified.
-- D0225: seeds 2, 3 of 1e10/20 at 60k G3 and G5 (three seeds everywhere).
-  Registered E0229, submitted jobs 167723 (G3 s2), 167724 (G3 s3), 167725 (G5
-  s2), 167726 (G5 s3) at 05:23Z.
-- Tables rebuilt (tune_tables.py now reads E0216-spread-5seeds.json and
-  L0020-collect-2026-12-03.json).
+Started by E0229 jobs 167723 (G3 seed 2, A0895) and 167724 (G3 seed 3,
+A0896) ending: both COMPLETED, 120 cycles, 0 slow, 61.9 and 62.1 CPU-s/cycle
+(seed 1: 68), 2.08 CPU-h each. Collected -> evidence/E0229-results.json
+(tune_collect_jobs.py). E0229 outcome NOT yet written (waits for G5 seeds).
+Checker review 2026-12-03-L0020 answered:
+- finding 1: line state bullet 1 reworded as the checker asked (one seed
+  fails the referee block rule at G6; passes by D0197, worst -2.4 of 3.61).
+  Still to do: put D0197-for-block-rule to Chris as its own item when
+  proposing closure.
+- finding 3: tools/tune_engine_window_cost.py ->
+  evidence/L0020-engine-g6-window-cost-2026-12-03.json (D0229: CPU taken
+  proportional to audit events). Engine G6 per cycle: whole run 21-153,
+  cycles 20-120 est. 17-138, 60-120 17-217; seeds 4, 5 settled 17-21; seed 5
+  burst cycle 3 (89,411 events/sphere). Table added to tuning-tables.md.
+- finding 4: tune_cost_summary.py fills engine_2d_per_cycle and
+  engine_over_grapenuts_2d_per_cycle -> evidence/L0020-cost-summary-2026-12-03-run2.json
+  (grapenuts/engine per cycle: 3.13 f*0.3 d5, 3.52 f*0.5 d5, 2.93 f*0.5 d10,
+  0.85 f*0.3 d10). Both tools now also read E0229-results.json.
+- findings 2, 5: budget figure from program check after the last record;
+  ledger times from the clock.
+
+Earlier (Dec 3 05:06Z run): five-seed spread evidence/E0216-spread-5seeds.json;
+judge evidence/L0020-judge-2026-12-03.json; trend
+evidence/L0020-no-baseline-trend-2026-12-03.json; E0201, E0213, E0216
+supported, E0217 falsified; D0225, D0226.
 
 ## Plan (decide alone; don't ask Chris between steps)
 
-1. E0229 jobs end (G3 ~3 h, G5 ~18 h): uv run --frozen python
-   tools/tune_collect_jobs.py E0229:<job>:<artifact> ... --out
-   evidence/E0229-results.json; add that file to tune_tables.py big_text runs
-   and to tune_cost_summary.py --runs; cost table cells should then list three
-   seeds for G3/G5 at 1e10/20. E0229 outcome.
+1. E0229 G5 jobs 167725, 167726 end (~23:30Z Dec 3): uv run --frozen python
+   tools/tune_collect_jobs.py E0229:167723:A0895 E0229:167724:A0896
+   E0229:167725:<art> E0229:167726:<art> --out evidence/E0229-results.json
+   (rewrites the file with all four); rerun tune_cost_summary.py (new dated
+   --out) and tune_tables.py. Write the E0229 outcome (cost_actual = sum of the
+   four job records' cpu_hours).
 2. If all pass: final statement in tuning-tables.md (cheapest passing setting
    1e10/20; cost vs 1e10/320 and the engine), line state, and propose closing
-   the line in `questions` (Chris opened it; closing is Chris's call).
+   the line in `questions` (Chris opened it; closing is Chris's call); in the
+   same run put to Chris, as its own item, that at 60k G6 the line's
+   seed-spread rule (D0197) replaced the referee's block rule, which seed 1
+   fails (checker 2026-12-03-L0020 finding 1).
    If one fails: register the next stiffer/finer setting at that condition.
 3. Rebuild tables: uv run --frozen python tools/tune_tables.py
    evidence/L0020-judge-2026-12-03.json --trend
@@ -85,8 +86,8 @@ Open question to Chris: none.
 
 ## Jobs (Hatteras), in flight
 
-- E0229 (1e10/20, 60k, fresh starts): 167723 G3 seed 2, 167724 G3 seed 3
-  (limit 2 d), 167725 G5 seed 2, 167726 G5 seed 3 (limit 3 d). Submitted
-  2026-12-03 05:23Z.
+- E0229 (1e10/20, 60k, fresh starts): 167725 G5 seed 2, 167726 G5 seed 3
+  (limit 3 d), submitted 2026-12-03 05:23Z, ~18 h. (167723, 167724 G3
+  collected Dec 3 07:4xZ.)
 
 No timer set; job ends start the line.

@@ -3502,3 +3502,8 @@ Earlier items (before Nov 18) are in the git history of this file.
   (E0201), the 60,000-sphere stiffness-1e10 run (E0199) and Gamma 5 run
   (E0178); judge, rebuild `lines/L0020/pinned/tuning-tables.md`, write the
   outcomes and the final physics and cost tables (`lines/L0020/progress.md`).
+- **Grapenuts (L0020), from the Dec 3 07:39Z service run:** seeds 2 and 3 of
+  stiffness 1e10 with 20 kicks at 60,000 spheres, Gamma 3 completed (E0229);
+  collect the two Gamma 5 seeds (about 23:30Z Dec 3), write the outcome, then
+  the final cost statement and the proposal to close, with the seed-spread
+  rule's use at Gamma 6 put to Chris (`lines/L0020/progress.md`).
