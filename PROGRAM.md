@@ -298,6 +298,32 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0025 (collision sticker), first run (ran Dec 3 16:55Z, started by the service for Start)
+
+Session summary: `sessions/2026-12-03-L0025-2.json`. Instruction:
+`lines/L0025/instruction.md` (Chris, Dec 3 09:15). Algorithm and special cases:
+`lines/L0025/pinned/always-show-a-brief-version-of-the-current-algorithm.md`.
+
+- The collision sticker is on branch `method/sticker`, made from the
+  rolling-contact code. A contact is lasting when a collision is number 8 or
+  more of its burst (collisions of one contact, each within 1e-7 of a drive
+  period of the one before); what the ball then does is the rolling-contact
+  code unchanged.
+- Collision rate separates at that setting and not at long gaps (E0234,
+  `evidence/E0234-results.json`): no contact reaches burst number 8 in any
+  complete cycle with no contact method; thousands do where a layer stops.
+- The three 2D test layers complete 18, 12 and 509 cycles (rest-speed rule
+  on the same code: none; no method: 18, 4, 50) and all still stop (E0235,
+  `evidence/E0235-results.json`).
+- Every stop is the bottom row jammed from wall to wall, its contacts
+  chattering between free balls, for which the method has no rule
+  (`lines/L0025/pinned/wall-to-wall-row.svg`). At box width 20.5 the layers
+  run 678, 49 and 435 cycles and stop on a row of 16 balls the same way
+  (E0238, `evidence/E0238-results.json`).
+- A probe that freezes a free ball propped between two chattering contacts
+  looped and once overlapped by 2.4e-10; it is switched off (E0241,
+  `evidence/E0241-results.json`).
+
 ### L0019 (ride method), fallback timer, nothing to collect; Wave-4 wording narrowed (ran Dec 3 10:05Z, started by the service for a timer)
 
 Session summary: `sessions/2026-12-03-L0019-2.json`. No new instruction.
@@ -3438,6 +3464,12 @@ These are findings, not edits; the referee is his.
   settled layers instead of 5% (E0027).
 
 ## Next
+
+- **Collision sticker (L0025), from the Dec 3 16:55Z run:** give a chattering
+  contact between two free balls a rule (question to Chris in the summary;
+  default: repair the propped-ball probe), then remove the two inherited
+  speed tests; both box widths, 20 and 20.5, as test layers
+  (`lines/L0025/progress.md`).
 
 - L0024 (calm state): closed Dec 2 at Chris's instruction. The states are now the Wave-4 state and the Wave-3 state (see Current state).
 
