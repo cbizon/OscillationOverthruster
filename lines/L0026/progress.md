@@ -1,6 +1,6 @@
 # L0026 Does period boundaries help — progress
 
-## Current state (after the service's repair run of Dec 3, 19:54Z to 21:12Z; summary `sessions/2026-12-03-L0026-2.json`)
+## Current state (after the service's repair run of Dec 3, 19:54Z to 21:09Z; summary `sessions/2026-12-03-L0026-2.json`)
 
 - Instruction: `lines/L0026/instruction.md`, one entry (Chris, Dec 3 13:46: implement periodic
   horizontal sides, run at the test locations, see if it reduces stalls; closes whether the runs
