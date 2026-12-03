@@ -620,6 +620,15 @@ method is stopped. Summary: `sessions/2026-12-01-L0009-2.json`.
   search books 3.3e-15 inside the plate, which the overlap check refuses
   (D0185).
 
+### L0021 (checking Moon et al. 2004): periodic-sides squares jump test has reached Gamma 3.0 in all seeds (ran Dec 3 12:06Z)
+
+Started by the service (timer). Summary: `sessions/2026-12-03-L0021.json`.
+
+- Squares jump test with periodic sides (E0219, jobs 167643, 167645,
+  167649): all three seeds settled at Gamma 1.5 and jumped to 3.0; no
+  forced jump needed. 750, 750, 350 of 3000 cycles done at about 36 s a
+  cycle, audits clean. Expected to end Dec 4 10:30 to 14:00Z; judged then.
+
 ### L0021 (checking Moon et al. 2004): no bistability anywhere from Gamma 1.8 to 2.1; squares jump test agrees with Moon in two of three seeds (ran Dec 2 19:19Z)
 
 Started by the service (12 E0215 and 3 E0188 jobs ended; timers). Summary:
