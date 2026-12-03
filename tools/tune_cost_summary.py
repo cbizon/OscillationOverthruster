@@ -18,11 +18,24 @@ from pathlib import Path
 EV = Path(__file__).resolve().parent.parent / "evidence"
 
 
+def baseline_cpu(artifact):
+    """CPU seconds per cycle of a baseline engine run, from its job record's mirrored summary (as tune_tables.py)."""
+    for rec in EV.glob("*/hatteras-*.json"):
+        r = json.loads(rec.read_text())
+        if r.get("artifact_id") == artifact:
+            s = Path(r["mirror"]) / "out" / "run" / "summary.json"
+            if s.exists():
+                d = json.loads(s.read_text())
+                return d["cpu_seconds"] / d["cycles_completed"]
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--judge", type=Path, default=EV / "L0020-judge-2026-12-03.json")
     ap.add_argument("--runs", nargs="*", type=Path, default=[EV / "E0213-results.json", EV / "E0217-g6-results.json",
-                                                            EV / "L0020-collect-2026-12-03.json"])
+                                                            EV / "L0020-collect-2026-12-03.json",
+                                                            EV / "E0229-results.json"])
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     rows = json.loads(a.judge.read_text())["rows"]
@@ -41,8 +54,8 @@ def main():
             name = f"Gamma {c['gamma']:g}, f* {c['f_star']:g}, depth {c['depth']:g}"
             per_cycle_2d[name].append(run["cpu_seconds"] / run["cycles"])
             b = r["baseline"]
-            if isinstance(b, dict) and b.get("cpu_seconds_per_cycle"):
-                engine2d[name] = b["cpu_seconds_per_cycle"]
+            if isinstance(b, dict) and b.get("artifact") and name not in engine2d:
+                engine2d[name] = baseline_cpu(b["artifact"])
     grid_mean = {k: sum(st.mean(x) for x in v.values()) / 3600 for k, v in grid.items()}
     runs = []
     for f in a.runs:
@@ -61,12 +74,15 @@ def main():
                          big_cpu_hours={g: (p["cpu_hours_120_cycles"] if p else None) for g, p in parts.items()},
                          total_cpu_hours=(grid_mean.get(k) or 0) + sum(p["cpu_hours_120_cycles"] for p in parts.values() if p),
                          complete=all(parts.values()))
+    ratio_2d = {n: dict(engine=engine2d[n], grapenuts_1e10_20=st.mean(v), engine_over_grapenuts=engine2d[n] / st.mean(v))
+                for n, v in per_cycle_2d.items() if engine2d.get(n)}
     out = dict(tool="tools/tune_cost_summary.py", judge=str(a.judge), runs=[str(f) for f in a.runs],
                grid_seed_cpu_hours=grid_mean, big_runs=big_hours, totals_one_seed=totals,
-               per_cycle_2d_1e10_20=per_cycle_2d, engine_2d_per_cycle=engine2d)
+               per_cycle_2d_1e10_20=per_cycle_2d, engine_2d_per_cycle=engine2d,
+               engine_over_grapenuts_2d_per_cycle=ratio_2d)
     a.out.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(totals, indent=1))
-    print(json.dumps({k: [round(x, 3) for x in v] for k, v in per_cycle_2d.items()}), engine2d)
+    print(json.dumps({k: round(v["engine_over_grapenuts"], 2) for k, v in ratio_2d.items()}))
 
 
 if __name__ == "__main__":

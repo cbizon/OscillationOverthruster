@@ -139,7 +139,7 @@ def d15_text():
 
 def big_text():
     """60,000-sphere 3D results (newest of evidence/E0216-spread-5seeds.json, E0216-spread.json,
-    E0212-spread.json; runs from E0213-results.json, E0217-g6-results.json, L0020-collect-2026-12-03.json)."""
+    E0212-spread.json; runs from E0213-results.json, E0217-g6-results.json, L0020-collect-2026-12-03.json, E0229-results.json)."""
     ev = HERE / "evidence"
     spf = next((ev / f for f in ("E0216-spread-5seeds.json", "E0216-spread.json", "E0212-spread.json")
                 if (ev / f).exists()), None)
@@ -149,9 +149,9 @@ def big_text():
     runs = json.loads((ev / "E0213-results.json").read_text())["runs"]
     if (ev / "E0217-g6-results.json").exists():
         runs += json.loads((ev / "E0217-g6-results.json").read_text())["runs"]
-    if (ev / "L0020-collect-2026-12-03.json").exists():
-        runs += [r for r in json.loads((ev / "L0020-collect-2026-12-03.json").read_text())["runs"]
-                 if r.get("particle_count") == 60000]
+    for f in ("L0020-collect-2026-12-03.json", "E0229-results.json"):
+        if (ev / f).exists():
+            runs += [r for r in json.loads((ev / f).read_text())["runs"] if r.get("particle_count") == 60000]
     names = dict(zcm="height of the centre of mass", thickness="thickness", ke_vertical="vertical kinetic energy",
                  ke_horizontal="horizontal kinetic energy", temp_vertical="vertical temperature",
                  temp_horizontal="horizontal temperature", plate_contact="plate-contact fraction")
@@ -200,6 +200,20 @@ def big_text():
               f"| Gamma 5, f* 0.44 | no baseline | {cost('grapenuts', 1e10, 20, 5).replace('-', 'running')} | "
               f"{cost('grapenuts', 1e8, 20, 5)} | {cost('grapenuts', 1e8, 10, 5).replace('-', 'running')} |",
               "", "Stiffness 1e10 with 320 kicks (seed 1) cost 254 CPU seconds per cycle at Gamma 6."]
+    wf = ev / "L0020-engine-g6-window-cost-2026-12-03.json"
+    if wf.exists():
+        w = sorted(json.loads(wf.read_text())["runs"], key=lambda r: r["seed"])
+        lines += ["", "Sequel's engine at Gamma 6 runs in bursts: in each seed a few cycles take far more events (collisions and other scheduled updates) "
+                  "than the rest, so its cost per cycle depends on which cycles are averaged. Its runs record only "
+                  "total CPU time, so the cost over a window of cycles is estimated from the events counted in "
+                  "every cycle (CPU time taken as proportional to events).", "",
+                  "| engine seed | whole run | cycles 20-120 (estimated) | cycles 60-120 (estimated) | "
+                  "busiest cycle (events per sphere; median cycle) |", "|---|---|---|---|---|"]
+        for r in w:
+            lines.append(f"| {r['seed']} | {r['cpu_seconds_per_cycle_all']:.0f} ({r['cycles']} cycles) | "
+                         f"{r['windows']['20-120']['est_cpu_seconds_per_cycle']:.0f} | "
+                         f"{r['windows']['60-120']['est_cpu_seconds_per_cycle']:.0f} | cycle {r['peak_cycle']} "
+                         f"({r['peak_events_per_particle']:,.0f}; {r['median_events_per_particle']:.0f}) |")
     return "\n".join(lines)
 
 
