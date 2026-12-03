@@ -1,0 +1,150 @@
+{
+ "experiment_id": "E0246",
+ "part": "switch acted (before the layer runs)",
+ "layer": "f* 0.3 seed 1 (N 100, width 20, Gamma 2, depth 5), event logs from time zero, at most 400,000 events or to the end of the first cycle",
+ "code": {
+  "unchanged": "method/roll 99313ca",
+  "new": "method/box 7cf5f94"
+ },
+ "artifact": "A0919",
+ "path": "runs/E0246/acted",
+ "files": {
+  "box_v0.01.npy": {
+   "bytes": 801696,
+   "sha256": "67334b8622302339ac98291c0e0065e1cdab0b1e2f47afcce3b388b8052d07b3"
+  },
+  "box_v0.01.txt": {
+   "bytes": 170,
+   "sha256": "89e8b86fc8670738ad6f0f0418693362015dfb23852bb9f57a3dca8925a0a6e5"
+  },
+  "box_v0.npy": {
+   "bytes": 12800128,
+   "sha256": "ad3207496e380c480301b5eea10dcc1267e73fdf0801de256a9b71908a6bc500"
+  },
+  "box_v0.txt": {
+   "bytes": 41,
+   "sha256": "890710203c0369dcd41ea0b986b1cb714e47b2688c4152b5f0d17d93dcdda903"
+  },
+  "old_off.npy": {
+   "bytes": 3073824,
+   "sha256": "980273ffbb727209b5c9b7896d3bd52793dde47670590fe562226b3f7b290c39"
+  },
+  "old_off.txt": {
+   "bytes": 40,
+   "sha256": "eeaa6f3b9023b3276f397bfbbd5193fa620e4d61435daf9fe06e16ad0c5aa65c"
+  },
+  "old_on.npy": {
+   "bytes": 12800128,
+   "sha256": "5d1b8b5d92a352bf387b466ff05d2631df6726346268fd3d33a76f39ca6accf4"
+  },
+  "old_on.txt": {
+   "bytes": 41,
+   "sha256": "86ec9ca8d2bff228d11a139677d03adf041b28cf97eee40d2208d21d9b8d345f"
+  },
+  "piston_v0.01.npy": {
+   "bytes": 12800128,
+   "sha256": "5d1b8b5d92a352bf387b466ff05d2631df6726346268fd3d33a76f39ca6accf4"
+  },
+  "piston_v0.01.txt": {
+   "bytes": 41,
+   "sha256": "86ec9ca8d2bff228d11a139677d03adf041b28cf97eee40d2208d21d9b8d345f"
+  },
+  "piston_v0.npy": {
+   "bytes": 3073824,
+   "sha256": "980273ffbb727209b5c9b7896d3bd52793dde47670590fe562226b3f7b290c39"
+  },
+  "piston_v0.txt": {
+   "bytes": 40,
+   "sha256": "eeaa6f3b9023b3276f397bfbbd5193fa620e4d61435daf9fe06e16ad0c5aa65c"
+  }
+ },
+ "logs": {
+  "old_on": {
+   "events": 400000,
+   "last_event_time": 5.968500897959536,
+   "wall_collisions": 336,
+   "stdout": "400000 events, last at 5.968500897959536"
+  },
+  "old_off": {
+   "events": 96053,
+   "last_event_time": 7.453549690988565,
+   "wall_collisions": 2072,
+   "stdout": "96053 events, last at 7.453549690988565"
+  },
+  "piston_v0.01": {
+   "events": 400000,
+   "last_event_time": 5.968500897959536,
+   "wall_collisions": 336,
+   "stdout": "400000 events, last at 5.968500897959536"
+  },
+  "piston_v0": {
+   "events": 96053,
+   "last_event_time": 7.453549690988565,
+   "wall_collisions": 2072,
+   "stdout": "96053 events, last at 7.453549690988565"
+  },
+  "box_v0.01": {
+   "events": 25049,
+   "last_event_time": 6.236601500615619,
+   "wall_collisions": 906,
+   "stdout": "stopped: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [0, 1], 'depth': 0.0, 't': 6.236601586512\n25049 events, last at 6.236601500615619"
+  },
+  "box_v0": {
+   "events": 400000,
+   "last_event_time": 6.690110991685831,
+   "wall_collisions": 1780,
+   "stdout": "400000 events, last at 6.690110991685831"
+  }
+ },
+ "comparisons": {
+  "unchanged_vs_piston_method_on": {
+   "same_events": 400000,
+   "first_difference": null
+  },
+  "unchanged_vs_piston_method_off": {
+   "same_events": 96053,
+   "first_difference": null,
+   "note": "both end at the end of the first cycle, t = 7.4535"
+  },
+  "piston_vs_box_method_on": {
+   "same_events": 269,
+   "first_difference_index": 269,
+   "piston_event": [
+    0.8003951989579893,
+    92,
+    "plate",
+    0
+   ],
+   "box_event": [
+    0.8021074746484198,
+    41,
+    "plate",
+    0
+   ]
+  },
+  "piston_vs_box_method_off": {
+   "same_events": 269,
+   "first_difference_index": 269,
+   "piston_event": [
+    0.8003951989579893,
+    92,
+    "plate",
+    0
+   ],
+   "box_event": [
+    0.8021074746484198,
+    41,
+    "plate",
+    0
+   ]
+  },
+  "first_wall_collision": {
+   "index": 253,
+   "t": 0.74458951,
+   "ball": 92,
+   "wall": "x+ (right)",
+   "note": "the first wall collision of the run; events up to it and the 15 after it are the same in piston and box; the first differing scheduled event (index 269) is ball 92's next plate collision in the piston, which in the box is replaced because ball 92 left the wall with a different velocity"
+  }
+ },
+ "reading": "The piston setting on the new branch reproduces the unchanged engine event for event, with the method on and off. The box setting first changes the run at the first wall collision, as it must. In the box with the method on, the event log stopped at t = 6.2366 on an overlap reported by the kernel search for pair 0, 1 (the layer runs report the stop in full)."
+}
