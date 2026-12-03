@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0023",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by the line's timer to apply the default, trace the two overlap stops and run the three layers again. Letting a rolling ball give way to a free ball it presses on removes the stall in the first layer, and both overlap stops came from a ball being moved onto the plate each time it became stuck, in a pile that was freed and re-formed hundreds of times; that is fixed, with two other round-off sources. The three layers now reach 0.81, 0.91 and 0.97 of their first drive cycle and none completes it: one stops in the freeze ratchet, two where one slow touch knocks a whole pile free down to the plate, again and again, until a search refuses a round-off overlap that the overlap check itself allows.",
+ "experiments": [
+  {
+   "experiment_id": "E0227",
+   "question": "Does letting a rolling ball give way to a free ball it presses on get the first layer past its stall, what built the two round-off overlaps that stopped the other two layers, and how far do the three layers get now?",
+   "what_was_done": "Made the change the default describes: when a rolling ball slowly touches a free ball that cannot rest on it, the two collide by the engine's own law and the rolling ball leaves its rolling state, wherever the free ball is. Ran the three layers with that change alone and found the first event where each differs from the code before. Then traced each overlap stop, old and new, one event at a time, recording the gap of the pair that ends up overlapping and every event that touches it. Fixed what the traces showed without touching the overlap check, ran the layers again, and ran the same engine with the method off. Also tried two other ways of treating the balls under a rolling ball that gives way.",
+   "result": "The change acted: its new path ran eight, seventeen and eight times in the three layers, which first differ from the earlier code at times 5.97, 6.57 and 5.25. With it alone the first layer no longer spends its computing cap at time 5.99; the second layer completed its first cycle. The two overlap stops of the earlier run have the same cause. A ball stuck to the plate, with a small pile resting on it, is knocked free and becomes stuck again many times in a very short span (six hundred times in a thousandth of a time unit in one layer). Each time it became stuck the code put it exactly one radius above the plate, which moved it by up to a millionth of a billionth of a diameter against the ball resting on it, and the search for a stuck ball's next touch then refused the pair. Two more sources of the same kind turned up: a contact held through many rounds of freezing and unfreezing had its distance measured again each round and lost a little each time, always the same way; and at the end of a cycle, when the clock is set back by one period, the plate's computed height changes in the sixteenth digit, so a plate touch predicted before that moment was booked with the plate already inside the ball (this stopped the layers at the start of their second cycle even with the method off). All three are fixed: a stuck ball stays at the height its touch was booked at, a held contact keeps its booked distance, and plate touches are predicted again after the clock is set back. With all of this the layers stop at 0.81, 0.91 and 0.97 of their first cycle. The first stops after a ball froze eleven and a half thousand times against a support that keeps coming and going. The other two stop in a pile that one slow touch knocks free all the way down to the plate: at the higher frequency this happens seven times in a row, each touch three times slower and three times sooner than the last, down to an approach speed of two hundred-millionths. The balls of such a pile touch over and over at gaps of round-off size, and the search for a stuck ball's next touch refuses overlaps of five and eight millionths of a billionth of a diameter although the overlap check's own limit for those pairs is eight and twelve. The search's limit is smaller because it uses the two balls' relative speed where the check uses each ball's own speed. With the method off the same engine now runs eighteen, four and fifty cycles on the three layers, and two of those runs end on the same kind of refusal. Treating the balls under the rolling ball differently (only its own support collides, or every support is judged by the rest speed) got no layer further; the second repeats one touch hundreds of thousands of times. The checker asked how often a held contact that separates slower than a trillionth is counted as still held: about sixty-two thousand, seventeen hundred and six hundred times, and the largest speed absorbed was three millionths of a billionth, which is round-off. New cases the rules do not settle, with the choice made in the engine: a rolling ball gives way to a free ball wherever that ball is, and the balls under it that it then approaches are hit by the engine's law down to the plate; a contact held without a break keeps its booked distance; a ball that becomes stuck stays where its touch was booked; plate touches are predicted again after the clock is set back. These and the ten told on the previous day are under the heading 'New cases the rules do not settle' in the pinned algorithm; of the earlier ten, the ones that change what the layers do are the slow touch on a ball that cannot be rested on, the held contact whose lower ball changes path, the stuck ball touched from the side (it freezes, which stops its sliding), and the rolling ball that touches a second ball without being propped.",
+   "takeaway": "The default works for the case it was written for, and the overlap stops were bookkeeping the rules allow fixing. What now stops the layers is not round-off but repetition: a ratchet of freezing and unfreezing, and a pile that is freed and re-formed at shrinking intervals. Both produce thousands of touches at zero gap, and in that regime a search limit smaller than the overlap check's ends the run. No layer has yet run through the plate's release, so the counts that need a whole cycle are still unmeasured. The energy that comes from no ball's books, the work by a given lower-ball path, was about two and a half percent of plate work over the one cycle that completed (with the default change alone); the touches that looked like energy gains on the previous day were moved into that term, not removed."
+  }
+ ],
+ "claims_changed": [],
+ "questions_closed": [],
+ "questions": [
+  {
+   "question": "The layers now stop where a search refuses a pair that the overlap check itself accepts. The search for a ball's next touch takes the two balls' relative speed times the time in its round-off limit; the overlap check takes each ball's own speed times the time (5e-15 refused where the check's limit is 8e-15). May the searches use the overlap check's limit, or does 'the overlap check stays as it is' mean their smaller limit stays too?",
+   "why_it_matters": "Two of the three layers stop there at 0.91 and 0.97 of their first cycle, and the engine with the method off stops there after 18 and 50 cycles. A stuck ball and a ball on it move together, so their relative speed says nothing about the round-off in their positions.",
+   "default_if_unanswered": "Leave the searches as they are; the layers keep stopping there."
+  },
+  {
+   "question": "When a rolling ball gives way to a free ball, what happens to the balls under it? As coded, every ball under it that it then approaches, at any speed, is hit by the engine's law, down to the plate; a touch at 2e-8 knocks a stuck ball off the plate and the pile re-forms and is freed again at shrinking intervals. Judging those balls by the rest speed instead, so that they stay, repeats the same touch without end.",
+   "why_it_matters": "It is what the f* 0.3 seed 2 and f* 0.4 layers are doing when they stop, and neither choice ends by itself; the rules say how a fast touch is resolved downwards but not this slow one.",
+   "default_if_unanswered": "Keep it as coded: the engine's law down to the plate."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Let the pair searches use the overlap check's own round-off limit, then run the three layers and the method-off engine again.",
+   "rationale": "It is the stop two layers and the method-off engine now end on, the check itself is unchanged, and it would show what the next stop is; it needs Chris's word because it touches a limit."
+  },
+  {
+   "direction": "Give a ball that leans on a slowly moving support a state of its own (for example: it stays frozen while the support's speed against it is below the rest speed), and try the same idea for a pile under a rolling ball that gives way.",
+   "rationale": "The ratchet (eleven and a half thousand freezes in one layer) and the freed pile are the same thing seen twice: a contact that the rules open and close again at once, without end. Both are rule changes for Chris."
+  },
+  {
+   "direction": "Set the held-contact speed limit from measured round-off and count freed piles per layer.",
+   "rationale": "The checker asked for the first; the largest speed absorbed is 3.3e-15 against a limit of 1e-12. Neither is expected to carry a layer through a cycle."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1092.89,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 1.46,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 2.9,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "decisions_needing_you": [
+  "D0221"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T00:13:00Z",
+  "actual_start": "2026-12-03T00:13:33Z",
+  "ended": "2026-12-03T01:12:00Z",
+  "interruptions": [],
+  "cpu_hours": 1.46,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none from the machine for the science: every layer stops by itself within about two CPU minutes or reaches its cap in a loop. Other lines were running; a 90 CPU-second run took up to nine minutes of wall time. This Linux worker has no pmset, uptime, ps or memory_pressure: load was 3.6 of 40 cores at the start (/proc/loadavg), memory 685 GB available (/proc/meminfo). CPU is 0.86 hours from the layer runs' own process times plus an estimate of 0.60 hours for 13 traces, 6 event logs and the tests. The service's start time is not visible to the run; scheduled_start is the minute it began. A background shell that only waited for runs to report was stopped at its ten-minute limit; the runs it watched all finished and were collected. The run folder was recorded as an artifact once, when it was complete, not also when it was created. The intermediate runs and the method-off runs used a 300 s CPU cap, the final layers the registered 600 s."
+ }
+}

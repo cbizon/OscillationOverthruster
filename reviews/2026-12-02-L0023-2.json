@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-02",
+ "line_id": "L0023",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. I re-ran the f* 0.4 layer from the final code and got the same stop, at the same time and on the same pair, with the same counts. All 66 output files match their checksums. It was a timer run with no new instruction: it applied the default it had given Chris, traced both earlier overlap stops to their causes, and every one of my previous challenges was answered. Chris should know two things. First, one of the three fixes changes the ordinary engine, not just the rolling method: plate touches are now predicted again when the clock is set back at the end of a cycle. The same flaw is in the engine on main, so other lines may be stopping on it. Second, the method-off f* 0.3 seed 2 layer did not just run out of CPU after four cycles. It stalled in its fifth cycle, spending most of 74 million events there with every ball free, and the summary does not say so.",
+ "findings": [
+  {
+   "title": "The fix that predicts plate touches again after the end of a cycle is a fix to the shared engine, and the same flaw is on main; the run does not raise this beyond its own line.",
+   "detail": "The fix is decision D0220 (pinned case 22). It adds a block to the end-of-cycle step of the simulation class that turns every pending plate touch into an advancement event at the new time zero. The reason is that the plate's height A sin(ωt) is not quite the same number before and after the clock is set back by one period (6.9e-16 at f* 0.3). The same step on main sets the clock back without predicting plate touches again. On Dec 2 both method-off f* 0.3 layers stopped on exactly this plate overlap about a five-hundredth of a time unit into their second cycle. With the fix they run 18 and 4 cycles. Any line running the main engine at a frequency where this happens can stop the same way, and its baseline would differ from this line's. The change also means this line's 'method off' baseline is no longer the engine on main, which matters for any later claim that the method changes only the long-lasting contacts.",
+   "action": "In the next summary, tell Chris in plain words that this is a fix to the ordinary engine that may belong on main, and put it in proposed_directions. Until Chris decides, call the method-off runs 'the line's engine with the method off', not the engine on main."
+  },
+  {
+   "title": "The summary and state give the method-off f* 0.3 seed 2 layer as 'four cycles to its CPU cap', but it stalled: 74 million events in its fifth cycle, with every ball free.",
+   "detail": "Its first four cycles took about 0.35 CPU seconds each after compilation. The run then spent about 210 CPU seconds and almost all of its 74.3 million events in the fifth cycle, before the cap stopped it at t = 37.09, 0.98 of the way through that cycle. All 100 balls were free. That is the ordinary engine's own slow-down, the kind of thing the program exists to remove, and not a budget limit. The evidence file's 'per cycle after the first' figure for this layer (0.35) leaves the stall out. The state's cost per cycle (0.15 and 0.11) quotes only the other two layers.",
+   "action": "Add one plain sentence to the line's state: with the method off, the f* 0.3 seed 2 layer stalls in its fifth cycle (tens of millions of events at one time), so it gives no baseline cost there. Count its slow spell like the other lines' slow episodes."
+  },
+  {
+   "title": "The state's first statement says all three layers stop 'on the round-off overlap check', but two of them stop where a pair search refuses an overlap that the check itself allows.",
+   "detail": "For f* 0.3 seed 2 and f* 0.4, the stop was raised by a pair search with a depth recorded as 0. The full scan at that moment finds overlaps of 7.7e-15 and 5.1e-15. Those are below the check's own limits, 1.2e-14 and 8.3e-15. Only seed 1 is past the check's limit, at 1.8e-14 against 1.7e-14. The second statement of the state and the summary describe this correctly, so the first statement contradicts them.",
+   "action": "Reword the first statement: 'seed 1 on the round-off overlap check (T0069); seed 2 and f* 0.4 where a pair search refuses an overlap the check allows'."
+  },
+  {
+   "title": "The work by a given lower-ball path grew to about 2.4% of plate work over the one completed cycle, about five times the 'half a percent' given the night before.",
+   "detail": "In the only cycle completed with the method on (seed 2 with only the default change), this term was +13.5 against plate work of +567.1. Plate work with the method off was 581.9 in the same cycle. The state now reports the 2.4%, and says the term is energy entering from no ball's books, which is right. But that cycle was run on code that was then changed twice. The final code's layers show the term at +4.1 and +4.6 before they stop. No cycle shows how it behaves with the code as it now stands.",
+   "action": "Once a layer completes a cycle with the final code, report this term cycle by cycle as energy the method puts in, beside plate work. Do not compare it with the half-percent figure, which came from a part of a cycle."
+  },
+  {
+   "title": "Part of the CPU figure is an estimate, though the rules ask for a measured one.",
+   "detail": "Of the 1.46 CPU hours, 0.86 come from the layer runs' own process times. The other 0.60 are an estimate for traces, event logs and tests. The summary says so openly.",
+   "action": "Have the trace and test tools print their own process time, so the next run reports only measured CPU."
+  }
+ ],
+ "checked": [
+  "Re-running the f* 0.4 layer from the final code gives the same stop: at t = 5.40067, balls 20 and 25, a search refusal while the full scan finds 5.1e-15 against a limit of 8.3e-15, after 77.6 CPU seconds.",
+  "All 66 output files listed in the evidence for E0227 are present and match their recorded size and SHA-256.",
+  "The registration of E0227 was committed at 00:17, before the first output file was written at 00:20, and it allowed fixes inside the rules found by the traces to be applied and recorded as decisions.",
+  "The default change acted: its new path ran 8, 17 and 8 times, and each layer first differs from the code before at t = 5.971, 6.569 and 5.254, after 12,934, 23,403 and 17,060 identical events.",
+  "The trace of the earlier f* 0.4 stop backs the account: the stuck ball was freed and caught again 601 times in a thousandth of a time unit, and each catch moved it by up to about 1e-15.",
+  "The seven frees of the f* 0.4 pile are in the trace, with approach speeds falling from 2.3e-5 to 6e-8 over the first six, about threefold each time.",
+  "The held-contact branch below a trillionth ran 61,741, 1,692 and 593 times, and the largest speed it absorbed was 3.3e-15, which is round-off for velocities of order one to ten. My previous challenge on this is answered, apart from setting the limit, which the run lists as still owed.",
+  "My other previous challenges were answered. The energy statement now says 'moved, not removed'. The 'no' on freezing climbing from the plate is withdrawn and the counts are labelled as episodes. The new cases are named in plain words, including the stuck ball touched from the side. The earlier line records were left as they were and new ones appended. The method-off f* 0.3 layers are dealt with.",
+  "Every number in the summary's experiment account appears in the evidence for E0227.",
+  "'Frozen work' in the books is the plate carrying a frozen ball, booked separately. It is not a hidden energy source.",
+  "The two questions to Chris are new and are not rewordings of the two still open from Dec 2.",
+  "No claims were proposed or changed, and no claim of this line is open.",
+  "program check passes. The latest approval is from Dec 2 at 00:50, more than a day before this review.",
+  "sequel-data is 2.8 GB of 15 allowed and free disk is 56 GB against a floor of 40. sequel-data/tmp is empty, no job of this line is in active.jsonl, and nothing from this run's window was found outside the program's folders apart from tool caches and session files."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started within a minute of its timer and ended after 59 minutes, well inside its limit. Every layer stops by itself within about two CPU minutes, so the machine did not limit the science. What is left waiting is Chris's word on three things the rules do not settle (the freeze ratchet, the pile freed by a slow touch, and the pair searches' smaller round-off limit), and the line correctly set no timer.",
+  "discrepancies": [
+   "Sleep and wake cannot be checked: this Linux worker has no pmset, as the summary says.",
+   "0.60 of the 1.46 CPU hours is an estimate, not a measurement; the summary says so."
+  ]
+ }
+}

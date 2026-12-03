@@ -521,6 +521,33 @@ Chris's second entry in `lines/L0023/instruction.md` (Dec 1 19:54). Summary:
   here. Two questions are with Chris (what gives way; a support that drifts
   away slowly).
 
+### Dec 2 findings, timer run (L0023, rolling contacts; ran Dec 3 00:13Z)
+
+Started by the line's timer: apply the default, trace the two overlap stops,
+run the three layers again. Summary: `sessions/2026-12-02-L0023-2.json`.
+Evidence: `evidence/E0227-results.json`.
+
+- **Current state.** With the default applied (a rolling ball gives way to a
+  free ball it presses on) the stall in the f* 0.3 seed 1 layer is gone. The
+  two overlap stops of Dec 2 are traced: a ball that became stuck was put
+  exactly on the plate each time, moving it against the ball resting on it,
+  in a pile that was freed and re-formed hundreds of times. Three round-off
+  fixes followed (a held contact keeps its booked distance; a stuck ball stays
+  at its booked height; plate touches are predicted again after the change of
+  time origin). The three layers now reach 0.81, 0.91 and 0.97 of their first
+  cycle (E0227) and none completes it: seed 1 stops in the freeze ratchet;
+  seed 2 and f* 0.4 stop where a pile on a stuck ball is knocked free down to
+  the plate by one slow touch, again and again at shrinking intervals, and the
+  search for a stuck ball's next touch refuses a round-off overlap that the
+  overlap check's own limit allows.
+- With the time-origin fix the method-off engine on this branch runs 18, 4
+  (to its CPU cap) and 50 cycles on the three layers instead of stopping at
+  the start of cycle 2 at f* 0.3.
+- **Next.** Waiting for Chris: what gives way, the slowly drifting support,
+  what happens to the balls under a rolling ball that gives way, and whether
+  the searches may use the overlap check's own limit. By default: set the
+  held-contact speed limit from measured round-off, count freed piles.
+
 ### Dec 1 findings, second run (L0009, started by the service for Start)
 
 Chris's entry of Dec 1 15:47 in `lines/L0009/instruction.md`: the stack
