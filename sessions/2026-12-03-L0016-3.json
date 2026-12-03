@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0016",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the second f* 0.44 high-Gamma loop (the one going up from Gamma 6.0) ended FAILED. It failed at cycle 71 of its 100-cycle start, at the same moment and with the same data as its twin going down. So exactly 3 of the 10 Gamma 6.0 starts completed. The run wrote that row, the per-cycle collision counts of the f* 0.44 start and the experiment's cost (236 CPU-hours so far against 200 estimated) into the evidence, as the checker had asked.",
+ "experiments": [
+  {
+   "experiment_id": "E0206",
+   "question": "Can the unmodified engine hold Gamma 6.0 for a 100-cycle start, and then step up or down, at each of ten frequencies?",
+   "what_was_done": "Collected the ended f* 0.44 up loop from the cluster mirror and its job record, compared its files with the failed down loop's, and tabulated the collisions per sphere in every cycle of the start. Also recorded where the two loops still running stand, and the experiment's CPU use so far.",
+   "result": "The up loop failed in cycle 71 of 100, at 0.93 of the cycle, on two overlapping spheres, after 33 CPU-hours. That is the same place as the down loop. The audit and counter files are byte for byte the same as the down loop's. The start had one huge burst in cycle 12 (about 627,000 collisions per sphere against 50 to 330 in quiet cycles). From cycle 53 on, bursts of 9,000 to 56,000 came every few cycles, and the overlap followed directly after bursts in cycles 69 and 70. The f* 0.84 loop going down has written no progress for about 6.7 hours at Gamma 5.3, which looks like a similar long burst. Total cost so far: 236 CPU-hours against the 200 registered; 66 of them went to the two f* 0.44 starts.",
+   "takeaway": "The first expectation, that 7 of 10 starts complete, is falsified with exactly 3 completing (f* 0.65, 0.74, 0.84). The f* 0.44 failure is deterministic on this machine. It comes after a run of growing collision bursts, which points at the near-collapse episodes that long-lasting contacts cause. This is one seed and one node; the checker notes that repeating it on another node would be needed before using it as a fixed test case."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When the remaining loops at Gamma 6.0 end, add the region above Gamma 4.4 to the pinned phase diagram and pattern grid: the fourteen labelled states, plus failure marks for the frequencies that could not get through the start.",
+   "rationale": "The pinned diagram still stops at Gamma 4.55, so the main high-Gamma result is not on the figure Chris looks at first."
+  },
+  {
+   "direction": "Use the f* 0.44 Gamma 6.0 state at cycle 70 as a fixed test case for contact methods (L0013, L0015), after restarting it once on a different cluster node to confirm it fails there too.",
+   "rationale": "It fails deterministically after a run of growing collision bursts, so a contact method can show it acted exactly where the baseline breaks; the checker pointed out that one node does not show independence from hardware."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1563.44,
+   "limit": 10000
+  },
+  "disk_gb": {
+   "spent": 2.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T07:37:00Z",
+  "actual_start": "2026-12-03T07:37:08Z",
+  "ended": "2026-12-03T07:43:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.01,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0206",
+    "reason": "two loops still running on Hatteras: f* 0.65 up at Gamma 6.8 on the way back (cycle 20), f* 0.84 down at Gamma 5.3 (cycle 15, no progress since 00:56Z); two-day limit ends about Dec 3 21:20Z"
+   }
+  ],
+  "limits_hit": "none. pmset, uptime and free are not available on this Linux machine, so sleep and memory could not be checked; cores from /proc/loadavg (load 2.8 of 40). Weekly cluster CPU 1563 of 10000 hours (16%, from program check); the collected job used 33.3 CPU-hours on Hatteras, this run about 0.01 locally. E0206 itself is past its registered CPU estimate (236 of 200 hours)."
+ }
+}
