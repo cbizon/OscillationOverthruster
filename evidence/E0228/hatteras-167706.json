@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "167706",
+  "experiment_id": "E0228",
+  "line_id": "L0017",
+  "commit": "b38f940040ef722ab587d34c4fe34ca07575ac0c",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0017",
+      "commit": "b38f940040ef722ab587d34c4fe34ca07575ac0c",
+      "branch": "line/L0017"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "0289be0600c3b310d821522dd273acb7f291effa",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0891",
+      "path": "out/loop"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "set -e; src=$(dirname \"$(find \"$ROBOROBO_IN\" -name ramp.jsonl | head -1)\"); echo \"loop from $src\"; mkdir -p \"$ROBOROBO_OUT/loop\"; head -19 \"$src/ramp.jsonl\" > \"$ROBOROBO_OUT/loop/ramp.jsonl\"; for k in $(seq -f %03g 0 18); do cp -rL \"$src\"/step-$k-g* \"$ROBOROBO_OUT/loop/\"; done; ls \"$ROBOROBO_OUT/loop\"; SEQUEL_MU=0 SEQUEL_FIELD_FRAMES=0,8,16,24 uv run python tools/settle_ramp.py . \"$ROBOROBO_OUT/loop\" --fstar 0.38 --gammas 1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.25,2.2,2.15,2.1,2.05,2.0,2.0 --dim 3 --N 60000 --L 100 --seed 1 --block-cycles 50 --min-cycles 200 --max-cycles 3000 --fixed-cycles-last 1000 --blocks-json --max-cpu-hours-per-step 200 --keep-checkpoints-range 1.5:2.5",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0017"
+  ],
+  "sbatch": {
+    "time": "3-00:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0228/20261203T021209Z",
+  "submitted_at": "2026-12-03T02:12:09Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "07:02:24",
+  "cpu_hours": 7.04,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0228/hatteras-167706",
+  "synced_at": "2026-12-03T09:11:30Z",
+  "ended_at": "2026-12-03T09:18:20Z",
+  "artifact_id": "A0898",
+  "record": "evidence/E0228/hatteras-167706.json"
+}
