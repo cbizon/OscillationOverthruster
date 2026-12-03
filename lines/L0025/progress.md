@@ -93,4 +93,4 @@ Decided without asking: both box widths, 20 and 20.5, are test layers from now o
 ## Jobs in flight
 
 - None left running at the end of the run (see the summary's run conditions for runs stopped by
-  hand). No wake timer set.
+  hand). A wake timer is set for Dec 3 21:52Z (16:52 EST) to carry on with the default.
