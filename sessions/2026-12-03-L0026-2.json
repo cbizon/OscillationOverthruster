@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0026",
+ "instruction": "none: started by the service for repair",
+ "answers": [
+  {
+   "asked": "The sticking problems are wall-bound.  What happens if we don't have walls?  Implement periodic horizontal boundary conditions.  Run at the test locations and see if it reduces stalls etc.",
+   "status": "answered",
+   "answer": "No, not in a way that matters. Periodic sides are implemented and leave a walled box unchanged. With the rolling-contact method on, no test layer gets past its first drive cycle with periodic sides, any more than with walls: they reach 0.879, 0.961 and 0.981 cycles against 0.801, 0.921 and 0.993. That is a few hundredths further in two layers and less far in one, about the size of the swing a round-off-sized change of the code causes. The stops are mostly not at a wall: with walls, one layer stops on two balls in the middle of the box and one 3 diameters from a wall; only the f* 0.3 seed 1 layer's endless same-instant loop sits at a wall. With periodic sides it stops on an overlap mid-box instead. With the method off (the plain engine), periodic sides do worse in all three layers: 1.0 against 19.0 cycles, a stall at 4.0 against one at 5.0, and a stall at 6.1 against an overlap stop at 51.0.",
+   "departures": "'The test locations' read as the three 2D test layers of the parent line L0023 (100 balls, box 20 wide, Gamma 2, depth 5; f* 0.3 seeds 1 and 2, f* 0.4 seed 1), with the rolling-contact method on (rest speed 0.01) and off as a control (decision D0252, made by the line's first run). Not the stalled 2D grid conditions at Gamma 3.5 and 5. Periodic in x only (the test layers are 2D), with positions never wrapped (decision D0251). One run per layer and setting, no extra seeds: the comparison is the same three layers L0023 used. Stop times move with round-off-sized changes, so the small differences with the method on are not a measured effect."
+  }
+ ],
+ "headline": "This repair run took over the new periodic-sides line, whose first run stopped on the usage limit after registering its experiments. The periodic code was finished and checked: a walled box runs exactly as before. Removing the walls doesn't help. With the rolling-contact method on, no test layer gets past its first cycle either way, and most stops are away from the walls. With the method off, periodic sides end earlier than walls.",
+ "experiments": [
+  {
+   "experiment_id": "E0247",
+   "question": "Can periodic sides be added to the rolling-contact engine without changing anything in a box with walls?",
+   "what_was_done": "Finished and committed the code the first run had left. Positions are never wrapped, a ball's cell is counted around the box, and every difference of two balls' positions across the box goes through the nearest copy. Ran new and existing tests, and compared event logs of the three test layers: the old engine against the new one with walls, and walls against periodic sides.",
+   "result": "The new tests pass, and the old tests are unchanged (two known failures). With walls the event logs are identical event for event in all three layers (up to four hundred thousand events). With periodic sides the logs first differ exactly where the walled run has a ball hitting a side wall.",
+   "takeaway": "The periodic code changes only what it should, so the comparison with walls is fair."
+  },
+  {
+   "experiment_id": "E0248",
+   "question": "Do the test layers run further, or stop less, with periodic sides than with walls?",
+   "what_was_done": "Twelve runs from the same start: three layers, walls or periodic sides, rolling-contact method on or off, each capped at twenty minutes of CPU.",
+   "result": "Method on: periodic sides ran each layer slightly further, the furthest just past the end of the first cycle; all stopped on overlaps beyond round-off. With walls, one layer loops endlessly next to a wall and two stop on overlaps. Method off: periodic sides ended much earlier. One of those ends came from a defect of the new code: a search judged round-off differently from the full overlap check for two balls meeting across the place where the sides join.",
+   "takeaway": "The registered test (further in at least two of three layers) was met, but by a margin about as large as the swing a round-off-sized change causes; the defect was fixed and the periodic runs repeated."
+  },
+  {
+   "experiment_id": "E0249",
+   "question": "With one round-off scale for pairs meeting across the join, what do the periodic runs do?",
+   "what_was_done": "Gave every pair's round-off limit a scale of at least the box width when the sides are periodic, in the searches and in the full overlap check (walls unchanged). Checked the event logs again and repeated the six periodic runs.",
+   "result": "The walled logs are still identical. The periodic logs first differ by a fraction of a trillionth of a time unit. Method on: 0.879, 0.961 and 0.981 cycles, so two layers a little further than with walls and one a little less far. Method off: one layer stops on the plate just after the first cycle, and the other two stall, at 4.0 and 6.1 cycles (with walls: 19.0 cycles, a stall at 5.0, and 51.0).",
+   "takeaway": "Periodic sides don't take the layers past the first cycle with the method, and make the plain engine end sooner. Most stopping pairs are away from where the walls were."
+  },
+  {
+   "experiment_id": "E0250",
+   "question": "Where does the large overlap of two free balls, reported when one periodic layer stopped, come from?",
+   "what_was_done": "Watched the two balls' gap, and one ball's gap to the plate, after each of the 3,934 events before the stop.",
+   "result": "After every event both gaps were at round-off or positive. The stop happened while the engine looked ahead from an event: the search for two rolling balls found them overlapping slightly later. The full check printed with the stop is evaluated at that later time, which carries the two free balls past their own collision, due before then.",
+   "takeaway": "There was no large overlap; the stop report misled. Worth knowing for every line that reads these reports."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Periodic sides don't get any test layer past its first cycle, and most stops are away from the walls; the runs this line asked for are done. May I close the line, leaving the periodic engine on its branch for other lines to use?",
+   "why_it_matters": "Closing a line you opened is your call; this one has answered its question, and every further run spends time on a settled point.",
+   "default_if_unanswered": "Keep the line active but run nothing more on it; a run started by the service will check that nothing is pending and stop."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Make the stop report evaluate its full overlap check at the time of the stopping event, not at the time the search looked ahead to (all lines on the rolling-contact engine).",
+   "rationale": "In this line the report showed a 6e-6 overlap that never existed; reading such reports wrongly could send a line after a fault that isn't there."
+  },
+  {
+   "direction": "Find out why two periodic runs stop on the plate just after the first cycle ends, when the clock is reset to the start of a cycle.",
+   "rationale": "The plate's round-off limit shrinks about twentyfold at the reset (it scales with time since the cycle began) while the plate's phase keeps the rounding of the whole cycle. Walled runs happened to pass 18 and 50 resets, but long runs on any line can meet it."
+  },
+  {
+   "direction": "For L0023 and L0025: judge rule changes on several seeds or small perturbations, not on a single run's stop time.",
+   "rationale": "A change of about one part in ten trillion in time moved a layer's stop from 1.002 to 0.981 cycles, as large as the effect measured here."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1145.0,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 2.6,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.6,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T19:54:00Z",
+  "actual_start": "2026-12-03T19:54:22Z",
+  "ended": "2026-12-03T21:09:00Z",
+  "interruptions": [],
+  "cpu_hours": 2.6,
+  "cores_available": 34,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none for the science. CPU: 1.0 hour for the comparison runs and 0.67 for the periodic reruns, measured from their own records; about 0.9 estimated for tests, event logs, stop-location runs and the trace. That includes about 0.5 hours wasted by a first version of the stop-location tool, which looped without output until its timeout. The layer processes got about a third of a core each, although the load was only 4 to 9 of 40 cores, so the twenty-minute CPU caps took about an hour of wall time. The previous run of this line stopped on the usage limit, which is what started this repair run. scheduled_start is when the service's prompt reached this run (to the minute); the service's own start time isn't visible. This worker has no pmset, ps, uptime or memory_pressure: load from /proc/loadavg (6.3 at the start), memory from /proc/meminfo (about 690 GB available); no sleep could be checked. A wake set for 21:35Z, when the reruns were expected to need collecting, will start one more run of this line; it has nothing to collect."
+ }
+}

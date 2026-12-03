@@ -308,6 +308,20 @@ Session summary: `sessions/2026-12-03-L0027-2.json`. The line's first run (Dec 3
   0.92, 0.99. Method off: 0.90, 0.94, 10.98 cycles against 18.97, 4.98, 50.98.
 - Four of six box stops are stacks or corner piles against a side wall moving with the plate.
   Pinned: `lines/L0027/pinned/box-vs-piston.md`. Asked Chris whether to close the line.
+### L0026 (periodic sides), removing the walls doesn't help: no layer past the first cycle, stops mostly away from walls (ran Dec 3 19:54Z, repair run started by the service)
+
+Session summary: `sessions/2026-12-03-L0026-2.json`. The line's first run stopped on the usage
+limit after registering its experiments; this run finished the work.
+
+- Periodic sides in x are in the rolling-contact engine (branch `method/roll-periodic`). A walled
+  box runs exactly as before, event for event (E0247).
+- Method on: periodic sides take the three L0023 test layers to 0.879, 0.961 and 0.981 cycles
+  against 0.801, 0.921 and 0.993 with walls (E0249, E0248). Method off: periodic sides end earlier
+  in all three (1.0 against 19.0 cycles; stalls at 4.0 and 6.1 against a stall at 5.0 and 51.0).
+- Most stops are not at a wall; only the f* 0.3 seed 1 same-instant loop sits at a wall.
+- The stop report's full overlap check is evaluated at the search's look-ahead time, so it can
+  show overlaps that never existed (E0250): a 6e-6 "overlap" in one periodic stop was that.
+- Asked Chris whether to close the line.
 
 ### L0019 (ride method), wide box can't start without the method; wedged capture and narrow group merges freeze earlier (ran Dec 3 16:52Z, started by Chris)
 
@@ -3535,6 +3549,8 @@ These are findings, not edits; the referee is his.
 
 - **Box, not piston (L0027), from the Dec 3 20:00Z run:** nothing planned; the line's
   question is answered (the box does not resolve the stalls). Waiting for Chris on closing it.
+- **Periodic sides (L0026), from the Dec 3 19:54Z run:** the runs are done; waiting on Chris
+  about closing the line (`lines/L0026/progress.md`).
 
 - **Collision sticker (L0025), from the Dec 3 16:55Z run:** give a chattering
   contact between two free balls a rule (question to Chris in the summary;

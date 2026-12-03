@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0026",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's answer can mostly be trusted: periodic sides don't get any of the three test layers past their first drive cycle with the rolling-contact method on, and with the method off they don't run further. The periodic code really does leave a walled box unchanged; I repeated that comparison and got the same result. Two things Chris should know. First, the only cycle of the rolling-contact method that ran to the end in this line gained about 0.1 units of energy that the energy audit can't account for, and the run never mentions it. Second, after the seam fix the periodic runs allow pairs a larger round-off overlap than the walled runs, and each layer was run only once. So the small 'a little further in two layers' differences and 'periodic sides end earlier' are not attributable to the sides, although the overall 'no, it doesn't help' still stands.",
+ "answers": [
+  {
+   "asked": "The sticking problems are wall-bound.  What happens if we don't have walls?  Implement periodic horizontal boundary conditions.  Run at the test locations and see if it reduces stalls etc.",
+   "verdict": "answered",
+   "finding": "The item matches the line's question word for word. The work was what the item asked for. Periodic sides were built, shown to change nothing in a walled box, and run at the three test layers of the parent line (Gamma 2, f* 0.3 seeds 1 and 2, f* 0.4 seed 1), with the rolling-contact method on and off. Both settings, walls and periodic sides, ran from the same starting state. The change acted: the periodic event logs first differ from the walled ones at the first collision with a side wall. The answer, 'no, not in a way that matters', replies to the question. Two limits apply to it. 'The test locations' was read as those three Gamma 2 layers (recorded as a decision). With the method on, those layers never stall: they stop on overlaps, plus one same-instant loop. So stall reduction could only be measured with the method off, one run per layer. The stalled grid conditions at Gamma 3.5 and 5 were not run. All the work served the item. The tracing of the stop report (E0250) was needed to read one periodic stop."
+  }
+ ],
+ "findings": [
+  {
+   "title": "The one rolling-contact cycle that ran to completion in this line gained about 0.1 units of energy the audit can't account for, and the run doesn't mention it.",
+   "detail": "In the first comparison, the f* 0.4 seed 1 layer with periodic sides and the method on finished one cycle (E0248, before the seam fix, data A0922). In that cycle the layer's energy changed by -232.53. The accounted terms add up to -232.63: plate work 286.70, dissipation, and the method's own work and losses. That leaves an unaccounted gain of +0.099. In every plain-engine cycle in this line the leftover is about 1e-12. No other method-on run, walled or periodic, finished a cycle, so this is the only audit of the method the line has. The summary, the progress notes, the line state and the pinned table all leave it out. The program's own checks require every completed cycle to pass the energy audit with no gains. 'Energy injection' is the first failure mode listed in DIRECTION.md.",
+   "action": "Say it in the line's notes and tell L0023, whose method it is. Recompute the leftover term by term for that cycle, then find which handler adds the energy: replay the cycle and audit after each event, or after every thousand events. Check whether walled method-on runs show the same gain once one of them gets through a cycle."
+  },
+  {
+   "title": "After the seam fix, periodic runs allow a larger round-off overlap than walled runs, so the method-on comparison was not run the same way on both sides.",
+   "detail": "The fix (decision D0253) gives every periodic pair a round-off limit scaled by at least the box width. The periodic pair stops therefore use a limit of 1.78e-14. Walled pairs mid-box use their own coordinates: 1.26e-14 at x near 10 and 8.8e-15 at x near 3, so walled pairs get a limit up to two times smaller. Two periodic runs then stopped at 1.006 and 1.028 times the larger limit. Under the walled scale they would have stopped earlier. Before the fix, the f* 0.3 seed 2 periodic run had stopped at 1.026 times a 1.47e-14 limit. The decision says the floor is 'at most what a walled box already allows a pair near its far wall'. That is true, but it is looser for every pair away from the far wall. Because the looser limit favours periodic sides, the negative answer survives. 'Periodic sides run two layers a little further' does not.",
+   "action": "Rerun the three walled method-on runs with the same box-width floor on the round-off limit. About five minutes of CPU, since they stop within one cycle; the walled loop run is capped at twenty minutes. Or drop 'a little further' from the state and the pinned table, and say the two settings used different limits."
+  },
+  {
+   "title": "Each layer and setting was run once, so 'periodic sides end earlier' with the method off, and the method-on differences, are single draws, not effects.",
+   "detail": "The run's own evidence shows a change at round-off size moves stop times. Before and after the seam fix, the periodic method-on stops moved by 0.008, 0.000 and 0.021 cycles. Periodic against walls the differences are +0.078, +0.040 and -0.012 cycles. So the summary's 'about the size of the swing a round-off-sized change causes' is true for two layers, but the largest difference is about four times the largest swing seen. That is the f* 0.3 seed 1 layer, the one whose walled run ended in the loop at the wall. With the method off, one of the three 'earlier' ends is a plate stop just after the clock resets at the first cycle. The run's own second proposed direction attributes that stop to the engine's clock reset, not to the sides. The run's third proposed direction asks other lines to judge on several seeds, but this line did not.",
+   "action": "If the line goes on: three to five slightly perturbed starts per layer, walls and periodic, method off (each capped as before), to show whether periodic sides really shorten plain-engine runs. Otherwise, reword the state's method-off sentence to say these are single runs and that one of the ends is the clock-reset plate stop."
+  },
+  {
+   "title": "'Most stops are not at a wall' rests on three walled runs.",
+   "detail": "With walls and the method on, one stop is in the middle of the box (x 9.8 to 10.3). One is 2.8 to 3.5 ball diameters from the left wall. The third is the loop at the right wall. Whether a pair under three diameters from a wall counts as 'at a wall' in a layer five balls deep is a judgment the run didn't argue.",
+   "action": "Say 'two of the three walled stops are not at a wall, one of them about three diameters away'. Better still, pool the walled stop positions L0023 already recorded."
+  }
+ ],
+ "checked": [
+  "The answer copies the line's question word for word, and the reading of 'the test locations' is recorded as a decision and listed under departures.",
+  "I compared the event logs again: with walls the new code matches the old engine event for event in all three layers (400,000, 35,033 and 33,659 events).",
+  "Periodic logs first differ from walled ones at events 253, 138 and 275, each a side-wall collision in the walled log, as reported.",
+  "All 96 data files cited by the four evidence files exist with the recorded size and SHA-256.",
+  "Every number in the summary's answer and experiments appears in the evidence files: cycles reached, stop kinds, the stop positions, and the events per cycle of the stalls.",
+  "The method-off 'stalls' are real stalls: each spent all but a few seconds of its twenty-minute CPU cap inside one cycle.",
+  "The trace of the apparent 6e-6 overlap (E0250) is consistent: the stop's full check is evaluated at the search's later time, and the outcome is recorded as falsifying the registered hypothesis, as it should.",
+  "Registrations of the four experiments precede their outcomes, and the seam fix was registered as a new experiment rather than by changing the comparison's registration.",
+  "The line's state has five statements, no history, and a `next` with no questions; the closing question is in the summary.",
+  "No claims were proposed or changed, so there are no claim verdicts.",
+  "program check passes; the data folder is 3.6 GB of a 15 GB limit, 56 GB of disk are free (floor 40), the scratch folder holds nothing of this line, active.jsonl has no entries of this line, and nothing was written outside the two allowed folders apart from tool lock files."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started within a minute of its prompt and ended after about 75 minutes, inside its 120. It finished every registered run and left no jobs running. The machine didn't limit the science: the CPU caps were chosen, not forced, and the method-on runs stop within one cycle anyway.",
+  "discrepancies": [
+   "This worker has no pmset, so sleep and wake can't be checked; the run said so.",
+   "The periodic reruns' cost is 0.75 CPU-hours in the outcome and 0.67 in run_conditions. The difference is probably the event-log comparisons; it's immaterial."
+  ]
+ }
+}
