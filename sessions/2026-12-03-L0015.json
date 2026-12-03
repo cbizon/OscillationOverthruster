@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "This run was started by this line's own timer to check the nudge loops above Gamma 4.6 and the f* 0.27 loop going up, and to label new steps once a loop has stored data. Four loops (f* 0.33, 0.57, 0.74, 0.84) have now finished Gamma 4.6 and the f* 0.27 loop has climbed cleanly to 4.45, but no job has ended, so there is no stored data to label yet and nothing was labelled.",
+ "experiments": [
+  {
+   "experiment_id": "E0185",
+   "question": "Have the nine uncapped nudge loops added steps above Gamma 4.6, and can they be labelled yet?",
+   "what_was_done": "Collected job status (all running) and read every step summary in the job mirrors with the progress script; snapshot in evidence/E0185/progress-20261203.json.",
+   "result": "Four loops finished their Gamma 4.6 step, at a cost of 55.3 (f* 0.33), 53.6 (0.57), 51.3 (0.74) and 37.5 (0.84) CPU-hours, and are now in Gamma 4.65 (2, 2, 3 and 22 of 25 cycles done). f* 0.65 is 14 cycles into 4.6, f* 0.38 is 20 cycles into 4.55, f* 0.30 is 7 cycles into 4.55. At f* 0.44 and 0.50 the second cycle at Gamma 4.6 has been running for about 62 hours without finishing. No step has an energy gain or audit failure.",
+   "takeaway": "Steps above 4.6 are now being added, about two days each where the loop is moving. Labels need each loop's data stored as an artifact, which happens when a job ends (7-day limit about Dec 7 17:50Z); until then there is nothing to label."
+  },
+  {
+   "experiment_id": "E0204",
+   "question": "How far has the f* 0.27 loop, restarted from Gamma 2.0 straight to 2.1, climbed?",
+   "what_was_done": "Read its step summaries in the mirror (evidence/E0204/progress-20261203.json).",
+   "result": "Every step from Gamma 2.1 to 4.45 going up completed, 25 cycles each, with no energy gains or audit failures; the 4.45 step cost 2.7 CPU-hours. It is in Gamma 4.5, two cycles done, with the third (expensive) cycle running since about 04:02Z.",
+   "takeaway": "No further freeze after the one at Gamma 2.05 going up. The loop is now reaching the Gamma range where the other loops' cycles became expensive."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When the loops reach the 7-day cluster limit (about Dec 7 17:50Z), continue each from its checkpoint, label the new steps with the same survey, and redraw the pinned diagram, marking the frozen f* 0.27 step and the step after it.",
+   "rationale": "This completes the upper half of the diagram Chris asked for; labels need stored data, which running jobs don't have."
+  },
+  {
+   "direction": "Replay the frozen f* 0.27 Gamma 2.05 step from its last whole-cycle checkpoint in a method line (L0001), recording the last events before time stops.",
+   "rationale": "Still the only freeze in these loops; it bears on whether skipping that step was safe."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1563.44,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T07:22:51Z",
+  "actual_start": "2026-12-03T07:22:51Z",
+  "ended": "2026-12-03T07:28:18Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0185",
+    "reason": "Nine uncapped nudge loops on Hatteras; by design they take days to weeks."
+   },
+   {
+    "experiment_id": "E0204",
+    "reason": "The f* 0.27 continuation is at Gamma 4.5 going up, then goes to 7.0 and back down."
+   }
+  ],
+  "limits_hit": "none. Weekly CPU is 1563.4 of 10,000 CPU-hours (16%), under 50%. This host runs Linux, so there is no pmset or uptime: cores come from /proc/loadavg (load 2.4 on 40 cores) and sleep could not be checked. No local jobs ran. scheduled_start is the time this run noted, because the runner's start time was not given. sequel-data/tmp was left alone (it holds other lines' files; B0014). Next timer set for Dec 4 about 07:24Z. The end time was taken after the last record commit; the summary is committed alone after it."
+ }
+}

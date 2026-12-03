@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-03",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this five-minute timer run. Every step, cycle count, cost and clean audit in its two snapshots matches the job mirror. Both challenges from the last review were answered. The run made no claims and labelled nothing, because no job has ended yet. One statement in the line's state no longer fits the data: the slow second cycle of Gamma 4.6 at f* 0.44 and 0.50 is described as a 'next' cycle, but it is the same cycle the old capped run never finished, and it has now run longer than the cost the line estimated for it.",
+  "findings": [
+    {
+      "title": "The line state's cost for the slow Gamma 4.6 cycle at f* 0.44 and 0.50 is out of date: the cycle has now run past its own 'at least about 59 CPU-hours' estimate without finishing.",
+      "detail": "The figure of at least about 59 CPU-hours comes from the old capped run (E0089). In 48 CPU-hours that run finished one cheap cycle at Gamma 4.6 and, by event count, about 0.81 of the expensive second cycle, and then the cap stopped it. The uncapped run (E0185) started again from the checkpoint after the first cycle. Its first-cycle summary has the same energy and momentum residuals and took only 108 CPU-seconds to reload. So the cycle it has been running for about 62 hours is that same second cycle, redone from its start. The state calls it 'the next one'. That reading suggests one expensive cycle was completed at about 59 hours and a second one is now running, but no expensive cycle at Gamma 4.6 has completed at either frequency. The 62 hours already run is more than the 59-hour estimate, so either the 0.81 fraction overstated the progress or the redo is running more slowly. Either way, the expensive cycle costs more than about 62 CPU-hours, and the 'month or more' for a step rests on a figure that is now too low.",
+      "action": "Reword the statement in the next line update. It should say that no expensive cycle at Gamma 4.6 has finished at f* 0.44 or 0.50, and that the second cycle has now run more than about 62 CPU-hours in the uncapped run after about 48 hours in the capped one. Drop the 'at least about 59' figure, or keep it only as the old capped-run estimate."
+    }
+  ],
+  "checked": [
+    "In the snapshot, the newest and last-finished step of all ten loops matches the step summary in the job mirror: Gamma, outcome, cycles done, CPU-hours, zero energy gains and no audit failures. Twenty-one of the twenty-two recorded files still match their checksums. The other one is the f* 0.84 step at Gamma 4.65, which is still running and has moved on from cycle 22 to cycle 23.",
+    "These numbers in the summary are right: f* 0.33, 0.57, 0.74 and 0.84 finished Gamma 4.6 at 55.3, 53.6, 51.3 and 37.5 CPU-hours, and are 2, 2, 3 and 22 cycles into 4.65. f* 0.65 is 14 cycles into 4.6, f* 0.38 is 20 cycles into 4.55, and f* 0.30 is 7 cycles into 4.55.",
+    "The f* 0.27 continuation (E0204) has a completed 25-cycle step at every Gamma from 2.1 to 4.45 going up, all with zero energy gains and no audit failures. The 4.45 step cost 2.7 CPU-hours. The 4.5 step is two cycles in, last written at 04:02Z.",
+    "The f* 0.44 and 0.50 second cycles at Gamma 4.6 began on Nov 30 at 17:47Z and 17:58Z, about 62 hours before the snapshot, as stated.",
+    "There are ten running jobs: the nine uncapped loops plus the f* 0.27 continuation. The original f* 0.27 job of the uncapped run ended on Dec 1 and was already recorded as an artifact.",
+    "Last review's challenges were answered. The Dec 3 line note corrects the Dec 2 counts to seven loops inside Gamma 4.6, two inside 4.55, and six that were 10 to 24 cycles into their step. The recorded end time of 07:28:18Z is one second before the summary's own commit, and the summary was committed alone, last.",
+    "The line update keeps the statements that still hold word for word. It changes only the progress statements for the nine loops and for the f* 0.27 loop, and the elapsed time on the f* 0.44 and 0.50 cycle.",
+    "There was no instruction and there were no Asked items, because the timer started this run. The run did only the check its timer was set for. No claims were proposed or changed, no claim on this line is open, and both experiments belong to this line.",
+    "program check passes. Weekly CPU is 1563 of 10,000 hours (16 percent). The latest approval, on Dec 2 at 00:50Z, is more than a day old.",
+    "Housekeeping: sequel-data is 2.8 GB against a 15 GB ceiling, free disk is 56 GB against a 40 GB floor, tmp/ is empty, and runs/active.jsonl is empty. Nothing was written outside the allowed folders during the run's window."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "This was a five-and-a-half-minute monitoring run with no local computing, so the machine limited nothing. Free disk of 56 GB and a load of about 2.5 on this host match the record. The host is Linux, so sleep can't be checked with pmset, as the summary says. The line now waits on the cluster loops. Steps above Gamma 4.6 take about one to two days each where loops are moving. The f* 0.44 and 0.50 loops are stuck in one cycle that has run for more than 62 hours, and all jobs reach their 7-day limit about Dec 7.",
+    "discrepancies": []
+  }
+}
