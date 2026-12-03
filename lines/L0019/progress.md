@@ -205,7 +205,7 @@ keep defaults: no baseline / no bulk statement at G3.5 f0.3 d15, G3.5 f0.5 d15, 
 ITEM 1, E0236 (Hatteras, unmodified engine, wide box, seeds 1-6, 120 cycles, 7-day limit,
 no cap, tools/ride_wide_record.py: surface in 250 columns every frame + (x,z) of all spheres
 4x per cycle, chunks in out/run/surface/ every 10 cycles). Jobs 167873-167878 = seeds 1-6.
-- At 17:25Z: seed 1 (167873) STOPPED, sphere pair overlap in cycle 1 after 38 CPU-s;
+- By 18:05Z FIVE OF SIX STOPPED: seeds 2, 3, 6 also overlapped (cycles 2, 1, 1). At 17:25Z: seed 1 (167873) STOPPED, sphere pair overlap in cycle 1 after 38 CPU-s;
   seed 5 (167877) STOPPED, frozen time in cycle 1 (phase 0.971) after 186 CPU-s.
   Seeds 2, 3, 4, 6 all still in cycle 0's resting-contact crawl at phase 0.935-0.947
   (14-36 slow episodes, 15 CPU-min each). Local pilot (seed 1, Linux): same crawl at
@@ -245,7 +245,9 @@ Pilots of next versions (local traces, G5 f0.3 d10; each control clean or same p
   dependent's group.
 - E0240 v2.8 (merge on >= 2 contacts between groups): FALSIFIED, froze cycle 26
   (t 9.9620): three groups in a ring, each pair touching once.
-- E0242 v2.9 (merge on any slow contact between groups): V29_RESULT
+- E0242 v2.9 (merge on any slow contact between groups): RUNNING at 18:05Z (pid 2250, 18 CPU-min, no freeze yet; earlier
+  versions froze within 2-5 min). runs/E0242/queue_lc.sh (pid 2774) then runs the five lc
+  runs with tools/ride_g5_run.sh if it passed cycle 46. Outcome next run.
 
 ## Status (Dec 3, 10:05Z run: started by the E0223/E0222 fallback timer)
 
@@ -401,4 +403,7 @@ Older status sections (Nov 30 to Dec 1) are in this file's git history.
 - Local (runs/active.jsonl): pid 1060 (E0237 nz0.5 sequence), 1221 (nz0.25), 2773
   (queue: nz0.75 after 1060), 2250 (E0242 v2.9 trace), 2774 (queue: v2.9 lc after 1221
   and the trace). All capped at 0.4 CPU-h per run; at most 3 processes at once.
-- Wake timer: WAKE_NOTE
+- Wake timer: program wake set for Dec 3 21:53Z (collect local runs, check E0236).
+- E0236 status at 18:05Z: seeds 1, 2, 3, 6 overlap (cycles 1-2), seed 5 frozen time,
+  seed 4 (167876) still in cycle 0. evidence/E0236-interim.json. Outcome inconclusive when
+  167876 ends. Question to Chris asked (wide-box baseline: C code on Mac, or landed start).

@@ -298,6 +298,24 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0019 (ride method), wide box can't start without the method; wedged capture and narrow group merges freeze earlier (ran Dec 3 16:52Z, started by Chris)
+
+Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line instruction.
+
+- Wide box (500 diameters, 5000 spheres, Gamma 3.5 f* 0.3 depth 10; E0236): the
+  unmodified engine fails on the layer's first landing. Five of six seeds stopped in
+  cycle 1 or 2 (four on overlapping spheres, one on frozen time), and the sixth is still
+  crawling in cycle 0. So there is no seed comparison and no wide-box baseline (items 1
+  and 2 not answered). I asked Chris how to get a wide-box baseline.
+- Wedged capture (ride v2.6; E0237, local): it doesn't remove the Gamma 5 freezes. It froze
+  earlier than cluster bounce at f* 0.3 depth 10 (cycle 11 against 51) and f* 0.5 depth 10
+  (41 against 43), and completed f* 0.3 depths 5 and 15. The on-top threshold at 0.25
+  gives the same picture so far; the 0.75 runs and f* 0.5 depth 15 are still running.
+- Merging riding groups that touch (E0239, E0240): each narrower rule freezes in a larger
+  locked loop of groups. Merging on any slow touch (v2.9, E0242) was still being traced.
+- B0012 closed per Chris's ruling. Two duplicate artifact records made by a git merge
+  were removed so program check passes (D0243, disclosed).
+
 ### L0019 (ride method), fallback timer, nothing to collect; Wave-4 wording narrowed (ran Dec 3 10:05Z, started by the service for a timer)
 
 Session summary: `sessions/2026-12-03-L0019-2.json`. No new instruction.
