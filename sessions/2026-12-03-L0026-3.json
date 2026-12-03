@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0026",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "The timer this line set to collect the periodic reruns and trace the large overlap in the f* 0.4 periodic run started this run, but the previous run (summary sessions/2026-12-03-L0026-2.json) had already done both. Nothing was pending: no jobs, no open challenges or claims on this line, so this run spent nothing and stopped.",
+ "experiments": [],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Make the stop report evaluate its full overlap check at the time of the stopping event, not at the time the search looked ahead to (all lines on the rolling-contact engine).",
+   "rationale": "In this line the report showed a 6e-6 overlap that never existed; reading such reports wrongly could send a line after a fault that isn't there."
+  },
+  {
+   "direction": "Find out why two periodic runs stop on the plate just after the first cycle ends, when the clock is reset to the start of a cycle.",
+   "rationale": "The plate's round-off limit shrinks about twentyfold at the reset while the plate's phase keeps the rounding of the whole cycle; long runs on any line can meet it."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1145.0,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.6,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T21:42:00Z",
+  "actual_start": "2026-12-03T21:42:52Z",
+  "ended": "2026-12-03T21:44:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. No jobs run. Load from /proc/loadavg (2.0 of 40 cores); memory from /proc/meminfo (about 690 GB available); this worker has no pmset, uptime or memory_pressure, so no sleep could be checked. scheduled_start is when the service's prompt reached this run (to the minute)."
+ }
+}

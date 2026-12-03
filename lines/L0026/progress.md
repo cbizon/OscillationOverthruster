@@ -36,7 +36,8 @@
 
 ## Jobs in flight
 
-None. A wake set for 21:35Z Dec 3 will start one more run; it has nothing to collect.
+None, and no timers set. The 21:35Z wake fired (run of Dec 3 21:42Z, summary
+`sessions/2026-12-03-L0026-3.json`): nothing to collect, nothing run.
 
 ## Next
 
