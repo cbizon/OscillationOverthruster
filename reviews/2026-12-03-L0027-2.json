@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-03",
+  "line_id": "L0027",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted: making the side walls move up and down with the plate (a shaken box) does not resolve the stalls on the three small 2D test layers, with or without the rolling-contact method. I tried four new random layers myself without the method, and the box again stopped much sooner than stationary walls in all four. Two things to know. The added reading that the box 'moves the stalls to the walls' has no stationary-wall comparison behind it, because only the box stops were traced. And this run edited two already-committed decision records in place, against Chris's Dec 3 ruling, without saying so in the summary.",
+  "findings": [
+    {
+      "title": "The takeaway that the box 'moves' the stalls to the side walls is not shown, because where the stationary-wall runs stopped was not traced.",
+      "detail": "The summary, the pinned table and the line's state say four of the six box stops are at a side wall, and the experiment summary concludes the box moves the stalls to stacks and piles against a wall. The registration (E0246) said each run would be judged on whether a wall takes part in its stop, and listed 'they stop on the same kind of event at a wall' as a falsifier. But only the six box stops were traced. For the stationary-wall runs, the evidence gives a location for only one: with the method on, layer f* 0.3 seed 1 looped next to the right wall. So stationary walls also stall at a wall at least once, and there is no count to compare against the box's four of six. The main answer (no resolution) does not depend on this. The 'moves them' reading does.",
+      "action": "Trace the six stationary-wall stops with the same tool used for the box stops (the runs are kept in artifact A0919; the method-on ones take seconds to replay up to the stop), and report how many involve a wall. Until then, drop 'it moves them' from the line's text, or say it is unmeasured for stationary walls."
+    },
+    {
+      "title": "Two committed decision records were edited in place, against Chris's ruling, and the session summary does not say so.",
+      "detail": "Decisions D0249 and D0250 were committed at 19:19 by the service's 'Unfinished' commit. This run then removed their line_id field in place in a new commit (recorded as D0255). On Dec 3, Chris ruled on the earlier blocker about repairing records (B0012): after a commit, append a correction and never rewrite history, even on an unmerged branch. D0255 acknowledges the conflict and says it is 'disclosed in the session summary for Chris to judge'. The summary only says the run 'fixed' two records the schema rejects; it does not mention the ruling or that this departs from it. Only that one field changed, and an appended record really cannot make an invalid record valid, so the edit was probably the only way to make program check pass. That is a gap in the rules for Chris to close, not the agent's to decide alone.",
+      "action": "In the next run's summary, state the departure plainly. Record a blocker or question asking Chris how a schema-invalid record committed by the service should be repaired, since appending a correction cannot fix it."
+    },
+    {
+      "title": "The recorded CPU time includes an estimate, and the listed interruption lies before this run began.",
+      "detail": "The run conditions give 1.6 CPU hours: 1.40 hours measured from the twelve runs' own process times, which I confirmed by summing them, plus an estimated 0.2 hours for event logs and traces. CLAUDE.md asks for measured CPU, not estimates. The single interruption listed (19:19 to 20:00) is the previous run hitting its usage limit before this run started at 20:00, not a stop within this run. Both are disclosed, and neither affects the science.",
+      "action": "Measure trace and event-log CPU from the processes' own times in future, or report only the measured part."
+    }
+  ],
+  "checked": [
+    "Both 'asked' items match the line's opening instruction word for word.",
+    "The box switch acted: with stationary walls the new branch's event logs match the unchanged engine byte for byte (same checksums, 400,000 events with the method on and 96,053 with it off), and the box run first differs after the first wall collision.",
+    "The code change is limited to the side walls' vertical velocity in the wall collision law, with the walls' work booked as its own energy term and losses measured in the wall's frame. Wall positions, event search and the method's wall-contact approach speeds (horizontal) are untouched.",
+    "Every cycles-reached figure in the summary, state and pinned table matches the evidence file. The twelve runs' recorded process times sum to 1.40 CPU hours.",
+    "The energy audit closes to round-off in all twelve runs: the largest residual is about five parts in a hundred billion. The walls' work is small (about 3 against about 557 for the plate per cycle in the run that went furthest).",
+    "All 37 data files listed in the evidence match their recorded SHA-256 checksums.",
+    "My own check, eight runs of at most two CPU minutes each on new random layers (f* 0.4, seeds 3 to 6, method off): stationary walls ran 168, 19, 87 and 99 cycles before an overlap stop; the box reached only 13, 3, 3 and 2 cycles, three of them still creeping at the CPU cap. The 'box stops far sooner without the method' statement holds beyond the three original layers.",
+    "The registration's 'at' time (19:00) precedes the layer runs (from 20:05). Only the switch check's event logs (19:03) were written before the service committed it at 19:19.",
+    "The stop overlaps are 1.01 to 1.39 times the round-off limit in both wall settings, so the comparison uses the same tolerance on both sides.",
+    "program check passes. The newest approval dates from Dec 2, none in the last day. The two artifacts it flags belong to other lines.",
+    "Housekeeping: the data folder is 3.6 GB of the 15 GB limit and 56 GB of disk is free (floor 40). No jobs of this line are left in active.jsonl. The leftovers in tmp/ belong to other lines (L0019, L0025). I found nothing written outside the two project folders apart from the uv tool cache.",
+    "The line's state has five statements, its 'next' holds no question, and the one thing it waits on Chris for (closing the line) is asked in the summary's questions."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "What happens if we simulate a shaken box instead?  Run the test conditions with a vertically moving sidewall.",
+      "verdict": "answered",
+      "finding": "Answered on the reading that 'the test conditions' are L0023's three 2D test layers, run with and without the rolling-contact method. The reading is recorded (D0250) and disclosed. The 3D survival case was not run, also disclosed. The runs tested something: the box output differs from stationary walls from the first wall collision. The answer, that the box stops as early or earlier, matches the evidence, and my four extra layers confirm it without the method. The secondary claim that the box moves the stalls to the walls is unsupported (first finding). No work went to anything not asked."
+    },
+    {
+      "asked": "For this first run: write the line's progress notes, say in the summary how you read the definition above and what you will do first, and begin.",
+      "verdict": "answered",
+      "finding": "The progress notes exist. The summary states the reading (walls given the plate's vertical velocity; test layers from L0023) and the first step (a switch, shown to act). The work went well beyond 'begin' and reached the line's closing condition."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started within a minute of its scheduled time and finished in about 72 minutes, inside its limit. It completed all twelve planned runs at the registered CPU cap, three at a time instead of four to respect the shared 10-core limit, which cost time, not science.",
+    "discrepancies": [
+      "CPU is reported as 1.6 hours, of which 0.2 is an estimate; the measured layer-run CPU is 1.40 hours.",
+      "The listed interruption (19:19 to 20:00) is the previous run's end, before this run's start, not an interruption of this run.",
+      "This Linux worker has no pmset, so sleep and wake could not be checked; the load average at review time was about 3 to 4 on 40 cores, consistent with the recorded availability."
+    ]
+  }
+}

@@ -298,6 +298,16 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0027 (Box, not piston), the shaken box does not resolve the stalls (ran Dec 3 20:00Z, started by the service for repair)
+
+Session summary: `sessions/2026-12-03-L0027-2.json`. The line's first run (Dec 3, ~19:00Z) ran out of usage before it could summarize. This run fixed its two invalid decision records (D0255) and finished the work.
+
+- Shaken box against piston on the three 2D test layers (E0246): side walls moving with the
+  plate (a switch on the rolling-contact code, branch `method/box`) stop the runs as early as
+  stationary walls, or earlier. Method on: 0.84, 0.82, 0.93 of the first cycle against 0.80,
+  0.92, 0.99. Method off: 0.90, 0.94, 10.98 cycles against 18.97, 4.98, 50.98.
+- Four of six box stops are stacks or corner piles against a side wall moving with the plate.
+  Pinned: `lines/L0027/pinned/box-vs-piston.md`. Asked Chris whether to close the line.
 ### L0026 (periodic sides), removing the walls doesn't help: no layer past the first cycle, stops mostly away from walls (ran Dec 3 19:54Z, repair run started by the service)
 
 Session summary: `sessions/2026-12-03-L0026-2.json`. The line's first run stopped on the usage
@@ -3537,6 +3547,8 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Box, not piston (L0027), from the Dec 3 20:00Z run:** nothing planned; the line's
+  question is answered (the box does not resolve the stalls). Waiting for Chris on closing it.
 - **Periodic sides (L0026), from the Dec 3 19:54Z run:** the runs are done; waiting on Chris
   about closing the line (`lines/L0026/progress.md`).
 
