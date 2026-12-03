@@ -1,7 +1,10 @@
 """Gap between the way up and the way down for a settle-then-step loop (E0090),
 compared with the fixed-rate loops in evidence/E0069-results.json.
 
-usage: settle_loop_gap.py LOOPDIR EXPERIMENT_ID OUT_JSON
+usage: settle_loop_gap.py LOOPDIR EXPERIMENT_ID OUT_JSON [WHAT]
+
+With WHAT (a description of the loop), the comparison with the f* 0.44
+fixed-rate loops (E0069) is left out: use it for any other loop.
 
 Per step (one step directory each, frames at 32 per cycle, frame 0 dropped):
   A_step   corrected band amplitude over all the step's frames (the registered
@@ -26,6 +29,7 @@ FPC = 32
 loop = Path(sys.argv[1])
 exp_id = sys.argv[2]
 out_path = Path(sys.argv[3])
+WHAT = sys.argv[4] if len(sys.argv) > 4 else None
 SEQ = Path(__file__).resolve().parent.parent
 
 
@@ -69,8 +73,8 @@ top = int(np.argmax([r["gamma"] for r in rows]))
 for r in rows:
     r["branch"] = "up" if r["step"] <= top else "down"
 
-fixed = json.loads((SEQ / "evidence" / "E0069-results.json").read_text())
-fixed_by_g = {round(t["gamma"], 2): t for t in fixed["table"]}
+fixed = None if WHAT else json.loads((SEQ / "evidence" / "E0069-results.json").read_text())
+fixed_by_g = {} if WHAT else {round(t["gamma"], 2): t for t in fixed["table"]}
 
 table = []
 for g in sorted({r["gamma"] for r in rows}):
@@ -104,7 +108,7 @@ def summ(key):
 res = dict(
     experiment=exp_id,
     interim=False,
-    what=("Settle-then-step loop at f* 0.44 (Gamma 1.9 to 2.6 and back, stopping rule D0056): "
+    what=WHAT or ("Settle-then-step loop at f* 0.44 (Gamma 1.9 to 2.6 and back, stopping rule D0056): "
           "cycles each step took, and the gap (way down minus way up) in the corrected band "
           "amplitude A, over the whole step (registered measure) and over the last 100 cycles "
           "(the window judged settled). Compared with the 25, 100 and 400 cycles-per-step gaps "
@@ -124,7 +128,7 @@ res = dict(
         worst_energy_residual=max(r["worst_energy_residual"] for r in ramp),
         whole_step=summ("settled"),
         last100=summ("settled_last100"),
-        fixed_rate_largest_gap={k: v["largest_gap"] for k, v in fixed["summary_by_cycles_per_step"].items()},
+        fixed_rate_largest_gap=None if WHAT else {k: v["largest_gap"] for k, v in fixed["summary_by_cycles_per_step"].items()},
     ),
     files=files,
 )
