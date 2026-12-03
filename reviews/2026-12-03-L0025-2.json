@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0025",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run did what its one item asked: it wrote the progress notes, explained how it read the definition, and began. Its numbers match the evidence, and two runs I repeated came out identical. Its account of overlaps is wrong, though. The run, the line's state and the pinned algorithm page say every stop was the round-off overlap check, apart from one probe that left a gap of 2.4e-10. In fact the rest-speed comparison runs stop with balls up to 1.7e-4 diameters into each other, and the sticker run at 4 collisions stopped at 2.4e-4. So the comparison that makes the new trigger look good is against a baseline that is itself broken. Also, the trigger's gain over the engine with no contact method shows in only two of the three test layers.",
+ "answers": [
+  {
+   "asked": "For this first run: write the line's progress notes, say in the summary how you read the definition above and what you will do first, and begin.",
+   "verdict": "answered",
+   "finding": "The item is copied word for word from the line's instruction file. The progress notes exist and the summary explains how the definition was read. The work began with a measurement, made with no contact method, of whether collision rate separates lasting contacts from ordinary bouncing, and then a first version of the trigger was built and run, so the change was tested. It acted: in the longest run it did nothing until the cycle where the engine with no method stops, then fired over a million times. The two extra experiments (a wider box, and a probe that freezes a wedged ball) were not asked for by name. Both bear directly on what stops the layers, and the run said so under departures. No time went to unrelated work."
+  }
+ ],
+ "findings": [
+  {
+   "title": "The run calls every stop a round-off overlap, but the rest-speed comparison runs and the 4-collision sticker run stop with balls deeply into each other.",
+   "detail": "Each overlap stop records a scan of the whole layer at that moment. In five of the six rest-speed comparison runs (both box widths) that scan finds two balls overlapping by between 1.2e-6 and 1.7e-4 diameters. That is up to ten billion times the round-off limit of about 1e-14. The sticker with 4 collisions on f* 0.3 seed 2 stopped after 40 cycles with two balls 2.4e-4 into each other and a ball 1.3e-7 into the plate. At the chosen setting of 8 collisions, the sticker stops really are at round-off: 1.01 to 1.1 times the limit. I reran the rest-speed run at f* 0.4 and got the same stop, the same 1.16e-6 overlap between balls 37 and 30. The pinned algorithm page says 'every stop so far is the round-off overlap check or the CPU cap', and the line's state presents the probe's 2.4e-10 as the only real overlap. Neither is true. Separately, the overlap search itself reports depth 0 in these runs while the scan finds a deep overlap between a different pair, which has not been explained.",
+   "action": "Trace one deep overlap: the rest-speed run at f* 0.4 seed 1 stops after 0.15 CPU seconds. Say whether it is a real overlap or a bug in the scan's reading of a held ball's position. Correct the pinned page and the state either way. Add the deepest overlap from the scan to each run's record, so a stop's kind isn't read from the search's depth alone."
+  },
+  {
+   "title": "The rest-speed comparison is not shown to be the parent line's method, and its failures make the 'supported' result for the first sticker (E0235) weak.",
+   "detail": "The rest-speed rule (E0235) was registered as the like-for-like comparison: 'at least as far as with the rest-speed rule'. On this branch it completes no cycle in any layer at either width, stopping at 0.80, 0.86 and 0.95 of the first cycle. The rolling-contact line (L0023) last reported its method reaching 0.80, 0.92 and 0.99 of the first cycle, with overlaps only 1 to 2 percent over the limit. Only the first layer matches. Beating a baseline that ends in a deep overlap inside its first cycle tells little about the trigger. The fairer comparison, the engine with no contact method, gives 18 against 18 (the same stopping moment), 12 against 4, and 509 against 50. So the trigger helps in two of the three layers. In the first it changes nothing: 99 of 100 balls were free at its stop.",
+   "action": "Run the parent's code at the commit the branch was made from, on the three layers, beside the rest-speed setting on this branch. Either show they are the same, or find what differs. In the line's state and headline, put the comparison against no method first."
+  },
+  {
+   "title": "How far the layers get depends strongly on the two set constants, which were chosen on the same three layers they are tested on.",
+   "detail": "At a burst gap of 1e-7 period no ordinary collision reached number 8 of its burst. At 1e-6 period, 647 already did in one layer, so the empty band is less than a factor of ten wide in the gap. The gap of 1e-7 was added after the two registered gaps failed. The run says so. Changing the count changes everything. With 16 collisions the layers reached 185 and 830 cycles, against 12 and 509 with 8, though both 16-collision runs were stuck in a single burst of two to four million collisions when the CPU cap ended them. With 4 collisions one layer ended on the deep overlap above, and an approach speed of 5.1 times the square root of gravity times diameter was removed. Under the program's rule that a method adds no tuned constants the result depends on, this needs saying plainly. The state calls the constants 'in a measured empty band' without saying how narrow the band is or how much the outcome moves with them.",
+   "action": "Measure the empty band at a neighbouring driving condition the constants were not chosen on (another Gamma or f*). Report cycles completed against the collision count and the gap as a small table in the state's place in the progress notes."
+  },
+  {
+   "title": "The method still puts energy in: up to 4.8 percent of the plate's work in one run.",
+   "detail": "The inherited rule that a held ball is not moved by what presses on it is booked as work done by given paths. That was 10,734 against 223,510 of plate work (4.8 percent) in the 16-collision run on f* 0.3 seed 2, and 2,787 of 359,789 (0.8 percent) in the 509-cycle run. The books close to round-off only because this work is booked. It is the energy-injection failure that the program's direction document names. The run does list it as a deviation. This finding only records that the energy audit, as the program defines it, is not passed.",
+   "action": "Keep it in the state as a deviation, and track the share per run beside the cycle counts until the inherited rule is replaced."
+  },
+  {
+   "title": "The state says all layers in the 20.5-wide box stop 'on a row of 16 touching balls in the same way', but only one of the three stops was examined.",
+   "detail": "The wide-box experiment (E0238) lists the contacts in a burst only for the sticker's stop on f* 0.3 seed 2. The other two stops were not looked at. The run's own outcome text says 'the one stop examined'. The summary also says 'four to seven percent' of ordinary collisions were 16th or later in a burst at a gap of 1e-4 period; the evidence gives 3.1 percent for f* 0.4, so it is three to seven.",
+   "action": "In the next state, say 'in the one stop examined', or examine the other two stops."
+  },
+  {
+   "title": "The line's state carries detail that belongs in the progress notes.",
+   "detail": "The six statements hold collision tallies such as '20,684 of 35,835 and 5,254 of 28,653', three triples of cycle counts, and a run-on list of five deviations with their numbers. That is close to the limit and reads as a log. The key points (the trigger detects bursts; no layer runs through; free-ball bursts are what stop it; the deviations to judge) would fit in far fewer words.",
+   "action": "Rewrite the state at the next run as findings only, and leave the counts to the progress notes and evidence."
+  },
+  {
+   "title": "The line ran more processes at once than the core budget allows.",
+   "detail": "The summary says that for about fifteen minutes eleven or twelve of this line's processes were alive at once, against a limit of ten cores for everything on the machine. Other lines' jobs were also running, so the true total was higher. It was disclosed. The run's own tally puts the CPU these processes actually used at about two cores, but the rule counts what was started, not what was used.",
+   "action": "Count all lines' live jobs (the shared list of running jobs) before starting runs, and queue runs instead of starting them together."
+  }
+ ],
+ "checked": [
+  "The single item under Asked is copied word for word, and the summary answers it.",
+  "Each of the four experiments was registered before its first data file appeared.",
+  "Every file listed in the four evidence files exists with the recorded size and checksum (77 files).",
+  "The collision-burst tallies in the summary and state (614,752 and 1,019,290 collisions in complete cycles; none reaching number 8 at a gap of 1e-7 period; 20,684 of 35,835 in the first layer's stopping stretch) match the evidence.",
+  "Counting collisions changed nothing: with it on and off the f* 0.4 layer has the same stop time and the same 1,160,866 events.",
+  "The engine with no contact method stops after 18 and 50 cycles on overlaps 1.07 and 1.08 times the round-off limit, matching what the parent line reported.",
+  "Rerunning the sticker on f* 0.3 seed 2 reproduced its stop exactly (12 cycles, the same pair, the same time), and rerunning the rest-speed comparison at f* 0.4 reproduced its stop and its overlap exactly.",
+  "The run's misses are reported in the evidence: the registered burst gaps failed, the gap of 1e-7 was chosen afterwards, CPU caps were cut, and three runs were stopped by hand.",
+  "No claims were proposed or changed, and no challenge was open on this line.",
+  "program check passes; the latest approval is from December 2, not the last day.",
+  "Free disk is 56 GB (floor 40) and the data folder is 3.1 GB (ceiling 15).",
+  "The scratch folder holds three items, all written by other lines (L0019 and others), none by this run."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "strained",
+  "assessment": "The run started at 16:54 and ended at 17:52, well inside its two-hour limit. Other lines' jobs held each of its runs to about a quarter of a core. Because of that, two registered burst gaps and the box width of 21 were not run, three runs were stopped by hand, and several comparison runs had their CPU caps cut to a third or a quarter. The run reports all of this. The recorded disk and load figures match the machine.",
+  "discrepancies": [
+   "An earlier attempt at this line's first run, at 14:58, ended at once on a usage limit, according to the service log. The summary doesn't mention it, though the run may not have been able to see it.",
+   "The machine is a Linux worker with no pmset, so sleep and wake can't be checked. The run said this, and recorded no interruptions."
+  ]
+ }
+}
