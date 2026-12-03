@@ -95,6 +95,23 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
     300 cycles then 0.53 -> 0.444, ~0.016 per 100 cycles at the end. Down 1.95
     collapses 0.34 -> 0.06 in 100 cycles. Outcome 'supported' by the rule
     (gap at one Gamma only), single gap continued as E0228 (D0222, D0223).
+- **E0163 (f* 0.30 loop) collected Dec 3 05:30Z** (job 166481, A0892,
+  73.04 CPU-h, all 25 steps, 6650 cycles). Fetched A0892:out/loop (348 MB;
+  the loop dir is out/loop/loop), tools/settle_loop_gap.py DIR E0163
+  evidence/E0163-results.json WHAT; tools/l0017_shape_survey.py
+  f030=DIR:25 -> evidence/E0163-shape.json, -shape-strip.png; drift fits
+  -> evidence/E0163-onset-detail.json. Outcome **falsified** on (iii).
+  - All settled (200 to 450 cycles), 0 slow episodes, worst residual 6.2e-12.
+  - Squares: 11 of 14 patterned steps (2 mixed: down 1.9, 1.95; 1 stripes:
+    up 1.9, a curved square lattice by eye); wavelength 33 D.
+  - Last-100 gap: 1.85 0.826 (up 0.071, down 0.897), 1.9 0.148 (0.954 /
+    1.102), 1.95 0.082 (1.029 / 1.111); elsewhere -0.012..+0.037. Up forms
+    pattern at 1.9 within 50 cycles; down vanishes at 1.8 (0.67 -> 0.05 in
+    150 cycles).
+  - 1.85 not steady: up 200 cycles, blocks 0.055 -> 0.083, slope +0.035 /
+    +0.012 per 100 (last 100 / 200 cycles); down 350 cycles, 0.98 -> 0.886,
+    slope -0.016 / -0.011. Down 1.85 picture: square patch beside flat area.
+  - Both 1.85 branches continued 1000 cycles: E0230 (D0227).
 - **E0202 (two more 1.85 quench seeds) collected Dec 3** (A0780 seed 16,
   A0782 seed 17; 7.39 + 7.88 CPU-h). Both 1.85: locked squares, A last 100
   1.520 / 1.523, wander 0.003 / 0.006; A cycles 100-200 after the drop 1.378 /
@@ -126,9 +143,10 @@ chaotically.
 | experiment | f* | job | Gammas | cap |
 | --- | --- | --- | --- | --- |
 | E0228 | 0.38 | 167706, submitted Dec 3 02:12Z from b38f940, 3-day limit, ~9 CPU-h, ends ~11:30Z Dec 3 | continues E0145's way-down Gamma 2.0 step (step 18) as new step 19 for a fixed 1000 cycles (input A0891:out/loop, steps 0-18 copied) | per step 200 CPU-h (guard) |
+| E0230 up | 0.30 | 167727, submitted Dec 3 05:33Z from a5d7830, 3-day limit, ~9 CPU-h | way-up Gamma 1.85 (step 5) continued as new step 6, fixed 1000 cycles (input A0892:out/loop, steps 0-5 copied); started step 6 OK | guard 200 CPU-h |
+| E0230 down | 0.30 | 167728, submitted Dec 3 05:33Z from a5d7830, ~11 CPU-h | way-down 1.85 (step 19) continued as new step 20, fixed 1000 cycles (steps 0-19 copied) | guard 200 CPU-h |
 | E0146 | 0.33 | 166324 | 1.6 to 2.2 and back, step 0.05 (25 steps) | 95 CPU-h total and 20 CPU-h per step |
 | E0147 | 0.27 | 166325 | 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.0, 2.1, 2.2 and back (17 steps) | 95 CPU-h total and 20 CPU-h per step |
-| E0163 | 0.30 | 166481 | 1.6 to 2.2 and back, step 0.05 (25 steps) | none (60 per step) |
 
 E0145 to E0147 were submitted Nov 30 01:45Z from commit 2959c0d; E0162 and
 E0163 Nov 30 04:14Z from adee3fe. All have a 5-day wall limit, store height
@@ -192,6 +210,16 @@ E0147 (0.27) on step 16 (1.6), its last; E0163 (0.30) on step 24 (1.6), its
 last. E0228 started step 19 from step 18's checkpoint.
 
 ## Next
+
+00. When the E0230 jobs end: fetch both (A....:out/loop), continuity check
+   (first stored field of the new step = last of step 5 / step 19; copied
+   steps' checksums = A0892's, sha256 in evidence/E0163-shape.json), last-100
+   amplitude, means of cycles 600-800 vs 800-1000, 25-cycle blocks, shape,
+   snapshots. Judge by E0230's registration (gap <= 0.06 closed; >= 0.5 with
+   both branches level within 0.03 held; else unresolved). Write E0230's
+   outcome (E0163's stays falsified by its rule). Redraw the plot with the
+   continuations replacing the 1.85 points (add to new_series, as for quench
+   continuations) and drop the E0163 NOTE.
 
 0. When E0228 ends: fetch A....:out/loop, check continuity (first stored
    field of step 19 equals the last of step 18; copied steps' checksums equal

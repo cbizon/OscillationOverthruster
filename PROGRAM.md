@@ -1167,6 +1167,28 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f* 0.30 loop collected: a gap at Gamma 1.85 to 1.95 (ran Dec 3 05:28Z)
+
+Started by the service (job 166481 ended). Summary: `sessions/2026-12-03-L0017.json`.
+
+- Current state: the settle-then-step loop at f* 0.30 without friction
+  (E0163, one seed) finished all 25 steps, every one settled (200 to 450
+  cycles), no slow episodes, clean energy audits. It makes squares (11 of 14
+  patterned steps, wavelength 33 D). Unlike f* 0.44 and 0.38, the way down
+  sits above the way up at three neighbouring Gammas over the last 100
+  cycles: 1.85 (0.07 up, flat; 0.90 down, squares), 1.9 (0.95 against 1.10)
+  and 1.95 (1.03 against 1.11). The pattern appears at 1.9 on the way up and
+  vanishes between 1.85 and 1.8 on the way down. By the registered rule the
+  no-hysteresis prediction is falsified; one seed, one contact method, so no
+  claim. Evidence `evidence/E0163-results.json`, `-shape.json`,
+  `-shape-strip.png`, `-onset-detail.json`.
+- Both 1.85 steps were still drifting toward each other, so each is run a
+  fixed 1000 cycles more (E0230, D0227; Hatteras jobs 167727 way up, 167728
+  way down, about 20 CPU-hours together).
+- Pinned amplitude plot gains an f* 0.30 panel; quench legend reworded to
+  "pattern from Gamma 2.2" (checker, Dec 2).
+- Next: collect E0228 (f* 0.38, ~11:30Z) and E0230; judge both gaps.
+
 ### L0017 (slow loops), f* 0.38 loop and the Gamma 1.85 repeat seeds collected (ran Dec 3 02:04Z)
 
 Started by the service (job 166323 ended). Summary: `sessions/2026-12-02-L0017-2.json`.
