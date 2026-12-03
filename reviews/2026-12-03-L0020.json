@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's numbers can be trusted: I reproduced the five-seed engine spread from checksummed data, and the fifth engine seed that now lets stiffness 1e10 with 20 kicks pass at 60,000 spheres, Gamma 6, is a sound run. Its extra cost is a burst in one early cycle, not a different steady state. But the line's lead statement, that this setting 'passes every check that has been run', claims more than the evidence supports. One of its three seeds fails the referee's own bulk check at Gamma 6 in both windows, over cycles 60 to 120 by more than any engine seed does. The pass rests on the line's own seed-spread rule, which was set after the data were seen, and that rule passes only by about one deviation once the fifth engine seed is added. Chris should read 'passes' as 'passes the line's substitute rule, narrowly', pending the four seeds still running.",
+ "findings": [
+  {
+   "title": "The line's lead statement says stiffness 1e10 with 20 kicks 'passes every check that has been run', but one of its seeds fails the referee's bulk check at Gamma 6",
+  "detail": "At 60,000 spheres, Gamma 6, f* 0.84, grapenuts seed 1 at this setting fails the referee's block rule in both windows: +3.96 block deviations over cycles 20 to 120, and +4.41 over cycles 60 to 120. No engine fresh start fails over cycles 60 to 120 (largest +3.46). The run itself records this (outcome of E0213). The setting passes only by the line's own substitute rule (D0197: the three-seed mean within 3.61 engine seed-to-seed deviations), and that rule was set after the first numbers were seen. Under it, the worst comparison, vertical kinetic energy over cycles 60 to 120, was -3.9 deviations with four engine seeds (a fail). It is -2.4 with five because engine seed 5 happens to be the lowest of the five. Two of grapenuts' three seeds lie below every engine seed in that quantity, and the third lies just above the lowest. So the deficit (0.045 percent) is small but consistent. The later bullets of the line's state disclose most of this. But the first bullet, and the first sentence of the summary's first answer ('passes every check that has been run', 'agrees with sequel's engine wherever the engine runs'), are what Chris reads first, and they do not hold as written. The departures of the first answer name the rule, but not that a seed fails the referee's check.",
+   "action": "Reword the line's first state bullet to: 'Stiffness 1e10 with 20 kicks passes every check except the referee's block rule for one of three seeds at 60,000 spheres, Gamma 6; it passes there by the line's seed-spread rule (D0197), with its worst quantity at -2.4 of the 3.61 allowed.' Keep the four-to-five-seed history in the later bullet. When the line proposes closing, put the substitution of D0197 for the referee's block rule at this condition to Chris as an explicit item, since 'all of our checks' is Chris's phrase."
+  },
+  {
+   "title": "The budget figure in the summary (1,180 CPU hours) is about 310 below what program check reports (1,491)",
+   "detail": "program check run after the session reports 1,490.88 of 10,000 CPU hours this week. The gap is roughly the cost of the four outcomes this run itself recorded (about 246 CPU hours) plus one other line's job recorded at 05:25Z (73 CPU hours). This suggests the figure was taken before the run's own records were written. The weekly budget is at 15 percent either way, so no threshold was crossed.",
+   "action": "Take the budget figure from program check after the last ledger record is written, as the previous review asked."
+  },
+  {
+   "title": "The engine's 'seven-fold' cost spread at Gamma 6 comes from a burst in one early cycle of one seed, not from its steady running",
+   "detail": "Engine seed 5's audit shows 89,411 events per sphere in cycle 3 against a median of 81 per cycle. From cycle 7 on it runs at about 138 events per sphere per cycle, the same as seed 6. Its 153 CPU seconds per cycle average therefore reflects one settling burst. The line's state and the cost answer set grapenuts' 43 to 45 against 'the engine's 21 to 153, whose own cost varies seven-fold between seeds'. That is true as an average over 120 cycles, but it says nothing about which code is cheaper once settled. The same burst shows this seed is otherwise normal: its bulk means sit inside the other four seeds' scatter (vertical kinetic energy -2.5 of their deviations), so including it in the spread is legitimate.",
+   "action": "In the cost table, give the engine's Gamma 6 cost per cycle over cycles 20 to 120 (or 60 to 120) beside the whole-run average, and say that seed 5's excess is a burst in cycle 3."
+  },
+  {
+   "title": "The engine-to-grapenuts cost ratios in the 2D grid are not in any evidence file",
+   "detail": "The summary's '2.7 to 3.8 times', '2.5 to 3.2 times' and 'about the same' come from dividing the per-run cost columns of the pinned tables. I recomputed them from those columns and they are right. But the cost summary written this run (evidence/L0020-cost-summary-2026-12-03.json) has an empty 'engine_2d_per_cycle' field, so the ratios themselves appear nowhere in evidence.",
+   "action": "Fill engine_2d_per_cycle in tools/tune_cost_summary.py and write the ratios into the next cost summary."
+  },
+  {
+   "title": "This run's ledger records were first written with a time eighteen minutes in the future, then edited in place",
+   "detail": "The registration, the four outcomes and the two decisions were committed at 05:23Z stamped 05:40Z. They were then rewritten to 05:22Z in a second commit at 05:25Z. They had not reached main, which the rules allow. But it is the third run in a row with a forecast time, after the 'ended' time flagged last review (that one is now correct: 05:31:44Z, the final commit).",
+   "action": "Stamp records with the clock at the moment they are written."
+  }
+ ],
+ "checked": [
+  "Each of the five 'asked' entries is word for word the same as in the previous summary.",
+  "The previous review's findings were acted on: the five-seed rule outcome is recorded as a decision (D0226); the line's stale engine cost range was corrected; the engine-seed experiment's (E0212) 'inside the limit' result was corrected in the extra-seeds outcome (E0216); the collection scripts are committed under tools/; the end time matches the final commit.",
+  "Recomputing from evidence/E0216-spread-5seeds.json, the five-seed figures in the summary and line state hold: plate-contact spread 0.141 and 0.116 percent; 1e10 with 20 kicks within 2.4 deviations in all 14 comparisons (worst vertical kinetic energy -2.43, p 0.029); 1e8 with 20 kicks +2.1 and +2.3 in plate contact and -5.7 in vertical kinetic energy; with engine seed 5 left out, vertical kinetic energy goes back to -3.94.",
+  "The fetched data files of engine seed 5 and one grapenuts run match the SHA-256 values recorded in the evidence, and the referee's measurement code on seed 5 gives vertical kinetic energy 1.14967 over cycles 60 to 120, as recorded.",
+  "Every new 60,000-sphere run (the 1e10 with 20 kicks Gamma 5 run, the 1e8 with 10 kicks runs, both engine seeds) completed 120 cycles, with no slow episodes and no energy-gaining contacts. Survival is genuine, not slow episodes that later cleared.",
+  "The grapenuts runs mark every cycle as above the engine's 1e-8 energy-audit tolerance (residuals up to 1.5e-3 for 1e8 with 10 kicks), as expected for a spring model. Chris ruled on Nov 29 that energy is reported, not a gate, and the summary says so.",
+  "The CPU-hour totals hold: 6.7 plus 1.5 plus 2.3 plus 17.5 is about 28 for 1e10 with 20 kicks, against 51 for 1e8 with 20 kicks; 71.2 against 6.7 for the 2D grid is the stated 11-fold.",
+  "Stiffness 1e8 with 10 kicks is correctly called out: 5 of 14 comparisons beyond the limit at Gamma 6.",
+  "The calm-state item is answered elsewhere: the calm-state line (L0024) found a standing wave with 4 half-wavelengths and closed; no time went to it here.",
+  "No claims were proposed or changed, and none on this line is under challenge.",
+  "The four new jobs (E0229) are running on Hatteras: their Slurm logs show the grapenuts build at 05:23 to 05:24Z, and they are recorded in the line's progress file.",
+  "program check passes. The only approval in the last day (Dec 2, 00:50Z) predates this run.",
+  "Disk: 56 GB free (floor 40); sequel-data is 2.8 GB (ceiling 15); tmp/ is empty; nothing from this run was found in /tmp or the home directory."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "partly",
+   "finding": "Partly, as the run says. 1e10 with 20 kicks survives everywhere and passes the bulk check at every 2D condition with a baseline. At 60,000 spheres, Gamma 6, it passes only by the line's own substitute rule, narrowly, while one seed fails the referee's check (first finding). Four survival seeds are still running."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "partly",
+   "finding": "Partly. Every cheaper candidate is correctly ruled out on physics at Gamma 6, so 1e10 with 20 kicks is the cheapest remaining. Whether it 'passes everything' carries the same caveat as the first item."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "partly",
+   "finding": "The physics and cost tables are complete except 1e10 with 320 kicks at the 60,000-sphere survival conditions, a recorded choice (D0225). The 2D cost ratios are correct but not in evidence. The engine's Gamma 6 cost spread is driven by one settling burst (third and fourth findings)."
+  },
+  {
+   "asked": "Start a new line investigating the calm state at Gamma 3.5, f* 0.3, depth 10: what the hell is it? The first thing to do is generate it and make some movies so that we can see what is happening.",
+   "verdict": "answered",
+   "finding": "Answered by the calm-state line (L0024), which made the movies and identified the state; none of this run went to it."
+  },
+  {
+   "asked": "Run two or three more seeds of sequel's engine at 60,000 spheres, Gamma 6, f* 0.84, to measure the engine's own seed-to-seed spread. Then say whether grapenuts' 0.5 percent plate-contact excess there is outside that spread or not.",
+   "verdict": "answered",
+   "finding": "Answered: the engine now has five finished fresh starts (one more stopped in a non-physical state), and the 1e8 with 20 kicks plate-contact excess is +2.1 and +2.3 engine deviations, inside the limit but at its edge. I reproduced these figures. All of the run's work served the asked items."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on time (05:06Z) and ended at 05:31Z, well within its limit. It collected seven finished Hatteras jobs and started the four seeds the setting still needs, which run on Hatteras for about 3 and 18 hours. The machine did not limit the science; the one stall was six minutes lost when another line emptied the shared scratch folder (the open blocker B0014).",
+  "discrepancies": [
+   "The summary's weekly CPU figure (1,180 hours) is about 310 below program check's 1,491 (second finding).",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}

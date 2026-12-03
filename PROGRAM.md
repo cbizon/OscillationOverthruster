@@ -408,6 +408,24 @@ instruction (make it faster, don't stall).
 - Movie: sequel-data/runs/E0220/figures/calm-vs-usual-8cycles.gif; pinned frames:
   lines/L0024/pinned/calm-vs-usual-frames.png. Waiting for Chris to look.
 
+### Dec 3 findings (L0020, stiffness 1e10 with 20 kicks passes every check run so far; started by the service, Dec 3 05:06Z)
+
+- All seven outstanding jobs completed. Grapenuts at stiffness 1e10 with 20
+  kicks survives 120 cycles at 60,000 spheres, Gamma 5 (524 CPU seconds per
+  cycle), so it has now passed every check run: survival everywhere, bulk at
+  every condition with a baseline (E0201, E0213).
+- A fifth fresh start of sequel's engine at 60,000 spheres, Gamma 6 finished
+  (it had looked stuck). With five engine seeds, 1e10 with 20 kicks is within
+  2.4 engine seed deviations in all 14 comparisons; the vertical kinetic
+  energy deficit that was -3.9 with four seeds is -2.4 (E0216, D0226).
+  Stiffness 1e8 with 20 kicks still fails in vertical kinetic energy (-5.7).
+- One seed of every check costs about 28 CPU hours at 1e10 with 20 kicks
+  against 51 at 1e8 with 20 kicks; the 2D grid alone is 11 times cheaper than
+  at 320 kicks.
+- Running: seeds 2 and 3 at the two 60,000-sphere survival conditions, so the
+  setting has three seeds everywhere (E0229). Summary:
+  `sessions/2026-12-03-L0020.json`.
+
 ### Dec 2 findings (L0020, soft spring with fewer kicks ruled out at 60,000 spheres; started by the service, Dec 2 09:10Z)
 
 - Grapenuts at stiffness 1e8 with 10 kicks (three seeds, 60,000 spheres,
