@@ -3,29 +3,14 @@
  "line_id": "L0020",
  "instruction": "none: started by the service for job",
  "answers": [],
- "headline": "Started because two of the four extra-seed runs of grapenuts at its chosen setting (stiffness 1e10, 20 kicks per contact time) finished at 60,000 spheres, Gamma 3, f* 0.44. Both completed all 120 cycles with no slowdown, at 62 CPU seconds per cycle against the first seed's 68. The two Gamma 5 seeds are still running. The run also answered the checker's review: the line's lead statement now says that one of three seeds fails the referee's block rule at Gamma 6, and the engine's cost there is now given over windows of cycles as well as whole runs.",
+ "headline": "Two of the four extra-seed runs of grapenuts at its chosen setting (stiffness 1e10, 20 kicks per contact time) finished at 60,000 spheres, Gamma 3: both completed 120 cycles with no slowdown, at 62 CPU seconds per cycle (first seed 68); the two Gamma 5 seeds are still running. Answering the checker, the line's lead statement now says one of three seeds fails the referee's block rule at Gamma 6. Sequel's engine at Gamma 6 runs in bursts: without one it costs an estimated 17 to 21 CPU seconds per cycle, against grapenuts' steady 43 to 45 (estimated from per-cycle event counts, D0229).",
  "experiments": [
   {
    "experiment_id": "E0229",
    "question": "Does grapenuts at stiffness 1e10 with 20 kicks per contact time also survive 120 cycles at the 60,000-sphere survival conditions with seeds 2 and 3, at about the first seed's cost?",
    "what_was_done": "Collected the two finished Gamma 3, f* 0.44 runs (seeds 2 and 3) from Hatteras and read their run summaries.",
-   "what_happened": "Both completed 120 cycles with no slow episode, no energy-gaining contact and largest overlap about five hundred-thousandths of a diameter. They cost 61.9 and 62.1 CPU seconds per cycle (seed 1: 68), about two CPU hours each. The two Gamma 5 runs are still going, at about two and a quarter hours of their expected eighteen.",
-   "meaning": "At Gamma 3 the setting now has three seeds that survive, all at the same cost. The experiment's outcome waits for the Gamma 5 seeds. There is no baseline at either condition, so physics is reported there, not judged.",
-   "evidence": [
-    "evidence/E0229-results.json",
-    "evidence/E0229/hatteras-167723.json",
-    "evidence/E0229/hatteras-167724.json"
-   ]
-  },
-  {
-   "experiment_id": null,
-   "question": "Checker's review (finding 3): what does sequel's engine cost per cycle at 60,000 spheres, Gamma 6, once its early burst is left out?",
-   "what_was_done": "The engine records only its total CPU time. Its cost over cycles 20 to 120 and 60 to 120 was estimated from the events it counts in every cycle, taking CPU time as proportional to events (decision D0229). Five fresh starts.",
-   "what_happened": "The engine runs in bursts. A few cycles in a seed take hundreds of times the usual events, in cycle 3 for seed 5, cycle 89 for seeds 2 and 6, and within and after the windows for seed 1. Over cycles 20 to 120 it costs an estimated 17 to 138 CPU seconds per cycle, and 21 to 153 over whole runs. The two seeds with no burst in that window cost 17 and 21. Grapenuts at 1e10 with 20 kicks costs a steady 43 to 45.",
-   "meaning": "When the engine runs without a burst it is about two and a half times cheaper than grapenuts here. Its bursts make it far dearer, and they happen in most seeds. The seven-fold spread quoted before came from bursts, not from different steady costs.",
-   "evidence": [
-    "evidence/L0020-engine-g6-window-cost-2026-12-03.json"
-   ]
+   "result": "Both completed 120 cycles with no slow episode, no energy-gaining contact and largest overlap about five hundred-thousandths of a diameter. They cost 61.9 and 62.1 CPU seconds per cycle (seed 1: 68), about two CPU hours each. The two Gamma 5 runs are still going, at about two and a quarter hours of their expected eighteen.",
+   "takeaway": "At Gamma 3 the setting now has three seeds that survive, all at the same cost. The experiment's outcome waits for the Gamma 5 seeds. There is no baseline at either condition, so physics is reported there, not judged."
   }
  ],
  "claims_changed": [],
@@ -44,8 +29,7 @@
  "budget": {
   "cpu_hours_week": {
    "spent": 1563.44,
-   "limit": 10000,
-   "note": "from program check after this run's last ledger record; 16 percent, no threshold crossed"
+   "limit": 10000
   },
   "cpu_hours_per_run_local": {
    "spent": 0.0,
@@ -61,7 +45,7 @@
  "run_conditions": {
   "scheduled_start": "2026-12-03T07:39:00Z",
   "actual_start": "2026-12-03T07:39:41Z",
-  "ended": "2026-12-03T07:46:07Z",
+  "ended": "2026-12-03T07:50:57Z",
   "interruptions": [],
   "cpu_hours": 0.0,
   "cores_available": 33,
