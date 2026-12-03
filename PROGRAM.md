@@ -298,6 +298,17 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0027 (Box, not piston), stationary walls also stall at walls; "the box moves stalls to the walls" not shown (ran Dec 3 22:12Z, started by the service for its timer)
+
+Session summary: `sessions/2026-12-03-L0027-3.json`. The timer had nothing to collect; the run answered the checker's challenge.
+
+- Where the stationary-wall runs stopped (E0251): replaying the twelve runs of E0246 (overlap
+  stops reproduced exactly), two of six stationary-wall stops and four of six box stops involve a
+  side wall (one of the two borderline, 0.98 diameters). The two settings agree in two of six
+  pairs, so the box is not shown to move the stalls to the walls. Pinned table updated.
+- Opened blocker B0018: how to repair a schema-invalid record once the service has committed it
+  (the previous run edited D0249 and D0250 in place, against Chris's ruling on B0012).
+
 ### L0027 (Box, not piston), the shaken box does not resolve the stalls (ran Dec 3 20:00Z, started by the service for repair)
 
 Session summary: `sessions/2026-12-03-L0027-2.json`. The line's first run (Dec 3, ~19:00Z) ran out of usage before it could summarize. This run fixed its two invalid decision records (D0255) and finished the work.
@@ -3552,6 +3563,8 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Box, not piston (L0027), from the Dec 3 22:12Z run:** nothing planned; waiting for Chris on
+  closing the line and on blocker B0018 (repairing a committed invalid record).
 - **Box, not piston (L0027), from the Dec 3 20:00Z run:** nothing planned; the line's
   question is answered (the box does not resolve the stalls). Waiting for Chris on closing it.
 - **Periodic sides (L0026), from the Dec 3 19:54Z run:** the runs are done; waiting on Chris
