@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It was a short service run with no instruction items. It collected two more Gamma 3 seeds at 60,000 spheres, and both are sound: 120 cycles each, no slowdown, checksums matching. It also answered every finding of the last review. The line's lead statement now says plainly that one grapenuts seed fails the referee's block rule at Gamma 6. The only thing to temper is the new engine cost figure: sequel's engine costs 'about 21' CPU seconds per cycle when settled, not '17 to 21'. The 17 comes from an estimation shortcut that assumes every event costs the same CPU time.",
+ "findings": [
+  {
+   "title": "The settled cost of sequel's engine at Gamma 6 is about 21 CPU seconds per cycle; the lower figure, 17, comes from the estimation method",
+   "detail": "The new cost estimates by window of cycles (D0229) assume that, within a run, CPU time is proportional to events. Across the five engine runs, whole-run CPU seconds divided by events per sphere per cycle ranges from 0.18 (seed 5, the run with the largest burst) to 0.24 (seeds 4 and 6). So events during a burst are cheaper than ordinary ones. If seed 5's ordinary cycles cost what seed 4's do (0.229 per event per sphere), its burst events cost about 0.178, roughly a fifth less. Seed 5's settled cost would then be about 21 CPU seconds per cycle, like seed 4's, not 17. For the same reason, the burst-heavy windows of seeds 1 and 6 (up to 217) are overestimated by up to about a fifth. None of this changes the comparison the line draws: settled, the engine is about half grapenuts' 43 to 45. But the '17 to 21' in the line's state and in the pinned tuning tables is a range produced by the method.",
+  "action": "In the line's state and the pinned tables, give the engine's settled cost as 'about 21' (or 17 to 21 'with about 20 percent uncertainty from the events-to-CPU assumption'). In D0229's evidence file, record the CPU seconds per event for each run, so the assumption's spread is visible."
+  },
+  {
+   "title": "Two small numbers are not as the evidence gives them: the 2D cost ratios appear in evidence only as their reciprocals, and the bursts are '180 to 1,400' times the median, not '100 to 1,400'",
+   "detail": "The line's state says grapenuts at 1e10 with 20 kicks costs 3.1, 3.5, 2.9 and 0.85 times the engine per cycle at the four 2D conditions. The evidence file (L0020-cost-summary-2026-12-03-run2) stores engine over grapenuts: 0.319, 0.284, 0.341 and 1.173. Their reciprocals are 3.13, 3.52, 2.93 and 0.853, so the state is right, but the stated figures are not in evidence as written. The engine side of each ratio is one baseline run, not a mean over seeds as the state's '(mean over seeds)' implies. Separately, the second proposed direction says the engine's bursts are 'single cycles with 100 to 1,400 times the median events'. The peaks over the medians are 183 (seed 2), 286 (seed 1), 500 (seed 6) and 1,381 (seed 5). Seed 4 has no burst: its peak is 2.3 times its median.",
+  "action": "Write the ratios the way the state uses them (grapenuts over engine) into the next cost summary, and say that the engine side is one baseline run. Use 'about 180 to 1,400 times, in four of five seeds' when the bursts are next mentioned."
+ }
+ ],
+ "checked": [
+  "No instruction items: the run was started by the service to collect jobs, and its empty answers list is correct.",
+  "Both collected Gamma 3 runs (seeds 2 and 3 of 1e10 with 20 kicks, 60,000 spheres, f* 0.44) completed 120 cycles with no slow episodes and no energy-gaining contacts. Largest overlap was about five hundred-thousandths of a diameter. They cost 61.9 and 62.1 CPU seconds per cycle, as the evidence and summary say.",
+  "The SHA-256 of both new run summaries, and of all five engine audit files and seed 1's summary used for the window costs, match the values recorded in evidence.",
+  "The window-cost table follows from the audits: whole-run CPU per cycle times window events over whole-run events gives 138, 42, 21, 17 and 96 for cycles 20 to 120, and the peaks are in the cycles stated (seed 5: cycle 3, 89,411 events per sphere against a median of 65).",
+  "The previous review's findings were all answered. The lead state bullet was reworded almost exactly as asked. The engine's cost is now given by window, with seed 5's burst named. The 2D engine costs are now filled in evidence. The tools that make them are committed.",
+  "This run's ledger records carry times at or before their commits (decision D0229 at 07:43:55Z, line note and update at 07:44:11Z, committed 07:44:57Z): no forecast timestamps this time.",
+  "The weekly CPU figure (1,563 hours) is consistent with program check's 7-day rolling sum at the end of the run. It has since fallen to 1,026 because a 537-hour outcome from Nov 26 07:48Z aged out of the window, not because of an error. Usage is 10 to 16 percent, so no threshold was crossed.",
+  "The line's lead state holds after these checks: it now says one of three seeds fails the referee's block rule at Gamma 6, and that the setting passes only by the line's own seed-spread rule, at -2.4 of the 3.61 allowed.",
+  "No claims were proposed or changed, and none on this line is under challenge. The experiment (E0229) is in this line.",
+  "program check passes; the latest approval (Dec 2, 00:50Z) predates the run.",
+  "The two Gamma 5 jobs are on Hatteras and recorded in the line's progress file, with the collection command written out.",
+  "Disk: 56 GB free (floor 40); sequel-data is 3.1 GB (ceiling 15). Everything now in sequel-data/tmp was created after 07:57Z by another line (L0017) and tests, after this run ended. Nothing from this run was found in /tmp or the home directory."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started on time (07:39Z) and took about twelve minutes: it collected the two finished Gamma 3 jobs and answered the previous review. The two Gamma 5 seeds are left running on Hatteras, due about 23:30Z. No local CPU was used, and the machine did not limit the science.",
+  "discrepancies": [
+   "The summary's 'ended' (07:50:57Z) is about a minute before the run's last commit (07:51:45Z), which fixed the summary's schema.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says."
+  ]
+ }
+}
