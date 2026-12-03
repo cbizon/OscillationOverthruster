@@ -298,6 +298,23 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0019 (ride method), stale timer, nothing to collect; checker's wording corrections (ran Dec 3 05:11Z, started by the service for a timer)
+
+Session summary: `sessions/2026-12-03-L0019.json`. No new instruction.
+
+- The timer was the check-in on the unmodified-engine continuation job
+  (E0171), which had already completed on Dec 2. No jobs in flight.
+- Correction to the two L0019 sections below: during seed 2's low spell the
+  method's code does nothing (the unmodified engine restarted from cycle 20
+  follows the ride run exactly through cycle 60), but the spell is not shown
+  to be a state the layer holds. Restarted from cycle 10, the unmodified run,
+  which lacks the ride run's one plate capture in cycle 16, leaves the 0.94
+  level within about ten cycles and settles in the Wave-4 state (E0225). The
+  23:07Z section's "a single capture sent the unmodified run to the calm
+  state" has it backwards: the ride run made the capture. In the 21:02Z
+  section, seed 2 is that low spell near 0.94, not the calm (Wave-4) state,
+  and "cycle 11" was version 2.2's freeze, not on-top capture's.
+
 ### L0019 (ride method), cluster bounce completes 11 of 12 grid conditions; seed 2's low spell is held by the unmodified rules once start-up puts the layer there (ran Dec 2 23:07Z, started by the service for E0223's jobs)
 
 Session summary: `sessions/2026-12-02-L0019-3.json`. No new instruction.
@@ -921,6 +938,25 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), service run for the last label job and the patterned-start loops (ran Dec 3 05:09Z)
+
+Started by the service. Summary: `sessions/2026-12-03-L0016.json`.
+
+- Current state: all fifteen continuations of the stored high-Gamma states
+  have ended (E0218, supported, `evidence/E0218-results.json`): every one
+  of the fourteen that could be labelled, f\* 0.65 to 0.84 and Gamma 5.5
+  to 7.0, has a pattern repeating every four cycles. The last, f\* 0.74 at
+  Gamma 5.5, stopped with the clock stuck after 13 cycles and was
+  labelled over those cycles (D0224).
+- Started from their own patterned layer near Gamma 4, f\* 0.30, 0.33 and
+  0.38 all failed in the 100-cycle Gamma 6.0 start (E0214, falsified):
+  0.33 on overlapping spheres at cycle 95, the others with the clock
+  stuck at cycles 59 and 23.
+- f\* 0.44 (E0206) is not stuck as reported before: it is at cycle 65 of
+  its start.
+- Next: the four E0206 loops still running end by about Dec 3 21:20Z;
+  then E0206's outcome and the high-Gamma rows in the pinned figures.
+
 ### L0016 (baseline fast pass), service run for two more ended label jobs (ran Dec 2 23:12Z)
 
 Started by the service. Summary: `sessions/2026-12-02-L0016-4.json`.

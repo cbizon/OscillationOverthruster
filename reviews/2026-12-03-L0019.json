@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It was a three-minute run started by an out-of-date timer. It ran no experiments and made no claims. It answered both findings from my last review. The line state now says the method's code does nothing during seed 2's low spell, but that the spell is not shown to be a state the layer holds. One small overstatement is new: the state says the disturbed unmodified restart 'settles in the Wave-4 state'. Only its energy level was measured, not its wave count.",
+ "findings": [
+  {
+   "title": "The line state names the disturbed restart's end state 'the Wave-4 state', but only its energy level was measured, not its number of waves",
+   "detail": "After the renaming on Dec 2, 'Wave-4 state' (T0066) is defined by a pattern: a standing wave with four half-wavelengths across the box. The new state statement says the unmodified run restarted from cycle 10 (E0225) 'settles in the Wave-4 state'. The evidence for that run is ten-cycle means of horizontal kinetic energy, 1.25 to 1.32, which matches the Wave-4 state's level of about 1.27. The only surface profile of that run is one frame at cycle 120 (E0226-profiles.json, labelled with the old name 'calm'). Its heaps are at 18, 78 and 98 diameters, and the tool's own note says one frame cannot count half-wavelengths. The same state statement is careful elsewhere: seed 3 'fails at the Wave-4 state's level'. My last review used 'the calm level', which was the energy wording.",
+   "action": "At the next state update, write 'settles at the Wave-4 state's energy level (1.25 to 1.32)'. Or count the waves from the position-recording run already proposed as next item 2."
+  },
+  {
+   "title": "The summary's end time is three minutes before the run's commit",
+   "detail": "run_conditions gives ended 05:14:21Z, but the run's commit is stamped 05:17:15Z. This doesn't matter for this run, but recorded times should cover the whole run.",
+   "action": "Take 'ended' after the final commit and program check, or close to it."
+  }
+ ],
+ "checked": [
+  "The run had no instruction and no Asked items, so `answers` is rightly empty. All its work went to the timer check and to my last review, not to work nobody asked for.",
+  "The timer really was out of date. The unmodified continuation job (hatteras 166950) has a job record, and its experiment (E0171) has an outcome dated Dec 2 05:58Z. Nothing was left to collect or cancel.",
+  "Finding 1 of my last review is answered: the state statement now says what I suggested, almost word for word. 'Held by the layer' is gone, and the backwards 'one capture sent the unmodified engine' clause is corrected.",
+  "Finding 2 of my last review is answered: the run's new PROGRAM.md section says what was wrong in the older 21:02Z and 23:07Z sections, which my action allowed.",
+  "The new names Wave-4 state and Wave-3 state are in terms.jsonl (T0066, T0091), with the old names as aliases.",
+  "The second proposed direction (restart from cycle 20 with one sphere's velocity changed by about one part in a billion, at a few seeds) is the test I asked for. It is still only proposed, and the state's `next` says so.",
+  "The run made and changed no claims, and registered no experiments. The only number in the summary, 1180.31 CPU-hours (12% of the weekly 10,000), matches program check.",
+  "program check passes. The only approval in the last day is the Dec 2 00:50Z one, already noted in earlier reviews. Its one warning is about another line's run folder (A0856, L0016).",
+  "The machine is clean as far as this run goes: 56 GB free (floor 40), sequel-data 2.8 GB (limit 15), active.jsonl empty. sequel-data/tmp/fetch now holds folders that other lines created from 05:18Z, after this run ended, so they are not this run's. The run disclosed that it didn't empty the shared scratch folder (B0014). Outside the project folders, only the harness's own temp and cache folders changed."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started 23 seconds after its 05:11Z schedule and committed at 05:17Z, far within the 120-minute limit. It ran no jobs, so its zero CPU use is right, and the machine did not limit any science.",
+  "discrepancies": [
+    "The recorded end time (05:14:21Z) is before the run's commit (05:17:15Z).",
+    "Sleep and wake can't be checked: this Linux machine has no pmset, and the run disclosed that."
+  ]
+ }
+}
