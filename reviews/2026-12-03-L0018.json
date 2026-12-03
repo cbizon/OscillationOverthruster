@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03",
+  "line_id": "L0018",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. The resumed friction-off loop at f* 0.30 in the box twice as wide is complete: all 213 steps finished their 25 cycles with no stop, every one of the 113 resumed steps ran with friction zero, and every energy audit passed. I recounted every number in the summary from the copied step files and all of them match. My previous finding was fixed: the weekly CPU figure is now program check's own. One friction-off loop (f* 0.27) is still running, and the line's registered test, where the pattern first appears, has not been measured at either width.",
+  "findings": [],
+  "checked": [
+    "All 213 step folders of the f* 0.30 loop in the mirror report 'completed' with 25 cycles, and none has energy gains, audit failures or slow stretches.",
+    "I recomputed the energy audit from all 5,325 cycles' audit files: every cycle passes, with no energy gains.",
+    "Exactly 113 steps (step 100, Gamma 6.7 going up, through the last step) ran on the main engine after the resume, and each has friction zero with the run-time override set to '0'.",
+    "The SHA-256 recorded for all 213 steps in the evidence file matches each step's mirrored summary file, and each step's recorded CPU matches its summary.",
+    "The first resumed step took 90.0 CPU-seconds a cycle against 106.7 for the step before the cancel. That is a ratio of 0.84, inside the registered factor of one and a half.",
+    "The costliest step of the loop was its first (2.86 CPU-hours), and the costliest resumed step was the last (Gamma 1.7 going down, 1.77 CPU-hours). Both are under the 4 CPU-hour cap.",
+    "The loop's total of 187.5 CPU-hours is the job CPU before the cancel (101.1) plus the job record's 86.4 after it. The per-step sum is 186.0, as the evidence says.",
+    "The median cost ratios against width 100 (11.0 going up over 107 steps, 6.9 going down over 106) recompute from the evidence file.",
+    "The time-left estimate for f* 0.27 (19.8 and 18.1 hours) is the sum of the last 16 steps of the finished f* 0.30 and f* 0.33 loops. The previous estimate of 16.3 hours was stated as a lower bound, and it held: the job ended 17.2 hours later.",
+    "The running f* 0.27 loop has 197 finished steps, all completed, with friction zero in every resumed step. Its costliest resumed step is 2.29 CPU-hours (Gamma 5.8), as stated.",
+    "The pinned working-ranges table now marks f* 0.30 complete and shows f* 0.27 at Gamma 2.5 going down, which matches the evidence.",
+    "The line's state still holds after these checks. It stays within six statements, its friction-off sentence now covers nine complete loops, and next holds no questions.",
+    "The work belongs to the resume experiment (E0149) registered on this line. No claims were proposed or changed, and no claim of this line is under an open challenge.",
+    "program check passes and reports the same weekly CPU as the summary (1,139.5 of 10,000, 11%). The latest approval is from Dec 2 at 00:50Z, before this run, and the run did not touch Chris's files.",
+    "sequel-data is 3.4 GB of the 15 GB limit, and free disk is 56 GB against the 40 GB floor. The folders in the shared scratch area belong to other lines (open blocker B0014). Outside the program's folders, the run wrote only the tools' own session and cache files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The service started this four-minute collection run (17:02 to 17:06Z) after the f* 0.30 job ended at 16:57Z. It started no jobs and used no local CPU, so a cpu_hours of 0.0 is right. What remains waits on one Hatteras job, which is well inside its wall time. The machine did not limit the science. Free disk (56 GB) and the light load match the record. Sleep could not be checked because this host is Linux and has no pmset, as the summary says.",
+    "discrepancies": []
+  }
+}
