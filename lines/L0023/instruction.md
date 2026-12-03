@@ -79,3 +79,13 @@ You asked:
 Answer:
 
 Yes, if we are going to have an overlap for rounding, it should be the same everywhere.  In fact it should only be set in one place in the code.
+
+## 2026-12-03 11:21:10, Chris, from the dashboard
+
+You asked:
+
+> When a rolling ball gives way to a free ball, what happens to the balls under it? As coded, every ball under it that it then approaches, at any speed, is hit by the engine's law, down to the plate; a touch at 2e-8 knocks a stuck ball off the plate and the pile re-forms and is freed again at shrinking intervals. Judging those balls by the rest speed instead, so that they stay, repeats the same touch without end.
+
+Answer:
+
+I think what you are saying is that there is a rolling ball above a free ball and that repeated collisions go on a long time and we can't stick the free ball to the bottom of the rolling ball because that's unphysical.  My question is - the free ball must be being pushed up from somewhere so why isn't it sticking to that thing and eventually becoming a support for the top ball?  Look deeper into this case and return for me pictures showing the sequence of collisions and why the bottom ball doesn't stick.
