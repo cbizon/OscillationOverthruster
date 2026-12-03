@@ -1,0 +1,79 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the slow settle-then-step loop at f* 0.30 (no friction, squares) finished. Unlike the loops at f* 0.44 and 0.38, its way down stays above its way up at three neighbouring Gammas, most at 1.85, where the way up is a flat layer (0.07 diameters) and the way down keeps squares (0.90); that falsifies the no-hysteresis prediction by the registered rule. Both 1.85 steps were still drifting toward each other when they ended, so each is now being run 1000 more cycles before this is called hysteresis; it is one seed and one contact method.",
+ "experiments": [
+  {
+   "experiment_id": "E0163",
+   "question": "At f* 0.30 without friction, with each Gamma step run until it settles, does the way down differ from the way up (hysteresis), and what pattern forms?",
+   "what_was_done": "Collected the finished loop from the cluster (Gamma 1.6 up to 2.2 and back in steps of 0.05, twenty-five steps, about seventy-three CPU-hours), computed the pattern amplitude over the last hundred cycles of each step on both branches, labelled each patterned step's shape, drew a picture strip, and fitted how fast the amplitude was still changing at the end of the steps near onset.",
+   "result": "Every step settled within two hundred to four hundred and fifty cycles with clean energy audits. The pattern is squares, wavelength about thirty-three diameters (eleven of fourteen patterned steps). On the way up the layer stays flat through Gamma 1.85 and the squares appear at 1.9 within fifty cycles; on the way down the squares remain at 1.85 and vanish at 1.8 within a hundred and fifty cycles. The way down is higher than the way up by 0.83 diameters at 1.85, 0.15 at 1.9 and 0.08 at 1.95, and within 0.04 everywhere else. At 1.85 neither step was steady: the way up (two hundred cycles) was rising by about one to three hundredths of a diameter per hundred cycles, and the way down (three hundred and fifty cycles) was falling by about one to two hundredths, its last picture showing a square patch beside a flat region.",
+   "takeaway": "For the first time in this line, a settled loop shows a gap at more than one Gamma, at a frequency where squares form, which is where experiments report hysteresis. By its registered rule the no-hysteresis prediction is falsified. Whether the 1.85 gap is a steady hysteresis or a slow transient is not settled; the two continuations (E0230) will say. One seed and one contact method, so not a claim."
+  },
+  {
+   "experiment_id": "E0230",
+   "question": "Does the f* 0.30 gap at Gamma 1.85 survive when both branches are run a thousand cycles longer?",
+   "what_was_done": "Registered and submitted two cluster jobs that continue the way-up and way-down 1.85 steps from their last checkpoints for a fixed thousand cycles each (about twenty CPU-hours together). The way-up job was seen starting its new step.",
+   "result": "Running; results expected around midday to late afternoon on Dec 3 (UTC).",
+   "takeaway": "Judged by its registration: gap closes to 0.06 diameters or less (no hysteresis), stays at 0.5 or more with both branches level (hysteresis at 1.85 for this seed), or unresolved."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "If the f* 0.30 gap at 1.85 holds after the continuations, run the same loop with two more seeds near onset only (Gamma 1.75 to 2.0 and back, long fixed steps) and with friction (once L0022 runs), as the evidence class for a physical result requires.",
+   "rationale": "A hysteresis claim needs at least three initial conditions and a check with a second contact method; a narrow-range loop costs a fraction of the full one."
+  },
+  {
+   "direction": "Compare the f* 0.30 way-down 1.85 state with the locked square lattice of the f* 0.27 quench runs (amplitude 1.52 against 0.90 here).",
+   "rationale": "The quench at f* 0.27 locks into a perfect lattice at 1.85, while the slow way down at f* 0.30 keeps only a shrinking patch; whether that is a frequency effect or a path effect matters for reading the quench test as hysteresis."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1253.36,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T05:28:00Z",
+  "actual_start": "2026-12-03T05:28:38Z",
+  "ended": "2026-12-03T05:38:53Z",
+  "interruptions": [],
+  "cpu_hours": 73.044,
+  "cores_available": 28,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0230",
+    "reason": "Running on Hatteras (jobs 167727 way up, 167728 way down, submitted 05:33Z): 1000 more cycles of each f* 0.30 Gamma 1.85 step; their ends restart the line."
+   },
+   {
+    "experiment_id": "E0228",
+    "reason": "Running on Hatteras (job 167706): f* 0.38 Gamma 2.0 way-down continuation, ends about 11:30Z."
+   },
+   {
+    "experiment_id": "E0146",
+    "reason": "f* 0.33 loop still on its way down (job 166324)."
+   },
+   {
+    "experiment_id": "E0147",
+    "reason": "f* 0.27 loop on its last step (job 166325)."
+   }
+  ],
+  "limits_hit": "none. No local simulations; cpu_hours is the finished cluster job collected this run (73.04 for the f* 0.30 loop, Slurm accounting). Frozen engine tests: 74 passed. pmset is not available (Linux), so sleep gaps can't be read; no stalls seen. Cores: 40 less a load average of about 12. Only this line's scratch files were removed from tmp/ (shared folder, B0014)."
+ }
+}
