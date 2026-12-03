@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0027",
+ "instruction": "none: started by the service for repair",
+ "answers": [
+  {
+   "asked": "What happens if we simulate a shaken box instead?  Run the test conditions with a vertically moving sidewall.",
+   "status": "answered",
+   "answer": "The stalls stay. On the three 2D test layers, side walls moving with the plate stop the runs about as early as stationary walls, or earlier. With the rolling-contact method the box got 0.84, 0.82 and 0.93 of the way through the first cycle, against 0.80, 0.92 and 0.99 with stationary walls. With the method off it got 0.90, 0.94 and 10.98 cycles, against 18.97, 4.98 and 50.98. Four of the six box runs stop at a side wall, in a stack or corner pile of balls moving with the plate. One stops partly at a wall. One stops on a single ball bouncing on the plate in the middle of the layer.",
+   "departures": "Taken from the line's opening entry (lines/L0027/instruction.md, Dec 3 13:50): this run was started by the service for repair, but the first run had stopped before it could summarize, so this run finished its work. 'The test conditions' read as the three 2D test layers of L0023, with the rolling-contact method on and off, each with stationary and moving walls (decision D0250). The 3D survival case was not run. The box is modelled by giving the side walls the plate's vertical velocity in the wall collision law. The walls stay vertical planes, so where and when a ball meets one is unchanged (decision D0249). Three runs at a time instead of the four registered, to stay inside the 10-core limit alongside other lines' jobs."
+  },
+  {
+   "asked": "For this first run: write the line's progress notes, say in the summary how you read the definition above and what you will do first, and begin.",
+   "status": "answered",
+   "answer": "Done. Progress notes are in lines/L0027/progress.md. My reading: 'shaken box' means side walls that move up and down at the plate's speed. Only their velocity enters the physics, through the friction and the vertical push a ball gets when it hits a wall; the work the walls do is booked in the energy audit. 'The test conditions' means L0023's three 2D test layers. What I did first was add this as a switch on the rolling-contact code and check that it changes the run. With the switch off the code repeats the old engine event for event; with it on, the run first differs right after the first wall collision. Then I ran the comparison: the answer above.",
+   "departures": "None: done as asked, though in this repair run because the first run stopped before its summary."
+  }
+ ],
+ "headline": "The line's first run ran out of usage before finishing and left two decision records the schema rejects; this run fixed them and finished the work. Simulating a shaken box (side walls moving up and down with the plate) instead of a piston does not resolve the stalls: on the three 2D test layers the box stops about as early or earlier, with the rolling-contact method and without it, and most box stops are stacks or piles against a side wall.",
+ "experiments": [
+  {
+   "experiment_id": "E0246",
+   "question": "Do side walls that move up and down with the plate let the three small test layers run further before stopping than stationary walls?",
+   "what_was_done": "I added a switch to the rolling-contact code that gives the side walls the plate's vertical velocity, and books the work the walls do. First I checked that the switch acts. With it off, the code repeated the old engine event for event, both with the method on (four hundred thousand events) and off (the whole first cycle). With it on, the run first differed right after the first wall collision. Then I ran each of the three layers four ways: walls still or moving, with the method on or off. Every run had a twenty-minute CPU limit. I traced each box run near its stop to see which balls were involved and where they were.",
+   "result": "The box never ran meaningfully further than the piston. With the method on, the box reached about the same point in the first cycle in one layer (slightly further) and stopped a little earlier in the other two. With the method off, the box stopped in its first cycle in two layers and in its eleventh cycle in the third; with stationary walls those layers reached nineteen, five (still running at the CPU limit) and fifty-one cycles. Four of the six box runs stopped at a side wall. The balls there were stacked in a column against the wall, or packed into a corner, and moved at the plate's speed. The same few collisions repeated at one instant until an overlap was found. Of the other two, one stopped partly at a wall and one on a single ball bouncing on the plate in the middle of the layer. The energy books, with the walls' work included, closed to round-off in every run.",
+   "takeaway": "Moving the walls with the plate does not remove the stalls. It moves them: stacks and piles that ride the plate against a wall become where the runs end. The line's question is answered no.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The shaken box does not resolve the stalls on the three 2D test layers (it stops as early as the piston or earlier, with and without the rolling-contact method). May I close the Box, not piston line (L0027)?",
+   "why_it_matters": "The line's closing condition is met. Keeping it open would mean running the box on something else, such as the 3D survival case, which only makes sense if a contact method first gets the test layers through.",
+   "default_if_unanswered": "The line stays open with nothing planned, and the box switch stays on its branch for any line that wants it."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "For L0023: look at the stack of balls against a wall moving with the plate (the stop in the box with the method on, f* 0.3 seed 1). There, three balls stand one on another against the wall and all move with the plate, yet the method keeps the top two free.",
+   "rationale": "It is the simplest pile where the stall appears: no rolling and no sliding along the wall. A rule that lets a column at rest relative to the plate and the wall become a lasting state may serve both walls."
+  },
+  {
+   "direction": "Only if a contact method first gets the test layers through several cycles: rerun the shaken box against the piston on the 3D survival case.",
+   "rationale": "The box changes how the edges force the layer. Whether that matters for long-lasting contacts can only be judged once a run lasts long enough to show it."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1144.0,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 1.6,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.7,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T20:00:00Z",
+  "actual_start": "2026-12-03T20:00:46Z",
+  "ended": "2026-12-03T21:12:00Z",
+  "interruptions": [
+   {
+    "start": "2026-12-03T19:19:00Z",
+    "end": "2026-12-03T20:00:00Z",
+    "cause": "The previous run of this line hit the account's usage limit at about 19:19 and exited before writing its summary; the service saved its work and started this run."
+   }
+  ],
+  "cpu_hours": 1.6,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "None that limited the science. The registered CPU cap of 1200 s per run was used as planned. Runs went three at a time instead of four because other lines' jobs were running; system load reached about 12 of 40 cores for a few minutes. This Linux worker has no caffeinate, pmset, uptime, ps or memory_pressure: load is from /proc/loadavg and memory from /proc/meminfo (about 690 GB available). CPU is 1.40 hours from the layer runs' own process times plus an estimate of 0.2 hours for event logs and traces."
+ }
+}
