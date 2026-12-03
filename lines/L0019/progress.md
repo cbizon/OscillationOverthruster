@@ -179,6 +179,16 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
+## Status (Dec 3, 10:05Z run: started by the E0223/E0222 fallback timer)
+
+Nothing to collect (all collected Dec 2); no jobs, no timers left.
+Answered the checker's review of the 05:11Z run (reviews/2026-12-03-L0019.json):
+- Never say a run "is in" / "settles in" the Wave-4 (or Wave-3) state unless
+  its waves were counted (L0024's 32 frames per cycle). Energy alone: write
+  "at the Wave-4 state's energy level". Fixed for E0225 and for version 2's
+  low state (E0171) in the line state.
+- Take the summary's 'ended' after the final commit and program check.
+
 ## Status (Dec 3, 05:11Z run: started by the stale D0181 timer)
 
 Nothing to collect; 166950 completed Dec 2. No jobs in flight. Answered the
