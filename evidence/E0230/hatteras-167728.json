@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "167728",
+  "experiment_id": "E0230",
+  "line_id": "L0017",
+  "commit": "a5d7830b67a6973bbf2b99ada5107f21217628b2",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0017",
+      "commit": "a5d7830b67a6973bbf2b99ada5107f21217628b2",
+      "branch": "line/L0017"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "0289be0600c3b310d821522dd273acb7f291effa",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0892",
+      "path": "out/loop"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "set -e; src=$(dirname \"$(find \"$ROBOROBO_IN\" -name ramp.jsonl | head -1)\"); echo \"loop from $src\"; mkdir -p \"$ROBOROBO_OUT/loop\"; head -20 \"$src/ramp.jsonl\" > \"$ROBOROBO_OUT/loop/ramp.jsonl\"; for k in $(seq -f %03g 0 19); do cp -rL \"$src\"/step-$k-g* \"$ROBOROBO_OUT/loop/\"; done; ls \"$ROBOROBO_OUT/loop\"; SEQUEL_MU=0 SEQUEL_FIELD_FRAMES=0,8,16,24 uv run python tools/settle_ramp.py . \"$ROBOROBO_OUT/loop\" --fstar 0.30 --gammas 1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.15,2.1,2.05,2.0,1.95,1.9,1.85,1.85 --dim 3 --N 60000 --L 100 --seed 1 --block-cycles 50 --min-cycles 200 --max-cycles 3000 --fixed-cycles-last 1000 --blocks-json --max-cpu-hours-per-step 200 --keep-checkpoints-range 1.5:2.5",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0017"
+  ],
+  "sbatch": {
+    "time": "3-00:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0230/20261203T053343Z",
+  "submitted_at": "2026-12-03T05:33:43Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "12:47:43",
+  "cpu_hours": 12.795,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0230/hatteras-167728",
+  "synced_at": "2026-12-03T18:24:11Z",
+  "ended_at": "2026-12-03T18:27:13Z",
+  "artifact_id": "A0917",
+  "record": "evidence/E0230/hatteras-167728.json"
+}
