@@ -153,7 +153,14 @@ Nov 30 17:42Z. No line instruction file yet.
 
 | experiment | jobs | what | started | expected end |
 | --- | --- | --- | --- | --- |
-| E0219 | 167643 (seed 24), 167645 (25), 167649 (26) | squares jump test with periodic sides: periodic branch 525065f, SEQUEL_PERIODIC=1, square box, otherwise as E0188 (N 65500, L 100, depth 5.92, f* 0.27, 1.5 -> 3.0, 3000 cycles, SEQUEL_MU=0); line commit 41823ce | Dec 2 19:28Z | settle ~11-13 h at ~190 s/cycle, then ~36 h: ~Dec 4 20:00Z |
+| E0219 | 167643 (seed 24), 167645 (25), 167649 (26) | squares jump test with periodic sides: periodic branch 525065f, SEQUEL_PERIODIC=1, square box, otherwise as E0188 (N 65500, L 100, depth 5.92, f* 0.27, 1.5 -> 3.0, 3000 cycles, SEQUEL_MU=0); line commit 41823ce | Dec 2 19:28Z | seeds 24, 25 ~Dec 4 10:30Z; seed 26 ~Dec 4 14:00Z |
+
+Checked Dec 3 12:07Z (mirror): all three settled at 1.5 and jumped (after
+200, 200, 300 cycles; 9.0, 8.8, 13.0 h settling at ~160 s/cycle). At 3.0
+~35-36 s/cycle (375 events/particle/cycle for 24, 25; 788 for 26); cycles
+done 750, 750, 350; amplitude ~1.0-1.1 in recent 50-cycle blocks; audits
+clean, 0 slow episodes. Remaining ~22.5 h (24, 25), ~26 h (26); well inside
+the 5-day limit (Dec 7 19:28Z). Job end starts the line; no timer set.
 
 Judge with `tools/l0021_e0188_shapes.py` (step folder names are the same:
 step-001-g3.0), compare with E0188 side by side; output
@@ -161,10 +168,7 @@ step-001-g3.0), compare with E0188 side by side; output
 
 ## Timers
 
-- Dec 3 12:00Z: check E0219 seeds jumped to 3.0 (mirror blocks.json of
-  step-001). If a seed still settles at 1.5, force the jump from its last
-  1.5 checkpoint (decision record), since the job must have ~38 h left for
-  3000 cycles (5-day limit, ends Dec 7 19:28Z).
+- None. (Dec 3 12:00Z check done: no forced jump needed.)
 
 ## Disk
 
@@ -185,7 +189,7 @@ step-001-g3.0), compare with E0188 side by side; output
 
 ## Next
 
-1. E0219: check jump at Dec 3 12:00Z; collect ~Dec 4; judge; if periodic
+1. E0219: collect ~Dec 4 10:30-14:00Z (job end wakes the line); judge; if periodic
    sides give squares in 2 of 3, walls decided E0188's outcome; otherwise
    this engine agrees with Moon's Fig. 4a after long runs.
 2. The onset part is answered for this engine (no hysteresis 1.8-2.1). A
