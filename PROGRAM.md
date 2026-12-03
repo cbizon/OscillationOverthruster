@@ -607,6 +607,34 @@ Evidence: `evidence/E0227-results.json`.
   the searches may use the overlap check's own limit. By default: set the
   held-contact speed limit from measured round-off, count freed piles.
 
+### Dec 3 findings (L0023, rolling contacts; ran Dec 3 16:31Z)
+
+Chris's four entries of Dec 3 in `lines/L0023/instruction.md`. Summary:
+`sessions/2026-12-03-L0023.json`. Evidence: `evidence/E0232-results.json`,
+`evidence/E0233-results.json`. Pictures: `lines/L0023/pinned/`.
+
+- **Current state.** The round-off limit is set in one place and used by the
+  full check and every search alike; a stuck ball that would roll slower than
+  the rest speed stops dead (step 9 of the pinned algorithm). Both acted. No
+  layer completes its first cycle: they reach 0.80, 0.92 and 0.99 of it
+  (E0232). All three end in one case, a rolling ball pressed on a free ball
+  that cannot rest on it: the rolling ball gives way, the pile under it is
+  knocked free down to the plate and forms again, and the touch returns. In
+  f* 0.3 seed 1 this now repeats without end at one instant; the other two
+  stop on an overlap 1 to 2 percent over the limit.
+- The three pictures Chris asked for are pinned (E0233). The free ball in the
+  knocked-free pile does stick at first; it stops sticking because the ball
+  under it, frozen on the wall and on a ball still rolling slowly away, is
+  freed the moment that support moves, and is then almost never in a lasting
+  state.
+- The stop-dead rule removed the freeze ratchet where the slow support was a
+  stuck ball (frozen balls losing a support: 211 to 10 and 124 to 15 in the
+  two layers that reach that stage); with a rolling support it remains.
+- **Next.** Waiting for Chris on the rolling ball pressed on a free ball and
+  on whether a frozen ball keeps a support that moves away slower than the
+  rest speed. By default: trace the round-off growth in a repeatedly touching
+  pile, set the held-contact speed limit from measured round-off.
+
 ### Dec 1 findings, second run (L0009, started by the service for Start)
 
 Chris's entry of Dec 1 15:47 in `lines/L0009/instruction.md`: the stack

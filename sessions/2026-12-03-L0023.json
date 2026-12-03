@@ -1,0 +1,110 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0023",
+ "instruction": "lines/L0023/instruction.md",
+ "answers": [
+  {
+   "asked": "Yes, if we are going to have an overlap for rounding, it should be the same everywhere.  In fact it should only be set in one place in the code.",
+   "status": "answered",
+   "answer": "Done: the limit is now set in one file of the engine and the full check of all pairs, every search for a ball's next touch and every handler take it from there. It did not carry the layers further. No stop is any longer a search refusing a pair that the check accepts; the layers now stop on pairs that are really over the one limit, by 1.29, 1.70 and 1.10 times (f* 0.3 seed 1, seed 2, f* 0.4) at t = 6.0290, 6.8017 and 5.4007. With the method off the same engine still stops after 18 and 50 cycles, on overlaps 1.07 and 1.08 times the limit.",
+   "departures": "The one limit is the full check's (each ball's own speed times the time), as you said on Dec 1 that the check stays as it is. Taking it everywhere removed a larger allowance the search for a rolling ball's next touch had (the limit times the number of balls in the pile under it); that is why seed 1 and seed 2 now stop slightly earlier than on Dec 3 00:13Z (6.0738 and 6.8130 then). Recorded as decision D0234 and as case 25 in the pinned algorithm."
+  },
+  {
+   "asked": "Look deeper into this case and return for me pictures showing the sequence of collisions and why the bottom ball doesn't stick.",
+   "status": "answered",
+   "answer": "The bottom ball does stick at first, and then stops sticking because the ball that holds it up does not stay in a lasting state. Picture: lines/L0023/pinned/why-ball-6-does-not-stick.svg. Free ball 6 is held up by ball 2, which sits against the left wall on ball 1. At t = 5.3954 ball 2 lands slowly on rolling ball 1 and rolls on it, ball 6 lands slowly on ball 2 and rolls on it, and ball 11 lands slowly on ball 6 and rolls on it: ball 6 is a support of the top ball, as you expected. At t = 5.39968 ball 2 reaches the wall and freezes on the wall and ball 1; at the same instant ball 1, still rolling down towards the wall, is moving away from it at 2.8e-4, and the rules free a frozen ball the moment a support moves away at any speed. The wall alone cannot carry it, so ball 2 is free, and balls 6 and 11 with it. From then on ball 2 falls back, freezes and is freed again (6 times in 0.001 time units; it is in a lasting state for 2.0e-5 of 9.9e-4 time units), so whenever ball 6 touches it (14 times, at 7.7e-5 to 3.3e-3, all below the rest speed) both are free, and two free balls touching slowly collide by the engine's law. Ball 11 meanwhile lands on ball 15 and, rolling on it, presses sideways on ball 6, which is below its centre and cannot rest on it.",
+   "departures": "The trace is of the code that showed the stop on Dec 3 00:13Z, before today's two changes. Before running I wrote down a different reason (that everything ball 6 touches from below is a fast touch, cannot prop it, or gives way); the trace showed that reason wrong and the experiment is recorded as falsified."
+  },
+  {
+   "asked": "I want a picture on this one too. Draw two pictures from your own recorded data (to scale, positions from the trace, nothing placed by hand), and pin them:\n1. The f* 0.3 seed 1 stall at t = 5.99 (as it was before the rolling ball gave way): free ball 98, rolling ball 89, the ball 89 rolls on, and the right side wall. Label each ball's state and number each contact in the order the touches repeat.\n2. The f* 0.4 pile knocked free: rolling ball 11, free ball 6, every ball 11 rests on down to the plate, and the pile of 20, 14, 25 and 22. Show it formed and knocked free, and mark which contacts get the engine's collision law when 11 touches 6.",
+   "status": "answered",
+   "answer": "Both are drawn and pinned, with the script that draws them committed on the method branch. 1: lines/L0023/pinned/free-ball-against-wall.svg. Ball 89 rolls on ball 87. Touch 1: balls 89 and 98 close at 6.2e-3; the push on ball 98 would not be positive, so its approach is removed and ball 89 keeps its path. Touch 2: ball 98 then moves into the right wall at 3.1e-3 and the wall collision sends it back. The two alternate 14,515 times at one instant with nothing else between them. 2: lines/L0023/pinned/pile-knocked-free.svg. Ball 11 rolls on 15, 15 on 14, 14 on stuck ball 20; 25 rolls on 20 and 22 on 25. When ball 11 touches ball 6 the engine's law is applied at five contacts at the same instant: 6 with 11, 11 with 15, 15 with 14, 14 with 20, and 20 with the plate. Balls 25 and 22 (and 21 and 23) are not hit; they become free because the ball they rolled on became free. The same touch comes back 11 times, its approach speed falling from 3.8e-3 to 2.0e-8.",
+   "departures": "Picture 2 shows the fifth of the eleven rounds (t = 5.400620), the first in which balls 25 and 22 are in the pile when the touch comes (decision D0242). Picture 1 names the lower ball (87), which the earlier summaries had not. The pictures are SVG files checked by rendering them to images in this run."
+  },
+  {
+   "asked": "Option: a stuck ball whose rolling speed along the plate is below the rest speed stops dead on the plate. This extends the slow-touch rule (slip below the rest speed is removed) to rolling: remove the leftover rolling speed and book its energy as a loss. Record it as a rule in the pinned algorithm and say where it departs from the ideal physics (it acts like rolling resistance at very low speed). Show that it acted: how often it ran, and the first event where each layer differs from the code before. Then report whether the freeze ratchet in the f* 0.3 seed 1 layer is gone, and what stops that layer next.",
+   "status": "partly",
+   "answer": "The rule is in the engine and in the pinned algorithm (step 9, with its departure from ideal physics). It ran 3,952, 383 and 406 times (f* 0.3 seed 1, seed 2, f* 0.4), and the layers first differ from the code before it at t = 5.7694, 5.8474 and 4.4402. Whether the ratchet in the f* 0.3 seed 1 layer is gone: that layer cannot show it, because it now stops before the stretch where the ratchet ran (t = 5.97 to 6.07). Up to its stop it had 5 events of a frozen ball losing a support with the rule against 10 without. In the other two layers such events fell from 211 to 10 and from 124 to 15, over longer runs, and those layers get further (0.921 and 0.993 of the first cycle against 0.913 and 0.966). What stops f* 0.3 seed 1 next: at t = 5.9685 free ball 92, just above the plate beside the right wall, touches rolling ball 94, which rolls on stuck ball 93. Ball 94 gives way, the pile is knocked free down to the plate, forms again, and the touch returns; the rounds shrink to a single instant and then repeat without end (367,240 events at that instant when the event log was cut off). The ratchet where the slow support is itself a rolling ball, not a stuck one, is still there (it is what frees ball 2 in the picture).",
+   "departures": "Two things the rule did not say and I chose (cases 23 and 24 in the pinned algorithm, decision D0241): the stop is decided when the ball becomes stuck, from the speed it will roll at, and acts when its sliding ends; and a ball rolling on a stuck ball that stops dead is freed there and its touch on the stopped ball judged afresh. My first two builds of the rule were faulty (searches stepped across the velocity jump at the stop and reported overlaps that were not there); their runs are kept and marked. The loop that now stops seed 1 is a handler that loops; I traced it but did not fix it, because it is the case you asked the pictures for and any fix is a rule."
+  }
+ ],
+ "headline": "Started by Chris's four entries of Dec 3: one round-off limit everywhere, the stop-dead rule for slowly rolling stuck balls, and pictures of the two cases where the rules do not get through. Both changes are in and acted, the three pictures are pinned, and no layer completes its first cycle: with both changes they reach 0.80, 0.92 and 0.99 of it, and all three now end in the same case, a rolling ball pressed on a free ball that cannot rest on it. The pictures show why that free ball does not become a support: the ball under it is freed the moment one of its own supports moves away, at any speed.",
+ "experiments": [
+  {
+   "experiment_id": "E0232",
+   "question": "With one round-off limit used everywhere, do the layers stop being halted by a search that refuses what the overlap check accepts? With stuck balls that would roll slower than the rest speed stopping dead, is the freeze ratchet gone, and what stops the layers next?",
+   "what_was_done": "Put the round-off limit and its formulas in one file of the engine and made the full check, every search for a next touch and every handler use it, then ran the three layers and the same engine with the method off. On top of that, added Chris's rule: when a ball becomes stuck, the speed it will roll at once its sliding ends is known; if that is below the rest speed, its rolling speed and spin are set to zero at that moment and the energy removed is booked as its own loss. Ran the three layers again. For each change, logged every event of each layer with the code before and after and found the first event that differs. Traced the two overlap stops and the loop that the layers end in.",
+   "result": "The single limit acted: each layer first differs from the earlier code at an event where a frozen ball's support leaves, shifted by less than a millionth of a millionth of a time unit. After it no stop is a search refusing a pair the check accepts, but every layer still stops on an overlap, now genuinely over the one limit by between a tenth and seven tenths; two of the three stop slightly earlier than before, because the search for a rolling ball's next touch had been allowed a larger overlap and no longer is. The engine with the method off stops after eighteen and fifty cycles exactly as before, on overlaps seven and eight percent over the limit. The stop-dead rule acted several hundred times in two layers and about four thousand times in the third. My first two builds of it were wrong: a stuck ball's velocity now jumps to zero at one moment, and the searches, which assume smooth motion, stepped across that moment and reported overlaps that did not exist; the stop is now an event of its own and no search runs across it. With the working build, two layers get further than they ever have, to ninety-two and ninety-nine percent of the first cycle, and the events in which a frozen ball loses a support fall from a couple of hundred to ten or fifteen. Both then stop on an overlap one or two percent over the limit, inside a small pile that keeps being freed and formed again. The third layer does not reach the stretch where its ratchet used to run. A free ball lying just above the plate beside the wall touches a rolling ball from below; the rolling ball gives way, the stuck ball under it is knocked off the plate, lands, stops dead, the rolling ball lands on it again and meets the free ball again. The rounds get shorter until they pile up at one instant, and from there the same two touches repeat without end. The energy the new rule removes is a few millionths of the plate's work. The energy books close to round-off in every run; the energy that comes from no ball's books, the work by a given lower-ball path, is half a percent and just under two percent of plate work over the part of the cycle the two longer layers ran.",
+   "takeaway": "Both of Chris's answers are in the engine and neither is what stands between the layers and a full cycle. What stops all three is one case: a rolling ball pressed on a free ball that cannot rest on it. Giving way knocks the pile free and ends in an endless repeat or a round-off overlap; not giving way pressed the free ball against the wall without end. The stop-dead rule removed the ratchet where the slow support was a stuck ball, as far as the two layers that reach that stage show; where the slow support is itself rolling, the ratchet remains."
+  },
+  {
+   "experiment_id": "E0233",
+   "question": "What exactly happens, touch by touch, in the two cases the rules do not get through, and why does the free ball in the knocked-free pile not stick to what holds it up?",
+   "what_was_done": "Ran the two layers again with the code that produced each case (the code of the last run for the pile; the code of the day before for the wall stall), recording every event in a short window with the position, velocity and state of every ball after each event and each ball's change of velocity in the event. Drew three pictures from those records with a committed script, to scale, and checked them by rendering.",
+   "result": "Both cases came back exactly as first reported. In the pile, the ball that holds the free ball up is another ball leaning on the side wall and on a ball below it. At first everything sticks as Chris expected: each ball lands slowly on the one below and rolls on it, and the free ball carries the top ball. Then the leaning ball reaches the wall and freezes, and in the same instant the ball below it, which is still rolling slowly towards the wall, moves away from it; the rules free a frozen ball as soon as a support moves away, however slowly, and the wall alone cannot hold a ball. From then on the leaning ball is in a lasting state for about a fiftieth of the time, so the ball above always finds it free, and two free balls touching slowly simply collide. The top ball lands elsewhere, rolls, and presses sideways on the free ball, which lies below its centre; each time, the rolling ball gives way and the collision law is applied at five contacts in a row down to the plate, however slow the touch, while four more balls become free only because the ball under them did. In the wall stall the rolling ball and the wall touch the free ball in turn, some fourteen thousand times at one instant in the trace, and neither touch changes the rolling ball's path. Before running I had written down a different reason for the free ball not sticking; the trace showed it wrong and the experiment is recorded as falsified.",
+   "takeaway": "Chris's question pointed at the right thing: the free ball is held up by something, and it would become a support if that something stayed put. It does not stay put because a frozen ball is released the moment one support moves away at any speed. That is the freeze ratchet again, here with a support that is rolling and with the wall as the other support, and it is one step earlier in the chain than the knocked-free pile."
+  }
+ ],
+ "claims_changed": [],
+ "questions_closed": [],
+ "questions": [
+  {
+   "question": "A frozen ball is freed the moment one of its supports moves away, at any speed (rule 8). In the picture of why ball 6 does not stick, that is what undoes the pile: ball 2 leans on the wall and on ball 1, and ball 1 rolls away under it at 2.8e-4. Should a support that moves away slower than the rest speed count as not having left, so that the frozen ball stays frozen (the same extension of the rest speed that the stop-dead rule makes for a stuck ball)?",
+   "why_it_matters": "It is the step before the knocked-free pile in the f* 0.4 layer, and it is the part of the freeze ratchet the stop-dead rule does not reach (a support that is itself rolling). If ball 2 stayed frozen, ball 6 would rest on it and carry ball 11, as you expected.",
+   "default_if_unanswered": "Rule 8 as written: any support that moves away, at any speed, has left."
+  },
+  {
+   "question": "When a rolling ball gives way to a free ball, what happens to the balls under it? As coded, every ball under it that it then approaches, at any speed, is hit by the engine's law, down to the plate; a touch at 2e-8 knocks a stuck ball off the plate and the pile re-forms and is freed again at shrinking intervals. Judging those balls by the rest speed instead, so that they stay, repeats the same touch without end.",
+   "why_it_matters": "Asked once more because your reply asked for pictures first, and they are now pinned. All three layers end in this case; in f* 0.3 seed 1 it has become an endless repeat at one instant, which I traced and did not fix because any fix is a rule.",
+   "default_if_unanswered": "Keep it as coded: the engine's law down to the plate."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Decide the rolling ball pressed on a free ball with the pictures in hand, and test the choice on the three layers.",
+   "rationale": "It is the one case all three layers now end in. Two treatments have been run (the rolling ball gives way; the free ball's approach is removed) and both fail in a way the pictures show."
+  },
+  {
+   "direction": "Let a frozen ball keep a support that moves away slower than the rest speed, and run the three layers.",
+   "rationale": "It would keep ball 2, and so ball 6, as supports in the f* 0.4 layer, and it is the same extension of the rest speed as the stop-dead rule. It is a rule, so it needs Chris."
+  },
+  {
+   "direction": "Decide what the round-off limit should be for two balls that stay in contact through hundreds of changes of state, with the method off as well.",
+   "rationale": "Two layers stop one or two percent over the limit and the method-off engine stops on it after eighteen and fifty cycles. I looked at both layer stops after the main work: over one to two thousand events in which the pair stays in contact its gap moves by tiny steps of either sign, no one kind of event carries the drift, and no step that moves a ball turned up as it did on earlier days. The limit allows four roundings of a position; a pair that changes state hundreds of times while touching collects more. This is my reading of the traces, not a tested result, and changing the limit is Chris's call."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1140.75,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 1.25,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.0,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T16:31:00Z",
+  "actual_start": "2026-12-03T16:31:23Z",
+  "ended": "2026-12-03T17:21:56Z",
+  "interruptions": [],
+  "cpu_hours": 1.25,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none from the machine for the science: every layer stops by itself or loops within a few CPU minutes. The f* 0.3 seed 1 layer with the stop-dead rule was run to a 240 s CPU cap, not the registered 600 s, because it loops at one instant; the other caps were as registered. This Linux worker has no pmset, uptime, ps or memory_pressure: load was 3.2 of 40 cores at the start (/proc/loadavg) and 688 GB of memory was available (/proc/meminfo). CPU is 0.66 hours from the layer runs' own process times plus an estimate of 0.6 hours for event logs, traces, window records and tests. The service's start time is not visible to the run; scheduled_start is the minute it began. Two records written earlier in this run and not yet on main were corrected in place before the final commit (two experiment titles longer than the schema allows, and a field the decision schema forbids), which program check reported. A scratch Python environment with an SVG renderer was installed under sequel-data/tmp to look at the pictures and removed at the end."
+ }
+}

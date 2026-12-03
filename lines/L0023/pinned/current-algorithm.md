@@ -8,9 +8,9 @@ What exists in code (branch `method/roll`), as of 2026-12-03: all three lasting 
 (stuck, rolling, frozen) and every rule below are in the event engine. The hand-built
 small cases are in `evidence/E0208-results.json`, `evidence/E0209-results.json` and
 `evidence/E0210-results.json`. The three 2D test layers are in
-`evidence/E0227-results.json` (and, with the code of 2026-12-02, in
-`evidence/E0211-results.json`): none completes its first drive cycle with the method as
-it stands; they reach 0.81, 0.91 and 0.97 of it.
+`evidence/E0232-results.json`: none completes its first drive cycle with the method as
+it stands; they reach 0.80, 0.92 and 0.99 of it (see the last section, and the three
+pictures pinned beside this file).
 
 ## The problem it solves
 
@@ -25,7 +25,8 @@ lasting contact needs no force network: it is solved alone, as one of three simp
 ## The three states of a ball in lasting contact
 
 - **Stuck to the plate.** It follows the plate vertically, at the height its touch was
-  booked at (case 21), and slides sideways against plate friction until it rolls.
+  booked at (case 21), and slides sideways against plate friction until it rolls. If the
+  speed it would then roll at is below the rest speed, it stops dead instead (step 9).
 - **Rolling on one ball.** It keeps its distance from the ball under it and moves on an
   arc around that ball's centre. Its spin follows from rolling without slip.
 - **Frozen.** It moves rigidly with the plate.
@@ -69,6 +70,18 @@ Every other ball is **free**: it flies and collides as in the base engine.
    away is a support leaving (step 6).
 8. **A stuck ball** is released when the plate stops pushing it (the plate's downward
    acceleration reaches g).
+9. **A stuck ball that would roll slower than the rest speed stops dead** (Chris,
+   2026-12-03 11:27). When a ball becomes stuck, the speed it will roll at along the
+   plate once its sliding has ended follows from its velocity and spin at that moment:
+   v_roll = (v + K r ω) / (1 + K). If that speed is below the rest speed, then at the
+   moment its sliding ends (at once, if it does not slide) its rolling speed and spin are
+   set to zero, and the energy removed, (1 + K) v_roll² / 2 per unit mass, is booked as a
+   loss of its own. From then on it moves rigidly with the plate. This extends the
+   slow-touch rule (slip below the rest speed is removed) to rolling. **Where it departs
+   from the ideal physics:** an ideal ball rolls on at constant speed for ever; this rule
+   acts like rolling resistance that is zero above the rest speed and total below it. A
+   ball rolling at 0.009 √(gD) would have travelled 0.009 D per time unit and now does
+   not move.
 
 ## The equation of a rolling ball
 
@@ -126,12 +139,12 @@ by round-off.
 
 | Name | Value | What it controls |
 |---|---|---|
-| rest speed | 0.01 √(gD) | a touch slower than this becomes a lasting contact; a faster one is an ordinary collision |
+| rest speed | 0.01 √(gD) | a touch slower than this becomes a lasting contact; a faster one is an ordinary collision; a stuck ball that would roll slower than this stops dead |
 | friction coefficient | 0.5 (the paper's) | plate friction on a stuck ball; for a rolling contact it is only the limit against which the needed friction is counted |
 | moment of inertia factor K | 0.4 (solid ball) | gives the 5/7 in the rolling equation |
 | Taylor order of the stored path | 24 | terms kept per step of the rolling equation |
 | step end of the stored path | last two terms below 1e-17 of max(1, |θ|) | how closely the stored path follows the equation: within round-off of a 30-digit integration |
-| overlap allowed as round-off | 4 × 2.2e-16 × the largest coordinate or (speed × time) involved, about 1e-14 D in the test layers | any deeper overlap stops the run with a report; nothing in the method accepts an overlap |
+| overlap allowed as round-off | 4 × 2.2e-16 × the largest of: the contact distance, each ball's largest coordinate, each ball's own speed × the time (at the plate: 1, the ball's height, (its vertical speed + the plate's top speed) × the time). About 1e-14 D in the test layers | any deeper overlap stops the run with a report; nothing in the method accepts an overlap. Set in one place in the code (`granular/roundoff.py`); the full check of all pairs, every search for a next touch and every handler take it from there (Chris, 2026-12-03 09:46) |
 
 Not in the method: a joint solve over several balls, a sliding state between balls, any
 tolerance beyond round-off.
@@ -188,8 +201,10 @@ here, on 2026-12-01 19:54.
 ## New cases the rules do not settle
 
 Each with the choice made in the engine. Cases 10 to 19 were told to Chris on 2026-12-02,
-cases 20 to 22 and the change to case 12 on 2026-12-03; none is answered yet. The ones
-that change what the test layers do: 12, 13, 17, 18, 20, 21 and 22.
+cases 20 to 22 and the change to case 12 early on 2026-12-03, cases 23 to 25 later that
+day; none is answered yet (Chris asked for pictures of case 12 before deciding it: the
+three pictures pinned beside this file). The ones that change what the test layers do:
+12, 13, 17, 18, 20, 21, 22, 23 and 25.
 
 10. **A pair above left approaching after a fast touch.** Rule 2 resolves a fast touch
     downwards, against supports. The support can bounce back up (off the plate, say) and
@@ -251,31 +266,58 @@ that change what the test layers do: 12, 13, 17, 18, 20, 21 and 22.
     is 6.9e-16 D at f* 0.3), so a plate touch predicted before the change is predicted
     again from the ball's own path. This also applies with the method off.
 
+23. **The ball rolling on a stuck ball that stops dead** (step 9). The stuck ball's
+    velocity jumps to zero at that moment, so the path of a ball rolling on it, which was
+    integrated from the stuck ball's path, ends there. The rolling ball becomes free with
+    the velocity it has, and its touch on the stopped ball is judged at once like any
+    other: slow, it rolls on it again, with its approach and slip against the stopped
+    ball removed and booked. The stop is an event of the stuck ball, and no search for a
+    next touch runs across it.
+24. **When the stop is decided.** The speed a stuck ball will roll at is fixed when it
+    becomes stuck, so the decision is made then and acts when its sliding ends. A stuck
+    ball that is hit, freed or frozen before that never stops by this rule. A frozen ball
+    that goes on as a stuck ball has no speed, and nothing is booked.
+25. **One round-off limit, the full check's.** The search for the next touch of a rolling
+    ball had been allowed a larger overlap than the full check of all pairs (the limit
+    times the number of balls in the pile under it, because its position is a sum over
+    the pile). With one limit everywhere that allowance is gone: a rolling ball is held
+    to the same limit as any other. At a plate touch the handler adds the terms of the
+    step just taken (|v dt| and g dt² / 2) to the plate limit, as before.
+
 ## Where the rules, as they stand, do not get through
 
-Seen in the three 2D test layers on 2026-12-03 (`evidence/E0227-results.json`); told to
-Chris the same day.
+Seen in the three 2D test layers on 2026-12-03 (`evidence/E0232-results.json`,
+`evidence/E0233-results.json`); told to Chris the same day. All three layers now end in
+the first of these.
 
-- **Freeze ratchet.** A ball frozen on two supports, one of which moves away very slowly
-  (a stuck ball drifting along the plate at about 1e-7 √(gD), or a ball rolling slowly).
-  The support leaves (rule 8), the ball rolls on its other support, reaches the first one
-  again within about 3e-6 time units, and freezes again (rule 7). Each round costs two
-  events and a new stored path. In the f* 0.3 seed 1 layer a ball froze 11,540 times and
-  a frozen ball lost a support 10,754 times before the layer stopped at t = 6.074. The
-  rules say each step; they give no state for a ball that leans on a slowly moving support.
-- **A pile knocked free by a slow touch.** When a rolling ball gives way to a free ball
-  (case 12), every ball under it that it approaches is hit by the engine's law, down to
-  the plate, however slow the touch. In the f* 0.4 layer a touch at 2e-5 √(gD) frees a
-  pile of four, the stuck ball at its foot bounces on the plate, the pile forms again and
-  is freed again, with the touch three times slower and three times sooner each round
-  (seven rounds down to 2e-8 √(gD), the last 1e-7 time units apart). Judging the balls
-  under the rolling ball by the rest speed instead (so that they stay) does not end
-  either: the same touch then repeats several hundred thousand times.
-- **A touch the stuck-ball search refuses.** In such a pile the balls touch again and
-  again at gaps of round-off size, some of them below zero by up to 2e-15 D. The overlap
-  check as defined (limit about 8e-15 to 1.2e-14 D for these pairs) accepts them. The
-  search that finds a stuck ball's next touch uses a smaller limit for the same pair,
-  because it takes the two balls' relative speed times the time where the check takes
-  each ball's own, and it stops the run at 5e-15 and 8e-15 D. The f* 0.3 seed 2 and
-  f* 0.4 layers stop this way at t = 6.813 and t = 5.401. With the method off the same
-  engine stops the same way after 18 and 50 cycles.
+- **A rolling ball pressed on a free ball** (case 12). A free ball that touches a rolling
+  ball from the side or from below cannot rest on it. As coded the rolling ball gives
+  way: the touch is a collision by the engine's law, and so is every contact under the
+  rolling ball that it then approaches, down to the plate, however slow. The pile forms
+  again and the same touch comes back, slower and sooner each round: 11 rounds from
+  3.8e-3 to 2.0e-8 √(gD) in the f* 0.4 layer (picture: `pile-knocked-free.svg`). With
+  the stop-dead rule the f* 0.3 seed 1 layer reaches such a touch at t = 5.9685 (free
+  ball 92 under rolling ball 94, which rolls on stuck ball 93) and the rounds shrink to a
+  single instant, where the two touches repeat without end. In the other two layers the
+  balls of the pile touch hundreds of times at gaps of round-off size and the run stops
+  on an overlap 1 to 2 percent above the round-off limit (t = 6.862 and t = 5.551).
+  Before the rolling ball gave way, the free ball's approach was removed instead and the
+  rolling ball kept its path; a free ball that could not move away was then touched by
+  the rolling ball and the wall in turn without end (picture:
+  `free-ball-against-wall.svg`).
+- **The free ball does not become a support, because the ball under it does not stay in
+  a lasting state** (picture: `why-ball-6-does-not-stick.svg`). In the f* 0.4 layer free
+  ball 6 is held up by ball 2, and at first it rolls on it and carries ball 11. Ball 2
+  leans on the left wall and on ball 1, and ball 1 is still rolling slowly away under it.
+  A frozen ball is freed the moment a support moves away at any speed (rule 8), and the
+  wall alone cannot carry a ball, so ball 2 is free; it falls back, freezes and is freed
+  again, 6 times in 0.001 time units. A free ball cannot be rested on (rule 3 speaks of
+  a stuck, rolling or frozen ball; case 11), so each later touch of ball 6 on ball 2 is a
+  collision.
+- **Freeze ratchet.** A ball frozen on two supports, one of which moves away very slowly,
+  loses that support, rolls on the other, reaches the first again and freezes again.
+  Where the slow support was a stuck ball drifting along the plate, step 9 has removed
+  it: frozen balls lost a support 5, 10 and 15 times in the three layers (f* 0.3 seed 1,
+  seed 2, f* 0.4) up to their stops, against 10, 211 and 124 up to the earlier stops
+  without step 9 (seed 1 counted to t = 5.9685 in both). Where the slow support is itself
+  rolling (ball 1 above), it remains.
