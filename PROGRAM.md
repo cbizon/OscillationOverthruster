@@ -938,6 +938,19 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), service run for the failed f\* 0.44 down loop (ran Dec 3 06:32Z)
+
+Started by the service. Summary: `sessions/2026-12-03-L0016-2.json`.
+
+- Current state: the f\* 0.44 loop going down from Gamma 6.0 (E0206) failed
+  at cycle 71 of its 100-cycle start, on overlapping spheres, after 33
+  CPU-hours (`evidence/E0206-interim-4.json`). Its twin going up matches it
+  exactly for 70 cycles and is left to run (D0228).
+- So at most 4 of the 10 Gamma 6.0 starts can complete, against 7
+  expected: E0206's first expectation is falsified.
+- Next: the three E0206 loops still running end by about Dec 3 21:20Z;
+  then E0206's outcome and the high-Gamma rows in the pinned figures.
+
 ### L0016 (baseline fast pass), service run for the last label job and the patterned-start loops (ran Dec 3 05:09Z)
 
 Started by the service. Summary: `sessions/2026-12-03-L0016.json`.

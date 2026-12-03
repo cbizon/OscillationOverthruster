@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0016",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the f* 0.44 loop going down from Gamma 6.0 ended FAILED. It failed in its 100-cycle start at cycle 71, on overlapping spheres, after 33 CPU-hours; its twin going up has matched it exactly so far and will very likely fail the same way. So at most 4 of the 10 Gamma 6.0 starts can complete, and the experiment's first expectation (7 of 10) is falsified; nothing else needed doing.",
+ "experiments": [
+  {
+   "question": "(Still running) Can loops started at Gamma 6.0 reach the patterns that repeat every four cycles and then go up and down in Gamma with the unmodified engine?",
+   "what_was_done": "Collected the failed f* 0.44 loop going down and added it to the table of steps, with the current position of the three loops still running. Compared its record cycle by cycle with its twin going up, which starts from the same state with the same seed.",
+   "experiment_id": "E0206",
+   "result": "The f* 0.44 start ended at cycle 71 of 100 with two spheres overlapping, after 33 CPU-hours, with no energy gained and no audit failure. The twin going up is at cycle 70 and its 70 cycles agree exactly with the failed job. Three starts have completed (f* 0.65, 0.74, 0.84) and six failed earlier. f* 0.65 going up has reached Gamma 7.0 and come back through 6.9; f* 0.84 going down has finished 5.4 and is in 5.3.",
+   "takeaway": "At most four of ten starts can complete, so the expectation that seven would is falsified. The twin was left running rather than cancelled, since it costs under an hour and shows whether the failure repeats exactly. The experiment's outcome waits for the last three loops."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When the remaining loops at Gamma 6.0 end, add the region above Gamma 4.4 to the pinned phase diagram and pattern grid: the fourteen labelled states, plus failure marks for the frequencies that could not get through the start.",
+   "rationale": "The pinned diagram still stops at Gamma 4.55, so the main high-Gamma result is not on the figure Chris looks at first."
+  },
+  {
+   "direction": "Use the f* 0.44 Gamma 6.0 state just before cycle 71 as a fixed test case for contact methods (L0013, L0015): it fails deterministically in the unmodified engine on overlapping spheres.",
+   "rationale": "A reproducible failure point lets a method show it acted at exactly the place the baseline breaks."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1563.51,
+   "limit": 10000
+  },
+  "disk_gb": {
+   "spent": 2.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0012",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T06:32:00Z",
+  "actual_start": "2026-12-03T06:32:01Z",
+  "ended": "2026-12-03T06:40:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.01,
+  "cores_available": 35,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0206",
+    "reason": "three loops still running on Hatteras: f* 0.44 up at cycle 70 of the Gamma 6.0 start, f* 0.65 up at Gamma 6.8 on the way back, f* 0.84 down at 5.3; two-day limit ends about Dec 3 21:20Z"
+   }
+  ],
+  "limits_hit": "none. pmset and uptime are not available on this Linux machine, so sleep and wake could not be checked; cores from /proc/loadavg (load 5.5 of 40). Weekly cluster CPU 1564 of 10000 hours (16%, from program check); the failed job used 33.1 CPU-hours on Hatteras, this run about 0.01 locally."
+ }
+}
