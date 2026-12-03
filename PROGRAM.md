@@ -938,6 +938,21 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), service run for the failed f\* 0.44 up loop (ran Dec 3 07:37Z)
+
+Started by the service. Summary: `sessions/2026-12-03-L0016-3.json`.
+
+- Current state: the f\* 0.44 loop going up (E0206) failed at cycle 71 of
+  its Gamma 6.0 start exactly like its twin going down (same phase, same
+  audit data), so exactly 3 of the 10 Gamma 6.0 starts completed
+  (`evidence/E0206-interim-5.json`). The overlap followed two burst cycles
+  of 56,000 and 16,000 collisions per sphere.
+- E0206 has used 236 CPU-hours so far against 200 estimated; 66 went to the
+  two f\* 0.44 starts.
+- Next: f\* 0.65 going up and f\* 0.84 going down still run (the latter has
+  written no progress since 00:56Z, probably a long burst); they end by
+  about Dec 3 21:20Z and start the line; then E0206's outcome.
+
 ### L0016 (baseline fast pass), service run for the failed f\* 0.44 down loop (ran Dec 3 06:32Z)
 
 Started by the service. Summary: `sessions/2026-12-03-L0016-2.json`.
@@ -1422,6 +1437,18 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
   `lines/L0017/pinned/amplitude-vs-gamma.svg`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
+
+### L0015 (nudge fast pass): four loops past Gamma 4.6; f* 0.27 up to 4.45 cleanly (ran Dec 3 07:22Z)
+
+Timer check; all ten cluster jobs still running, none ended, so no new artifact
+to label from. f\* 0.33, 0.57, 0.74 and 0.84 finished Gamma 4.6 (37.5 to 55.3
+CPU-hours for the step) and are inside 4.65; f\* 0.65 is 14 cycles into 4.6,
+f\* 0.38 20 cycles into 4.55, f\* 0.30 7 cycles into 4.55. The expensive
+cycles at f\* 0.44 and 0.50 (second cycle of 4.6) are still running, about 62
+hours after it began. The f\* 0.27 loop (E0204) completed every step from 2.35
+to 4.45 going up and is in 4.5. No energy gains or audit failures anywhere
+(`evidence/E0185/progress-20261203.json`, `evidence/E0204/progress-20261203.json`).
+Next check in 24 hours (timer). Summary: `sessions/2026-12-03-L0015.json`.
 
 ### L0015 (nudge fast pass): no loop past Gamma 4.6 yet; f* 0.27 climbing cleanly (ran Dec 2 07:15Z)
 

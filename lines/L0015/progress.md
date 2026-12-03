@@ -57,6 +57,26 @@ row: continue_loop.sh keeps it (it only removes steps with a non-completed
 ramp.jsonl row), and ramp.py (commit cc58ee7 on) resumes it from its last
 whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
+## Dec 3 07:22Z run (service timer) -- LATEST
+
+- All ten jobs RUNNING (program jobs 07:23Z); none ended, so no artifact, nothing
+  labelled. Snapshots: `evidence/E0185/progress-20261203.json`,
+  `evidence/E0204/progress-20261203.json`.
+- Past 4.6 (completed 4.6, now in 4.65): 0.33 (4.6 = 55.3 CPU-h, 4.65 cycle 2),
+  0.57 (53.6, cycle 2), 0.74 (51.3, cycle 3), 0.84 (37.5, cycle 22).
+  Still in step: 0.65 4.6 cycle 14 (summary last written Dec 2 22:46Z), 0.38
+  4.55 cycle 20, 0.30 4.55 cycle 7, 0.44/0.50 4.6 cycle 1 done, second cycle
+  running since Nov 30 17:47Z/17:58Z (~62 h).
+- E0204 (f* 0.27): completed every step 2.1 -> 4.45 (69 completed steps in
+  the loop folder), in 4.5 cycle 2 (summary last written 04:02Z: an expensive
+  cycle, as at other f* near 4.5).
+- Zero energy gains / audit failures anywhere.
+- Checker (Dec 2 review) asked: correct the counts (7 inside 4.6, 2 inside
+  4.55, 6 at 10-24 cycles) in the next note -- done in the Dec 3 note; and
+  write `ended` after the last record commit, then commit the summary alone
+  last -- done this run.
+- Timer set for Dec 4 ~07:24Z (24 h).
+
 ## Dec 2 07:15Z run (service timer)
 
 - Snapshot: `evidence/E0185/progress-20261202.json`,
