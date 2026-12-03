@@ -1,6 +1,6 @@
 # Wider box: how far each loop got in Gamma, width 200 against the paper's width 100
 
-Updated 2026-12-02 from evidence/E0076-results.json, evidence/E0075-results.json, evidence/E0074-results.json and evidence/E0149-results.json (friction-off loops resumed after the cancel), by tools/l0018_pinned_ranges.py. One seed per box and f*.
+Updated 2026-12-03 from evidence/E0076-results.json, evidence/E0075-results.json, evidence/E0074-results.json and evidence/E0149-results.json (friction-off loops resumed after the cancel), by tools/l0018_pinned_ranges.py. One seed per box and f*.
 
 Each loop changes Gamma (peak plate acceleration over gravity) in steps of 0.05 and holds 25 cycles a step. The *floor* is the lowest Gamma completed going down, the *top* the highest completed going up; in brackets is why the next step stopped and at what Gamma: a CPU cap (the step ran out of its CPU-time allowance, so the stop measures the budget, not the physics), an overlap (two spheres found overlapping) or a stall (simulated time stopped advancing). Width 200 holds four times as many spheres (240000 against 60000) at the same depth.
 
@@ -52,7 +52,7 @@ Width 100 completed all 213 steps at every f*. No step has stopped at width 200 
 | 0.44 | all 213 steps (finished after resuming) | 1.7 (down) | 127.5 | 9.8 |
 | 0.38 | all 213 steps (finished after resuming) | 1.7 (down) | 146.3 | 9.7 |
 | 0.33 | all 213 steps (finished after resuming) | 1.7 (down) | 170.2 | 9.7 |
-| 0.30 | running again: 199 of 213 steps done at 2026-12-02T23:45Z, no stop | 2.4 (down) | 101.1 before the cancel | 11.1 (before the cancel) |
-| 0.27 | running again: 178 of 213 steps done at 2026-12-02T23:45Z, no stop | 3.45 (down) | 101.1 before the cancel | 10.8 (before the cancel) |
+| 0.30 | all 213 steps (finished after resuming) | 1.7 (down) | 187.5 | 11.0 |
+| 0.27 | running again: 197 of 213 steps done at 2026-12-03T17:03Z, no stop | 2.5 (down) | 101.1 before the cancel | 10.8 (before the cancel) |
 
 Where the spatial pattern appears (the registered test of these experiments) is not yet measured at either width.
