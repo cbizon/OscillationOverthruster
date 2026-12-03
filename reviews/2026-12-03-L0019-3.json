@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "Most of the run's account holds, but its plan for the next run is wrong. Every local background job the run lists as running or queued was gone by 18:20Z. The threshold-0.75 runs (part of Asked item 3) and version 2.9's five audited Gamma 5 runs never started, though the summary says they 'started automatically'. Neither wide-box item is answered: five of six unmodified seeds failed on the layer's first landing, and the run reports that honestly. On item 3, both conditions wedged capture 'completes' at threshold 0.5 are runs where the new rule never fired, so it is worse than the run says: it completes nothing that cluster bounce didn't, and freezes earlier at three conditions, not two.",
+ "findings": [
+  {
+   "title": "The queued local runs, threshold 0.75 for wedged capture and version 2.9's five audited Gamma 5 runs, never started, yet the summary, progress note and active-jobs file say they are running or will run.",
+  "detail": "At 18:20Z none of the five process ids in sequel-data/runs/active.jsonl exist. The two queue scripts' logs are empty. No threshold-0.75 run folder exists under runs/E0237, and runs/E0242 holds only the trace. The machine has been up for 13 days, so it did not reboot. The queue scripts died before they ran anything: the threshold-0.5 sequence they waited on ended at 18:07, and the trace at 18:13, but neither queue ever printed or started a run. Version 2.9's experiment entry in the summary says its five runs 'started automatically after the session'. That is not true. The threshold-0.75 half of Asked item 3 has no runs at all.",
+   "action": "Next run: remove the stale entries from active.jsonl, and start the threshold-0.75 sequence and version 2.9's five runs as real background processes. Then check from a separate shell call that they survive, before saying they are running. Correct the line's `next`, which is waiting for them."
+  },
+  {
+   "title": "Both conditions wedged capture (version 2.6) completes at threshold 0.5 are identical to cluster bounce, so the rule never fired there; only depth 5 is flagged.",
+   "detail": "At Gamma 5, f* 0.3, depth 15, version 2.6 at threshold 0.5 counts zero wedged captures. Its capture and bounce counters (3715 and 3115) and events per sphere-cycle match the cluster-bounce run (E0222) exactly, and the collector's own comparison finds no cycle where they differ in all 120. The summary admits this only for depth 5. 'It completes the same two conditions cluster bounce completed' therefore tests nothing at either one. At every condition where the rule acted, version 2.6 froze earlier than cluster bounce.",
+   "action": "In the answer and the line state, say that at threshold 0.5 wedged capture acted at three conditions and froze earlier at all three. The two completions are identical to cluster bounce."
+  },
+  {
+   "title": "Two Gamma 5 runs at f* 0.5 depth 15 ended before the summary was written, and they change item 3's answer and the line state.",
+   "detail": "The summary says f* 0.5 depth 15 was 'still running at cycle 90', and the state says 'the on-top threshold at 0.25 changed little'. In fact, at threshold 0.5 that run froze in cycle 100 at 18:07Z (cluster bounce completed it). At threshold 0.25 it completed all 120 cycles at 18:10Z, with 4729 wedged captures and a clean energy audit. Both finished before the 18:13Z final update. With them, threshold 0.25 completes three of the five conditions, one of them with the rule acting. Threshold 0.5 completes two, neither with the rule acting. Threshold 0.25 freezes earlier at f* 0.5 depth 10 (cycle 35 against 41). So the threshold does change the outcome, in both directions; 'changed little' is not right. The interim evidence file (written 18:03Z) lists both runs as running, and the run folder was not recorded again: program check reports that artifact A0904 changed since it was recorded.",
+   "action": "Collect both runs into the evidence file, run `program record` on runs/E0237, and rewrite item 3's answer and the state's third statement from the full threshold 0.25 and 0.5 results."
+  },
+  {
+   "title": "Version 2.9's 'completed 120 cycles with no freeze' rests on one trace that records nothing about how often the new merge rule acted, and on no energy audit.",
+   "detail": "The trace output (runs/E0242/trace_a1/loop_trace.json) holds the settings, cycle 120 and an empty events list: no merge count, no first point of difference from version 2.8, no audit. The run took about 35 minutes, against 3 to 5 minutes for the earlier traces. The state words this carefully ('one unaudited run so far'). The headline's 'the first version whose local trace ... completed 120 cycles' is accurate, but the trace tool's driver freezes at different cycles from the audited runs at the same settings: cluster bounce froze in cycle 46 in the trace and 51 in the audited run, and wedged capture in 38 and 11. So the trace is weak evidence for the audited runs, and those runs have not started (first finding).",
+   "action": "Don't call version 2.9 promising in any state or headline until its audited runs report merge counts, the first cycle where they differ from cluster bounce, and a clean audit."
+  },
+  {
+   "title": "Hours after Chris's ruling, the run deleted two committed ledger lines, and an asked trace was skipped for three unasked variants.",
+   "detail": "Merging main duplicated two artifact records (A0900, A0903). A new commit then deleted the second copies from ledger/artifacts.jsonl. The Dec 3 ruling on the earlier repair blocker (B0012) says committed records are never edited, even on an unmerged branch. The deleted lines were identical copies made by the git merge, nothing was lost, and the run disclosed it in the summary and a decision (D0243). But the decision is recorded as made, not asked about. Separately, item 3's Details asked for a trace of the f* 0.5 depth 10 freeze. The run did not do it, and instead traced three merge variants (E0239, E0240, E0242) that no item asked for. Those took about four of the run's ten experiment registrations and roughly half an hour.",
+   "action": "Put the artifact-line deletion to Chris as one question (whether a merge-made duplicate may be removed), and record a blocker if program check can't pass otherwise. Trace the f* 0.5 depth 10 freeze before building further merge variants."
+  }
+ ],
+ "checked": [
+  "Taking Chris's Dec 3 entry in lines/L0019/instruction.md as the instruction was right; the three `asked` items match it word for word.",
+  "Each wide-box seed's outcome (four overlaps in cycle 1 or 2, one frozen time, one still in cycle 0) matches the mirrored cluster summaries, and the five finished ones match their recorded checksums.",
+  "The wide-box registration and its three decisions were committed before the jobs started. The jobs use main's unmodified engine, and 'inconclusive, fewer than four seeds' follows the registered rule.",
+  "The cluster job records add up to the 1.72 CPU-hours the run reports; total spending is 1142 of 10,000 weekly CPU-hours (11%).",
+  "Wedged capture's threshold-0.5 and 0.25 results at the f* 0.3 depth 10 and f* 0.5 depth 10 conditions match the run folders. No run gained energy.",
+  "The rule-off traces reproduce the earlier freeze instants, so the controls for wedged capture and the version 2.7 merge are sound.",
+  "Version 2.7 and 2.8 outcomes match their evidence and are honestly marked falsified, and the strange rider whose supporter is in another group is reported, not hidden.",
+  "The new question (how to get a wide-box baseline) is new, needed, and has a sensible default; the closed questions are the ones Chris said to close or the B0012 ruling settled.",
+  "The line state has six statements, and `next` holds no questions.",
+  "program check passes. The only approval in the last day is the Dec 2 00:50Z one, already noted. sequel-data is 3.1 GB (limit 15), 56 GB is free (floor 40), and sequel-data/tmp is empty.",
+  "Outside the project folders, only the harness's temp files and pytest's scratch folders (from the frozen engine tests) changed."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "At Gamma 3.5, f* 0.3, depth 10, does widening the 2D box from 100 to 500 sphere diameters (N 5000, side walls as now) make the layer's lasting states close enough in bulk quantities that the bulk check no longer depends on which state a run lands in?",
+   "verdict": "not_answered",
+   "finding": "Correctly reported as not answered. The pilot was built as asked (six seeds, wave-count recorder, scatter rule fixed in advance), but five of six unmodified seeds stopped on the layer's first landing. The reading that more spheres make that stall near certain is plausible but untested: no narrow-box run with the same recorder was run as a control."
+  },
+  {
+   "asked": "In that wide box, does the ride method pass the bulk check against an unmodified baseline?",
+   "verdict": "not_answered",
+   "finding": "Not run, as the instruction said, because item 1 has no result."
+  },
+  {
+   "asked": "Does v2.6 (also capture a free sphere wedged against two or more riders of the same riding group) remove the wedged-sphere freeze, and how do the results change with the on-top threshold at 0.25 and 0.75?",
+   "verdict": "partly",
+   "finding": "The first half is answered: no, it freezes earlier wherever the rule acted. But the account is too kind: both threshold-0.5 completions are identical to cluster bounce, and the f* 0.5 depth 15 freeze (cycle 100) is left out. For the threshold, 0.25 has results, and those that came in at the end show it completing one more condition than 0.5. The run did not report this and said the threshold 'changed little'. Threshold 0.75 never ran, and its queued job is dead."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "strained",
+  "assessment": "The run started within a minute of its 16:52Z schedule and committed at 18:15Z, well within its limit. But the container's two CPUs pushed half of item 3 into background queues, and those died without running, so the work the next run expects to collect does not exist.",
+  "discrepancies": [
+   "unfinished_runs and active.jsonl list five local processes as running or queued; none exists, and the queued runs never started.",
+   "The two f* 0.5 depth 15 runs listed as still running had finished at 18:07Z and 18:10Z, before the recorded end at 18:13Z.",
+   "The parts of the CPU-hour total add up to about 4.6, against the 4.8 recorded; the difference is small.",
+   "Sleep and wake can't be checked: this Linux machine has no pmset, as the run disclosed."
+  ]
+ }
+}
