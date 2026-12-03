@@ -1,0 +1,104 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0025",
+ "instruction": "none: started by the service for start",
+ "answers": [
+  {
+   "asked": "For this first run: write the line's progress notes, say in the summary how you read the definition above and what you will do first, and begin.",
+   "status": "answered",
+   "answer": "Done: the progress notes are written (lines/L0025/progress.md), the line has begun, and the reading and first steps are these. How I read the definition: a touch is no longer judged by how slow it is. Every collision is booked against its contact (one pair of balls, one ball and the plate, one ball and a side wall), and a contact that collides again and again within a very short time is taken to be a lasting contact. What the ball then does is the rolling-contact code unchanged: stuck to the plate, rolling on the ball under it, or frozen. No ball is moved to make a contact, no overlap beyond floating-point round-off is accepted (a deeper one stops the run), and nothing advances by time steps. Every place where this departs from the real physics is listed in the pinned algorithm page, with the special cases met. What I did first: (1) measured, with no contact method, whether collision rate can tell a lasting contact from ordinary bouncing, and chose the setting from that: 8 collisions of one contact, each within 1e-7 of a drive period of the one before; (2) built the first collision sticker with that trigger and ran the three 2D test layers beside the rest-speed rule and the engine with no method; (3) looked at what stops the layers. Result so far: the trigger works as a detector, the layers get much further than with the rest-speed rule (0 cycles on this code) and one runs 509 cycles where no method stops at 50, but every layer still stops, at the bottom row jammed from wall to wall, where the chattering contacts are between free balls and the method has no rule yet.",
+   "departures": "The instruction asked only to begin; I went on to two further experiments nobody asked for by name (the same layers in a box 20.5 diameters wide, and a probe rule that freezes a free ball propped between two chattering contacts), because both bear directly on what stops the layers. I kept two speed tests from the rolling-contact code in place (a contact already held is judged again by the rest speed when something hits the ball; a stuck ball rolling slower than the rest speed stops dead), so speed still decides in two inherited places. The line was branched from the rolling-contact code as it stood on Dec 3 at about 17:00 UTC, which already has the one round-off limit and the stop-dead rule Chris gave that line the same morning."
+  }
+ ],
+ "headline": "First run of the collision sticker: a contact is treated as lasting when it collides 8 times in a row within 1e-7 of a drive period each, instead of when the touch is slow. Measured with no contact method, that setting never fires in ordinary cycles and fires by the thousand exactly where layers stop; with it the three 2D test layers run 18, 12 and 509 cycles where the rest-speed rule on the same code completes none. All three still stop, at the same thing: the bottom row jammed from wall to wall, where the chattering contacts are between two free balls and the method has no rule yet.",
+ "experiments": [
+  {
+   "experiment_id": "E0234",
+   "question": "With no contact method at all, can the rate at which one contact collides tell a lasting contact from ordinary bouncing?",
+   "what_was_done": "The engine was given a memory, per ball, of when each of its contacts last collided and how many collisions in a row came within a set short gap of each other. It only counts. The three 2D test layers were run with no contact method and the counts were compared between the cycles that run normally and the stretch where each layer stops.",
+   "result": "With the gap set to one ten-thousandth of a drive period, as first planned, it does not work: four to seven percent of ordinary collisions are already the sixteenth or later in such a run. With the gap a thousand times shorter (one ten-millionth of a period) the separation is clean: in eighteen and fifty complete cycles, over six hundred thousand and a million collisions, not one was the eighth of its run, while in the stretches where the two layers stop about twenty thousand and five thousand were, in runs at least a thousand and two hundred and fifty long. The counting changed no event.",
+   "takeaway": "Collision rate is a usable sign of a lasting contact, but only at a very short gap; the registered prediction failed at the gaps registered. The setting chosen from this is eight collisions within one ten-millionth of a period each."
+  },
+  {
+   "experiment_id": "E0235",
+   "question": "Do the test layers get further when lasting contacts are made by collision rate instead of by slow speed, and what stops them?",
+   "what_was_done": "In the four places where the rolling-contact code judges a new touch, the test 'slower than the rest speed' was replaced by 'eighth collision of this contact in a row'. Everything after the test is unchanged. The three layers were run with this, with the rest-speed rule on the same code, and with no method; settings of four and sixteen collisions were run beside eight where the machine allowed.",
+   "result": "Whole drive cycles completed, new trigger against rest-speed rule against no method: eighteen, none, eighteen; twelve, none, four; five hundred and nine, none, fifty. In the longest run the trigger did nothing at all until the cycle where the engine with no method stops, handled about 1.4 million chattering contacts in that one cycle, and was active in six cycles of 509. With sixteen collisions two layers ran 185 and 830 cycles before their CPU cap. At every stop the picture is the same: twenty-two contacts chattering at once along the bottom row from one side wall to the other, seventeen to nineteen of them between two free balls, with one extra ball wedged in at a wall. The energy books close to round-off, but the approach speeds removed when a contact is made lasting are not small (0.2 to 0.5 in units of the square root of gravity times diameter, 5 in one run with four collisions), and the inherited simplification that a held ball is not moved by what presses on it put in up to 4.8 percent of the plate's work in one run.",
+   "takeaway": "The trigger does what was hoped where it has a rule to hand the ball to, and far more sparingly than the rest speed. What it lacks is any rule for a chattering contact between two balls that are both free, and that is what every stop is made of."
+  },
+  {
+   "experiment_id": "E0238",
+   "question": "Is it the exact fit of twenty balls across a twenty-diameter box that stops the layers?",
+   "what_was_done": "The same three layers were run in a box 20.5 diameters wide with the new trigger, with the rest-speed rule and with no method, and the chattering contacts at one stop were listed.",
+   "result": "The new trigger ran 678, 49 and 435 cycles (18, 12 and 509 at width 20); no method ran none, at least 137 and 274 (18, 4 and 50); the rest-speed rule still completed none. Every run still stopped. The stop looked at shows thirty-eight chattering contacts, thirty-two between free balls, mostly a row of sixteen touching balls on the plate that begins at a frozen ball instead of a wall.",
+   "takeaway": "The exact fit makes the jam more likely but is not needed for it: any row of touching balls on the plate being wedged apart does it. Inconclusive as registered; the width of 21 was not run."
+  },
+  {
+   "experiment_id": "E0241",
+   "question": "Does it help to freeze a free ball that is propped between two chattering contacts, such as the ball wedged between the wall and its neighbour?",
+   "what_was_done": "A switchable rule was added: a free ball with two contacts chattering at once, with straight down between the two contact directions, becomes frozen. The three layers were run once with it, under short CPU caps.",
+   "result": "It acted, up to 1.76 million times in one cycle, freezing and releasing the same balls over and over. One layer was still in the same cycle at its cap, one got one cycle further and then stopped with two balls 2.4e-10 into each other, a real overlap, and the third had too short a cap to judge.",
+   "takeaway": "As coded this is not a rule the method can keep: it loops and it broke the no-overlap rule once. It is switched off; the overlap is not yet traced."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "What should a chattering contact between two free balls do? At every stop the bottom row is a chain of free balls chattering against each other from wall to wall, and the method only has rules for a ball chattering against the plate or against a ball that is already stuck, rolling or frozen. Two readings of 'these particles are actually in a long time contact': (a) each ball is still solved alone, and a free ball becomes frozen once two chattering contacts prop it, so a row is held one ball at a time; or (b) two free balls in a chattering contact are joined and move as one body along their line of centres until something pulls them apart, so a row moves as one piece.",
+   "why_it_matters": "It is the only thing stopping the test layers now, in both box widths. Reading (b) is closer to what a jammed row does but needs pushes passed along a chain of balls, which is close to the network of contacts you stopped in the stack method; reading (a) keeps every ball solved alone but its first try looped and overlapped.",
+   "default_if_unanswered": "Reading (a): trace why the probe looped and overlapped, repair it without any tolerance, and run the three layers at both widths again."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Give chattering contacts between free balls a rule (the question above), starting from a traced, repaired version of the propped-ball probe.",
+   "rationale": "Every stop of every layer, at both box widths, is made of these contacts; nothing else is in the way of whole runs in 2D."
+  },
+  {
+   "direction": "Remove the two inherited speed tests, and replace the inherited rule that takes a free ball's approach away against a stuck or frozen ball it cannot rest on.",
+   "rationale": "Speed is not supposed to decide in this line, and that one inherited rule ran 1.36 million times in a single cycle without ending the chatter, taking approach speeds that are not small."
+  },
+  {
+   "direction": "Make the 20.5-wide box a second standing test layer beside the 20-wide one, and tell the rolling-contact line (L0023) what its stops look like in this light.",
+   "rationale": "The 20-wide box fits exactly twenty balls in a row, which forces the wall-to-wall jam; the stops reported in the rolling-contact line all involve a side wall too. Running both widths separates the method from the box."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1141.0,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 1.5,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.1,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T16:54:00Z",
+  "actual_start": "2026-12-03T16:54:56Z",
+  "ended": "2026-12-03T17:51:52Z",
+  "interruptions": [],
+  "cpu_hours": 1.5,
+  "cores_available": 33,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0235",
+    "reason": "Three first-sticker runs were stopped by hand at 252, 259 and 255 CPU seconds (f* 0.3 seed 1 with 4 and with 16 collisions, f* 0.4 seed 1 with 4): parked in the same jam as the run kept, with the machine too slow to carry them to their 600 s cap. Their files hold a ten-cycle checkpoint only."
+   }
+  ],
+  "limits_hit": "The machine limited the run: process times showed each layer run getting about a quarter of a core while other lines ran (about two cores for the whole line; a 600 CPU-second cap took over half an hour). Because of that, two burst gaps and box width 21 were not run, three runs were stopped by hand, and several comparison runs had CPU caps of 200 or 150 s instead of the registered 600 or 300 (decision D0236). For about fifteen minutes eleven or twelve of this line's processes were alive at once, over the limit of ten cores, though together they used about two. This Linux worker has no uptime, ps, pmset or memory_pressure: load was 6.8 of 40 cores at the start (/proc/loadavg), memory 686 GB available at the end (/proc/meminfo), free disk 56 GB at both ends, data folder 3.1 GB. CPU is 1.40 hours from the runs' own process times plus about 0.1 hour estimated for seven short diagnostic runs and the tests. The service's start time is not visible to the run; scheduled_start is the minute it began. Run folders were recorded as artifacts when started and again when complete, except the probe's, recorded once when complete. A background shell that only waited for three runs to report was stopped at its time limit; those three runs had been ended by hand before that, so nothing was lost. Weekly CPU is at 11 percent; no budget passed 50 percent."
+ }
+}
