@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. Every number about the slow settle-then-step loop at f* 0.30 matches the evidence, the checksums match the cluster data, and the energy audit is clean when recomputed. Chris should know one thing. 'Falsified' for the no-hysteresis prediction does not depend on the big gap at Gamma 1.85, which is the one being continued (E0230). The rule is already met by the small gaps at 1.9 and 1.95 (0.15 and 0.08 diameters). Those gaps are weak evidence: at 1.9 the way down only climbed above the way up after running longer than the whole way-up step, and at 1.95 the gap is about the size of the way up's own wandering. So the status will stay 'falsified' even if 1.85 closes, and any hysteresis verdict at f* 0.30 should rest on 1.85 alone.",
+ "findings": [
+  {
+   "title": "The falsification is carried by the small gaps at Gamma 1.9 and 1.95 as well as 1.85, and those two are not equal-window comparisons or clearly above the wandering.",
+   "detail": "The registered rule is a gap above 0.06 diameters at two or more neighbouring Gammas. The gaps at 1.9 (0.148) and 1.95 (0.082) meet it without 1.85, so the 'falsified' status (E0163) stands whatever the 1.85 continuation shows. At 1.9 the way-up step ran 200 cycles and the way-down step 450. The way down sat near 1.03 diameters for its first 300 cycles and rose to 1.10 only after that, a stage the way up never reached. Over the same cycles 100 to 200 of each step, the gap is about 0.08, not 0.15. At 1.95 both steps ran 250 cycles, but the way-up 25-cycle blocks over the last 100 cycles range from 0.99 to 1.06. That spread of 0.06 is close to the gap of 0.08. Decision D0227 calls both branches at 1.9 and 1.95 'level by the stopping rule', but the way-down 1.9 step rose about 0.045 diameters per 100 cycles over its last 200 cycles, and the way-up 1.95 step about 0.07 per 100 over its last 100 (evidence/E0163-onset-detail.json). The line's own closing rule asks for 'a gap clearly larger than the wandering', and 1.95 does not meet it. The run reports these gaps honestly as being between two patterned states. The risk is that the 'falsified' label is later read as hysteresis at three Gammas.",
+   "action": "When the 1.85 continuation is judged, write in the line's state that any hysteresis verdict at f* 0.30 rests on Gamma 1.85 alone. Say the 1.9 and 1.95 gaps are not counted as hysteresis because the step lengths differ and the gaps are about the size of the wandering. Alternatively, register equal-length continuations at 1.9 before counting it."
+  },
+  {
+   "title": "The pattern on the way down at Gamma 1.85 and 1.9 has a wavelength of 25 diameters, not the 33 given in the state.",
+   "detail": "In evidence/E0163-shape.json, 12 of the 14 patterned steps have a wavelength of 33.3 diameters, three cells across the 100-diameter box. The way-down steps at 1.9 and 1.85 have 25.0, four cells across. The picture strip shows the same thing: the way-down 1.9 and 1.95 frames have visibly smaller cells. The state and the summary say 'wavelength 33 diameters' for the whole loop. The square lattice that holds the gap at 1.85 is therefore a different lattice from the one on the way up. In this box only whole numbers of cells fit, so the wavelength can only jump between 33 and 25. This matters for the proposed comparison with the f* 0.27 quench lattice at 1.85, which has a wavelength of 33.",
+   "action": "Add to the state that the way-down 1.9 and 1.85 squares have a wavelength of 25 diameters (four cells per box) against 33 elsewhere. Take this into account in the proposed comparison with the f* 0.27 quench."
+  },
+  {
+   "title": "The frozen engine tests wrote to a pytest folder in the home directory, outside the program folders.",
+   "detail": "The folder ~/.tmp/pytest-of-roborobo/pytest-28 was created at 05:32Z, inside this run's window, which matches the run's '74 passed' engine tests. It is small, and earlier runs left similar folders (pytest-26 and pytest-27). It is still a write outside the program and data folders.",
+   "action": "Run the tests with --basetemp under the data folder's tmp/ (and empty it afterwards), or with -p no:tmpdir where possible."
+  },
+  {
+   "title": "'ended' is again earlier than the run's final commit.",
+   "detail": "run_conditions gives ended as 05:38:53Z. The summary commit is at 05:43:18Z and the merge at 05:43:36Z, four and a half minutes later. This has been noted before. It has no effect on the science.",
+   "action": "Take 'ended' from date -u after the final commit."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the service started the run when the f* 0.30 loop ended. The empty answers list is right, and none of the run went to unasked work.",
+  "Previous challenges: the pinned plot's quench legend now reads 'pattern from Gamma 2.2', and the plot regenerates byte for byte from its committed script. The summary's budget, 1253 CPU-hours, includes this run's 73 hours. The end-of-step rates that sized the new continuation are in an evidence file, with their fit windows. The lesson about equal windows was applied: both 1.85 branches are extended. The f* 0.38 items (a way-up continuation at 2.0, a new outcome for that loop) wait for its continuation (E0228). The line's next step promises the way-up continuation only if the gap 'holds', not also if it is unresolved, as the review asked.",
+  "Every number in the summary and the outcome matches evidence/E0163-results.json and E0163-onset-detail.json: 25 of 25 steps settled in 200 to 450 cycles, 6650 cycles, the last-100-cycle gaps of 0.826, 0.148 and 0.082, every other gap between -0.012 and +0.037, the 1.85 branch levels of 0.071 and 0.897, and the 1.8 way-down collapse from 0.67 to 0.05 within 150 cycles.",
+  "Shape labels: 14 patterned steps, of which 11 are squares, 2 mixed (way down 1.9 and 1.95) and 1 stripes (way up 1.9), as reported.",
+  "All 50 field and quantity file checksums in the evidence match the cluster artifact's manifest (A0892).",
+  "Energy audit recomputed from all 25 steps' audit files: 6650 cycles, every one passes, no energy gains, worst relative residual 6.2e-12. No slow episodes. Friction is zero in every step's counters.",
+  "The picture strip matches the account: the way up is flat through 1.85 with squares from 1.9, and the way-down 1.85 frame shows a square patch beside a flat region.",
+  "The 1.85 continuation (E0230) was committed at 05:32:48Z, before its jobs were submitted at 05:33Z. Its 'closed', 'held' and 'unresolved' outcomes are fixed in advance and apply to both branches equally. Before reaching main, the run moved the registration's timestamp from a future 05:40Z to 05:32:30Z, which the rules allow.",
+  "Both continuation jobs are running. The way-up job has started its new step 6 at 1.85 from the copied steps 0 to 5, and the way-down job its new step 20 at 1.85 from steps 0 to 19.",
+  "No claims were proposed or changed, and none on this line is under an open challenge.",
+  "program check passes. The latest approval is still the one from Dec 2 at 00:50Z, already reported.",
+  "sequel-data is 2.8 GB against the 15 GB ceiling, free disk is 56 GB against the 40 GB floor, and tmp/ is empty. The weekly CPU is 1564 of 10000 hours (16%) after other lines' collections."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 05:28Z, right after its triggering job ended, and committed by 05:43Z. In that time it collected and analysed the 73-CPU-hour loop, redrew the plot and started a matched continuation on both branches. Nothing ran locally, and the machine did not limit the science.",
+  "discrepancies": [
+   "'ended' (05:38:53Z) is about four and a half minutes before the final commit.",
+   "pmset doesn't exist on this Linux machine, so sleep can't be checked. The commit times show no gap."
+  ]
+ }
+}
