@@ -89,3 +89,25 @@ You asked:
 Answer:
 
 I think what you are saying is that there is a rolling ball above a free ball and that repeated collisions go on a long time and we can't stick the free ball to the bottom of the rolling ball because that's unphysical.  My question is - the free ball must be being pushed up from somewhere so why isn't it sticking to that thing and eventually becoming a support for the top ball?  Look deeper into this case and return for me pictures showing the sequence of collisions and why the bottom ball doesn't stick.
+
+## 2026-12-03 11:25:11, Chris, from the dashboard
+
+You asked:
+
+> When a rolling ball presses on a free ball that cannot move away (in the layers: a free ball against a side wall, and a free ball under two rolling balls), which one gives way? The rules keep the rolling ball on its given path, so the exchange never ends.
+
+Answer:
+
+I want a picture on this one too. Draw two pictures from your own recorded data (to scale, positions from the trace, nothing placed by hand), and pin them:
+1. The f* 0.3 seed 1 stall at t = 5.99 (as it was before the rolling ball gave way): free ball 98, rolling ball 89, the ball 89 rolls on, and the right side wall. Label each ball's state and number each contact in the order the touches repeat.
+2. The f* 0.4 pile knocked free: rolling ball 11, free ball 6, every ball 11 rests on down to the plate, and the pile of 20, 14, 25 and 22. Show it formed and knocked free, and mark which contacts get the engine's collision law when 11 touches 6.
+
+## 2026-12-03 11:27:16, Chris, from the dashboard
+
+You asked:
+
+> A stuck ball that has stopped sliding still rolls along the plate at its leftover speed, often near 1e-7. A ball frozen against it loses it as a support and reaches it again about every 3e-7 time units, without end. What should a frozen ball do when a support drifts away this slowly?
+
+Answer:
+
+Option: a stuck ball whose rolling speed along the plate is below the rest speed stops dead on the plate. This extends the slow-touch rule (slip below the rest speed is removed) to rolling: remove the leftover rolling speed and book its energy as a loss. Record it as a rule in the pinned algorithm and say where it departs from the ideal physics (it acts like rolling resistance at very low speed). Show that it acted: how often it ran, and the first event where each layer differs from the code before. Then report whether the freeze ratchet in the f* 0.3 seed 1 layer is gone, and what stops that layer next.
