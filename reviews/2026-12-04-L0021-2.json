@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0021",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It was a two-minute service run with nothing asked and no claims: it confirmed that a second seed of the periodic-sides squares jump test (E0219, seed 24) finished cleanly, and it answered both findings of my last review (the weekly CPU figure now comes from program check, and job counts are out of the line's state). Nothing is judged yet; the last seed ends about Dec 4 14:00 UTC.",
+ "findings": [
+  {
+   "title": "The summary's list of open blockers leaves out one that is still open.",
+   "detail": "The summary lists four open blockers, including two that belong to other lines, but not the blocker on how to repair a record the schema rejects after the service committed it (B0018), open since Dec 3 22:20 UTC. CLAUDE.md asks for every open blocker in the summary. It does not concern this line's work and changes nothing in the account.",
+   "action": "At the next run, build open_blockers from the latest record of each blocker in ledger/blockers.jsonl whose status is open."
+  }
+ ],
+ "checked": [
+  "Both findings of my previous review were answered: the weekly cluster CPU figure (1653.35 of 10,000 hours, 17%) matches what program check reports now, and the line's state no longer carries job cycle counts.",
+  "Seed 24's job record shows it completed with exit code zero after 37.1 CPU-hours, as the summary and PROGRAM.md say, and its artifact (A0957) is recorded.",
+  "Seed 24's mirrored audit has all three thousand cycles at Gamma 3.0 passing, no energy-gaining collisions, no slow stretches, and a worst energy residual of about two parts in a trillion.",
+  "Seed 26 had 2500 cycles done at the run's time and is at 2550 now, every audited cycle passing; at its current pace of about 38 seconds a cycle it ends close to 14:15 UTC, consistent with 'about 14:00'.",
+  "The line's new state is the previous one with only the job-progress sentence shortened; every statement still holds, and next contains no questions.",
+  "The line note and the PROGRAM.md entry say the same as the evidence, and no experiment is in the wrong line.",
+  "For Chris's information only, not judged: the last fifty-cycle amplitudes of seeds 24 and 26 are about 1.03 to 1.07, below both outcomes of the side-wall test (about 1.4 and 1.96).",
+  "program check passes; the two artifacts it flags as changed belong to other lines, and the latest approval is from Dec 2, more than a day ago.",
+  "sequel-data is 3.8 GB (limit 15), the home disk has 56 GB free (floor 40), sequel-data/tmp is empty, and nothing from the run was written outside the two program folders; the 10 GB data volume has 2.9 GB free, as its blocker (B0021) records.",
+  "cores_available of 35 matches the machine: 40 cores and a load average of about four."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A two-minute service run started when seed 24's job ended, which correctly did nothing but record progress and wait for the last seed; the machine limited nothing.",
+  "discrepancies": [
+   "The summary gives 09:19:25Z as the end, but the run's commits are at 09:21 and 09:23 UTC; a few minutes with no effect.",
+   "Sleep and wake could not be checked: pmset does not exist on this Linux machine, as the summary says."
+  ]
+ }
+}
