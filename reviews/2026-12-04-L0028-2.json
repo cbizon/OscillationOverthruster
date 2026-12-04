@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-04",
+  "line_id": "L0028",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. It was a timer run with no instruction, and it answered last review's main challenge with a clean test: in the two-ball cut-outs the collapse still happens with friction off between the balls and goes away with friction off at the plate, so the line's earlier 'friction at the tilted contact' was wrong, and the run says so. Two things Chris should know. First, the open question on the dashboard still says 'driven by friction at the tilted contact'; the run flags this in its headline but left the question as it was. Second, the state's 'in the thick layers the linear law does not help' goes further than the interim Hatteras numbers: under the linear law both thick runs got about three to four times further than under the paper's law.",
+  "findings": [
+    {
+      "title": "The question waiting on Chris still rests on the old, now-withdrawn premise that friction at the tilted contact drives the collapse.",
+      "detail": "The previous run's question asks whether to capture a collapsing pile or first test 'a change to the collision model ... such as the friction rule at vanishing approach speed', and opens with 'driven by friction at the tilted contact'. This run showed that premise is wrong. Its headline says the question's premise changes, but the question was neither closed nor asked again in corrected form, so the dashboard still shows the wrong statement to Chris.",
+      "action": "Next run: close that question in questions_closed and ask one corrected question, naming friction at the plate (the bottom ball's contact with the plate) as the contact that matters."
+    },
+    {
+      "title": "'In the thick layers the linear law does not help' overstates the interim numbers, and 'as under the paper's law' is unsupported for the 3D layer.",
+      "detail": "From the Hatteras job's mirrored summary files: at depth 10 the linear law ran eight complete cycles before its overlap stop, against two under the paper's law. The 3D linear run is at cycle 112 against cycle 38, and costs about 26,000 events per particle per cycle against about 67,000. Both laws do still hit slow stretches at depth 10. For the 3D layer, though, the paper's-law run's slow-collision counters read zero at their last save. That save is at cycle 30 and 69 CPU seconds, far behind the run, and the evidence file says the save lags. So 'billions of collisions slower than 1e-8 under either law' (summary, pinned page) is shown for depth 10 under both laws and for 3D only under the linear law.",
+      "action": "When the job is collected, restate this from the final per-cycle files. Until then, write 'helps (further and cheaper) but does not remove the slow stretches or the depth-10 overlap', and drop 'as under the paper's law' for 3D."
+    },
+    {
+      "title": "The friction split shows plate friction is needed for the collapse; it does not yet show how plate friction produces it, and three of the four plate-friction-off runs ended in NaN.",
+      "detail": "With plate friction off, the 68-69 pile comes apart: the top disk slides from 30.6 to 82 to 84 degrees, so it ends up nearly beside the bottom disk and there is no pile left to collapse. The 5-12 pair stays near contact (40 degrees, gap about 1e-4), and its approach speed rises slightly per pair collision (ratio 1.008 to 1.016). That is the better evidence of no collapse. Only one of the four runs (68-69, paper's law) reached lift-off. The other three went to NaN 0.016 to 0.026 time units before it, and the cause is not traced. The evidence is consistent with 'plate friction is needed'. 'Drives' and the pinned page's mechanism paragraph imply a known mechanism, which the run's own second proposed direction (the impulse balance) has yet to supply.",
+      "action": "Trace the NaN in the plate-friction-off runs (a few seconds each) and say 'is needed for' rather than 'drives' until the impulse balance at one plate bounce plus one pair collision gives the ratio."
+    },
+    {
+      "title": "The nine friction-split runs ran before the code that produced them was committed.",
+      "detail": "The data files are stamped 18:25 to 18:26. The commit adding --mu-pair and --mu-plate, which the evidence cites, is stamped 18:27:16. I read the committed diff, and it does what the evidence says: the plate call gets a separate parameter copy and the pair call is unchanged. The reproduction run matches the earlier run exactly, with end time 7.276889430619492 and 2,999,085 plate and 915 pair events. So the risk is small. It is still a gap in provenance.",
+      "action": "Commit tool changes before launching the runs that use them."
+    }
+  ],
+  "checked": [
+    "The run had no instruction (timer start), and its answers list is correctly empty; all of its work went to collecting the Hatteras job and to the checker's challenge.",
+    "The friction-split registration (E0269) was appended at 18:14:32, before its data folder was first recorded (18:14:34) and before any data file (18:25); its outcome is marked falsified, honestly, because the result came out the other way round from the hypothesis.",
+    "The committed code splits friction correctly: the ball-ball collision uses the pair setting and the plate collision a separate copy, and with neither flag set the reproduction run is identical to the earlier unsplit run.",
+    "All nine friction-split data files (A0964) match their recorded sizes and SHA-256 sums.",
+    "The friction-split figures in the summary, state and pinned page are in the evidence: per-collision ratios 0.958 to 0.986 with pair friction off, over 11.2 to 11.6 decades, ending at 6.730 to 6.735 and 7.306 to 7.314 before lift-off at 8.0747; with plate friction off, lowest pair impact 1.5e-5 and 413 to 711 plate events.",
+    "Every Hatteras figure checked (outcomes, cycles completed, overlap cycles, frozen cycle 96, CPU seconds, event counts of 2.2 and 4.4 billion) matches the job's mirrored summary files; the Hatteras CPU so far sums to about 24 hours, as stated.",
+    "Last review's challenges are answered: the contact was isolated, 'two-ball cut-out' is now in the state, the pinned page and the terms list, the state uses the Hatteras numbers instead of the local ones, and the nudge result now says 'to the end of the cycle, before lift-off'.",
+    "No pytest or other folder was written outside the program's folders during this run.",
+    "The line's state has six statements, rewritten rather than added to; next holds no questions and names the waiting job and its timer.",
+    "The run proposed and changed no claims; the line has no open claims.",
+    "program check passes; its two warnings are other lines' data folders, and the latest approval is from December 2.",
+    "Scratch is empty, the data folder is 3.8 GB of its 15 GB limit, and the home disk has 54 GB free against a 40 GB floor. The data volume has 2.9 GB free, which is the open blocker B0021, listed in the summary."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run took 21 minutes from the timer start, used about a fifth of a CPU hour locally, and left only the still-running Hatteras job waiting, on a timer for Dec 5 00:00Z.",
+    "discrepancies": [
+      "This Linux worker has no pmset or ps, so sleep and wake and per-process CPU can't be checked; the summary says so.",
+      "The summary's weekly CPU of 1,679 hours (about 17%) leaves out other lines' use; program check now reports 2,139 hours (21%). Both are far below the 50% mark."
+    ]
+  }
+}
