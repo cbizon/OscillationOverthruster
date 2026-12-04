@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0025",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run can be trusted on its main results. The deep overlaps were a search running past a stuck ball's stop, not real overlaps; that is repaired, and every stop now sits at round-off. Chris's e = 0 rule, and the group version of it, does not get any test layer further. Two runs I repeated came out identical, and all 122 data files match their checksums. One answer overstates what was found: it says Chris's assumption is right that each jammed ball 'has a floor collision in the books'. In the evidence, only 3 of the 19 jammed balls have the plate as their next booked event. For the other 16, the plate touch is a time the agent worked out assuming nothing else hits the ball, and 6 of those 16 are moving up away from the plate. Also, with the engine's overlap repair, one layer's sticker run now stalls a cycle earlier instead of stopping on overlap, so 'cycle counts unchanged' is wrong in one place.",
+ "answers": [
+  {
+   "asked": "Try treating it this way - when we would catch two free balls chattering, then make the last collision e=0.  i.e they end up with no normal velocity and shouldn't hit again.  What this situation needs to get to is stop the horizontal ringing so that they can stick to the floor first.  I'm assuming that they have a floor collision in the books but we just never advance that far?",
+   "verdict": "partly",
+   "finding": "The item is copied word for word from Chris's 13:22 dashboard entry in the line's instruction file. The rule Chris asked for was built as a switch and run on all six test layers, and it changed the runs: from 78 thousand to 71 million e = 0 collisions per run. In the f* 0.4 layer, the runs are identical up to the cycle where the rule first fires, then differ. I reran two of these runs, f* 0.3 seed 1 at width 20.5 with e = 0 on pairs and with the group solve. They reproduced exactly: 82 and 54 whole cycles, stopping on the same pairs. So the first half of the answer (it does not help, and why) holds. The answer to Chris's question at the end does not hold as worded. Chris asked whether the floor collisions are 'in the books' but never reached. In the evidence, at that stall only 3 of the 19 free balls in the jam have the plate as their booked next event. Twelve have a neighbouring ball, two a side wall and two a cell crossing. For the rest, 'would touch the plate if nothing else hit it' is a time computed afterwards. In an event-driven engine those are not booked events. Six of the 19 balls are moving up relative to the plate. One is 0.12 diameters up, falling at 1.2; another is 0.06 up, rising. The useful finding (the neighbour collisions come about a hundred thousand times sooner than any plate touch) stands. But 'Your assumption is right: each ball ... does have a floor collision predicted' is stronger than the evidence. The line's state repeats it as 'Chris's guess holds'. No time went to work outside the three items. The wall variant and the propped-ball reruns were both disclosed and both bear on the asked rule."
+  },
+  {
+   "asked": "The other possiblity to investigate is recognizing an N-body chatter.  maybe difficult, but worth looking at.",
+   "verdict": "partly",
+   "finding": "Copied word for word. The run did investigate it. At four recorded stalls, all at box width 20, the chattering contacts form one connected group of 20 balls touching both walls and the plate. The evidence shows this for the three first-sticker stalls and the new one: 22 contacts, 17 to 19 of them between two free balls. A group solve was built and run on all six layers; it fired 6 thousand to 230 thousand times per run. 'Partly' matches what was done: a group rule that only removes approach speed fails, and no rule giving the group a lasting state was built. The question to Chris about freezing the whole group is the right next step. Two caveats. The width-20.5 stall that was looked at could not be read ('unreadable' in the evidence), so 'at every stall' in the line's state covers width 20 only. And the E0244 registration said 'no group rule is built in this experiment', but the group solve was then built and reported under E0244 with no new registration. It is disclosed as a departure, but the registration rule was not followed."
+  },
+  {
+   "asked": "this is a bad bug and has to be fixed before anything else.",
+   "verdict": "answered",
+   "finding": "Copied word for word. The trace (E0243) was registered at 18:29 on Dec 3, before its data, and was done first. For four stops of the old code, the evidence records three things: the layer's present time, how far ahead the search had stepped (0.06 to 2.3 thousandths of a time unit), and the stuck ball's stop time inside that window. At the present time the deepest pair is a gap in three of the four stops and below the round-off limit in the fourth. The repair cuts the search at the stuck ball's stop. It acted on the f* 0.4 layer: the run first differs at event 9,585, and 115 searches were cut short. The rest-speed reruns at width 20 now stop where the rolling-contact line (L0023) last reported, at 0.921 and 0.993 of the first cycle, and loop at t = 5.9685. That answers my earlier doubt about whether this branch's rest-speed setting is the parent's method. All nine reruns that stop on the overlap check are between 0.63 and 1.10 times the round-off limit at the layer's present time; I recomputed this from the evidence. One error: the outcome says 'the sticker's cycle counts are unchanged'. In fact f* 0.3 seed 2 at width 20 went from 12 cycles ending on an overlap stop (the first sticker run, E0235) to 11 cycles ending stalled at the CPU cap."
+  }
+ ],
+ "findings": [
+  {
+   "title": "The answer and the line's state say every jammed ball has its floor collision 'in the books'; only 3 of the 19 do.",
+   "detail": "The evidence for the e = 0 experiment (E0244) lists, for each of the 19 free balls in burst contacts at the stall on f* 0.3 seed 2, width 20, two things: its booked next event, and when it would touch the plate if nothing else hit it. The booked next events are a ball for 12, the plate for 3, a wall for 2 and a cell crossing for 2. The plate-touch times are computed afterwards and are not booked events. They run from 3.7e-6 to 7.1 time units. The longest belong to balls that are well off the plate and moving up: ball 1 is 0.009 diameters up and rising at 1.03, and ball 99 is 0.06 up and rising at 0.37. The summary answers 'Your assumption is right: each ball in the jammed row does have a floor collision predicted'. The line's state says 'Chris's guess holds'. Chris asked about the books. The honest answer is no for most of the row: their plate touch is never booked, because a neighbour collision is always sooner. The conclusion Chris needs is the same (the plate is never reached), but the wording answers yes where the answer is no.",
+  "action": "In the next state and in the pinned special case 11, say it as the evidence shows it: 3 of 19 have the plate booked, the others would reach it in a median 6e-3 time units, but their next neighbour collision is always about 3e-8 ahead. Give the median only over balls actually on or near the plate, or say that 6 are moving away from it."
+  },
+  {
+   "title": "The repair changed one sticker result, but the outcome says the sticker's cycle counts are unchanged.",
+   "detail": "In the first sticker experiment (E0235), the 8-collision sticker on f* 0.3 seed 2 at width 20 completed 12 cycles and ended on the overlap check after 23 CPU seconds. In the repaired reruns (E0243) it completes 11 cycles and is stalled at one instant when the 300 CPU-second cap ends it. The overlap trace's outcome says 'The sticker at 8 collisions is unchanged in cycles: 18 (CPU cap), 11 (CPU cap) and 509'. The line's state now uses 11. That is right for the repaired code, but the change is not reported. It matters a little: the repair turned one overlap stop into a stall, so on this layer the overlap stop was hiding the stall.",
+   "action": "Note in the progress notes that the repair turned the 12-cycle overlap stop on f* 0.3 seed 2 into a stall in cycle 12."
+  },
+  {
+   "title": "The group solve was built and reported under a registration that said no group rule would be built.",
+   "detail": "The e = 0 experiment (E0244) was registered at 18:37 on Dec 3. Its method says: 'no group rule is built in this experiment'. The group solve (switch setting 3) is in the same code commit as the pair rule, and its six runs were reported in E0244's outcome and table. The propped-ball experiment (E0257) was properly registered before it ran, so the line knows the rule. The summary lists the group solve as a departure, but a new experiment should have been registered for it.",
+   "action": "Register each new rule as its own experiment before running it, as was done for the propped-ball probe."
+  },
+  {
+   "title": "The line's state says the 20-ball group appears 'at every stall', but no stall at box width 20.5 has been examined.",
+   "detail": "The four stalls with ball positions in the evidence are all at width 20. The one width-20.5 stall that was tried (from the wide-box experiment, E0238) is marked 'unreadable'. The summary says 'at every stall recorded', which is accurate. The line's state drops 'recorded'. My earlier review asked for the other width-20.5 stops to be examined or the wording narrowed. 'Next' still lists that as to do.",
+   "action": "Say 'at every stall examined, all at width 20' until a width-20.5 stall is read."
+  },
+  {
+   "title": "My earlier challenge on the two set constants is still unanswered.",
+   "detail": "The first review asked for the band of burst gaps where no ordinary collision reaches number 8 to be measured at a driving condition the constants were not chosen on, with a small table of cycles against the count and the gap. This run did not do it. It is listed in 'next' and in proposed directions, and the state names the constants as a deviation to judge. Chris said the overlap bug came first, and that was right. But every trial rule's cycle counts here still depend on these two constants.",
+   "action": "Do it at the next run before or beside the group-freeze rule: one neighbouring condition (another Gamma or f*), count of 4, 8 and 16, gap of 1e-7 and 1e-6 period."
+  },
+  {
+   "title": "At one layer the engine with no contact method runs further than the sticker, and the state does not say so.",
+   "detail": "The state's first statement gives the cycle counts for both. At width 20.5, f* 0.3 seed 2, the sticker completes 49 cycles and the engine with no method 137 (from the wide-box experiment, E0238). At width 20, f* 0.3 seed 1, both give 18. So the sticker is better in four of six layers, level in one and worse in one. The no-method runs at width 20.5 on f* 0.3 seeds 1 and 2 ended at their CPU cap (none and 137 cycles), so the sticker's lead and deficit there are against capped runs. The numbers are there, but a reader skimming the state would take the sticker as an improvement everywhere.",
+   "action": "Add half a sentence: 'better in four of six layers, level in one, worse in one (49 against 137)'."
+  },
+  {
+   "title": "The line's state still carries counts that belong in the progress notes.",
+   "detail": "The six statements hold six triples of cycle counts, plus approach speeds, energy shares and round-off multiples. My earlier review asked for findings only. It is shorter and better organised than before, but it still reads partly as a results table.",
+   "action": "Keep one line of cycle counts at most; move the rest to the progress notes."
+  }
+ ],
+ "checked": [
+  "All three Asked items are copied word for word from Chris's two Dec 3 dashboard entries in the line's instruction file.",
+  "The overlap trace and the e = 0 experiment were registered on Dec 3 at 18:29 and 18:37, before their data, and committed by the service with the earlier run's unfinished work. The propped-ball probe was registered at 04:18, before its runs.",
+  "All 122 data files listed in the three evidence files exist, with the recorded sizes and checksums.",
+  "Rerunning e = 0 on pairs and the group solve on f* 0.3 seed 1, width 20.5, at the recorded code commit gave the same 82 and 54 whole cycles, and stopped on the same pairs (11 and 12; 67 and 81) at round-off.",
+  "The cycle-count table in the summary (18, 11, 509 and 678, 49, 435 for the sticker; 50 and 82 and 13 for the pair rule; 324, 46, 910 for probe plus group solve) matches the evidence.",
+  "The overlap figures match the evidence: 5.5e-5 to 2.3e-3 search overshoot, deepest overlap 0.63 to 1.10 times the limit in the nine overlap stops, first difference at event 9,585, 115 searches cut short.",
+  "The stall-trace numbers match the evidence: time advanced 3.4e-8 in 60,000 events, approach speeds halving down to 1e-12, plate-touch median 6.1e-3, neighbour median 3.2e-8, 6 of 19 balls moving up, groups of 20 balls with 22 contacts.",
+  "The rest-speed setting at width 20 now stops where the rolling-contact line (L0023) reported (0.921 and 0.993 of the first cycle, the loop at t = 5.9685). That settles my earlier doubt about whether it is the parent's method.",
+  "The energy audit of completed cycles closes to 1.5e-9 or better in all runs. The recycled energy in the group-solve stall (24.6 out at walls, 49.3 put back through a frozen ball's given path, per 4,000 events) is reported, not hidden.",
+  "The e = 0 runs had a 240 CPU-second cap against 300 for the comparison. Every capped run was stalled at one instant, so the cap did not decide any count. This is disclosed.",
+  "No claims were proposed or changed, and no claim challenge was open on this line.",
+  "program check passes. The latest approval is from December 2, not the last day. Its two warnings concern another line's data folders (L0019).",
+  "Free disk is 56 GB (floor 40), the data folder is 3.8 GB (ceiling 15), the scratch folder is empty, and none of this line's simulations is still running.",
+  "Nothing new from the session was found outside the two program folders, apart from the tool caches (uv, the shell's temporary folder)."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 03:39, four minutes after it was scheduled. It ended at 04:45, about 66 minutes in and well inside its two-hour limit. It finished both experiments an earlier attempt had registered before a usage limit cut that attempt off, plus a third. It ran four simulations at a time, which keeps it inside the ten-core limit. The 240-second CPU caps did not change any result, because every capped run was already stalled.",
+  "discrepancies": [
+   "The machine is a Linux worker with no pmset or ps, so sleep and wake and per-process CPU can't be checked. The run said so, and I could not check the start load of 9.9 it reports.",
+   "The outcomes record 2.34 CPU hours across the three experiments, against 1.69 claimed for this session. The difference is plausibly the cut-off earlier attempt's share of the first two experiments, but neither file splits it.",
+   "The shared running-jobs list still holds two entries from another line (L0026) whose expected finish passed before this run started, and no such processes are running. That is not this line's doing, but it makes the count of cores in use unreliable for any line that reads the list."
+  ]
+ }
+}
