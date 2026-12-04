@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It was a four-minute closing run with nothing new computed. Chris accepted the seed-spread rule at 60,000 spheres, Gamma 6, and closed the line with stiffness 1e10 and 20 kicks per contact time as its answer, and the run recorded that faithfully. It also answered the last review's energy finding: the pinned tables now say a contact's 'net gain' is counted over its whole life, and they add that single friction kicks adding energy come to about 4 percent of the contacts' net loss. Every new number checks against its source files. The only findings are small ones about wording and record-keeping.",
+ "findings": [
+  {
+   "title": "The line's final state packs two subjects into its sixth statement and still reads partly as history",
+   "detail": "The closing state has six statements, which is the limit. The sixth puts the whole cost comparison and the whole energy account into one long sentence of about ninety words. The first statement says 'now with three seeds', and 'now' only makes sense next to an earlier version. Both are accurate, and the line is closed, so this matters only because the state is what Chris sees first on the map.",
+   "action": "No action is needed on this closed line. On future lines, give cost and energy their own statements, and write the state without 'now'."
+  },
+  {
+   "title": "The 254 CPU seconds per cycle for stiffness 1e10 with 320 kicks is typed into the table script, not read from evidence",
+   "detail": "The tables and the answer to the third item quote 254 CPU seconds per cycle at 60,000 spheres, Gamma 6, for stiffness 1e10 with 320 kicks. The table script holds it as fixed text. The number is correct: the run's mirrored summary for the stiffness-offset experiment (E0199) records 30,521 CPU seconds over 120 cycles, and that experiment's outcome record says 254. But no evidence file under evidence/ holds the per-cycle figure the script prints.",
+   "action": "If the tables are redrawn, read this figure from the experiment's results file the way the other costs are read. No new run is needed."
+  }
+ ],
+ "checked": [
+  "All five answers copy the instruction's items word for word: the three of Nov 29 and the two of Dec 1.",
+  "The answers match what was done. The setting, the backed-off setting and the cost comparison were all settled before this run, and Chris answered both of the line's open questions on Dec 4 ('I accept it', 'close it'). This run did no work that no item asked for.",
+  "The new energy column reproduces from the sixteen run summaries it cites. Every source file matches its recorded size and checksum. Friction kicks that added energy come to 4.0 to 4.3 percent of the contacts' net loss at stiffness 1e10 with 20 kicks, as the table, state and summary say.",
+  "'Almost all taken back within the same contacts' follows from the same records. Whole-contact gains are at most 0.03 percent of the loss, and gains in the sideways part alone are at most 0.08 percent. So the per-kick gains are almost entirely cancelled within the contacts where they occur.",
+  "The cost figures in the state and answers follow from the cost summary. One seed of every check costs 33.3 CPU hours at stiffness 1e10 with 20 kicks. At stiffness 1e8 with 20 kicks it costs about 51 (5.1 for the 2D grid, plus 4.8, 6.3 and 35.2 at 60,000 spheres). The 2D grid alone costs 71.2 at stiffness 1e10 with 320 kicks, about eleven times 6.7.",
+  "The closing update gives status, state, next and closes_when. 'next' holds no questions. The summary asks no new questions and correctly closes none, since Chris answered both of the line's questions.",
+  "No claims were proposed or changed, none on this line is under challenge, and no experiments were run.",
+  "program check passes. The latest approval (Dec 2) predates the run. The two artifacts it flags as changed belong to another line (L0019).",
+  "Disk: 54 GB free (floor 40); sequel-data is 3.9 GB (ceiling 15). sequel-data/tmp is empty, active.jsonl holds no running entries, and nothing was written outside the program's folders except tool caches.",
+  "Weekly CPU is 2,140 of 10,000 hours (21 percent), as the summary says. No budget threshold was crossed."
+ ],
+ "reviews": [],
+ "answers": [
+  {
+   "asked": "Find a stiffness and a time step (kicks per contact time) at which grapenuts passes all of our checks at every condition of the referee's grid. These are the only two things you may change. Everything else in grapenuts stays as it is.",
+   "verdict": "answered",
+   "finding": "Settled in earlier runs and confirmed by Chris closing the line. The one rule chosen after the data, the seed-spread rule at 60,000 spheres, Gamma 6, was accepted by Chris on Dec 4, and the answer says so."
+  },
+  {
+   "asked": "Then back those two off to the cheapest setting that still passes everything.",
+   "verdict": "answered",
+   "finding": "Stiffness 1e10 with 20 kicks is the cheapest passing setting among those tried. The cheaper candidates fail at Gamma 6 as stated. 'Cheapest' is read as a total over one seed of every check, which is recorded as a departure."
+  },
+  {
+   "asked": "Come back with comparisons of the physics and of the computational cost: the setting that passes, the cheapest setting that passes, and what each costs against the baselines.",
+   "verdict": "answered",
+   "finding": "The comparisons are in the pinned tables, condition by condition. This run added the friction-kick energy column the last review asked for. The stiffest setting's total over every check is missing because it was never run at Gamma 3 and Gamma 5 with 60,000 spheres, and the answer says so."
+  },
+  {
+   "asked": "Start a new line investigating the calm state at Gamma 3.5, f* 0.3, depth 10: what the hell is it? The first thing to do is generate it and make some movies so that we can see what is happening.",
+   "verdict": "answered",
+   "finding": "This was handled in its own line (L0024), as the details asked. This line correctly reports doing no work on it."
+  },
+  {
+   "asked": "Run two or three more seeds of sequel's engine at 60,000 spheres, Gamma 6, f* 0.84, to measure the engine's own seed-to-seed spread. Then say whether grapenuts' 0.5 percent plate-contact excess there is outside that spread or not.",
+   "verdict": "answered",
+   "finding": "Answered in earlier runs with five engine seeds: the excess is inside the spread at 2.1 to 2.3 engine standard deviations. The answer explains that the 0.5 percent came from comparing over mismatched cycles."
+  }
+ ],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "Chris started the run at 21:57Z. It took about eight minutes including its commit, did only bookkeeping, used no CPU, and left nothing running. The machine did not limit anything.",
+  "discrepancies": [
+   "The summary's 'ended' time (22:01:24Z) is about four minutes before the run's commit (22:05:29Z), as in earlier runs.",
+   "Sleep and wake could not be checked, because this Linux container has no pmset, and the summary says so."
+  ]
+ }
+}
