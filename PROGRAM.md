@@ -863,6 +863,15 @@ method is stopped. Summary: `sessions/2026-12-01-L0009-2.json`.
   search books 3.3e-15 inside the plate, which the overlap check refuses
   (D0185).
 
+### L0021 (checking Moon et al. 2004): second of three periodic-sides jump-test seeds finished (ran Dec 4 09:17Z)
+
+Started by the service (job 167643 ended). Summary: `sessions/2026-12-04-L0021-2.json`.
+
+- Squares jump test with periodic sides (E0219): seed 24 finished cleanly
+  (3000 cycles at Gamma 3.0, every energy audit passing, 37.1 CPU-hours,
+  A0957). Seed 26 at 2500 of 3000 cycles, ends about Dec 4 14:00Z; all
+  three judged together then. Nothing else to do this run.
+
 ### L0021 (checking Moon et al. 2004): one of three periodic-sides jump-test seeds finished; checker's challenges answered (ran Dec 4 08:14Z)
 
 Started by the service (job 167645 ended). Summary: `sessions/2026-12-04-L0021.json`.
