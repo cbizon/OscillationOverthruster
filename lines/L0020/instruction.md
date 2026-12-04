@@ -82,3 +82,13 @@ You asked:
 Answer:
 
 Yeah, I accept it
+
+## 2026-12-04 16:05:19, Chris, from the dashboard
+
+You asked:
+
+> Grapenuts at stiffness 1e10 with 20 kicks per contact time now passes every check with three seeds at every condition, and it is the cheapest setting that does (lines/L0020/pinned/tuning-tables.md). Can this line close with that setting as its answer?
+
+Answer:
+
+yes, close it
