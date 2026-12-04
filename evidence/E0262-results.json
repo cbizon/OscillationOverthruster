@@ -1,0 +1,103 @@
+{
+ "experiment_id": "E0262",
+ "line_id": "L0026",
+ "status": "partly supported (local machine only)",
+ "host": "local",
+ "code": {
+  "engine": "method/roll-periodic e86883f (stall census tool added to 413796d-equivalent engine; carry switch off by default)"
+ },
+ "a_method_on_carry_on": {
+  "layer": "walls f* 0.3 seed 2, rest speed 0.01",
+  "reached_t0_6.858": false,
+  "note": "Locally the run stalls before 6.858: the approach was cut at 200 s CPU and the census taken where it stalled.",
+  "census_events": 200000,
+  "first_event_t": 6.7909295105875005,
+  "last_event_t": 6.7909295105875005,
+  "distinct_entries": 2,
+  "top": [
+   {
+    "ball": 41,
+    "kind": 3,
+    "partner": 0,
+    "count": 100000,
+    "first_t": 6.7909295105875005,
+    "last_t": 6.7909295105875005,
+    "at_last": {
+     "mode": 0,
+     "height_above_plate": -3.552713678800501e-15,
+     "vz_minus_plate_vz": 0.0,
+     "vx": 5.323418184249794e-11
+    }
+   },
+   {
+    "ball": 37,
+    "kind": 1,
+    "partner": 41,
+    "count": 100000,
+    "first_t": 6.7909295105875005,
+    "last_t": 6.7909295105875005,
+    "at_last": {
+     "mode": 0,
+     "height_above_plate": 0.8700412990194515,
+     "vz_minus_plate_vz": -3.534145241923525e-05,
+     "vx": -5.9976062887072214e-05,
+     "partner_mode": 0,
+     "pair_gap": -1.155742168634788e-13,
+     "pair_normal_speed": 5.51544755115044e-16
+    }
+   }
+  ],
+  "counters_grew": {
+   "C_PAIRS": 2800000,
+   "C_RIDERSEARCH": 1000000,
+   "C_PREDICT": 300000,
+   "C_EVENTS": 200000,
+   "C_ROOTCALL": 200000,
+   "C_CAPTURE": 100000,
+   "C_FAST_SUPPORTED": 100000,
+   "C_NOT_TOUCHING": 100000,
+   "C_PLATE": 100000,
+   "C_PPSKIP": 100000,
+   "C_SEP_FROM_SUPPORT": 100000,
+   "C_SLOW_FALLBACK": 100000,
+   "C_SLOW_PAIRS": 100000
+  }
+ },
+ "a_method_on_carry_off": {
+  "layer": "same, SEQUEL_NO_CARRY=1",
+  "stop": "granular.sim.OverlapStop: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [37, 41], 'depth': 0.0, 't': 6.728797183316578, 'ovl_factor': 8.881784197001252e-16, 'scan_at_t': {'pair': (1.1657341758564144e-14, (37, 41), 1.1614153743854722e-14), 'plate': (1.1102230246251565e-15, 15, 2.5793347258982423e-14), 'wall': (-2.0862664697640643e-05, (0, '0lo'), 1.0169859502811365e-14)}, 'book_counts': {'before_contact': 19571, 'at_contact_velocity': 532, 'at_contact_acceleration': 4499, 'at_contact_opening_stepped': 0}}"
+ },
+ "reading": "On this machine the layer stalls at local time 6.79093, not at 6.8588 as on hatteras (round-off differs between the machines). The stall is two entries alternating 100,000 times each with simulated time not moving at all: a plate event of ball 41 (resting on the plate, height -3.6e-15, plate speed) and a pair event of balls 37 and 41 (37 resting on 41, overlapping by 1.16e-13, the carried allowance). With the carry off the same layer stops at 6.72880 on an overlap of the same pair, 37 and 41 (1.166e-14 against a limit of 1.161e-14). Hypothesis (a) asked for balls 37 and 38 (the hatteras stop pair); locally the pair is 37 and 41, the same in both runs. Census (b), method off at cycle 45, was run with the first version of the tool, which kept counting after the cycle ended: it shows only that locally the layer passes local time 0.29 to the end of cycle 45 in 10,567 events without stalling (the C_EVENTS counter), so the local run cannot test (b); E0263 and E0264 do on hatteras.",
+ "files": [
+  {
+   "artifact": "A0952",
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0262/a.log",
+   "bytes": 1099,
+   "sha256": "c78d52af53705d0b20bc854072415334c03616062dad25955ba4aece7c048c86"
+  },
+  {
+   "artifact": "A0952",
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0262/a_f0.3_s2_walls_v0.01.json",
+   "bytes": 1642,
+   "sha256": "a9c4795cee79447f569b901e705e19c0c1744e3e74280f33ce83630b5280ab7e"
+  },
+  {
+   "artifact": "A0952",
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0262/a_nocarry.log",
+   "bytes": 1728,
+   "sha256": "b69b499c8444295a29a3dd5b11ec97682cc6d6be216ef0373c8d70e0aabc114d"
+  },
+  {
+   "artifact": "A0952",
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0262/b.log",
+   "bytes": 2965,
+   "sha256": "fffbbced65735ebe315a84bcd340252e3b522b602914db25da7a7ef35478dc62"
+  },
+  {
+   "artifact": "A0952",
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0262/b_f0.4_s1_walls_v0.json",
+   "bytes": 3795,
+   "sha256": "5d8e3b779ed82005facf62f17b4b01a3dbb50b3ad1bb8b9acbd7dc3e8d52ea0b"
+  }
+ ]
+}
