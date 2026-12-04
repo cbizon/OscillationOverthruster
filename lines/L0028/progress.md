@@ -1,58 +1,52 @@
 # L0028 Inelastic collapse — progress
 
-## Current state (after the first run, Dec 4 00:59Z; summary `sessions/2026-12-03-L0028.json`)
+## Current state (after the second run, Dec 4 03:33Z; summary `sessions/2026-12-03-L0028-2.json`)
 
-- **Reading of Chris's opening entry (Dec 3 19:53 local).** "The problematic ball" = the ball
-  in the two shaken-box-experiment runs (E0246, contact method off) whose last 2,000 traced events were
-  all plate collisions at one instant: stationary walls f* 0.3 seed 2, internal ball 5
-  (exported id 38); shaken box f* 0.3 seed 1, ball 68. "Single ball simulation" = that ball alone
-  on the same plate, from its own exact state at chosen moments, in both engines (D0260).
-  "The model of e that goes to 1" = the paper's e = 1 - 0.3 u^0.75 for u < 1, else 0.7.
-- **Done (E0254, outcome falsified; `evidence/E0254-results.json`, artifact A0930,
-  `runs/E0254/`).** Pinned: `lines/L0028/pinned/what-happens.md`, `pinned/sequence.svg`.
-  1. The ball is not alone. It is the bottom of a close-packed pile (balls 12 and 16 above ball 5;
-     69 and 58 above ball 68), hit alternately by the plate and the balls above for most of a cycle;
-     speeds fall to 5e-14; the ball above last touches it 4e-13 before time freezes (it is still
-     there — only the clock is stuck on the bottom ball's plate events).
-  2. Alone, from states before the squeeze (impact speed 1.5e-3, 5.6e-4, 2.8e-5), it never stalls
-     in either engine and matches the exact model (2e-6 relative over 2,000 bounces). Alone from the
-     squeezed state (5e-14): branch engine freezes after 12 bounces; main grinds 1.6 million bounces
-     and gains speed by round-off (to 9e-8).
-  3. Smallest stalling simulation: two balls (the bottom ball + any one ball on it); all four pairs
-     stall (branch: frozen time or an overlap stop; main: about 1e-9 time per 1,000 events).
-  4. Freeze versus grind = zero-gap booking in `plate_gap_root` (branch, from L0009): it books a
-     touch shorter than 2e-14 at the bracket's lower end / steps back to gap >= 0, i.e. the same
-     instant. Patching main's two choices into a scratch copy made the branch identical to main
-     (1,647,766 plate events, same end time). Patching only the bracket exit did not act.
-  5. Restitution in code: branch `granular/edmd.py:149`, main `granular/edmd.py:77`, B set in
-     `sim.py` = 0.3. Measured on 33,215 collisions: matches to round-off for u >= 1e-6; below
-     about 1e-10 collisions are exactly elastic (round-off).
-  6. Exact model (plate-frame reference, D0259): one ball pressed on the plate collapses in finite
-     time, d(u^(1/4))/dt = -0.3 G/8; checked on 24.6 million stepped bounces (ball 68 alone from
-     9.7e-7 rests at 7.13, lift-off 8.07). From the squeezed states it rests 0.010 (piston) and
-     0.005 (box) after, while the engine freezes earlier — so the frozen instant is numerical.
-- Record times: several records of this run were written with times ahead of the clock;
-  corrected by the appended D0261 (never edit committed records, Chris's B0012 ruling).
+- **Reading of Chris's opening entry (Dec 3 19:53 local).** "The problematic ball" = the bottom
+  ball of the two stalled shaken-box-experiment runs (E0246, method off): stationary walls f* 0.3
+  seed 2, ball 5; shaken box f* 0.3 seed 1, ball 68. "Single ball simulation" = that ball alone
+  on the same plate from its own states (D0260). Closing condition read as: the collapse explained
+  for the real geometry, plus a fix (capture rule) with its error bounded by the exact model.
+- **Open question to Chris (asked Dec 4 01:34Z, still open):** accept lasting contact as the
+  model's own end state, so a fix should capture? Default applied: yes.
+
+### Done
+1. E0254 (first run): stalled ball = bottom of a pile; sequence of events (pinned); e law
+   confirmed in both engines; one-ball exact collapse law d(u^(1/4))/dt = -0.3G/8; freeze vs
+   grind = zero-gap booking in `plate_gap_root`.
+2. E0256 (this run; `evidence/E0256-results.json`, artifact A0934, `runs/E0256/`):
+   - Lone-ball threshold: ball 68 alone finishes from impact 2.3e-4 ... 1.2e-5, stalls from
+     3.8e-6, 2.8e-6 (and 9.7e-7): stall exactly where exact rest falls inside the window
+     (cycle end 7.4536). Below the elastic floor (5e-10 ... 5e-14) main gets through by round-off.
+     Branch engine also overlap-stopped once from 3.6e-8 (exact rest after the window).
+   - Two-ball vertical stack (`tools/l0028_two_ref.py`): collapses, W=(2E)^(1/8) linear in
+     integral of G, c = 0.078-0.082 (single 0.0375; same code single 0.039). 3 of 4 starts rest
+     before lift-off; the most energetic start reaches lift-off first. From squeezed states the
+     pair would rest 0.005 (piston) / 0.002 (box) after the engine froze.
+   - Elastic floor ~2e-9 at plate speed 2.3 (5e-10 at 0.25), via the engine's own collide_wall.
+   - Patch file `tools/patches/l0028_main_plate_root.diff` reproduces main exactly (1,647,766).
+   - Capture (`--v-rest`): acts once and finishes the cycle whenever the ball reaches v before the
+     engine breaks; from 3.8e-6 the branch engine breaks before 1e-7. No capture from 2.3e-4.
+   - Main's energy gain from the squeezed lone ball: bounce energy 1.6e-27 -> 4.3e-15 per unit
+     mass (piston), 1.7e-27 -> 1.6e-16 (box, at the event cap).
 
 ## Code
 
-Branch `method/collapse` (worktree `~/Projects/experiments/sequel-data/worktrees/collapse`), from
-`method/box` 910c02c; 90df1f9 holds all tools:
-`tools/l0028_ball_history.py` (replay, every event of one ball in the stall cycle),
-`l0028_one_ball.py` (ball alone, `--engine DIR` for main), `l0028_reference.py` (plate-frame
-reference + averaged tail), `l0028_few_balls.py` (cut-out of chosen balls at a time; `--state`
-npz cache), `l0028_plot.py` (pinned SVG).
+Branch `method/collapse` (worktree `~/Projects/experiments/sequel-data/worktrees/collapse`),
+latest 465de4c. Tools: `l0028_ball_history.py`, `l0028_one_ball.py` (`--engine DIR`,
+`--v-rest V`), `l0028_reference.py` (one-ball plate-frame reference), `l0028_few_balls.py`,
+`l0028_plot.py`, `l0028_two_ref.py` (vertical two-ball reference, `--single`),
+`l0028_elastic_cutoff.py`, `l0028_e0256_summary.py`, `patches/l0028_main_plate_root.diff`.
 
 ## How to run
 
     D=~/Projects/experiments/sequel-data; cd $D/worktrees/collapse
     export PYTHONPATH=. NUMBA_CACHE_DIR=$D/tmp/L0028/nc
-    PY=~/Projects/experiments/sequel.L0028/.venv/bin/python    (uv sync in the line worktree)
-    $PY tools/l0028_ball_history.py --run $D/runs/E0246/layers/piston_v0_f0.3_s2.json --ball 5 --out h.json
-    $PY tools/l0028_one_ball.py --hist h.json --start-index 2694 --keep 3000 [--engine ~/Projects/experiments/sequel.L0028] --out o.json
-    $PY tools/l0028_reference.py --hist h.json --start-index 2694 --out r.json
-    $PY tools/l0028_few_balls.py --run RUN.json --t 7.237 --balls 5,12 --state s.npz --out f.json
-    $PY tools/l0028_plot.py --data $D/runs/E0254 --out lines/L0028/pinned/sequence.svg
+    PY=~/Projects/experiments/sequel.L0028/.venv/bin/python
+    $PY tools/l0028_one_ball.py --hist $D/runs/E0254/hist_box_v0_f0.3_s1_b68.json --start-index 1500 --keep 500 [--v-rest 1e-6] [--engine ~/Projects/experiments/sequel.L0028] --out o.json
+    $PY tools/l0028_two_ref.py --t0 7.0 --s1 1e-5 [--h2 1e-9 --s2=-3e-5] [--single] --e-stop 5e-19 --out two.json
+    (a 1e-5 -> 1e-9 two-ball run is ~34+34 million collisions, 10-30 min single-core)
+    Negative numbers to argparse need `--s2=-3e-5`.
 
 ## Jobs in flight
 
@@ -60,9 +54,13 @@ None. No wake timer set.
 
 ## Next
 
-- Two-ball plate-frame reference (bottom ball + one ball resting on it; start with the vertical,
-  normal-only case, then the real oblique geometry of balls 5 and 12): does the pair collapse in
-  exact arithmetic, and how fast?
-- On the single ball: what capture onto the plate below a speed v (the stuck-ball rule) changes
-  against the exact collapse (the skipped bounces are lower than v^2/2G and last 8 v^(1/4)/(0.3 G)),
-  as the basis of a proposed fix.
+- Exact reference for the real oblique pair (balls 5 and 12; 68 and 69): disks with friction
+  and spin, contact normal off-vertical. Both balls feel the same acceleration, so the centre
+  separation vector is still linear in time between collisions: the pair contact is a quadratic
+  in time with exact coefficients; only the friction/spin collision rule is new. A third ball
+  (the second support of the top ball) may be needed to keep it from sliding off. Does it
+  collapse, at what rate c?
+- Capture for the pair: what capturing the bottom ball at v (and the ball resting on it) changes
+  against the exact pair collapse; propose a capture speed between the engine's breakdown
+  (~1e-7 lone ball, test layers' engine) and dynamics that matter (bounce height v^2/2G).
+- Keep the CPU-time measurement in the tools (the logs of this run did not record it).

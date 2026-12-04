@@ -1,7 +1,8 @@
 # What happens when a ball "collapses on the plate"
 
 Line L0028, inelastic collapse. As of Dec 4 2026; data from the one-ball and
-few-ball study (E0254), `evidence/E0254-results.json`, figure
+few-ball study (E0254) and the two-ball exact calculation (E0256),
+`evidence/E0254-results.json`, `evidence/E0256-results.json`, figure
 `lines/L0028/pinned/sequence.svg`. Units: ball diameter D, gravity g, time
 sqrt(D/g), speed sqrt(gD).
 
@@ -15,10 +16,13 @@ approach speed:
     e(u) = 0.7              for u >= 1
 
 So e goes to 1 as u goes to 0. Measured on 33,000 logged engine collisions,
-the restitution actually applied matches this to round-off for u >= 1e-6.
-Below about 1e-10, the change the law asks for (about u^1.75) is smaller than
-the last digit of a ball's velocity (about 2.3), so the collisions are
-exactly elastic in practice.
+the restitution actually applied matches this to round-off for u >= 1e-6
+(no logged collision fell between 0.01 and 1; the engine's own plate
+collision called directly at every speed from 1e-13 to 1 fills that band).
+Below an impact speed of about 2e-9 (at the plate speed of the stalls, about
+2.3; 5e-10 at a plate speed of 0.25), the change the law asks for (0.3
+u^1.75) is smaller than the last digit of the ball's velocity, so plate
+collisions are exactly elastic in the engine.
 
 ## Why e -> 1 does not stop the collapse
 
@@ -73,15 +77,26 @@ Last ball-ball and first plate-only events of ball 5:
 
 ## The ball alone, and the smallest simulation that stalls
 
-- **Alone, from before the squeeze.** Started from the ball's own state at
-  impact speeds of 1.5e-3, 5.6e-4 and 2.8e-5, it never stalls in either
-  engine. It bounces and lifts off as the exact model says, with impact
-  speeds within 2e-6 (relative) of the reference over the first 2,000 bounces.
-- **Alone, from the squeezed state** (5e-14). The exact model would still
-  bounce for another 0.010 and then rest until lift-off, 0.80 later.
-  - The engine of the test runs freezes after 12 bounces.
-  - Main's engine does not freeze. Instead round-off makes the ball gain speed
-    (to 9e-8 in 1.6 million bounces), which is energy injected.
+- **A lone ball stalls too, once it is slow enough.** One ball alone on the
+  plate, started from the stalled ball's own states, was run to the end of
+  the cycle (time 7.45; lift-off is at 8.07) with a cap of five million
+  events. Whether it gets there is decided by the exact model: if the exact
+  ball comes to rest on the plate before the end of the window, an engine
+  with no capture has to step through infinitely many bounces.
+  - Ball 68, impact speeds 2.3e-4 down to 1.2e-5: the exact ball rests only
+    after the window (or not before lift-off); both engines finish.
+  - Ball 68, impact speeds 3.8e-6, 2.8e-6 and 9.7e-7: the exact ball rests at
+    7.37, 7.30 and 7.13, inside the window; main's engine hits the event cap
+    and the test runs' engine stops on a plate overlap, all three times.
+  - Starts already below the elastic floor (5e-10 down to 5e-14) are not a
+    model calculation any more: the exact ball rests inside the window, but
+    the engine bounces on round-off. Main's engine gets through in 1.1 to 1.8
+    million events with speeds growing by round-off (to 9e-8 from 5e-14:
+    energy that the engine adds; the exact ball would be at rest). The test
+    runs' engine finishes two, stops on an overlap in one and freezes in one
+    (the squeezed state, after 12 bounces).
+  - In the layer, the pile above is what brings the bottom ball to these
+    speeds fast: it gets from 1e-2 to 5e-14 within one cycle.
 - **Two balls are enough.** The bottom ball plus any one ball resting on it
   stalls in all four pairs tried. In the test runs' engine the result is
   frozen time, or one overlap stop. In main's engine it is a grind of about
@@ -93,9 +108,37 @@ Last ball-ball and first plate-only events of ball 5:
   just before, which can be the same instant. With main's choice patched into
   a copy, the test runs' engine gives exactly main's result.
 
+## Two balls in exact arithmetic
+
+The same exact calculation for two balls stacked vertically on the plate
+(the bottom ball on the plate, the top ball on it, head-on collisions only,
+the paper's law at both contacts), carried in the plate's frame so slow
+motion keeps full precision. W = (2E)^(1/8), with E the stack's energy in the
+plate's frame, plays the role of u^(1/4).
+
+- The stack comes to rest in finite time, like one ball. W falls in a
+  straight line against the time integral of G (within 1.4% of its span) at
+  a rate c = 0.078 to 0.080 times G, twice one ball's 0.0375 (0.3/8; the same
+  code with one ball gives 0.039). So a pile collapses faster than one ball.
+- Three starts (impact speed 1e-5 at two phases; one with the top ball
+  thrown upward) all rest well before lift-off: 34 million plate and 34
+  million ball-ball collisions to get from 1e-5 down to 1e-9.
+- From the squeezed states, the exact vertical pair rests 0.005 (piston run)
+  and 0.002 (shaken box) after the instant at which the engine froze. The
+  freeze is therefore still numerical, but only just: the model was about to
+  put the ball into lasting contact anyway. Not yet done: the real oblique
+  pair, with friction.
+
 ## What this means
 
 The paper's model itself sends a ball pressed onto the plate into lasting
 contact in a finite time, alone or under other balls. An event-driven engine
 cannot step through infinitely many collisions. It either freezes or grinds,
-and below about 1e-8 it is working on round-off, not on the model.
+and below about 2e-9 it is working on round-off, not on the model.
+
+What a capture costs, from the exact model: a ball captured onto the plate
+at impact speed v would otherwise have bounced lower than v^2/(2G) and come to
+rest within 8 v^(1/4)/(0.3 G). At v = 1e-6 that is a height below 5e-13 D / G for
+at most 0.84 / G time units (much shorter once the pile above speeds the
+collapse up). The engine's stuck-ball rule (capture below a set speed)
+acts as intended on the lone ball: one capture, and the cycle finishes.

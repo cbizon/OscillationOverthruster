@@ -298,6 +298,21 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0028 (inelastic collapse), a lone ball stalls too once slow enough; two stacked balls collapse in exact arithmetic, twice as fast as one (ran Dec 4 03:33Z, started by Chris)
+
+Session summary: `sessions/2026-12-03-L0028-2.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
+
+- Lone-ball threshold (E0256): ball 68 alone finishes the cycle from impact speeds down to 1.2e-5
+  and stalls both engines from 3.8e-6 and slower, exactly where the exact model brings it to rest
+  inside the run. The pile above is what gets the bottom ball there within one cycle.
+- Two balls stacked vertically on the plate also come to rest in finite time in exact arithmetic,
+  about twice as fast as one ball; from the squeezed states the engines froze 0.002 to 0.005 time
+  units before the exact pair would have rested (vertical stack only; the oblique pair is next).
+- Plate collisions in the engine are exactly elastic below about 2e-9 (the elastic floor), not
+  1e-10 as said before. Main's root choices, now a committed patch, reproduce main exactly.
+- The stuck-ball capture acts on the lone ball as intended (one capture, the cycle finishes); the
+  test layers' engine breaks on a lone ball below about 1e-7, before a lower capture speed is met.
+
 ### L0028 (inelastic collapse), the "single ball collapsing on the plate" is the bottom ball of a pile; the paper's e still collapses in finite time (ran Dec 4 00:59Z, started by Chris)
 
 Session summary: `sessions/2026-12-03-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md`,
@@ -3626,6 +3641,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Inelastic collapse (L0028), from the Dec 4 03:33Z run:** exact calculation for the real oblique
+  pair (with friction and spin); then the error of capturing the bottom ball and the ball on it,
+  as a capture rule for the contact-method lines (`lines/L0028/progress.md`).
 - **Box, not piston (L0027), from the Dec 3 22:12Z run:** nothing planned; waiting for Chris on
   closing the line and on blocker B0018 (repairing a committed invalid record).
 - **Box, not piston (L0027), from the Dec 3 20:00Z run:** nothing planned; the line's
