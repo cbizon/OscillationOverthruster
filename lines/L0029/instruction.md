@@ -13,3 +13,7 @@ It closes when: A completed phase diagram
 Always keep current and show: The current phase diagram (Hysteresis plots)
 
 For this first run: write the line's progress notes, say in the summary how you read the definition above and what you will do first, and begin.
+
+## 2026-12-04 16:49:06, Chris, from the dashboard
+
+I also want to generate the patterns at the points in Bizon et al 1998.
