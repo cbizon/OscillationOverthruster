@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "168017",
+  "experiment_id": "E0264",
+  "line_id": "L0026",
+  "commit": "bb9566f46602b1fc135f110be52670452f6bc3e3",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0026",
+      "commit": "bb9566f46602b1fc135f110be52670452f6bc3e3",
+      "branch": "line/L0026"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0026",
+      "commit": "e86883f9d63e526644a143c5a97048993e54e082",
+      "branch": null
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "104e0e0f10be736db1a61d6c5dbe11f5221ec024",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMBA_CACHE_DIR=$(mktemp -d); cd ../engine && uv sync -q && PYTHONPATH=. .venv/bin/python tools/l0026_stall_census.py --fstar 0.4 --seed 1 --vrest 0 --cycle 45 --t0 0.29804 --n 1000000 --reach-cpu-s 1500 --out \"$ROBOROBO_OUT/b2.json\" > \"$ROBOROBO_OUT/b2.log\" 2>&1",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0026"
+  ],
+  "sbatch": {
+    "time": "1:00:00",
+    "mem": "4G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0264/20261204T072427Z",
+  "submitted_at": "2026-12-04T07:24:27Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:02:12",
+  "cpu_hours": 0.037,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0264/hatteras-168017",
+  "synced_at": "2026-12-04T07:31:12Z",
+  "ended_at": "2026-12-04T07:31:26Z",
+  "artifact_id": "A0954",
+  "record": "evidence/E0264/hatteras-168017.json"
+}
