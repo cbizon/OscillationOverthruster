@@ -1,0 +1,836 @@
+{
+ "experiment_id": "E0254",
+ "line_id": "L0028",
+ "artifact": "A0930",
+ "data_dir": "~/Projects/experiments/sequel-data/runs/E0254",
+ "code": "method/collapse 90df1f9 (tools/l0028_ball_history.py, l0028_one_ball.py, l0028_reference.py, l0028_few_balls.py, l0028_plot.py); engine of the stalled runs = method/box 7cf5f94 lineage with v_rest 0; engine of main = line/L0028 at 83ee223 (granular/ identical to main)",
+ "runs_examined": {
+  "piston_v0_f0.3_s2": "E0246 layer run, stationary walls, f* 0.3 seed 2, contact method off; stalled ball internal index 5 (exported id 38), cycle 4, stall at local time 7.277874959444746 (phase 0.976)",
+  "box_v0_f0.3_s1": "E0246 layer run, shaken box, f* 0.3 seed 1, contact method off; stalled ball internal index 68 (exported id 68), cycle 0, stall at local time 6.690110991685831 (phase 0.898)"
+ },
+ "restitution_in_code": {
+  "branch": "granular/edmd.py:149 restitution(): eps if vn >= v0 else 1 - B vn^alpha; sim.py: EPS 0.7, ALPHA 0.75, V0 1, B = (1-eps) v0^-alpha = 0.3",
+  "main": "granular/edmd.py:77 same function; sim.py:189 same B",
+  "applied_in": "collide_wall (plate and walls) and pair collisions with -vn the normal approach speed"
+ },
+ "restitution_measured": {
+  "1e+00..1e+01": {
+   "n": 4,
+   "max_abs_e_minus_law": 1.1102230246251565e-16,
+   "median_rel_error_of_1_minus_e": 3.700743415417188e-16
+  },
+  "1e-04..1e-02": {
+   "n": 5826,
+   "max_abs_e_minus_law": 2.1062041000163845e-12,
+   "median_rel_error_of_1_minus_e": 6.742993637996089e-10
+  },
+  "1e-06..1e-04": {
+   "n": 9368,
+   "max_abs_e_minus_law": 1.3244738639173192e-11,
+   "median_rel_error_of_1_minus_e": 5.323298799679429e-08
+  },
+  "1e-08..1e-06": {
+   "n": 14522,
+   "max_abs_e_minus_law": 1.5872297032260008e-08,
+   "median_rel_error_of_1_minus_e": 0.0008867514781573224
+  },
+  "1e-16..1e-10": {
+   "n": 3495,
+   "max_abs_e_minus_law": 5.593914220725082e-10,
+   "median_rel_error_of_1_minus_e": 1.0
+  }
+ },
+ "layer_history": {
+  "hist_piston_v0_f0.3_s2_b5.json": {
+   "ball_events": 4705,
+   "stop": "2000 events of the ball at one time",
+   "counts": {
+    "PLATE 0": 3283,
+    "PP 12": 757,
+    "PP 16": 539,
+    "PP 10": 87,
+    "PP 6": 17,
+    "CELL 5": 6
+   },
+   "index_of_last_ball_ball_event": 2693,
+   "t_of_last_ball_ball_event": 7.27787495944435,
+   "plate_events_after_last_ball_ball_event": 2011
+  },
+  "hist_box_v0_f0.3_s1_b68.json": {
+   "ball_events": 4031,
+   "stop": "2000 events of the ball at one time",
+   "counts": {
+    "PLATE 0": 3050,
+    "PP 69": 765,
+    "PP 58": 151,
+    "ADV 58": 26,
+    "ADV 69": 19,
+    "PP 74": 5
+   },
+   "index_of_last_ball_ball_event": 2026,
+   "t_of_last_ball_ball_event": 6.690110991685786,
+   "plate_events_after_last_ball_ball_event": 2004
+  }
+ },
+ "one_ball_engine": {
+  "one_box_v0_f0.3_s1_b68_0_branch.json": {
+   "plate_events": 1,
+   "stop": "end of cycle",
+   "t_last": 0.10575876865321239
+  },
+  "one_box_v0_f0.3_s1_b68_0_main.json": {
+   "plate_events": 1,
+   "stop": "end of cycle",
+   "t_last": 0.10575876865321239
+  },
+  "one_box_v0_f0.3_s1_b68_1200_branch.json": {
+   "plate_events": 2618,
+   "stop": "end of cycle",
+   "t_last": 7.453423946694917
+  },
+  "one_box_v0_f0.3_s1_b68_1200_main.json": {
+   "plate_events": 2618,
+   "stop": "end of cycle",
+   "t_last": 7.453423923221965
+  },
+  "one_box_v0_f0.3_s1_b68_1600_main.json": {
+   "plate_events": 4999999,
+   "stop": "max events",
+   "t_last": 6.991159163913671
+  },
+  "one_box_v0_f0.3_s1_b68_2027_branch.json": {
+   "plate_events": 2006,
+   "stop": "2000 plate events at one time",
+   "t_last": 6.690110991685836
+  },
+  "one_box_v0_f0.3_s1_b68_2027_main.json": {
+   "plate_events": 4999998,
+   "stop": "max events",
+   "t_last": 7.0910403263566995
+  },
+  "one_piston_v0_f0.3_s2_b5_0_branch.json": {
+   "plate_events": 25,
+   "stop": "end of cycle",
+   "t_last": 6.150166446874377
+  },
+  "one_piston_v0_f0.3_s2_b5_0_main.json": {
+   "plate_events": 25,
+   "stop": "end of cycle",
+   "t_last": 6.150166446874079
+  },
+  "one_piston_v0_f0.3_s2_b5_1400_branch.json": {
+   "plate_events": 271,
+   "stop": "end of cycle",
+   "t_last": 7.45314905275673
+  },
+  "one_piston_v0_f0.3_s2_b5_1400_main.json": {
+   "plate_events": 271,
+   "stop": "end of cycle",
+   "t_last": 7.4531490528594135
+  },
+  "one_piston_v0_f0.3_s2_b5_1800_branch.json": {
+   "plate_events": 4684,
+   "stop": "end of cycle",
+   "t_last": 7.453529544732283
+  },
+  "one_piston_v0_f0.3_s2_b5_1800_main.json": {
+   "plate_events": 4684,
+   "stop": "end of cycle",
+   "t_last": 7.453529579266112
+  },
+  "one_piston_v0_f0.3_s2_b5_2694_branch.json": {
+   "plate_events": 2012,
+   "stop": "2000 plate events at one time",
+   "t_last": 7.2778749594448415
+  },
+  "one_piston_v0_f0.3_s2_b5_2694_branch_mainroot.json": {
+   "plate_events": 1647766,
+   "stop": "end of cycle",
+   "t_last": 7.453559916187695
+  },
+  "one_piston_v0_f0.3_s2_b5_2694_main.json": {
+   "plate_events": 1647766,
+   "stop": "end of cycle",
+   "t_last": 7.453559916187695
+  }
+ },
+ "reference": {
+  "ref_box_v0_f0.3_s1_b68_0.json": {
+   "first_touch": {
+    "t": 0.10575876865321245,
+    "u": 2.6043852167644843,
+    "e": 0.7
+   },
+   "contact_start": null,
+   "t_lift": 0.6211299937499417,
+   "bounces_stepped": 1,
+   "stepping_ended": "no return before lift-off",
+   "t_end_stepped": 0.10575876865321245,
+   "u_end_stepped": 0.0,
+   "averaged_tail": null,
+   "averaged_check": null
+  },
+  "ref_box_v0_f0.3_s1_b68_1200.json": {
+   "first_touch": {
+    "t": 6.673978356182749,
+    "u": 0.000607271934112984,
+    "e": 0.9988394638786744
+   },
+   "contact_start": null,
+   "t_lift": 8.074689918749243,
+   "bounces_stepped": 4924,
+   "stepping_ended": "no return before lift-off",
+   "t_end_stepped": 8.070308992984273,
+   "u_end_stepped": 1.1796853846434644e-05,
+   "averaged_tail": null,
+   "averaged_check": null
+  },
+  "ref_box_v0_f0.3_s1_b68_1600.json": {
+   "first_touch": {
+    "t": 6.690083016344513,
+    "u": 9.689254787199704e-07,
+    "e": 0.9999907351362511
+   },
+   "contact_start": null,
+   "t_lift": 8.074689918749243,
+   "bounces_stepped": 24626194,
+   "stepping_ended": "impact speed below u_switch",
+   "t_end_stepped": 7.036937446294782,
+   "u_end_stepped": 9.999999804972073e-10,
+   "averaged_tail": {
+    "collapse_time": 7.129496857685762,
+    "lift_off_reached_at": null,
+    "remaining_time": 0.09255941139098045
+   },
+   "averaged_check": {
+    "from_t": 6.690083016344513,
+    "from_u": 9.689254787199704e-07,
+    "to_t": 7.036937446294782,
+    "u_stepped": 9.999999804972073e-10,
+    "u_averaged": 1.000068850275279e-09
+   }
+  },
+  "ref_box_v0_f0.3_s1_b68_2027.json": {
+   "first_touch": {
+    "t": 6.690110991685786,
+    "u": 3.530509218307998e-14,
+    "e": 1.0
+   },
+   "contact_start": "separating",
+   "t_lift": 8.074689918749243,
+   "bounces_stepped": 2,
+   "stepping_ended": "impact speed below u_switch",
+   "t_end_stepped": 6.690110991685818,
+   "u_end_stepped": 3.530509218307976e-14,
+   "averaged_tail": {
+    "collapse_time": 6.695372699940747,
+    "lift_off_reached_at": null,
+    "remaining_time": 0.0052617082549293315
+   },
+   "averaged_check": {
+    "from_t": 6.690110991685786,
+    "from_u": 3.530509218307998e-14,
+    "to_t": 6.690110991685818,
+    "u_stepped": 3.530509218307976e-14,
+    "u_averaged": 3.5305092182373525e-14
+   }
+  },
+  "ref_piston_v0_f0.3_s2_b5_0.json": {
+   "first_touch": {
+    "t": 0.009985937613742592,
+    "u": 0.008434545944483524,
+    "e": 0.9916503641354258
+   },
+   "contact_start": null,
+   "t_lift": 0.6211299937499417,
+   "bounces_stepped": 24,
+   "stepping_ended": "no return before lift-off",
+   "t_end_stepped": 0.616393435134623,
+   "u_end_stepped": 0.0019759109422908677,
+   "averaged_tail": null,
+   "averaged_check": null
+  },
+  "ref_piston_v0_f0.3_s2_b5_1400.json": {
+   "first_touch": {
+    "t": 7.237869978778599,
+    "u": 0.0005636959130877978,
+    "e": 0.9989024990134615
+   },
+   "contact_start": null,
+   "t_lift": 8.074689918749243,
+   "bounces_stepped": 836,
+   "stepping_ended": "no return before lift-off",
+   "t_end_stepped": 8.063463759437408,
+   "u_end_stepped": 7.032297854511673e-05,
+   "averaged_tail": null,
+   "averaged_check": null
+  },
+  "ref_piston_v0_f0.3_s2_b5_1800.json": {
+   "first_touch": {
+    "t": 7.277671713840828,
+    "u": 2.8178907749003064e-05,
+    "e": 0.9998839715819132
+   },
+   "contact_start": null,
+   "t_lift": 8.074689918749243,
+   "bounces_stepped": 22104,
+   "stepping_ended": "no return before lift-off",
+   "t_end_stepped": 8.073843131815265,
+   "u_end_stepped": 7.896218889121747e-07,
+   "averaged_tail": null,
+   "averaged_check": null
+  },
+  "ref_piston_v0_f0.3_s2_b5_2694.json": {
+   "first_touch": {
+    "t": 7.27787495944435,
+    "u": 5.417888360170764e-14,
+    "e": 1.0
+   },
+   "contact_start": "separating",
+   "t_lift": 8.074689918749243,
+   "bounces_stepped": 2,
+   "stepping_ended": "impact speed below u_switch",
+   "t_end_stepped": 7.277874959444434,
+   "u_end_stepped": 5.417888360170566e-14,
+   "averaged_tail": {
+    "collapse_time": 7.28786778568084,
+    "lift_off_reached_at": null,
+    "remaining_time": 0.00999282623640596
+   },
+   "averaged_check": {
+    "from_t": 7.27787495944435,
+    "from_u": 5.417888360170764e-14,
+    "to_t": 7.277874959444434,
+    "u_stepped": 5.417888360170566e-14,
+    "u_averaged": 5.417888359975958e-14
+   }
+  }
+ },
+ "few_balls": {
+  "few_box_6.6736_68.json": {
+   "balls": [
+    68
+   ],
+   "stop": "end of cycle",
+   "t_last": 7.453531651955013,
+   "events": 1025,
+   "top_counts": {
+    "PLATE 68 0": 1023,
+    "ADV 68 -1": 1,
+    "CELL 68 5": 1
+   }
+  },
+  "few_box_68_58.json": {
+   "balls": [
+    68,
+    58
+   ],
+   "stop": "2000 events at one time",
+   "t_last": 6.974048464634221,
+   "events": 2997,
+   "top_counts": {
+    "PLATE 68 0": 2697,
+    "PP 58 68": 298,
+    "ADV 58 -1": 1,
+    "ADV 68 -1": 1
+   }
+  },
+  "few_box_68_58_main.json": {
+   "balls": [
+    68,
+    58
+   ],
+   "stop": "max events",
+   "t_last": 6.96971271077106,
+   "events": 5000000,
+   "top_counts": {
+    "PLATE 68 0": 3582932,
+    "PP 58 68": 1417066,
+    "ADV 58 -1": 1,
+    "ADV 68 -1": 1
+   }
+  },
+  "few_box_68_69.json": {
+   "balls": [
+    68,
+    69
+   ],
+   "stop": "2000 events at one time",
+   "t_last": 6.705714207926721,
+   "events": 5003,
+   "top_counts": {
+    "PLATE 68 0": 4107,
+    "PP 68 69": 894,
+    "ADV 68 -1": 1,
+    "ADV 69 -1": 1
+   }
+  },
+  "few_box_68_69_58.json": {
+   "balls": [
+    68,
+    69,
+    58
+   ],
+   "stop": "2000 events at one time",
+   "t_last": 6.836090356403689,
+   "events": 3149,
+   "top_counts": {
+    "PLATE 68 0": 2681,
+    "PP 68 69": 244,
+    "PP 58 68": 220,
+    "ADV 58 -1": 1
+   }
+  },
+  "few_box_68_69_58_54_74.json": {
+   "balls": [
+    68,
+    69,
+    58,
+    54,
+    74
+   ],
+   "stop": "2000 events at one time",
+   "t_last": 6.7171131195699285,
+   "events": 2945,
+   "top_counts": {
+    "PLATE 54 0": 2481,
+    "PP 54 58": 299,
+    "PLATE 68 0": 93,
+    "PLATE 74 0": 32
+   }
+  },
+  "few_box_68_69_58_54_74_71_70_60_59_75.json": {
+   "balls": [
+    68,
+    69,
+    58,
+    54,
+    74,
+    71,
+    70,
+    60,
+    59,
+    75
+   ],
+   "stop": "2000 events at one time",
+   "t_last": 6.689914025680753,
+   "events": 4683,
+   "top_counts": {
+    "PLATE 74 0": 3417,
+    "PP 74 75": 624,
+    "PP 75 71": 237,
+    "PLATE 68 0": 101
+   }
+  },
+  "few_box_68_69_58_main.json": {
+   "balls": [
+    68,
+    69,
+    58
+   ],
+   "stop": "max events",
+   "t_last": 6.83765118080515,
+   "events": 5000000,
+   "top_counts": {
+    "PLATE 68 0": 3613838,
+    "PP 58 68": 1311326,
+    "PP 68 69": 74832,
+    "ADV 58 -1": 1
+   }
+  },
+  "few_box_68_69_main.json": {
+   "balls": [
+    68,
+    69
+   ],
+   "stop": "max events",
+   "t_last": 6.702070552582235,
+   "events": 5000000,
+   "top_counts": {
+    "PLATE 68 0": 3582457,
+    "PP 68 69": 1417541,
+    "ADV 68 -1": 1,
+    "ADV 69 -1": 1
+   }
+  },
+  "few_piston_5_12.json": {
+   "balls": [
+    5,
+    12
+   ],
+   "stop": "OverlapStop: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [0, 1], 'depth': 1.5281058541544357e-14, 't': 7.2732921553836505, 'ovl_factor': 8.881784197001252e-16, 'scan",
+   "t_last": 7.273292155382303,
+   "events": 23950,
+   "top_counts": {
+    "PLATE 5 0": 16843,
+    "PP 5 12": 7105,
+    "ADV 5 -1": 1,
+    "ADV 12 -1": 1
+   }
+  },
+  "few_piston_5_12_16.json": {
+   "balls": [
+    5,
+    12,
+    16
+   ],
+   "stop": "2000 events at one time",
+   "t_last": 7.277862570915074,
+   "events": 3658,
+   "top_counts": {
+    "PLATE 5 0": 3048,
+    "PP 5 16": 368,
+    "PP 5 12": 239,
+    "ADV 5 -1": 1
+   }
+  },
+  "few_piston_5_12_16_10.json": {
+   "balls": [
+    5,
+    12,
+    16,
+    10
+   ],
+   "stop": "2000 events at one time",
+   "t_last": 7.277862570915074,
+   "events": 3664,
+   "top_counts": {
+    "PLATE 5 0": 3048,
+    "PP 5 16": 368,
+    "PP 5 12": 239,
+    "PLATE 10 0": 5
+   }
+  },
+  "few_piston_5_12_16_10_13_18_17_26_11_6.json": {
+   "balls": [
+    5,
+    12,
+    16,
+    10,
+    13,
+    18,
+    17,
+    26,
+    11,
+    6
+   ],
+   "stop": "2000 events at one time",
+   "t_last": 7.277862570915074,
+   "events": 3690,
+   "top_counts": {
+    "PLATE 5 0": 3048,
+    "PP 5 16": 368,
+    "PP 5 12": 239,
+    "PLATE 6 0": 7
+   }
+  },
+  "few_piston_5_12_16_main.json": {
+   "balls": [
+    5,
+    12,
+    16
+   ],
+   "stop": "max events",
+   "t_last": 7.276872030051931,
+   "events": 5000000,
+   "top_counts": {
+    "PLATE 5 0": 3590714,
+    "PP 5 12": 1361978,
+    "PP 5 16": 47305,
+    "ADV 5 -1": 1
+   }
+  },
+  "few_piston_5_12_main.json": {
+   "balls": [
+    5,
+    12
+   ],
+   "stop": "max events",
+   "t_last": 7.274477211807178,
+   "events": 5000000,
+   "top_counts": {
+    "PLATE 5 0": 3528642,
+    "PP 5 12": 1471356,
+    "ADV 5 -1": 1,
+    "ADV 12 -1": 1
+   }
+  },
+  "few_piston_5_16.json": {
+   "balls": [
+    5,
+    16
+   ],
+   "stop": "2000 events at one time",
+   "t_last": 7.328585442641883,
+   "events": 12383,
+   "top_counts": {
+    "PLATE 5 0": 9716,
+    "PP 5 16": 2665,
+    "ADV 5 -1": 1,
+    "ADV 16 -1": 1
+   }
+  },
+  "few_piston_5_16_main.json": {
+   "balls": [
+    5,
+    16
+   ],
+   "stop": "max events",
+   "t_last": 7.321621890745796,
+   "events": 5000000,
+   "top_counts": {
+    "PLATE 5 0": 3579561,
+    "PP 5 16": 1420437,
+    "ADV 5 -1": 1,
+    "ADV 16 -1": 1
+   }
+  },
+  "few_piston_7.237_5.json": {
+   "balls": [
+    5
+   ],
+   "stop": "end of cycle",
+   "t_last": 7.453149052724284,
+   "events": 273,
+   "top_counts": {
+    "PLATE 5 0": 272,
+    "ADV 5 -1": 1
+   }
+  }
+ },
+ "files": {
+  "few_box_6.6736_68.json": {
+   "bytes": 126412,
+   "sha256": "558b4be9c790b74136ea82a0953994a9287bd70767993ec34e11dccf93428cf4"
+  },
+  "few_box_68_58.json": {
+   "bytes": 277731,
+   "sha256": "51fc3456405f8408d676842e2b066526576132f5308ecb9571fd214c70a3309d"
+  },
+  "few_box_68_58_main.json": {
+   "bytes": 627519,
+   "sha256": "42d2aaf540ef82737eb4c4c4622dba725cedb1ae2a5f38feab970de481ff2b53"
+  },
+  "few_box_68_69.json": {
+   "bytes": 565495,
+   "sha256": "110d0327302f154ac4b7a7424ae8a1a09515717197ea2fe8c24175130d92c52f"
+  },
+  "few_box_68_69_58.json": {
+   "bytes": 285497,
+   "sha256": "dc14b7575baeeb7107db74391753ecd3e9744939b00f9eb2b24a1f05714db875"
+  },
+  "few_box_68_69_58_54_74.json": {
+   "bytes": 345006,
+   "sha256": "f41227b052c37488e7a12904be095dea1f62f7a91460fd3f03b6ae378d68e0cf"
+  },
+  "few_box_68_69_58_54_74_71_70_60_59_75.json": {
+   "bytes": 508489,
+   "sha256": "439615a03db5546c799da5dbc06b54ddc0318bef629bef3dc365c0472df9574e"
+  },
+  "few_box_68_69_58_main.json": {
+   "bytes": 646179,
+   "sha256": "9087021fef5c28b01ab98eff4bcee89a34a8db5123a185ae4125e8ed88fba318"
+  },
+  "few_box_68_69_main.json": {
+   "bytes": 641041,
+   "sha256": "3938a04c9da9c6baa0e46722096315861f1ae0c1e2e9b5a6786019c797bfc6f3"
+  },
+  "few_piston_5_12.json": {
+   "bytes": 619519,
+   "sha256": "b6e80bfbe3a11557b3868812ede97729afd67b31c11d9888b0aab53e9bb824f6"
+  },
+  "few_piston_5_12_16.json": {
+   "bytes": 409646,
+   "sha256": "9757a5296a661f4dc4600bc242bd9e21258e24446c6143b2f234cfc2b86193cb"
+  },
+  "few_piston_5_12_16_10.json": {
+   "bytes": 410338,
+   "sha256": "05f77e7a1f3a7b1082f0ca5214e93039b4222b4d5509d38368077cd1f6baf2e2"
+  },
+  "few_piston_5_12_16_10_13_18_17_26_11_6.json": {
+   "bytes": 412419,
+   "sha256": "feec612c87651a3767d7ec8c127259d235d352134fc7514aa710abe6d0823db5"
+  },
+  "few_piston_5_12_16_main.json": {
+   "bytes": 626826,
+   "sha256": "ab12ca200575200ef980984c25901722fd2976ba73268210206c190befd52518"
+  },
+  "few_piston_5_12_main.json": {
+   "bytes": 621000,
+   "sha256": "3bf5eda03754a6835350310e357a5bca0f9928950f929274a2512152e57a5977"
+  },
+  "few_piston_5_16.json": {
+   "bytes": 587622,
+   "sha256": "85f08a29dafb047be3574aa940e10a1cc59c011274d78a74caf7ee121cf2f35e"
+  },
+  "few_piston_5_16_main.json": {
+   "bytes": 630944,
+   "sha256": "f4cc4d376cf51701f34dfb9bcb236d095c92f9f9df8cb3fea9e51d5621da6b7a"
+  },
+  "few_piston_7.237_5.json": {
+   "bytes": 33634,
+   "sha256": "10646a46a22772d6b8b94a38aeb82dc17d1c0f608f65763989bbd66565aa25ec"
+  },
+  "hist_box.log": {
+   "bytes": 131,
+   "sha256": "44c3a98551de8d17e99231e7c414860f83d1ef575784452435bfeb82cb694bd7"
+  },
+  "hist_box_v0_f0.3_s1_b68.json": {
+   "bytes": 1187882,
+   "sha256": "eb146c41779a389a275a2bf297f73ab5f75973ff8c7e558acdb45d6b9471fe3a"
+  },
+  "hist_piston.log": {
+   "bytes": 131,
+   "sha256": "e64c0902e7c86a748498804afcdb02cfb2847245f1711a02b4f5e0d461918482"
+  },
+  "hist_piston_v0_f0.3_s2_b5.json": {
+   "bytes": 1371261,
+   "sha256": "be4887ec712e0530f121b09f2d55a5f6325e869a7928fe765be57c0dee1c8a48"
+  },
+  "one_ball_all.log": {
+   "bytes": 5044,
+   "sha256": "0dc66f1f8ff6aeb2d0f3877ffc793d4f16617800a3c320f01dfa282007f92484"
+  },
+  "one_ball_all.sh": {
+   "bytes": 694,
+   "sha256": "8be51f5b703fbe17b0b775e9707a2510f724cad2708136e0f12a101a2177b43d"
+  },
+  "one_box_v0_f0.3_s1_b68_0_branch.json": {
+   "bytes": 890,
+   "sha256": "f594cf4d85193ad55f12d6ed1bea6e668cf35a77747acb7dfa1527d425e324ff"
+  },
+  "one_box_v0_f0.3_s1_b68_0_main.json": {
+   "bytes": 907,
+   "sha256": "85075fdc05c516753cb1267f7e73a41ac1e72a9d4f31186c603281350a74073c"
+  },
+  "one_box_v0_f0.3_s1_b68_1200_branch.json": {
+   "bytes": 639720,
+   "sha256": "55dfc961ff172f0fd83b20c5ff2e5cd3574fd2d1e63c2a01d1f5e03baa5c90b2"
+  },
+  "one_box_v0_f0.3_s1_b68_1200_main.json": {
+   "bytes": 639556,
+   "sha256": "0693beedab062390624ed9064d17144fe4fa6211e6d39994398703595748f5f7"
+  },
+  "one_box_v0_f0.3_s1_b68_1600_main.json": {
+   "bytes": 1474299,
+   "sha256": "60eb5a6c1cf88ef319db3cf9aea57732766f95c80cacc5caeb1cd916a7023902"
+  },
+  "one_box_v0_f0.3_s1_b68_2027_branch.json": {
+   "bytes": 467007,
+   "sha256": "152b3e5ce582e5d48543f1908a3c94b46836ae924273cef6f128a65e92c2e0a2"
+  },
+  "one_box_v0_f0.3_s1_b68_2027_main.json": {
+   "bytes": 1467802,
+   "sha256": "7cb62b4ad78b8a40deedaa863296e6de4585418af126e2e94bd118ec5adaa33a"
+  },
+  "one_piston_v0_f0.3_s2_b5_0_branch.json": {
+   "bytes": 6418,
+   "sha256": "62047d10e0935c2cbdbcbe750cb6c46b908d1b81429061ce28e26bb6feb62abd"
+  },
+  "one_piston_v0_f0.3_s2_b5_0_main.json": {
+   "bytes": 6350,
+   "sha256": "009910518533352ebfea7061e82e957daebaa919d6a84fc90b63e29d5a8d63c2"
+  },
+  "one_piston_v0_f0.3_s2_b5_1400_branch.json": {
+   "bytes": 66219,
+   "sha256": "531bb0b2e0209a07a1758559f6ce589fd709d9fb5a940edd756c942fedf1b05b"
+  },
+  "one_piston_v0_f0.3_s2_b5_1400_main.json": {
+   "bytes": 66323,
+   "sha256": "9434b7c776c797af664ac3be89ad8779067ade08004854fd11f1f2c222a6b0ae"
+  },
+  "one_piston_v0_f0.3_s2_b5_1800_branch.json": {
+   "bytes": 1144696,
+   "sha256": "fd22726f0cd7ffc93cad1eedfbd1bb76306989c52c74b2aeb2c490686bfbb9be"
+  },
+  "one_piston_v0_f0.3_s2_b5_1800_main.json": {
+   "bytes": 1145051,
+   "sha256": "c78368df6210ee60fe08c96f3826a4679803e0e964579cdbcc3fdfafae86855d"
+  },
+  "one_piston_v0_f0.3_s2_b5_2694_branch.json": {
+   "bytes": 464368,
+   "sha256": "e9be082684ea912827e5a93c3365a7a87df4d84bf9d943baa58b329190b31654"
+  },
+  "one_piston_v0_f0.3_s2_b5_2694_branch_mainroot.json": {
+   "bytes": 1427051,
+   "sha256": "ab58ffaafa5b378146cf84bedfd9e0f0526a820b391299f2a1e250fcf2ccd761"
+  },
+  "one_piston_v0_f0.3_s2_b5_2694_main.json": {
+   "bytes": 1427034,
+   "sha256": "1e2190e5ed63ce5b278138ee2bea56135ef3a641cb69558e05b46ade3ee55539"
+  },
+  "ref_all.log": {
+   "bytes": 7780,
+   "sha256": "681257af48507ee76deaa2221ea076b6edfb5d72e3eb8ccff169e58da192ad12"
+  },
+  "ref_box_v0_f0.3_s1_b68_0.json": {
+   "bytes": 877,
+   "sha256": "e51ac649cf4d999b31baa0ee198ae7875b74ca10328c1d5bec8c21880e95955e"
+  },
+  "ref_box_v0_f0.3_s1_b68_1200.json": {
+   "bytes": 136684,
+   "sha256": "55dd3253489f496156b880a53887d2cd1c7e9e7d050f56f51725bcf3d9f1d337"
+  },
+  "ref_box_v0_f0.3_s1_b68_1600.json": {
+   "bytes": 1021605,
+   "sha256": "67ab387a3c4444f213214aca800c53f039c607c1854a0b502a21806933c33956"
+  },
+  "ref_box_v0_f0.3_s1_b68_2027.json": {
+   "bytes": 1438,
+   "sha256": "1b01f0770a52fdb0c1a6f03b4e3bd00a36f88564711acebbf79a4857f067cc58"
+  },
+  "ref_piston_v0_f0.3_s2_b5_0.json": {
+   "bytes": 2476,
+   "sha256": "fed0fe61e342dd926585187d718590437e09afca87b2d1fc029cefca6d1ece3c"
+  },
+  "ref_piston_v0_f0.3_s2_b5_1400.json": {
+   "bytes": 57047,
+   "sha256": "644ae29b105529ce30db5379e0b9e3648a46bb831bad5260e61e5c1f3facc9e2"
+  },
+  "ref_piston_v0_f0.3_s2_b5_1800.json": {
+   "bytes": 137548,
+   "sha256": "8c19d3871d2fb16f805b9a956e406d80ee764d1d8b1fa09f98dbec28a732c3a2"
+  },
+  "ref_piston_v0_f0.3_s2_b5_2694.json": {
+   "bytes": 1428,
+   "sha256": "78b59369e7c1d114aae3d8c843dd118c11504e8c398b62cdddef7b64e7c5d2a7"
+  },
+  "restitution_measured.json": {
+   "bytes": 691,
+   "sha256": "91e833c2108adc328d36abe86e62f1c22037c56b8c9d31d7b4231bc1df8cbeaf"
+  },
+  "state_box_t6.6736.npz": {
+   "bytes": 11280,
+   "sha256": "abb6153ff0ce87ef4dec6df45385c5d920405fbbed99bd3f02108d8e4fbe4d76"
+  },
+  "state_piston_t7.237.npz": {
+   "bytes": 11280,
+   "sha256": "4baeadb792a47088871966507c7972b1abec61d6a9ef588318c633fa1e19a81a"
+  }
+ },
+ "root_choice_test": {
+  "what": "branch engine with plate_gap_root changed to main's choice in its two exits (Newton exit returns the trial time instead of stepping back to a non-negative gap via plate_nonneg; narrow-bracket exit returns the midpoint instead of the lower end), from a scratch copy, one ball from the squeezed state (start index 2694)",
+  "first_patch_only_bracket_exit": "identical to the unchanged branch (2012 plate events, frozen at 7.2778749594448415): the change did not act; its output file was deleted",
+  "both_exits": {
+   "plate_events": 1647766,
+   "stop": "end of cycle",
+   "t_last": 7.453559916187695
+  },
+  "main_for_comparison": {
+   "plate_events": 1647766,
+   "stop": "end of cycle",
+   "t_last": 7.453559916187695
+  }
+ },
+ "engine_vs_reference": [
+  "piston_v0_f0.3_s2_b5 0 branch: first 24 bounces max rel diff u 2.9e-11, max time diff 1.9e-12; at engine last event t=6.150166: engine n=25 u=4.551e+00  reference n~23 u=1.976e-03",
+  "piston_v0_f0.3_s2_b5 0 main: first 24 bounces max rel diff u 1.9e-10, max time diff 1.2e-11; at engine last event t=6.150166: engine n=25 u=4.551e+00  reference n~23 u=1.976e-03",
+  "piston_v0_f0.3_s2_b5 1400 branch: first 271 bounces max rel diff u 9.1e-09, max time diff 2.0e-09; at engine last event t=7.453149: engine n=271 u=3.926e-04  reference n~270 u=3.926e-04",
+  "piston_v0_f0.3_s2_b5 1400 main: first 271 bounces max rel diff u 9.1e-09, max time diff 2.1e-09; at engine last event t=7.453149: engine n=271 u=3.926e-04  reference n~270 u=3.926e-04",
+  "piston_v0_f0.3_s2_b5 1800 branch: first 2000 bounces max rel diff u 1.1e-06, max time diff 8.7e-08; at engine last event t=7.453530: engine n=4684 u=1.659e-05  reference n~4701 u=1.667e-05",
+  "piston_v0_f0.3_s2_b5 1800 main: first 2000 bounces max rel diff u 2.0e-06, max time diff 9.2e-08; at engine last event t=7.453530: engine n=4684 u=1.659e-05  reference n~4701 u=1.667e-05",
+  "box_v0_f0.3_s1_b68 1200 branch: first 2000 bounces max rel diff u 2.2e-08, max time diff 7.5e-09; at engine last event t=7.453424: engine n=2618 u=1.044e-04  reference n~2628 u=1.132e-04",
+  "box_v0_f0.3_s1_b68 1200 main: first 2000 bounces max rel diff u 8.6e-08, max time diff 9.2e-09; at engine last event t=7.453424: engine n=2618 u=1.044e-04  reference n~2628 u=1.132e-04",
+  "box_v0_f0.3_s1_b68 1600 main: first 2000 bounces max rel diff u 5.8e-03, max time diff 1.0e-05; at engine last event t=6.991159: engine n=4999999 u=1.132e-08  reference n~6744004 u=5.490e-09"
+ ]
+}

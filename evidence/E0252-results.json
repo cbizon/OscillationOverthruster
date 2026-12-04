@@ -1,0 +1,134 @@
+{
+ "experiment_id": "E0252",
+ "line_id": "L0026",
+ "code": "method/roll-periodic b5b8e5c (engine, as in E0249), tools/l0026_gap_watch.py and tools/l0026_contact_watch.py (676c96d)",
+ "pairs": [
+  {
+   "run": "periodic f* 0.3 seed 1, pair 71-72",
+   "limit": 1.7763568394002505e-14,
+   "contact_since_t": 6.549135336734666,
+   "events_in_contact": 1377,
+   "pair_collisions_in_contact": 151,
+   "gap_at_first_pair_collision": 4.390932062392494e-14,
+   "gap_at_last_pair_collision": -1.7819079545233762e-14,
+   "gap_after_last_event": -1.8263168755083825e-14,
+   "last_event_t": 6.549141154241921,
+   "stop_t": 6.549141154241921,
+   "search_look_ahead": 0.0,
+   "smallest_gap_after_any_event_over_limit": -1.028125,
+   "largest_gap_jump_in_contact": 7.778222510523847e-13
+  },
+  {
+   "run": "periodic f* 0.3 seed 2, pair 97-3",
+   "limit": 1.7763568394002505e-14,
+   "contact_since_t": 7.16454731233779,
+   "events_in_contact": 13050,
+   "pair_collisions_in_contact": 690,
+   "gap_at_first_pair_collision": 3.574918139293004e-14,
+   "gap_at_last_pair_collision": -1.6986412276764895e-14,
+   "gap_after_last_event": -1.687538997430238e-14,
+   "last_event_t": 7.164580408185904,
+   "stop_t": 7.16458041819762,
+   "search_look_ahead": 1.0011715900759555e-08,
+   "smallest_gap_after_any_event_over_limit": -0.95625,
+   "largest_gap_jump_in_contact": 1.4765966227514582e-14
+  },
+  {
+   "run": "walls f* 0.3 seed 2, pair 56-51",
+   "limit": 1.2590701902544086e-14,
+   "contact_since_t": 6.861680888313319,
+   "events_in_contact": 2399,
+   "pair_collisions_in_contact": 237,
+   "gap_at_first_pair_collision": 3.758104938356155e-14,
+   "gap_at_last_pair_collision": -1.2601031329495527e-14,
+   "gap_after_last_event": -1.2712053631958042e-14,
+   "last_event_t": 6.861686850463016,
+   "stop_t": 6.861686850463016,
+   "search_look_ahead": 0.0,
+   "smallest_gap_after_any_event_over_limit": -1.0096382020917702,
+   "largest_gap_jump_in_contact": 9.123812816369536e-13
+  },
+  {
+   "run": "walls f* 0.4 seed 1, pair 8-14",
+   "limit": 8.763596254543883e-15,
+   "contact_since_t": 5.549930116566508,
+   "events_in_contact": 5808,
+   "pair_collisions_in_contact": 316,
+   "gap_at_first_pair_collision": 2.503552920529728e-14,
+   "gap_at_last_pair_collision": -5.384581669432009e-15,
+   "gap_after_last_event": -5.384581669432009e-15,
+   "last_event_t": 5.550567376340764,
+   "stop_t": 5.550567470792979,
+   "search_look_ahead": 9.4452214938201e-08,
+   "smallest_gap_after_any_event_over_limit": -0.6397631875669799,
+   "largest_gap_jump_in_contact": 8.981704269217516e-14
+  }
+ ],
+ "contact_watch": {
+  "periodic f* 0.3 seed 1": "at the stop the pair was opening (normal speed +1.5e-8); the 1.826e-14 overlap is the gap the earlier events left, evaluated once more",
+  "walls f* 0.3 seed 2": "held contact, normal speed between -3e-16 and +7e-16 over the last events, gap -1.260e-14 then -1.271e-14 against a limit of 1.259e-14"
+ },
+ "reading": "No stop is a missed collision: in every pair the gap stayed within 1e-12 of zero (the contact window used) for hundreds of pair collisions (the largest change of gap from one event to the next in the contact is listed), and each collision was booked at the gap the events before it left. That gap drifted from +2.5e-14 to +4.6e-14 at first contact down to -0.6 to -1.0 times the limit. Two stops (periodic f* 0.3 seed 1, walls f* 0.3 seed 2) are at the present time: the accumulated gap crossed the limit of one evaluation. Two (periodic f* 0.3 seed 2, walls f* 0.4 seed 1) were found by a search 1e-8 and 9e-8 time units ahead of the last event, starting from a gap of 0.95 and 0.61 times the limit; with E0250 (3.1e-4 ahead, past another pair's collision) that is three look-ahead stops. The plate-rider searches step from a round-off overlap by sqrt(gap tolerance / bound), which can carry them past the limit; the rolling-ball search already capped that step.",
+ "files": [
+  {
+   "path": "runs/E0252/c_p03s1.json",
+   "bytes": 454698,
+   "sha256": "a8ca1821af429effcd7b08cf2733d73315e8560482e738230d74267520a36c96"
+  },
+  {
+   "path": "runs/E0252/c_p03s1.log",
+   "bytes": 214,
+   "sha256": "20e06c96f82db33a0b76ac0ab52c7fe46e1842b7c67397e2f21ef5f16a0c8163"
+  },
+  {
+   "path": "runs/E0252/c_w03s2.json",
+   "bytes": 647429,
+   "sha256": "0088075ef8873ae2b890e61db25f9fe32bdcbcc27ec82f8dc4e75191710f5fcb"
+  },
+  {
+   "path": "runs/E0252/c_w03s2.log",
+   "bytes": 214,
+   "sha256": "27b5d02d4ba63b5b74b4b71a2fc6a9aec072c34dc5bb3744ce1a30fb7eb7f3d7"
+  },
+  {
+   "path": "runs/E0252/p03s1.json",
+   "bytes": 2441255,
+   "sha256": "9ff51b5daae6d22a64457db47e4d6350038307ccbbefd11fb402ea2d2871ef3f"
+  },
+  {
+   "path": "runs/E0252/p03s1.log",
+   "bytes": 215,
+   "sha256": "3b27c14111f86ab7247631e494bfeea96efd885059312e0693906f8ba3b6d979"
+  },
+  {
+   "path": "runs/E0252/p03s2.json",
+   "bytes": 4605518,
+   "sha256": "2cf84ed6ac66cc0e0bba0a3b670ea4662afe65859c60c6e565627b5835e207fb"
+  },
+  {
+   "path": "runs/E0252/p03s2.log",
+   "bytes": 215,
+   "sha256": "e256cd65799f3abe6b5d5934522c5f93041b8c4f29e0686b0e46c9d09b2a3da6"
+  },
+  {
+   "path": "runs/E0252/w03s2.json",
+   "bytes": 1260036,
+   "sha256": "e0e9dffe3f9e35dad3964562cb77499d356854a3a1f88c84b510bde94d38f0d9"
+  },
+  {
+   "path": "runs/E0252/w03s2.log",
+   "bytes": 214,
+   "sha256": "cadeb6bb3b02420d965665f6b94f5229cfab040c749960b0a48f70450b3b3404"
+  },
+  {
+   "path": "runs/E0252/w04s1.json",
+   "bytes": 2294976,
+   "sha256": "4eed31dd374487902651dde5ecb286b4b073c609fbbe07fe5feeeb63176e7d5f"
+  },
+  {
+   "path": "runs/E0252/w04s1.log",
+   "bytes": 215,
+   "sha256": "4cc51213de10bd1ba0ee8b402540f629da9f1e20bd300087b6baba5766877eec"
+  }
+ ]
+}

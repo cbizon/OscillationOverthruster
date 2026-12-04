@@ -1,0 +1,292 @@
+{
+ "experiment_id": "E0247",
+ "line_id": "L0026",
+ "artifact": "A0921",
+ "code": {
+  "old": "method/roll 99313ca",
+  "new": "method/roll-periodic 5de1968"
+ },
+ "event_kind_codes": {
+  "1": "pair collision",
+  "2": "side wall (partner 0: x-, 1: x+)",
+  "4": "cell crossing"
+ },
+ "tests": {
+  "tests/test_roll_periodic.py": "3 pass",
+  "tests/test_roll.py, test_roll_fast_touch.py, test_rest_kernel.py, test_roll_stop.py": "16 pass, 2 fail (the two known test_roll_fast_touch assertions, failing before this change)"
+ },
+ "walls_old_vs_new": {
+  "f0.3s1": {
+   "same_events": 400000,
+   "first_difference": null,
+   "lengths": [
+    400000,
+    400000
+   ]
+  },
+  "f0.3s2": {
+   "same_events": 35033,
+   "first_difference": null,
+   "lengths": [
+    35033,
+    35033
+   ]
+  },
+  "f0.4s1": {
+   "same_events": 33659,
+   "first_difference": null,
+   "lengths": [
+    33659,
+    33659
+   ]
+  }
+ },
+ "walls_vs_periodic": {
+  "f0.3s1": {
+   "same_events": 253,
+   "first_difference": {
+    "event_index": 253,
+    "a": [
+     0.7445895062184766,
+     92.0,
+     2.0,
+     1.0
+    ],
+    "b": [
+     0.7509663728483494,
+     30.0,
+     4.0,
+     4.0
+    ],
+    "columns": [
+     "time",
+     "ball",
+     "kind",
+     "partner"
+    ]
+   },
+   "lengths": [
+    400000,
+    23065
+   ]
+  },
+  "f0.3s2": {
+   "same_events": 138,
+   "first_difference": {
+    "event_index": 138,
+    "a": [
+     0.3975574330807114,
+     0.0,
+     2.0,
+     0.0
+    ],
+    "b": [
+     0.4047262163083325,
+     11.0,
+     4.0,
+     5.0
+    ],
+    "columns": [
+     "time",
+     "ball",
+     "kind",
+     "partner"
+    ]
+   },
+   "lengths": [
+    35033,
+    61189
+   ]
+  },
+  "f0.4s1": {
+   "same_events": 275,
+   "first_difference": {
+    "event_index": 275,
+    "a": [
+     0.9428762872683902,
+     92.0,
+     2.0,
+     1.0
+    ],
+    "b": [
+     0.945977952809335,
+     8.0,
+     1.0,
+     9.0
+    ],
+    "columns": [
+     "time",
+     "ball",
+     "kind",
+     "partner"
+    ]
+   },
+   "lengths": [
+    33659,
+    30691
+   ]
+  }
+ },
+ "log_ends": {
+  "old_f0.3s1.log": [
+   "400000 events, last at 5.968500897959536"
+  ],
+  "old_f0.3s2.log": [
+   "stopped: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [56, 51], 'depth': 0.0, 't': 6.8616868504",
+   "35033 events, last at 6.861686850463016"
+  ],
+  "old_f0.4s1.log": [
+   "stopped: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [8, 14], 'depth': 0.0, 't': 5.55056747079",
+   "33659 events, last at 5.5505673765726735"
+  ],
+  "per_f0.3s1.log": [
+   "stopped: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [35, 44], 'depth': 0.0, 't': 6.4894649635",
+   "23065 events, last at 6.489464858155364"
+  ],
+  "per_f0.3s2.log": [
+   "stopped: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [89, 85], 'depth': 0.0, 't': 7.1667605576",
+   "61189 events, last at 7.166760546102005"
+  ],
+  "per_f0.4s1.log": [
+   "30691 events, last at 5.590156186568063"
+  ],
+  "wall_f0.3s1.log": [
+   "400000 events, last at 5.968500897959536"
+  ],
+  "wall_f0.3s2.log": [
+   "stopped: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [56, 51], 'depth': 0.0, 't': 6.8616868504",
+   "35033 events, last at 6.861686850463016"
+  ],
+  "wall_f0.4s1.log": [
+   "stopped: overlap beyond round-off: {'found_by': 'kernel search', 'kind': 'pair', 'who': [8, 14], 'depth': 0.0, 't': 5.55056747079",
+   "33659 events, last at 5.5505673765726735"
+  ]
+ },
+ "reading": {
+  "walls": "identical event for event in all three layers (400000, 35033, 33659 events)",
+  "periodic": "in each layer the first differing event is, in the walled log, a side-wall collision of a ball at the side (ball 92 on the right wall at t 0.7446 and 0.9429; ball 0 on the left wall at t 0.3976)",
+  "periodic_log_ends": "f* 0.3 seed 1: overlap stop pair 35-44 at t 6.4895 (walls: loop at 5.9685, log cut at 400000 events); f* 0.3 seed 2: overlap stop pair 89-85 at t 7.1668 (walls: 6.8617); f* 0.4 seed 1: reached the end of the first cycle at t 5.5902 (walls: overlap stop at 5.5506)"
+ },
+ "files": [
+  {
+   "path": "runs/E0247/compare_per_f0.3s1.json",
+   "bytes": 225,
+   "sha256": "c54c5f1e3c5c92ff820fcab5ec5abcde63d1ed28b6d5ab8c391adf8d181bffa1"
+  },
+  {
+   "path": "runs/E0247/compare_per_f0.3s2.json",
+   "bytes": 223,
+   "sha256": "5dfde2c4afdab20fadd7a6e835913c63b73d1748e741d715e35f14e0290a68b0"
+  },
+  {
+   "path": "runs/E0247/compare_per_f0.4s1.json",
+   "bytes": 222,
+   "sha256": "2a9a4cbb043aa38a9362a7143a076f84d6b2f488ba6067b797ef548dfc58b7f4"
+  },
+  {
+   "path": "runs/E0247/compare_wall_f0.3s1.json",
+   "bytes": 79,
+   "sha256": "3bf2578e8650a4b762f0c50462419a1bbf2208149512ca72da1dc7b51f9fcba5"
+  },
+  {
+   "path": "runs/E0247/compare_wall_f0.3s2.json",
+   "bytes": 76,
+   "sha256": "7528790b1da43dd5920dc6365dcea7c3dc97013642c9fdc5ed3b7084848b25b2"
+  },
+  {
+   "path": "runs/E0247/compare_wall_f0.4s1.json",
+   "bytes": 76,
+   "sha256": "eea7875cf4d7fb47a3a9d82e61cfa7651d7952e82d16627a72c4d683be1a2df9"
+  },
+  {
+   "path": "runs/E0247/old_f0.3s1.log",
+   "bytes": 41,
+   "sha256": "86ec9ca8d2bff228d11a139677d03adf041b28cf97eee40d2208d21d9b8d345f"
+  },
+  {
+   "path": "runs/E0247/old_f0.3s1.npy",
+   "bytes": 12800128,
+   "sha256": "5d1b8b5d92a352bf387b466ff05d2631df6726346268fd3d33a76f39ca6accf4"
+  },
+  {
+   "path": "runs/E0247/old_f0.3s2.log",
+   "bytes": 170,
+   "sha256": "cbebd0bc8db33f361ff9d8118c3cfc5e9fe4328779645ef5406b7295546b2e6f"
+  },
+  {
+   "path": "runs/E0247/old_f0.3s2.npy",
+   "bytes": 1121184,
+   "sha256": "85b5eb5313d4c1bcfed7ae93140a4df6fc411d6992e2b352e4c6c8ed9f8f3a1c"
+  },
+  {
+   "path": "runs/E0247/old_f0.4s1.log",
+   "bytes": 171,
+   "sha256": "9b0d7df08a7532e4db5330bc10e74c31f2406acecacafbb414169a4382729498"
+  },
+  {
+   "path": "runs/E0247/old_f0.4s1.npy",
+   "bytes": 1077216,
+   "sha256": "4ecce6a5f3fbea71a964df4c1649a4f2dae2ba3c75353301532554cb036cb9df"
+  },
+  {
+   "path": "runs/E0247/per_f0.3s1.log",
+   "bytes": 170,
+   "sha256": "a83b1fbb7b32f970afec477d714e7d5eee5b7637aabb14dec2870f2b2c95f327"
+  },
+  {
+   "path": "runs/E0247/per_f0.3s1.npy",
+   "bytes": 738208,
+   "sha256": "5ac818088acbc8dce761191b3af239e109b5e8dc8ec35c944becffb5323894a0"
+  },
+  {
+   "path": "runs/E0247/per_f0.3s2.log",
+   "bytes": 170,
+   "sha256": "abe532fae0da43d97286ce407c01ca1afa808b103f3ec3ae7edd58b76e76389e"
+  },
+  {
+   "path": "runs/E0247/per_f0.3s2.npy",
+   "bytes": 1958176,
+   "sha256": "79bf5f5475df28a0f6114c0111085e9378653cd5c8cf1fafc91812c232629d2c"
+  },
+  {
+   "path": "runs/E0247/per_f0.4s1.log",
+   "bytes": 40,
+   "sha256": "64d392949be6576272a19f3759c541a50dd043d1bdf0f47abcf5e36ab4a1fdad"
+  },
+  {
+   "path": "runs/E0247/per_f0.4s1.npy",
+   "bytes": 982240,
+   "sha256": "acb24549b9cfa1525b5d2ccc05c9e1ed7d2e75bf6166087220669737d04f5997"
+  },
+  {
+   "path": "runs/E0247/wall_f0.3s1.log",
+   "bytes": 41,
+   "sha256": "86ec9ca8d2bff228d11a139677d03adf041b28cf97eee40d2208d21d9b8d345f"
+  },
+  {
+   "path": "runs/E0247/wall_f0.3s1.npy",
+   "bytes": 12800128,
+   "sha256": "5d1b8b5d92a352bf387b466ff05d2631df6726346268fd3d33a76f39ca6accf4"
+  },
+  {
+   "path": "runs/E0247/wall_f0.3s2.log",
+   "bytes": 170,
+   "sha256": "cbebd0bc8db33f361ff9d8118c3cfc5e9fe4328779645ef5406b7295546b2e6f"
+  },
+  {
+   "path": "runs/E0247/wall_f0.3s2.npy",
+   "bytes": 1121184,
+   "sha256": "85b5eb5313d4c1bcfed7ae93140a4df6fc411d6992e2b352e4c6c8ed9f8f3a1c"
+  },
+  {
+   "path": "runs/E0247/wall_f0.4s1.log",
+   "bytes": 171,
+   "sha256": "9b0d7df08a7532e4db5330bc10e74c31f2406acecacafbb414169a4382729498"
+  },
+  {
+   "path": "runs/E0247/wall_f0.4s1.npy",
+   "bytes": 1077216,
+   "sha256": "4ecce6a5f3fbea71a964df4c1649a4f2dae2ba3c75353301532554cb036cb9df"
+  }
+ ]
+}

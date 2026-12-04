@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0026",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "Mostly trustworthy, and 'partly' answered is the right status. The run showed the stops it traced were rounding, not missed collisions, and its fixes do change the runs. But its best result, that the walled layers with the method off are 'still going' at 351 to 401 cycles, is not supported. All three runs stopped writing output 20 to 35 minutes before the summary was written, though they normally write about every ten seconds. So they stalled there, or their processes died. Separately, the 'carried overlap' part of the fix is a per-ball allowance that only ever grows, and no run has yet reported how large it got. That is the condition the experiment set for failure.",
+ "answers": [
+  {
+   "asked": "No.  Overlap stop is a bug. Fix it.   Everything else is a stall, there's only one real stop and it's in the non-periodic side.",
+   "verdict": "partly",
+   "finding": "The summary copies the item word for word, and it answers this question, not a neighbouring one. The fixes were tested and did act. With the method on, the event logs before and after the fix agree for the first 11,000 to 28,000 events and then diverge. After that, all six method-on layers ran to the logging tool's limit of 400,000 events without an overlap stop. Before the fix, five of the six stopped between 27,000 and 63,000 events. That is a real change, but it is not a run to the end of a cycle: the method-on comparison runs had finished at most one cycle before the run ended. Whether a run ends on an overlap, a stall or the CPU cap is still unknown for every one of the twelve. Two things are missing. First, every counter of how often the new code paths ran and how large the carried overlaps got is blank, because no run finished. Second, the logs that show where the output first differs use an intermediate version of the code, not the final one. Reading the walled layer with the method off at f* 0.3 seed 1 as 'the one real stop' fits Chris's words, and it was left alone. Almost nothing went to work no item asked for: the energy-leftover analysis answers the previous review."
+ }
+ ],
+ "findings": [
+  {
+   "title": "The three walled method-off runs the summary calls 'still going' at 351, 371 and 401 cycles had stopped making progress well before the summary was written.",
+   "detail": "The layer runner rewrites its output file every ten cycles. These three runs had used only 79 to 96 seconds of CPU for their 351 to 401 cycles, about a quarter of a second per cycle, so a running process would rewrite its file every few seconds of CPU. Instead, the files of the two f* 0.3 walled runs were last written at 01:24 and the f* 0.4 walled run at 01:39 (UTC). The summary was written at 01:59 and calls them 'still going'. At 02:25 nothing had been written since. Their logs are empty, and no final record (CPU cap, overlap or loop) was written, so they did not end normally. From the checker's container I cannot see the run's processes. The files are consistent with two explanations: each run entered a stall around cycle 350 to 400 and is spending its CPU cap without finishing a cycle, or the processes were killed. All three stopping after similar CPU use, at times that match none of the deliberate kills in the driver logs, points to stalls. Either way, the line's state ('ran 351 to 401 cycles without stopping'), the pinned table ('still running at 401') and the headline ('hundreds of cycles instead of stopping') present as healthy runs what may be exactly what Chris called a stall.",
+   "action": "At the collecting run, first establish whether these processes are alive and how much CPU they have used. If they reach the CPU cap with no new cycles, record them as stalls at those cycle counts. If they died, record that as a lost job and rerun. Until then, change the state and pinned table to 'reached N cycles; no progress recorded after that'."
+  },
+  {
+   "title": "The carried overlap is a tolerance that only grows, and the experiment's own test of it has not been measured.",
+   "detail": "In the engine, the carry is the largest overlap a ball was ever booked at. It is kept per ball, never reset, and applied to all of that ball's pairs from then on. A booking can happen at up to the current carry plus one round-off unit, so the carry can ratchet upward over a long run. The decision (D0257) and the summary's question to Chris say so. The registration of the comparison runs (E0255) says it is falsified if any run's carried overlap exceeds 1e-12. That value is blank for every run, because no run finished, so the 'no tolerance beyond round-off' condition is unchecked. The state's first sentence, 'engine defects, not overlaps', also goes too far for the held contacts. There the balls really did overlap, by an accumulated round-off amount. The carry lets that overlap stand rather than removing it, and only the compensated advance addresses where the rounding comes from.",
+   "action": "Report the largest carried pair and plate overlap of each run, and how it grows with cycle number for the longest run, as the run's default plan already says. Rerun one layer with the carry switched off and the compensated advance kept, to see whether the advance alone is enough. Reword the first statement of the state to say the stops were accumulated round-off overlaps, not missed collisions."
+  },
+  {
+   "title": "'Four engine defects caused them' claims more than the evidence shows for the fourth, and for stops the run did not trace.",
+   "detail": "The gap watch (E0252) traced four stopping pairs, and the plate watch (E0253) traced one more stop. The fourth defect, balls carried by a free ball not being predicted again, may come only from a buffer bug the run introduced and fixed itself, as the answer admits. The other stops in the earlier tables, including the plate stops, were not traced one by one. 'No overlap stop of the test layers was a real overlap from a missed collision' rests on five traced stops plus the fact that the logs no longer stop.",
+   "action": "In the state and the pinned file, say that three defects were traced from the stops and the fourth was found while fixing them. Let the collecting run show whether any overlap stop remains."
+  },
+  {
+   "title": "The CPU figure is partly an estimate, and the core budget was briefly exceeded.",
+   "detail": "Of the 2.4 CPU hours reported, 0.93 were measured. The other 1.5 hours were bounded by wall time, which CLAUDE.md does not accept. The summary says it ran up to eleven processes at once against a ten-core budget. Both are disclosed, and neither is large.",
+   "action": "Measure CPU from each tool's process time (the layer runner already records it), and keep the number of processes within ten."
+  }
+ ],
+ "checked": [
+  "The answer quotes Chris's item word for word and answers the question asked.",
+  "The fix acted: in all six method-on layers the event logs before and after the fix first differ at a frozen ball's support moving away, and the new runs go past the events where the old ones stopped.",
+  "The gap watch's account of the four stops holds: each pair had been in a held contact for hundreds of collisions, with the gap drifting to the limit, and no gap jumped across it at one event.",
+  "The previous review's energy finding is answered. In the one finished rolling-contact cycle, the leftover equals the work not yet booked on balls in lasting states to within about 3e-13 at every phase. It falls back to zero at the phases where all balls are free again (phases 55 and 57), so that work is booked later rather than being a gain.",
+  "The previous review's other findings are answered or overtaken. The comparison is being rerun with one engine for both kinds of side, and the state no longer says 'most stops are not at a wall'.",
+  "Every file checksum in the four evidence files of this run (42 files) matches the data on disk.",
+  "The decisions on the carried overlap and the compensated advance are recorded with alternatives, and the carried-overlap choice is put to Chris as a question.",
+  "All experiments of the run are registered in this line, and the superseded experiment (E0253) was marked abandoned before its replacement was registered.",
+  "program check passes. It flags two data folders that changed since they were recorded, both from other lines. The latest approval is from Dec 2, not from the last day.",
+  "The data folder is 3.7 GB of its 15 GB limit and 56 GB of disk are free (floor 40). The scratch folder holds only other lines' folders, and nothing was written outside the two allowed folders during the run.",
+  "No claims on this line were proposed, changed or under challenge."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "strained",
+  "assessment": "The run started on time and finished within its limit. But its jobs got only about a quarter of a core each, the code changed three times under running jobs, and the comparison it was asked for was left unfinished in jobs whose output had stopped advancing before the run ended.",
+  "discrepancies": [
+    "The summary says the twelve comparison runs were 'still running'. In fact none of the run folder's output files changed after 01:48 UTC, and the three walled method-off files had not changed since 01:24 and 01:39.",
+    "The run records 'ended' as 01:59, but its commit and line records are from 02:02 to 02:05.",
+    "1.5 of the 2.4 CPU hours are a bound from wall time, not a measurement.",
+    "This worker has no pmset or ps, so sleep and wake can't be checked, and from the checker's container the run's processes can't be seen."
+  ]
+ }
+}

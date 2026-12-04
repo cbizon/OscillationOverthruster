@@ -298,6 +298,84 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0028 (inelastic collapse), the "single ball collapsing on the plate" is the bottom ball of a pile; the paper's e still collapses in finite time (ran Dec 4 00:59Z, started by Chris)
+
+Session summary: `sessions/2026-12-03-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md`,
+`lines/L0028/pinned/sequence.svg`.
+
+- One ball alone on the plate (E0254): in both stalled runs (method off; stationary walls f* 0.3
+  seed 2, shaken box f* 0.3 seed 1) the stalled ball is the bottom of a resting pile, hit by the
+  plate and the balls above until its speed is 5e-14. Time freezes while a ball still rests on it.
+- Alone, from its earlier states, the ball never stalls in either engine and matches an exact
+  calculation. Two balls (it and one ball on it) are the smallest simulation that stalls.
+- The restitution in both engines is the paper's e = 1 - 0.3 u^0.75 below u = 1 (e goes to 1),
+  measured to round-off. It still gives finite-time inelastic collapse of a ball pressed on the
+  plate, in exact arithmetic too, because 1 - e falls more slowly than u.
+- The final frozen instant is round-off. The method-off engine of the test layers books a plate
+  touch shorter than 2e-14 at the same instant (zero-gap booking); main's engine grinds and gains
+  energy instead. Patching main's choice in gives main's result exactly.
+- Next: an exact calculation for two balls; the error of capturing a ball onto the plate below a
+  small speed, against the exact collapse.
+
+### L0027 (Box, not piston), stationary walls also stall at walls; "the box moves stalls to the walls" not shown (ran Dec 3 22:12Z, started by the service for its timer)
+
+Session summary: `sessions/2026-12-03-L0027-3.json`. The timer had nothing to collect; the run answered the checker's challenge.
+
+- Where the stationary-wall runs stopped (E0251): replaying the twelve runs of E0246 (overlap
+  stops reproduced exactly), two of six stationary-wall stops and four of six box stops involve a
+  side wall (one of the two borderline, 0.98 diameters). The two settings agree in two of six
+  pairs, so the box is not shown to move the stalls to the walls. Pinned table updated.
+- Opened blocker B0018: how to repair a schema-invalid record once the service has committed it
+  (the previous run edited D0249 and D0250 in place, against Chris's ruling on B0012).
+
+### L0027 (Box, not piston), the shaken box does not resolve the stalls (ran Dec 3 20:00Z, started by the service for repair)
+
+Session summary: `sessions/2026-12-03-L0027-2.json`. The line's first run (Dec 3, ~19:00Z) ran out of usage before it could summarize. This run fixed its two invalid decision records (D0255) and finished the work.
+
+- Shaken box against piston on the three 2D test layers (E0246): side walls moving with the
+  plate (a switch on the rolling-contact code, branch `method/box`) stop the runs as early as
+  stationary walls, or earlier. Method on: 0.84, 0.82, 0.93 of the first cycle against 0.80,
+  0.92, 0.99. Method off: 0.90, 0.94, 10.98 cycles against 18.97, 4.98, 50.98.
+- Four of six box stops are stacks or corner piles against a side wall moving with the plate.
+  Pinned: `lines/L0027/pinned/box-vs-piston.md`. Asked Chris whether to close the line.
+### L0026 (periodic sides), removing the walls doesn't help: no layer past the first cycle, stops mostly away from walls (ran Dec 3 19:54Z, repair run started by the service)
+
+Session summary: `sessions/2026-12-03-L0026-2.json`. The line's first run stopped on the usage
+limit after registering its experiments; this run finished the work.
+
+- Periodic sides in x are in the rolling-contact engine (branch `method/roll-periodic`). A walled
+  box runs exactly as before, event for event (E0247).
+- Method on: periodic sides take the three L0023 test layers to 0.879, 0.961 and 0.981 cycles
+  against 0.801, 0.921 and 0.993 with walls (E0249, E0248). Method off: periodic sides end earlier
+  in all three (1.0 against 19.0 cycles; stalls at 4.0 and 6.1 against a stall at 5.0 and 51.0).
+- Most stops are not at a wall; only the f* 0.3 seed 1 same-instant loop sits at a wall.
+- The stop report's full overlap check is evaluated at the search's look-ahead time, so it can
+  show overlaps that never existed (E0250): a 6e-6 "overlap" in one periodic stop was that.
+- Asked Chris whether to close the line.
+
+### L0026 (periodic sides), timer run: nothing pending (ran Dec 3 21:42Z, started by the service)
+
+Session summary: `sessions/2026-12-03-L0026-3.json`. The timer's work had been done by the
+19:54Z run; nothing was run. Still waiting on Chris about closing the line.
+
+### L0026 (periodic sides), the overlap stops were engine bugs; four fixed, runs in flight (ran Dec 4 00:45Z, started by Chris)
+
+Session summary: `sessions/2026-12-03-L0026-4.json`. Chris: "Overlap stop is a bug. Fix it."
+
+- No overlap stop of the test layers was a missed collision (E0252): held contacts carried their
+  rounding to the limit; searches for balls riding the plate stepped past the limit; a ball
+  touching the plate in tiny steps drifted sideways by rounding (E0253); and, possibly only
+  through a bug of mine since fixed, a ball rolling on a free ball was not predicted again
+  when the free ball collided.
+- Fixes on `method/roll-periodic` (walls and periodic sides alike): compensated advance,
+  carried overlap (pairs and plate), search overshoot booked by bisection, carried balls
+  predicted again (D0257, D0258). Tests unchanged.
+- Interim (E0255): method off, the walled layers are at 351 to 401 cycles (before: 19, a
+  stall at 5, 51); method on, periodic f* 0.4 is past its first cycle. Twelve runs still
+  going; a wake timer collects them.
+- The checker's 0.1 energy gain is unbooked work on balls in lasting states; the audit
+  closes to 1e-13 with it (`evidence/E0248-energy-leftover.json`).
+
 ### L0019 (ride method), wide box can't start without the method; wedged capture and narrow group merges freeze earlier (ran Dec 3 16:52Z, started by Chris)
 
 Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line instruction.
@@ -3521,6 +3599,14 @@ These are findings, not edits; the referee is his.
   settled layers instead of 5% (E0027).
 
 ## Next
+
+- **Box, not piston (L0027), from the Dec 3 22:12Z run:** nothing planned; waiting for Chris on
+  closing the line and on blocker B0018 (repairing a committed invalid record).
+- **Box, not piston (L0027), from the Dec 3 20:00Z run:** nothing planned; the line's
+  question is answered (the box does not resolve the stalls). Waiting for Chris on closing it.
+- **Periodic sides (L0026), from the Dec 4 00:45Z run:** collect the twelve test-layer runs
+  with the overlap-stop fix (E0255, local jobs, wake timer), finish the pinned table, trace any
+  run still ending on an overlap (`lines/L0026/progress.md`).
 
 - **Collision sticker (L0025), from the Dec 3 16:55Z run:** give a chattering
   contact between two free balls a rule (question to Chris in the summary;
