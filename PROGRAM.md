@@ -420,6 +420,17 @@ Session summary: `sessions/2026-12-03-L0026-4.json`. Chris: "Overlap stop is a b
 - The checker's 0.1 energy gain is unbooked work on balls in lasting states; the audit
   closes to 1e-13 with it (`evidence/E0248-energy-leftover.json`).
 
+### L0019 (ride method), repair only: program check passes again (ran Dec 4 21:50Z, started by the service to repair)
+
+Session summary: `sessions/2026-12-04-L0019.json`. No new instruction.
+
+- The committed decision with a one-word alternative (D0246) now passes, because the
+  schema accepts short alternatives; nothing was edited, and B0017 is resolved.
+- The check's last failure, open blockers not listed in a Dec 4 summary, is fixed by this
+  run's summary, which lists B0016 (the Mac is still not a host, so the C baselines wait).
+- Next run resumes the line: find where merging riding groups on any slow touch (v2.9)
+  makes energy.
+
 ### L0019 (ride method), wedged capture falsified; wide box inconclusive; merging on any touch makes energy; stopped on a failing check (ran Dec 4 03:37Z, started by the service to repair)
 
 Session summary: `sessions/2026-12-03-L0019-5.json`. No new instruction.

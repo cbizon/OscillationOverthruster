@@ -193,6 +193,14 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
+## Status (Dec 4, 21:50Z run: service repair, no science)
+
+program check passes again. B0017 is RESOLVED by events: the research-programs decision
+schema now accepts short alternatives, so D0246 ('Both') validates; nothing was edited.
+The question about editing D0246 is closed (sessions/2026-12-04-L0019.json). The only
+failure left was that no Dec 4 summary listed open blockers; this run's summary lists
+B0016 (still open: program.toml has no mac host). No jobs in flight, nothing collected.
+
 ## Status (Dec 4, 03:37Z run: service repair after the Dec 3 18:36Z worker hit its usage limit)
 
 STOPPED AFTER COLLECTING: program check fails on ledger/decisions.jsonl:249 (D0246,
@@ -292,8 +300,7 @@ Older status sections (Nov 30 to Dec 3 05:11Z) are in this file's git history.
 
 ## Next
 
-0. If Chris allowed the fix of D0246 (or fixed it): fix only that, check passes, carry on.
-   Otherwise collect jobs (none in flight), summary, stop.
+0. Check is clean as of Dec 4 21:50Z; B0017 resolved. Start at item 1.
 1. E0242: trace the first energy gain of v2.9 (Gamma 5 f0.3 d10, cycle 11) and the
    supporter-in-another-group state (E0239); fix on a new branch; then the five local
    Gamma 5 lc runs with audit (tools/ride_g5_run.sh). If >= 4 of 5 complete clean:
