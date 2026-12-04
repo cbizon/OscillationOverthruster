@@ -72,3 +72,13 @@ Details:
 - A grapenuts run that settles in the calm state does not count as failing the bulk check. Report each run at that condition by the state it reached. This settles your calm-state question (D0145).
 - The engine's first-cycle stops (60,000 spheres at Gamma 3, f* 0.44, and the fresh starts at Gamma 3.5, f* 0.3, depth 10) stay in this line. Don't hand them to L0019. If there's not a baseline there's not a baseline: report the condition as having none.
 - For the 60,000-sphere Gamma 6 result, don't call the plate-contact excess a fail or a pass until the engine seeds are in. Until then report the number as it is.
+
+## 2026-12-04 16:04:39, Chris, from the dashboard
+
+You asked:
+
+> At 60,000 spheres, Gamma 6, f* 0.84, one of the three grapenuts seeds fails the referee's block rule (judged against one long run of sequel's engine), but two of four fresh starts of the engine itself fail that rule too. The line judged that condition instead by whether grapenuts' mean lies within 3.61 of the engine's seed-to-seed standard deviations over five fresh engine starts, where it is within 2.4 in every quantity; that rule was chosen after the first numbers were seen. Do you accept that rule there?
+
+Answer:
+
+Yeah, I accept it
