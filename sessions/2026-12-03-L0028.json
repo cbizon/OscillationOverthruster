@@ -1,0 +1,97 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0028",
+ "instruction": "lines/L0028/instruction.md",
+ "answers": [
+  {
+   "asked": "Find the problematic ball",
+   "status": "answered",
+   "answer": "Found, in both runs where one ball ended with thousands of plate collisions at one instant (stationary walls f* 0.3 seed 2, ball 5, exported id 38; shaken box f* 0.3 seed 1, ball 68). Neither ball is alone: each is the bottom ball of a close-packed pile resting on the plate, with two balls on top of it (balls 12 and 16; balls 69 and 58). For most of a cycle it is hit alternately by the plate and by those balls, and its speed relative to the plate falls from about 1e-2 to 5e-14. The ball above touches it for the last time 4e-13 time units before time freezes, and it is still resting there. The ball only looked alone because the clock is stuck on its plate collisions, so no other ball's event ever comes first.",
+   "departures": "Both single-ball stalls were taken (one in each wall setting); both are runs with the contact method off."
+  },
+  {
+   "asked": "create a single ball simulation that isolates the problem",
+   "status": "answered",
+   "answer": "Built and run. It shows that a single ball does not reproduce the problem. The ball alone on the same plate, started from its own exact state at three moments before the squeeze (impact speeds 1.5e-3, 5.6e-4 and 2.8e-5), never stalls in either engine. It bounces and lifts off as the exact model says (impact speeds within 2e-6, relative, over the first 2,000 bounces). Started from the squeezed state (5e-14), it freezes after 12 bounces in the test layers' engine; in main's engine it grinds through 1.6 million bounces and gains speed by round-off. The smallest simulation that stalls is two balls: the bottom ball plus any one ball resting on it. All four pairs tried stall, with frozen time or an overlap stop in the test layers' engine, and a grind of about 1e-9 time units per 1,000 events in main's.",
+   "departures": "Because one ball did not isolate the problem, I also cut out groups of two, three, four and ten balls (decision D0260). The one-ball simulation was also run in main's engine, not only the engine of the stalled runs."
+  },
+  {
+   "asked": "Then show me the sequence of events",
+   "status": "answered",
+   "answer": "Pinned as lines/L0028/pinned/what-happens.md (a step-by-step account with the last events in a table) and lines/L0028/pinned/sequence.svg (every plate collision of the stalled ball in both runs against time before the stall; and the ball alone from the squeezed state, in the exact model and in both engines). In short: plate and ball-ball collisions alternate at speeds falling to 5e-14. Then twelve plate-only bounces shrink to one last digit of speed (4e-16). The next bounce is shorter than the plate search's time resolution (2e-14), so it is booked at the same instant, over and over. The freeze is caused by the zero-gap booking in the plate search (added in line L0009): with main's two root choices patched into a copy, the engine gives exactly main's result instead.",
+   "departures": "No departure: the sequence is shown for both stalled runs, as found."
+  },
+  {
+   "asked": "And confirm for me that we're using the model of e that goes to 1 at low velocities.",
+   "status": "answered",
+   "answer": "Yes. Both engines use e = 1 - 0.3 u^0.75 for an impact speed u below 1 (in units of sqrt(gD)), and 0.7 above, for plate, wall and ball-ball collisions (branch granular/edmd.py:149, main granular/edmd.py:77, constant 0.3 set in sim.py). Measured on 33,215 logged engine collisions, the applied e matches the law to round-off for u of 1e-6 and up. Below about 1e-10 round-off makes collisions exactly elastic. The catch: e going to 1 does not prevent the collapse. Since 1 - e falls more slowly than u, a ball pressed onto the plate comes to rest in a finite time through infinitely many bounces, and an exact calculation confirms this for a single ball.",
+   "departures": "No departure: confirmed in the code of both engines and by measuring the applied restitution."
+  }
+ ],
+ "headline": "First run of the inelastic-collapse line. The ball that seemed to collapse alone on the plate is the bottom ball of a resting pile: alone it never stalls, and two balls (it and one ball on it) are the smallest simulation that does. The code uses the paper's restitution, which goes to 1 at low speed, but that law still makes a ball pressed on the plate come to rest in a finite time through infinitely many bounces, in exact arithmetic too. The final frozen instant is a round-off effect of how the plate search books very short bounces.",
+ "experiments": [
+  {
+   "experiment_id": "E0254",
+   "question": "Is the stall where one ball keeps hitting the plate at one instant the paper's collision model at work, or a numerical fault, and can it be reproduced with that ball alone?",
+   "what_was_done": "I replayed both stalled runs exactly and recorded every event of the stalled ball in the stall cycle. I then put that ball alone on the same plate, from its exact state at four moments, in the engine of the stalled runs and in main's. I wrote an independent calculation of the paper's model for one ball, working in the plate's frame so slow bounces keep full precision; it steps every bounce and then uses the averaged law for the endless tiny ones. I cut out groups of two to ten balls around the stalled ball and ran them alone. I measured the restitution the engine actually applied. Finally I patched main's plate-search choices into a copy of the branch engine.",
+   "result": "The stalled ball is the bottom of a pile, struck from below and above until its speed is 5e-14. Alone, from its earlier states, it never stalls and matches the exact model; from the squeezed state, one engine freezes and the other gains speed by round-off. Every two-ball cut-out stalls. In the exact model the lone ball from the squeezed state would keep bouncing for another 0.010 time units, then rest on the plate until lift-off 0.80 later, so the engine froze before the model's own collapse was complete. A lone ball starting slowly enough also comes to rest in a finite time: ball 68 from an impact speed of about one millionth rests at time 7.13, before lift-off at 8.07; 24.6 million stepped bounces agree with the averaged law. The restitution matches the paper's law. Main's plate-search choices make the branch engine identical to main's.",
+   "takeaway": "The registered hypothesis (a single ball collapsing by the paper's law, the engine merely reaching round-off on the way) is falsified as stated: the stall needs a ball on top, and the frozen instant is numerical. But the deeper point stands. The paper's law itself drives a ball pressed on the plate, alone or under others, into lasting contact in finite time, so no event-driven engine can step through it. A fix has to replace the endless collisions by lasting contact; changing the restitution would not do it."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The paper's restitution law makes a ball pressed on the plate come to rest in a finite time through infinitely many bounces, in exact arithmetic, not only in the code (lines/L0028/pinned/what-happens.md). Do you accept that end state, lasting contact with the plate until lift-off, as what the model itself predicts, so that a fix should put the ball into it (capture), rather than look for a way to keep it bouncing?",
+   "why_it_matters": "You said you don't buy the collapse; if the argument or the exact calculation does not convince you, the next step is to look harder at the calculation, not to design a capture.",
+   "default_if_unanswered": "Treat lasting contact as the model's own end state. Next run builds the two-ball exact calculation and measures what capturing a single ball below a small speed changes compared with the exact collapse."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Exact calculation for two balls on the plate: the bottom ball and one ball resting on it, first stacked vertically with normal collisions only, then in the real oblique geometry of the stalled pair.",
+   "rationale": "Two balls are the smallest simulation that stalls. Whether that pair collapses in exact arithmetic, and how fast, is the missing piece of the understanding the line needs before proposing a fix."
+  },
+  {
+   "direction": "Quantify capture as the model's own limit: for a single ball, compare the stuck-ball rule at capture speeds from 1e-2 down to 1e-8 against the exact collapse.",
+   "rationale": "The averaged law gives the remaining time to rest (8 u^(1/4)/(0.3 G)) and bounce heights below u^2/2G. That gives a principled capture speed and its error, instead of a tuned constant, which is what the acceptance bar asks for."
+  },
+  {
+   "direction": "Other lines should note that the test layers' engine with the contact method off is not main's engine at the plate: its zero-gap booking freezes time where main grinds and gains energy.",
+   "rationale": "L0023 and L0027 call the method-off runs 'the engine of main'. Their stall counts with the method off depend on this difference."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1146.7,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.4,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.1,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T00:59:00Z",
+  "actual_start": "2026-12-04T00:59:28Z",
+  "ended": "2026-12-04T01:34:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.4,
+  "cores_available": 39,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. This Linux worker has no pmset, so sleep and wake could not be checked; no gaps were seen in the session. Load at the start was 0.8 of 40 cores (from /proc/loadavg). CPU: 0.11 hours measured with bash time (the two replays, the one-ball runs, the references). The few-ball cut-outs and the patched-engine run were not timed; they are bounded by their wall-clock times, which gives at most 0.4 hours in all. Record times: the registration of E0254 and several records written later carry times a few minutes ahead of the clock (the registration says 01:05:00, but it was committed at 01:03:57, before the first replay). They are corrected by an appended decision (D0261), not edited, following Chris's Dec 3 ruling."
+ },
+ "decisions_needing_you": []
+}

@@ -1,0 +1,138 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0019",
+ "instruction": "none: started by the service for start",
+ "answers": [
+  {
+   "asked": "At Gamma 3.5, f* 0.3, depth 10, does widening the 2D box from 100 to 500 sphere diameters (N 5000, side walls as now) make the layer's lasting states close enough in bulk quantities that the bulk check no longer depends on which state a run lands in?",
+   "status": "not_answered",
+   "answer": "No answer yet, and the planned test cannot give one. In the wide box the unmodified engine does not get through the layer's first landing on the plate: of six seeds on the cluster, five stopped in cycle 1 or 2 (four on overlapping spheres, one on frozen time) and the sixth is still crawling through cycle 0 after 50 CPU-minutes, all in the resting-contact stall near phase 0.94 (E0236). The registered pilot needs four seeds to reach cycle 120, so it will end inconclusive. No wave counts or seed spreads exist.",
+   "departures": "The new line instructions were read as this run's instruction (Chris's Dec 3 entry in lines/L0019/instruction.md), although the prompt said there was none. Six seeds instead of 'at least four' (D0239), run to 120 cycles only, with the 1020-cycle baseline to be continued from one of them if they agreed. The scatter of the wide box is estimated two ways and the stricter used (D0238), since no wide-box baseline exists before item 2. Failed seeds were not rerun and no seeds were added (BRIEF: non-physical stops are not retried)."
+  },
+  {
+   "asked": "In that wide box, does the ride method pass the bulk check against an unmodified baseline?",
+   "status": "not_answered",
+   "answer": "Not run: as instructed, it waits for item 1's seeds to agree, and item 1 has no result. Without an unmodified run that survives start-up there is also no wide-box baseline to judge against.",
+   "departures": "None: not run, as instructed."
+  },
+  {
+   "asked": "Does v2.6 (also capture a free sphere wedged against two or more riders of the same riding group) remove the wedged-sphere freeze, and how do the results change with the on-top threshold at 0.25 and 0.75?",
+   "status": "partly",
+   "answer": "No, on balance it makes things worse locally. In the traced run it avoids the wedged-free-sphere freeze, but it freezes earlier, in cycle 38 instead of 46, in the same kind of pocket, where the trapped sphere is itself riding. In the local Gamma 5 runs at threshold 0.5 it completes the same two conditions cluster bounce completed (f* 0.3 depths 5 and 15). It freezes earlier at f* 0.3 depth 10 (cycle 11 instead of 51) and at f* 0.5 depth 10 (cycle 41 instead of 43); f* 0.5 depth 15 was still running at cycle 90 (cluster bounce completed it). Threshold 0.25 gives the same completions so far: the f* 0.3 depth 10 run is identical to 0.5's to the last counter, and f* 0.5 depth 10 freezes in cycle 35. Threshold 0.75 is queued and will be collected next run. No energy gain in any run (E0237, local, interim).",
+   "departures": "The Gamma 5 f* 0.5 depth 10 freeze was not traced separately; the traces done were at f* 0.3 depth 10, where v2.6's own freeze was traced. Beyond the item, three further variants (merging riding groups that touch, E0239, E0240, E0242) were traced at the same condition, because v2.6's freeze pointed at them. Two failed; the third (merging on any slow touch) completed the traced run's 120 cycles without freezing, just after the main records were committed."
+  }
+ ],
+ "headline": "Chris's wide-box test could not start properly: in a box 500 diameters wide the unmodified engine stalls on the layer's first landing, and five of six seeds stopped in cycle 1 or 2, so whether the wide box removes the dependence on wave state is still unknown. Wedged capture (ride v2.6) does not remove the Gamma 5 freezes: locally it froze earlier than cluster bounce at both depth-10 conditions, in pockets where the trapped sphere is itself riding. Trials that merge touching riding groups keep finding larger locked loops; merging on any slow touch (v2.9) is the first version whose local trace at Gamma 5 f* 0.3 depth 10 completed 120 cycles without a freeze; its audited runs follow.",
+ "experiments": [
+  {
+   "experiment_id": "E0236",
+   "question": "In the wide box, do several seeds of the unmodified engine agree in bulk quantities, and how many standing waves does each form?",
+   "what_was_done": "Six seeds on the cluster at Gamma 3.5, f* 0.3, depth 10, 5000 spheres, 120 cycles, no CPU cap, with a recorder that saves the surface shape every frame for counting waves. A local pilot first measured the cost.",
+   "result": "All six crawled through the layer's first landing (the resting-contact stall near phase 0.94). Five stopped: four on overlapping spheres in cycle 1 or 2, one on frozen time. One was still crawling in cycle 0 after 50 CPU-minutes. The local pilot crawled the same way for 12 CPU-minutes without finishing cycle 0.",
+   "takeaway": "The unmodified engine cannot make the wide-box baseline at this condition: five times as many spheres on the plate makes the first-landing stall near certain. The planned comparison needs another baseline or another start."
+  },
+  {
+   "experiment_id": "E0237",
+   "question": "Does wedged capture (v2.6) remove the wedged-sphere freeze at Gamma 5, and what does the on-top threshold change?",
+   "what_was_done": "Traced the Gamma 5, f* 0.3, depth 10 run with the new rule off and on. Ran the five Gamma 5 conditions locally (120 cycles, 0.4 CPU-hour cap each) at thresholds 0.5 and 0.25, with 0.75 queued.",
+   "result": "With the rule off, the run is identical to cluster bounce: it freezes at the same instant. With it on, the run leaves that path but freezes earlier, in cycle 38: a sphere that is itself riding is pinched between two riders of another group. At threshold 0.5, the runs completed f* 0.3 depths 5 and 15 (at depth 5 identical to cluster bounce, so that one tests nothing) and froze at f* 0.3 depth 10 in cycle 11 (cluster bounce: 51) and f* 0.5 depth 10 in cycle 41 (43). Threshold 0.25 gave the same picture. No energy gains.",
+   "takeaway": "Capturing wedged free spheres alone does not help; in these pockets the trapped sphere is often already riding, and the extra captures add churn (hundreds of thousands of bounces and captures in the freezing cycles)."
+  },
+  {
+   "experiment_id": "E0239",
+   "question": "Does merging two riding groups, when one sphere touches two riders of the other (v2.7), pass v2.6's freeze?",
+   "what_was_done": "One trace at the same condition, with the merge off as a control.",
+   "result": "The control reproduced v2.6's freeze exactly. With the merge on, the run froze earlier, in cycle 26, with two groups held together by two separate single contacts. One rider there had its supporter in a different group, which the method's bookkeeping should not allow.",
+   "takeaway": "Falsified. The bookkeeping oddity needs explaining before further merge rules are trusted."
+  },
+  {
+   "experiment_id": "E0240",
+   "question": "Does merging groups that touch at two or more points (v2.8) pass v2.7's freeze?",
+   "what_was_done": "One trace at the same condition.",
+   "result": "It froze later in the same cycle 26: three groups locked in a ring, each pair touching once.",
+   "takeaway": "Falsified. Each narrower merge rule leaves a larger locked loop, which points to merging on any slow touch."
+  },
+  {
+   "experiment_id": "E0242",
+   "question": "Does merging riding groups on any slow touch (v2.9) pass cycle 26 and cycle 46?",
+   "what_was_done": "One trace at the same condition. Five local Gamma 5 runs are queued to follow if the trace passes cycle 46.",
+   "result": "The trace completed all 120 cycles with no freeze (about 35 minutes on one core), the first ride version to do so locally at this condition; cluster bounce froze in cycle 46, wedged capture in 38, the narrower merge rules in 26. The trace records no energy audit.",
+   "takeaway": "Promising but one run: the five Gamma 5 runs with the energy audit started automatically after the session and are collected next run; then the cluster grid if at least four of five complete."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "In the 500-wide box the unmodified engine fails on the layer's first landing at five of six seeds (overlaps, frozen time), so it can't supply the wide-box seeds or baseline. Should the wide-box comparison wait for the 1998 C code on your Mac (once the Mac is a host), or should I start the unmodified engine from a state where the layer has already landed (for example after a few cycles of the ride method, then switched off)?",
+   "why_it_matters": "Item 1 and item 2 can't be answered without unmodified wide-box runs that last 120 cycles. Starting from a landed state is close to the settled-state start you ruled out for the bulk check, so I won't do it unasked.",
+   "default_if_unanswered": "Let the last wide-box seed run on to its 7-day limit (it can't change the outcome, but it shows whether the start can be survived at all), record the pilot as inconclusive, start no new wide-box runs, and wait for the C code on your Mac."
+  }
+ ],
+ "questions_closed": [
+  "Should v2 (sphere-on-sphere capture with rigid-body coupling) be built next, or should the v1 pilot results come back first?",
+  "The capture threshold 1e-4 (same as plate-stick) works at Gamma 3.5 but causes 14 captures in 30 cycles at a non-stalling condition. Should the threshold be lower (1e-6, capturing only genuine stalls) or is 14 captures in 30 cycles acceptable?",
+  "The sphere-on-sphere version never captured a sphere at the stalling conditions in twenty cycles. Should the next run diagnose why (log each slow sphere-on-sphere contact near a stall) before changing anything, or do you already want a different capture rule, such as capturing a pressed pair even when neither sphere is riding the plate yet?",
+  "This run was on a Linux container where the Mac's method branches don't exist. Should method/ride as rebuilt here (descending from main, not from the Mac's v1 commits) become the branch of record?",
+  "The ride method crawls at four Gamma 5 conditions because its search for the next contact of riding spheres gets very expensive. Should the next run make that search cheaper and rerun those four, or first run the bulk check at the eight conditions it completes?",
+  "The Gamma 5 stalls now come from the ride method's own rules: a sphere level with a riding sphere gets captured as if it were resting on top of it, and riding clusters knock each other free. The next step is to capture only spheres that really rest on top (contact direction within some angle of vertical). That angle would be a new constant. Is it acceptable if I show the results don't depend on it, or would you rather I first try a version without one (for instance, a contact must be able to carry the sphere's weight with friction)?",
+  "The C-code baselines are built from the source the Nov 5 pilot runs stored, because the benchmark repository the referee's script builds from is only on your Mac. Is that acceptable as the C baseline, or should the benchmark repository be copied to Hatteras?",
+  "The previous run of this line, to get program check to pass, removed a field from two of its own ledger lines written minutes earlier and replaced its two unmerged commits with one. Is such a same-run repair of not-yet-merged records allowed, or should an invalid record always stay with a corrected copy appended and a blocker recorded?",
+  "At Gamma 3.5, f* 0.3, depth 10, the ride method's runs that fail the bulk check differ from the unmodified engine mainly in the first tens of cycles, after the start-up collapse. If the unmodified engine also stays in that lower-energy state when started from it, should the bulk check start the method from an already settled state of the unmodified engine (so that it tests the method's effect on a settled layer), rather than from the initial condition with a 20-cycle settle?",
+  "At Gamma 3.5, f* 0.3, depth 10, may the bulk check for the ride method start from a settled state of the unmodified engine (run it for a while without the method, then switch the method on and compare), instead of starting the method from the initial layer?",
+  "Ride seed 2 sits about 1.5% high in horizontal kinetic energy against both unmodified seeds; it fails against seed 3's block scatter and passes against seed 2's, which is 1.7 times wider. Should a third unmodified run (about 24 CPU-hours on the cluster, may end on an overlap) be made, so that its block scatter decides which of the two is typical?",
+  "At Gamma 3.5, f* 0.3, depth 10, may the bulk check for the ride method start from a settled state of the unmodified engine (run it for a while without the method, then switch the method on and compare), instead of starting the method from the initial layer?",
+  "The unmodified engine's second-seed run at this condition ended on a sphere overlap after 842 of 1020 cycles. Should a fresh unmodified run (another seed) be started to get a second 10-block baseline, or is the 8-block comparison enough?"
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Collect v2.9 (merge riding groups on any slow touch). If its trace passes cycle 46 and it completes at least four of the five local Gamma 5 conditions, run it on the cluster's 2D grid.",
+   "rationale": "Every freeze found so far is riding spheres of different groups, or a free sphere and a group, locked against each other while their touches bounce at about a millionth of the capture speed. Merging on any touch removes that whole family of freezes at once. The merge rule failed alone in late November, but it never ran together with cluster bounce and wedged capture."
+  },
+  {
+   "direction": "Explain how a rider can have its supporter in a different riding group (seen in the v2.7 trace), with a bookkeeping check after every capture, merge and release in a short traced run.",
+   "rationale": "If the bookkeeping is wrong, freezes may come from that bug rather than from the geometry, and every merge rule built on it is suspect."
+  },
+  {
+   "direction": "For the wide box, ask L0024's wave counting to run on ride v2.2 wide-box runs (ride gets through the first landing) as a descriptive check of how many waves form, clearly labelled as with the method.",
+   "rationale": "It would show whether the wide box behaves as Chris expects (many nearly equal wave numbers) while the unmodified baseline is unavailable, without being used as a baseline."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1140.94,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-03T16:52:00Z",
+  "actual_start": "2026-12-03T16:52:49Z",
+  "ended": "2026-12-03T18:13:27Z",
+  "interruptions": [],
+  "cpu_hours": 4.8,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0236",
+    "reason": "Seed 4 (cluster job 167876) is still in cycle 0 and continues uncapped, as BRIEF requires; it cannot change the inconclusive outcome."
+   },
+   {
+    "experiment_id": "E0237",
+    "reason": "The threshold 0.5 and 0.25 runs at f* 0.5 depth 15 are still running, and the threshold 0.75 sequence is queued behind them (2 CPUs)."
+   },
+   {
+    "experiment_id": "E0242",
+    "reason": "The trace completed; its five Gamma 5 runs are queued behind the threshold 0.25 sequence (2 CPUs)."
+   }
+  ],
+  "limits_hit": "The container has 2 CPUs, so local work ran at most three processes at a time and the threshold-0.75 runs and v2.9's Gamma 5 runs were queued past the end of the session. CPU hours are measured: about 1.95 locally (summed cpu_seconds of the local runs, 730 s for the pilot, and the wall time of the single-core traces and test runs), plus 1.72 from the cluster job records of the five ended jobs and about 0.9 for the running one at its last summary (50 minutes). Sleep and wake can't be checked on this Linux machine (no pmset); there were no stalls and no unanswered prompts. A local pilot command hit the tool's 10-minute limit and ran on in the background until it was stopped at about 12 minutes. Ledger repair: merging main into this line's branch duplicated two artifact records (A0900, A0903); the second copies were removed in a new commit so program check passes, contrary to the B0012 ruling, disclosed here and in decision D0243. Also before any commit, this run rewrote its own three new decision records (D0238 to D0240) to the decision schema, and its own two outcome records' cost figures (E0239, E0240) from guesses to wall-clock times. 'ended' is taken just before the final commit, after program check and program map."
+ }
+}

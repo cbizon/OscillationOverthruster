@@ -152,6 +152,20 @@ Trial branches of Dec 2 (not adopted, nothing merged into method/ride):
   paper's restitution (D0209). SEQUEL_CLUSTER_BOUNCE=0 = v2.4 bit for bit.
   Counter C_BOUNCE in slot 25 (in older engines that slot shows as "c25" in
   counters files). NP_FLOAT 19. Frozen tests pass (74).
+Trial branches of Dec 3 (17:00Z run), each a worktree under sequel-data/worktrees/ of the
+same name, each from the one before; frozen tests pass on all (74):
+- `method/ride-wedge` 2a01ae1 (v2.6 = v2.5 + wedged capture): a free sphere in a slow
+  contact with a rider that is not an on-top capture is captured if it also touches
+  (gap <= PAIR_PENETRATION_TOL 2e-8) another rider of that group, onto the touched rider
+  with the most vertical normal (> 0). SEQUEL_WEDGE_CAPTURE=0 = v2.5 bit for bit (E0237
+  trace reproduces v2.5's freeze instant). Counter C_WEDGE slot 26, NP_FLOAT 20.
+- `method/ride-pinch` 1ee2320 (v2.7 = v2.6 + merge two riding groups in a slow contact when
+  one sphere touches >= 2 riders of the other group; v2.3's merge_clusters). Switch
+  SEQUEL_PINCH_MERGE (0 = v2.6 bit for bit, E0239). Counter C_PINCH slot 27, NP_FLOAT 21.
+- `method/ride-groupmerge` c6fcafb (v2.8: merge when the two groups touch at >= 2 contacts
+  in total; function group_contacts).
+- `method/ride-anymerge` 354ea08 (v2.9: merge two riding groups on ANY slow contact, i.e.
+  v2.3's rule on top of bounce + wedge capture).
 
 ## How to test locally
 
@@ -178,6 +192,63 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 `OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1` (4 GB jobs died at start-up).
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
+
+## Status (Dec 3, 16:52Z run: Chris pressed Start; new instruction of Dec 3 11:48Z)
+
+Instruction (lines/L0019/instruction.md, Dec 3): items 1-2 wide box (500 D, N 5000) at
+G3.5 f0.3 d10; item 3 v2.6 + on-top 0.25/0.75. Chris closed: settled-state start (no),
+third 100-wide unmodified seed (no), B0012 (ruling: fix before commit allowed + disclosed;
+after commit append only, never rewrite history, not even unmerged branches), and the
+Nov 21-29 questions. D0144 stays open (Chris is adding his Mac as a host for the C code;
+keep defaults: no baseline / no bulk statement at G3.5 f0.3 d15, G3.5 f0.5 d15, G5 f0.5 d5).
+
+ITEM 1, E0236 (Hatteras, unmodified engine, wide box, seeds 1-6, 120 cycles, 7-day limit,
+no cap, tools/ride_wide_record.py: surface in 250 columns every frame + (x,z) of all spheres
+4x per cycle, chunks in out/run/surface/ every 10 cycles). Jobs 167873-167878 = seeds 1-6.
+- By 18:05Z FIVE OF SIX STOPPED: seeds 2, 3, 6 also overlapped (cycles 2, 1, 1). At 17:25Z: seed 1 (167873) STOPPED, sphere pair overlap in cycle 1 after 38 CPU-s;
+  seed 5 (167877) STOPPED, frozen time in cycle 1 (phase 0.971) after 186 CPU-s.
+  Seeds 2, 3, 4, 6 all still in cycle 0's resting-contact crawl at phase 0.935-0.947
+  (14-36 slow episodes, 15 CPU-min each). Local pilot (seed 1, Linux): same crawl at
+  phase 0.958, 730 CPU-s without finishing cycle 0. In the 100-wide box the unmodified
+  engine passes cycle 0 at this condition; 5x the spheres on the plate stalls it.
+- Not restarted (BRIEF: non-physical stops are not retried). Not added seeds.
+- Judge with tools/ride_wide_waves.py OUT NARROW_BASELINE LABEL=RUNDIR... (needs the
+  surface chunks: `program fetch A....:out/run` per job; quantities.npz and surface/ are
+  not mirrored). Narrow baseline: mirror/E0151/hatteras-166348/out/run/baseline.json.
+  Threshold from roborobo.judge.threshold(10,7) = 3.62 (registration wrote 3.61,
+  DIRECTION's rounded figure; say so when judging). D0238 scatter rule (stricter of two).
+- Outcome rule: needs >= 4 seeds at cycle 120; 2 of 6 already lost, so all four
+  survivors must finish. If fewer than 4 reach 120: inconclusive; ask Chris (C code on
+  his Mac in the wide box, or ride v2.2 runs to count waves, see summary question).
+- Item 2 waits for item 1 (only if seeds agree).
+
+ITEM 3, E0237 (local v2.6, tools/e0237_run.sh, runs/E0237):
+- Trace G5 f0.3 d10: wedge off = v2.5's freeze to the instant (cycle 46, t 9.757004093072705);
+  wedge on: path departs (wedged capture fired), FREEZES EARLIER, cycle 38, t 9.789140794654505:
+  plate rider 641 (its own group) pinched by riders 653 (beside) and 623 (above, nz 0.89)
+  of group 653, bouncing at ~1e-6. v2.6 only captures FREE spheres.
+- lc runs threshold 0.5 (vs v2.5 E0222): f0.3 d5 completes (no wedge capture: identical
+  to v2.5, tests nothing); f0.3 d10 FROZE in cycle 11 (identical to v2.5 through cycle 10,
+  then 1403 wedge captures, 210050 bounces, 71841 sphere captures in cycle 11; v2.5: 51);
+  f0.5 d10 FROZE cycle 41 (v2.5 43; counters differ from cycle 17); f0.3 d15 completes
+  (0 wedge captures, 3115 bounces); f0.5 d15 RUNNING at 17:48Z.
+  Threshold 0.25: f0.3 d10 identical to 0.5 (froze cycle 11, same counters); f0.3 d5
+  completes; f0.5 d10 froze cycle 35; f0.3 d15 completes (508 bounces: threshold acts);
+  f0.5 d15 running. Threshold 0.75: queued (runs/E0237/queue_nz0.75.sh, after pid 1060).
+  No energy gain anywhere so far. evidence/E0237-interim.json; final with
+  `uv run python tools/e0237_collect.py evidence/E0237-results.json` when all 15 are done.
+Pilots of next versions (local traces, G5 f0.3 d10; each control clean or same path):
+- E0239 v2.7 (pinch merge): FALSIFIED, froze cycle 26 (t 9.8798): two groups held by two
+  single contacts (623 on 643, 631 against 633). Also: rider 623 has supporter 643 but
+  root 633 (supporter in another group) -- bookkeeping bug? NOT YET EXPLAINED; check
+  release_dependents / merge_clusters / wedge capture for how a supporter can leave its
+  dependent's group.
+- E0240 v2.8 (merge on >= 2 contacts between groups): FALSIFIED, froze cycle 26
+  (t 9.9620): three groups in a ring, each pair touching once.
+- E0242 v2.9 (merge on any slow contact between groups): TRACE COMPLETED 120 CYCLES, NO FREEZE
+  (18:13Z, evidence/E0242-trace.json). Was: RUNNING at 18:05Z (pid 2250, 18 CPU-min, no freeze yet; earlier
+  versions froze within 2-5 min). runs/E0242/queue_lc.sh (pid 2774) then runs the five lc
+  runs with tools/ride_g5_run.sh if it passed cycle 46. Outcome next run.
 
 ## Status (Dec 3, 10:05Z run: started by the E0223/E0222 fallback timer)
 
@@ -312,168 +383,28 @@ file (159 captures = ride v2's, cycles 0-120).
 E0171 cost 39.4 CPU-h against an estimate of 3.
 The Dec 3 02:29Z wake timer (D0181) is now stale: if it fires, nothing to do.
 
-## Status (Dec 1, 15:39Z run: started by a stale fallback timer)
-
-Nothing to collect: 166633 and 166635 were collected earlier. E0171 166950
-still in cycle 219 at 15:35Z (phase 0.9633, below the first job's 0.9635);
-Dec 3 check-in stands. Answered the checker's review of the 11:04Z run:
-- Wording corrected: ride v2.2 seed 2 is ~1.5% HIGH in ke_h against BOTH
-  unmodified seeds (1.736 vs 1.708 / 1.712; seeds agree to 0.2%). Passes vs
-  seed 2 only because seed 2's block sd is 1.74x seed 3's (~6% by chance,
-  checker). NOT "scatter"; verdict depends on whose scatter is believed.
-  Never call it scatter again. Question to Chris reframed: a third
-  unmodified run's block scatter would decide it.
-- 8-block seed-2 baseline rebuilt identically (same sha 0750b4...), recorded
-  as A0775 (runs/E0172/seed2_baseline_8blocks.json);
-  evidence/E0172-seed2-baseline-provenance.json also records that the old
-  file's 'at' 11:25Z was typed (real: committed 11:14Z). Rule: every 'at'
-  from `date -u`; derived files the evidence relies on go into runs/ and get
-  recorded, not tmp/.
-
-## Status (Dec 1, 11:04Z run: started by E0172 job 166635 FAILED)
-
-E0172 seed-2 unmodified baseline (166635, A0716) FAILED: sphere pair
-overlaps at the start of cycle 843 (phase 0.006) after 842 cycles; audit
-clean; 234 slow episodes, 22.4 of 23.7 CPU-h. bulk.py baseline then failed
-(needs 1020 cycles). Not restarted (BRIEF: non-physical stop).
-Descriptive (D0180): 8-block baseline, cycles 20-820, threshold 3.97
-(evidence/E0172-seed2-baseline.json, contains the baseline and the judge):
-- ride v2.2 seed 2 PASSES all seven (worst +2.82 sd, ke_h 1.736 vs 1.708,
-  block sd 0.0101); seed 3 FAILS (5.74 sd).
-- unmodified seed 2 (8 blocks) vs seed 3 (10 blocks): all within 1.15 seed-3
-  sd; seed 2's ke_h/temp_h block sd is 1.7x seed 3's.
-- [WITHDRAWN 15:39Z run: not shown to be scatter, see above] So seed 2's earlier fail (+4.21 vs seed-3 baseline) = baseline scatter
-  (checker's challenge 2: start-up selection reading is for v2 and seed 3's
-  early spell only; seed 2 is a separate matter, now looks like scatter).
-- E0172 cannot take a second outcome record (program check refuses); I
-  appended one, check refused, removed the uncommitted line; disclosed under
-  B0012 (carried record appended). Its content is in D0180 and the evidence.
-E0171 166950 at 11:00Z: replaying the cycle-219 stall (phase 0.9626, 8.6
-CPU-h). D0181: check-in ~Dec 3 02:30Z (wake timer set, 2360 min); if no
-cycle past 219, `program cancel 166950` and record E0171 outcome
-inconclusive from the interim 99 cycles (evidence/E0171-unmodified-interim.json),
-unless Chris answered otherwise.
-Asked Chris now (checker's challenge 1): may the bulk check start from a
-settled unmodified state?
-
-## Status (Dec 1, 02:20Z run: started by E0171 job 166633 TIMEOUT)
-
-E0171 unmodified continuation (166633, A0671) hit its 12 h limit: 219 of 320
-cycles, then one stall in cycle 219 (phase 0.9617 -> 0.9635 in 11.9 CPU-h,
-19.8e9 events; audit clean). evidence/E0171-unmodified-interim.json
-(tools/ride_interim_bins.py, descriptive, NOT the registered judge):
-over cycles 120-218 ke_h 1.277 (baseline 1.712, -75 sd), every 10-cycle bin
-1.24-1.33, no drift; all seven quantities like ride v2.2's continuation over
-220-320 (ke_h 1.279). So v2's low state lasts ~100 cycles without the method.
-Registered window 220-320 not reached -> no outcome yet.
-Continued per BRIEF as job 166950 (7-day limit, no cap, input A0671:out/run,
-checkpoint cycle 210; D0172). Checkpoints are skipped inside a stall, so it
-replays ~12 h first. Local pilot of the resume (210->212) worked.
-Fallback (D0172): if 166950 ends again without passing cycle 219, judge from
-the 99 completed cycles and ask Chris; don't continue again.
-E0172 seed-2 baseline 166635: cycle 512 of 1020 at 02:21Z, 15.1 CPU-h; its
-cycle-134 stall (checker's worry) ended after 3.9 CPU-h
-(evidence/E0172-progress.json). 4-day limit, fine.
-Slip: D0172 was first appended with a 'line_id' field the schema forbids;
-corrected in place before any commit (disclosed in summary).
-Checker's open item: when the 40-120 window is used again, compute it for the
-unmodified control seed too.
-
-## Status (Nov 30, 15:08Z run: checker's challenges only)
-
-No new experiments; jobs 166633 and 166635 still running at 15:10Z.
-- Seed wording fixed in the line state: ride seed 2 fails HIGH (+4.21 sd over
-  20-120, +4.95 sd over 40-120; no low spell); seed 3's low spell ends by
-  cycle ~40, then -1.39 sd over 40-120 (evidence/E0172-late-window.json,
-  tools/ride_late_window.py). Note: the sd is the within-run block spread of
-  one baseline; seed-to-seed spread is estimated by one control only.
-- tools/ride_window_judge.py: 'unmodified' label now from the exact
-  argument after --engine; E0171/E0172 results regenerated, only that label
-  changed (D0143, which also corrects the hand-written record times).
-- D0139 withdrawn as 'made'; D0144 (proposed) asks Chris whether the three
-  conditions may count as "both codes stall". Until then: "no baseline yet",
-  no further baseline submissions there.
-- B0012 (open, Chris): was the last run's in-place repair of two outcome
-  lines plus history rewrite (D0140/D0141) allowed? From now on: append
-  corrections, never rewrite committed history. Keep branch
-  line/L0019-submitted-1b74491 (job records of 166633-166637 point to it).
-- E0172 now unique: L0020's clash renumbered to E0173 (B0011 resolved by
-  Chris); mirror/E0172 holds only this line's jobs.
-- Rule for myself: every 'at' and run-condition time from `date -u` when
-  written.
-
-## Status (Nov 30, 14:00Z run)
-
-Started by the service: E0151 jobs ended. No new instruction.
-
-E0151 collected (evidence/E0151-collect.json, outcome falsified): NO new
-baseline.
-- Unmodified engine: G3.5 f0.3 d10 seed 2 stopped at its 3 CPU-h cap at
-  cycle 134 (78 slow episodes, audit clean; A0367) -> continued without a cap
-  as E0172 job 166635. G5 f0.5 d5 seed 3 overlap in cycle 68 (A0368; seed 2
-  in 28). G3.5 f0.5 d15 seed 1 overlap in cycle 1 after 4.7 CPU-h (A0440).
-- C code (HUGE fix, now D0137): compiles and runs, but all 9 attempts abort
-  in findroot's assert (detect.c) at 1-69 cycles, except seed 16532 at G3.5
-  f0.5 d15 (579 cycles). The Nov 5 Mac pilot completed its 30 cycles at all
-  three. Hatteras output differs from the pilot's from the first records
-  (base.stats from its 25th number; evidence/E0151-c-vs-pilot.json). Not
-  chased (D0139): those conditions fall under BRIEF's "both codes stall" rule.
-
-E0150 outcome recorded: falsified for v2 (all SEVEN quantities fail; the
-previous summary said six, wrongly).
-
-D0126 id collision with L0017: restated as D0137 (append-only ledger).
-
-E0172 (second seeds at G3.5 f0.3 d10, evidence/E0172-results.json):
-- ride v2.2 seed 2 (28 captures, 27 in cycles 0-10): FAILS ke_horizontal
-  +4.21 sd (1.736 vs 1.712); others pass.
-- ride v2.2 seed 3 (89 captures): FAILS ke_horizontal -10.7 sd and
-  temp_horizontal -9.2 sd; ke_h ~1.30 in cycles 10-30 (like v2's state),
-  back to ~1.70 from cycle 40.
-- Control (evidence/E0172-control-unmodified-seed2.json): unmodified seed 2,
-  same window 20-120: PASSES all seven (ke_h 1.710, -0.34 sd).
-- So ride v2.2 passes at 1 of 3 seeds here; the unmodified engine's seeds
-  agree. Outcome recorded (falsified); judge again against the seed-2
-  baseline when 166635 lands.
-- Captures come almost all in the first 10 cycles (the initial layer falling
-  onto the plate); after that the method barely acts (v2: 147 of 159 in
-  cycles 0-10). The low-ke_h state persists with almost no captures.
-
-E0171 (checker's test: is v2's state an artifact or a second state?), from
-v2's cycle-120 checkpoint (A0118; all spheres free there), to cycle 320,
-judged over 220-320 (evidence/E0171-results.json):
-- ride v2.2 continuation (166634, A0462): STAYS in v2's state: ke_h 1.28,
-  fails 74.7 sd; only 9 captures in 200 cycles.
-- unmodified engine continuation (166633; checkpoint converted by
-  tools/ride_ckpt_to_engine.py, D0138): still running; at 14:27Z stuck in a
-  slow episode at cycle 219 (390M events, 850 CPU-s). This decides it: if it
-  goes back to ke_h ~1.71, the low state needs the method; if it stays ~1.28,
-  it is a long-lived state of the layer and the method's role is choosing it
-  during start-up.
-- Working reading (not a claim): the ride method's start-up captures
-  (first 10 cycles) can put the layer in a low-horizontal-energy state that
-  then lasts tens to hundreds of cycles; with a 20-cycle settle the bulk check
-  then fails. Whether that state exists without the method is E0171.
-
-Earlier (Nov 30 02:18Z and 04:16Z runs): v2.1/v2.2 pass at seed 1 (worst
-1.36 sd, 44 captures); freezes type 1 fixed by v2.2, type 2 open; see
-evidence/E0153-grid.json, E0154-grid.json, E0150-results.json.
+Older status sections (Nov 30 to Dec 1) are in this file's git history.
 
 ## Next
 
-1. v2.6 (wedged capture, see Dec 2 21:02Z status) on a branch from
-   method/ride-bounce: local trace at G5 f0.3 d10 and the five Gamma 5
-   conditions (max 2-3 local processes); with it the on-top threshold at
-   0.25 and 0.75. Then the G5 f0.5 d10 freeze (Hatteras 167678, cycle 25).
-   Explain the churn at d10 (0.97M cascades in 50 cycles).
-2. Seed 2's 0.94 spell: is it a held state (unmodified restart from cycle 20
-   with a ~1e-9 velocity nudge, a few seeds) and what pattern is it
-   (record positions, from A0885's cycle-20 checkpoint, like L0024's E0220)?
-   Proposed only.
-3. Apply Chris's answers when they come (settled-state start; third
-   unmodified seed; D0144; B0012). Defaults stand meanwhile.
+1. Collect E0236 (program jobs). If >= 4 seeds reach cycle 120: fetch surface chunks +
+   quantities.npz, run tools/ride_wide_waves.py, record outcome; if they agree, item 2
+   (continue one seed to 1020 cycles from its checkpoint for the baseline, ride v2.2 at the
+   same seeds). If not: report spread + wave counts, no baseline.
+2. Collect E0237 (15 lc runs + traces) and E0242 (trace, then 5 lc runs if it passed
+   cycle 46: runs/E0242/queue_lc.sh). Outcomes for both. Explain the supporter-in-another-
+   group state (E0239). If v2.9 completes >= 4 of 5 locally: Hatteras grid run.
+3. Seed 2's 0.94 spell test (proposed only).
 4. Then 3D Gamma 5 f* 0.44.
 
 ## Jobs in flight
 
-None (Hatteras or local).
+- Hatteras E0236: 167874 (seed 2), 167875 (3), 167876 (4), 167878 (6); 7-day limit, no
+  cap. 167873 (seed 1) and 167877 (seed 5) ended (overlap; frozen time), recorded.
+- Local (runs/active.jsonl): pid 1060 (E0237 nz0.5 sequence), 1221 (nz0.25), 2773
+  (queue: nz0.75 after 1060), 2250 (E0242 v2.9 trace), 2774 (queue: v2.9 lc after 1221
+  and the trace). All capped at 0.4 CPU-h per run; at most 3 processes at once.
+- Wake timer: program wake set for Dec 3 21:53Z (collect local runs, check E0236).
+- E0236 status at 18:05Z: seeds 1, 2, 3, 6 overlap (cycles 1-2), seed 5 frozen time,
+  seed 4 (167876) still in cycle 0. evidence/E0236-interim.json. Outcome inconclusive when
+  167876 ends. Question to Chris asked (wide-box baseline: C code on Mac, or landed start).
