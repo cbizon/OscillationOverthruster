@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0028 (inelastic collapse), the tilted pairs' collapse is driven by friction at the plate, not between the balls; the linear law finishes the 2D test layers but not the thick layers (ran Dec 4 18:12Z, started by the timer)
+
+Session summary: `sessions/2026-12-04-L0028-2.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
+
+- Which friction (E0269, answering the checker): in the two-ball cut-outs, switching friction off
+  only between the two balls leaves the collapse in place (about 1 to 4% slower per pair
+  collision, ending well before lift-off); switching it off only at the plate removes it (the top
+  ball slides down the bottom one). The earlier "friction at the tilted contact" was wrong.
+- Linear-law test cases on Hatteras (E0268, job 168077, still running; interim): the linear law
+  finishes 200 cycles on all three 2D test layers (the paper's law freezes on f* 0.3 seed 1);
+  at depth 10 both laws stop on an overlap (linear in cycle 9, paper in cycle 3); the 3D runs
+  and f* 0.3 seed 2 under the paper's law are still going. A timer collects them.
+
 ### L0028 (inelastic collapse), the tilted pairs collapse under either restitution law, through friction; the nudge holds a lone ball where Chris estimated, a ball under a ball 50 times lower (ran Dec 4 11:09Z, started by Chris)
 
 Session summary: `sessions/2026-12-04-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md` (rewritten).
