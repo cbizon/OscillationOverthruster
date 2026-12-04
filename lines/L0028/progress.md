@@ -19,11 +19,14 @@ behaviour in plain words (event cap, overlap stop, frozen time, slow stretch).
    - Paper's law: made-up slow vertical stacks collapse (E0256). The real pairs projected onto the
      vertical reach lift-off under both laws in 1,200-11,000 events (lowest 4e-6): the vertical
      projection does NOT reproduce the engines' failure.
-   - Oblique pair (real geometry, engine's own friction/spin collision rule, tools/l0028_oblique_ref.py):
-     see the summary and evidence; under both laws the bottom disk's plate impact speeds drop to
-     ~1e-18 within 2-3 million events while the top disk slides over it.
-     Caveat: the reference forms e = 1 - 0.3 u^alpha in doubles, so it is elastic below ~4e-16
-     (linear) / ~1e-21 (paper).
+   - Oblique pair (real geometry, engine's own friction/spin collision rule, tools/l0028_oblique_ref.py,
+     3M-event cap, D0274): COLLAPSE under both laws. Pair approach speed x0.959-0.964 per pair
+     collision over 11-13 decades, time gaps shrink by the same ratio; ends at 7.2743/7.2769 (5,12
+     paper/linear), 6.7045/6.7055 (68,69), lift-off 8.0747. Friction off (diagnostic, --mu 0): no
+     collapse (ratio 0.995, top disk slides off). So friction at the tilted contact drives it; the
+     restitution law does not matter at these speeds. Reference floor: approach speed < ~1e-16 x
+     sliding speed (0.01-0.02). Frictionless 5,12 runs went NaN after the top disk passed the side
+     (no top-disk/plate collision in the tool) — only their resolvable part is used.
 3. E0266 (local, partial; `evidence/E0266-results.json`, A0958): the law acted (first difference
    = a pair collision at u 0.21-0.28 in cycle 1, applied e = each law). Linear law finishes 200
    cycles on test layers f* 0.3 s1 and f* 0.4 s1; in slow stretches when stopped: f* 0.3 s2
@@ -69,8 +72,7 @@ behaviour in plain words (event cap, overlap stop, frozen time, slow stretch).
 
 - Collect E0268: per case and law, finish / finite stall / stop; events and CPU per cycle; slow
   collision counts; bulk over common cycles. Answer item 2 in full.
-- Oblique pair: decide collapse vs finite stall from the 300M-event runs (see summary); if the
-  top disk's sliding is what drives the bottom disk's speeds to ~1e-18, check with a third ball
-  (the second support) whether the real pile does the same.
+- Oblique pair with the third ball (the top ball's second support) and in the full pile cut-outs:
+  does the friction-driven collapse persist (expected) and at what ratio per collision.
 - Then the fix: capture (lasting contact) where the model collapses; the nudge's floor as the
   comparison (it works, but at ~1e7 events per time unit under a ball).

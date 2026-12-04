@@ -298,6 +298,22 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0028 (inelastic collapse), the tilted pairs collapse under either restitution law, through friction; the nudge holds a lone ball where Chris estimated, a ball under a ball 50 times lower (ran Dec 4 11:09Z, started by Chris)
+
+Session summary: `sessions/2026-12-04-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md` (rewritten).
+
+- Two balls, exact (E0265): a vertical stack collapses under the paper's law and reaches lift-off
+  after a finite number of collisions under the linear law (1 - e = 0.3 u). The real stalled
+  pairs, tilted about 30 degrees, collapse under both laws: friction at the tilted contact makes
+  each pair collision come back about 4% slower and sooner, ending 0.8 to 1.4 time units before
+  lift-off; with friction off there is no collapse.
+- Linear law in the harder test cases (E0266, local and partial): the law acts from the first
+  cycle; two test layers finish 200 cycles, three of five cases were still in slow stretches when
+  stopped (2-CPU worker). The full runs are on Hatteras (E0268, job 168077).
+- Nudge (E0267): a lone ball settles at the speed where the nudge's energy per hit balances the
+  loss (about 4e-6, within 10% of Chris's estimate); a ball under a ball settles at about 9e-8
+  with about ten million plate events per time unit, and still finishes the cycle.
+
 ### L0028 (inelastic collapse), a lone ball stalls too once slow enough; two stacked balls collapse in exact arithmetic, twice as fast as one (ran Dec 4 03:33Z, started by Chris)
 
 Session summary: `sessions/2026-12-03-L0028-2.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
@@ -3755,6 +3771,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Inelastic collapse (L0028), from the Dec 4 11:09Z run:** collect the Hatteras job of E0268
+  (linear-law test cases) and finish Chris's item 2; then the tilted pair with its second support
+  in the exact calculation and a capture rule for collapsing piles (`lines/L0028/progress.md`).
 - **Inelastic collapse (L0028), from the Dec 4 03:33Z run:** exact calculation for the real oblique
   pair (with friction and spin); then the error of capturing the bottom ball and the ball on it,
   as a capture rule for the contact-method lines (`lines/L0028/progress.md`).
