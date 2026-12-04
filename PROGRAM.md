@@ -612,6 +612,18 @@ instruction (make it faster, don't stall).
 - Movie: sequel-data/runs/E0220/figures/calm-vs-usual-8cycles.gif; pinned frames:
   lines/L0024/pinned/calm-vs-usual-frames.png. Waiting for Chris to look.
 
+### Dec 4 findings (L0020, second Gamma 5 seed at 60,000 spheres survives; started by the service, Dec 4 06:50Z)
+
+- Seed 3 of stiffness 1e10 with 20 kicks at 60,000 spheres, Gamma 5, f* 0.44
+  completed 120 cycles with no slowdown, at 756 CPU seconds per cycle (seed 1:
+  524) (E0229).
+- The last run of the setting, Gamma 5 seed 2, is at 112 of 120 cycles; when
+  it ends the line names the cheapest passing setting and proposes closing.
+- One seed of every check now costs about 32 CPU hours at 1e10 with 20 kicks.
+  Sequel's engine at Gamma 6 costs about 21 CPU seconds per cycle when
+  settled (checker's correction of the earlier "17 to 21"). Summary:
+  `sessions/2026-12-04-L0020.json`.
+
 ### Dec 3 findings (L0020, stiffness 1e10 with 20 kicks passes every check run so far; started by the service, Dec 3 05:06Z)
 
 - All seven outstanding jobs completed. Grapenuts at stiffness 1e10 with 20

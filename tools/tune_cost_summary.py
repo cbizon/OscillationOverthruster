@@ -74,7 +74,9 @@ def main():
                          big_cpu_hours={g: (p["cpu_hours_120_cycles"] if p else None) for g, p in parts.items()},
                          total_cpu_hours=(grid_mean.get(k) or 0) + sum(p["cpu_hours_120_cycles"] for p in parts.values() if p),
                          complete=all(parts.values()))
-    ratio_2d = {n: dict(engine=engine2d[n], grapenuts_1e10_20=st.mean(v), engine_over_grapenuts=engine2d[n] / st.mean(v))
+    ratio_2d = {n: dict(engine=engine2d[n], grapenuts_1e10_20=st.mean(v), engine_over_grapenuts=engine2d[n] / st.mean(v),
+                    grapenuts_over_engine=st.mean(v) / engine2d[n],
+                    note="grapenuts side: mean over seeds; engine side: one baseline run")
                 for n, v in per_cycle_2d.items() if engine2d.get(n)}
     out = dict(tool="tools/tune_cost_summary.py", judge=str(a.judge), runs=[str(f) for f in a.runs],
                grid_seed_cpu_hours=grid_mean, big_runs=big_hours, totals_one_seed=totals,
@@ -82,7 +84,7 @@ def main():
                engine_over_grapenuts_2d_per_cycle=ratio_2d)
     a.out.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(totals, indent=1))
-    print(json.dumps({k: round(v["engine_over_grapenuts"], 2) for k, v in ratio_2d.items()}))
+    print(json.dumps({k: round(v["grapenuts_over_engine"], 2) for k, v in ratio_2d.items()}))
 
 
 if __name__ == "__main__":
