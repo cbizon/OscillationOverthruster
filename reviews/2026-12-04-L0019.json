@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0019",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The account can be trusted. This was a repair run with no instruction and no science. Its one substantive claim holds: the committed decision with the one-word alternative (D0246) now passes because the decision schema was loosened about half an hour before the run started, not because anything was edited. program check passes, and the line can go back to finding where merging riding groups on any slow touch (version 2.9) creates energy. The only errors are in the run-conditions record (a guessed end time, since corrected, and 36 cores where the run had 2), plus one older gap the state glosses over: the 0.75 on-top threshold is still missing one of its five runs.",
+ "findings": [
+  {
+   "title": "The run records 36 cores available, but the run's container is limited to 2 CPUs.",
+   "detail": "The figure matches the host's 40 processors minus its load average of about 4. But the container's CPU quota allows two CPUs, and this line's earlier runs recorded two (the Dec 4 03:37Z run, and the Dec 3 registration of wedged capture, which says 'this machine gives 2 CPUs'). Nothing ran this time, so no science was affected. A planner who trusts 36 would start far too many local processes.",
+   "action": "Record cores_available from the container's CPU quota (two here), not from the host's processor count. Append a correction the same way the end time was corrected."
+  },
+  {
+   "title": "The summary's end time was written ahead of time (22:02Z); the run ended at about 21:57Z.",
+   "detail": "The records were committed at 21:56Z, the correction at 21:57Z and the merge at 21:57:38Z. The run caught this itself and appended a correcting decision (D0276) instead of editing the committed summary, as Chris's Dec 3 ruling requires. The fix is right, but the end time is a measurement, and it was written before it happened.",
+   "action": "Write `ended` only once the last commit is made, from the clock, or put the commit time there."
+  },
+  {
+   "title": "The line state's 'the on-top threshold at ... 0.75 does no better than cluster bounce' rests on four of the five conditions, an open item from the previous review.",
+   "detail": "Wedged capture at threshold 0.75 completes 2 of the 4 runs that finished (E0237). Its fifth run, at f* 0.5 depth 15, was stopped after 2 cycles when an earlier worker ended and was never rerun. Cluster bounce completed that condition. Even if it completes, 0.75 only ties cluster bounce's 3 of 5, so 'no better' is true, but half of the Dec 3 Asked item about thresholds is still not fully run. The repair run did not touch this, which is reasonable for a repair, but the state doesn't flag the gap.",
+   "action": "At the next regular run, either rerun the threshold-0.75 run at f* 0.5 depth 15 (minutes locally, in the foreground) or say in the state that 0.75 was judged on four conditions."
+  },
+  {
+   "title": "The line's progress file keeps piling up dated status sections instead of being rewritten.",
+   "detail": "lines/L0019/progress.md is 263 lines long. This run added another dated 'Status' section above the earlier ones, and older ones are left in place even though the file says older sections are in git history. CLAUDE.md asks for the file to be rewritten each run.",
+   "action": "Rewrite progress.md as one current status and plan, and leave the history to git."
+  }
+ ],
+ "checked": [
+  "program check passes. The only approval on record is the Dec 2 00:50Z one, so there were no approvals in the last day.",
+  "The schema change that settles the short-alternative blocker (B0017) is in research-programs, committed at 21:20Z, half an hour before the run started. Decision D0246 is unchanged in the ledger.",
+  "The question closed is copied word for word from the Dec 4 03:37Z summary, and events did settle it.",
+  "B0016 is still open, as the summary says: program.toml has no Mac host. It is the only open blocker that names this line.",
+  "The run changed only the line's `next`, dropping the wait on the failing check; the six-statement state is unchanged and still matches the evidence.",
+  "The CPU budget figure (2155 of 10,000 weekly CPU-hours, 22%) matches program check's total.",
+  "The stale entries the previous review found in the active-jobs file are gone; the file is empty.",
+  "sequel-data is 3.8 GB (limit 15), the home disk has 54 GB free (floor 40), and sequel-data/tmp is empty. The 10 GB network volume has 2.8 GB free, the risk already raised as B0021.",
+  "Outside the project folders, only the harness's own files changed during the run's window.",
+  "The previous review's challenges were answered by the Dec 4 03:37Z run: the threshold-0.25 and full threshold-0.5 results are in the wedged-capture outcome, and the queued runs that never started are reported as unfinished."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A seven-minute repair run that started within a minute of its 21:50Z schedule, ran nothing, and did what it was started to do: program check passes again.",
+  "discrepancies": [
+   "ended is recorded as 22:02Z; the last commit was at 21:57:38Z. The run itself corrected this in D0276.",
+   "cores_available is recorded as 36; the container's quota is 2 CPUs.",
+   "Sleep and wake can't be checked: this Linux machine has no pmset."
+  ]
+ }
+}
