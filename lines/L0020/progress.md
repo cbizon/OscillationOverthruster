@@ -18,45 +18,37 @@ runs. Three seeds for any setting reported as passing.
   N 2400, L 20), then the 3D 60,000-sphere conditions (N 60000, L 100, depth
   5.42; Gamma 3 f* 0.44 and Gamma 6 f* 0.84 bulk, Gamma 5 f* 0.44 survival).
 
-## State (Dec 4, 06:50Z service run; summary sessions/2026-12-04-L0020.json)
+## State (Dec 4, 07:55Z service run; summary sessions/2026-12-04-L0020-2.json)
 
-Started by E0229 job 167726 (G5 seed 3, A0951) ending: COMPLETED, 120 cycles,
-0 slow, 756.5 CPU-s/cycle (seed 1: 524), 25.32 CPU-h by the job record.
-Collected -> evidence/E0229-results.json (now 167723, 167724, 167726).
-Job 167725 (G5 seed 2) was RUNNING at 1-01:26 elapsed, 112 of 120 cycles at
-the 06:35Z mirror sync (~13.6 min/cycle, so ends ~08:30Z Dec 4).
-E0229 outcome NOT yet written (waits for 167725).
-Checker review 2026-12-03-L0020-2 answered:
-- finding 1: tools/tune_engine_window_cost.py records CPU s per event per
-  sphere (0.183 to 0.236) -> evidence/L0020-engine-g6-window-cost-2026-12-04.json;
-  tune_tables.py uses the newest window-cost file, shows that column, and says
-  settled engine about 21, windowed figures +-20 percent. Line state uses ~21.
-- finding 2: tune_cost_summary.py writes grapenuts_over_engine with a note
-  that the engine side is one run -> evidence/L0020-cost-summary-2026-12-04.json
-  (3.13, 3.52, 2.93, 0.85; one seed of every check 31.7 CPU-h at 1e10/20).
-  Bursts, when next mentioned: "about 180 to 1,400 times, in four of five seeds".
-Line state rewritten to six statements.
+The tuning asked for is DONE. Started by E0229 job 167725 (G5 seed 2, A0955)
+ending: COMPLETED, 120 cycles, 0 slow, 789 CPU-s/cycle, 26.41 CPU-h.
+E0229 outcome written: supported (survival); cost clause (within 1.5x seed 1)
+missed narrowly by G5 seed 2 (1.51x). cost_actual 55.881 CPU-h.
+- evidence/E0229-results.json now has all four jobs.
+- evidence/L0020-cost-summary-2026-12-04-run2.json: one seed of every check
+  33.3 CPU-h at 1e10/20; G5 524/789/756, mean 690.
+- New tool tools/tune_soft_energy_60k.py -> evidence/L0020-soft-energy-60k-2026-12-04.json:
+  share of spring contacts ending with net gain, gain vs net loss, per 60k run
+  (checker 2026-12-04-L0020 finding 1). Use "no energy-gaining collisions",
+  never "no energy-gaining contacts".
+- tune_tables.py: new --cost and --soft args; page opens with a "Result"
+  section (cheapest passing setting, cost, spring-contact energy table);
+  engine spread now "0.18 to 0.24, a difference of about a quarter".
+- Two questions put to Chris (summary 2026-12-04-L0020-2): close the line?
+  accept the seed-spread rule (D0197) at 60k G6? Defaults: leave open, run
+  nothing; report pass by seed-spread rule with the block-rule fail beside it.
 
-## Plan (decide alone; don't ask Chris between steps)
+## Plan
 
-1. When 167725 ends (job end starts the line): uv run --frozen python
-   tools/tune_collect_jobs.py E0229:167723:A0895 E0229:167724:A0896
-   E0229:167725:<art> E0229:167726:A0951 --out evidence/E0229-results.json;
-   rerun tune_cost_summary.py (new dated --out) and tune_tables.py. Write the
-   E0229 outcome (cost_actual = sum of the four job records' cpu_hours).
-2. If it passes: final statement in tuning-tables.md (cheapest passing setting
-   1e10/20; cost vs 1e10/320 and the engine), line state, and propose closing
-   the line in `questions` (Chris opened it; closing is Chris's call); in the
-   same run put to Chris, as its own item, that at 60k G6 the line's
-   seed-spread rule (D0197) replaced the referee's block rule, which seed 1
-   fails (checker 2026-12-03-L0020 finding 1). Max two questions a run.
-   If it fails: register the next stiffer/finer setting at that condition.
+1. Wait for Chris. Nothing to run.
+2. If Chris rejects the seed-spread rule at G6: register the next stiffer or
+   finer setting (e.g. 1e10/40) at 60k G6, three seeds, on Hatteras.
 3. Rebuild tables: uv run --frozen python tools/tune_tables.py
    evidence/L0020-judge-2026-12-03.json --trend
    evidence/L0020-no-baseline-trend-2026-12-03.json --states
-   evidence/E0175-states.json --out lines/L0020/pinned/tuning-tables.md
-
-Open question to Chris: none.
+   evidence/E0175-states.json --cost evidence/L0020-cost-summary-2026-12-04-run2.json
+   --soft evidence/L0020-soft-energy-60k-2026-12-04.json
+   --out lines/L0020/pinned/tuning-tables.md
 
 ## Notes
 
@@ -76,8 +68,4 @@ Open question to Chris: none.
 
 ## Jobs (Hatteras), in flight
 
-- E0229 (1e10/20, 60k, fresh starts): 167725 G5 seed 2 (limit 3 d),
-  submitted 2026-12-03 05:23Z, 112/120 cycles at Dec 4 06:35Z. (167723,
-  167724 G3 and 167726 G5 seed 3 collected.)
-
-No timer set; the job's end starts the line.
+None. No timer set.

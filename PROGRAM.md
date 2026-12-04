@@ -298,6 +298,35 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0028 (inelastic collapse), the tilted pairs' collapse is driven by friction at the plate, not between the balls; the linear law finishes the 2D test layers but not the thick layers (ran Dec 4 18:12Z, started by the timer)
+
+Session summary: `sessions/2026-12-04-L0028-2.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
+
+- Which friction (E0269, answering the checker): in the two-ball cut-outs, switching friction off
+  only between the two balls leaves the collapse in place (about 1 to 4% slower per pair
+  collision, ending well before lift-off); switching it off only at the plate removes it (the top
+  ball slides down the bottom one). The earlier "friction at the tilted contact" was wrong.
+- Linear-law test cases on Hatteras (E0268, job 168077, still running; interim): the linear law
+  finishes 200 cycles on all three 2D test layers (the paper's law freezes on f* 0.3 seed 1);
+  at depth 10 both laws stop on an overlap (linear in cycle 9, paper in cycle 3); the 3D runs
+  and f* 0.3 seed 2 under the paper's law are still going. A timer collects them.
+
+### L0028 (inelastic collapse), the tilted pairs collapse under either restitution law, through friction; the nudge holds a lone ball where Chris estimated, a ball under a ball 50 times lower (ran Dec 4 11:09Z, started by Chris)
+
+Session summary: `sessions/2026-12-04-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md` (rewritten).
+
+- Two balls, exact (E0265): a vertical stack collapses under the paper's law and reaches lift-off
+  after a finite number of collisions under the linear law (1 - e = 0.3 u). The real stalled
+  pairs, tilted about 30 degrees, collapse under both laws: friction at the tilted contact makes
+  each pair collision come back about 4% slower and sooner, ending 0.8 to 1.4 time units before
+  lift-off; with friction off there is no collapse.
+- Linear law in the harder test cases (E0266, local and partial): the law acts from the first
+  cycle; two test layers finish 200 cycles, three of five cases were still in slow stretches when
+  stopped (2-CPU worker). The full runs are on Hatteras (E0268, job 168077).
+- Nudge (E0267): a lone ball settles at the speed where the nudge's energy per hit balances the
+  loss (about 4e-6, within 10% of Chris's estimate); a ball under a ball settles at about 9e-8
+  with about ten million plate events per time unit, and still finishes the cycle.
+
 ### L0028 (inelastic collapse), a lone ball stalls too once slow enough; two stacked balls collapse in exact arithmetic, twice as fast as one (ran Dec 4 03:33Z, started by Chris)
 
 Session summary: `sessions/2026-12-03-L0028-2.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
@@ -619,6 +648,20 @@ instruction (make it faster, don't stall).
 - Movie: sequel-data/runs/E0220/figures/calm-vs-usual-8cycles.gif; pinned frames:
   lines/L0024/pinned/calm-vs-usual-frames.png. Waiting for Chris to look.
 
+### Dec 4 findings (L0020, grapenuts tuning done: stiffness 1e10 with 20 kicks; started by the service, Dec 4 07:55Z)
+
+- The last run, Gamma 5 seed 2 at 60,000 spheres, completed 120 cycles with
+  no slowdown at 789 CPU seconds per cycle (E0229). Stiffness 1e10 with 20
+  kicks per contact time now has three surviving seeds at every condition and
+  is the cheapest setting that passes every check.
+- One seed of every check costs 33.3 CPU hours; Gamma 5 at 60,000 spheres is
+  524 to 789 CPU seconds per cycle across seeds. No energy-gaining
+  collisions; 0.17 to 1.8 percent of spring contacts end with a small net
+  gain, at most 0.03 percent of the contacts' net loss.
+- Next: nothing to run. Closing the line, and the seed-spread rule used at
+  60,000 spheres, Gamma 6 (D0197), are put to Chris. Summary:
+  `sessions/2026-12-04-L0020-2.json`.
+
 ### Dec 4 findings (L0020, second Gamma 5 seed at 60,000 spheres survives; started by the service, Dec 4 06:50Z)
 
 - Seed 3 of stiffness 1e10 with 20 kicks at 60,000 spheres, Gamma 5, f* 0.44
@@ -715,6 +758,17 @@ instruction (make it faster, don't stall).
   at stiffness 1e8 with 20 kicks (E0199). Three more seeds of sequel's engine
   there (E0212), to say whether the 1e8 excess is outside the engine's
   spread, and grapenuts at stiffness 1e10 with 20 kicks (E0213) are running.
+
+### Dec 4 findings (L0018, started by the service for job hatteras-166359)
+
+No instruction. Session summary: `sessions/2026-12-04-L0018.json`.
+The last resumed friction-off loop in the width-200 box (f\* 0.27, E0149)
+finished all 213 steps with no stop; its 127 resumed steps ran with friction
+zero, the costliest at 2.29 of 4 CPU-hours; whole loop 210.5 CPU-hours.
+All ten width-200 friction-off loops are complete, none stopped, as at width
+100, and E0149's outcome is written: supported
+(`evidence/E0149-results.json`). Next for L0018: an onset rule, then the
+registered onset test at both widths. Nothing is running for this line.
 
 ### Dec 3 findings (L0018, started by the service for job hatteras-166357)
 
@@ -868,6 +922,46 @@ method is stopped. Summary: `sessions/2026-12-01-L0009-2.json`.
   plate collision (first difference 1.1e-16 at t = 0.1); main's own plate
   search books 3.3e-15 inside the plate, which the overlap check refuses
   (D0185).
+
+### L0021 (checking Moon et al. 2004): with periodic sides, Moon's squares jump test gives stripes, no squares (ran Dec 4 14:15Z)
+
+Started by the service (job 167649 ended). Summary: `sessions/2026-12-04-L0021-3.json`.
+
+- Squares jump test with periodic sides (E0219), three seeds, 3000 cycles at
+  Gamma 3.0, f* 0.27, no friction: no seed forms squares. All three form
+  stripes half the box apart that keep their direction for the whole run and
+  wander slowly (about 2 D per 100 cycles), with weaker heaps across them,
+  like Moon's "unstable stripe-like structure". The registered rule says
+  "Moon supported"; its moving threshold (correlation 0.5 at 100 cycles)
+  sits just above the measured 0.39 to 0.44, so the stripe analysis (added
+  after the data) carries the description. With side walls (E0188) the
+  same test gave two fully rearranging seeds and one of standing squares.
+- All three seeds chose the same stripe direction; a direction bias of the
+  periodic engine is untested.
+- No runs left. The onset disagreement waits on a second contact method
+  (L0022); asked Chris whether to pause the line.
+
+### L0021 (checking Moon et al. 2004): second of three periodic-sides jump-test seeds finished (ran Dec 4 09:17Z)
+
+Started by the service (job 167643 ended). Summary: `sessions/2026-12-04-L0021-2.json`.
+
+- Squares jump test with periodic sides (E0219): seed 24 finished cleanly
+  (3000 cycles at Gamma 3.0, every energy audit passing, 37.1 CPU-hours,
+  A0957). Seed 26 at 2500 of 3000 cycles, ends about Dec 4 14:00Z; all
+  three judged together then. Nothing else to do this run.
+
+### L0021 (checking Moon et al. 2004): one of three periodic-sides jump-test seeds finished; checker's challenges answered (ran Dec 4 08:14Z)
+
+Started by the service (job 167645 ended). Summary: `sessions/2026-12-04-L0021.json`.
+
+- Squares jump test with periodic sides (E0219): seed 25 finished cleanly
+  (3000 cycles, 36.6 CPU-hours, A0956); seeds 24 and 26 at 2950 and 2400 of
+  3000 cycles. Judged together when the last ends, about Dec 4 14:00Z.
+- Seed 21 of the side-wall jump test holds a steady amplitude of about 1.4
+  from cycle 500 (no trend), not still growing; line state corrected
+  (`evidence/E0188-amplitude-trend.json`).
+- The 10 GB data volume, which the disk budgets do not watch, is blocker
+  B0021 (2.9 GB free).
 
 ### L0021 (checking Moon et al. 2004): periodic-sides squares jump test has reached Gamma 3.0 in all seeds (ran Dec 3 12:06Z)
 
@@ -1536,6 +1630,36 @@ Started by the service (job 166345 of E0149 ended). Summary:
 - Next: collect those four with `tools/collect_e0149.py` as they end (f\*
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
+
+### L0017 (slow loops), f\* 0.27 window, first two runs from above: squares hold at 1.775, break up at 1.75 (ran Dec 4 20:48Z)
+
+Started by the service (job 168003, E0260, ended; 168005 had also ended). Summary: `sessions/2026-12-04-L0017-3.json`.
+
+- Current state: coming down from squares at Gamma 1.8 (f\* 0.27, no
+  friction), squares hold at 1.775 through 1000 cycles (1.29 D, steady). At
+  1.75 they break up between about cycles 200 and 500, and two or three
+  isolated patches remain to cycle 1000 that flip between peak and crater
+  every cycle, like oscillons (term T0125); amplitude 0.487 D, unresolved by
+  the registered rule. Evidence `evidence/E0260-results.json`, snapshots
+  `evidence/E0260-snapshots.svg`; open triangles added to the pinned
+  amplitude plot. The way-down 1.725 and way-up 1.825 runs are still running.
+- Next: 1000 more cycles at 1.75 (E0270, Hatteras job 168136, about 16
+  CPU-hours) decide whether the patches last; collect 168008 and 168009 when
+  they end (they restart the line).
+
+### L0017 (slow loops), f\* 0.33 loop finished: no gap anywhere (ran Dec 4 12:48Z)
+
+Started by the service (job 167998, E0259, ended). Summary: `sessions/2026-12-04-L0017-2.json`.
+
+- Current state: the f\* 0.33 loop's last two way-down steps (Gamma 1.65 and
+  1.6) settled flat in 200 cycles, gaps +0.005 and +0.003 D over the last 100
+  cycles (E0259, 7.4 CPU-hours). The whole 25-step loop has no gap above
+  0.053 D; copied steps unchanged (46 checksums match). Evidence
+  `evidence/E0259-results.json`, `evidence/E0259-shape.json`; both pinned
+  figures redrawn with the whole loop. The rest of the line's state is as in
+  the run below.
+- Next: the four runs measuring the f\* 0.27 hysteresis window (E0260) are
+  still running on Hatteras and restart the line when they end.
 
 ### L0017 (slow loops), long runs at the square frequencies collected: the gaps hold (ran Dec 4 05:08Z)
 
@@ -3739,6 +3863,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Inelastic collapse (L0028), from the Dec 4 11:09Z run:** collect the Hatteras job of E0268
+  (linear-law test cases) and finish Chris's item 2; then the tilted pair with its second support
+  in the exact calculation and a capture rule for collapsing piles (`lines/L0028/progress.md`).
 - **Inelastic collapse (L0028), from the Dec 4 03:33Z run:** exact calculation for the real oblique
   pair (with friction and spin); then the error of capturing the bottom ball and the ball on it,
   as a capture rule for the contact-method lines (`lines/L0028/progress.md`).

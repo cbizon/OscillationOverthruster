@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-04",
+  "line_id": "L0028",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. It did Chris's three requests in his order and used his words 'collapse' and 'finite stall' as he defined them. Every number checked matches its evidence, and every stored file matches its checksum. The second request, the harder test cases under the linear law, is only partly answered, which the summary says: the local runs were stopped after about seven minutes of CPU each on a two-CPU worker, and the full runs are on Hatteras. One explanation goes further than the run tested. The state and the pinned page put the tilted pair's collapse down to 'friction at the tilted contact', but the friction-off check turned friction off at the plate too. And the pair calculation leaves out the top ball's other neighbours, which the state's 'real geometry' does not say.",
+  "findings": [
+    {
+      "title": "The collapse is put down to 'friction at the tilted contact', but the friction-off check also turned off friction between the bottom ball and the plate.",
+      "detail": "The tilted-pair calculation sets friction with one engine parameter. The engine uses that same coefficient for ball-ball and ball-plate collisions (the --mu flag of the oblique reference sets the engine's single friction coefficient). So the diagnostic run with friction off shows only that friction somewhere causes the collapse. It does not show which contact. The pinned page's mechanism ('each time the plate kicks the bottom disk up into the top disk, the top disk comes back a fixed fraction slower') could come from the plate's horizontal friction impulse on the bottom ball, projected onto the tilted pair normal, as easily as from friction at the pair contact. The line's state, the headline, PROGRAM.md and the open question to Chris all say 'at the tilted contact'. The question even offers 'the friction rule at vanishing approach speed' as a model change to test, so it matters which contact is at work.",
+      "action": "Rerun the tilted pair twice, once with friction off only at the pair contact and once only at the plate (a few seconds each). Then say which contact drives the collapse in the state, the pinned page and, if needed, a reworded question."
+    },
+    {
+      "title": "'In the stalled pairs' real geometry the model itself collapses' leaves out that the calculation has only two balls, with the top ball's other neighbours removed.",
+      "detail": "The tilted-pair reference has only the two balls of each pair (decision D0271), and the summary's departures say so. The contact sits about 30.6 degrees from vertical. Its tangent (0.59) is above the friction coefficient (0.5), and the top ball slides over the bottom one at 0.01 to 0.02 throughout. In the layer, that ball rests on other neighbours too, which would take part of the load and change the impulses. The geometric decay is well resolved: the ratio is 0.959 to 0.964 per collision over 11 to 13 decades, and the end times agree with where the engines failed to within a few thousandths. So the collapse of the two-ball cut-out is solid. Whether the pile collapses is the three-ball calculation the line's plan already lists. The state's first statement reads as settled for the real pile.",
+      "action": "Write 'in a two-ball cut-out of the stalled pairs' in the state's first statement and in the pinned table's heading until the calculation with the second support is done."
+    },
+    {
+      "title": "The linear-law answer leans on the last saved progress of runs stopped by hand, and the 3D runs had saved only near the start.",
+      "detail": "The local runs were stopped after 390 to 420 CPU seconds each. Their summary files hold the referee's last save. For the 3D case that save came at 17 to 20 CPU seconds and 3 to 4 million events, in cycle 15 under the paper's law and cycle 31 under the linear law. So 'the linear law runs further' rests, for 3D, on where each run was some 380 CPU seconds before it was stopped. The lowest-speed counters stop at the last ten-cycle boundary and say nothing about the slow stretches themselves, which is exactly where Chris asked for the lowest speeds. The summary marks the item 'partly' and states both limits. This is noted so the Hatteras collection does not reuse the local cycle numbers.",
+      "action": "When the Hatteras job (E0268) is collected, give finish or stall, events and CPU per cycle, and the lowest impact speeds from those runs only, including inside the slow stretches. Replace the local cycle numbers in the state."
+    },
+    {
+      "title": "The nudge runs stop at the end of the cycle (time 7.45), before lift-off (8.07), so 'still finishes the cycle' does not mean the pairs reach lift-off.",
+      "detail": "Every nudge run stops at 'end of cycle' at 7.4536. The tilted-pair collapse is judged against lift-off at 8.07, when the plate still pushes the balls. The measured settling speeds and event rates are what Chris asked for and match the evidence. But the state's 'the cycle finishes' and the summary's 'both pairs still finish the cycle, in about 2 million plate events' could be read as the nudge carrying a pile through to lift-off, which was not run.",
+      "action": "Say 'to the end of the cycle (before lift-off)' or run the pairs on to lift-off."
+    },
+    {
+      "title": "This run's tests wrote a pytest folder outside the program's folders.",
+      "detail": "~/.tmp/pytest-of-roborobo/pytest-36 was created at 11:11:53, two minutes into this run, when no other line was running. The summary mentions about 0.2 CPU hours of tests. A similar folder (pytest-35) dates from this line's previous run at 03:42.",
+      "action": "Point pytest's temporary folder under sequel-data/tmp (for example --basetemp) when running the engine's tests."
+    }
+  ],
+  "checked": [
+    "Each 'asked' entry copies Chris's Dec 3 22:28 instruction word for word, and the closed question is the earlier one, copied exactly.",
+    "All 112 data files of the three experiments (two-ball, linear-law test cases, nudge) match their recorded sizes and SHA-256 sums.",
+    "Registrations were stamped 11:16, before the data folders were first recorded (11:16 and 11:19), and the Hatteras registration came before its submission.",
+    "The two-ball numbers in the summary are in the evidence: 107,927 bounces for one ball; 277,570 plus 277,570 and 75,565 plus 20,878 for the stacks; 1,934 and 10,829 (paper's law) and 1,205 and 2,175 (linear law) for the projected pairs.",
+    "The tilted-pair figures are in the evidence: ratios 0.959 to 0.964, 11 to 13 decades resolved, end times 7.2743, 7.2769, 6.7045 and 6.7055 against lift-off at 8.0747. With friction off, the ratio is 0.995 and the time gaps grow.",
+    "The law acted: in each case the first difference is a ball-ball collision in the first cycle at impact speed 0.21 to 0.28, with each law's restitution applied to all digits.",
+    "The bulk comparison is in the evidence: centre-of-mass height, thickness and kinetic energy per cycle differ by 0.07 to 2.9 percent over the cycles both laws completed.",
+    "Nudge settling checks out: lone balls at 0.93 and 0.99 of the predicted speed (about 4e-6) and 1.08 and 1.01 of the predicted event rate; under a ball, 0.021 and 0.019 of the speed at 82 and 81 times the rate. Recomputing the predicted speed from the measured nudge height of 4.6e-16 gives about 4.1e-6.",
+    "Last review's challenges are answered: the words collapse and finite stall now follow Chris's definitions, the lone-ball threshold is restated for ball 68 only, the pair's rest after the freeze is marked as an extrapolation, and next and closes_when follow Chris's items.",
+    "The line's state has six statements and was rewritten rather than added to, and next holds no questions.",
+    "The run proposed no claims, and the line has no open claims or blockers of its own.",
+    "program check passes. Its two warnings concern other lines' data folders, and the latest approval is from December 2.",
+    "Scratch is empty, no process of this line is still running locally, and the Hatteras job is mirrored with logs for all ten runs. The data folder is 3.8 GB of a 15 GB limit, and the home disk has 54 GB free against a 40 GB floor. The data volume's 2.9 GB free is the open blocker B0021, which the summary lists."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "Two-ball exact calculation. The bottom ball plus one ball resting on it, on the plate, in the plate-frame reference: first stacked vertically with normal collisions only, then in the real oblique geometry of the stalled pairs. Do it under two restitution laws: the paper's (1 - e = 0.3 u^0.75) and a linear one (1 - e = 0.3 u for u < 1, 0.7 above). For each, tell me: is it a collapse (the flight times sum to a finite time before lift-off) or a stall (a finite number of events before lift-off)? If a stall, how many events, and what is the lowest impact speed reached, compared with the speed below which round-off makes collisions elastic.",
+      "verdict": "answered",
+      "finding": "All four combinations were done. For every stall, the run gives the event count and the lowest speed against the elastic floor. The tilted case is a two-ball cut-out without the top ball's other neighbours, and which friction contact drives its collapse is not isolated (see findings)."
+    },
+    {
+      "asked": "Run the harder test cases with the linear law (1 - e = 0.3 u), contact method off, no nudge. Cases: the three 2D test layers of L0023 (f* 0.3 seeds 1 and 2, f* 0.4 seed 1), 2D Gamma 5 f* 0.3 depth 10 seed 1 (where the nudge overlaps at cycle 163), and Gamma 5 f* 0.44. Use main's plate-search choices, not the zero-gap booking, so a freeze from the booking does not hide the answer. For each: does it finish, stall or stop; events and CPU per cycle; the lowest impact speeds reached; and how the bulk (layer height and energy per cycle) compares with the same case under the paper's law for the cycles both complete. Show first that the law acted: the first collision where the two laws differ.",
+      "verdict": "partly",
+      "finding": "The law acted, and the bulk comparison is done. Finish or stall is settled for two of five cases. Lowest speeds inside the slow stretches are missing. The full runs are on Hatteras. The summary marks it 'partly'."
+    },
+    {
+      "asked": "Is the collapse why the nudge works? Put the squeezed ball alone, and the stalled two-ball pairs, in the nudge engine. My expectation to test: the nudge sets a floor on bounce duration (about sqrt(2 delta / G)) and the impact speed settles where the energy added per hit (G delta) balances the loss (0.3 u^2.75), near 5e-6. Report the speed it settles at, the events per time unit, and whether that matches.",
+      "verdict": "answered",
+      "finding": "Settling speed, event rate and the comparison with Chris's estimate are reported for all four cases and match the evidence. The bounce-time floor is shown not to bind for a lone ball. The runs stop at the end of the cycle, before lift-off."
+    },
+    {
+      "asked": "Also fix what the checker found: restate that a lone ball does stall once it is slow enough (the ball 68 start at 9.7e-7), add that run to the evidence, and commit the plate-search patch to the branch.",
+      "verdict": "answered",
+      "finding": "Done in the run before this one; this run fixed the wording in the pinned page and the state."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "strained",
+    "assessment": "The run finished in 64 minutes, inside its limit. The worker's two-CPU quota, though it reports 40 cores, kept the ten test-case runs from reaching their caps, so Chris's second item moved to Hatteras and is only partly answered tonight.",
+    "discrepancies": [
+      "This Linux worker has no pmset or ps, so sleep and wake and per-process CPU time can't be checked. The CPU figure of 1.6 hours is partly estimated, and the summary says so.",
+      "The summary says some stray runs from an older code version were started and then stopped before they wrote results. No such process is still running, but whether they wrote anything can't be checked after the fact."
+    ]
+  }
+}

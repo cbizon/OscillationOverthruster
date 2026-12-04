@@ -1,6 +1,6 @@
 # Wider box: how far each loop got in Gamma, width 200 against the paper's width 100
 
-Updated 2026-12-03 from evidence/E0076-results.json, evidence/E0075-results.json, evidence/E0074-results.json and evidence/E0149-results.json (friction-off loops resumed after the cancel), by tools/l0018_pinned_ranges.py. One seed per box and f*.
+Updated 2026-12-04 from evidence/E0076-results.json, evidence/E0075-results.json, evidence/E0074-results.json and evidence/E0149-results.json (friction-off loops resumed after the cancel), by tools/l0018_pinned_ranges.py. One seed per box and f*.
 
 Each loop changes Gamma (peak plate acceleration over gravity) in steps of 0.05 and holds 25 cycles a step. The *floor* is the lowest Gamma completed going down, the *top* the highest completed going up; in brackets is why the next step stopped and at what Gamma: a CPU cap (the step ran out of its CPU-time allowance, so the stop measures the budget, not the physics), an overlap (two spheres found overlapping) or a stall (simulated time stopped advancing). Width 200 holds four times as many spheres (240000 against 60000) at the same depth.
 
@@ -40,7 +40,7 @@ Step CPU caps: width 200 2 CPU-hours down and 8 up; width 100 0.5 both ways, and
 
 ## Friction off (E0074 at width 200, E0060 at width 100), Gamma 1.7 to 7.0 and back
 
-Width 100 completed all 213 steps at every f*. No step has stopped at width 200 either. Seven width-200 loops were cancelled when they passed the 100 CPU-hour per-run limit and are being run to the end from their last completed step (E0149, friction set to zero at run time in the main engine); a row says "running again" until its loop is collected.
+Width 100 completed all 213 steps at every f*, and so did width 200: no step stopped at either width. Seven width-200 loops were cancelled when they passed the 100 CPU-hour per-run limit and were then run to the end from their last completed step (E0149, friction set to zero at run time in the main engine); their CPU-hours add the run before the cancel and the run after it.
 
 | f* | width 200 | last completed step (Gamma, leg) | CPU-hours | cost a step, width 200 over width 100 (median up) |
 |---|---|---|---|---|
@@ -53,6 +53,6 @@ Width 100 completed all 213 steps at every f*. No step has stopped at width 200 
 | 0.38 | all 213 steps (finished after resuming) | 1.7 (down) | 146.3 | 9.7 |
 | 0.33 | all 213 steps (finished after resuming) | 1.7 (down) | 170.2 | 9.7 |
 | 0.30 | all 213 steps (finished after resuming) | 1.7 (down) | 187.5 | 11.0 |
-| 0.27 | running again: 197 of 213 steps done at 2026-12-03T17:03Z, no stop | 2.5 (down) | 101.1 before the cancel | 10.8 (before the cancel) |
+| 0.27 | all 213 steps (finished after resuming) | 1.7 (down) | 210.4 | 10.6 |
 
 Where the spatial pattern appears (the registered test of these experiments) is not yet measured at either width.

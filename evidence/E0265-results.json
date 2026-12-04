@@ -1,0 +1,1141 @@
+{
+ "experiment_id": "E0265",
+ "line_id": "L0028",
+ "artifact": "A0959",
+ "data_dir": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265",
+ "code": "method/collapse 431a34c (tools/l0028_two_ref.py --alpha, l0028_pair_start.py, l0028_oblique_ref.py, l0028_e0265_e0267_summary.py); collision arithmetic from main 5d14505 granular/edmd.py",
+ "reading": "Collapse = flight times sum to a finite time before lift-off; finite stall = finite number of events before lift-off (Chris, Dec 3). VERTICAL (head-on only, l0028_two_ref.py): linear law, every start reaches lift-off (finite stall): one ball from 1e-5 at 6.67, 107,927 bounces, lowest 5.6e-7; made-up stacks 277,570+277,570 and 75,565+20,878 events, lowest plate 4.0e-7 and 6.8e-7. Real pairs projected on the vertical reach lift-off under both laws (paper: 1,376+558 and 7,111+3,718 events, lowest 3.6e-5 and 4.2e-6; linear: 839+366 and 1,353+822). Paper-law made-up stacks collapse (E0256). OBLIQUE (l0028_oblique_ref.py, the engine's collision rules with friction mu 0.5 and rolling limit 0.35, two disks): under both laws the pair's normal approach speed falls by 0.959-0.964 per pair collision over 11-13 decades and the time gaps between pair collisions by the same ratio: a geometric series ending at 7.2743 (5 and 12, paper), 7.2769 (5 and 12, linear), 6.7045 (68 and 69, paper), 6.7055 (68 and 69, linear), lift-off 8.0747: collapse under both laws. Then the reference reaches its own round-off floor (normal speed below 100 x 1.1e-16 x tangential speed ~0.01-0.02; D0274); the remaining ~3 million events are rounding. With friction switched off (mu 0, diagnostic only) there is no collapse: per-collision ratio 0.995, time gaps growing, the top disk slides off (68 and 69: reaches the plate at 7.994); the 5-and-12 frictionless runs end in NaN after the top disk passes the side (the tool has no top-disk/plate collision), after their resolvable part. Engines on the same cut-outs (E0254): main reached its 5-million-event cap at 7.27448 (5 and 12) and 6.70207 (68 and 69); the test layers' engine stopped on an overlap at 7.27329 (5 and 12).",
+ "results": {
+  "made_t6.67_a1": {
+   "stop": "lift-off or end",
+   "t_end": 8.074426861546993,
+   "t_lift_off": 8.074699999996726,
+   "plate_events": 277570,
+   "pair_events": 277570,
+   "zero_time_events": 3,
+   "gap_clamps": 0,
+   "max_clamp": 0.0,
+   "min_plate_impact": 4.015792676369484e-07,
+   "min_pair_impact": 3.599957788466557e-16,
+   "zero_speed_plate_touches": 0,
+   "alpha": 1.0,
+   "fit": {
+    "c": 0.011041466800609755,
+    "n": 482,
+    "W_range": [
+     0.03779836044937892,
+     0.0585710582825629
+    ],
+    "t_range": [
+     6.827021486533047,
+     8.044127762243596
+    ],
+    "max_resid_over_span": 0.3894140510305674
+   },
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 9.827080031264011e-11,
+    "s1": -1.4810191488827442e-09,
+    "h2": 0.0,
+    "s2": 1.4913950013304168e-07
+   },
+   "start": null,
+   "args": {
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "t0": 6.67,
+    "h1": 0.0,
+    "s1": 1e-05,
+    "h2": 0.0,
+    "s2": 0.0,
+    "single": false,
+    "alpha": 1.0,
+    "max_events": 300000000,
+    "e_stop": 1e-30,
+    "log_every": 1000,
+    "fit": null,
+    "freeze": null
+   },
+   "lowest_impact_over_elastic_floor": 1.7999788942332784e-07,
+   "reached_lift_off": true,
+   "events_per_time_last_tenth": 324033.23237763677
+  },
+  "made_t7.0_a1": {
+   "stop": "lift-off or end",
+   "t_end": 8.073859373199742,
+   "t_lift_off": 8.074699999997495,
+   "plate_events": 75565,
+   "pair_events": 20878,
+   "zero_time_events": 0,
+   "gap_clamps": 0,
+   "max_clamp": 0.0,
+   "min_plate_impact": 6.765821311584003e-07,
+   "min_pair_impact": 5.790996707315269e-06,
+   "zero_speed_plate_touches": 0,
+   "alpha": 1.0,
+   "fit": {
+    "c": 0.021744273715374414,
+    "n": 77,
+    "W_range": [
+     0.06671113155464867,
+     0.0864950569099752
+    ],
+    "t_range": [
+     7.14842088085181,
+     7.99178353381261
+    ],
+    "max_resid_over_span": 0.3448132353487293
+   },
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": 6.765819938293863e-07,
+    "h2": 6.35709436502218e-09,
+    "s2": 8.650231663257959e-07
+   },
+   "start": null,
+   "args": {
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "t0": 7.0,
+    "h1": 0.0,
+    "s1": 1e-05,
+    "h2": 1e-09,
+    "s2": -3e-05,
+    "single": false,
+    "alpha": 1.0,
+    "max_events": 300000000,
+    "e_stop": 1e-30,
+    "log_every": 1000,
+    "fit": null,
+    "freeze": null
+   },
+   "lowest_impact_over_elastic_floor": 338.29106557920016,
+   "reached_lift_off": true,
+   "events_per_time_last_tenth": 92342.25634565335
+  },
+  "obliqueB_a0.75": {
+   "stop": "max events",
+   "t_end": 6.704486491542815,
+   "t_lift_off": 8.074699999996735,
+   "plate_events": 2998897,
+   "pair_events": 1103,
+   "zero_time_events": 0,
+   "gap_clamps": null,
+   "max_clamp": null,
+   "min_plate_impact": 3.2682740380488077e-19,
+   "min_pair_impact": 1.734723475976807e-18,
+   "zero_speed_plate_touches": null,
+   "alpha": null,
+   "fit": null,
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": 3.268274038048794e-19,
+    "vx0": -0.008849725228485655,
+    "h2": 5.148222524425692e-35,
+    "angle_deg": 30.574512808499758,
+    "rvx": 0.016811850293180435,
+    "rvz": -0.009932409072603158
+   },
+   "start": {
+    "t0": 6.6736,
+    "h1": 2.6458091939574047e-08,
+    "s1": 0.001260251201273599,
+    "vx0": -0.004317480081726342,
+    "h2": 3.604843201721053e-08,
+    "angle_deg": 30.562553344972375,
+    "rvx": -0.0067350644361527335,
+    "rvz": -0.0009167525754369965,
+    "W": [
+     [
+      0.0,
+      -0.009596767826101202,
+      0.0
+     ],
+     [
+      0.0,
+      -0.008136668035765291,
+      0.0
+     ]
+    ],
+    "radii": [
+     0.4968500356430737,
+     0.5003733590461074
+    ],
+    "masses": [
+     0.9812190311253288,
+     1.0022418274567328
+    ]
+   },
+   "args": {
+    "engine": "/Users/bizon/Projects/experiments/sequel.L0028",
+    "state": "/Users/bizon/Projects/experiments/sequel-data/runs/E0254/state_box_t6.6736.npz",
+    "balls": "68,69",
+    "alpha": 0.75,
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "max_events": 3000000,
+    "e_stop": 1e-30,
+    "log_every": 1000
+   },
+   "lowest_impact_over_elastic_floor": 1.6341370190244037e-10,
+   "reached_lift_off": false,
+   "events_per_time_last_tenth": 3.32440268351757e+18,
+   "oblique_analysis": {
+    "pair_collisions_logged": 1103,
+    "resolvable_prefix": 772,
+    "w_first": 0.004214029227987461,
+    "w_at_prefix_end": 4.215378046623641e-16,
+    "t_at_prefix_end": 6.704486491541911,
+    "tangential_speed_at_prefix_end": 0.01952667560712077,
+    "plate_events_in_prefix": 1268,
+    "w_ratio_per_pair_collision_fit": 0.9641398153436815,
+    "time_gap_ratio_per_pair_collision_fit": 0.9646475277503492,
+    "accumulation_time_extrapolated": 6.704486491541935,
+    "decades_of_w_resolved": 12.999861014072117,
+    "t_lift_off": 8.074699999996735
+   }
+  },
+  "obliqueB_a1": {
+   "stop": "max events",
+   "t_end": 6.7054661375875995,
+   "t_lift_off": 8.074699999996735,
+   "plate_events": 2999124,
+   "pair_events": 876,
+   "zero_time_events": 0,
+   "gap_clamps": null,
+   "max_clamp": null,
+   "min_plate_impact": 7.288317798357607e-19,
+   "min_pair_impact": 1.734723475976807e-18,
+   "zero_speed_plate_touches": null,
+   "alpha": null,
+   "fit": null,
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": 7.28831779836174e-19,
+    "vx0": -0.008986226062067372,
+    "h2": 1.0434838733170086e-29,
+    "angle_deg": 30.575662939029105,
+    "rvx": 0.017518397762759503,
+    "rvz": -0.010350310374790873
+   },
+   "start": {
+    "t0": 6.6736,
+    "h1": 2.6458091939574047e-08,
+    "s1": 0.001260251201273599,
+    "vx0": -0.004317480081726342,
+    "h2": 3.604843201721053e-08,
+    "angle_deg": 30.562553344972375,
+    "rvx": -0.0067350644361527335,
+    "rvz": -0.0009167525754369965,
+    "W": [
+     [
+      0.0,
+      -0.009596767826101202,
+      0.0
+     ],
+     [
+      0.0,
+      -0.008136668035765291,
+      0.0
+     ]
+    ],
+    "radii": [
+     0.4968500356430737,
+     0.5003733590461074
+    ],
+    "masses": [
+     0.9812190311253288,
+     1.0022418274567328
+    ]
+   },
+   "args": {
+    "engine": "/Users/bizon/Projects/experiments/sequel.L0028",
+    "state": "/Users/bizon/Projects/experiments/sequel-data/runs/E0254/state_box_t6.6736.npz",
+    "balls": "68,69",
+    "alpha": 1.0,
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "max_events": 3000000,
+    "e_stop": 1e-30,
+    "log_every": 1000
+   },
+   "lowest_impact_over_elastic_floor": 3.644158899178803e-10,
+   "reached_lift_off": false,
+   "events_per_time_last_tenth": 1.4942129082831631e+18,
+   "oblique_analysis": {
+    "pair_collisions_logged": 876,
+    "resolvable_prefix": 730,
+    "w_first": 0.004214029227987461,
+    "w_at_prefix_end": 4.2327252813834093e-16,
+    "t_at_prefix_end": 6.7054661375855895,
+    "tangential_speed_at_prefix_end": 0.02034755968239484,
+    "plate_events_in_prefix": 1147,
+    "w_ratio_per_pair_collision_fit": 0.9643580817593241,
+    "time_gap_ratio_per_pair_collision_fit": 0.9646212794000226,
+    "accumulation_time_extrapolated": 6.7054661375856135,
+    "decades_of_w_resolved": 12.9980774613317,
+    "t_lift_off": 8.074699999996735
+   }
+  },
+  "obliqueB_mu0_a1": {
+   "stop": "top disk reached the plate",
+   "t_end": 7.9941889804341955,
+   "t_lift_off": 8.074699999996735,
+   "plate_events": 1284,
+   "pair_events": 265,
+   "zero_time_events": 0,
+   "gap_clamps": null,
+   "max_clamp": null,
+   "min_plate_impact": 0.0001713588202453646,
+   "min_pair_impact": 3.101996582205446e-05,
+   "zero_speed_plate_touches": null,
+   "alpha": null,
+   "fit": null,
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": 0.00017135001109178186,
+    "vx0": -0.307408379378985,
+    "h2": 0.15557532459581846,
+    "angle_deg": 89.94584157371553,
+    "rvx": 0.5930891684778365,
+    "rvz": -1.1295594710075554
+   },
+   "start": {
+    "t0": 6.6736,
+    "h1": 2.6458091939574047e-08,
+    "s1": 0.001260251201273599,
+    "vx0": -0.004317480081726342,
+    "h2": 3.604843201721053e-08,
+    "angle_deg": 30.562553344972375,
+    "rvx": -0.0067350644361527335,
+    "rvz": -0.0009167525754369965,
+    "W": [
+     [
+      0.0,
+      -0.009596767826101202,
+      0.0
+     ],
+     [
+      0.0,
+      -0.008136668035765291,
+      0.0
+     ]
+    ],
+    "radii": [
+     0.4968500356430737,
+     0.5003733590461074
+    ],
+    "masses": [
+     0.9812190311253288,
+     1.0022418274567328
+    ]
+   },
+   "args": {
+    "engine": "/Users/bizon/Projects/experiments/sequel.L0028",
+    "state": "/Users/bizon/Projects/experiments/sequel-data/runs/E0254/state_box_t6.6736.npz",
+    "balls": "68,69",
+    "alpha": 1.0,
+    "mu": 0.0,
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "max_events": 3000000,
+    "e_stop": 1e-30,
+    "log_every": 1000
+   },
+   "lowest_impact_over_elastic_floor": 15509.982911027231,
+   "reached_lift_off": false,
+   "events_per_time_last_tenth": 645.8488078954866,
+   "oblique_analysis": {
+    "pair_collisions_logged": 265,
+    "resolvable_prefix": 265,
+    "w_first": 0.004214029227987461,
+    "w_at_prefix_end": 0.0014410545679585107,
+    "t_at_prefix_end": 7.290009340543142,
+    "tangential_speed_at_prefix_end": 0.876250920251531,
+    "plate_events_in_prefix": 543,
+    "w_ratio_per_pair_collision_fit": 0.9953801372633635,
+    "time_gap_ratio_per_pair_collision_fit": 1.0076345337653834,
+    "decades_of_w_resolved": 0.4660171170780999,
+    "t_lift_off": 8.074699999996735
+   }
+  },
+  "obliqueP_a0.75": {
+   "stop": "max events",
+   "t_end": 7.274272870035241,
+   "t_lift_off": 8.074699999998048,
+   "plate_events": 2999107,
+   "pair_events": 893,
+   "zero_time_events": 0,
+   "gap_clamps": null,
+   "max_clamp": null,
+   "min_plate_impact": 1.44493935601356e-19,
+   "min_pair_impact": 8.673617379884035e-19,
+   "zero_speed_plate_touches": null,
+   "alpha": null,
+   "fit": null,
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": 1.4449393560135567e-19,
+    "vx0": 0.013013188258116279,
+    "h2": 5.775070318656644e-31,
+    "angle_deg": -30.5664312390335,
+    "rvx": 0.011954125258452382,
+    "rvz": 0.007060199921267729
+   },
+   "start": {
+    "t0": 7.237,
+    "h1": 2.265546106272609e-08,
+    "s1": -0.0005068582974909752,
+    "vx0": 0.010142023343864624,
+    "h2": 1.4460293784601674e-06,
+    "angle_deg": -30.61585134164553,
+    "rvx": 0.02803593416388024,
+    "rvz": 0.01683279048468389,
+    "W": [
+     [
+      0.0,
+      0.020005253698245934,
+      0.0
+     ],
+     [
+      0.0,
+      0.04743289763368361,
+      0.0
+     ]
+    ],
+    "radii": [
+     0.5004903327926988,
+     0.5021285432605539
+    ],
+    "masses": [
+     1.002944882814275,
+     1.0128257050705345
+    ]
+   },
+   "args": {
+    "engine": "/Users/bizon/Projects/experiments/sequel.L0028",
+    "state": "/Users/bizon/Projects/experiments/sequel-data/runs/E0254/state_piston_t7.237.npz",
+    "balls": "5,12",
+    "alpha": 0.75,
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "max_events": 3000000,
+    "e_stop": 1e-30,
+    "log_every": 1000
+   },
+   "lowest_impact_over_elastic_floor": 7.2246967800678e-11,
+   "reached_lift_off": false,
+   "events_per_time_last_tenth": 4.494592428115755e+18,
+   "oblique_analysis": {
+    "pair_collisions_logged": 893,
+    "resolvable_prefix": 647,
+    "w_first": 0.0017478120663556342,
+    "w_at_prefix_end": 1.3996616365918868e-14,
+    "t_at_prefix_end": 7.27427287003441,
+    "tangential_speed_at_prefix_end": 0.013883354552310384,
+    "plate_events_in_prefix": 1026,
+    "w_ratio_per_pair_collision_fit": 0.9585256156577328,
+    "time_gap_ratio_per_pair_collision_fit": 0.9587538658961482,
+    "accumulation_time_extrapolated": 7.2742728700347605,
+    "decades_of_w_resolved": 11.096471674094229,
+    "t_lift_off": 8.074699999998048
+   }
+  },
+  "obliqueP_a1": {
+   "stop": "max events",
+   "t_end": 7.276889430619492,
+   "t_lift_off": 8.074699999998048,
+   "plate_events": 2999085,
+   "pair_events": 915,
+   "zero_time_events": 0,
+   "gap_clamps": null,
+   "max_clamp": null,
+   "min_plate_impact": 3.8415568341201264e-19,
+   "min_pair_impact": 8.673617379884035e-19,
+   "zero_speed_plate_touches": null,
+   "alpha": null,
+   "fit": null,
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": 3.841556834121078e-19,
+    "vx0": 0.013229147480287896,
+    "h2": 1.5405414617985851e-30,
+    "angle_deg": -30.564457571323647,
+    "rvx": 0.010830129394274971,
+    "rvz": 0.006395855981342259
+   },
+   "start": {
+    "t0": 7.237,
+    "h1": 2.265546106272609e-08,
+    "s1": -0.0005068582974909752,
+    "vx0": 0.010142023343864624,
+    "h2": 1.4460293784601674e-06,
+    "angle_deg": -30.61585134164553,
+    "rvx": 0.02803593416388024,
+    "rvz": 0.01683279048468389,
+    "W": [
+     [
+      0.0,
+      0.020005253698245934,
+      0.0
+     ],
+     [
+      0.0,
+      0.04743289763368361,
+      0.0
+     ]
+    ],
+    "radii": [
+     0.5004903327926988,
+     0.5021285432605539
+    ],
+    "masses": [
+     1.002944882814275,
+     1.0128257050705345
+    ]
+   },
+   "args": {
+    "engine": "/Users/bizon/Projects/experiments/sequel.L0028",
+    "state": "/Users/bizon/Projects/experiments/sequel-data/runs/E0254/state_piston_t7.237.npz",
+    "balls": "5,12",
+    "alpha": 1.0,
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "max_events": 3000000,
+    "e_stop": 1e-30,
+    "log_every": 1000
+   },
+   "lowest_impact_over_elastic_floor": 1.9207784170600632e-10,
+   "reached_lift_off": false,
+   "events_per_time_last_tenth": 1.6871593198632714e+18,
+   "oblique_analysis": {
+    "pair_collisions_logged": 915,
+    "resolvable_prefix": 790,
+    "w_first": 0.0017496164479734004,
+    "w_at_prefix_end": 1.968911145233676e-16,
+    "t_at_prefix_end": 7.276889430617712,
+    "tangential_speed_at_prefix_end": 0.012577705531250736,
+    "plate_events_in_prefix": 1305,
+    "w_ratio_per_pair_collision_fit": 0.9615822553041651,
+    "time_gap_ratio_per_pair_collision_fit": 0.9621901949904011,
+    "accumulation_time_extrapolated": 7.276889430617734,
+    "decades_of_w_resolved": 12.948716735454543,
+    "t_lift_off": 8.074699999998048
+   }
+  },
+  "obliqueP_mu0_a0.75": {
+   "stop": "max events",
+   "t_end": NaN,
+   "t_lift_off": 8.074699999998048,
+   "plate_events": 2999647,
+   "pair_events": 353,
+   "zero_time_events": 0,
+   "gap_clamps": null,
+   "max_clamp": null,
+   "min_plate_impact": 0.00011596917871934363,
+   "min_pair_impact": 4.5557441130023024e-05,
+   "zero_speed_plate_touches": null,
+   "alpha": null,
+   "fit": null,
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": NaN,
+    "vx0": NaN,
+    "h2": NaN,
+    "angle_deg": -135.0,
+    "rvx": NaN,
+    "rvz": NaN
+   },
+   "start": {
+    "t0": 7.237,
+    "h1": 2.265546106272609e-08,
+    "s1": -0.0005068582974909752,
+    "vx0": 0.010142023343864624,
+    "h2": 1.4460293784601674e-06,
+    "angle_deg": -30.61585134164553,
+    "rvx": 0.02803593416388024,
+    "rvz": 0.01683279048468389,
+    "W": [
+     [
+      0.0,
+      0.020005253698245934,
+      0.0
+     ],
+     [
+      0.0,
+      0.04743289763368361,
+      0.0
+     ]
+    ],
+    "radii": [
+     0.5004903327926988,
+     0.5021285432605539
+    ],
+    "masses": [
+     1.002944882814275,
+     1.0128257050705345
+    ]
+   },
+   "args": {
+    "engine": "/Users/bizon/Projects/experiments/sequel.L0028",
+    "state": "/Users/bizon/Projects/experiments/sequel-data/runs/E0254/state_piston_t7.237.npz",
+    "balls": "5,12",
+    "alpha": 0.75,
+    "mu": 0.0,
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "max_events": 3000000,
+    "e_stop": 1e-30,
+    "log_every": 1000
+   },
+   "lowest_impact_over_elastic_floor": 22778.72056501151,
+   "reached_lift_off": false,
+   "events_per_time_last_tenth": 450.38120642508375,
+   "oblique_analysis": {
+    "pair_collisions_logged": 353,
+    "resolvable_prefix": 353,
+    "w_first": 0.0017312521609657832,
+    "w_at_prefix_end": 0.00034904455852161065,
+    "t_at_prefix_end": 7.9181274574176665,
+    "tangential_speed_at_prefix_end": -0.40254773785513176,
+    "plate_events_in_prefix": 657,
+    "w_ratio_per_pair_collision_fit": 0.9955019083640426,
+    "time_gap_ratio_per_pair_collision_fit": 1.0066418480627723,
+    "decades_of_w_resolved": 0.6954794565981254,
+    "t_lift_off": 8.074699999998048
+   }
+  },
+  "obliqueP_mu0_a1": {
+   "stop": "max events",
+   "t_end": NaN,
+   "t_lift_off": 8.074699999998048,
+   "plate_events": 2999730,
+   "pair_events": 270,
+   "zero_time_events": 0,
+   "gap_clamps": null,
+   "max_clamp": null,
+   "min_plate_impact": 0.0001322016425818113,
+   "min_pair_impact": 9.050273485844418e-05,
+   "zero_speed_plate_touches": null,
+   "alpha": null,
+   "fit": null,
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": NaN,
+    "vx0": NaN,
+    "h2": NaN,
+    "angle_deg": -135.0,
+    "rvx": NaN,
+    "rvz": NaN
+   },
+   "start": {
+    "t0": 7.237,
+    "h1": 2.265546106272609e-08,
+    "s1": -0.0005068582974909752,
+    "vx0": 0.010142023343864624,
+    "h2": 1.4460293784601674e-06,
+    "angle_deg": -30.61585134164553,
+    "rvx": 0.02803593416388024,
+    "rvz": 0.01683279048468389,
+    "W": [
+     [
+      0.0,
+      0.020005253698245934,
+      0.0
+     ],
+     [
+      0.0,
+      0.04743289763368361,
+      0.0
+     ]
+    ],
+    "radii": [
+     0.5004903327926988,
+     0.5021285432605539
+    ],
+    "masses": [
+     1.002944882814275,
+     1.0128257050705345
+    ]
+   },
+   "args": {
+    "engine": "/Users/bizon/Projects/experiments/sequel.L0028",
+    "state": "/Users/bizon/Projects/experiments/sequel-data/runs/E0254/state_piston_t7.237.npz",
+    "balls": "5,12",
+    "alpha": 1.0,
+    "mu": 0.0,
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "max_events": 3000000,
+    "e_stop": 1e-30,
+    "log_every": 1000
+   },
+   "lowest_impact_over_elastic_floor": 45251.36742922209,
+   "reached_lift_off": false,
+   "events_per_time_last_tenth": 309.25036383889784,
+   "oblique_analysis": {
+    "pair_collisions_logged": 270,
+    "resolvable_prefix": 270,
+    "w_first": 0.0017330565592198616,
+    "w_at_prefix_end": 0.0004347489506529856,
+    "t_at_prefix_end": 7.898868735058291,
+    "tangential_speed_at_prefix_end": -0.39958364433437116,
+    "plate_events_in_prefix": 528,
+    "w_ratio_per_pair_collision_fit": 0.9952400236233272,
+    "time_gap_ratio_per_pair_collision_fit": 1.0098740939504127,
+    "decades_of_w_resolved": 0.6005741939499818,
+    "t_lift_off": 8.074699999998048
+   }
+  },
+  "pairB_a0.75": {
+   "stop": "lift-off or end",
+   "t_end": 8.074583520451563,
+   "t_lift_off": 8.074699999996735,
+   "plate_events": 7111,
+   "pair_events": 3718,
+   "zero_time_events": 0,
+   "gap_clamps": 0,
+   "max_clamp": 0.0,
+   "min_plate_impact": 4.161186383020484e-06,
+   "min_pair_impact": 9.831070970165801e-06,
+   "zero_speed_plate_touches": 0,
+   "alpha": 0.75,
+   "fit": {
+    "c": 0.08471592115862768,
+    "n": 1829,
+    "W_range": [
+     0.11176241708350684,
+     0.2244774048900636
+    ],
+    "t_range": [
+     6.754003239377307,
+     7.669316740734247
+    ],
+    "max_resid_over_span": 0.04419322994249669
+   },
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 2.051807343624338e-09,
+    "s1": 3.8879020055565405e-06,
+    "h2": 0.0,
+    "s2": 9.830553157451968e-06
+   },
+   "start": null,
+   "args": {
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "t0": 6.6736,
+    "h1": 2.6458091939574047e-08,
+    "s1": 0.001260251201273599,
+    "h2": 3.604843201721053e-08,
+    "s2": -0.00421402947198147,
+    "single": false,
+    "alpha": 0.75,
+    "max_events": 300000000,
+    "e_stop": 1e-30,
+    "log_every": 1000,
+    "fit": null,
+    "freeze": null
+   },
+   "lowest_impact_over_elastic_floor": 2080.593191510242,
+   "reached_lift_off": true,
+   "events_per_time_last_tenth": 10607.277365983935
+  },
+  "pairB_a1": {
+   "stop": "lift-off or end",
+   "t_end": 8.05977736179586,
+   "t_lift_off": 8.074699999996735,
+   "plate_events": 1353,
+   "pair_events": 822,
+   "zero_time_events": 0,
+   "gap_clamps": 0,
+   "max_clamp": 0.0,
+   "min_plate_impact": 0.00017528102759249275,
+   "min_pair_impact": 0.000359081229249019,
+   "zero_speed_plate_touches": 0,
+   "alpha": 1.0,
+   "fit": {
+    "c": 0.031834230558938886,
+    "n": 1687,
+    "W_range": [
+     0.1916329583693022,
+     0.23382360053956078
+    ],
+    "t_range": [
+     6.777553756470988,
+     7.700519325330324
+    ],
+    "max_resid_over_span": 0.11931535110535049
+   },
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": 0.0001752718105609026,
+    "h2": 2.2242961846852198e-06,
+    "s2": 0.00011864405380976778
+   },
+   "start": null,
+   "args": {
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "t0": 6.6736,
+    "h1": 2.6458091939574047e-08,
+    "s1": 0.001260251201273599,
+    "h2": 3.604843201721053e-08,
+    "s2": -0.00421402947198147,
+    "single": false,
+    "alpha": 1.0,
+    "max_events": 300000000,
+    "e_stop": 1e-30,
+    "log_every": 1000,
+    "fit": null,
+    "freeze": null
+   },
+   "lowest_impact_over_elastic_floor": 87640.51379624636,
+   "reached_lift_off": true,
+   "events_per_time_last_tenth": 1242.291310459754
+  },
+  "pairP_a0.75": {
+   "stop": "lift-off or end",
+   "t_end": 8.068336001986049,
+   "t_lift_off": 8.074699999998048,
+   "plate_events": 1376,
+   "pair_events": 558,
+   "zero_time_events": 0,
+   "gap_clamps": 0,
+   "max_clamp": 0.0,
+   "min_plate_impact": 3.644608412028006e-05,
+   "min_pair_impact": 0.0001637274814972731,
+   "zero_speed_plate_touches": 0,
+   "alpha": 0.75,
+   "fit": {
+    "c": 0.1338749076770122,
+    "n": 1738,
+    "W_range": [
+     0.12551656082936632,
+     0.2041430323246049
+    ],
+    "t_range": [
+     7.317834746548122,
+     8.050749083099861
+    ],
+    "max_resid_over_span": 0.29630596122863545
+   },
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": 3.644095538500773e-05,
+    "h2": 7.132927630301641e-07,
+    "s2": 9.076934781643845e-05
+   },
+   "start": null,
+   "args": {
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "t0": 7.237,
+    "h1": 2.265546106272609e-08,
+    "s1": -0.0005068582974909752,
+    "h2": 1.4460293784601674e-06,
+    "s2": 0.00020819177368066507,
+    "single": false,
+    "alpha": 0.75,
+    "max_events": 300000000,
+    "e_stop": 1e-30,
+    "log_every": 1000,
+    "fit": null,
+    "freeze": null
+   },
+   "lowest_impact_over_elastic_floor": 18223.04206014003,
+   "reached_lift_off": true,
+   "events_per_time_last_tenth": 1203.240659166144
+  },
+  "pairP_a1": {
+   "stop": "lift-off or end",
+   "t_end": 8.071698156361293,
+   "t_lift_off": 8.074699999998048,
+   "plate_events": 839,
+   "pair_events": 366,
+   "zero_time_events": 0,
+   "gap_clamps": 0,
+   "max_clamp": 0.0,
+   "min_plate_impact": 7.820305981812506e-05,
+   "min_pair_impact": 0.0004429954968239299,
+   "zero_speed_plate_touches": 0,
+   "alpha": 1.0,
+   "fit": {
+    "c": 0.0982909231994513,
+    "n": 801,
+    "W_range": [
+     0.14894291716958383,
+     0.20578559245789124
+    ],
+    "t_range": [
+     7.428329207772096,
+     8.057725038487137
+    ],
+    "max_resid_over_span": 0.5196446576709728
+   },
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": 7.820122510255558e-05,
+    "h2": 5.169775015530515e-06,
+    "s2": 0.00011425576302585383
+   },
+   "start": null,
+   "args": {
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "t0": 7.237,
+    "h1": 2.265546106272609e-08,
+    "s1": -0.0005068582974909752,
+    "h2": 1.4460293784601674e-06,
+    "s2": 0.00020819177368066507,
+    "single": false,
+    "alpha": 1.0,
+    "max_events": 300000000,
+    "e_stop": 1e-30,
+    "log_every": 1000,
+    "fit": null,
+    "freeze": null
+   },
+   "lowest_impact_over_elastic_floor": 39101.52990906253,
+   "reached_lift_off": true,
+   "events_per_time_last_tenth": 589.4471304660598
+  },
+  "single_t6.67_a1": {
+   "stop": "lift-off or end",
+   "t_end": 8.074176922997706,
+   "t_lift_off": 8.074699999996726,
+   "plate_events": 107927,
+   "pair_events": 0,
+   "zero_time_events": 0,
+   "gap_clamps": 0,
+   "max_clamp": 0.0,
+   "min_plate_impact": 5.632693342745836e-07,
+   "min_pair_impact": Infinity,
+   "zero_speed_plate_touches": 0,
+   "alpha": 1.0,
+   "fit": {
+    "c": 0.007607035481412437,
+    "n": 85,
+    "W_range": [
+     0.043030539565896246,
+     0.054739558082748344
+    ],
+    "t_range": [
+     6.8698100405498295,
+     7.953197004831208
+    ],
+    "max_resid_over_span": 0.34658954783083
+   },
+   "averaged_rest": null,
+   "end_state": {
+    "h1": 0.0,
+    "s1": 5.632692390928807e-07,
+    "h2": 1.0,
+    "s2": 0.0
+   },
+   "start": null,
+   "args": {
+    "A": 2.8144773233982727,
+    "om": 0.842977767724887,
+    "t0": 6.67,
+    "h1": 0.0,
+    "s1": 1e-05,
+    "h2": 0.0,
+    "s2": 0.0,
+    "single": true,
+    "alpha": 1.0,
+    "max_events": 300000000,
+    "e_stop": 1e-30,
+    "log_every": 1000,
+    "fit": null,
+    "freeze": null
+   },
+   "lowest_impact_over_elastic_floor": 281.6346671372918,
+   "reached_lift_off": true,
+   "events_per_time_last_tenth": 80283.63272264348
+  }
+ },
+ "files": [
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/driver.log",
+   "size": 694,
+   "sha256": "d461f43e51c32bf51d99b944530d0921ab49dedb0d52d68df3db3f2ca1426987"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/nohup.log",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/nohup_ob.log",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/run_all.sh",
+   "size": 1983,
+   "sha256": "7d1be14f88a641af328079b4520960868e59fa5c0a1f89f436e0cdbd3272d5ed"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/run_oblique.sh",
+   "size": 888,
+   "sha256": "e20b4f14c6c964d5b5b23f4e5e9794feb0d010d084259ecb0b20895f76bdf92d"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/summary_E0265_E0267.json",
+   "size": 30164,
+   "sha256": "3402f69ced3267662c5f8e7c2f7666d2d07386b8831f71c8fb516fb717eb38fb"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/made_t6.67_a1.json",
+   "size": 449042,
+   "sha256": "60730a4bec4273d003b592ce0680eb8e35e07948bf9b33b675304f356e776cf6"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/made_t6.67_a1.log",
+   "size": 586,
+   "sha256": "335ec7f1063e021f0686d65a2fb810727a07f8dccf937b622b3ef9965d7b31ba"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/made_t7.0_a1.json",
+   "size": 366478,
+   "sha256": "a6a2679a87f7c11154b0d7f688858d4448a3dc25cec1fc2fa1cfb8d43e19c0c5"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/made_t7.0_a1.log",
+   "size": 581,
+   "sha256": "7a60af3782162b6e934ed760ed3dc43b3e5ad49e8afd395d8bf9955c60132aa9"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueB_a0.75.json",
+   "size": 1211280,
+   "sha256": "2e93b3c5cf50b3447da90efa0027ec46713644a15633842089381da80a91dfab"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueB_a0.75.log",
+   "size": 517,
+   "sha256": "a78cff5be08ccc9b97f75cfb7d4bd2e10bb588683a12d110d03d402846227e67"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueB_a1.json",
+   "size": 1183935,
+   "sha256": "6f4b6741c3a8a40ea19898a46b20f569cef6297277737e0ecd59d05ddb744e79"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueB_a1.log",
+   "size": 516,
+   "sha256": "0206d0759621c9373fec9fc743ab8e78b1861205a3ba17930c028a878061c7d0"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueB_mu0_a1.json",
+   "size": 348502,
+   "sha256": "5360273907e5b627b8fd3ff5ea26c6b5badc8070bf4c2ad1acf47e4df53db761"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueB_mu0_a1.log",
+   "size": 518,
+   "sha256": "89b272d20fd01471e372ac3dc317230297daab7c881f1ed810229664395a3783"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueP_a0.75.json",
+   "size": 1175243,
+   "sha256": "ea8489a0e6f54b8b8c7c3f7da49be7059b1646091b221b2857f2c0dccf40df0c"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueP_a0.75.log",
+   "size": 511,
+   "sha256": "191fa31ff920e4f67fd3bce2253c54bf40e211c267b8df723dd016342ee701b7"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueP_a1.json",
+   "size": 1186276,
+   "sha256": "af1dec7884c966d352abcc33737e348a7a72e58a3ba2b83dd56fbfc4b2e06ea5"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueP_a1.log",
+   "size": 516,
+   "sha256": "ee71cc7c6c9769f6983959f71a1cb828d9e5a238e78ca27201c18562c136518c"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueP_mu0_a0.75.json",
+   "size": 542546,
+   "sha256": "2e004dbd388c0dcd56386ea1b2b0338fc5f242aaad1f122f261be72bc21fbcda"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueP_mu0_a0.75.log",
+   "size": 402,
+   "sha256": "a3d7d6d608d5af3b0d899c42ba70eb51aa72941f0b9279e5f50f8adcdc8b0a80"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueP_mu0_a1.json",
+   "size": 503084,
+   "sha256": "16a585006a4b9483a157c697d677a7a41e2a2e680151a8daff4820c9fb68bbd6"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/obliqueP_mu0_a1.log",
+   "size": 400,
+   "sha256": "da9f956d379a6f378443ea4884a13a9fb53e0d0531ba83b92c1e2e880674ce42"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/pairB_a0.75.json",
+   "size": 350457,
+   "sha256": "c2b80c6701bb576ab6e518813e17824a46206b5c6052718bf1d4d7c5a455b2d8"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/pairB_a0.75.log",
+   "size": 583,
+   "sha256": "7b7217dbe88c0d4a3787209d71456ac4eb3fa79afca731f859c817e8731cc90a"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/pairB_a1.json",
+   "size": 348746,
+   "sha256": "a4e4a148dac744abd087076257c8d323c7a52cca838739d29ea9973cba0d9b67"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/pairB_a1.log",
+   "size": 582,
+   "sha256": "7575f8d09c006fd0609c79e15088c8970442fab58f543cf7526814cec6ff76dd"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/pairP_a0.75.json",
+   "size": 338650,
+   "sha256": "7cebef97603fe2a81fcb8a01d3adc5525a393807b60a7d9b245e3342e19eeee9"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/pairP_a0.75.log",
+   "size": 581,
+   "sha256": "95431106833af6abb26dfa9c99d51d65d0f64e6f25936bad14e345d533635cff"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/pairP_a1.json",
+   "size": 210835,
+   "sha256": "92fba29fc3aa831b7f36f3df217f4a786982049f241413dbf2cbd7d92d2237f8"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/pairP_a1.log",
+   "size": 579,
+   "sha256": "0ed7dcc862e360f52d9e8a9cc9590ae525de49beae7abc2e6731bbfe4ca358fb"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/single_t6.67_a1.json",
+   "size": 286015,
+   "sha256": "14819fe75e4f3878583792f5f3e60934e3cc4b9145e749e35e27af41a084cf15"
+  },
+  {
+   "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0265/two/single_t6.67_a1.log",
+   "size": 569,
+   "sha256": "89c3526bdda492ed7731550acf616e27757fb6e0503a0a4982b57e71edff9dcc"
+  }
+ ]
+}

@@ -146,25 +146,35 @@ Nov 30 17:42Z. No line instruction file yet.
   psi4 0.77, corr_100 0.81, squares from cycle 500. At 80 all mixed.
   Moving rule (mixed and corr_100 < 0.5) is D0202, fixed after first
   values; any threshold 0.06-0.81 gives the same count.
-- Seed 21 unsettled at end (1.27 -> 1.40 last 200 cycles). Jump after 200,
+- Seed 21 fails the settle rule at the end but has no trend (steady ~1.4 from cycle 500; see Dec 3 review below). Jump after 200,
   250, 250 cycles. 136.0 CPU-h. Audits clean.
 
-## Jobs in flight (Hatteras)
+## E0219 result (collected Dec 4 14:20Z)
 
-| experiment | jobs | what | started | expected end |
-| --- | --- | --- | --- | --- |
-| E0219 | 167643 (seed 24), 167645 (25), 167649 (26) | squares jump test with periodic sides: periodic branch 525065f, SEQUEL_PERIODIC=1, square box, otherwise as E0188 (N 65500, L 100, depth 5.92, f* 0.27, 1.5 -> 3.0, 3000 cycles, SEQUEL_MU=0); line commit 41823ce | Dec 2 19:28Z | seeds 24, 25 ~Dec 4 10:30Z; seed 26 ~Dec 4 14:00Z |
+- Periodic-sides squares jump test, seeds 24 (A0957, 37.1 CPU-h), 25 (A0956,
+  36.6), 26 (A0962, 42.6); 116.4 CPU-h. All 3000 cycles, audits pass, no
+  gains, worst residual 2.2e-12. fields.npz checksums match manifests.
+- Fetched folder is `<A>/<timestamp>/out/jump` (NOT doubled this time).
+  Copied without checkpoint*.npz (~90 MB per seed) into
+  `sequel-data/tmp/L0021-e0219/<seed>`; each fetch is ~470 MB with the code
+  tree, so fetch one at a time when disk is short.
+- `evidence/E0219-results.json` by `tools/l0021_e0188_shapes.py` unchanged
+  (it hard-codes experiment_id E0188: corrected afterwards, audit summary and
+  wall comparison added by hand-run python, noted in the file's `note`).
+  Verdict "Moon supported": all three "mixed", corr_100 0.39/0.44/0.41 < 0.5.
+  Threshold-sensitive here (below 0.39 -> "neither"); said in the outcome.
+- `evidence/E0219-drift.json` by `tools/l0021_e0219_drift.py OUT
+  SEED=fields.npz@A...` (added after data): (0,2) stripe mode 38-41% of
+  height variance in every 500-cycle block, crossing (2,0) 9-13%; stripe
+  position wanders rms 2.1-2.6 D per 100 cycles. So: persistent slowly
+  wandering stripes ("unstable stripe-like", like Moon).
+- All three seeds chose (0,2), the same direction: untested direction bias.
+- Amplitude 1.03-1.06 (walls: 1.40, 1.42, squares 1.95).
+- Pinned `moon-protocols.md` updated with this.
 
-Checked Dec 3 12:07Z (mirror): all three settled at 1.5 and jumped (after
-200, 200, 300 cycles; 9.0, 8.8, 13.0 h settling at ~160 s/cycle). At 3.0
-~35-36 s/cycle (375 events/particle/cycle for 24, 25; 788 for 26); cycles
-done 750, 750, 350; amplitude ~1.0-1.1 in recent 50-cycle blocks; audits
-clean, 0 slow episodes. Remaining ~22.5 h (24, 25), ~26 h (26); well inside
-the 5-day limit (Dec 7 19:28Z). Job end starts the line; no timer set.
+## Jobs in flight
 
-Judge with `tools/l0021_e0188_shapes.py` (step folder names are the same:
-step-001-g3.0), compare with E0188 side by side; output
-`evidence/E0219-results.json`, pictures `evidence/E0219-pictures/`.
+- None.
 
 ## Timers
 
@@ -176,6 +186,15 @@ step-001-g3.0), compare with E0188 side by side; output
   from `~` (196 GB). Only 0.7-2 GB free on Dec 2 19:30Z. Fetch one artifact
   at a time, copy what is needed, delete `tmp/fetch/<A>` and copies
   promptly. E0219 fetch: ~108 MB per seed.
+
+## Checker's Dec 3 review (answered Dec 4 08:17Z)
+
+- Seed 21 of E0188 is not growing: slope -0.001 per 1000 cycles, mean 1.41
+  (sd 0.11) from cycle 500 (`evidence/E0188-amplitude-trend.json` by
+  `tools/l0021_block_trend.py OUT SEED=blocks.json@A....`, mirror blocks).
+  Line state corrected.
+- Data volume blocker recorded: B0021.
+- Events rate corrected above.
 
 ## Checker's Dec 1 review (answered Dec 1 06:27Z in the line state)
 
@@ -189,16 +208,16 @@ step-001-g3.0), compare with E0188 side by side; output
 
 ## Next
 
-1. E0219: collect ~Dec 4 10:30-14:00Z (job end wakes the line); judge; if periodic
-   sides give squares in 2 of 3, walls decided E0188's outcome; otherwise
-   this engine agrees with Moon's Fig. 4a after long runs.
-2. The onset part is answered for this engine (no hysteresis 1.8-2.1). A
-   physical claim ("Moon's frictionless hysteresis is not reproduced")
-   needs a second contact method or insensitivity; not proposed yet; waits
-   on L0022's nudge method.
-3. Before any frictional run on the periodic branch: repeat the checker's
+1. No runs planned. The onset disagreement (no hysteresis here) needs a
+   second contact method: waits on L0022's nudge method. Asked Chris
+   (Dec 4 run 3) whether to pause the line until then; default: keep it
+   open with no runs.
+2. Before any frictional run on the periodic branch: repeat the checker's
    stall comparison (sequel-data/checker/L0021-2/probe3.py) with >= 10 seeds
    per geometry.
+3. Possible: stripe-direction bias of the periodic engine (many seeds,
+   small periodic box), only if another line needs it.
 4. Later: frictional onset loop (3.5 -> 2.1 -> 3.5) needs the nudge
    contact method; belongs with L0022.
-5. Take every record's `at` from `date -u`.
+5. Take every record's `at` from `date -u`; take the weekly CPU figure from
+   `program check`'s budget line (checker Dec 4).

@@ -128,6 +128,25 @@ for job, fs in RUNNING.items():
                      largest_resumed_step=big and dict(step=big["step"], gamma=big["gamma"], cpu_h=big["cpu_h"])))
 res["in_progress"] = prog
 
+# Totals over the collected loops (cited by E0149's outcome).
+Ls = res["loops"]
+res["summary"] = dict(
+    loops_collected=len(Ls), loops_complete=sum(l["complete"] for l in Ls),
+    f_stars=[l["f_star"] for l in Ls],
+    resumed_steps_total=sum(l["steps_resumed"] for l in Ls),
+    stops_total=sum(len(l["stops"]) for l in Ls),
+    check1_all=all(l["check1_mu0_all_resumed"] for l in Ls),
+    check2_ratio_range=[min(l["check2_first_resumed"]["ratio"] for l in Ls),
+                        max(l["check2_first_resumed"]["ratio"] for l in Ls)],
+    e0149_job_cpu_hours_total=round(sum(l["check3_cpu_hours"]["e0149_job"] for l in Ls), 2),
+    loop_total_cpu_hours=[l["check3_cpu_hours"]["loop_total"] for l in Ls],
+    largest_resumed_step_cpu_h_max=max(l["check4_step_cap"]["largest_resumed_cpu_h"] for l in Ls),
+    energy_gains=sum(l["energy_gains_any_step"] for l in Ls),
+    audit_failures=sum(l["audit_failures_any_step"] for l in Ls),
+    slow_episodes=sum(l["slow_episodes_any_step"] for l in Ls),
+    cost_ratio_up_median_range=[min(l["cost_ratio_up_leg_median"] for l in Ls), max(l["cost_ratio_up_leg_median"] for l in Ls)],
+    cost_ratio_down_median_range=[min(l["cost_ratio_down_leg_median"] for l in Ls), max(l["cost_ratio_down_leg_median"] for l in Ls)])
+
 json.dump(res, open(OUT, "w"), indent=1)
 for L in res["loops"]:
     print(json.dumps({k: v for k, v in L.items() if k != "steps"}, indent=1))

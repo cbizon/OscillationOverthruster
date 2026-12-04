@@ -37,8 +37,9 @@ session:
   (`worker_minutes` in `program.toml`). The service runs a line at most
   3 times a day, at least 60 minutes apart, unless
   Chris presses Start.
-  Start long work as background jobs (see "Long jobs" in CLAUDE.md), record
-  them in `progress.md`, and end the run; a later run collects them. Leave
+  Nothing you start outlives the run: submit long work to a host with
+  `program submit` (see "Long jobs" in CLAUDE.md), record it in
+  `progress.md`, and end the run; a later run collects it. Leave
   ten minutes for the end.
 - **Your summary** is `sessions/YYYY-MM-DD-L0013.json`, with `line_id` set,
   unless the prompt names another file (the always-on service numbers a

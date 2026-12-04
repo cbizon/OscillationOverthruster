@@ -19,6 +19,43 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
 
 ## Done (newest first)
 
+- **Dec 4 20:48Z run (started by job 168003 ending; 168005 had ended too).**
+  Collected two of four E0260 jobs (A0965, 15.27 CPU-h; A0966, 15.32 CPU-h).
+  Both continue E0147 step 14 (way-down 1.8 squares); continuity exact (max
+  height difference 0), 30 copied files match E0147's list; no audit
+  failures, energy gains, slow episodes or skip counters.
+  - **way down 1.775: patterned** (squares, wavelength 33 D, last100 1.2936,
+    600-800 1.290 / 800-1000 1.2935, band var 3.89, slope +0.0014/100).
+  - **way down 1.75: unresolved** (last100 0.4867 < 0.5, band var 0.74,
+    600-800 0.496 / 800-1000 0.481, slope -0.0071/100, shape mixed). The
+    squares break up between cycles ~200 and ~500; from 500 to 1000 two or
+    three isolated patches (5-16 bins of 2.5 D) on a flat layer, flipping
+    sign every cycle (corr with next cycle -0.80, with the one after +0.89):
+    oscillon-like (term T0125). New tool tools/l0017_localized.py counts
+    patches (|dev| > 1 D, >= 3 bins, periodic) and the sign-flip correlation.
+  - evidence/E0260-results.json (interim, `runs` + `extra_points`),
+    E0260-snapshots.svg/.png/.json. Amplitude plot: E0260 is a second
+    LOOP_CONT file for E0147; way-down extra points drawn as open triangles;
+    evidence files without `replaces` are allowed.
+  - Mirror peek (not judged): 168008 (1.725) at cycle 700 had decayed to
+    ~0.03 D by cycle 250; 168009 (1.825 way up) at cycle 950 was ~0.05 D.
+  - Submitted **E0270** = job 168136 (continue 1.75 by 1000 cycles; D0275).
+  - Checker Dec 4 (run 2): (1) state's f* 0.30 wavelength corrected (33 D,
+    except the way-down 1.85 squares, 25 D); (2) E0259 ran commit 9dde528
+    instead of 2959c0d: between them only tools/settle_ramp.py (two options
+    unused by the run) and a comment in tools/field_recorder.py changed, no
+    engine file; recorded in the line note.
+- **Dec 4 12:48Z run (started by job 167998 ending).** Collected **E0259 =
+  supported**: A0961 (7.36 CPU-h). Way-down 1.65 and 1.6 settled at 200
+  cycles, last100 0.0268/0.0262 vs up 0.0222/0.0228 (gaps +0.0046/+0.0034),
+  band var 0.025/0.016. 46 copied files' sha256 match E0146's list; 23 step
+  records identical. Whole loop last100 gap -0.053 (1.9) .. +0.050 (2.1).
+  evidence/E0259-results.json (settle_loop_gap over 25 steps), -shape.json.
+  Amplitude plot's f* 0.33 panel now reads E0259-results.json (NOTES empty);
+  pattern figure SOURCES 0.33 = E0259-shape.json / A0961. Pattern figure
+  tiles had to be rebuilt for every f* (tiles are not kept): A0898 and A0057
+  exceed the 1000 MB fetch limit, so fetch parts: `A0898:out/loop/step-019-g2.0/fields.npz`,
+  `A0057:mu0-3d-f0.44`; A0891 as `A0891:out/loop`.
 - **Dec 4 run (started by six job ends).** Collected E0230, E0231, E0146.
   - **E0231 (f* 0.27, Gamma 1.8 way up, 1000 cycles) falsified = hysteresis
     at 1.8 for this engine.** Flat in 3 of 3: (a) seed 1 continuation A0927
@@ -85,15 +122,12 @@ chaotically.
 
 | experiment | job | what | commit | expected |
 | --- | --- | --- | --- | --- |
-| E0259 | 167998 | f* 0.33 loop: input A0932:out/loop copied whole, settle_ramp reruns E0146's command without total cap, per-step guard 200; started step 23 (1.65) OK | 9dde528 | ~10 CPU-h, ends ~Dec 4 16:00Z |
-| E0260 down 1.775 | 168003 | from E0147 step 14 (way-down 1.8 squares) to 1.775, fixed 1000 cycles (new step 15) | cae7b12 | ~20 CPU-h |
-| E0260 down 1.75 | 168005 | same to 1.75 | 93d31e5 | ~20 CPU-h |
-| E0260 down 1.725 | 168008 | same to 1.725 | 93d31e5 | ~20 CPU-h |
-| E0260 up 1.825 | 168009 | from E0147 step 2 (way-up 1.8 flat) to 1.825 (new step 3) | 93d31e5 | ~17 CPU-h |
+| E0260 down 1.725 | 168008 | from E0147 step 14 (way-down 1.8 squares) to 1.725, fixed 1000 cycles (new step 15) | 93d31e5 | within hours of Dec 4 21:00Z |
+| E0260 up 1.825 | 168009 | from E0147 step 2 (way-up 1.8 flat) to 1.825 (new step 3) | 93d31e5 | within the hour |
+| E0270 down 1.75 more | 168136 | A0966 steps 0-15, then 1.75 again for 1000 cycles (new step 16) | e608edf | ~16 CPU-h, about Dec 5 13:00Z |
 
-Three E0260 jobs ran from 93d31e5 because the first submit loop was refused
-on a dirty tree after one job; between cae7b12 and 93d31e5 only the plot tool,
-evidence and ledger changed (no engine or settle_ramp change).
+Collected: 168003 (1.775, A0965), 168005 (1.75, A0966). Three E0260 jobs ran
+from 93d31e5, one from cae7b12; no engine or settle_ramp change between them.
 
 ## Moon et al. (2004), read this run (for L0021, L0022)
 
@@ -106,20 +140,21 @@ zlib scan in tmp (Greek symbols lost).
 
 ## Next
 
-1. When E0260 jobs end: `program fetch A....:out/loop`, then
+1. When 168008 / 168009 end: `program fetch A....:out/loop` (move it out of
+   tmp/fetch at once into tmp/L0017/, B0014), loop dir is out/loop/loop.
    tools/l0017_continuation.py OUT LOOPDIR 14 15 evidence/E0147-results.json
-   (down) / LOOPDIR 2 3 (up). NB continuity there is a Gamma change, so the
-   max height difference is not 0 by itself; report field times and check
-   the copied checksums. Judge each by E0260's rule (patterned / flat /
-   unresolved), shape survey :25, labelled snapshots. Write the window's
-   edges. Add to the plot: E0260 points as extra points (new Gammas) on the
-   f* 0.27 panel (way down: open markers; way up: filled), and add 1.725 to
-   1.825 tiles to the pattern figure if useful.
-2. When E0259 ends: fetch, rerun tools/settle_loop_gap.py on the whole
-   25-step loop (DIR E0146 evidence/E0146-results.json WHAT) and the shape
-   survey; check copied steps' checksums against evidence/E0146-results.json
-   files; write E0259's outcome; update SOURCES note for 0.33 in the pattern
-   figure tool, drop the E0146 NOTE in the plot tool, redraw both.
+   (down) / LOOPDIR 2 3 (up; there copied steps are 0..2). Shape survey :25,
+   tools/l0017_localized.py on the new step, labelled snapshots (append rows
+   to E0260-snapshots or make a second figure). Add the runs to
+   evidence/E0260-results.json `runs` and `extra_points` (way up: branch
+   "up", drawn filled), redraw the plot, then write E0260's outcome
+   (prediction: 1.775 and 1.75 hold, 1.725 dies, 1.825 forms; already 1.75
+   did not hold as squares).
+2. When 168136 ends: E0270 by its registration (continuation 15 -> 16,
+   reference for copied checksums = A0966's step files; the continuation
+   tool reads a `files` list, so build one from A0966's manifest or pass
+   "-" and compare checksums by hand). If patches last 2000 cycles,
+   report and propose an oscillon direction; don't claim.
 3. Then register: two more initial conditions at the window edges, and the
    second-contact-method check (question asked Dec 4; default the nudge
    branch with friction off, first a pilot counting how often it acts).
