@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0026",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to collect the twelve test-layer runs with the overlap-stop fix. The local runs had died unfinished, so they were rerun on the cluster: with the fix, no run ends on an overlap stop, walls or periodic sides, method on or off; all twelve end in stalls. Switching off only the carried overlap brings the round-off overlap stops back in all six runs with the rolling-contact method on, so the carry is what removes them. But in one run the carry grew to 2.5e-12, at least 140 times one round-off limit, which fails the experiment's own test.",
+ "experiments": [
+  {
+   "experiment_id": "E0255",
+   "question": "With the fix, do the twelve test-layer runs still end on overlap stops? (local runs started by the previous run)",
+   "what_was_done": "Looked for the twelve local runs left running by the previous run.",
+   "result": "All their processes were gone and none had written a final record. Six had written nothing at all; five had only mid-run checkpoints. The likely cause is that they ended with the run that started them.",
+   "takeaway": "Local background jobs do not survive a run on this worker. The experiment is abandoned and was rerun on the cluster. Records written this run with mistakes (a wrong cause of death for these runs, a wrong cost, fields the schema rejects) were rewritten in place before they reached main, so that each experiment has one correct outcome."
+  },
+  {
+   "experiment_id": "E0258",
+   "question": "With the fix, do the twelve test-layer runs still end on overlap stops?",
+   "what_was_done": "Ran the three test layers with walls and with periodic sides, rolling-contact method on and off, each for twenty minutes of CPU, one cluster job each, all on the same engine commit.",
+   "result": "None ended on an overlap stop. All twelve spent their last stretch of CPU in a cycle they never finished: between six million and nearly four hundred million events since the last completed cycle, where a normal cycle has fifteen to forty-five thousand. That is a stall. With the method on, every layer stalls in or just after its first cycle. With it off, the walled layers stall after 45 to 480 cycles and the periodic ones after one to four. One run, walls at f* 0.4 with the method on, let a ball pair overlap by 2.5 millionths of a millionth through the carried allowance, about 140 times the round-off limit or more. Every other run stayed at a sixteenth of that or less.",
+   "takeaway": "The fix does what Chris asked: no overlap stops remain, only stalls. But the carried overlap can grow beyond round-off size, so by the registration's own test the experiment is falsified. The earlier walled runs reported as 'still going' were stalls, as the checker suspected."
+  },
+  {
+   "experiment_id": "E0261",
+   "question": "Is the compensated advance enough on its own, without the carried overlap?",
+   "what_was_done": "Added a switch that keeps every carried overlap at zero. Checked that it changes the run (first difference at event 18,950 of one layer). Then ran the same twelve runs with it on, as one six-core cluster job.",
+   "result": "All six runs with the method on stop on a round-off-sized overlap within their first cycle, four between two balls and two at the plate. The six runs with the method off end exactly as they do with the carry, to five decimals in cycles reached.",
+   "takeaway": "The carried overlap is what removes the overlap stops with the rolling-contact method on; with the method off it never comes into play. Dropping it would bring the stops back."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Find which contact builds the 2.5e-12 carried overlap in walls f* 0.4 seed 1 with the method on, and make the allowance reset when a pair separates, or keep it per pair instead of per ball.",
+   "rationale": "It is the one place the fix holds more than round-off. A per-pair allowance that resets would keep the stops away without letting the tolerance grow over a long run."
+  },
+  {
+   "direction": "Bring the compensated advance and the carried overlap to the rolling-contact engine of L0023 and the branches built on it.",
+   "rationale": "Every line on that engine meets the same round-off overlap stops; this line shows the carry is what removes them with the method on. Merging is Chris's call."
+  },
+  {
+   "direction": "Hand the first-cycle stalls with the method on to the rolling-contact method lines; with periodic sides they stall as early as with walls.",
+   "rationale": "With the overlap stops gone, the stalls are all that limits these layers, and periodic sides do not change them, so they are no longer this line's question."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1598.5,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.4,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T05:12:00Z",
+  "actual_start": "2026-12-04T05:12:23Z",
+  "ended": "2026-12-04T06:40:00Z",
+  "interruptions": [],
+  "cpu_hours": 6.7,
+  "cores_available": 34,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "CPU: hatteras 6.3 from the job records (E0258 4.1, E0261 2.2); local about 0.4 (the no-carry event log 1,024 s measured from /proc, engine tests 111 s, the other two event logs about 2 minutes of wall time). One run per layer and setting, as before; each run capped at 1200 s of CPU. Each cluster submission took 30 s to 8 minutes, so the no-carry runs were packed into one six-core job instead of twelve one-core jobs. This worker has no pmset, ps, uptime or memory_pressure; /proc was used, so sleep could not be checked. Load average 6.6 at the start on 40 cores; memory available about 720 GB."
+ }
+}
