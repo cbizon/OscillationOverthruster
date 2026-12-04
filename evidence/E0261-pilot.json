@@ -1,0 +1,47 @@
+{
+ "experiment_id": "E0261",
+ "line_id": "L0026",
+ "part": "pilot (local, Dec 4 05:21Z to 05:40Z): did the switch act",
+ "code": "method/roll-periodic a1df3bf (SEQUEL_NO_CARRY switch, off by default); 83 engine tests pass (test_roll_periodic, test_roll, test_rest_kernel, test_roll_stop, test_edmd)",
+ "layer": "periodic sides, f* 0.3 seed 1, rolling-contact method on (rest speed 0.01), tools/roll_event_log.py",
+ "carry_on": {
+  "events": 400000,
+  "last_time": 6.480221149646097,
+  "wall_s_at_most": 90, "timing_note": "started 05:21:0x, log written 05:22; not timed precisely"
+ },
+ "carry_off_full": {
+  "events_target": 400000,
+  "result": "not finished after 1024 s of CPU; stopped by hand (no record written)"
+ },
+ "carry_off_30k": {
+  "events": 30000,
+  "last_time": 6.471478061905567,
+  "cpu_s": 36.1
+ },
+ "comparison": {
+  "same_events": 18950,
+  "first_difference": {
+   "event_index": 18950,
+   "carry_on": [
+    6.362665792065383,
+    44,
+    7,
+    41
+   ],
+   "carry_off": [
+    6.3626657920651555,
+    44,
+    7,
+    41
+   ],
+   "columns": [
+    "time",
+    "ball",
+    "kind",
+    "partner"
+   ]
+  }
+ },
+ "reading": "The switch acts: the run without the carry is identical for 18,950 events and then differs in the time of a ball 44 / ball 41 event by 2.3e-13. Without the carry the run slows sharply after about 30,000 events (400,000 events took at most about ninety seconds of wall time with the carry and were not reached in 1024 s without it), which suggests a stall where held contacts have no carried allowance; the cluster runs say how each layer ends.",
+ "scratch_files": "in tmp/L0026, deleted at the end of the run (not recorded)"
+}
