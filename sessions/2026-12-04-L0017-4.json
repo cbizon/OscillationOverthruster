@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the way-up run of the f* 0.27 window measurement ended. Coming up from a flat layer, no squares formed at Gamma 1.825 in 1000 cycles, so coming from below squares first appear between 1.825 and 1.85, and the range where flat and squares both persist is about 1.775 to 1.825 so far (about 3 percent of Gamma). The prediction that squares form at 1.825 is falsified; the last run of the four (down to 1.725) is still going.",
+ "experiments": [
+  {
+   "experiment_id": "E0260",
+   "question": "How wide is the f* 0.27 hysteresis window: coming down from squares at Gamma 1.8, down to which Gamma do the squares hold, and coming up, do squares form just above 1.8?",
+   "what_was_done": "Collected the third of the four cluster runs: it starts from the flat layer that the f* 0.27 slow loop reached coming up at Gamma 1.8 and raises the drive to 1.825 for a fixed 1000 cycles. Checked that it continues the loop exactly and that the copied steps are byte for byte the original ones. Measured amplitude, pattern shape, how strong the squares' own wavelength is over time, and drew snapshots.",
+   "result": "The layer stayed flat by the registered rule: amplitude over the last 100 cycles 0.052 diameters (flat means under 0.1), band variance 0.107 (under 0.5), and the 600-800 and 800-1000 cycle windows agree (0.0532 against 0.0528). The squares' wavelength of 33 diameters stayed at the flat-layer level, 0.06 to 0.08 diameters, throughout. A weak wave half the box wide (wavelength 50 diameters, along one direction) grew from about 0.12 to about 0.37 diameters over the first 500 cycles and then held steady; the shape tool labels it stripes, but it is a fortieth as strong as the squares at 1.775 by band variance. No isolated patches. Every engine check passed (no energy gains, no stalls, worst energy residual about 6 in ten trillion), 15.8 cluster CPU-hours.",
+   "takeaway": "Coming from below, squares do not form at 1.825 within 1000 cycles; they did at 1.85 in the loop, so the upper edge of the window is between 1.825 and 1.85. The registration's prediction (squares form at 1.825) is falsified; the window is wider on its upper side than predicted but still far narrower than the about 20 percent reported for squares in experiments. The outcome of the whole experiment is written once the 1.725 run ends."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Finish the window as planned: collect the 1.725 run and the 1.75 continuation, then repeat the edge Gammas from two more initial conditions and check with a second way of handling contacts.",
+   "rationale": "Needed before the f* 0.27 hysteresis can be proposed as a physical result."
+  },
+  {
+   "direction": "Check whether the half-box-wide wave that grew at 1.825 coming up depends on box size, with one run in a box 1.5 times wider at the same Gamma.",
+   "rationale": "A steady wave at the box's second mode just below square onset could be a size effect that delays the squares and so widens the window from below; a wider box would show whether the upper edge moves."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 2139.64,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018",
+  "B0021"
+ ],
+ "decisions_needing_you": [],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T21:53:37Z",
+  "actual_start": "2026-12-04T21:53:37Z",
+  "ended": "2026-12-04T22:03:14Z",
+  "interruptions": [],
+  "cpu_hours": 15.78,
+  "cores_available": 35,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0260",
+    "reason": "Cluster job 168008 (way down to Gamma 1.725) still running; its end restarts the line."
+   },
+   {
+    "experiment_id": "E0270",
+    "reason": "Cluster job 168136 (1.75 continued 1000 cycles) running, expected about Dec 5 13:00Z."
+   }
+  ],
+  "limits_hit": "none. cpu_hours is the cluster job collected (Slurm accounting 15.779); analysis here took a few CPU-minutes. The service's start time is not readable here, so scheduled_start is the time I noted. pmset and uptime are not available on this Linux host; no stalls seen. Cores: 40 less a load average of 5.2 from /proc/loadavg. Budget figure is program check's weekly total at the start of the run."
+ }
+}
