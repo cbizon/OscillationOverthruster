@@ -2,20 +2,24 @@
 
 ## Status
 
-Dec 3 service run (07:37Z, summary `sessions/2026-12-03-L0016-3.json`), started
-by E0206 job 167255 (f* 0.44 up) ending FAILED, artifact A0894.
-- 167255 failed at cycle 71 of 100 at phase 0.926, "sphere pair overlaps",
-  33.3 CPU-h, exactly like 167254 (audit.json and counters.json same SHA-256).
-  E0206 (i) falsified: exactly 3 of 10 starts completed (0.65, 0.74, 0.84).
-- `evidence/E0206-interim-5.json` (supersedes interim-4): all rows, f* 0.44
-  per-cycle events per sphere (burst cycle 12: 627k; 69: 56k, 70: 16k just
-  before the overlap), and cost: 236 CPU-h so far vs 200 registered.
-- f* 0.84 down (167264) at Gamma 5.3 cycle 15: no summary written since
-  Dec 3 00:56Z (cycle 16 is a long burst, like 0.44's cycle 12). Not cancelled;
-  frozen-time detector has not fired. If it TIMEOUTs, continue from checkpoint.
-- Checker (review 2026-12-03-L0016-2) asked: restart the f* 0.44 cycle-70
-  checkpoint (A0893) on another node before using it as a fixed test case.
-  Not done (not needed unless that direction is taken).
+Dec 4 service run (05:05Z, summary `sessions/2026-12-04-L0016.json`), started
+by the last two E0206 jobs ending FAILED: 167264 (f* 0.84 down, A0899) and
+167261 (f* 0.65 up, A0925). No jobs in flight for this line.
+- 167264: Gamma 5.3 completed all 25 cycles (17.8 CPU-h, bursts up to 216k
+  events per sphere a cycle; answers the checker: a long burst, not a stopped
+  clock); 5.2 failed at cycle 8 on overlapping spheres.
+- 167261: up to 7.0 and back down to 6.4 completed; 6.3 failed at cycle 15 on
+  overlapping spheres. At 6.4 coming down, events per sphere alternate 57/185
+  each cycle (flight repeats every two cycles).
+- E0206 outcome written (falsified; `evidence/E0206-results.json`
+  supersedes interim-5): 259.3 CPU-h against 200.
+- Pinned `phase-diagram.svg` now has a Gamma 5 to 7.1 panel: E0206 steps
+  (open circle = finished, no fields) and E0218 labels at their steps
+  (`tools/l0016_phase_diagram.py`). Preview by rendering with pymupdf
+  (`uv run --no-project --with pymupdf`); cairosvg has no libcairo here.
+- Checker's earlier ask (restart the f* 0.44 cycle-70 checkpoint A0893 on
+  another node before using it as a test case) still not done; only needed
+  if that direction is taken.
 
 ## What is done
 
@@ -40,31 +44,20 @@ by E0206 job 167255 (f* 0.44 up) ending FAILED, artifact A0894.
 
 ## Jobs in flight
 
-All on Hatteras, 1 CPU, 4G, 2-day limit (ends ~Dec 3 21:20Z). Mirrors in
-`sequel-data/mirror/E0206/hatteras-<job>/out/loop/step-*/summary.json`.
-No fields kept (SEQUEL_FIELD_FRAMES unset in these scripts).
-
-| job | f* | loop | where on Dec 3 07:39Z |
-| --- | --- | --- | --- |
-| 167261 | 0.65 | up | step 12 (Gamma 6.8 on the way down), cycle 20; finished 7.0 and 6.9 |
-| 167264 | 0.84 | down | step 7 (Gamma 5.3), cycle 15, no summary since 00:56Z; finished 5.4 |
-
-All of E0218 and E0214 ended. Ended E0206 artifacts: 0.27 A0825/A0826, 0.30
-A0784/A0785, 0.33 A0789/A0790, 0.38 A0786/A0787, 0.50 A0810/A0811, 0.57
-A0805/A0806, 0.44 down A0893, 0.44 up A0894, 0.65 down A0841, 0.74 down A0797, 0.74 up A0840, 0.84 up A0837.
-E0214: 0.30 A0809/A0808, 0.33 A0888/A0887, 0.38 A0803/A0804. E0218: A0846-A0855,
-A0858, A0860, A0879, A0881, A0889 (labels in A0856 = sequel-data/runs/E0218).
+None. All E0206, E0214 and E0218 jobs ended. E0206 artifacts: 0.27 A0825/A0826,
+0.30 A0784/A0785, 0.33 A0789/A0790, 0.38 A0786/A0787, 0.44 A0893/A0894, 0.50
+A0810/A0811, 0.57 A0805/A0806, 0.65 A0841 (down)/A0925 (up), 0.74 A0797/A0840,
+0.84 A0899 (down)/A0837 (up). E0214: 0.30 A0809/A0808, 0.33 A0888/A0887, 0.38
+A0803/A0804. E0218: A0846-A0855, A0858, A0860, A0879, A0881, A0889 (labels in
+A0856 = sequel-data/runs/E0218). Mirrors in sequel-data/mirror/E0206/.
 
 ## What is next
 
-1. `program jobs`. When the E0206 jobs end (job end starts the line): if
-   one ran out of time (TIMEOUT), continue it from its last checkpoint
-   without a cap (BRIEF), under a new registration; if completed/failed,
-   add it to the step table (next `evidence/E0206-interim-6.json`, or the results file) and write
-   E0206's outcome: (i) falsified (at most 4 of 10 starts complete), (ii)/(iii)
-   from E0218 instead, (iv) from the down loops, (v) from all audits; give actual cost against the 200 CPU-h estimate (cost block in interim-5).
-2. Rows above Gamma 4.4 in the pinned phase diagram and pattern grid
-   (the 14 labelled E0218 states; paper points (g) 6.0/0.84 stripes f/4 and
-   (h) 7.0/0.75 hexagons f/4).
-3. Propose: relabel with a strength threshold relative to each frequency
-   (the 0.5 D^2 threshold misses patterns at f* >= 0.5).
+1. Rows above Gamma 5 in the pinned pattern grid (the 14 labelled E0218
+   states; snapshots drawn already in evidence/E0218-states.png by
+   tools/l0016_e0218_states.py).
+2. Wait for Chris: judgement of the pictures; open questions of Dec 1 (label
+   threshold relative to each frequency; do the stripes and short cells look
+   unsettled). Don't re-ask.
+3. If wanted as a fixed test case for contact methods: restart A0893 (f* 0.44
+   cycle 70, Gamma 6.0) on a different node first (checker).
