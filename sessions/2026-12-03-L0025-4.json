@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0025",
+ "instruction": "none: started by the service for repair, start, timer",
+ "answers": [
+  {
+   "asked": "Try treating it this way - when we would catch two free balls chattering, then make the last collision e=0.  i.e they end up with no normal velocity and shouldn't hit again.  What this situation needs to get to is stop the horizontal ringing so that they can stick to the floor first.  I'm assuming that they have a floor collision in the books but we just never advance that far?",
+   "status": "answered",
+   "answer": "Tried, and it does not work: no test layer gets further and three get much less far. Whole cycles without the rule / with it: 18 / 18, 11 / 11 and 509 / 50 at box width 20; 678 / 82, 49 / 13 and 435 / 50 at width 20.5. The two balls do end up with no normal velocity, but they do hit again at once, because each ball in the row has a second chattering neighbour: the e = 0 collision hands about half the approach to that other contact, the two contacts then collide in turn at the same instant with the approach halving each time (from 1e-2 down to 1e-12), and the cascade starts again from further along the row. In 60,000 events time advanced by 3.4e-8 in one layer and 1.2e-13 in another. Your assumption is right: each ball in the jammed row does have a floor collision predicted, a median 6.1e-3 time units ahead (3.7e-6 to 7.1), and it is never reached, because the ball's next collision with a neighbour is a median 3.2e-8 ahead. Six of the 19 balls are moving up relative to the plate at that moment.",
+   "departures": "Two more variants were run beside what you asked, each separately switched: e = 0 also for a free ball chattering against a side wall (same cycle counts), and the group solve under the next item. 'Chattering' was read as the line's own setting: a collision that is number 8 or more of its burst. An e = 0 collision is not always slow: the largest approach speed at one was 0.14 to 0.25 in four layers, 1.6 and 5.4 in the other two. The runs had a 240 CPU-second cap (registered 300); every capped run was stalled at one time."
+  },
+  {
+   "asked": "The other possiblity to investigate is recognizing an N-body chatter.  maybe difficult, but worth looking at.",
+   "status": "partly",
+   "answer": "Looked at; recognising it is not the hard part, what to do with it is. At every stall recorded, the chattering contacts form one connected group: 20 balls touching both side walls and the plate (22 contacts, 17 to 19 of them between two free balls), so the group is found simply by following chattering contacts from ball to ball. A first group rule was built and run: when a chattering collision happens, all touching chattering contacts joined to it are resolved at that one instant with e = 0, repeated until nothing in the group approaches (125 to 3,911 collisions per solve, groups of up to 21 balls). That ends the cascade among free balls but not the run: whole cycles 18, 11, 50 at width 20 and 54, 13, 50 at width 20.5, no better than e = 0 on pairs. The balls are left touching with no lasting state, so three runs stop on a round-off overlap between them and three loop between a wall collision and the inherited rule for a free ball against a frozen ball. Adding the rule that freezes a ball propped between two chattering contacts gives 18, 11, 50 and 324, 46, 910: one layer of six beyond the sticker alone.",
+   "departures": "No rule that gives the group a lasting state was built; that is the question below. The propped-ball runs are the line's earlier default, rerun on the repaired code, and were not asked for by name."
+  },
+  {
+   "asked": "this is a bad bug and has to be fixed before anything else.",
+   "status": "answered",
+   "answer": "Traced and fixed, first. The bug was real but the overlaps were not in the layer. In all four stops traced (three rest-speed runs and the 4-collision sticker run) nothing overlaps beyond round-off at the layer's present time. A search for the next touch against a stuck ball had run 5.5e-5 to 2.3e-3 time units ahead, across the moment that ball stops dead and its velocity jumps; on that false path it found an overlap and stopped the run. The scan stored with the stop was made at that later time, with every ball carried forward past collisions it had not yet had, which is where the 1.2e-6 to 2.4e-4 figures came from. The search is now cut at the stuck ball's stop (the rolling-contact line's own repair), and the stop report scans the layer at its present time. In all nine reruns that stop on the overlap check the deepest overlap is 0.63 to 1.10 times the round-off limit.",
+   "departures": "Four reruns end at their CPU cap while stalled, where no scan is made. The repair was shown to act on one layer (first differing event 9,585; 115 searches cut short), not on each."
+  }
+ ],
+ "headline": "This run finished the work on Chris's two Dec 3 entries. The deep overlaps at stops were a search running past a stuck ball's stop and a scan made at the wrong time, not overlaps in the layer; that is repaired and every stop is now at round-off. Making the last collision of two chattering free balls e = 0 does not get any test layer further, because each ball in the jammed row has two chattering neighbours and the jam is one group of 20 balls from wall to wall.",
+ "experiments": [
+  {
+   "experiment_id": "E0243",
+   "question": "Are the deep overlaps recorded at the stops real, and what causes them?",
+   "what_was_done": "Four stops of the old code were replayed one event at a time, recording the layer's present time, the time the stopping search had reached, and a scan of every pair at both. The repair from the rolling-contact line was applied, shown to change the run, and the comparison runs were repeated with the deepest overlap at the present time written into each record.",
+   "result": "At the present time no pair overlaps beyond round-off in any of the four. Each stop came from a search that had run past the moment a stuck ball stops dead. After the repair the rest-speed rule still completes no cycle but stops later, at the same places the rolling-contact line reported, and all nine overlap stops are within 1.10 times the round-off limit. The sticker's cycle counts are unchanged.",
+   "takeaway": "The 'no overlaps' rule was not broken in the layer, but stops were being caused, and misdescribed, by a real defect. Stop records can now be trusted to describe the layer as it is. Registered as falsified because the hypothesis said the overlaps were real.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0244",
+   "question": "Does making the last collision of two chattering free balls perfectly inelastic end the ringing along the bottom row, so the balls can settle on the plate?",
+   "what_was_done": "Three switched variants on the three test layers at both box widths: e = 0 for a chattering pair of free balls, the same also at a side wall, and a group solve that resolves all touching chattering contacts at one instant. Stalls were traced event by event, and each jammed ball was asked when it would next touch the plate.",
+   "result": "No variant gets any layer further than the sticker without it; three layers get much less far. The e = 0 collisions run by the tens of millions at one instant. The jam is one connected group of 20 balls; the floor collisions are predicted and never reached. The group solve ends the free-ball cascade and then stops on round-off overlaps or loops in an inherited rule that feeds energy back in.",
+   "takeaway": "Taking the approach out of one contact, or of all contacts at one instant, is not enough: the balls stay pressed together and collide again at once. The group needs a lasting state, as single balls on the plate have.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0257",
+   "question": "On the repaired code, does freezing a ball propped between two chattering contacts leave overlaps, and does it remove the loop that stalls the group solve?",
+   "what_was_done": "The propped-ball rule alone and together with the group solve, on the three layers at both widths.",
+   "result": "No overlap beyond round-off in any run. Alone it still freezes and releases the same balls up to 2.66 million times. With the group solve one layer runs 910 cycles against 435 for the sticker alone; three run shorter and two the same. The stalled runs are repeating the inherited rule for a free ball against a frozen ball it cannot rest on.",
+   "takeaway": "The earlier report of a real overlap from this rule does not stand on the repaired code. Freezing balls one at a time helps in one layer only; the inherited free-against-frozen rule is now the thing that stalls runs.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Since taking the normal velocity out of chattering contacts does not stop them, should a connected group of chattering balls that touches the plate while the plate is pushing up be frozen as a whole, all its balls moving with the plate until the plate lets go or something from outside hits the group?",
+   "why_it_matters": "The jam is one group of 20 balls touching both walls and the plate, and every rule tried so far treats its balls one or two at a time and fails. Freezing a whole row removes real relative motion inside it and can remove sizeable approach speeds (up to 1.23 already with single balls), so it is a larger departure from the physics than anything in the method now.",
+   "default_if_unanswered": "Yes: build it as a switched trial rule, run the three layers at both box widths, and report the approach speeds and energy it removes beside the cycle counts."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Give a connected group of chattering balls a lasting state (the question above), and in the same step replace the inherited rule for a free ball against a stuck or frozen ball it cannot rest on.",
+   "rationale": "Every stall in every layer is now one of these two things; nothing else stands between the 2D test layers and whole runs."
+  },
+  {
+   "direction": "Measure how the two set constants (8 collisions, burst gap of 1e-7 period) behave at a driving condition they were not chosen on, and tabulate cycles against both.",
+   "rationale": "The checker's review of the first run asked for it and it is still open; the result of every trial rule depends on these constants."
+  },
+  {
+   "direction": "Tell the rolling-contact line (L0023) and its periodic branch that a stop report's scan describes the search's time, not the layer's, unless the report carries the present-time scan.",
+   "rationale": "Their stop records were written by the same code and may carry the same misleading deep pairs."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1149.5,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 1.69,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.9,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T03:36:00Z",
+  "actual_start": "2026-12-04T03:39:51Z",
+  "ended": "2026-12-04T04:45:50Z",
+  "interruptions": [],
+  "cpu_hours": 1.69,
+  "cores_available": 30,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. The machine this ran on is a 40-core Linux host, not the Mac: uptime, ps, pmset and memory_pressure do not exist here, so load came from /proc/loadavg (9.9 at the start, other lines running), memory from /proc/meminfo, and sleep gaps could not be checked. Runs went 4 at a time to stay near the 10-core limit. The earlier run of this line on the same entries (run 3) was ended by a usage limit after about 25 minutes; its registered experiments and partial data were finished here."
+ }
+}
