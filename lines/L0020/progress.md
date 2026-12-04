@@ -5,8 +5,7 @@ Question (Chris, Nov 19 debrief): "Evaluation of the code in
 Evaluation means both having the checker look at it, but also building a
 phase diagram, comparing energies to baseline, etc."
 
-**Current instruction: `lines/L0020/instruction.md`, entry of 2026-11-29
-21:56 (Chris), plus Chris's two answers of 23:19 and 23:21.** Tune only the
+**Instruction: `lines/L0020/instruction.md` (Nov 29 items, Dec 1 items, all answered; line closed Dec 4).** Tune only the
 spring stiffness and the kicks per contact time until grapenuts passes all
 checks at every grid condition (survival 120 cycles, bulk vs baseline,
 energy), then back off to the cheapest passing setting; report physics and
@@ -18,37 +17,29 @@ runs. Three seeds for any setting reported as passing.
   N 2400, L 20), then the 3D 60,000-sphere conditions (N 60000, L 100, depth
   5.42; Gamma 3 f* 0.44 and Gamma 6 f* 0.84 bulk, Gamma 5 f* 0.44 survival).
 
-## State (Dec 4, 07:55Z service run; summary sessions/2026-12-04-L0020-2.json)
+## State (Dec 4, 21:57Z run, Chris pressed Start; summary sessions/2026-12-04-L0020-3.json)
 
-The tuning asked for is DONE. Started by E0229 job 167725 (G5 seed 2, A0955)
-ending: COMPLETED, 120 cycles, 0 slow, 789 CPU-s/cycle, 26.41 CPU-h.
-E0229 outcome written: supported (survival); cost clause (within 1.5x seed 1)
-missed narrowly by G5 seed 2 (1.51x). cost_actual 55.881 CPU-h.
-- evidence/E0229-results.json now has all four jobs.
-- evidence/L0020-cost-summary-2026-12-04-run2.json: one seed of every check
-  33.3 CPU-h at 1e10/20; G5 524/789/756, mean 690.
-- New tool tools/tune_soft_energy_60k.py -> evidence/L0020-soft-energy-60k-2026-12-04.json:
-  share of spring contacts ending with net gain, gain vs net loss, per 60k run
-  (checker 2026-12-04-L0020 finding 1). Use "no energy-gaining collisions",
-  never "no energy-gaining contacts".
-- tune_tables.py: new --cost and --soft args; page opens with a "Result"
-  section (cheapest passing setting, cost, spring-contact energy table);
-  engine spread now "0.18 to 0.24, a difference of about a quarter".
-- Two questions put to Chris (summary 2026-12-04-L0020-2): close the line?
-  accept the seed-spread rule (D0197) at 60k G6? Defaults: leave open, run
-  nothing; report pass by seed-spread rule with the block-rule fail beside it.
+**LINE CLOSED** by Chris (Dec 4 16:05 answer: "yes, close it"). Answer:
+stiffness 1e10 with 20 kicks per contact time is the cheapest setting that
+passes every check, three seeds at every condition; one seed of every check
+33.3 CPU-h. Chris also accepted the seed-spread rule (D0197) at 60k Gamma 6
+(Dec 4 16:04).
+- This run: checker finding (review 2026-12-04-L0020-2) answered.
+  tools/tune_soft_energy_60k.py now records friction_kick_gain(_over_loss)
+  and tangential-gain fields (evidence file regenerated in place, only
+  fields added); tables' energy paragraph says gain is over a contact's whole
+  life and friction kicks adding energy sum to 4.0-4.3% of net loss; Gamma 6
+  section says Chris accepted the rule. Line note + update status closed.
 
 ## Plan
 
-1. Wait for Chris. Nothing to run.
-2. If Chris rejects the seed-spread rule at G6: register the next stiffer or
-   finer setting (e.g. 1e10/40) at 60k G6, three seeds, on Hatteras.
-3. Rebuild tables: uv run --frozen python tools/tune_tables.py
-   evidence/L0020-judge-2026-12-03.json --trend
-   evidence/L0020-no-baseline-trend-2026-12-03.json --states
-   evidence/E0175-states.json --cost evidence/L0020-cost-summary-2026-12-04-run2.json
-   --soft evidence/L0020-soft-energy-60k-2026-12-04.json
-   --out lines/L0020/pinned/tuning-tables.md
+Nothing. Reopen only if Chris asks for more checks or another setting.
+Rebuild tables: uv run --frozen python tools/tune_tables.py
+evidence/L0020-judge-2026-12-03.json --trend
+evidence/L0020-no-baseline-trend-2026-12-03.json --states
+evidence/E0175-states.json --cost evidence/L0020-cost-summary-2026-12-04-run2.json
+--soft evidence/L0020-soft-energy-60k-2026-12-04.json
+--out lines/L0020/pinned/tuning-tables.md
 
 ## Notes
 

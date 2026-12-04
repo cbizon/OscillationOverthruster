@@ -648,6 +648,19 @@ instruction (make it faster, don't stall).
 - Movie: sequel-data/runs/E0220/figures/calm-vs-usual-8cycles.gif; pinned frames:
   lines/L0024/pinned/calm-vs-usual-frames.png. Waiting for Chris to look.
 
+### Dec 4 findings (L0020, line closed by Chris; Chris pressed Start, Dec 4 21:57Z)
+
+- Chris accepted the seed-spread rule at 60,000 spheres, Gamma 6 (D0197),
+  and closed the line. Its answer: grapenuts at stiffness 1e10 with 20 kicks
+  per contact time is the cheapest setting passing every check, three seeds
+  at every condition, 33.3 CPU hours for one seed of every check
+  (`lines/L0020/pinned/tuning-tables.md`).
+- Energy paragraph of the tables now also says that single friction kicks
+  adding energy sum to about 4 percent of the spring contacts' net loss,
+  almost all taken back within the same contacts (checker's finding).
+- Next: nothing; the line is closed. Summary:
+  `sessions/2026-12-04-L0020-3.json`.
+
 ### Dec 4 findings (L0020, grapenuts tuning done: stiffness 1e10 with 20 kicks; started by the service, Dec 4 07:55Z)
 
 - The last run, Gamma 5 seed 2 at 60,000 spheres, completed 120 cycles with

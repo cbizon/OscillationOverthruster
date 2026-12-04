@@ -161,7 +161,8 @@ def big_text():
              f"fresh starts of sequel's engine (seeds {', '.join(map(str, eng))}), every run measured over the same "
              "cycles (20 to 120, and 60 to 120). The table gives each setting's mean over its seeds as the difference "
              "from the engine seeds' mean, in percent and in engine seed-to-seed standard deviations (sd); a setting "
-             "passes if every quantity is within 3.61 sd in both windows. With "
+             "passes if every quantity is within 3.61 sd in both windows; Chris accepted this rule for this condition on "
+             "Dec 4. With "
              f"{len(eng)} engine seeds the standard deviation is itself rough (it could be half to several times "
              "larger). Judged with the referee's rule against the engine's seed-1 long run (cycles 20 to 120), the "
              "engine's own fresh seeds fail "
@@ -255,15 +256,18 @@ def final_text(cost_file, soft_file):
     if soft_file:
         s = [r for r in json.loads(soft_file.read_text())["runs"] if r["stiffness"] == 1e10 and r["kicks"] == 20]
         out += ["", "Energy is reported, not judged. No instant collision gained energy beyond round-off in any run. "
-                "Spring contacts are different: a small share of them end with more energy than they started with. "
-                "At 60,000 spheres with this setting "
+                "Spring contacts are different: a small share of them end with more energy than they started with, "
+                "where the gain is the net work over the contact's whole life, pushing and sideways together. "
+                "Single kicks of sliding friction add energy more often: summed over every kick that added energy, "
+                "they come to about 4 percent of the contacts' net loss, almost all of it taken back later in the "
+                "same contact (the last column). At 60,000 spheres with this setting "
                 f"({soft_file.relative_to(HERE)}):", "",
-                "| condition | seed | spring contacts | share ending with a net gain | summed gain / net loss of all contacts | energy-gaining collisions |",
-                "|---|---|---|---|---|---|"]
+                "| condition | seed | spring contacts | share ending with a net gain | summed gain / net loss of all contacts | energy-gaining collisions | friction kicks that added energy, summed / net loss |",
+                "|---|---|---|---|---|---|---|"]
         for r in s:
             out.append(f"| Gamma {r['gamma']:g}, f* {r['f_star']:g} | {r['seed']} | {r['contacts_closed']:,} | "
                        f"{r['share_gained']:.2%} | {r['gain_sum']:,.0f} / {r['net_contact_loss']:,.0f} "
-                       f"({r['gain_over_loss']:.3%}) | {r['energy_gaining_collisions']} |")
+                       f"({r['gain_over_loss']:.3%}) | {r['energy_gaining_collisions']} | {r['friction_kick_gain_over_loss']:.1%} |")
     return "\n".join(out)
 
 
