@@ -1,0 +1,126 @@
+{
+ "about": "Checker finding (reviews/2026-12-03-L0026-2.json, -3.json): the one rolling-contact cycle completed in this line (f* 0.4 seed 1, periodic sides, rest speed 0.01, E0248 before the seam fix, artifact A0922) gained about 0.1 energy units the audit does not account for.",
+ "source": {
+  "path": "runs/E0248/f0.4_s1_periodic_v0.01.json",
+  "artifact": "A0922",
+  "bytes": 38075,
+  "sha256": "248e57cc6282a7a925f107dd1f20333daa2d8d3e777109ff35cc6f17e261956c"
+ },
+ "cycle_residual": 0.09901231824576939,
+ "cycle_terms": {
+  "EN_PLATE_WORK": 286.69529886524657,
+  "EN_PLATE_DISS": -82.66512360050488,
+  "EN_PP_DISS": -446.7597808388438,
+  "EN_WALL_DISS": 0.0,
+  "EN_LOWER_WORK": 9.751398724257777,
+  "EN_FROZEN_WORK": 0.5255525118219304,
+  "EN_ROLL_DISS": -0.13908729294427424,
+  "EN_FREEZE_DISS": -0.03287821829188938,
+  "EN_STOP_DISS": -0.004533898754193748
+ },
+ "pending_at_cycle_end": 0.09901231824588175,
+ "residual_minus_pending_at_cycle_end": -1.1235457009206584e-13,
+ "largest_abs_residual_minus_pending_any_phase": 3.410605131648481e-13,
+ "phases_with_nonzero_residual": [
+  {
+   "phase": 54,
+   "residual": 0.012423873781472139,
+   "pending": 0.012423873781721773,
+   "modes_free_stuck_rolling_frozen": [
+    98,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "phase": 56,
+   "residual": 0.0016709239883425653,
+   "pending": 0.0016709239886008032,
+   "modes_free_stuck_rolling_frozen": [
+    99,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "phase": 58,
+   "residual": 0.022683277894543608,
+   "pending": 0.02268327789473623,
+   "modes_free_stuck_rolling_frozen": [
+    94,
+    5,
+    1,
+    0
+   ]
+  },
+  {
+   "phase": 59,
+   "residual": 0.1615809221389668,
+   "pending": 0.1615809221390868,
+   "modes_free_stuck_rolling_frozen": [
+    88,
+    8,
+    4,
+    0
+   ]
+  },
+  {
+   "phase": 60,
+   "residual": 0.05281166895400702,
+   "pending": 0.05281166895412248,
+   "modes_free_stuck_rolling_frozen": [
+    93,
+    6,
+    1,
+    0
+   ]
+  },
+  {
+   "phase": 61,
+   "residual": 0.08065338530371946,
+   "pending": 0.08065338530377164,
+   "modes_free_stuck_rolling_frozen": [
+    92,
+    7,
+    1,
+    0
+   ]
+  },
+  {
+   "phase": 62,
+   "residual": 0.0368088955933672,
+   "pending": 0.036808895593511526,
+   "modes_free_stuck_rolling_frozen": [
+    92,
+    4,
+    4,
+    0
+   ]
+  },
+  {
+   "phase": 63,
+   "residual": 0.060942907287824255,
+   "pending": 0.06094290728803431,
+   "modes_free_stuck_rolling_frozen": [
+    90,
+    7,
+    3,
+    0
+   ]
+  },
+  {
+   "phase": 64,
+   "residual": 0.09901231824576939,
+   "pending": 0.09901231824588175,
+   "modes_free_stuck_rolling_frozen": [
+    78,
+    11,
+    8,
+    3
+   ]
+  }
+ ],
+ "reading": "The leftover is not a gain. At every one of the 64 phase marks of the cycle the leftover equals, to within 3.4e-13, the 'pending' work: the energy of balls in a lasting state (stuck, rolling, frozen) minus their energy at the state they were last brought up to date at, which the engine books when it next brings them up to date. It is zero at every mark where all balls are free. At the end of the cycle 22 balls are in lasting states and the pending work is 0.0990123182, equal to the leftover to 1.1e-13. The cycle record of tools/roll_layer.py does not subtract the pending work; its phase records list it. No handler adds energy here."
+}

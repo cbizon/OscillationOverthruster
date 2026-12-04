@@ -339,6 +339,24 @@ limit after registering its experiments; this run finished the work.
 Session summary: `sessions/2026-12-03-L0026-3.json`. The timer's work had been done by the
 19:54Z run; nothing was run. Still waiting on Chris about closing the line.
 
+### L0026 (periodic sides), the overlap stops were engine bugs; four fixed, runs in flight (ran Dec 4 00:45Z, started by Chris)
+
+Session summary: `sessions/2026-12-03-L0026-4.json`. Chris: "Overlap stop is a bug. Fix it."
+
+- No overlap stop of the test layers was a missed collision (E0252): held contacts carried their
+  rounding to the limit; searches for balls riding the plate stepped past the limit; a ball
+  touching the plate in tiny steps drifted sideways by rounding (E0253); and, possibly only
+  through a bug of mine since fixed, a ball rolling on a free ball was not predicted again
+  when the free ball collided.
+- Fixes on `method/roll-periodic` (walls and periodic sides alike): compensated advance,
+  carried overlap (pairs and plate), search overshoot booked by bisection, carried balls
+  predicted again (D0257, D0258). Tests unchanged.
+- Interim (E0255): method off, the walled layers are at 351 to 401 cycles (before: 19, a
+  stall at 5, 51); method on, periodic f* 0.4 is past its first cycle. Twelve runs still
+  going; a wake timer collects them.
+- The checker's 0.1 energy gain is unbooked work on balls in lasting states; the audit
+  closes to 1e-13 with it (`evidence/E0248-energy-leftover.json`).
+
 ### L0019 (ride method), wide box can't start without the method; wedged capture and narrow group merges freeze earlier (ran Dec 3 16:52Z, started by Chris)
 
 Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line instruction.
@@ -3567,8 +3585,9 @@ These are findings, not edits; the referee is his.
   closing the line and on blocker B0018 (repairing a committed invalid record).
 - **Box, not piston (L0027), from the Dec 3 20:00Z run:** nothing planned; the line's
   question is answered (the box does not resolve the stalls). Waiting for Chris on closing it.
-- **Periodic sides (L0026), from the Dec 3 19:54Z run:** the runs are done; waiting on Chris
-  about closing the line (`lines/L0026/progress.md`).
+- **Periodic sides (L0026), from the Dec 4 00:45Z run:** collect the twelve test-layer runs
+  with the overlap-stop fix (E0255, local jobs, wake timer), finish the pinned table, trace any
+  run still ending on an overlap (`lines/L0026/progress.md`).
 
 - **Collision sticker (L0025), from the Dec 3 16:55Z run:** give a chattering
   contact between two free balls a rule (question to Chris in the summary;

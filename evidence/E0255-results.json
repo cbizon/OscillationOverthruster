@@ -1,0 +1,353 @@
+{
+ "experiment_id": "E0255",
+ "line_id": "L0026",
+ "status": "interim: runs still going at the end of the Dec 4 01:00Z run; a later run completes this file",
+ "code": {
+  "final": "method/roll-periodic d59e312 (all fixes); method-off runs started on 989f2fa and c90bd75, whose method-off paths are the same as d59e312 (the later changes act only on rolling-contact searches and handlers, which never run with the rest speed 0: every method-off stop report shows zero bookings by those searches)",
+  "event_logs_after": "3f4083e (pair and plate carry, rider steps capped; before the compensated advance)"
+ },
+ "fix_acted_event_logs": [
+  {
+   "layer": "f0.3_s1_walls (method on)",
+   "old_log": "400000 events, last at 5.968500897959536",
+   "after_fix_log": "400000 events, last at 5.968507579011199",
+   "same_events": 11489,
+   "first_difference": {
+    "event_index": 11489,
+    "a": [
+     5.936155666109456,
+     94.0,
+     7.0,
+     93.0
+    ],
+    "b": [
+     5.936155666109986,
+     94.0,
+     7.0,
+     93.0
+    ],
+    "columns": [
+     "time",
+     "ball",
+     "kind",
+     "partner"
+    ]
+   }
+  },
+  {
+   "layer": "f0.3_s1_periodic (method on)",
+   "old_log": "30435 events, last at 6.549141154241921",
+   "after_fix_log": "400000 events, last at 6.508384974457104",
+   "same_events": 20839,
+   "first_difference": {
+    "event_index": 20839,
+    "a": [
+     6.460078426693035,
+     33.0,
+     7.0,
+     34.0
+    ],
+    "b": [
+     6.460078426693441,
+     33.0,
+     7.0,
+     34.0
+    ],
+    "columns": [
+     "time",
+     "ball",
+     "kind",
+     "partner"
+    ]
+   }
+  },
+  {
+   "layer": "f0.3_s2_walls (method on)",
+   "old_log": "35033 events, last at 6.861686850463016",
+   "after_fix_log": "400000 events, last at 6.902723662861516",
+   "same_events": 15833,
+   "first_difference": {
+    "event_index": 15833,
+    "a": [
+     6.262282032248139,
+     54.0,
+     7.0,
+     60.0
+    ],
+    "b": [
+     6.262282032248613,
+     54.0,
+     7.0,
+     60.0
+    ],
+    "columns": [
+     "time",
+     "ball",
+     "kind",
+     "partner"
+    ]
+   }
+  },
+  {
+   "layer": "f0.3_s2_periodic (method on)",
+   "old_log": "62845 events, last at 7.164580408185904",
+   "after_fix_log": "400000 events, last at 7.13227929584612",
+   "same_events": 28383,
+   "first_difference": {
+    "event_index": 28383,
+    "a": [
+     6.724654115052832,
+     84.0,
+     7.0,
+     77.0
+    ],
+    "b": [
+     6.724654115052911,
+     84.0,
+     7.0,
+     77.0
+    ],
+    "columns": [
+     "time",
+     "ball",
+     "kind",
+     "partner"
+    ]
+   }
+  },
+  {
+   "layer": "f0.4_s1_walls (method on)",
+   "old_log": "33659 events, last at 5.5505673765726735",
+   "after_fix_log": "400000 events, last at 5.572599082305463",
+   "same_events": 17270,
+   "first_difference": {
+    "event_index": 17270,
+    "a": [
+     5.285726521895146,
+     79.0,
+     7.0,
+     74.0
+    ],
+    "b": [
+     5.285726521895203,
+     79.0,
+     7.0,
+     74.0
+    ],
+    "columns": [
+     "time",
+     "ball",
+     "kind",
+     "partner"
+    ]
+   }
+  },
+  {
+   "layer": "f0.4_s1_periodic (method on)",
+   "old_log": "27312 events, last at 5.485144971576762",
+   "after_fix_log": "400000 events, last at 5.47459157634102",
+   "same_events": 14299,
+   "first_difference": {
+    "event_index": 14299,
+    "a": [
+     5.013061772225097,
+     97.0,
+     7.0,
+     93.0
+    ],
+    "b": [
+     5.0130617722258615,
+     97.0,
+     7.0,
+     93.0
+    ],
+    "columns": [
+     "time",
+     "ball",
+     "kind",
+     "partner"
+    ]
+   }
+  }
+ ],
+ "fix_acted_reading": "With the first stages of the fix (3f4083e) every method-on layer ran to the event log's 400,000-event limit without an overlap stop; with the old code five of six stopped on an overlap after 27,312 to 62,845 events (the sixth is the walled f* 0.3 seed 1 loop). The logs first differ at events 11,489 to 28,383, each a frozen ball's support moving away, by 5e-14 to 8e-13 in time: the capped rider-search steps. The compensated advance (989f2fa and later) changes every layer from event 124 on (periodic f* 0.3 seed 2: by 6e-16 in time).",
+ "interim_runs": [
+  {
+   "run": "f0.3_s1_walls_v0",
+   "stop": "running",
+   "cycles_done": 401,
+   "cycles_reached": null,
+   "cpu_s": null,
+   "largest_abs_cycle_residual": 6.448317435570061e-10,
+   "largest_abs_residual_minus_pending_any_phase": 6.448317435570061e-10,
+   "largest_carried_overlap": null,
+   "largest_carried_plate_overlap": null,
+   "search_overshoots_bisected": null,
+   "search_overshoots_at_contact": null,
+   "overlap_report": null
+  },
+  {
+   "run": "f0.3_s2_periodic_v0",
+   "stop": "running",
+   "cycles_done": 1,
+   "cycles_reached": null,
+   "cpu_s": null,
+   "largest_abs_cycle_residual": 1.8474111129762605e-13,
+   "largest_abs_residual_minus_pending_any_phase": 3.126388037344441e-13,
+   "largest_carried_overlap": null,
+   "largest_carried_plate_overlap": null,
+   "search_overshoots_bisected": null,
+   "search_overshoots_at_contact": null,
+   "overlap_report": null
+  },
+  {
+   "run": "f0.3_s2_walls_v0",
+   "stop": "running",
+   "cycles_done": 351,
+   "cycles_reached": null,
+   "cpu_s": null,
+   "largest_abs_cycle_residual": 7.31915861251764e-10,
+   "largest_abs_residual_minus_pending_any_phase": 7.480593922082335e-10,
+   "largest_carried_overlap": null,
+   "largest_carried_plate_overlap": null,
+   "search_overshoots_bisected": null,
+   "search_overshoots_at_contact": null,
+   "overlap_report": null
+  },
+  {
+   "run": "f0.4_s1_periodic_v0.01",
+   "stop": "running",
+   "cycles_done": 1,
+   "cycles_reached": null,
+   "cpu_s": null,
+   "largest_abs_cycle_residual": 0.08540511125968919,
+   "largest_abs_residual_minus_pending_any_phase": 2.948752353404416e-13,
+   "largest_carried_overlap": null,
+   "largest_carried_plate_overlap": null,
+   "search_overshoots_bisected": null,
+   "search_overshoots_at_contact": null,
+   "overlap_report": null
+  },
+  {
+   "run": "f0.4_s1_walls_v0",
+   "stop": "running",
+   "cycles_done": 371,
+   "cycles_reached": null,
+   "cpu_s": null,
+   "largest_abs_cycle_residual": 5.272795533528551e-10,
+   "largest_abs_residual_minus_pending_any_phase": 5.272795533528551e-10,
+   "largest_carried_overlap": null,
+   "largest_carried_plate_overlap": null,
+   "search_overshoots_bisected": null,
+   "search_overshoots_at_contact": null,
+   "overlap_report": null
+  }
+ ],
+ "files": [
+  {
+   "path": "runs/E0255/compare_old_mid.txt",
+   "bytes": 2003,
+   "sha256": "8ce5ef4e9fcec04f626f7fe58dc9193776f269218b78de6d6f939e283d1d737d"
+  },
+  {
+   "path": "runs/E0255/fix4_f0.3_s2_periodic.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "runs/E0255/interim_table.json",
+   "bytes": 6502,
+   "sha256": "0dd9063fa9610041f959bec18798cc127e68a4c85e6bf631c8f85e0c35a98f7d"
+  },
+  {
+   "path": "runs/E0255/mid_f0.3_s1_periodic.log",
+   "bytes": 41,
+   "sha256": "acb32a81ac58a28ec2106861ccac7c49d8c0a4f7ad2cbd1ca6366a8208003289"
+  },
+  {
+   "path": "runs/E0255/mid_f0.3_s1_walls.log",
+   "bytes": 41,
+   "sha256": "548895fcba72fee7dfc8b50984da4e846014582afbf13e96e2e55f31700147ed"
+  },
+  {
+   "path": "runs/E0255/mid_f0.3_s2_periodic.log",
+   "bytes": 40,
+   "sha256": "4f1a468c2d4e61102435cec693881ad968eb5d77f029b06b6ca44c2f6ac3150f"
+  },
+  {
+   "path": "runs/E0255/mid_f0.3_s2_walls.log",
+   "bytes": 41,
+   "sha256": "3aa793d3de3e2a9c3a0c295e3a7426bc69747c1b3b81079e0321f35435d073ea"
+  },
+  {
+   "path": "runs/E0255/mid_f0.4_s1_periodic.log",
+   "bytes": 40,
+   "sha256": "99beb8af0166b88d0b91b6f26841c659f0d0d1f194792426fb8e8365c0bbca65"
+  },
+  {
+   "path": "runs/E0255/mid_f0.4_s1_walls.log",
+   "bytes": 41,
+   "sha256": "130188b8cb62269ac1a84b5ebf0fb3ea88a3f66c4546c2edcd3f9f831213ad39"
+  },
+  {
+   "path": "runs/E0255/new_f0.3_s1_periodic.log",
+   "bytes": 41,
+   "sha256": "c9f8089d77e922a513ff07f0d7b9ae8a59b2a09c0cbce784bdfc3ba4f3528ef2"
+  },
+  {
+   "path": "runs/E0255/new_f0.3_s1_walls.log",
+   "bytes": 41,
+   "sha256": "3f07d5b9a7c0b4e573f1b5d1d94ea73eda226a0cfcb7403d162fc2677bce1427"
+  },
+  {
+   "path": "runs/E0255/new_f0.3_s2_periodic.log",
+   "bytes": 170,
+   "sha256": "7c078750d8fdf080f53a5a2d414233da5bf6b298b2f2192943e3c08f7d08a3bd"
+  },
+  {
+   "path": "runs/E0255/new_f0.3_s2_walls.log",
+   "bytes": 170,
+   "sha256": "b021ed13fe255c04fad95a5ac51ce052907ccb3bfb9ec16bdfd646280705dd29"
+  },
+  {
+   "path": "runs/E0255/new_f0.4_s1_periodic.log",
+   "bytes": 41,
+   "sha256": "b39ef110b0ce170329c6de92da9e926d10504f3c066aa0ed101ada3a5071de28"
+  },
+  {
+   "path": "runs/E0255/new_f0.4_s1_walls.log",
+   "bytes": 41,
+   "sha256": "8493cb0392ca7816f449516236568c540bc5117fcc382ebe9f58ff4ba994cb67"
+  },
+  {
+   "path": "runs/E0255/old_f0.3_s1_periodic.log",
+   "bytes": 170,
+   "sha256": "e29c10c2b4ebbc60b8281b3691be75b1105e254d2fe1f82299bf030f403b492f"
+  },
+  {
+   "path": "runs/E0255/old_f0.3_s1_walls.log",
+   "bytes": 41,
+   "sha256": "86ec9ca8d2bff228d11a139677d03adf041b28cf97eee40d2208d21d9b8d345f"
+  },
+  {
+   "path": "runs/E0255/old_f0.3_s2_periodic.log",
+   "bytes": 170,
+   "sha256": "b5d0a06850d7947e48f640dd80fb5abe70bfe12da911ce28027e6830dcee638c"
+  },
+  {
+   "path": "runs/E0255/old_f0.3_s2_walls.log",
+   "bytes": 170,
+   "sha256": "cbebd0bc8db33f361ff9d8118c3cfc5e9fe4328779645ef5406b7295546b2e6f"
+  },
+  {
+   "path": "runs/E0255/old_f0.4_s1_periodic.log",
+   "bytes": 170,
+   "sha256": "6e45682b7f816b97df1d7caa884120f37d3606432678585fe103bf6a8b3b744f"
+  },
+  {
+   "path": "runs/E0255/old_f0.4_s1_walls.log",
+   "bytes": 171,
+   "sha256": "9b0d7df08a7532e4db5330bc10e74c31f2406acecacafbb414169a4382729498"
+  }
+ ]
+}

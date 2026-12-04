@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0026",
+ "instruction": "lines/L0026/instruction.md",
+ "answers": [
+  {
+   "asked": "No.  Overlap stop is a bug. Fix it.   Everything else is a stall, there's only one real stop and it's in the non-periodic side.",
+   "status": "partly",
+   "answer": "Fixed, with final results still running. You were right: no overlap stop of the test layers was a real overlap from a missed collision. Four engine defects caused them, and all four are fixed on the periodic engine's branch, for walls and periodic sides alike. (1) A contact held over hundreds of collisions was booked each time at the gap the previous rounding left; nothing brought the gap back to zero, so it drifted to the round-off limit. Fix: a pair, or a ball and the plate, booked while overlapping by round-off carries that overlap into its later checks. (2) The searches for balls riding the plate could step from a round-off overlap past the limit and stop the run on an overlap found ahead of time; three stops were of this kind. Fix: such a step is never taken, and a search that lands beyond the limit goes back and books the touch where it happens. (3) A ball touching the plate every 5e-9 time units drifted sideways one unit in the last place per touch, about twice its true motion, until it overlapped its neighbour. Fix: positions are advanced with compensated summation. (4) A ball rolling on a free ball was not predicted again when the free ball collided. This one may have come only from a bug I introduced and fixed in this run; it is fixed anyway. So far, with the method off, the walled layers run 351 to 401 cycles where they used to end at 19 cycles, a stall at 5, and 51. With the method on, the periodic f* 0.4 layer is past its first cycle for the first time since periodic sides were fixed. The other method-on runs had not finished a cycle when this run ended; a later run collects all twelve. I left the one real stop (the walled f* 0.3 seed 1 loop at the right wall) alone.",
+   "departures": "Reading taken: every overlap stop of the test layers is an engine defect to find and fix, on this line's engine branch (method/roll-periodic). The fixes are not on L0023's branch: merging is Chris's. 'The one real stop' read as the walled f* 0.3 seed 1 same-instant loop next to the right wall, not touched. The carried overlap lets a held contact's allowance grow by one evaluation's round-off per booking; it is a decision (D0257) and asked about below. The test runs were restarted three times as each fix exposed the next defect; their final results are not in this summary."
+  }
+ ],
+ "headline": "Chris called the overlap stops a bug, and they were: none was a missed collision. Rounding piled up in held contacts, searches stepped past the round-off limit, moving a ball forward in tiny steps biased its position, and possibly balls carried by a free ball were not predicted again. All four are fixed on the periodic engine's branch. With the method off, the walled test layers now run hundreds of cycles instead of stopping. The full twelve-run comparison is still running and will be collected by a later run.",
+ "experiments": [
+  {
+   "experiment_id": "E0252",
+   "question": "Are the overlap stops of the test layers missed collisions, or rounding?",
+   "what_was_done": "Re-ran four stopping layers to just before their stops and recorded, after every event, the gap and relative speed of the stopping pair.",
+   "result": "In every pair the gap had stayed within about a millionth of a millionth of zero for 151 to 690 collisions of the two balls, and drifted down to the limit. Two stops were at the present moment, one with the pair already moving apart. Two were found by a search looking up to a ten-millionth of a time unit ahead, from a gap inside the limit.",
+   "takeaway": "The stops were rounding that piled up in held contacts, and searches that stepped past the limit: defects of the engine, not of the physics."
+  },
+  {
+   "experiment_id": "E0253",
+   "question": "Do the first fixes (carried overlap, capped search steps) remove the overlap stops in the twelve test-layer runs?",
+   "what_was_done": "Started the twelve runs, then stopped them twice: each stage of the fix uncovered the next defect within minutes.",
+   "result": "Next came stops on the plate at 1.01 and 1.05 times its limit (fixed by carrying plate overlaps too). Then a pair stop after the first cycle, where the watch showed a ball chattering on the plate creeping sideways one unit in the last place per touch, toward its neighbour, while the two moved apart. Interrupted walled runs with the method off had already reached 91 and 341 cycles where they used to stop at 19.",
+   "takeaway": "Abandoned for the experiment below, but it found the rounding bias of moving a ball forward, the deepest of the defects."
+  },
+  {
+   "experiment_id": "E0255",
+   "question": "With all fixes, how far does each of the twelve test-layer runs get, walls against periodic sides, method on and off?",
+   "what_was_done": "Event logs before and after the fix of each layer with the method on, then the twelve runs from the start, each capped at twenty minutes of CPU, as background jobs.",
+   "result": "Interim. With the first stages of the fix every method-on layer ran to the logging tool's limit of 400,000 events without an overlap stop; before, five of six stopped after 27,000 to 63,000 events. With the method off, the walled layers are at 351, 371 and 401 cycles and still going. The periodic f* 0.3 seed 1 layer is still inside its first cycle, so it is stalling. With the method on, the periodic f* 0.4 layer is past its first cycle, and its energy audit closes to within 3e-13 once the work not yet booked on balls in lasting states is counted. A mistake of mine (a constant name reused, which shrank a working buffer for rolling paths) made the method-on runs of two intermediate versions invalid; it is fixed and those runs were restarted.",
+   "takeaway": "The fix acts and takes the plain engine far past where it stopped. Whether the method-on layers now run, stall or meet another defect is for the collecting run."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The fix lets a contact that was booked while overlapping by round-off keep that overlap as part of its allowance, so a held contact's allowance can grow by one round-off step per collision (a missed collision still stops the run). You asked for no tolerance beyond round-off: is this acceptable as round-off, or should the line rely on the compensated advance alone and drop the carried overlap?",
+   "why_it_matters": "It decides whether the fix stands as it is. Without the carry, contacts held over hundreds of collisions may still stop the run on rounding.",
+   "default_if_unanswered": "Keep the carried overlap. The collecting run reports the largest carried overlap of each run, and reruns any layer whose carry exceeds 1e-13 without it, to see whether the compensated advance alone suffices."
+  }
+ ],
+ "questions_closed": [
+  "Periodic sides don't get any test layer past its first cycle, and most stops are away from the walls; the runs this line asked for are done. May I close the line, leaving the periodic engine on its branch for other lines to use?"
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Bring the compensated advance and the search-overshoot fix to the rolling-contact engine of L0023 (and the branches built on it: L0025's sticker, L0027's shaken box).",
+   "rationale": "Both are defects of the shared engine, not of periodic sides: every line on it meets the same overlap stops. Merging branches is Chris's call."
+  },
+  {
+   "direction": "Make the cycle energy audit in the layer runner subtract the work not yet booked on balls in lasting states, as its per-phase records already allow.",
+   "rationale": "The checker read a 0.1 'gain' that is only unbooked work; with the subtraction the audit closes to about 1e-13 and would show a real gain at once."
+  },
+  {
+   "direction": "Route a free ball's plate and wall collisions through the lasting-contact handler too when a rolling or frozen ball rests on it.",
+   "rationale": "This run routed only collisions between two free balls; a plate or wall bounce of a carrying ball leaves the balls on it with stale predictions in the same way."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1148.8,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 2.4,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.1,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T00:45:00Z",
+  "actual_start": "2026-12-04T00:45:29Z",
+  "ended": "2026-12-04T01:59:00Z",
+  "interruptions": [],
+  "cpu_hours": 2.4,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0255",
+    "reason": "The twelve test-layer runs (five method-off runs started 01:18Z and 01:31Z, six method-on runs and one method-off run started 01:48Z), each capped at 1200 s of CPU, were still running locally when the run ended; they are listed in runs/active.jsonl, and a wake timer starts this line again in about two hours to collect them. An event log of the periodic f* 0.3 seed 2 layer with the final code hit its 15-minute wall-clock limit before writing anything; the E0255 run of the same layer replaces it."
+   }
+  ],
+  "limits_hit": "CPU: measured 0.93 hours (3,345 s) from the records and /proc of the layer runs; about 1.5 hours more for tests, event logs and watches, which were not measured (bounded by their wall time). The layer processes got only about 0.2 to 0.5 of a core each, although the load average was 1.5 to 8 of 40 cores, so twenty-minute CPU caps take about an hour or more of wall time and the runs outlived the session. Up to eleven of this line's processes ran at once for a few minutes (budget: ten cores) while an event log finished. Memory about 690 GB available. This worker has no pmset, ps, uptime or memory_pressure; /proc was used instead, so sleep could not be checked. Each fix uncovered the next defect, so the twelve runs were restarted three times."
+ }
+}
