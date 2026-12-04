@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0020",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the last run of grapenuts' tuning, seed 2 at 60,000 spheres, Gamma 5 (stiffness 1e10, 20 kicks per contact time), finished. It completed all 120 cycles with no slowdown, so stiffness 1e10 with 20 kicks now has three surviving seeds at every condition and is the cheapest setting that passes every check; one seed of every check costs 33.3 CPU hours. At 60,000 spheres, Gamma 6 it passes only by the line's own seed-spread rule, which is put to Chris with the proposal to close the line.",
+ "experiments": [
+  {
+   "experiment_id": "E0229",
+   "question": "Does grapenuts at stiffness 1e10 with 20 kicks per contact time survive 120 cycles at 60,000 spheres with seeds 2 and 3 as well as seed 1, so that the setting has three seeds at every condition?",
+   "what_was_done": "Collected the last of the four runs (Gamma 5, f* 0.44, seed 2) from Hatteras, added it to the experiment's results, wrote the experiment's outcome, recomputed the cost of one seed of every check, and counted for every 60,000-sphere run how many spring contacts ended with a net energy gain.",
+   "result": "Seed 2 completed all 120 cycles with no slow episode and no non-physical stop, at 789 CPU seconds per cycle (26.4 CPU hours). All four runs of the experiment survived, which is the registered test. The hypothesis also said each run would cost within one and a half times seed 1's figure; seed 2 at Gamma 5 missed that narrowly, at 1.51 times. Across the three seeds Gamma 5 costs 524 to 789 CPU seconds per cycle, mean 690, so seed 1 was the cheap one. No collision gained energy; between about one in six hundred and one in fifty-five spring contacts ended with a small net gain, adding up to at most three hundredths of a percent of what the contacts lost.",
+   "takeaway": "The tuning asked for is done: stiffness 1e10 with 20 kicks per contact time passes every check with three seeds, and the tables now open with that result and its cost. Nothing is left to run unless Chris rejects the judging rule used at Gamma 6."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Grapenuts at stiffness 1e10 with 20 kicks per contact time now passes every check with three seeds at every condition, and it is the cheapest setting that does (lines/L0020/pinned/tuning-tables.md). Can this line close with that setting as its answer?",
+   "why_it_matters": "Closing a line you opened is your call. Nothing is left to run; keeping it open only keeps it waiting.",
+   "default_if_unanswered": "Leave the line open and run nothing more on it."
+  },
+  {
+   "question": "At 60,000 spheres, Gamma 6, f* 0.84, one of the three grapenuts seeds fails the referee's block rule (judged against one long run of sequel's engine), but two of four fresh starts of the engine itself fail that rule too. The line judged that condition instead by whether grapenuts' mean lies within 3.61 of the engine's seed-to-seed standard deviations over five fresh engine starts, where it is within 2.4 in every quantity; that rule was chosen after the first numbers were seen. Do you accept that rule there?",
+   "why_it_matters": "'Passes every check' holds only under this rule at that one condition. If you don't accept it, the next stiffer or finer setting must be tested at Gamma 6.",
+   "default_if_unanswered": "Report the setting as passing by the seed-spread rule, with the block-rule failure stated beside it, as the tables do now."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Look at why grapenuts' cost at 60,000 spheres, Gamma 5 differs by half between seeds (524 to 789 CPU seconds per cycle, while events per sphere per cycle differ by about a tenth, 653 to 718).",
+   "rationale": "Gamma 5 is about two thirds of the cost of one seed of every check, so its spread decides what grapenuts costs to use."
+  },
+  {
+   "direction": "Record CPU time per cycle in sequel's engine runs, not only the total, so its cost over a window of cycles is measured rather than estimated from events.",
+   "rationale": "The engine's CPU time per event per sphere differs between seeds from 0.18 to 0.24, a difference of about a quarter, so the windowed cost comparisons carry about 20 percent uncertainty. This belongs to the engine's lines."
+  },
+  {
+   "direction": "If grapenuts is to be used for the program's production runs, run stiffness 1e10 with 20 kicks against sequel's engine at a few conditions beyond the tuning grid before relying on it.",
+   "rationale": "The tuning grid was chosen to find a passing setting; agreement outside it has not been checked."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1598.52,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T07:55:00Z",
+  "actual_start": "2026-12-04T07:55:23Z",
+  "ended": "2026-12-04T08:00:39Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 33,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none: nothing was made smaller or shorter because of the machine. No local CPU was used beyond a few seconds of collection and table scripts; the jobs collected used 55.9 CPU hours on Hatteras in all, charged to earlier runs. Sleep could not be checked (no pmset on this Linux container), and no load average was available (no uptime); cores_available is carried over, not measured."
+ }
+}

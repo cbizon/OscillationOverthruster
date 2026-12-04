@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It was a five-minute service run with no instruction items. It collected the last Gamma 5 seed at 60,000 spheres, which completed 120 cycles at 789 CPU seconds per cycle, so stiffness 1e10 with 20 kicks now has three surviving seeds at every condition. One seed of every check costs 33.3 CPU hours, and that figure follows from the evidence. Both findings of the last review were answered. What Chris must decide is in the run's two questions: whether to close the line, and whether to accept the line's own seed-spread rule at 60,000 spheres, Gamma 6, where one grapenuts seed fails the referee's block rule.",
+ "findings": [
+  {
+   "title": "The energy table counts whole contacts; a third counter in the same records shows friction kicks adding energy equal to about 4 percent of the contacts' net loss, and it is not mentioned",
+   "detail": "The tables and the line's state say that 0.17 to 1.8 percent of spring contacts end with a net gain, adding up to at most 0.03 percent of the contacts' net loss. Grapenuts' code confirms that this counter is the net work over each contact's whole life, normal and sideways together, so the figures are right. The same 'soft' block of every run's summary also records 'friction_gain'. That is the sum of every single kick in which the sliding-friction force did positive work. At stiffness 1e10 with 20 kicks it comes to 4.0 to 4.3 percent of the contacts' net loss in all nine 60,000-sphere runs, and about the same at stiffness 1e8. Almost all of it is taken back within the same contacts, since whole-contact gains are a hundred times smaller. A further counter, contacts whose sideways part alone ended with a gain, gives 0.4 to 2.4 percent of contacts and 0.03 to 0.08 percent of the loss. None of this changes a verdict, because energy is reported, not judged. But Chris was asked on Nov 24 about friction adding energy, and a reader may take the 0.03 percent as the whole story.",
+   "action": "In the energy paragraph of the pinned tuning tables, say in one sentence that 'net gain' is counted over a contact's whole life. Add that individual friction kicks add energy equal to about 4 percent of the net loss, almost all of it taken back within the same contact. No new run is needed: the numbers are in each run's summary."
+  },
+  {
+   "title": "The experiment's outcome record has no line field",
+   "detail": "The outcome of the 60,000-sphere seed runs (E0229) was appended without 'line_id'. The registration has it, and the other outcomes appended that night do too. The schema does not require it, and program check passes.",
+   "action": "Give future outcome records 'line_id'. This one needs no correction, because the ledger is append-only and the registration already ties the experiment to this line."
+  }
+ ],
+ "checked": [
+  "No instruction items: the run was started by the service when a job ended, and its empty answers list is correct.",
+  "The collected run's summary (artifact A0955) matches the checksum and size in the evidence. It completed 120 of 120 cycles with no slow episodes and no energy-gaining collisions. Its largest overlap was 6.7e-5 diameters, it handled 718 events per sphere per cycle, and it used 94,685 CPU seconds, which is 789 per cycle and 26.4 CPU hours. All of these match the summary.",
+  "The Gamma 5 cost figures follow from the three seeds: 524, 756 and 789 CPU seconds per cycle, mean 690. That gives 23.0 CPU hours for 120 cycles, and with 6.7, 1.5 and 2.1 for the other checks, 33.3 for one seed of every check.",
+  "The seed-2 cost is 1.51 times seed 1's, which misses the hypothesis's factor of 1.5 narrowly, and the outcome says so. 'Supported' follows the registration, which made survival alone the test.",
+  "The energy shares in the summary, state and tables (one in six hundred to one in fifty-five spring contacts at the chosen setting, at most 0.03 percent of the net loss) reproduce from each run's summary.",
+  "The previous review's first finding was answered. 'No energy-gaining contacts' is gone from the state, tables and summary, which now say 'collisions' and give the spring-contact table per run.",
+  "The previous review's second finding was answered. The Gamma 5 cost is given as a range across all three seeds, and the engine's spread is written as 0.18 to 0.24, about a quarter.",
+  "The line's state is six statements, leads with the result, keeps the block-rule failure at Gamma 6 beside the seed-spread pass, and holds after these checks. 'next' holds no questions. The two questions are new, not repeats of earlier ones.",
+  "No claims were proposed or changed, and none on this line is under challenge. The experiment belongs to this line.",
+  "program check passes. The latest approval (Dec 2) predates the run. The two artifacts it flags as changed belong to another line (L0019).",
+  "Disk: 56 GB free (floor 40); sequel-data is 3.8 GB (ceiling 15). sequel-data/tmp is empty, no entry for this experiment is left in active.jsonl, and no files were written outside the program's folders during the run.",
+  "Weekly CPU is 1,654 of 10,000 hours (17 percent) by program check, against 1,599 in the summary, which predates the other lines' runs that morning. No budget threshold was crossed."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started five minutes after the job ended (07:50Z) and took about seven minutes including its commit. It collected the last job of the tuning and put the line's close to Chris. Nothing is left running, no local CPU was used, and the machine did not limit the science.",
+  "discrepancies": [
+   "The summary's 'ended' time (08:00:39Z) is about two minutes before the run's commit (08:02:47Z), as in the previous run.",
+   "Sleep and wake could not be checked, because this Linux container has no pmset. cores_available was carried over, not measured. The summary says both."
+  ]
+ }
+}
