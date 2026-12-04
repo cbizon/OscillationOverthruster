@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because two of the four runs measuring how wide the f* 0.27 hysteresis window is had ended. Coming down from squares, the squares hold at Gamma 1.775 through 1000 cycles. At 1.75 they break up, leaving two or three isolated patches that flip between peak and crater every cycle like oscillons; by the registered rule that step is unresolved, and a 1000-cycle continuation was submitted to settle it.",
+ "experiments": [
+  {
+   "experiment_id": "E0260",
+   "question": "How wide is the f* 0.27 hysteresis window: coming down from squares at Gamma 1.8, down to which Gamma do the squares hold, and coming up, do squares form just above 1.8?",
+   "what_was_done": "Collected two of the four cluster runs. Each starts from the way-down 1.8 squares of the f* 0.27 slow loop and drops to one new Gamma for a fixed 1000 cycles, one to 1.775 and one to 1.75. Checked that each run continues the loop exactly and that the copied steps are byte for byte the original ones. Measured amplitude, pattern shape and the number of isolated patches, and drew snapshots.",
+   "result": "At 1.775 the squares stayed unchanged for all 1000 cycles, amplitude 1.29 diameters (patterned). At 1.75 the squares faded over the first 500 cycles. From then to the end, two or three isolated patches stayed on an otherwise flat layer, each about 6 to 10 diameters across. Each patch is a peak on one cycle and a crater on the next: the height pattern's correlation with the next cycle is minus 0.8 and with the cycle after plus 0.89. The amplitude over the last 100 cycles is 0.487 diameters, just under the 0.5 that counts as patterned, and drifts slowly down, so the registered rule calls it unresolved. Both runs passed every engine check (no energy gains, no stalls, worst energy residual about 4 in a trillion). The other two runs, way down to 1.725 and way up to 1.825, are still running.",
+   "takeaway": "Coming down, the window reaches at least to 1.775. At 1.75 the square pattern is not stable, but whether the layer ends flat or keeps oscillon-like patches is not decided yet. The prediction that squares hold at 1.75 is not met as worded, but it is not falsified either, because the step is unresolved. The window's outcome waits for the other two runs and the continuation."
+  },
+  {
+   "experiment_id": "E0270",
+   "question": "Do the oscillon-like patches left at Gamma 1.75 last, or does the layer go flat?",
+   "what_was_done": "Registered and submitted 1000 more cycles of the same 1.75 step from its last checkpoint (cluster job 168136, about 16 CPU-hours).",
+   "result": "Running; it restarts the line when it ends, about Dec 5 13:00Z.",
+   "takeaway": "This decides where the window's lower edge lies when coming down: at 1.75 if a pattern lasts there, otherwise between 1.75 and 1.775."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "If the patches at Gamma 1.75 last through the continuation, give them their own study: how many form, whether they move, and over what range of Gamma they survive below the square window.",
+   "rationale": "Oscillons are one of the program's two named experiments (DIRECTION.md). Patches like these, appearing at the lower edge of the square hysteresis window without friction, would be the first candidate in this program. Caveat: an oscillon seen with one way of handling contacts and not another is a listed way this goes wrong, so it would need the same second-method check as the hysteresis."
+  },
+  {
+   "direction": "Finish the window as planned: repeat the edge Gammas from two more initial conditions, then check with a second way of handling contacts.",
+   "rationale": "Needed before the f* 0.27 hysteresis can be proposed as a physical result."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 2139.15,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018",
+  "B0021"
+ ],
+ "decisions_needing_you": [],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T20:48:16Z",
+  "actual_start": "2026-12-04T20:48:16Z",
+  "ended": "2026-12-04T20:56:29Z",
+  "interruptions": [],
+  "cpu_hours": 30.59,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0260",
+    "reason": "Cluster jobs 168008 (way down to 1.725) and 168009 (way up to 1.825) were still running; their ends restart the line."
+   },
+   {
+    "experiment_id": "E0270",
+    "reason": "Submitted this run (job 168136, about 16 CPU-hours)."
+   }
+  ],
+  "limits_hit": "none. cpu_hours is the two cluster jobs collected (Slurm accounting 15.271 and 15.321); analysis here took a few CPU-minutes. The service's start time is not readable here, so scheduled_start is the time I noted. pmset and uptime are not available on this Linux host; no stalls seen. Cores: 40 less a load average of 3.1 (from /proc/loadavg, since uptime is missing). The registration of E0270 was first written with a wrong time (21:08Z, after the 20:53Z submission) and corrected to 20:53Z before reaching main."
+ }
+}

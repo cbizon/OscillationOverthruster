@@ -1611,6 +1611,22 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f\* 0.27 window, first two runs from above: squares hold at 1.775, break up at 1.75 (ran Dec 4 20:48Z)
+
+Started by the service (job 168003, E0260, ended; 168005 had also ended). Summary: `sessions/2026-12-04-L0017-3.json`.
+
+- Current state: coming down from squares at Gamma 1.8 (f\* 0.27, no
+  friction), squares hold at 1.775 through 1000 cycles (1.29 D, steady). At
+  1.75 they break up between about cycles 200 and 500, and two or three
+  isolated patches remain to cycle 1000 that flip between peak and crater
+  every cycle, like oscillons (term T0125); amplitude 0.487 D, unresolved by
+  the registered rule. Evidence `evidence/E0260-results.json`, snapshots
+  `evidence/E0260-snapshots.svg`; open triangles added to the pinned
+  amplitude plot. The way-down 1.725 and way-up 1.825 runs are still running.
+- Next: 1000 more cycles at 1.75 (E0270, Hatteras job 168136, about 16
+  CPU-hours) decide whether the patches last; collect 168008 and 168009 when
+  they end (they restart the line).
+
 ### L0017 (slow loops), f\* 0.33 loop finished: no gap anywhere (ran Dec 4 12:48Z)
 
 Started by the service (job 167998, E0259, ended). Summary: `sessions/2026-12-04-L0017-2.json`.
