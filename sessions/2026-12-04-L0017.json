@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the long runs at the square-pattern frequencies ended. Without friction the gaps held: at f* 0.27, Gamma 1.8 a layer coming from below formed no squares within 1000 cycles in three runs while squares coming from above hold there, and at f* 0.30, Gamma 1.85 the gap of 0.83 diameters held after 1000 more cycles on each branch (one seed). The f* 0.33 loop shows no gap, so for this engine hysteresis appears where squares form and not where stripes form; four runs now measure the window's width at f* 0.27.",
+ "experiments": [
+  {
+   "experiment_id": "E0231",
+   "question": "At f* 0.27 without friction the slow loop's way up was flat at Gamma 1.8 after 300 cycles while the way down held squares there. Is the flat way up just too short a step, or does a layer coming from below stay flat?",
+   "what_was_done": "Three single-core cluster runs of 1000 cycles at Gamma 1.8: the loop's own way-up step continued, and two new starting states (seeds 2 and 3) settled flat at 1.6 and then raised to 1.8. Measured the pattern amplitude over the last 100 cycles, over two late 200-cycle windows, its late trend, the pattern measure and labelled height snapshots.",
+   "result": "All three stayed flat: amplitude 0.048, 0.053 and 0.057 diameters over the last 100 cycles, the two late windows within 0.005 of each other, the pattern measure about a tenth of the 'patterned' threshold, and late trends of 0.001 to 0.003 diameters per 100 cycles, four to twenty times slower than the rise that preceded squares at Gamma 1.85. The snapshots show a featureless layer. The continuation starts exactly where the old step ended and the energy checks are clean.",
+   "takeaway": "By the registered rule (two of three flat) there is hysteresis at Gamma 1.8, f* 0.27, for this engine without friction: no squares form within 1000 cycles coming from below, while squares coming from above hold at 1.38 diameters. One way of handling contacts, so not yet a physical-result claim."
+  },
+  {
+   "experiment_id": "E0230",
+   "question": "At f* 0.30 without friction the slow loop showed a gap at Gamma 1.85 (way up flat, way down squares), but neither step had stopped changing. Does the gap close with more time?",
+   "what_was_done": "Continued both the way-up and the way-down 1.85 steps for 1000 more cycles each on the cluster, from exactly where they had ended, and measured them as above.",
+   "result": "The way up stayed flat (0.054 diameters, no trend) and the way down kept a square lattice (0.88 diameters; it wanders between 0.78 and 0.92 with no trend, and the two late windows differ by 0.022). The gap is 0.83 diameters, the same as before. Energy checks clean.",
+   "takeaway": "By the registered rule the gap held: hysteresis at Gamma 1.85, f* 0.30, for this seed and engine."
+  },
+  {
+   "experiment_id": "E0146",
+   "question": "Does the slow loop at f* 0.33, between the stripe and square frequencies, show hysteresis without friction, and which pattern forms?",
+   "what_was_done": "Collected the loop (Gamma 1.6 up to 2.2 and back), which stopped on its 95 CPU-hour cap after 23 of 25 steps, before the way-down steps at 1.65 and 1.6; measured the gap between the way down and the way up over the last 100 cycles of each step and the pattern shape.",
+   "result": "All 23 steps settled; the way down and the way up agree within 0.053 diameters at every Gamma, about the size of the amplitude's own wandering. Pattern appears between 1.85 and 1.9 in both directions. Near onset half the patterned steps are stripes, the rest squares or mixed; higher up, squares.",
+   "takeaway": "No hysteresis at f* 0.33 (one seed). The last two steps, both below onset, are being finished without the cap."
+  },
+  {
+   "experiment_id": "E0259",
+   "question": "Finish the f* 0.33 loop's last two steps, which its old CPU cap stopped.",
+   "what_was_done": "Submitted one cluster job that copies the whole loop and reruns its command without the total cap; it started the Gamma 1.65 step from the saved state as intended.",
+   "result": "Running, about ten CPU-hours.",
+   "takeaway": "Completes the f* 0.33 loop; not expected to change its result."
+  },
+  {
+   "experiment_id": "E0260",
+   "question": "How wide is the hysteresis window at f* 0.27? The loop has only Gamma 1.8 between 1.7 (flat both ways) and 1.85 (squares both ways).",
+   "what_was_done": "Submitted four 1000-cycle cluster runs from the loop's saved states: from the settled squares at 1.8 down to 1.775, 1.75 and 1.725, and from the flat layer at 1.8 up to 1.825.",
+   "result": "Running, about 20 CPU-hours each, ending about Dec 5.",
+   "takeaway": "Will give the window's edges, to compare with the roughly 20 percent of Gamma seen in experiments with squares."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "To make the f* 0.27 hysteresis a physical result it must be reproduced with a second way of handling contacts. Without friction this engine never stalls at these conditions, so a long-contact method such as the nudge may never act and would then repeat the same run. Which second method do you want here: the nudge with friction off, one of the newer contact methods from the other lines, or the 1998 C code in 3D?",
+   "why_it_matters": "The evidence rules for a physical result need two contact methods or a demonstration that the result does not depend on the method; a method that never acts tests nothing.",
+   "default_if_unanswered": "Run the nudge branch with friction off at Gamma 1.8 and at the window's edges, after a short pilot that counts how often it acts; if it never acts, report that the result cannot depend on long-contact handling here, and do not count it as a second method."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "After the window edges at f* 0.27 are known, repeat the two edge Gammas from two more initial conditions each, and run one finer pair of steps at f* 0.30 (1.825 and 1.875) to see whether its window is similar.",
+   "rationale": "The physical-result rule needs three initial conditions; f* 0.30 has one seed so far."
+  },
+  {
+   "direction": "Give the friction line (L0022) a new starting point: measure whether friction widens the hysteresis window at f* 0.27 rather than whether it creates one.",
+   "rationale": "Hysteresis already appears without friction in this engine, so the Nov 29 hypothesis (hysteresis depends on friction) becomes a question of size, comparable with the roughly 20 percent seen in experiments."
+  },
+  {
+   "direction": "Give future settle-then-step loops a minimum of about 500 cycles a step near onset.",
+   "rationale": "Each gap resolved so far needed several hundred more cycles than the stopping rule gave, both the one that closed (f* 0.38) and the ones that held."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1155.17,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T05:08:53Z",
+  "actual_start": "2026-12-04T05:08:53Z",
+  "ended": "2026-12-04T05:42:36Z",
+  "interruptions": [],
+  "cpu_hours": 176.99,
+  "cores_available": 35,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0259",
+    "reason": "Running on the cluster (job 167998), about ten CPU-hours; its end restarts the line."
+   },
+   {
+    "experiment_id": "E0260",
+    "reason": "Running on the cluster (jobs 168003, 168005, 168008, 168009), about 20 CPU-hours each, ending about Dec 5; their ends restart the line."
+   }
+  ],
+  "limits_hit": "none. cpu_hours is the three cluster experiments collected this run (Slurm accounting: 24.70, 55.42 and 96.87); analysis on this machine took a few CPU-minutes. The service's start time is not readable here, so scheduled_start is set to the time I noted. pmset is not available (Linux), so sleep gaps cannot be read; no stalls. Cores: 40 less a load average of about 5. The shared scratch folder sequel-data/tmp/fetch was emptied twice by other lines during the run (B0014), costing two re-fetches; no effect on results. Weekly CPU 1155 of 10000 hours (12%), under 50%."
+ }
+}

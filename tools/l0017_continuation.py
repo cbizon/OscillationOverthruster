@@ -6,7 +6,9 @@ LOOPDIR      fetched loop folder (ramp.jsonl, step-NNN-gG/fields.npz ...)
 PREV_STEP    index of the step that was continued; NEW_STEP the continuation
 REF_EVIDENCE evidence JSON whose "files" list (path, sha256) records the
              original loop's step files; every copied step 0..PREV_STEP is
-             compared with it.
+             compared with it. "-" for a fresh run with no copied steps
+             (E0231 seeds 2, 3): no checksum comparison, continuity is then
+             step PREV_STEP's last field against NEW_STEP's first.
 
 Reports:
   continuity      max |difference| between the last stored height field of
@@ -43,10 +45,10 @@ def sha(p):
 
 out, loop, prev, new, ref = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
 step = {int(p.name[5:8]): p for p in loop.glob("step-*") if p.is_dir()}
-recorded = {f["path"]: f["sha256"] for f in json.loads(Path(ref).read_text())["files"]}
+recorded = {} if ref == "-" else {f["path"]: f["sha256"] for f in json.loads(Path(ref).read_text())["files"]}
 
 checks = []
-for k in range(prev + 1):
+for k in ([] if ref == "-" else range(prev + 1)):
     for name in ("fields.npz", "quantities.npz"):
         rel = f"{step[k].name}/{name}"
         here = sha(step[k] / name)
@@ -67,7 +69,7 @@ res = dict(
     loop=str(loop), prev_step=prev, new_step=new, new_step_cycles=cyc,
     continuity=dict(max_abs_height_difference=cont, prev_field_time=float(fp["field_time"][-1]),
                     new_field_time=float(fn["field_time"][0])),
-    copied_checksums=dict(all_match=all(c["match"] for c in checks), files=checks),
+    copied_checksums=dict(all_match=all(c["match"] for c in checks) if checks else None, files=checks),
     windows=dict(A_last100=w(cyc - 100, cyc), A_600_800=w(600, 800) if cyc >= 800 else None,
                  A_800_1000=w(800, 1000) if cyc >= 1000 else None),
     blocks25=blocks,

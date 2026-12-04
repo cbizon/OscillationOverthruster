@@ -1162,6 +1162,23 @@ Started by the service (jobs ended). Summary: `sessions/2026-11-29-L0020-2.json`
   loops stored only on Hatteras was still running when the run ended.
 - Next: a timer at about 18:36Z checks for that job; then the f\* 0.27 and
   0.30 nudge loops, the merge, the redrawn diagram and the judgement.
+### L0016 (baseline fast pass), service run for the last two Gamma-6 loops (ran Dec 4 05:05Z)
+
+Started by the service. Summary: `sessions/2026-12-04-L0016.json`.
+
+- Current state: the last two loops started at Gamma 6.0 (E0206) ended on
+  overlapping spheres: f\* 0.65 at Gamma 6.3 on its way back from 7.0, and
+  f\* 0.84 at 5.2 going down. The f\* 0.84 step at 5.3 that wrote nothing
+  for hours was a run of collision bursts, not a stopped clock: it finished
+  all 25 cycles in 17.8 CPU-hours. E0206 is finished and falsified: 3 of 10
+  starts completed, no loop got below Gamma 5.3, 259 CPU-hours against 200
+  estimated (`evidence/E0206-results.json`).
+- The pinned phase diagram now shows Gamma 5 to 7: every step of these
+  loops, and the labels of the 14 continued states (all repeat every four
+  cycles).
+- Next: no jobs running; states above Gamma 5 into the pinned pattern grid;
+  waiting for Chris's judgement of the pictures.
+
 ### L0016 (baseline fast pass), service run for the failed f\* 0.44 up loop (ran Dec 3 07:37Z)
 
 Started by the service. Summary: `sessions/2026-12-03-L0016-3.json`.
@@ -1472,6 +1489,29 @@ Started by the service (job 166345 of E0149 ended). Summary:
 - Next: collect those four with `tools/collect_e0149.py` as they end (f\*
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
+
+### L0017 (slow loops), long runs at the square frequencies collected: the gaps hold (ran Dec 4 05:08Z)
+
+Started by the service (six job ends). Summary: `sessions/2026-12-04-L0017.json`.
+
+- Current state: without friction this engine shows hysteresis where squares
+  form and none where stripes form. At f\* 0.27, Gamma 1.8, three runs coming
+  from below form no squares within 1000 cycles (last 100 cycles 0.048 to
+  0.057 D, band variance about 0.05, late slopes 0.001 to 0.003 D per 100
+  cycles; E0231), while squares hold there coming from above (1.38 D). At
+  f\* 0.30, Gamma 1.85 the gap held after 1000 more cycles on each branch
+  (0.054 up, 0.882 down; E0230, one seed). The f\* 0.33 loop (E0146, 23 of
+  25 steps; stopped by its CPU cap) has no gap above 0.053 D, onset 1.85 to
+  1.9 both ways. Evidence `evidence/E0231-results.json`,
+  `evidence/E0230-results.json`, `evidence/E0146-results.json`; both pinned
+  figures redrawn (the pattern figure now from the settled loops).
+- One way of handling contacts and, at f\* 0.30, one seed: not yet a
+  physical-result claim.
+- Next: four runs measure the width of the hysteresis window at f\* 0.27
+  (way down to 1.775, 1.75, 1.725 and way up to 1.825, 1000 cycles each;
+  E0260, ending about Dec 5); the f\* 0.33 loop's last two steps finish
+  without the cap (E0259). Then more initial conditions at the window edges
+  and a second way of handling contacts (asked of Chris).
 
 ### L0017 (slow loops), f* 0.38 Gamma 2.0 continuation collected: the gap closed (ran Dec 3 09:22Z)
 
@@ -3774,12 +3814,11 @@ These are findings, not edits; the referee is his.
   (jobs 164655-164662), f\* 0.33 to 0.84, 48 CPU-hour per step guard.
   The inelastic ball model (E0088) predicts cost peaks near Gamma 4.6
   and drops by 5.0.
-- **Slow loops (L0017):** collect the continued Gamma 1.8 quench run (E0196,
-  about 8 hours), then judge the quench test (E0162) against the way up of
-  the f\* 0.27 loop when that job ends (about Dec 4); continue the
-  f\* 0.33 and 0.27 loops (E0146, E0147) from their output when they stop at
-  their old cap; the f\* 0.30 loop (E0163) runs about a week. Proposed lines
-  L0021 (Moon check) and L0022 (friction and hysteresis) wait for Chris.
+- **Slow loops (L0017):** collect the four runs measuring the hysteresis
+  window at f\* 0.27 (E0260, about Dec 5) and the last two steps of the
+  f\* 0.33 loop (E0259); then more initial conditions at the window's edges
+  and a second way of handling contacts. Proposed lines L0021 (Moon check)
+  and L0022 (friction and hysteresis) wait for Chris.
 - **Ride v2 (L0019)**: E0098 is collected (eight of twelve completed; four
   Gamma 5 runs at the CPU cap, time in the riding-pair root search). Next,
   if Chris agrees: count root-search steps from the A0129 checkpoint on
