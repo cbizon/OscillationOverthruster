@@ -394,6 +394,32 @@ Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line
   with no freeze, the first version to do so there; audited Gamma 5 runs follow.
 - B0012 closed per Chris's ruling. Two duplicate artifact records made by a git merge
   were removed so program check passes (D0243, disclosed).
+### L0025 (collision sticker): overlaps traced, e = 0 for chattering free balls tried (ran Dec 4 03:40Z, started by the service)
+
+Session summary: `sessions/2026-12-03-L0025-4.json`. Instruction:
+`lines/L0025/instruction.md` (Chris, Dec 3 13:22 and 13:23). An earlier run on
+the same entries was cut off by a usage limit; this one finished its two
+experiments.
+
+- The deep overlaps at stops were not in the layer (E0243,
+  `evidence/E0243-results.json`): a search against a stuck ball ran past the
+  moment that ball stops dead and reported an overlap on a path the ball does
+  not take; the stored scan was made at that later time. Repaired with the
+  rolling-contact line's own fix; every overlap stop is now 0.63 to 1.14
+  times the round-off limit deep at the layer's present time. The rest-speed
+  setting on this branch then reproduces the rolling-contact line's figures.
+- Making the last collision of two chattering free balls e = 0 does not help
+  (E0244, `evidence/E0244-results.json`): no layer gets further, three get
+  much less far (50, 82, 50 cycles against 509, 678, 435). Every ball in the
+  jammed row has two chattering neighbours, so each e = 0 collision hands
+  half its approach to the other contact. The floor collision Chris asked
+  about is predicted for each ball and never reached.
+- N-body chatter: the jam is one group of 20 balls touching both walls and
+  the plate. Resolving the group at one instant with e = 0 ends the cascade
+  but gives no lasting state; with the propped-ball freeze added one layer of
+  six runs longer than the sticker alone (910 cycles against 435) and three
+  shorter (E0257, `evidence/E0257-results.json`).
+
 ### L0025 (collision sticker), first run (ran Dec 3 16:55Z, started by the service for Start)
 
 Session summary: `sessions/2026-12-03-L0025-2.json`. Instruction:
@@ -3612,6 +3638,12 @@ These are findings, not edits; the referee is his.
   contact between two free balls a rule (question to Chris in the summary;
   default: repair the propped-ball probe), then remove the two inherited
   speed tests; both box widths, 20 and 20.5, as test layers
+  (`lines/L0025/progress.md`).
+
+- **Collision sticker (L0025), from the Dec 4 03:40Z run:** give a connected
+  group of chattering balls a lasting state (default: freeze the whole group
+  with the plate; one question to Chris in the summary), and replace the
+  inherited rule for a free ball against a frozen ball it cannot rest on
   (`lines/L0025/progress.md`).
 
 - L0024 (calm state): closed Dec 2 at Chris's instruction. The states are now the Wave-4 state and the Wave-3 state (see Current state).
