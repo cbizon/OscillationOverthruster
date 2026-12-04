@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "168009",
+  "experiment_id": "E0260",
+  "line_id": "L0017",
+  "commit": "93d31e5e06cb4a1a9825e9523b833fd5d70205da",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0017",
+      "commit": "93d31e5e06cb4a1a9825e9523b833fd5d70205da",
+      "branch": "line/L0017"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "104e0e0f10be736db1a61d6c5dbe11f5221ec024",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0897",
+      "path": "out/loop"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "set -e; src=$(dirname \"$(find \"$ROBOROBO_IN\" -name ramp.jsonl | head -1)\"); echo \"loop from $src\"; mkdir -p \"$ROBOROBO_OUT/loop\"; head -3 \"$src/ramp.jsonl\" > \"$ROBOROBO_OUT/loop/ramp.jsonl\"; for k in 000 001 002; do cp -rL \"$src\"/step-$k-g* \"$ROBOROBO_OUT/loop/\"; done; ls \"$ROBOROBO_OUT/loop\"; SEQUEL_MU=0 SEQUEL_FIELD_FRAMES=0,8,16,24 uv run python tools/settle_ramp.py . \"$ROBOROBO_OUT/loop\" --gammas 1.6,1.7,1.8,1.825 --fstar 0.27 --dim 3 --N 60000 --L 100 --seed 1 --block-cycles 50 --min-cycles 200 --max-cycles 3000 --fixed-cycles-last 1000 --blocks-json --max-cpu-hours-per-step 200 --keep-checkpoints-range 1.5:2.5",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0017"
+  ],
+  "sbatch": {
+    "time": "3-00:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0260/20261204T053008Z",
+  "submitted_at": "2026-12-04T05:30:08Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "15:46:46",
+  "cpu_hours": 15.779,
+  "nodes": "compute-13-2",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0260/hatteras-168009",
+  "synced_at": "2026-12-04T21:15:29Z",
+  "ended_at": "2026-12-04T21:22:24Z",
+  "artifact_id": "A0967",
+  "record": "evidence/E0260/hatteras-168009.json"
+}

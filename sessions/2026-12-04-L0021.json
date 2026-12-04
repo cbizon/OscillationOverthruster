@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0021",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because one of the three periodic-sides runs of Moon's squares jump test finished (seed 25, cleanly, 3000 cycles). The other two are at 2950 and 2400 of 3000 cycles, so judging waits until the last ends, about Dec 4 14:00 UTC. The run also answered the checker's two open challenges: the side-wall test's seed 21 holds a steady amplitude of about 1.4 rather than still growing (line state corrected), and the nearly full data volume is now a recorded blocker.",
+ "experiments": [
+  {
+   "experiment_id": "E0219",
+   "question": "Does Moon's squares jump test (Gamma 1.5 to 3.0, f* 0.27, no friction, 3000 cycles), run with periodic sides as Moon had, give standing squares or a rearranging pattern, and does it differ from the same test with side walls?",
+   "what_was_done": "Collected the finished job for seed 25 and read the progress files of the two still running.",
+   "result": "Seed 25 completed all three thousand cycles at Gamma 3.0 with clean energy audits and no slow stretches, using about thirty-seven CPU-hours. Seed 24 has fifty cycles left (about half an hour) and seed 26 six hundred (about six hours). No judging was done: the registered rule counts outcomes over three seeds.",
+   "takeaway": "All three will be judged together, one seed fetched at a time to spare the small data volume, when the last job ends."
+  },
+  {
+   "experiment_id": "E0188",
+   "question": "Was seed 21 of the side-wall jump test still growing at the end, as the line state said?",
+   "what_was_done": "Fitted a straight line to its fifty-cycle amplitudes over the three thousand cycles at Gamma 3.0, and did the same for the other two seeds (new tool, results in evidence/E0188-amplitude-trend.json).",
+   "result": "No: the slope is about one thousandth of a unit per thousand cycles, and from cycle 500 on the amplitude averages 1.41 with a spread of 0.11. Seed 22 is the same (1.43), and the squares seed 23 holds 1.96.",
+   "takeaway": "The checker was right; the line state now says the amplitude fluctuates about a steady 1.4 and that the settle rule fails on that fluctuation, not on growth."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Judge the periodic-sides jump test when its last seed ends, with the shape tool and rule used for the side-wall test, and show the two side by side.",
+   "rationale": "Decides whether the side walls caused the one standing-squares seed in the side-wall test."
+  },
+  {
+   "direction": "A second contact method (the nudge method of L0022) on Moon's frictionless onset loop.",
+   "rationale": "Needed before 'Moon's hysteresis is not reproduced' can be stated as a physical rather than an engine-specific result."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1598.5,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T08:14:38Z",
+  "actual_start": "2026-12-04T08:14:38Z",
+  "ended": "2026-12-04T08:18:34Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0219",
+    "reason": "Two Hatteras jobs still running (seed 24 at 2950 and seed 26 at 2400 of 3000 cycles); expected to end about 08:45Z and 14:00Z; each job end starts the line."
+   }
+  ],
+  "limits_hit": "none. Local work was reading mirrored progress files and a seconds-long trend fit. The service's start time is not readable here, so scheduled_start is the time I noted. pmset does not exist on this Linux machine, so sleep gaps cannot be read; no stalls. Cores: 40 less a load average of about 4. Home disk 56 GB free; the 10 GB volume holding sequel-data has 2.9 GB free (sequel-data 3.8 GB), now blocker B0021. Weekly cluster CPU 1598.5 of 10000 hours (16%, from the latest other-line summary), under 50%."
+ }
+}

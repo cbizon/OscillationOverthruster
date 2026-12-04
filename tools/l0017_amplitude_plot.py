@@ -15,7 +15,11 @@ to one Gamma and settle again, drawn as diamonds at that Gamma (last 100
 cycles of the run after the drop).  Where a quench run was continued (E0196
 continues the Gamma 1.8 run, E0203 the Gamma 1.95 run), the continuation's last
 100 cycles replace the original's; the same for a loop step continued as its
-own run (E0228 continues the f* 0.38 way-down Gamma 2.0 step).  Repeat seeds of a quench Gamma (E0202,
+own run (E0228 continues the f* 0.38 way-down Gamma 2.0 step; E0230 both
+f* 0.30 Gamma 1.85 steps; E0231 the f* 0.27 way-up 1.8 step).  Extra runs at
+one Gamma from other initial conditions (E0231 seeds 2 and 3) are drawn as
+filled triangles; way-down steps continued to a new Gamma (E0260) as open
+triangles.  Repeat seeds of a quench Gamma (E0202,
 seeds 16 and 17 at 1.85) are drawn as their own diamonds.
 """
 import json
@@ -60,18 +64,23 @@ def new_series(fstar, exp):
     """Settle-then-step loop at a lower f*, if its evidence exists."""
     d = load(f"{exp}-results.json")
     if not d:
-        return [], f"{exp}: running on Hatteras, no steps collected yet"
+        return [], f"{exp}: running on Hatteras, no steps collected yet", []
     up = [(s["gamma"], s["A_last100"]) for s in d["steps"] if s["branch"] == "up"]
     dn = [(s["gamma"], s["A_last100"]) for s in d["steps"] if s["branch"] == "down"]
     note = d.get("state_note", "") or NOTES.get(exp, "")
+    extra, notes = [], []
     for cont in LOOP_CONT.get(exp, []):  # a loop step continued as its own run
         c = load(cont)
         if c:
-            k = c["replaces"]
-            br = up if k["branch"] == "up" else dn
-            br[:] = [(g, c["A_last100"] if g == k["gamma"] else a) for g, a in br]
-            note = CONT_NOTES.get(cont, note)
-    return [("settle-then-step (last 100)", COL["settle"], up, dn)], note
+            reps = c.get("replacements", [dict(c["replaces"], A_last100=c["A_last100"])] if "replaces" in c else [])
+            for k in reps:
+                br = up if k["branch"] == "up" else dn
+                br[:] = [(g, k["A_last100"] if g == k["gamma"] else a) for g, a in br]
+            extra += [(e["gamma"], e["A_last100"], e.get("branch", "up")) for e in c.get("extra_points", [])]
+            if cont in CONT_NOTES:
+                notes.append(CONT_NOTES[cont])
+    note = "; ".join(notes) or note
+    return [("settle-then-step (last 100)", COL["settle"], up, dn)], note, extra
 
 
 def quench_points():
@@ -98,20 +107,21 @@ def quench_points():
 
 QCOL = "#b8860b"
 
-LOOP_CONT = {"E0145": ["E0228-results.json"]}
-CONT_NOTES = {"E0228-results.json": "way-down Gamma 2.0 point: last 100 of 1000 more cycles (E0228); the stripes melted"}
+LOOP_CONT = {"E0145": ["E0228-results.json"], "E0163": ["E0230-results.json"], "E0147": ["E0231-results.json", "E0260-results.json"]}
+CONT_NOTES = {"E0228-results.json": "way-down Gamma 2.0 point: last 100 of 1000 more cycles (E0228); the stripes melted",
+              "E0230-results.json": "both Gamma 1.85 points: last 100 of 1000 more cycles on each branch (E0230); the gap held",
+              "E0231-results.json": "way-up 1.8: last 100 of 1000 more cycles (E0231); filled triangles: seeds 2, 3",
+              "E0260-results.json": "open triangles: way down from 1.8, 1000 cycles at a new Gamma (E0260)"}
 
-NOTES = {"E0145": "way-down Gamma 2.0 step was still falling when it ended; 1000 more cycles running (E0228)",
-         "E0163": "Gamma 1.85: way up still rising slowly, way down still falling; both continued 1000 cycles (E0230)",
-         "E0147": "Gamma 1.8: way up flat for its 300 cycles; 1000 more cycles and two more seeds running (E0231)"}
+NOTES = {}
 
 PANELS = [
     dict(title="f* 0.44, no friction, N 60000, box 100 D, depth 5.42 D, seed 1",
          series=f044_series, note=""),
     dict(title="f* 0.38, no friction, same layer, seed 1", fstar=0.38, exp="E0145"),
-    dict(title="f* 0.33, no friction, same layer, seed 1", fstar=0.33, exp="E0146"),
+    dict(title="f* 0.33, no friction, same layer, seed 1 (whole loop: E0146 and its last two steps, E0259)", fstar=0.33, exp="E0259"),
     dict(title="f* 0.30, no friction, same layer, seed 1", fstar=0.30, exp="E0163"),
-    dict(title="f* 0.27, no friction, same layer, seed 1 (quench runs: seeds 11 to 17)",
+    dict(title="f* 0.27, no friction, same layer, seed 1 (filled triangles: seeds 2 and 3; open triangles: way down to new Gammas; quench runs: seeds 11 to 17)",
          fstar=0.27, exp="E0147", quench=True),
 ]
 
@@ -134,11 +144,11 @@ def svg(out):
     for i, p in enumerate(PANELS):
         top = 80 + i * (PH + 60)
         if "series" in p:
-            series, note = p["series"](), p["note"]
+            series, note, extra = p["series"](), p["note"], []
         else:
-            series, note = new_series(p["fstar"], p["exp"])
+            series, note, extra = new_series(p["fstar"], p["exp"])
         qp = quench_points() if p.get("quench") else []
-        ys = [a for _, _, u, d in series for _, a in u + d] + [a for _, a in qp]
+        ys = [a for _, _, u, d in series for _, a in u + d] + [a for _, a in qp] + [e[1] for e in extra]
         ym = max(0.7, min(ymax, (max(ys) if ys else 0.7) * 1.1))
 
         def X(g):
@@ -173,6 +183,11 @@ def svg(out):
             ly = top + 34 + j * 15
             s.append(f'<line x1="{x0 + 10}" y1="{ly - 4}" x2="{x0 + 30}" y2="{ly - 4}" stroke="{c}" stroke-width="2"/>')
             s.append(f'<text x="{x0 + 36}" y="{ly}">{lab}</text>')
+        for g, a, br in extra:  # extra runs: filled = way up (other seeds), open = way down (new Gammas)
+            cx, cy = X(g), Y(a)
+            fill = f'fill="{COL["settle"]}" fill-opacity="0.5"' if br == "up" else 'fill="white"'
+            s.append(f'<polygon points="{cx:.1f},{cy - 5:.1f} {cx + 5:.1f},{cy + 4:.1f} {cx - 5:.1f},{cy + 4:.1f}" '
+                     f'{fill} stroke="#333" stroke-width="0.6"/>')
         if qp:
             for g, a in qp:
                 cx, cy = X(g), Y(a)

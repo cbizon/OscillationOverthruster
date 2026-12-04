@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0021",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It judged the last of three periodic-sides runs of Moon's frictionless squares jump test (E0219): after 3000 cycles no seed forms squares, and the layer holds stripes half the box apart that barely move, which agrees with Moon's 'unstable stripe-like structure'. I recomputed one seed from its height maps and every reported number came out the same. Two things are slightly overstated: the heaps that cross the stripes really do rearrange, so 'small-scale fluctuation' explains only about half of why the maps change, and at cycle 80 (the last frame Moon show) one seed was labelled squares, which the run doesn't mention.",
+ "findings": [
+  {
+   "title": "Only about half of the pattern's change over a hundred cycles is small-scale noise; the other half is the crossing heaps rearranging, which the outcome says the opposite of.",
+   "detail": "The outcome and the summary say the height maps correlate only about four tenths with themselves a hundred cycles later 'mostly from small-scale fluctuation, not from the stripes rearranging', and a proposed direction says the moving verdict 'rested on noise'. I split seed 26's last 500 cycles by scale. The stripe mode alone correlates 0.95 a hundred cycles apart, so the stripes do stand. Features shorter than 33 D carry 27% of the height variation and correlate zero, so they account for about 0.27 of the 0.58 that is lost. The pattern-scale part (wavelength 33 D and longer, 73% of the variation) correlates 0.77 at two cycles but only 0.55 at a hundred. The crossing mode alone falls from 0.91 to 0.26. So about half of what is lost comes from pattern-scale heaps that move or reform, not from noise. The description 'standing stripes with crossing heaps that wander' holds. The claim that the moving count rests on noise does not.",
+  "action": "When the line next writes about this test, say that the stripes stand (correlation 0.95 a hundred cycles apart) while the crossing heaps rearrange (0.26), and reword the third proposed direction to match."
+ },
+  {
+   "title": "At cycle 80, the last frame Moon show, the registered tool labels one periodic-sides seed 'squares', and the run doesn't mention it.",
+   "detail": "The registered shape tool labels seed 25's frames around cycle 80 'squares': 52% of the pattern power is in the stripe mode and 24% in the crossing mode. The committed picture shows a two-by-two array of cells. Seed 24 is labelled stripes at cycle 80 and seed 26 mixed. Moon describe a stripe-like structure that 'slowly forms' by cycle 80. The pinned protocols table gives the cycle-80 picture for the side-wall runs but not for the periodic ones. The run's statements are worded 'after 3000 cycles', so nothing in them is false. But a reader comparing with Moon's 80-cycle frames would want to know that one of three seeds looked square there before it settled into stripes. Single-frame labels also flicker in these runs: within the last 500 cycles single 50-cycle blocks are labelled squares in seeds 24 and 25.",
+  "action": "Add the cycle-80 labels of the periodic seeds to the pinned protocols table's 'Found' cell, next to the side-wall ones."
+ },
+  {
+   "title": "The summary's list of open blockers still leaves out the blocker on repairing records the schema rejects (B0018), as my last review noted.",
+   "detail": "ledger/blockers.jsonl has five open blockers. The summary lists four of them (B0010, B0013, B0014, B0021). It omits B0018, which has been open since Dec 3 22:20 UTC and waits on Chris. It does not concern this line's science.",
+   "action": "Build open_blockers from the latest record of each blocker whose status is open."
+ }
+ ],
+ "checked": [
+  "The session added one experiment outcome, one line update and one note, all in L0021, the line the experiment is registered to. It proposed or changed no claims.",
+  "The verdict follows the registered rule: all three seeds are labelled mixed over the last 500 cycles, and their 100-cycle correlations (0.39, 0.44, 0.41) are under the 0.5 of the moving rule. No seed is labelled squares, so the falsifying outcome (two seeds of standing squares) could not occur at any threshold, and the outcome says openly that a lower threshold would turn 'supported' into 'neither'.",
+  "I fetched seed 26's height maps: their checksum matches the artifact manifest (A0962), and rerunning the stripe-drift tool gives exactly the recorded numbers (stripe mode 41%, crossing mode 10%, wander 2.6 D per hundred cycles, largest shift 10.3 D).",
+  "The height-map checksums of all three seeds match their artifact manifests (A0957, A0956, A0962).",
+  "All three runs completed 3000 cycles at Gamma 3.0 with no slow stretches; every audited cycle passes, with no energy gains and a worst residual of about two parts in a trillion, from the mirrored audit files.",
+  "The cost of 116.4 CPU-hours is the sum of the three job records (37.1, 36.6 and 42.6), against 150 estimated.",
+  "The box matches Moon's (65500 spheres, 100 D square, periodic sides), so the 50 D stripes, two across the box, are the same finite-size setting Moon had, not a mismatch.",
+  "The 'one in four' chance that all three seeds pick the same direction is right for two equally likely directions.",
+  "The line's state has six statements, folds the new result in, and drops the job-progress detail. Its next holds no questions, and pausing the line is asked of Chris in the summary's questions.",
+  "program check passes. The two changed artifacts it flags belong to other lines, and the latest approval is from Dec 2, more than a day ago.",
+  "sequel-data is 3.8 GB (limit 15), the home disk has 54 GB free (floor 40), sequel-data/tmp is empty after I removed my own fetch, and nothing from the run was written outside the two program folders.",
+  "Weekly cluster CPU was 1661 hours when the run reported it and is 1778 now with other lines' jobs, 18% of 10,000."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A fifteen-minute service run started four minutes after the last job was recorded as ended. It judged all three seeds within the limit, and the machine limited nothing; only the small data volume (B0021) forced fetching one seed at a time.",
+  "discrepancies": [
+   "Sleep and wake could not be checked: pmset does not exist on this Linux machine, as the summary says.",
+   "cores_available of 38 matches the machine: 40 cores and a load average of about two."
+  ]
+ }
+}

@@ -200,21 +200,71 @@ def big_text():
               f"| Gamma 5, f* 0.44 | no baseline | {cost('grapenuts', 1e10, 20, 5).replace('-', 'running')} | "
               f"{cost('grapenuts', 1e8, 20, 5)} | {cost('grapenuts', 1e8, 10, 5).replace('-', 'running')} |",
               "", "Stiffness 1e10 with 320 kicks (seed 1) cost 254 CPU seconds per cycle at Gamma 6."]
-    wf = ev / "L0020-engine-g6-window-cost-2026-12-03.json"
-    if wf.exists():
+    wfs = sorted(ev.glob("L0020-engine-g6-window-cost-*.json"))
+    if wfs:
+        wf = wfs[-1]
         w = sorted(json.loads(wf.read_text())["runs"], key=lambda r: r["seed"])
         lines += ["", "Sequel's engine at Gamma 6 runs in bursts: in each seed a few cycles take far more events (collisions and other scheduled updates) "
                   "than the rest, so its cost per cycle depends on which cycles are averaged. Its runs record only "
                   "total CPU time, so the cost over a window of cycles is estimated from the events counted in "
-                  "every cycle (CPU time taken as proportional to events).", "",
-                  "| engine seed | whole run | cycles 20-120 (estimated) | cycles 60-120 (estimated) | "
-                  "busiest cycle (events per sphere; median cycle) |", "|---|---|---|---|---|"]
+                  "every cycle (CPU time taken as proportional to events). That assumption is rough: whole-run CPU "
+                  "seconds per event per sphere differ between seeds, 0.18 to 0.24, a difference of about a quarter; lowest in seed 5, "
+                  "the run with the largest burst. Settled, the engine costs about 21 CPU seconds per cycle; the "
+                  "windowed estimates carry about 20 percent uncertainty from the assumption "
+                  f"({wf.relative_to(HERE)}).", "",
+                  "| engine seed | whole run | CPU seconds per event per sphere (whole run) | cycles 20-120 (estimated) | cycles 60-120 (estimated) | "
+                  "busiest cycle (events per sphere; median cycle) |", "|---|---|---|---|---|---|"]
         for r in w:
             lines.append(f"| {r['seed']} | {r['cpu_seconds_per_cycle_all']:.0f} ({r['cycles']} cycles) | "
+                         f"{r['cpu_seconds_per_cycle_all'] / r['events_per_particle_cycle_all']:.3f} | "
                          f"{r['windows']['20-120']['est_cpu_seconds_per_cycle']:.0f} | "
                          f"{r['windows']['60-120']['est_cpu_seconds_per_cycle']:.0f} | cycle {r['peak_cycle']} "
                          f"({r['peak_events_per_particle']:,.0f}; {r['median_events_per_particle']:.0f}) |")
     return "\n".join(lines)
+
+
+def final_text(cost_file, soft_file):
+    """The tuning result as it stands, from tools/tune_cost_summary.py and tools/tune_soft_energy_60k.py output."""
+    if not cost_file:
+        return ""
+    c = json.loads(cost_file.read_text())
+    t = c["totals_one_seed"]["1e+10/20"]
+    g5 = c["big_runs"]["1e+10/20 Gamma 5"]["per_cycle"]
+    g3 = c["big_runs"]["1e+10/20 Gamma 3"]["per_cycle"]
+    g6 = c["big_runs"]["1e+10/20 Gamma 6"]["per_cycle"]
+    eng = c["big_runs"]["engine Gamma 6"]["per_cycle"]
+    out = ["## Result", "",
+           "**Cheapest passing setting: stiffness 1e10 with 20 kicks per contact time**, three seeds at every "
+           "condition. Every one of its runs completed 120 cycles with no slow episode: the 13 small conditions "
+           "(39 runs) and the three 60,000-sphere conditions (9 runs). It passes the bulk check at every condition "
+           "with a one-state baseline; at the two-state condition (Gamma 3.5, f* 0.3, depth 10) runs are reported by "
+           "the state they reach. At 60,000 spheres, Gamma 6, it is within the spread of five fresh starts of "
+           "sequel's engine; one of its seeds fails the referee's block rule there, which the engine's own fresh "
+           "starts also fail (see the 60,000-sphere section). At 60,000 spheres, Gamma 3 and Gamma 5, there is no "
+           "baseline: sequel's engine does not complete those conditions, so only survival is judged there. "
+           "The cheaper settings tried (stiffness 1e8 with 20 or 10 kicks) fail at 60,000 spheres, Gamma 6.", "",
+           f"Cost of one seed of every check at this setting: {t['total_cpu_hours']:.1f} CPU hours on Hatteras "
+           f"(2D grid and 2400-sphere case {t['grid_seed_cpu_hours']:.1f}; 60,000 spheres: Gamma 6 "
+           f"{t['big_cpu_hours']['6']:.1f}, Gamma 3 {t['big_cpu_hours']['3']:.1f}, Gamma 5 {t['big_cpu_hours']['5']:.1f}). "
+           f"Per cycle at 60,000 spheres: Gamma 6 {min(g6):.0f} to {max(g6):.0f} CPU seconds (sequel's engine: about "
+           f"21 settled, {min(eng):.0f} to {max(eng):.0f} averaged over whole runs, which include bursts); Gamma 3 "
+           f"{min(g3):.0f} to {max(g3):.0f}; Gamma 5 {min(g5):.0f} to {max(g5):.0f} across seeds, mean "
+           f"{sum(g5) / len(g5):.0f}. For comparison, the 2D grid alone costs "
+           f"{c['grid_seed_cpu_hours']['1e+10/320']:.1f} CPU hours a seed at stiffness 1e10 with 320 kicks "
+           f"({cost_file.relative_to(HERE)})."]
+    if soft_file:
+        s = [r for r in json.loads(soft_file.read_text())["runs"] if r["stiffness"] == 1e10 and r["kicks"] == 20]
+        out += ["", "Energy is reported, not judged. No instant collision gained energy beyond round-off in any run. "
+                "Spring contacts are different: a small share of them end with more energy than they started with. "
+                "At 60,000 spheres with this setting "
+                f"({soft_file.relative_to(HERE)}):", "",
+                "| condition | seed | spring contacts | share ending with a net gain | summed gain / net loss of all contacts | energy-gaining collisions |",
+                "|---|---|---|---|---|---|"]
+        for r in s:
+            out.append(f"| Gamma {r['gamma']:g}, f* {r['f_star']:g} | {r['seed']} | {r['contacts_closed']:,} | "
+                       f"{r['share_gained']:.2%} | {r['gain_sum']:,.0f} / {r['net_contact_loss']:,.0f} "
+                       f"({r['gain_over_loss']:.3%}) | {r['energy_gaining_collisions']} |")
+    return "\n".join(out)
 
 
 def trend_tables(trend):
@@ -258,6 +308,8 @@ def main():
                     help="tools/tune_trend.py output: bulk means at conditions with no baseline")
     ap.add_argument("--states", type=Path, default=None,
                     help="tools/tune_states.py output: state counts at the two-state condition")
+    ap.add_argument("--cost", type=Path, default=None, help="tools/tune_cost_summary.py output")
+    ap.add_argument("--soft", type=Path, default=None, help="tools/tune_soft_energy_60k.py output")
     args = ap.parse_args()
     rows = []
     for j in args.judges:
@@ -281,6 +333,7 @@ def main():
            "**gaining contacts** = share of whole spring contacts that ended with more energy than they started "
            "with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts "
            "then the baseline engine at the same condition on Hatteras.", "",
+           final_text(args.cost and args.cost.resolve(), args.soft and args.soft.resolve()), "",
            two_state_text(args.states), "",
            scatter_text(rows), "",
            d15_text(), "",

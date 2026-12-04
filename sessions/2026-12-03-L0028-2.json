@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-03",
+ "line_id": "L0028",
+ "instruction": "none: started by the service for start",
+ "answers": [
+  {
+   "asked": "Find the problematic ball",
+   "status": "answered",
+   "answer": "Unchanged from the first run: in both stalled runs the ball is the bottom ball of a pile resting on the plate (stationary walls f* 0.3 seed 2, ball 5; shaken box f* 0.3 seed 1, ball 68), and a ball above it is still resting on it when time freezes."
+  },
+  {
+   "asked": "create a single ball simulation that isolates the problem",
+   "status": "answered",
+   "answer": "Yes, a single ball does isolate it, once it is slow enough; the first run's 'alone it never stalls' was wrong and is withdrawn. Ball 68 alone finishes the cycle from impact speeds of 2.3e-4 down to 1.2e-5, and stalls both engines from 3.8e-6, 2.8e-6 and 9.7e-7. The dividing line is the exact model: the ball stalls the engines exactly when the paper's model brings it to rest on the plate inside the run (at 7.37, 7.30, 7.13; the cycle ends at 7.45). In the layer, the balls above are what bring the bottom ball to such speeds within one cycle.",
+   "departures": "The lone-ball runs stop at the end of the cycle (7.45), not at lift-off (8.07), as in the first run; a ball whose exact rest falls between the two would stall a layer only in the next cycle (decision D0265). Starts already below the speed at which rounding makes plate collisions elastic (5e-10 and slower) get through main's engine by bouncing on round-off; they are reported separately, as not a test of the model."
+  },
+  {
+   "asked": "Then show me the sequence of events",
+   "status": "answered",
+   "answer": "Unchanged: `lines/L0028/pinned/what-happens.md` (now also with the lone-ball threshold and the two-ball result) and `lines/L0028/pinned/sequence.svg`."
+  },
+  {
+   "asked": "And confirm for me that we're using the model of e that goes to 1 at low velocities.",
+   "status": "answered",
+   "answer": "Yes: both engines use e = 1 - 0.3 u^0.75 below an impact speed of 1. Called directly at every impact speed from 1e-13 to 1 (including the band from 0.01 to 1 that no logged collision had sampled), the engine's plate collision matches the law to within 1.2e-5 relative down to 1e-6. Below about 2e-9 at the stalls' plate speed (not 1e-10, as the first run said), rounding makes the collisions exactly elastic."
+  }
+ ],
+ "headline": "This run answered the checker's challenges and took the next step the line planned. On how the line's definition was read: the line is done when the collapse is understood for the stalled balls' real geometry and a fix, capturing the ball onto the plate, is proposed with its error bounded by the exact model; this run did the two-ball exact calculation first. Correction: a ball alone does stall both engines, from impact speeds of 3.8e-6 or less, exactly when the paper's model brings it to rest within the run. Two balls stacked on the plate also come to rest in finite time in exact arithmetic, about twice as fast as one ball, and the engines froze shortly before that rest.",
+ "experiments": [
+  {
+   "experiment_id": "E0256",
+   "question": "Does a ball alone on the plate stall the engines once it is slow enough, and where is the threshold? Do two balls stacked on the plate come to rest in finite time in the paper's model, as one ball does? Below what speed is the engine's restitution lost to rounding?",
+   "what_was_done": "Ran the stalled shaken-box ball alone from fifteen more of its own states, in both engines and in the exact one-ball calculation. Wrote an exact calculation for two balls stacked vertically on the plate (head-on collisions only, kept in the plate's frame so that slow motion loses no precision), checked it against one ball, and ran it from four starting states. Called the engine's plate collision directly at impact speeds from a ten-trillionth to one. Committed the earlier patch of main's plate-search choices as a file and re-ran it. Tried the engine's existing stuck-ball capture on the lone ball at capture speeds from a hundredth down to a hundred-millionth.",
+   "result": "The lone ball finishes the cycle when the exact model keeps it bouncing to the end, and stalls both engines (main reaches five million events; the test layers' engine stops on a plate overlap) in all three starts where the exact model brings it to rest inside the cycle; the boundary for this ball lies between impact speeds of about twelve and four millionths. Two stacked balls come to rest in finite time: a measure of their remaining energy falls in a straight line, about twice as fast as for one ball; three of four starts rest well before lift-off, one with more energy reaches lift-off first. From the stalled states, the exact pair would have rested two to five thousandths of a time unit after the engines froze. Rounding makes plate collisions exactly elastic below about two billionths. The patched engine gives main's result exactly. The capture works on the lone ball (one capture, cycle finished) wherever the ball gets below the capture speed; the test layers' engine breaks before the ball reaches a ten-millionth.",
+   "takeaway": "The stall is the paper's model reaching lasting contact, which an engine of instantaneous collisions cannot step through; the pile only makes it happen sooner. A fix should put the ball into that lasting contact (capture), and the capture speed must sit above where the engine breaks (about a ten-millionth here). Not yet checked: the real tilted pair with friction.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Exact calculation for the real tilted pair: the bottom ball and the ball resting on it off-centre, with friction and spin, from the stalled runs' states.",
+   "rationale": "It is the last gap in the explanation: the vertical stack collapses, but the stalled pairs are tilted, and the checker asked that the frozen instant be compared with the real pair's rest."
+  },
+  {
+   "direction": "A capture rule with its error bounded by the exact model: capture the bottom ball (and the ball resting on it) below a speed chosen above where the engine breaks (about a ten-millionth here) and well below anything that affects the dynamics (bounce heights below v^2/2G).",
+   "rationale": "This is the fix the line's closing condition asks for, and it gives the contact-method lines (L0023, L0025, L0019) a principled capture speed instead of a tuned constant."
+  },
+  {
+   "direction": "Lines that use main's engine with the method off as a baseline should know that below the elastic floor it bounces on round-off and gains speed where the model has the ball at rest (measured: a bounce energy from 1.6e-27 to 4.3e-15 per unit mass in one cycle).",
+   "rationale": "The amount is tiny, but it means slow stretches in the baseline are not the model, which matters when other lines count method-off stalls."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1153,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 5.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.9,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T03:33:00Z",
+  "actual_start": "2026-12-04T03:33:29Z",
+  "ended": "2026-12-04T04:31:00Z",
+  "interruptions": [],
+  "cpu_hours": 5.0,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0256",
+    "reason": "One duplicate check run (one ball from time 7.0) was stopped unfinished after about 40 minutes; the same check had already run from time 6.69."
+   }
+  ],
+  "limits_hit": "none. CPU hours are an upper bound from the wall time of the single-threaded processes; the tools did not log CPU time (the one timed run used 1.5 CPU-minutes in 6 wall-minutes, so the real figure is likely well under half). Load at the start was 3.5 of 40 cores (/proc/loadavg); this Linux worker has no pmset or uptime, so sleep and wake could not be checked; no gaps were seen. Briefly (a minute or two) this line had 13 single-core processes running against the 10-core limit; four were stopped at once and rerun later. Record times of the registration and of later records were typed ahead of the clock; corrected by the appended decision D0266."
+ }
+}

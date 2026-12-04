@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the job finishing the f* 0.33 slow loop ended (its last two way-down steps, Gamma 1.65 and 1.6). Both settled flat within 0.005 diameters of the way up, so at f* 0.33, where stripes form at onset, there is no hysteresis over the whole loop (one seed, this engine without friction). Both pinned figures were redrawn with the finished loop; the four runs measuring the hysteresis window at f* 0.27 are still running.",
+ "experiments": [
+  {
+   "experiment_id": "E0259",
+   "question": "The slow loop at f* 0.33 stopped on its total computing cap before its last two steps on the way down (Gamma 1.65 and 1.6). Do those steps settle flat like the way up, so that the no-hysteresis result covers the whole loop?",
+   "what_was_done": "One single-core cluster job copied the stopped loop and reran it without the total cap; it skipped the 23 finished steps and ran the last two from the stored state, each until settled by the usual rule. The gap between the way down and the way up was measured over each step's last 100 cycles for the whole loop, and the pattern measure was taken for every step. The copied steps were checked against the checksums recorded for the original run.",
+   "result": "Both steps settled at the 200-cycle minimum. Over the last 100 cycles the way down was 0.027 diameters at both Gammas against 0.022 and 0.023 on the way up, gaps of five and three thousandths of a diameter; the pattern measure was 0.025 and 0.016, far below the 0.5 that marks a pattern. All 46 copied files matched their recorded checksums. Over the whole loop the largest gap is 0.053 diameters, under the 0.06 the experiment set. The job used 7.4 CPU-hours.",
+   "takeaway": "At f* 0.33, between the stripe and square frequencies, the onset shows no hysteresis anywhere in the loop for this engine without friction (one seed). This completes the frequency picture: hysteresis appears only at the square frequencies 0.27 and 0.30."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "After the window edges at f* 0.27 are known, repeat the two edge Gammas from two more initial conditions each, and run one finer pair of steps at f* 0.30 (1.825 and 1.875) to see whether its window is similar.",
+   "rationale": "The physical-result rule needs three initial conditions; f* 0.30 has one seed so far."
+  },
+  {
+   "direction": "Repeat the f* 0.33 loop with a second seed only if the second-method check at f* 0.27 confirms the hysteresis there.",
+   "rationale": "The no-gap result at 0.33 is one seed; it matters for the stripes-versus-squares pairing only once the square-frequency gap is shown to be physical."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1653.85,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T12:48:36Z",
+  "actual_start": "2026-12-04T12:48:36Z",
+  "ended": "2026-12-04T13:05:00Z",
+  "interruptions": [],
+  "cpu_hours": 7.36,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0260",
+    "reason": "Running on the cluster (jobs 168003, 168005, 168008, 168009), about 20 CPU-hours each, ending about Dec 5; their ends restart the line."
+   }
+  ],
+  "limits_hit": "none. cpu_hours is the one cluster job collected (Slurm accounting 7.362); analysis here took a few CPU-minutes. The service's start time is not readable here, so scheduled_start is the time I noted. pmset is not available (Linux); no stalls. Cores: 40 less a load average of about 4. Two artifacts needed to redraw the pattern figure exceed the 1000 MB fetch limit, so only the needed parts were fetched. Weekly CPU 1654 of 10000 hours (17%), under 50%."
+ }
+}

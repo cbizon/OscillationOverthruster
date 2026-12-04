@@ -1,10 +1,11 @@
 # Collision sticker: the current algorithm, and every special case met so far
 
-As it stands on 2026-12-03, in code on branch `method/sticker` (made from the
+As it stands on 2026-12-04, in code on branch `method/sticker` (made from the
 rolling-contact code of line L0023). Two dimensions only so far: balls move in the
 x–z plane (z up). Units: ball diameter D, gravity g, ball mass; one drive period is T.
 Source of the numbers: `evidence/E0234-results.json`, `evidence/E0235-results.json`,
-`evidence/E0238-results.json`.
+`evidence/E0238-results.json`, `evidence/E0243-results.json`,
+`evidence/E0244-results.json`, `evidence/E0257-results.json`.
 
 ## What problem it solves
 
@@ -60,6 +61,23 @@ in the stretch where each layer stops single bursts run to at least 1,024 and 25
 gaps of 1e-4 period and longer, ordinary bouncing in the dense layer already makes long
 bursts, so those gaps cannot tell the two apart.
 
+## Trial rules, each on its own switch and off by default
+
+None of these is part of the method: none gets the test layers further overall.
+
+| Rule | What it does | Whole cycles, three layers at box width 20, then 20.5 |
+|---|---|---|
+| none (the algorithm above) | | 18, 11, 509; 678, 49, 435 |
+| e = 0 on free pairs | a collision between two free balls that is number 8 or more of its burst is resolved with normal restitution zero | 18, 11, 50; 82, 13, 50 |
+| e = 0 also at a side wall | the same for a free ball's burst collision with a side wall | 18, 11, 50; 82, 13, 50 |
+| group solve | after such a collision, all touching burst contacts among the free balls joined to it are resolved at that instant by repeated e = 0 collisions, down to round-off | 18, 11, 50; 54, 13, 50 |
+| propped-ball freeze | a free ball propped between two contacts in a burst becomes frozen | 18, 11, 50; 85, 15, 50 |
+| propped-ball freeze with group solve | both | 18, 11, 50; 324, 46, 910 |
+
+The engine with no contact method: 18, 4, 50 at width 20; 0, 137, 274 at width 20.5.
+The rest-speed rule of the rolling-contact method on the same code completes no cycle
+in any of the six.
+
 ## Where it departs from the rules of the line, said plainly
 
 - **Two set constants** (8 collisions, 1e-7 period). They sit in a measured empty band,
@@ -68,33 +86,35 @@ bursts, so those gaps cannot tell the two apart.
   idea is that speed should not decide; these two are not yet converted.
 - **Energy is removed when a contact is made lasting**: the approach and slip at that
   instant, booked as a loss. A contact in a burst is not always slow: the largest
-  approach speed removed so far was 0.19 to 0.47 √(gD) in the runs at the chosen
-  setting and 5.1 √(gD) in one run at 4 collisions, in cycles where the bottom row
-  is jammed (special case 2).
+  approach speed removed was 0.19 to 0.47 √(gD) in the runs at the chosen setting,
+  up to 1.23 √(gD) with the trial rules, and 5.1 √(gD) in one run at 4 collisions.
 - **A rolling ball does not press on the ball under it, and a stuck or frozen ball is
   not moved by a ball that hits it slowly** (inherited known error of the
   rolling-contact method). The work this puts in is booked on its own: 2,787 against
   359,789 of plate work over 509 cycles in one layer, and 10,734 against 223,510
   (4.8 percent) over 185 cycles in another run with 16 collisions.
-- **No overlaps**: none accepted; every stop so far is the round-off overlap check or
-  the CPU cap. **No time steps**: none.
+- **No overlaps**: none accepted. Every run ends on the round-off overlap check or on
+  its CPU cap while stalled. At each overlap stop the deepest overlap anywhere in the
+  layer, at the layer's present time, is 0.63 to 1.14 times the round-off limit
+  (about 1e-14 D). **No time steps**: none.
 
 ## Special cases met so far
 
-Each with what the code does now. Cases 1 to 3 are what stops the test layers.
+Each with what the code does now. Cases 1, 2 and 4 are what stops the test layers.
 
 1. **A contact between two free balls reaches burst number 8.** Neither ball is in a
    lasting state, so there is nothing for either to stick to. The collision stays an
-   ordinary one and the burst goes on. This is the commonest lasting contact by far,
-   and every stop so far is made of them.
+   ordinary one and the burst goes on. This is the commonest lasting contact by far.
+   Making that collision e = 0 does leave the two balls with no approach, but it does
+   not end the chatter: see case 9.
 2. **Wall-to-wall row.** In the 2D test layers (100 balls of diameter 0.99 to 1.01 in
    a box 20 diameters wide) the bottom row reaches from wall to wall and one more ball
-   wedges in at a wall. All 20-odd contacts along the row are in bursts of hundreds of
-   collisions at once, almost all of them case 1. The engine with no contact method
-   stops at the same moment in two of the three layers. In a box 20.5 diameters wide
-   the layers run longer but stop the same way: a row of 16 touching balls, wedged
-   apart, with a frozen ball at its end in place of a wall. Picture:
-   `lines/L0025/pinned/wall-to-wall-row.svg`.
+   wedges in at a wall. At every such stall recorded, the contacts in a burst form one
+   connected group: 20 balls, touching both side walls and the plate, 22 contacts, 17
+   to 19 of them case 1. The engine with no contact method stops at the same moment in
+   two of the three layers. In a box 20.5 diameters wide the layers run longer; the one
+   stop looked at is a row of 16 touching balls with a frozen ball at its end in place
+   of a wall. Picture: `lines/L0025/pinned/wall-to-wall-row.svg`.
 3. **A free ball chattering against a side wall.** A wall alone cannot hold a free
    ball in this method (it needs a support under it), so the collision stays ordinary.
    The wedging ball of case 2 is in this case and case 4 together: two contacts that
@@ -103,16 +123,37 @@ Each with what the code does now. Cases 1 to 3 are what stops the test layers.
    (it is beside or below it, so there would be no push). Inherited rule: the free
    ball's approach and slip at that contact are removed and booked as a loss, the
    other ball is not moved, and the free ball stays free. The burst goes on, so this
-   repeats: in one layer it ran 1.36 million times, by far the sticker's most frequent
-   action, without ending anything. Against a rolling ball the collision stays
-   ordinary and the rolling ball leaves its state.
+   repeats without ending anything: 1.36 million times in one cycle of one layer. With
+   the trial rules on, this rule is what the stalled runs are doing (78,303 to 195,439
+   times in the stalled cycle). Paired with an e = 0 wall collision of the same ball it
+   loops at one instant, the wall collision taking energy out and this rule putting it
+   back in through the frozen ball's given path. Against a rolling ball the collision
+   stays ordinary and the rolling ball leaves its state.
 5. **The plate contact reaches burst number 8 while the plate is not pushing** (its
    downward acceleration exceeds g). Ordinary collision; counted.
 6. **Collisions resolved at the same instant down a pile** (a hit ball against its
    supports) are not booked in the bursts.
-7. **Freezing a free ball that two chattering contacts prop between them** (tried as a
-   probe, switched off): it froze and released the same balls up to 1.76 million times
-   in one cycle and once left two balls 2.4e-10 into each other. Not a rule of the
-   method.
+7. **A free ball that two chattering contacts prop between them.** Nothing by default.
+   The trial rule that freezes it freezes and releases the same balls up to 2.66
+   million times in one cycle. It leaves no overlap beyond round-off.
 8. **A ball with more than six chattering contacts** forgets the oldest. Not seen to
    matter yet; a ball in a 2D pile can have up to eight (six balls, plate, wall).
+9. **A ball with two chattering neighbours (N-body chatter).** With e = 0 on pairs, each
+   collision ends that pair's approach and hands about half of it to the ball's other
+   contact; the two contacts then collide in turn at one instant, the approach halving
+   each time from 1e-2 down to 1e-12 √(gD), and the cascade starts again from further
+   along the row. Time does not advance (1.2e-13 over 60,000 events). The group solve
+   does this sum inside one event (125 to 3,911 collisions per solve, groups of up to
+   21 balls) and so gets past it, but the balls are left touching with no lasting
+   state, so they collide again as soon as gravity or the plate presses on them.
+10. **Balls left touching with no approach** (after an e = 0 collision or group solve)
+   fly side by side and can drift a round-off into each other; three group-solve runs
+   end on the overlap check this way, 1.02 to 1.14 times the limit deep.
+11. **The floor collision of a ball in the jammed row is predicted but not reached.**
+   Each free ball in the row would touch the plate 3.7e-6 to 7.1 time units ahead
+   (median 6.1e-3) if nothing else hit it; its next collision with a neighbour is a
+   median 3.2e-8 ahead, and 6 of 19 are moving up relative to the plate.
+12. **A search for the next touch against a stuck ball that will stop dead** ends at
+   the moment it stops, where its velocity jumps to the plate's; the ball is predicted
+   again from there. A search that runs across that moment follows a path the ball
+   does not take and reports an overlap that is not in the layer.

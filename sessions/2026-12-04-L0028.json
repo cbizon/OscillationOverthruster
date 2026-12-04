@@ -1,0 +1,138 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0028",
+ "instruction": "lines/L0028/instruction.md",
+ "answers": [
+  {
+   "asked": "Two-ball exact calculation. The bottom ball plus one ball resting on it, on the plate, in the plate-frame reference: first stacked vertically with normal collisions only, then in the real oblique geometry of the stalled pairs. Do it under two restitution laws: the paper's (1 - e = 0.3 u^0.75) and a linear one (1 - e = 0.3 u for u < 1, 0.7 above). For each, tell me: is it a collapse (the flight times sum to a finite time before lift-off) or a stall (a finite number of events before lift-off)? If a stall, how many events, and what is the lowest impact speed reached, compared with the speed below which round-off makes collisions elastic.",
+   "status": "answered",
+   "answer": "Vertical stack: under the paper's law, a slow stack collapses (earlier run: from an impact speed of 1e-5 it comes to rest 0.4 to 0.8 time units later, before lift-off, in three of four starts; the fourth, with the top ball thrown down onto it, reached 200 million events just before lift-off); under the linear law nothing collapses, every start is a finite stall: 277,570 plate plus 277,570 pair collisions (top ball resting at the start) and 75,565 plus 20,878 (top ball just above), lowest plate impact speeds 4.0e-7 and 6.8e-7, 200 to 340 times above the elastic floor of about 2e-9 (one ball alone: 107,927 bounces, lowest 5.6e-7). The real stalled pairs projected onto the vertical are too fast to collapse even under the paper's law: finite stalls of 1,934 and 10,829 events (paper; lowest impact 3.6e-5 and 4.2e-6) and 1,205 and 2,175 (linear). Oblique geometry: a collapse under both laws. The pair's approach speed falls by 0.959 to 0.964 per pair collision over 11 to 13 decades and the time between collisions shrinks by the same ratio, so the collisions end at a finite time: 7.2743 (paper) and 7.2769 (linear) for balls 5 and 12, 6.7045 and 6.7055 for balls 68 and 69, against lift-off at 8.07. It is friction at the tilted contact that does it: with friction switched off as a check there is no collapse and the top ball slides off.",
+   "departures": "The oblique calculation reuses the engine's own collision arithmetic (friction 0.5, rolling limit 0.35, spin) on plate-frame velocities, with only the two balls of each pair, as the earlier cut-outs had (D0271). It is exact down to its own round-off floor (approach speed below about 1e-16 times the sliding speed of 0.01 to 0.02), which it reaches after 11 to 13 decades; the runs were capped at 3 million events because everything past that floor is rounding (D0274). The made-up paper-law vertical starts are the earlier run's; this run added the linear law and the real pairs' projections. 'Stall' is written 'finite stall' in the line's records (term T0121), because the program already uses 'stall' for an engine's slow stretch."
+  },
+  {
+   "asked": "Run the harder test cases with the linear law (1 - e = 0.3 u), contact method off, no nudge. Cases: the three 2D test layers of L0023 (f* 0.3 seeds 1 and 2, f* 0.4 seed 1), 2D Gamma 5 f* 0.3 depth 10 seed 1 (where the nudge overlaps at cycle 163), and Gamma 5 f* 0.44. Use main's plate-search choices, not the zero-gap booking, so a freeze from the booking does not hide the answer. For each: does it finish, stall or stop; events and CPU per cycle; the lowest impact speeds reached; and how the bulk (layer height and energy per cycle) compares with the same case under the paper's law for the cycles both complete. Show first that the law acted: the first collision where the two laws differ.",
+   "status": "partly",
+   "answer": "Partly, from local runs stopped after about 400 CPU seconds each; the same ten runs now run without a CPU cap on Hatteras (job 168077). The law acted: in every case the first difference is a ball-ball collision in the first cycle at impact speed 0.21 to 0.28, where the engine applied e = 0.88 to 0.91 (paper) and 0.91 to 0.94 (linear), each its law to all digits. Under the linear law: test layer f* 0.3 seed 1 finishes 200 cycles (about 16,000 events and 0.06 CPU seconds per cycle; under the paper's law it was in a slow stretch in cycle 110); f* 0.4 seed 1 finishes under both (about 14,000 and 20,000 events, 0.06 and 0.15 CPU seconds per cycle); f* 0.3 seed 2 was in a slow stretch in cycle 31 (101 million events; paper: cycle 23); depth 10 was in a slow stretch in cycle 5 (72 million events; paper: time froze in cycle 3); 3D Gamma 5 f* 0.44 was in a slow stretch in cycle 31 (paper: cycle 15). So the linear law runs further but does not remove the slow stretches, as the oblique pair suggests it would not. Lowest impact speeds: in the linear-law runs no collision slower than 1e-8 up to their last ten-cycle save (none yet for the depth-10 run, stopped in cycle 5); the slow stretches the runs were in when stopped are not covered yet. Bulk over the cycles both laws completed: centre-of-mass height, thickness and kinetic energy per cycle differ by 0.1 to 3 percent.",
+   "departures": "Local runs were capped at 0.5 CPU hours (D0270) and then stopped by me after about 400 CPU seconds, because this worker has a 2-CPU quota shared by all ten runs; 'does it finish' and the lowest speeds inside the slow stretches come from the Hatteras rerun (E0268). Main's engine was used with counters added that change no state (same event count as main checked). 'Layer height' is the centre-of-mass height; thickness is also given."
+  },
+  {
+   "asked": "Is the collapse why the nudge works? Put the squeezed ball alone, and the stalled two-ball pairs, in the nudge engine. My expectation to test: the nudge sets a floor on bounce duration (about sqrt(2 delta / G)) and the impact speed settles where the energy added per hit (G delta) balances the loss (0.3 u^2.75), near 5e-6. Report the speed it settles at, the events per time unit, and whether that matches.",
+   "status": "answered",
+   "answer": "Yes for the lone ball, with a correction for the pairs. The lone squeezed ball (impact speed 5.6e-14 at the start) is pumped up by the nudge to 3.9e-6 (ball 5) and 4.3e-6 (ball 68), 0.93 and 0.99 of the balance speed (G delta / 0.3)^(1/2.75) with delta = 4.6e-16 measured, at 1.3e5 plate events per time unit, 1.08 and 1.01 of G/(2u). The bounce then lasts about 7.5e-6, 250 times the floor sqrt(2 delta / G) of 3e-8, so for a lone ball the floor on bounce duration is not what binds; the energy balance is. Under a ball, the bottom ball settles 50 times lower, at 9.0e-8 and 8.2e-8, with about 1e7 plate events per time unit (80 times the balance estimate) and a time between plate events of about 1e-7, 3 times the floor. Both pairs still finish the cycle, in about 2 million plate events. So the nudge works because it stops the collapse from reaching zero speed, but in a pile it does so at about ten million events per time unit, adding energy as it goes.",
+   "departures": "The shaken-box ball and pair ran in the nudge engine with stationary side walls (the nudge branch predates the shaken box; the balls are far from the walls, D0272)."
+  },
+  {
+   "asked": "Also fix what the checker found: restate that a lone ball does stall once it is slow enough (the ball 68 start at 9.7e-7), add that run to the evidence, and commit the plate-search patch to the branch.",
+   "status": "answered",
+   "answer": "Done. The pinned explanation now says, for ball 68 above the elastic floor, that the engines fail in the three starts where the exact model collapses within the cycle (3.8e-6, 2.8e-6, 9.7e-7) and finish in the five where it does not, with the test layers' engine also stopping once from 3.6e-8; the 9.7e-7 run is in the evidence of the earlier run; the plate-search patch is committed on the line's code branch as a patch file. The pair's rest after the freeze is now marked as an extrapolation, and the words collapse and finite stall are used as you defined them.",
+   "departures": "The evidence and patch were done in the run before this one, which had not seen your entry; this run only reworded."
+  }
+ ],
+ "headline": "This run did Chris's three requests. In the stalled pairs' real geometry, a ball leaning on the bottom ball about 30 degrees off vertical, the model itself collapses under the paper's law and under the linear law alike: friction at the tilted contact brings each collision back about 4% slower and sooner, so the collisions crowd into a finite time well before lift-off; the linear law removes the collapse only for a lone ball or a vertical stack. The nudge holds a lone ball at the speed Chris estimated (about 4e-6) but a ball under a ball 50 times lower, at about ten million events per time unit; the linear-law test cases ran further than under the paper's law but three of five were still in slow stretches when stopped, and the full runs continue on Hatteras.",
+ "experiments": [
+  {
+   "experiment_id": "E0265",
+   "question": "Do two balls on the plate collapse or reach lift-off after a finite number of collisions, stacked vertically and in the real tilted geometry, under the paper's and a linear restitution law?",
+   "what_was_done": "Extended the exact two-ball calculation to take either law and to record the lowest impact speeds; started it from made-up slow states and from the two stalled pairs projected onto the vertical. Wrote an exact calculation for the tilted pair that uses the engine's own collision rule with friction and spin, kept in the plate's frame, and ran both stalled pairs under both laws, and once with friction switched off as a check.",
+   "result": "Vertical: under the linear law every start reaches lift-off after tens of thousands to half a million collisions, never slower than about four ten-millionths; the real pairs projected onto the vertical reach lift-off under either law. Tilted: under both laws each pair collision comes back about four percent slower and sooner, over eleven to thirteen powers of ten, so the collisions end at a finite time about 0.8 to 1.4 time units before lift-off; without friction this does not happen and the top ball slides off.",
+   "takeaway": "The failure in the test layers is a real collapse of the model's tilted pairs, driven by friction, and changing the restitution law does not remove it. A fix has to deal with the collapse itself, for example by putting the pile into lasting contact.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0266",
+   "question": "Do the harder test cases run through with the linear restitution law, using main's engine without contact method or nudge?",
+   "what_was_done": "Ran the three 2D test layers, the deep 2D layer at Gamma 5 and the 3D Gamma 5 case under both laws with the referee's long-contact script, changing only the restitution exponent, with counters of slow collisions added; found the first collision where the laws differ in each case.",
+   "result": "The law acted from the first cycle. Under the linear law two test layers finished 200 cycles; the third test layer, the deep layer and the 3D case were in slow stretches when the runs were stopped at about four hundred CPU seconds each, a little later in the run than under the paper's law. Layer height and energy differ by up to three percent where both ran.",
+   "takeaway": "The linear law helps but does not stop the slow stretches. The complete answer comes from the uncapped runs on Hatteras.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0267",
+   "question": "Does the nudge work because it puts a floor under the collapse, settling the impact speed where the energy it adds balances the loss?",
+   "what_was_done": "Ran the squeezed lone balls and the two stalled pairs in the nudge engine to the end of the cycle, recording impact speeds and event rates over time and the predicted balance speed.",
+   "result": "A lone ball settles within ten percent of the predicted speed (about four millionths) and event rate. Under a ball the bottom ball settles about fifty times slower, with about eighty times more plate events per time unit (about ten million), and still finishes the cycle.",
+   "takeaway": "Yes for a lone ball; in a pile the nudge's floor is much lower and much more expensive than the estimate.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0268",
+   "question": "Do the harder test cases finish under the linear law when they can run as long as they need?",
+   "what_was_done": "Submitted the same ten runs as one Hatteras job without a CPU cap and a 24-hour limit.",
+   "result": "Running at the end of this run.",
+   "takeaway": "To be collected by the next run of this line.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The tilted pairs collapse in the model under either restitution law, driven by friction at the tilted contact (lines/L0028/pinned/what-happens.md). Should the fix put a collapsing pile into lasting contact with the plate until lift-off (capture), or do you want a change to the collision model tested first, such as the friction rule at vanishing approach speed?",
+   "why_it_matters": "Capture keeps the paper's model and changes the engine; a change to friction would change the model, which is yours to decide.",
+   "default_if_unanswered": "Collect the Hatteras runs, then compute the tilted pair with its second support exactly and write down a capture rule for a collapsing pile with its error bounded by the exact calculation; no change to the model."
+  }
+ ],
+ "questions_closed": [
+  "The paper's restitution law makes a ball pressed on the plate come to rest in a finite time through infinitely many bounces, in exact arithmetic, not only in the code (lines/L0028/pinned/what-happens.md). Do you accept that end state, lasting contact with the plate until lift-off, as what the model itself predicts, so that a fix should put the ball into it (capture), rather than look for a way to keep it bouncing?"
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Exact three-ball calculation (the top ball with its second support) and a capture rule for collapsing piles, triggered by the constant ratio of successive collision times (about 0.96 here), with its error bounded by the exact calculation.",
+   "rationale": "The two-ball result says the collapse is geometric and friction-driven; a capture must catch it in the pile, and the ratio test is a law-independent detector."
+  },
+  {
+   "direction": "For the contact-method lines (L0023, L0025): check their capture or ride rules against the friction-driven collapse of a tilted pair, using the oblique exact calculation as a reference.",
+   "rationale": "Their failures sit in the same piles; the reference now exists and runs in seconds."
+  },
+  {
+   "direction": "Measure the energy the nudge adds in a pile over many cycles against the referee's energy audit.",
+   "rationale": "Under a ball the nudge holds the bottom ball at about ten million events per time unit and adds energy throughout; whether that matters for the bulk is a question for the nudge line (L0015)."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1654,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 1.6,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T11:09:30Z",
+  "actual_start": "2026-12-04T11:09:30Z",
+  "ended": "2026-12-04T12:13:52Z",
+  "interruptions": [],
+  "cpu_hours": 1.6,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0268",
+    "reason": "Hatteras job 168077 (ten runs, 24-hour limit) still running; a wake timer is set to collect it."
+   },
+   {
+    "experiment_id": "E0266",
+    "reason": "Six local runs stopped after about 400 CPU seconds each (2-CPU quota); continued as E0268."
+   },
+   {
+    "experiment_id": "E0265",
+    "reason": "Three oblique runs aimed at 300 million events stopped at about 440 CPU seconds: past the calculation's round-off floor (D0274); rerun with a 3-million-event cap. One redundant one-ball paper-law check stopped (the earlier run has it)."
+   }
+  ],
+  "limits_hit": "No interruptions seen; this Linux worker has no pmset, so sleep and wake could not be checked. The run was not given its scheduled start; scheduled_start is the time of its first command. Weekly CPU budget 17% (Hatteras job E0268 may add up to 240 hours). This worker has a 2-CPU quota (cgroup cpu.max 200000/100000), although it reports 40 cores: the ten local test-case runs got about 0.2 CPU each, so they could not reach their caps within the run and moved to Hatteras. CPU hours: 0.73 measured with time in the logs (test cases and nudge runs) plus about 0.7 for stopped runs read from /proc before stopping them, plus about 0.2 of tests; an estimate built from measurements. Housekeeping error, corrected: stopping an earlier launch of the two-ball runs left its queue running, which started three copies of runs with an older version of the code; they were found and stopped before they wrote results, and the results come from the corrected code. Disk: the data folder's volume (10 GB, blocker B0021) had 2.9 GB free; this run's data is about 6 MB."
+ }
+}

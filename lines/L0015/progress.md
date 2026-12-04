@@ -57,7 +57,30 @@ row: continue_loop.sh keeps it (it only removes steps with a non-completed
 ramp.jsonl row), and ramp.py (commit cc58ee7 on) resumes it from its last
 whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
-## Dec 3 07:22Z run (service timer) -- LATEST
+## Dec 4 07:33Z run (service timer) -- LATEST
+
+- All ten jobs RUNNING (program jobs 07:34Z); none ended, no artifact, nothing
+  labelled. Snapshots: `evidence/E0185/progress-20261204.json`,
+  `evidence/E0204/progress-20261204.json`; slow-cycle detail
+  `evidence/E0185/slow-cycle-20261204.json`.
+- Above 4.6: 0.84 completed 4.65 (26.2 CPU-h) and 4.7 (18.7), in 4.75 cycle 5
+  (falling cost after 37.5 at 4.6, as the ball model expects). 0.33 4.65 cycle
+  16, 0.57 4.65 cycle 18, 0.74 4.65 cycle 14.
+- 0.38 completed 4.55 (74.9 CPU-h, Dec 3 21:13Z), 4.6 cycle 1 done (cheap),
+  cycle 2 running since 21:16Z. 0.65 4.6 cycle 16 (last written Dec 3 17:43Z).
+  0.30 4.55 cycle 11 (last written Dec 3 23:54Z).
+- 0.44/0.50 Gamma 4.6, second cycle: still unfinished; this job alone 85.5 / 84.0
+  CPU-h (cpu_seconds counts from the Nov 30 restart; plus ~48 h in E0089).
+  Summary now carries `slow_episodes` (13 at 0.44 from phase 0.849 to 0.8504,
+  5 at 0.50 at phase 0.9098; time advance ~7e-13 per event; each a few s to
+  ~30 s CPU; last one open). Watch: finishes, or ends as frozen_time?
+- E0204 (f* 0.27): 4.5 cycle 16, 27.3 CPU-h so far (expensive, like others at 4.5).
+- Zero energy gains / audit failures anywhere.
+- Checker (Dec 3 review): reword the 0.44/0.50 cost statement -- done (state
+  statement 6; old "at least ~59" figure dropped). State cut to six statements.
+- Timer set for Dec 5 ~07:35Z (24 h).
+
+## Dec 3 07:22Z run (service timer)
 
 - All ten jobs RUNNING (program jobs 07:23Z); none ended, so no artifact, nothing
   labelled. Snapshots: `evidence/E0185/progress-20261203.json`,
