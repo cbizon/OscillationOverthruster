@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "168005",
+  "experiment_id": "E0260",
+  "line_id": "L0017",
+  "commit": "93d31e5e06cb4a1a9825e9523b833fd5d70205da",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0017",
+      "commit": "93d31e5e06cb4a1a9825e9523b833fd5d70205da",
+      "branch": "line/L0017"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "104e0e0f10be736db1a61d6c5dbe11f5221ec024",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0897",
+      "path": "out/loop"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "set -e; src=$(dirname \"$(find \"$ROBOROBO_IN\" -name ramp.jsonl | head -1)\"); echo \"loop from $src\"; mkdir -p \"$ROBOROBO_OUT/loop\"; head -15 \"$src/ramp.jsonl\" > \"$ROBOROBO_OUT/loop/ramp.jsonl\"; for k in $(seq -f %03g 0 14); do cp -rL \"$src\"/step-$k-g* \"$ROBOROBO_OUT/loop/\"; done; ls \"$ROBOROBO_OUT/loop\"; SEQUEL_MU=0 SEQUEL_FIELD_FRAMES=0,8,16,24 uv run python tools/settle_ramp.py . \"$ROBOROBO_OUT/loop\" --gammas 1.6,1.7,1.8,1.85,1.9,1.95,2.0,2.1,2.2,2.1,2.0,1.95,1.9,1.85,1.8,1.75 --fstar 0.27 --dim 3 --N 60000 --L 100 --seed 1 --block-cycles 50 --min-cycles 200 --max-cycles 3000 --fixed-cycles-last 1000 --blocks-json --max-cpu-hours-per-step 200 --keep-checkpoints-range 1.5:2.5",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0017"
+  ],
+  "sbatch": {
+    "time": "3-00:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0260/20261204T052353Z",
+  "submitted_at": "2026-12-04T05:23:53Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "15:19:15",
+  "cpu_hours": 15.321,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0260/hatteras-168005",
+  "synced_at": "2026-12-04T20:44:10Z",
+  "ended_at": "2026-12-04T20:49:34Z",
+  "artifact_id": "A0966",
+  "record": "evidence/E0260/hatteras-168005.json"
+}
