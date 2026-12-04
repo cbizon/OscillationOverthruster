@@ -53,16 +53,14 @@ same steps of the finished f* 0.33 loop (evidence/E0149-time-left.json:
 from E0149-results.json "in_progress" (steps done, time read). In progress
 at 23:45Z: 0.30 199/213 (2.4 down), 0.27 178/213 (3.45 down), no stop.
 
-Dec 3 17:02Z run (service, 166357 ended): collected f* 0.30 (166357, A0900).
-COMPLETE, 213/213, no stop, checks 1-4 pass: 113 resumed steps, all mu 0;
-first resumed step (Gamma 6.7 up) 0.84 times the step before the cancel;
-loop 101.136 + 86.37 = 187.51 CPU-h; costliest step 2.863 (step 0), costliest
-resumed 1.768 (Gamma 1.7 down, last step); cost ratio median up 10.99, down
-6.92. Previous estimate (16.3 h from Dec 2 23:45Z) was a lower bound: ended
-17.2 h later. Checker Dec 2 finding answered: budget now quotes program
-check's weekly figure (1139.5). In progress at 17:03Z: f* 0.27 197/213
-(2.5 down), no stop, ~18-20 h left (evidence/E0149-time-left.json, from the
-same steps of the 0.33 and 0.30 loops).
+Dec 4 16:01Z run (service, 166359 ended): collected f* 0.27 (166359, A0963).
+COMPLETE, 213/213, no stop, checks 1-4 pass: 127 resumed steps, all mu 0;
+first resumed step (Gamma 6.0 up) 0.82 times the step before the cancel;
+loop 101.134 + 109.321 = 210.45 CPU-h; costliest step 3.205 (step 0),
+costliest resumed 2.287 (Gamma 5.8 down); cost ratio median up 10.56, down
+6.92. ALL SEVEN E0149 LOOPS COMPLETE; E0149 outcome written (supported;
+totals in evidence/E0149-results.json "summary": 497 resumed steps, 361.34
+CPU-h over the seven jobs). All ten friction-off loops done. Nothing running.
 
 ## What is done
 
@@ -149,6 +147,9 @@ same steps of the 0.33 and 0.30 loops).
 
 ## Jobs in flight
 
+None. (E0149 record kept below for reference.)
+
+
 E0149 on Hatteras, submitted Nov 30 about 02:20-02:35Z. Each copies the
 cancelled run folder's loop (artifact:out) to $ROBOROBO_OUT/loop and runs
 tools/continue_loop.sh -> tools/ramp.py with E0074's arguments and
@@ -163,7 +164,7 @@ steps): about 6, 13, 27, 35, 57, 120, 144 CPU-hours.
 | 0.38 | A0207:out | 166349 | 2.5 days | DONE Dec 1 23:42Z, A0791, collected |
 | 0.33 | A0208:out | 166354 | 4 days | DONE Dec 2, A0886, collected |
 | 0.30 | A0209:out | 166357 | 7 days | DONE Dec 3 16:57Z, A0900, collected |
-| 0.27 | A0210:out | 166359 | 7 days (may need one more resume) | after Gamma 5.95 up |
+| 0.27 | A0210:out | 166359 | 7 days | DONE Dec 4 15:55Z, A0963, collected |
 
 Progress at 05:00Z Dec 1 (steps done, all completed, largest resumed step
 1.0 CPU-h): 0.38 191/213 (Gamma 2.8 down); 0.33 154 (4.65 down); 0.30 138
@@ -196,11 +197,10 @@ E0074 jobs 164668 to 164674 cancelled Nov 26 (artifacts A0204 to A0210);
 
 ## What is next
 
-- Collect E0149's last job (f* 0.57 to 0.30 done; f* 0.27, 166359, ~18-20 h
-  from Dec 3 17:03Z, inside wall time ending ~Dec 7 02:30Z). Estimate time left from the
-  same steps of a finished loop (checker Dec 1), not a guess. If a step ends on a cap stop,
-  resume that step with a larger cap (D0136). Then rewrite the E0074 results
-  over all ten loops and regenerate the pinned table.
+- E0074's outcome: write it once the onset test is applied (its registered
+  test is the onset). E0149's outcome is written (Dec 4).
+- Then: onset rule decision (see below), measured at both widths for all
+  three passes, best as a Hatteras job next to the run folders.
 - LESSON: a Hatteras job with a wall time over 100 hours on one core can pass
   the 100 CPU-hour per-run limit. Check wall time x cores against it at
   submission, and use ramp.py --max-cpu-hours-total.
