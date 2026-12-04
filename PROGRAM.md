@@ -1789,6 +1789,17 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): f* 0.84 past 4.7 with falling cost; slow 4.6 cycle at f* 0.44/0.50 still unfinished (ran Dec 4 07:33Z)
+
+No job has ended, so nothing new is labelled. f\* 0.84 finished Gamma 4.65 and
+4.7 (26.2 and 18.7 CPU-hours, down from 37.5 at 4.6); f\* 0.38 finished 4.55
+and is in 4.6; f\* 0.27 (E0204) is 16 cycles into 4.5. At f\* 0.44 and 0.50 the
+expensive second cycle of Gamma 4.6 has run about 85 CPU-hours in the uncapped
+run (after about 48 in the capped one), has reached 0.85 and 0.91 of the cycle,
+and now logs brief stretches where simulated time barely advances. No energy
+gains or audit failures. Next check in 24 hours (timer). Summary:
+`sessions/2026-12-04-L0015.json`.
+
 ### L0015 (nudge fast pass): four loops past Gamma 4.6; f* 0.27 up to 4.45 cleanly (ran Dec 3 07:22Z)
 
 Timer check; all ten cluster jobs still running, none ended, so no new artifact
