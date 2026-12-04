@@ -19,6 +19,17 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
 
 ## Done (newest first)
 
+- **Dec 4 12:48Z run (started by job 167998 ending).** Collected **E0259 =
+  supported**: A0961 (7.36 CPU-h). Way-down 1.65 and 1.6 settled at 200
+  cycles, last100 0.0268/0.0262 vs up 0.0222/0.0228 (gaps +0.0046/+0.0034),
+  band var 0.025/0.016. 46 copied files' sha256 match E0146's list; 23 step
+  records identical. Whole loop last100 gap -0.053 (1.9) .. +0.050 (2.1).
+  evidence/E0259-results.json (settle_loop_gap over 25 steps), -shape.json.
+  Amplitude plot's f* 0.33 panel now reads E0259-results.json (NOTES empty);
+  pattern figure SOURCES 0.33 = E0259-shape.json / A0961. Pattern figure
+  tiles had to be rebuilt for every f* (tiles are not kept): A0898 and A0057
+  exceed the 1000 MB fetch limit, so fetch parts: `A0898:out/loop/step-019-g2.0/fields.npz`,
+  `A0057:mu0-3d-f0.44`; A0891 as `A0891:out/loop`.
 - **Dec 4 run (started by six job ends).** Collected E0230, E0231, E0146.
   - **E0231 (f* 0.27, Gamma 1.8 way up, 1000 cycles) falsified = hysteresis
     at 1.8 for this engine.** Flat in 3 of 3: (a) seed 1 continuation A0927
@@ -85,7 +96,6 @@ chaotically.
 
 | experiment | job | what | commit | expected |
 | --- | --- | --- | --- | --- |
-| E0259 | 167998 | f* 0.33 loop: input A0932:out/loop copied whole, settle_ramp reruns E0146's command without total cap, per-step guard 200; started step 23 (1.65) OK | 9dde528 | ~10 CPU-h, ends ~Dec 4 16:00Z |
 | E0260 down 1.775 | 168003 | from E0147 step 14 (way-down 1.8 squares) to 1.775, fixed 1000 cycles (new step 15) | cae7b12 | ~20 CPU-h |
 | E0260 down 1.75 | 168005 | same to 1.75 | 93d31e5 | ~20 CPU-h |
 | E0260 down 1.725 | 168008 | same to 1.725 | 93d31e5 | ~20 CPU-h |
@@ -115,17 +125,12 @@ zlib scan in tmp (Greek symbols lost).
    edges. Add to the plot: E0260 points as extra points (new Gammas) on the
    f* 0.27 panel (way down: open markers; way up: filled), and add 1.725 to
    1.825 tiles to the pattern figure if useful.
-2. When E0259 ends: fetch, rerun tools/settle_loop_gap.py on the whole
-   25-step loop (DIR E0146 evidence/E0146-results.json WHAT) and the shape
-   survey; check copied steps' checksums against evidence/E0146-results.json
-   files; write E0259's outcome; update SOURCES note for 0.33 in the pattern
-   figure tool, drop the E0146 NOTE in the plot tool, redraw both.
-3. Then register: two more initial conditions at the window edges, and the
+2. Then register: two more initial conditions at the window edges, and the
    second-contact-method check (question asked Dec 4; default the nudge
    branch with friction off, first a pilot counting how often it acts).
-4. A physical-result claim at f* 0.27 only after 3 (two methods or shown
+3. A physical-result claim at f* 0.27 only after 2 (two methods or shown
    insensitive, three initial conditions).
-5. L0021 (Moon check) and L0022 (friction) are proposed; they run when
+4. L0021 (Moon check) and L0022 (friction) are proposed; they run when
    Chris activates them.
 
 Analysis recipe: `program fetch A....:out/loop` (loop dir out/loop/loop);
