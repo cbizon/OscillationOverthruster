@@ -1,6 +1,6 @@
 # L0026 Does period boundaries help — progress
 
-## Current state (after the run of Dec 4, 05:12Z to about 06:40Z; summary `sessions/2026-12-04-L0026.json`)
+## Current state (after the run of Dec 4, 05:12Z to 06:27Z; summary `sessions/2026-12-04-L0026.json`)
 
 - Instruction: `lines/L0026/instruction.md`, two entries, both dealt with. Dec 3 19:40 (Chris: "No.
   Overlap stop is a bug. Fix it. Everything else is a stall, there's only one real stop and it's in
