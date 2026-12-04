@@ -1656,6 +1656,25 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f\* 0.27 window from below: no squares at 1.825 either (ran Dec 4 21:53Z)
+
+Started by the service (job 168009, E0260, ended). Summary: `sessions/2026-12-04-L0017-4.json`.
+
+- Current state: coming up from the flat layer at Gamma 1.8 (f\* 0.27, no
+  friction), the layer stays flat at 1.825 through 1000 cycles (last-100
+  amplitude 0.052 D, band variance 0.107), so squares first form coming
+  from below between 1.825 and 1.85; the prediction that they form at 1.825
+  is falsified. A weak undulation half the box wide (50 D) grew to about
+  0.37 D by cycle 500 and held; the squares' 33 D wavelength stayed at the
+  flat level. The window where flat and squares both persist is about 1.775
+  to 1.825 (about 3 percent of Gamma) so far. Evidence
+  `evidence/E0260-results.json`, snapshots `evidence/E0260-snapshots-up.svg`;
+  filled triangle added to the pinned amplitude plot. The 1.75 patches are
+  now described as a chain of alternating peaks and craters left from the
+  squares (checker's Dec 4 finding).
+- Next: collect 168008 (way down 1.725) and 168136 (E0270, 1.75 continued)
+  when they end, then write E0260's outcome.
+
 ### L0017 (slow loops), f\* 0.27 window, first two runs from above: squares hold at 1.775, break up at 1.75 (ran Dec 4 20:48Z)
 
 Started by the service (job 168003, E0260, ended; 168005 had also ended). Summary: `sessions/2026-12-04-L0017-3.json`.

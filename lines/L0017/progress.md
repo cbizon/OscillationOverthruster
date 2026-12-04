@@ -19,6 +19,25 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
 
 ## Done (newest first)
 
+- **Dec 4 21:53Z run (started by job 168009 ending).** Collected E0260 way
+  up 1.825 (A0967, 15.78 CPU-h). Continues E0147 step 2 (way-up 1.8 flat)
+  as new step 3; continuity exact (0), 6 copied files match E0147's list; no
+  audit failures, energy gains, slow episodes, skip or tiny counters.
+  - **way up 1.825: flat** (last100 0.052, 600-800 0.0532 / 800-1000
+    0.0528, band var 0.107, slope +0.0004/100). Prediction (squares form)
+    falsified. Shape tool says "stripes" at k=2 (50 D): a weak half-box
+    undulation grew 0.12 -> 0.37 D (2|F| per mode, phase quarter 3) by
+    cycle 500, then held; the 33 D square modes stayed 0.06-0.08 D. Stored
+    in the run's `mode_amplitudes_per_100_cycles` (inline numpy this run).
+    No patches (l0017_localized: 0 peaks/dips; sign-flip corr -0.5..-0.6).
+  - evidence/E0260-results.json now 3 runs; up extra point drawn filled;
+    snapshots evidence/E0260-snapshots-up.svg/.png/.json.
+  - Checker Dec 4 (run 3): finding 1 (oscillon wording) applied to state,
+    note and the 1.75 judgement; measures (1)-(3) go into E0270's analysis;
+    finding 2 (times) applied: records stamped from the clock; finding 3
+    (patch sizes in D) for E0270's analysis (bin = 2.5 D; area n bins ->
+    diameter 2.5*sqrt(4n/pi)).
+
 - **Dec 4 20:48Z run (started by job 168003 ending; 168005 had ended too).**
   Collected two of four E0260 jobs (A0965, 15.27 CPU-h; A0966, 15.32 CPU-h).
   Both continue E0147 step 14 (way-down 1.8 squares); continuity exact (max
@@ -123,10 +142,9 @@ chaotically.
 | experiment | job | what | commit | expected |
 | --- | --- | --- | --- | --- |
 | E0260 down 1.725 | 168008 | from E0147 step 14 (way-down 1.8 squares) to 1.725, fixed 1000 cycles (new step 15) | 93d31e5 | within hours of Dec 4 21:00Z |
-| E0260 up 1.825 | 168009 | from E0147 step 2 (way-up 1.8 flat) to 1.825 (new step 3) | 93d31e5 | within the hour |
 | E0270 down 1.75 more | 168136 | A0966 steps 0-15, then 1.75 again for 1000 cycles (new step 16) | e608edf | ~16 CPU-h, about Dec 5 13:00Z |
 
-Collected: 168003 (1.775, A0965), 168005 (1.75, A0966). Three E0260 jobs ran
+Collected: 168003 (1.775, A0965), 168005 (1.75, A0966), 168009 (1.825 up, A0967). Three E0260 jobs ran
 from 93d31e5, one from cae7b12; no engine or settle_ramp change between them.
 
 ## Moon et al. (2004), read this run (for L0021, L0022)
@@ -140,26 +158,26 @@ zlib scan in tmp (Greek symbols lost).
 
 ## Next
 
-1. When 168008 / 168009 end: `program fetch A....:out/loop` (move it out of
-   tmp/fetch at once into tmp/L0017/, B0014), loop dir is out/loop/loop.
-   tools/l0017_continuation.py OUT LOOPDIR 14 15 evidence/E0147-results.json
-   (down) / LOOPDIR 2 3 (up; there copied steps are 0..2). Shape survey :25,
-   tools/l0017_localized.py on the new step, labelled snapshots (append rows
-   to E0260-snapshots or make a second figure). Add the runs to
-   evidence/E0260-results.json `runs` and `extra_points` (way up: branch
-   "up", drawn filled), redraw the plot, then write E0260's outcome
-   (prediction: 1.775 and 1.75 hold, 1.725 dies, 1.825 forms; already 1.75
-   did not hold as squares).
+1. When 168008 ends: `program fetch A....:out/loop` (move it out of
+   tmp/fetch at once into tmp/L0017/, B0014), loop dir out/loop/loop.
+   tools/l0017_continuation.py OUT LOOPDIR 14 15 evidence/E0147-results.json.
+   Shape survey :25, tools/l0017_localized.py, labelled snapshots (second
+   figure like E0260-snapshots-up). Add to evidence/E0260-results.json
+   `runs` and `extra_points`, redraw the plot, then write E0260's outcome
+   (already falsified by 1.825 flat; report the window's edges: from above
+   lowest Gamma where squares hold, from below highest flat = 1.825).
 2. When 168136 ends: E0270 by its registration (continuation 15 -> 16,
    reference for copied checksums = A0966's step files; the continuation
    tool reads a `files` list, so build one from A0966's manifest or pass
-   "-" and compare checksums by hand). If patches last 2000 cycles,
-   report and propose an oscillon direction; don't claim.
+   "-" and compare checksums by hand). Add the checker's measures: sign-flip
+   corr of the intact squares (1.775, A0965) beside it; peaks and craters
+   together with spacing vs square cell spacing (33 D, diagonal ~35 D);
+   drift (field corr between cycles 500/1000/1500/2000); patch sizes in D.
+   Call them oscillons only if separate, well-apart structures survive.
 3. Then register: two more initial conditions at the window edges, and the
    second-contact-method check (question asked Dec 4; default the nudge
    branch with friction off, first a pilot counting how often it acts).
-4. A physical-result claim at f* 0.27 only after 3 (two methods or shown
-   insensitive, three initial conditions).
+4. A physical-result claim at f* 0.27 only after 3.
 5. L0021 (Moon check) and L0022 (friction) are proposed; they run when
    Chris activates them.
 
