@@ -1,0 +1,63 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0016",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the last two loops started at Gamma 6.0 ended FAILED. Both ended on overlapping spheres: f* 0.65 at Gamma 6.3 on its way back down from 7.0, and f* 0.84 at Gamma 5.2 going down. The step at 5.3 that had written no progress for hours turned out to be bursts of collisions, not a stopped clock. So the experiment is finished: 3 of 10 starts got through, no loop got below Gamma 5.3, and the pinned phase diagram now shows Gamma 5 to 7.",
+ "experiments": [
+  {
+   "experiment_id": "E0206",
+   "question": "Can the unmodified engine hold Gamma 6.0 for a 100-cycle start, and then step up to 7.0 or down towards 4.0, at each of ten frequencies?",
+   "what_was_done": "Collected the two last loops from the cluster mirror and their job records, tabulated every step and the collisions per sphere in each cycle of their last steps, wrote the experiment's final results and its outcome, and redrew the pinned phase diagram with a second panel for Gamma 5 to 7.",
+   "result": "The f* 0.84 loop going down finished Gamma 5.3, all 25 cycles, in 17.8 CPU-hours. Its cycles alternated between quiet ones (about 40 to 470 collisions per sphere) and bursts of up to about 216,000. It then failed at Gamma 5.2, in cycle 8, on two overlapping spheres. The f* 0.65 loop going up reached 7.0, came back down through 6.4, and failed at 6.3, in cycle 15, also on overlapping spheres. At 6.4 its collision count alternated every cycle (about 57, then 185), so the layer's flight repeated every two cycles. All twenty loops ended on a step that did not finish. None had an energy gain or an audit failure. The whole experiment cost 259 CPU-hours, against 200 estimated.",
+   "takeaway": "The first expectation is falsified: 3 of the 10 starts completed, not 7. The expectation that no down loop gets below Gamma 4.4 holds: the lowest Gamma finished was 5.9, 5.5 and 5.3 at f* 0.65, 0.74 and 0.84. The pattern expectations could not be judged from these loops, because they kept no height fields. They were judged on the continued states instead, and all fourteen of those repeat every four cycles. Without a contact method, the engine cannot carry the four-cycle patterns down to the patterns below Gamma 4.4. This is one seed."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Add the states above Gamma 5 to the pinned pattern grid, so that the pictures cover the whole diagram Chris is asked to judge.",
+   "rationale": "The phase diagram now shows Gamma 5 to 7, but the pictures of those states are only in an evidence file (evidence/E0218-states.png)."
+  },
+  {
+   "direction": "Run the same Gamma 6.0 loops with a contact method that survives long contacts (the nudge method of L0015), and see whether it gets below Gamma 5.3 and across to the patterns below 4.4.",
+   "rationale": "Every baseline loop stopped on overlapping spheres or a stuck clock between Gamma 5.2 and 6.3. That is the long-contact failure the program exists to fix, and the hysteresis question needs a loop that crosses this range."
+  },
+  {
+   "direction": "Restart the f* 0.44 Gamma 6.0 state at cycle 70 on a different cluster node, then use it as a fixed test case for contact methods.",
+   "rationale": "It fails the same way in both directions on one node. The checker asked to confirm it on another node before relying on it."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 1414.46,
+   "limit": 10000
+  },
+  "disk_gb": {
+   "spent": 3.7,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T05:05:00Z",
+  "actual_start": "2026-12-04T05:05:21Z",
+  "ended": "2026-12-04T05:12:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.01,
+  "cores_available": 34,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. pmset, uptime and memory_pressure are not available on this Linux machine, so sleep and memory could not be checked; cores from /proc/loadavg (load 5.7 of 40 at the start). Weekly cluster CPU 1414 of 10000 hours (14%, from program check at the end of the run). The two collected jobs used 48.0 and 36.5 CPU-hours on Hatteras, counted in earlier days; this run used about 0.01 locally. E0206 ended at 259 CPU-hours against its 200 estimated."
+ }
+}
