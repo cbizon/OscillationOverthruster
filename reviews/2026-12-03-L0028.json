@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-03",
+  "line_id": "L0028",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account is careful and mostly checks out, but its main message about the single ball is contradicted by one of its own runs. 'Alone it never stalls; two balls are the smallest simulation that does' leaves out the fourth lone-ball start: ball 68 alone, started from its own state at an impact speed of about one millionth, stops the test layers' engine with a plate overlap and grinds main's engine to its five-million-event cap, and the exact model says that ball comes to rest on the plate before lift-off. So a single ball does reproduce the stall once it is slow enough. In these runs the pile above is what made it that slow. The restitution answer holds: the code uses the paper's e = 1 - 0.3 u^0.75, and the finite-time collapse argument is correct mathematics.",
+  "findings": [
+    {
+      "title": "The claim that a lone ball never stalls leaves out a lone-ball run that did stall, in both engines.",
+      "detail": "The one-ball script ran four starting moments per stalled ball. For ball 68 (shaken box, f* 0.3 seed 1), the start at event 1600 has an impact speed of 9.7e-7. That is a real state of the ball, before the ball above last touched it. In the test layers' engine this run ended in an error: a plate overlap stop at local time 6.742 (in one_ball_all.log; no output file, and it is missing from the evidence file's list of one-ball runs). In main's engine it reached the five-million-event cap at time 6.99 with the ball still bouncing, and the evidence records a relative difference of 6e-3 from the reference. The run's own exact-model reference says this lone ball comes to rest on the plate at 7.13, before lift-off at 8.07. The summary's answer to the second item, the headline, the second sentence of the line's state, and the pinned explanation all say that a lone ball from its earlier states 'never stalls in either engine'. They quote only the three faster starts (impact speeds 8e-3 to 2.8e-5), and the 2e-6 agreement figure covers only those three. The comparison at a shared start time does hold: from the same early moment, ball 68 alone lifts off and the pair stalls. But the general statement does not.",
+      "action": "Restate the answer and the state: a lone ball pressed on the plate stalls both engines once its impact speed falls to about one millionth at this phase, and the pile is what brings it there quickly. Add the branch-engine overlap stop and the main-engine event cap for the 9.7e-7 start to the evidence file and the pinned explanation. Then bracket the lone-ball threshold with a few starts between 2.8e-5 and 9.7e-7. Seconds of CPU each."
+    },
+    {
+      "title": "The 'frozen instant is numerical' conclusion compares the real stall with a reference that has no ball on top.",
+      "detail": "The outcome record judges the registered falsifier as met because the plate-frame reference is 'still bouncing' when the engine freezes, and would come to rest 0.010 later. That reference is a lone ball. At the real freeze the ball above is still resting on the stalled ball. For the lone ball the conclusion is sound: the lone-ball engine run also freezes after 12 bounces, at speeds the reference resolves. For the actual two-ball configuration, nobody has computed what the exact model does.",
+      "action": "Word it as a lone-ball result until the planned two-ball reference exists. Have that reference report when the pair comes to rest, compared with the engine's freeze time."
+    },
+    {
+      "title": "The patched-engine test that blames the freeze on zero-gap booking cannot be reproduced from the records.",
+      "detail": "The evidence says main's two plate-root choices were patched into 'a scratch copy' of the branch engine. The result was identical to main: 1,647,766 plate events and the same end time, which I confirmed in the stored outputs. But the patch itself is not on the method/collapse branch, and the first, partial patch's output was deleted. The result is plausible and the files that exist match. The change under test just isn't recorded anywhere.",
+      "action": "Commit the two-exit patch to the method/collapse branch, as a tool or a diff file, and cite it in the evidence."
+    },
+    {
+      "title": "Main's engine fails on the squeezed box ball too, which the summary does not say.",
+      "detail": "The summary says main's engine 'grinds through 1.6 million bounces and gains speed by round-off'. That is the stationary-wall ball. For the shaken-box ball from its squeezed state, main hit the five-million-event cap at 7.09 without finishing the cycle. Its impact speed grew from 5.8e-14 to 1.8e-8 by round-off. Gaining speed this way is energy that main's engine adds. That matters to every line that uses main, or the method-off engine, as its baseline.",
+      "action": "Report both squeezed-state runs in main. If the line proposes that other lines take note of the energy gain (its third proposed direction), back it with a measured energy gain per cycle for these runs."
+    },
+    {
+      "title": "The measured restitution has gaps exactly where the threshold claim sits, and the stated threshold is likely too low.",
+      "detail": "The 33,215 logged collisions contain none with impact speed between 0.01 and 1, and none between 1e-10 and 1e-8. The second gap is the band where the claim 'below about 1e-10 collisions are exactly elastic' would be tested. A simple estimate says round-off erases the law's change, 0.3 u^1.75, once it falls below half the last digit of a velocity near 2.3. That happens at an impact speed of about 3e-9, not 1e-10. The code reading in both engines is enough to confirm the law, so the answer to the fourth item stands.",
+      "action": "State the elastic cutoff from the arithmetic (about 3e-9) or measure it in the missing band. Say that no collisions between 0.01 and 1 were sampled."
+    },
+    {
+      "title": "The summary does not say how the run read the line's definition, which the first-run instruction asked for.",
+      "detail": "Chris asked that this first run 'say in the summary how you read the definition above and what you will do first'. The reading is in the progress notes and in a decision record (D0260). The summary has only the answers' departures and the proposed directions.",
+      "action": "Next summary: one or two sentences in the headline or answers on how the line's purpose and closing condition were read."
+    }
+  ],
+  "checked": [
+    "Each of the four asked items is copied from Chris's sentence in the line's instruction, which has no separate Asked heading; splitting it into four items is a fair reading.",
+    "Every one of the 52 files under the experiment's data folder matches the size and SHA-256 in the evidence file, and nothing in the folder is unlisted.",
+    "Both engines' restitution is the paper's law, e = 1 - 0.3 u^0.75 below an impact speed of 1 and 0.7 above, as the evidence quotes from the code.",
+    "The collapse argument is correct: a bounce loses 0.3 u^1.75 and lasts 2u/G, which gives d(u^(1/4))/dt = -0.3 G/8 and a finite time to rest; the extra term for changing G, u^(1/4) G'/(12 G), follows from the bounce's adiabatic invariant u^3/G.",
+    "The averaged law agrees with 24.6 million stepped bounces to within 7e-5 in speed, as recorded.",
+    "The last-event table and the 4e-13 gap between the last touch by the ball above and the freeze match the replay histories.",
+    "Main's engine from the squeezed stationary-wall state does gain speed from 5.6e-14 to 9.3e-8 over 1,647,766 plate events, as stated.",
+    "From the same early moment, each stalled ball alone finishes the cycle while every two-ball cut-out stalls, in both runs.",
+    "The registration was committed before any run, the switch from 50-digit stepping to the plate-frame reference is recorded as a decision, and the outcome is honestly marked falsified.",
+    "The terms used in the state and the pinned files are defined in the terms ledger, and both pinned files exist and are under the size limit.",
+    "program check passes; its warnings are about other lines' data folders.",
+    "The data folder is 4.1 GB of a 15 GB limit, and 56 GB of disk is free against a 40 GB floor; nothing of this line is left in scratch (other lines' folders remain there); nothing was written outside the program's folders apart from the harness's own temporary files."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "Find the problematic ball",
+      "verdict": "answered",
+      "finding": "Both stalled balls were found and replayed exactly. Each is the bottom ball of a pile, with the ball above still resting on it when time freezes. The replay histories bear this out."
+    },
+    {
+      "asked": "create a single ball simulation that isolates the problem",
+      "verdict": "partly",
+      "finding": "The single-ball simulation was built and run in both engines from four starting moments per ball. Its conclusion, that one ball does not reproduce the problem, ignores the one start slow enough to matter: ball 68 alone from an impact speed of about one millionth stops the test layers' engine with an overlap and grinds main's engine to its event cap. So a single ball does isolate the stall once it is slow enough. The two-ball cut-outs (D0260) are useful extra work, but they are not the minimum the summary says they are."
+    },
+    {
+      "asked": "Then show me the sequence of events",
+      "verdict": "answered",
+      "finding": "The pinned explanation gives the sequence step by step with a table of the last events, and the pinned figure plots every plate collision. Both match the stored histories."
+    },
+    {
+      "asked": "And confirm for me that we're using the model of e that goes to 1 at low velocities.",
+      "verdict": "answered",
+      "finding": "Confirmed from the code of both engines and from logged collisions. The stated cutoff below which round-off makes collisions elastic is probably about 3e-9, not 1e-10, and two speed bands were never sampled. Neither changes the answer."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started 28 seconds after its scheduled time and committed after about 35 minutes, well inside its 120-minute limit. It used well under an hour of CPU in single-process runs, and nothing was left running. The machine did not limit the science; the cap of five million events in the one-ball runs was the agent's own setting.",
+    "discrepancies": [
+      "The worker is a 40-core Linux machine, not the 14-core Mac the budgets describe, so pmset sleep and wake records cannot be checked. The summary says so.",
+      "While this run went, another line (L0026) had about ten simulation processes listed in the active-jobs file. Together with this line's runs, that may briefly have exceeded the ten-core limit. The budget was written for the Mac and this was not this line's doing."
+    ]
+  }
+}

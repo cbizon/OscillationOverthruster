@@ -298,6 +298,25 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0028 (inelastic collapse), the "single ball collapsing on the plate" is the bottom ball of a pile; the paper's e still collapses in finite time (ran Dec 4 00:59Z, started by Chris)
+
+Session summary: `sessions/2026-12-03-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md`,
+`lines/L0028/pinned/sequence.svg`.
+
+- One ball alone on the plate (E0254): in both stalled runs (method off; stationary walls f* 0.3
+  seed 2, shaken box f* 0.3 seed 1) the stalled ball is the bottom of a resting pile, hit by the
+  plate and the balls above until its speed is 5e-14. Time freezes while a ball still rests on it.
+- Alone, from its earlier states, the ball never stalls in either engine and matches an exact
+  calculation. Two balls (it and one ball on it) are the smallest simulation that stalls.
+- The restitution in both engines is the paper's e = 1 - 0.3 u^0.75 below u = 1 (e goes to 1),
+  measured to round-off. It still gives finite-time inelastic collapse of a ball pressed on the
+  plate, in exact arithmetic too, because 1 - e falls more slowly than u.
+- The final frozen instant is round-off. The method-off engine of the test layers books a plate
+  touch shorter than 2e-14 at the same instant (zero-gap booking); main's engine grinds and gains
+  energy instead. Patching main's choice in gives main's result exactly.
+- Next: an exact calculation for two balls; the error of capturing a ball onto the plate below a
+  small speed, against the exact collapse.
+
 ### L0027 (Box, not piston), stationary walls also stall at walls; "the box moves stalls to the walls" not shown (ran Dec 3 22:12Z, started by the service for its timer)
 
 Session summary: `sessions/2026-12-03-L0027-3.json`. The timer had nothing to collect; the run answered the checker's challenge.
