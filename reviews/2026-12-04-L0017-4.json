@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. I recomputed the way-up run at Gamma 1.825 from the cluster data and got the same numbers: coming up from a flat layer, no squares formed in 1000 cycles, the amplitude is not creeping up, and the registered prediction is correctly called falsified. Chris should know one thing: the line's pinned amplitude plot now has a legend that misreads the new point. The 1.825 way-up run (seed 1) is drawn as a filled triangle, and the legend says filled triangles are seeds 2 and 3.",
+ "findings": [
+  {
+   "title": "The pinned amplitude plot's legend misreads the new 1.825 point: it is drawn as a filled triangle, which the legend reserves for seeds 2 and 3.",
+   "detail": "In lines/L0017/pinned/amplitude-vs-gamma.svg, the f* 0.27 panel's caption says 'filled triangles: seeds 2 and 3; open triangles: way down to new Gammas'. This run added the way-up step at Gamma 1.825 as a filled triangle. That step is seed 1, continued from the loop's flat way-up 1.8 step. Someone reading the plot cold would take it for a repeat run at another initial condition, which is exactly what the window measurement still lacks. The plot does regenerate byte for byte from tools/l0017_amplitude_plot.py, so only the marker and legend need to change. The script's docstring has the same gap.",
+  "action": "Draw the way-up continuations to a new Gamma with their own marker, or extend the caption to 'filled triangles: seeds 2 and 3 at 1.8, and the way up from 1.8 to 1.825 (seed 1)'. Recommit the pinned file."
+  },
+  {
+   "title": "The state and headline say squares 'first form between 1.825 and 1.85' without the time limit, which the line's own decision requires.",
+   "detail": "Decision D0231 says a flat verdict is worded as 'no squares within N cycles' and reported next to the build-up rate at 1.85 (0.01 to 0.015 diameters per 100 cycles). The first statement of the state does this. The fifth statement and the headline do not: 'coming from below squares first form between 1.825 and 1.85'. The evidence supports the claim with a time limit and supports it well. The slope over the last 400 cycles is 0.0004 diameters per 100 cycles, which I recomputed. That is twenty-five to forty times slower than the 1.85 build-up, and at 1.85 squares formed within about 375 cycles. But the slope is not written beside the 1.85 rate in E0260's judgement, as the decision asks. Also, the window from one run on each side is a lower bound: the edges are bracketed between 1.75 and 1.775 from above and between 1.825 and 1.85 from below. So the window is between about 3 and about 5.5 percent of Gamma, still far below the 20 percent in the experiments.",
+  "action": "When E0260's outcome is written, add 'within 1000 cycles' to the from-below edge, put the slope beside the 1.85 build-up rate, and give the window as bracketed (at least 1.775 to 1.825, at most 1.75 to 1.85)."
+  },
+  {
+   "title": "The two wave strengths quoted for 1.825 depend on how the modes are combined, and the evidence records the numbers but not the formula.",
+   "detail": "The evidence gives the half-box wave growing from 0.12 to 0.37 diameters, and the squares' 33-diameter modes at 0.06 to 0.08. They were computed with inline numpy that was not committed. I took the strongest single mode of each kind at the same phase of the cycle. I got 0.10 to 0.36 for the half-box wave and 0.04 to 0.06 for the square modes. So the picture is the same: a wave half the box wide, along one direction, that saturates by cycle 500, while the square wavelength never rises above the flat level. The exact figures differ, though, and nobody can reproduce them from what is committed.",
+  "action": "Commit the mode-amplitude code as a tool, and name it in the evidence's 'tools' list, before using these numbers again (for example in the box-size direction proposed)."
+  }
+ ],
+ "checked": [
+  "No instruction applied. The service started the run when the 1.825 way-up job ended, so the empty answers list is right, and no time went to unasked work.",
+  "The new step's height, spectrum and checkpoint files from the cluster match the checksums in the evidence. The copied flat way-up 1.8 step matches the original loop's checksum.",
+  "Recomputed from the cluster data with the line's amplitude formula: 0.052 diameters over the last 100 cycles, 0.0532 for cycles 600 to 800 and 0.0528 for 800 to 1000, and a slope of 0.0004 per 100 cycles. All exactly as recorded.",
+  "The flat verdict follows the registered rule: amplitude under 0.1, band variance 0.107 under 0.5, and the two windows differ by 0.0004 against the 0.03 allowed. The registration names 'way up at 1.825 flat' as falsifying, and the run says so.",
+  "The engine checks in the run's own summary are clean: all 1000 cycles completed, no audit failures, no energy gains, no slow episodes. The worst energy residual is about 6 in ten trillion, friction is zero, and the skip and tiny-collision counters are zero.",
+  "The band-variance comparison ('a fortieth of the squares at 1.775') is 0.107 against about 3.9. That is closer to a thirty-sixth, but near enough for the point made.",
+  "The previous review's challenges are answered. The state, the note and E0260's judgement now say 'a chain of alternating peaks and craters left from the squares' instead of 'oscillon-like patches'. The checker's measures, and patch sizes in diameters, are written into the plan for the continuation (E0270). Records are stamped 21:57Z, before the 22:01Z commit, and 'ended' is 22:03Z, after it.",
+  "The state still has six statements. The changed ones fold the new edge in and drop the superseded 'still running' detail, and 'next' holds plans only.",
+  "The pinned amplitude plot regenerates byte for byte from its committed script.",
+  "No claims were proposed or changed, and none on this line is open or under challenge.",
+  "program check passes. The latest approval is still Dec 2 at 00:50Z. Its two warnings about changed data folders belong to other experiments. Weekly CPU is 21 percent of the 10000-hour budget, as the summary says.",
+  "sequel-data is 3.9 GB against the 15 GB ceiling, and free disk is 54 GB against the 40 GB floor. tmp/ was empty, and nothing was written outside the program folders.",
+  "The cluster job record for the 1.825 run says completed, 15.78 CPU-hours, as the summary says. The way-down 1.725 job and the 1.75 continuation (E0270) are still running, as listed."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 21:53Z, after the job was recorded as ended at 21:22Z. It collected and checked one cluster run, redrew the figures and committed at 22:01Z, ten minutes later. The 15.8 CPU-hours are cluster time and match the job record. The machine did not limit the science.",
+  "discrepancies": [
+   "pmset doesn't exist on this Linux machine, so sleep can't be checked. The commit times show no gap."
+  ]
+ }
+}
