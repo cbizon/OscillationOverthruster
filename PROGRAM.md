@@ -376,6 +376,21 @@ Session summary: `sessions/2026-12-03-L0026-4.json`. Chris: "Overlap stop is a b
 - The checker's 0.1 energy gain is unbooked work on balls in lasting states; the audit
   closes to 1e-13 with it (`evidence/E0248-energy-leftover.json`).
 
+### L0019 (ride method), wedged capture falsified; wide box inconclusive; merging on any touch makes energy; stopped on a failing check (ran Dec 4 03:37Z, started by the service to repair)
+
+Session summary: `sessions/2026-12-03-L0019-5.json`. No new instruction.
+
+- The previous run (Dec 3 18:36Z) registered the C baselines on Chris's Mac (E0245), which
+  can't be submitted until the Mac is a host (B0016), and then hit its usage limit.
+- Wedged capture (ride v2.6) is falsified: 2 of 5 local Gamma 5 conditions complete,
+  against 3 of 5 for cluster bounce; on-top threshold 0.25 or 0.75 no better (E0237).
+- Wide box: all six unmodified seeds stopped in the first landing; inconclusive (E0236).
+- Merging riding groups on any slow touch (v2.9) gets past every earlier freeze point at
+  Gamma 5 f* 0.3 depth 10 but makes energy in cycles with many merges (E0242).
+- program check fails on a decision that run committed (D0246, one alternative written as
+  'Both'); under Chris's ruling it is not edited (B0017), so the line stops after
+  collecting until Chris decides.
+
 ### L0019 (ride method), wide box can't start without the method; wedged capture and narrow group merges freeze earlier (ran Dec 3 16:52Z, started by Chris)
 
 Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line instruction.

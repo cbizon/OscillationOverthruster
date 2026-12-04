@@ -193,6 +193,34 @@ freeze is a pilot, Hatteras is the record. Hatteras jobs: 8 GB and
 Never edit tracked files while `program submit` is running in the
 background: it refuses a dirty tree.
 
+## Status (Dec 4, 03:37Z run: service repair after the Dec 3 18:36Z worker hit its usage limit)
+
+STOPPED AFTER COLLECTING: program check fails on ledger/decisions.jsonl:249 (D0246,
+alternative 'Both' too short), committed by the 18:36Z run. Chris's B0012 ruling forbids
+editing committed records, so it is left as is (B0017; D0248 restates it validly; same
+situation as L0027's B0018). Question asked in sessions/2026-12-03-L0019-5.json. Until
+answered: collect jobs, write summary, stop; start nothing new.
+
+The 18:36Z run (no summary written; it died) did: registered E0245 (C baselines on Chris's
+Mac, three 2D conditions, tools/c_baseline_mac.py, D0246/D0248 reading of Chris's 13:35
+answer); submit refused, Mac not a host (B0016); D0247 timestamp correction; wrote
+tools/e0242_collect.py (saved by the service, committed 282d57f).
+
+Collected this run (evidence + outcomes):
+- E0236 INCONCLUSIVE (evidence/E0236-results.json): seed 4 (167876, A0933) overlapped in
+  cycle 1 after 9.998 CPU-h in cycle 0. All six seeds stopped in cycles 1-2. 11.7 CPU-h.
+- E0237 FALSIFIED (evidence/E0237-results.json, A0904): threshold 0.5 completes 2 of 5
+  (f0.3 d5, d15); f0.3 d10 froze after 10 cycles, f0.5 d10 after 40, f0.5 d15 after 99
+  (v2.5 completed it). 0.25: 3 of 5. 0.75: 2 of 4 finished; f0.5 d15 cut at 2 cycles by the
+  worker's end, NOT rerun. No gains. Trace at f0.5 d10 froze after 28 cycles (682 vs 674, 692).
+- E0242 INCONCLUSIVE (evidence/E0242-lc.json, A0913): only lc run f0.3 d10 (cut at cycle
+  57, no freeze) has 8181 ENERGY GAINS (C_EGAIN), in cycles 11, 12, 15, 55-57, all heavy
+  merge (C_PINCH) cycles; EN_MAX_GAIN 3.61e-08. v2.5/v2.6 zero. Other four never started.
+  NEXT: find the first gain event (cycle 11) - likely merge_clusters' velocity matching or
+  a pair collision with a member whose group velocity was just changed; check together
+  with E0239's supporter-in-another-group bookkeeping.
+- runs/active.jsonl: L0019 entries removed (all processes gone).
+
 ## Status (Dec 3, 16:52Z run: Chris pressed Start; new instruction of Dec 3 11:48Z)
 
 Instruction (lines/L0019/instruction.md, Dec 3): items 1-2 wide box (500 D, N 5000) at
@@ -260,151 +288,20 @@ Answered the checker's review of the 05:11Z run (reviews/2026-12-03-L0019.json):
   low state (E0171) in the line state.
 - Take the summary's 'ended' after the final commit and program check.
 
-## Status (Dec 3, 05:11Z run: started by the stale D0181 timer)
-
-Nothing to collect; 166950 completed Dec 2. No jobs in flight. Answered the
-checker's review of the 23:07Z run (reviews/2026-12-02-L0019-3.json):
-- Line state reworded: the method's code does nothing during seed 2's spell
-  (E0226 exact replay), but the spell is NOT shown to be a held state: the
-  one disturbed path (E0225, unmodified lacks ride's cycle-16 capture) left
-  0.94 within ~10 cycles. Never write "held by the layer" again.
-- Old PROGRAM.md wording (21:02Z and 23:07Z sections) corrected in this
-  run's PROGRAM.md section (not rewritten in place).
-- States renamed program-wide on Dec 2: Calm = Wave-4 state (T0066), Usual =
-  Wave-3 state (T0091). Line state and next now use the new names; use them.
-- Next item 2 now includes the checker's test: restart the unmodified engine
-  from cycle 20 with a ~1e-9 velocity change in one sphere, a few seeds, and
-  see how long 0.94 lasts (with positions recorded).
-- Remaining wake timer (Dec 3 10:01Z) is stale: nothing to do if it fires.
-
-## Status (Dec 2, 23:07Z run: started by the service, E0223 jobs ended)
-
-All collected; nothing in flight.
-- E0222 (local v2.5) DONE, supported: 3 of 5 Gamma 5 complete (f0.3 d5,
-  d15; f0.5 d15), v2.4 1 (f0.3 d10 v2.4 run was STOPPED UNDECIDED in cycle
-  11; v2.2 froze there in 11 -- compare against v2.2, not v2.4). f0.3 d15:
-  v2.4 froze in 17 but v2.2 had passed 68 when stopped (bounce partly
-  recovers what on-top broke). Froze: f0.3 d10 cycle 51, f0.5 d10 cycle 43.
-  Evidence recollected (tools/e0221_collect.py), old notes kept under
-  'interim_note_...' and 'trace_b1_c120_loop', plus 'final'. A0859, A0861
-  re-recorded (checker's item).
-- E0223 (Hatteras v2.5) DONE, supported by the registered rule: 11 of 12
-  grid conditions complete; G5 f0.5 d10 froze cycle 25 (167678). Audit
-  clean, no gains, 1.2 CPU-h. Bulk at the three E0100-baseline conditions
-  (G3.5 f0.3 d5, f0.5 d5, f0.5 d10): pass, but 0 captures 0 bounces there:
-  tests nothing (evidence/E0223-bulk-g35-*.json; baselines rebuilt with new
-  tools/ride_make_baseline.py into runs/E0223 = A0880).
-  Bounce never fired at G3.5 f0.3 d10 either (checker's item).
-- E0225/E0226 (checker's item: seed 2's 0.94 spell). Seed 2's captures:
-  cycles 1-2 (46 plate, 3 sphere), one plate capture cycle 16, nothing after.
-  E0225 (restart at cycle 10): ride control identical to A0874; unmodified
-  identical until cycle 16.0 (the capture), then 1.10, then calm ~1.27 to 120.
-  Inconclusive by registration. E0226 (restart at cycle 20, to 60):
-  unmodified IDENTICAL to ride frame by frame, 0.94 to cycle 50. So the
-  spell is held by the unmodified rules; the method only made the start.
-  Open: is 0.94 a 5-half-wavelength pattern (L0024: calm 4, usual 3)? Needs
-  positions (long_contact records no positions).
-- tools/ride_ckpt_to_engine.py now converts counters too (v2.5 has 26,
-  engine 20; keep first 14). First E0225 job 167699 FAILED on that.
-- tools/ride_e0225_collect.py A_START A_UNMOD A0874 [EXP]: continuation
-  comparisons.
-- Checker's speed wording (Dec 2 21:02Z summary): touch at ~5e-11 is one part
-  in two million of v_capture 1e-4 (not 'one in a hundred billion'); wedged
-  bounces 1.1e-6 to 2.9e-6 = 1-3 hundredths of v_capture (not 'a millionth').
-  Corrected in this run's summary; old summary not rewritten.
-- On-top threshold 0.5 untested at 0.25/0.75: now in line state; run them
-  when v2.6 is tried.
-- Old wake timers (Dec 3 02:29Z, Dec 3 10:01Z) are stale: nothing to do.
-
-## Status (Dec 2, 21:02Z run: Chris pressed Start, no new instruction)
-
-Took the next open item, the Gamma 5 freezes (D0208).
-- Trace of v2.2's freeze (Gamma 5 f* 0.3 depth 10, trace driver cycle 9):
-  free sphere captured onto a rider it touches SIDE-ON (normal 0.0045
-  vertical), another captured on top of a different cluster, then the two
-  riders of different clusters collide at 1e-12 and free each other; repeat.
-- E0221 v2.4 on-top capture (threshold 0.5): FALSIFIED locally
-  (evidence/E0221-results.json, A0859). f0.3 d5 completed; f0.3 d15 froze
-  in cycle 17; f0.5 d10 cycle 31 (= v2.2); f0.5 d15 cycle 9 (v2.2: 7);
-  f0.3 d10 stuck in cycle 11 when stopped. Threshold 0 reproduces v2.2's
-  freeze to the instant. Its own trace: a free sphere touching a rider
-  side-on at 1e-11 frees it (any collision frees a rider), recapture, repeat.
-  Sensitivity runs 0.25/0.75 skipped (D0208).
-- E0222 v2.5 cluster bounce: INTERIM (evidence/E0222-results.json, A0861).
-  Bounce off reproduces v2.4's trace freeze to the instant. lc runs:
-  f0.3 d5 completed (never bounced; identical to v2.4, tests nothing);
-  f0.3 d15 COMPLETED 120 (v2.4 froze in 17); f0.3 d10 froze in cycle 51
-  (v2.4: 11; 807k bounces, 1.7M sphere captures, 0.97M cascades in 50
-  cycles: heavy churn); f0.5 d10 froze in cycle 43 (v2.4: 31); f0.5 d15
-  still running at 22:09Z (80 cycles; v2.4 froze in 9). No energy gains,
-  audit clean. 2 of 5 complete vs v2.4's 1, so registered falsification not
-  met so far; outcome when f0.5 d15 ends.
-  Trace to 120 cycles (runs/E0222/trace_b1_c120) froze in cycle 47
-  (t 9.757004093072705, phase 0.9256): free sphere 579 WEDGED in a pocket of
-  one cluster (root 483), resting on riders 472 and 578 at normals 0.44 and
-  0.23 vertical (under the 0.5 on-top threshold, so never captured) with
-  rider 524 above (0.56); bounces between the three at 1e-6, restitution ~1,
-  no state change, 100 events per pair. NEXT VERSION (v2.6): also capture a
-  free sphere touching >= 2 riders of the same cluster (wedged), any angle;
-  'touching' with an existing engine tolerance (no new constant). Onto
-  which supporter: the one with the largest normal vertical component.
-- E0223 (v2.5 on Hatteras, 12 grid conditions seed 1 + Gamma 3.5 f0.3 d10
-  seeds 2, 3; no cap, 8G). 12 of 14 ended by 22:12Z, recorded by the
-  service on main (merged into line/L0019). evidence/E0223-grid.json
-  (tools/ride_grid_collect.py, now with seed and C_BOUNCE): 9 of 12 grid
-  conditions COMPLETED 120 (all six G3.5; G5 f0.3 d5, f0.3 d10, f0.5 d5);
-  G5 f0.5 d10 (167678) froze in cycle 25; still running: 167675 (G5 f0.3
-  d15, 110 cycles) and 167680 (G5 f0.5 d15, 90). Audit clean, no gains.
-  Bulk (evidence/E0223-bulk-g35-f03-d10.json; tools/ride_window_judge.py
-  with new RIDE_JUDGE_MATCH="--gamma 3.5 --fstar 0.3 --N 1000" filter,
-  window 20-120, seed-3 baseline from E0151 166348): seed 1 PASSES (worst
-  1.1 sd, ke_h 1.718; 5 sphere captures); seed 2 FAILS (ke_h 1.437, -47 sd);
-  seed 3 FAILS (ke_h 1.273, -76 sd, calm state). Bulk at the three
-  conditions with unmodified baselines (E0150's) not yet done.
-  Outcome when 167675 and 167680 end: (ii) >=10 of 12 met if both complete;
-  (i) all twelve already failed (f0.5 d10).
-- Fallback wake timer: Dec 3 10:01Z. Old Dec 3 02:29Z timer is stale.
-
-## Status (Dec 2, 05:55Z run: started by E0171 job 166950 COMPLETED)
-
-E0171 DONE, outcome falsified (calm state is NOT held by the method).
-166950 (A0812, 27.4 CPU-h) got through the cycle-219 stall and completed 320
-cycles; 18 slow episodes over both jobs, audit clean (worst 5.1e-12).
-Judge (evidence/E0171-results-final.json; the old E0171-results.json left
-as committed): unmodified over 220-320 ke_h 1.264 vs seed-3 baseline 1.71,
--77.2 sd, all seven fail; 10-cycle bins 150-310 all 1.22-1.33. Ride v2.2
-continuation same window 1.279, -74.7 sd.
-The two continuations are identical up to frame 4866 (~cycle 152) and differ
-after (evidence/E0171-divergence.json). The outcome record says the
-divergence is the first ride capture after 120: that is an INFERENCE, not
-checked (no per-cycle capture data); disclosed in the evidence file and
-summary. The unmodified run's counters.json is the copied cycle-120 ride
-file (159 captures = ride v2's, cycles 0-120).
-E0171 cost 39.4 CPU-h against an estimate of 3.
-The Dec 3 02:29Z wake timer (D0181) is now stale: if it fires, nothing to do.
-
-Older status sections (Nov 30 to Dec 1) are in this file's git history.
+Older status sections (Nov 30 to Dec 3 05:11Z) are in this file's git history.
 
 ## Next
 
-1. Collect E0236 (program jobs). If >= 4 seeds reach cycle 120: fetch surface chunks +
-   quantities.npz, run tools/ride_wide_waves.py, record outcome; if they agree, item 2
-   (continue one seed to 1020 cycles from its checkpoint for the baseline, ride v2.2 at the
-   same seeds). If not: report spread + wave counts, no baseline.
-2. Collect E0237 (15 lc runs + traces) and E0242 (trace, then 5 lc runs if it passed
-   cycle 46: runs/E0242/queue_lc.sh). Outcomes for both. Explain the supporter-in-another-
-   group state (E0239). If v2.9 completes >= 4 of 5 locally: Hatteras grid run.
-3. Seed 2's 0.94 spell test (proposed only).
-4. Then 3D Gamma 5 f* 0.44.
+0. If Chris allowed the fix of D0246 (or fixed it): fix only that, check passes, carry on.
+   Otherwise collect jobs (none in flight), summary, stop.
+1. E0242: trace the first energy gain of v2.9 (Gamma 5 f0.3 d10, cycle 11) and the
+   supporter-in-another-group state (E0239); fix on a new branch; then the five local
+   Gamma 5 lc runs with audit (tools/ride_g5_run.sh). If >= 4 of 5 complete clean:
+   Hatteras grid run.
+2. E0245: submit the three C baseline jobs once the Mac is a host (B0016; commands in B0016).
+3. Seed 2's 0.94 spell test (proposed only). Then 3D Gamma 5 f* 0.44.
 
 ## Jobs in flight
 
-- Hatteras E0236: 167874 (seed 2), 167875 (3), 167876 (4), 167878 (6); 7-day limit, no
-  cap. 167873 (seed 1) and 167877 (seed 5) ended (overlap; frozen time), recorded.
-- Local (runs/active.jsonl): pid 1060 (E0237 nz0.5 sequence), 1221 (nz0.25), 2773
-  (queue: nz0.75 after 1060), 2250 (E0242 v2.9 trace), 2774 (queue: v2.9 lc after 1221
-  and the trace). All capped at 0.4 CPU-h per run; at most 3 processes at once.
-- Wake timer: program wake set for Dec 3 21:53Z (collect local runs, check E0236).
-- E0236 status at 18:05Z: seeds 1, 2, 3, 6 overlap (cycles 1-2), seed 5 frozen time,
-  seed 4 (167876) still in cycle 0. evidence/E0236-interim.json. Outcome inconclusive when
-  167876 ends. Question to Chris asked (wide-box baseline: C code on Mac, or landed start).
+None. No local processes, no Hatteras jobs of this line, no wake timers set this run
+(older timers are stale: nothing to do if they fire).
