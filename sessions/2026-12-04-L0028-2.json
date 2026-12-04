@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0028",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to collect the Hatteras job of the linear-law test cases; it is still running, with seven of ten runs ended: under the linear restitution law all three 2D test layers finish 200 cycles, while at depth 10 both laws stop on an overlap and the thick 3D layer still goes through billions of very slow collisions. Answering the checker, friction was switched off at one contact at a time in the two-ball cut-outs: the collapse is driven by friction at the plate, not at the tilted contact between the balls as the line had said, and the state and pinned page are corrected (this also changes the premise of the open question to Chris: the friction rule in question would be the plate's).",
+ "experiments": [
+  {
+   "experiment_id": "E0269",
+   "question": "Which contact's friction makes the tilted two-ball pile collapse: the contact between the two balls, or the bottom ball's contact with the plate? (The checker noted the earlier friction-off check had turned off both.)",
+   "what_was_done": "The exact two-ball calculation of the two stalled pairs, with friction switched off only between the balls in one run and only at the plate in another, under both restitution laws: eight runs of a few seconds each, plus one run with nothing switched off to confirm the change left the normal calculation untouched (it reproduced the earlier run exactly).",
+   "result": "With friction off only between the balls, all four runs still collapse: each pair collision comes back between one and a half and four percent slower, over eleven decades, ending more than three quarters of a time unit before lift-off. With friction off only at the plate, none collapses: the pair's approach speed falls only ten- to a hundredfold, the top ball slides down the bottom one, and the runs come within three hundredths of lift-off in a few hundred plate bounces; one reaches lift-off and three break down into undefined numbers just before it (not yet traced). The restitution law changes neither outcome.",
+   "takeaway": "Friction at the plate drives the collapse of the two-ball cut-out; the line's earlier statement that it was friction at the tilted contact was wrong and is corrected. Still a two-ball cut-out: whether the full pile collapses the same way needs the three-ball calculation.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0268",
+   "question": "Chris's item 2 of Dec 3: the harder test cases under the linear law, run to the end without a CPU cap.",
+   "what_was_done": "Read the program's copy of the small output files of the Hatteras job, which is still running (six hours of its twenty-four), and recorded them as interim evidence. No outcome written yet.",
+   "result": "Linear law: two hundred cycles on all three 2D test layers; the depth-10 layer stopped on an overlap in cycle nine after about two billion events; the 3D layer is at cycle 112. Paper's law: the f* 0.4 layer finished; time froze in cycle 96 on f* 0.3 seed 1; depth 10 stopped on an overlap in cycle three; f* 0.3 seed 2 is at cycle 113 and the 3D layer at cycle 38, which will not reach two hundred cycles before the job's time limit. In the thick layers, billions of plate and ball-ball collisions are slower than one hundred-millionth under either law.",
+   "takeaway": "The linear law rescues the thin 2D test layers but not the thick ones, which fits a collapse driven by friction rather than by the restitution law. The remaining runs, the lowest speeds inside the slow stretches and the bulk comparison come with the next collection.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Three-ball exact calculation: the cut-out plus the top ball's second support, with friction at each contact switchable.",
+   "rationale": "Shows whether the plate-friction collapse holds in the real pile, which decides whether a capture rule is needed for piles and how it should detect them."
+  },
+  {
+   "direction": "Trace why the bottom ball's plate friction shrinks the pair's approach speed by a fixed ratio (the impulse balance at one plate bounce plus one pair collision), giving the ratio in closed form.",
+   "rationale": "A formula for the ratio would say for which tilts and friction coefficients a pile collapses, and give the capture rule a test that does not need a long run."
+  },
+  {
+   "direction": "When E0268 ends, run the remaining 3D paper's-law case on from its last checkpoint in a second job if the time limit stops it.",
+   "rationale": "Item 2 asks for each case whether it finishes, stalls or stops; the 3D paper's-law run is too slow to reach 200 cycles in one 24-hour job."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1679,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.2,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T18:12:23Z",
+  "actual_start": "2026-12-04T18:12:23Z",
+  "ended": "2026-12-04T18:33:24Z",
+  "interruptions": [],
+  "cpu_hours": 0.2,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0268",
+    "reason": "Hatteras job 168077 still running (three of ten runs); timer set for Dec 5 about 00:00Z; the 3D paper's-law run will reach the 24-hour limit before 200 cycles."
+   }
+  ],
+  "limits_hit": "none for the science. This Linux worker has no pmset or ps, so sleep and wake could not be checked; the load average was 3.2 at the start and the worker has a 2-CPU quota. CPU: about 0.17 hours for a first launch that I stopped after ten minutes because it lacked the 3-million-event cap of the earlier runs (no results kept from it), plus about 0.03 hours for the nine capped runs (10 seconds each, timed). Weekly CPU: 1,654 hours in the last summary plus about 24 CPU hours of the Hatteras job so far (from its runs' recorded CPU seconds) and this run's 0.2: about 17%; other lines' use since then not counted. The data folder's 10 GB network volume has 2.8 GB free (blocker B0021); this run's data is under 1 MB."
+ }
+}
