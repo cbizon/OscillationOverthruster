@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-04",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this five-minute timer run's account of where the loops stand. Every step, cycle count, CPU cost and clean audit it reports matches the job mirror, and the line state now says plainly that no expensive Gamma 4.6 cycle has finished at f* 0.44 or 0.50, as the last review asked. The run made no claims and labelled nothing. One thing reads wrong: the new slow stretches in that cycle are described as 'a few to thirty CPU-seconds' each, but they run from sixteen seconds to over three minutes. Together they account for only about a fifth of a percent of the cycle's 85 CPU-hours, so they do not explain why the cycle is expensive.",
+  "findings": [
+    {
+      "title": "The slow stretches in the Gamma 4.6 cycle at f* 0.44 and 0.50 are longer than the summary says, and they explain almost none of the cycle's cost.",
+      "detail": "The summary and its experiment text say each stretch lasted 'a few to thirty CPU-seconds'. In the run's own evidence file (evidence/E0185/slow-cycle-20261204.json) and in the step summaries it cites, the shortest stretch is about sixteen CPU-seconds. At f* 0.44 one lasted 191 CPU-seconds, more than three minutes. The last stretch at each frequency was still open when the snapshot was taken, at about 143 and 144 seconds. A later write at f* 0.44 adds one of 223 seconds. Even so, the 13 stretches at f* 0.44 total about 640 CPU-seconds, and the 5 at f* 0.50 total about 270, against about 85 CPU-hours at each. That is roughly 0.2 and 0.1 percent. All of the stretches also fall at one moment of the drive: phase 0.849 to 0.850 at f* 0.44, and 0.9098 at f* 0.50. So nearly all of the 85 hours went into collisions that advanced time faster than the slow-stretch threshold, before these stretches began. A reader of the state sentence ('now with brief stretches where simulated time barely advances') could take the stretches to be the cost. They are a new sign at the end of the cycle, not its cause.",
+      "action": "In the next line note, give the stretches' real range (about sixteen seconds to a few minutes each) and their share of the cycle's CPU (well under one percent). Keep the state's wording from implying that they explain the 85 CPU-hours."
+    },
+    {
+      "title": "'Nearly through' in the takeaway reads the drive phase as a share of the work.",
+      "detail": "The run says the cycle has 'reached 0.85 and 0.91 of the cycle' and calls it 'nearly through'. Those figures are drive phase, meaning the fraction of the period's simulated time. They are not the fraction of the cycle's collisions or CPU done. In the cheap first cycle at f* 0.44, each Gamma 4.55 step alternates cycles of about 600 to 7,000 and 30,000 to 80,000 collisions per particle. So the cost within a cycle is uneven, and the last 0.15 of phase could cost little or a great deal. The old capped run's 'about 0.81 by event count' measured something else and can't be compared with phase 0.85. The state also says the falling cost at f* 0.84 is 'as the inelastic ball model expects'. The summary hedges that as one loop, not yet judged, but the state leaves the hedge out.",
+      "action": "Say 'phase 0.85 of the drive cycle' rather than 'nearly through'. When the next state rewrite touches the f* 0.84 sentence, add that it is one loop and one seed."
+    }
+  ],
+  "checked": [
+    "The last review's challenge was answered. The state now says no expensive Gamma 4.6 cycle has finished at f* 0.44 or 0.50. It gives the cost as about 48 CPU-hours in the old capped run plus about 85 in the uncapped one, and drops the old 'at least about 59' estimate.",
+    "These numbers match the step summaries in the job mirror. f* 0.84 finished Gamma 4.6, 4.65 and 4.7 at 37.5, 26.2 and 18.7 CPU-hours, and is 5 cycles into 4.75. f* 0.38 finished 4.55 at 74.9 CPU-hours and has done one cycle of 4.6. f* 0.65 is 16 cycles into 4.6. f* 0.30 is 11 cycles into 4.55. f* 0.33, 0.57 and 0.74 were 16, 18 and 14 cycles into 4.65 at the snapshot. f* 0.44 and 0.50 have run 85.5 and 84.0 CPU-hours in their Gamma 4.6 step.",
+    "The f* 0.27 continuation has completed 25 cycles at Gamma 4.45 (2.7 CPU-hours) and is 16 cycles into 4.5 at 27.3 CPU-hours. Every step in all loops shows zero energy gains and no audit failures.",
+    "Eighteen of the twenty recorded step files still match their checksums. The other two, at f* 0.44 and at f* 0.33, belong to steps still running and were rewritten after the snapshot, as expected.",
+    "At f* 0.50 the step summary still shows an open slow stretch from 06:18Z. The runner rewrites the summary every five minutes while a stretch is open and otherwise only at the end of a cycle, so the stretch closed within minutes. It is not a sign of a freeze, and the run didn't claim one.",
+    "'About a millionth of its usual pace' holds against a cheap cycle at this frequency: slow stretches advance roughly six millionths of a drive period per collision-equivalent of normal running.",
+    "There was no instruction and there were no Asked items, because the timer started this run. The run did only the check its timer was set for. No claims were proposed or changed, no claim on this line is open, and both experiments belong to this line.",
+    "The line state has six statements. It keeps the ones that still hold word for word and changes only the progress statements and the reworded Gamma 4.6 cost. next holds no questions, and closes_when is given.",
+    "program check passes. Weekly CPU is 1,598.5 of 10,000 hours (16 percent). The latest approval, on Dec 2 at 00:50Z, is more than a day old. Its two 'changed since recorded' notices are for another line's runs (L0019).",
+    "Housekeeping: sequel-data is 3.8 GB against a 15 GB ceiling, free disk is 56 GB against a 40 GB floor, tmp/ is now empty, and runs/active.jsonl is empty. Nothing was written outside the allowed folders during the run's window."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "This was a five-minute monitoring run with no local computing, so the machine limited nothing. Free disk of 56 GB and a load of about 3 on 40 cores match the record. The host is Linux, so sleep can't be checked with pmset, as the summary says. The line is waiting on the cluster loops. Two of them, f* 0.44 and 0.50, are still inside one Gamma 4.6 cycle after about 85 CPU-hours each, and every job reaches its 7-day limit about Dec 7 at 17:50Z.",
+    "discrepancies": []
+  }
+}
