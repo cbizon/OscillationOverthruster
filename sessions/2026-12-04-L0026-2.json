@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0026",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started by the end of three cluster jobs that the previous run had already collected, so nothing was left to collect; the run answered the checker's review of that run instead. With the rolling-contact method on, the carried overlap does not remove the trouble but turns each overlap stop into a stall at the same balls and the same instant. With the method off, the stall is one ball resting on the plate whose touch the plain engine predicts and skips about a million times. program check now fails on a blocker record this run committed with a kind the schema rejects; it is left unedited, as Chris ruled, and recorded as a blocker.",
+ "experiments": [
+  {
+   "experiment_id": "E0262",
+   "question": "What does the engine repeat in two stalls (checker's review of Dec 4), run on this computer?",
+   "what_was_done": "A new counting tool ran the test layer to just before its stall and then counted, event by event, which ball, event kind and partner came up, for the walls f* 0.3 seed 2 layer with the method on (with and without the carried overlap) and the walls f* 0.4 seed 1 layer with the method off.",
+   "result": "On this computer the runs drift apart from the cluster's by round-off. The method-on layer stalls at time 6.7909 instead of 6.8588: two events alternate a hundred thousand times each with time standing still, ball 41 on the plate and ball 37 resting on 41. Without the carried overlap the same layer stops on that same pair, 37 and 41. The method-off layer does not stall at cycle 45 here.",
+   "takeaway": "Inconclusive for the registered pairs, but on one machine the stall and the stop again sit on the same contact. The cluster repeat answers the question."
+  },
+  {
+   "experiment_id": "E0263",
+   "question": "On the cluster, where the stalls were seen: is the method-on stall at the same balls as the stop without the carried overlap?",
+   "what_was_done": "The same counting tool, on hatteras, for the method-on layer with the carry on and off, and for the method-off layer from just before its stall. It also read the engine's own overlap check from the earlier stops whose depth was recorded as zero.",
+   "result": "Yes. With the carry on, three events make up nearly all of the stall: ball 41 at the plate, ball 37 resting on 41, and 37 touching 38, each about a third of the two hundred thousand counted. With the carry off, the same run stops on balls 37 and 38 at time 6.8588, the same instant. The two stops recorded with depth zero overlap by 1.3e-14 and 3.7e-15 by the engine's check; across all six stops without the carry the overlaps are 1.1e-15 to 1.8e-14, each between 0.6% and 23% over its limit.",
+   "takeaway": "With the method on, the carried overlap moves the trouble from a stop to a stall at the same contacts; it does not remove it. The method-on stalls are not separate from the round-off problem the fix addresses."
+  },
+  {
+   "experiment_id": "E0264",
+   "question": "Is the method-off stall one plate event repeated for a ball moving away from the plate, as the checker read it?",
+   "what_was_done": "The counting tool on hatteras, started at the stall instant of the walls f* 0.4 seed 1 layer with the method off (cycle 45), for a million events.",
+   "result": "Ninety-seven per cent of the million events are the plate touch of one ball, 98, in the corner at the right wall, and the engine skips nearly all of them as no collision. The ball is not moving away: it sits on the plate at exactly the plate's speed. Simulated time creeps forward by about two millionths of a cycle over the million events.",
+   "takeaway": "The checker's pattern holds in substance (one ball's plate touch predicted and skipped again and again), though the registration's wording fails on two points, so it is recorded as falsified. The cause is a ball at rest on the plate, which the plain engine has no state for. It belongs to the line on the plain engine, not to this one."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Find which contact builds the 2.5e-12 carried overlap in walls f* 0.4 seed 1 with the method on, and try an allowance kept per pair that resets when the pair separates.",
+   "rationale": "The stalls with the method on sit at contacts held at the round-off limit, and the carry is the one place the fix holds more than round-off. A per-pair allowance that resets could stop the growth, but it would not by itself end the stalls."
+  },
+  {
+   "direction": "For the plain-engine line: give a ball resting on the plate at the plate's speed a resting state, or stop predicting plate touches that are skipped again and again at the same place.",
+   "rationale": "Every method-off stall examined is this pattern. It ends walled runs at 45 to 480 cycles and periodic ones at 1 to 4, so it limits any comparison made with the method off."
+  },
+  {
+   "direction": "For the rolling-contact method lines: the method-on stalls are a ball resting on another ball that sits on the plate, touching a third, repeated with time nearly standing still; trace the handler for that case.",
+   "rationale": "That is where all the method-on runs end within their first cycle, with or without the carry."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1599.0,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.35,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018",
+  "B0019",
+  "B0020"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T06:44:00Z",
+  "actual_start": "2026-12-04T06:44:32Z",
+  "ended": "2026-12-04T07:38:47Z",
+  "interruptions": [
+   {
+    "start": "2026-12-04T06:49:00Z",
+    "end": "2026-12-04T06:59:00Z",
+    "cause": "A local count started with '&' inside one shell call was killed when that call ended; it was noticed about ten minutes later (blocker B0019)."
+   },
+   {
+    "start": "2026-12-04T07:00:00Z",
+    "end": "2026-12-04T07:10:00Z",
+    "cause": "The foreground rerun of the method-on count timed out at 580 s: locally that run stalls before the target time. The tool got a CPU limit on its approach."
+   }
+  ],
+  "cpu_hours": 0.49,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "CPU: hatteras 0.135 hours from the job records (E0263 0.098, E0264 0.037); local at most 0.35 (295 s measured by the tool, plus the carry-off run, at most 280 s, the 580 s timed-out run and the killed run, at most 2 minutes, counted at wall time, single-threaded). Cores from /proc/loadavg near the end (load 3.3 on 40 cores); no uptime on this worker. Local runs diverge from the cluster's by round-off, so the comparison had to be repeated on hatteras. Sleep and wake could not be checked: this worker has no pmset."
+ }
+}

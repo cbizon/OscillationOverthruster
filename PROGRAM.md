@@ -449,6 +449,26 @@ Session summary: `sessions/2026-12-04-L0026.json`. No new instruction; collected
   an overlap of 2.5e-12, at least 140 times one round-off limit. Chris's question on the
   carry stays open.
 
+### L0026 (periodic sides), the stalls are the same contacts as the stops (method on) and a ball resting on the plate (method off) (ran Dec 4 06:44Z, started by the service for finished jobs)
+
+Session summary: `sessions/2026-12-04-L0026-2.json`. The three finished jobs had already been
+collected; the run answered the checker's review of the 05:12Z run.
+
+- Method on: the stall of walls f* 0.3 seed 2 repeats events of balls 37, 38 and 41; without the
+  carried overlap the same run stops on 37 and 38 at the same instant (E0263). The carry turns
+  each stop into a stall at the same contacts.
+- Method off: the stall of walls f* 0.4 seed 1 at cycle 45 is one ball resting on the plate at the
+  plate's speed, its touch predicted and skipped about a million times (E0264).
+- Blocker B0019 (local background jobs die with the run). Its first record has a kind the schema
+  rejects, so program check fails; left unedited per Chris's ruling, blocker B0020 asks Chris.
+
+### L0026 (periodic sides), repair run: the failing check needs an edit Chris's ruling forbids (ran Dec 4 07:49Z, started by the service for repair)
+
+Session summary: `sessions/2026-12-04-L0026-3.json`. No instruction. program check fails only on
+the first record of blocker B0019 (kind 'infrastructure'). Fixing it means editing a committed
+record, which Chris's Dec 3 ruling forbids, so it was left. Blocker B0020 asks Chris to make or allow
+the edit. Nothing else was done.
+
 ### L0019 (ride method), wide box can't start without the method; wedged capture and narrow group merges freeze earlier (ran Dec 3 16:52Z, started by Chris)
 
 Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line instruction.
@@ -3873,6 +3893,9 @@ These are findings, not edits; the referee is his.
 - **Periodic sides (L0026), from the Dec 4 05:12Z run:** no jobs in flight. Waiting on Chris about
   the carried overlap; by default it stays and the next run traces which pair builds the 2.5e-12
   carry in walls f* 0.4 seed 1, method on (`lines/L0026/progress.md`).
+- **Periodic sides (L0026), from the Dec 4 06:44Z run:** no jobs in flight. Waiting on Chris
+  about the carried overlap and about repairing B0019's first record (B0020); by default the
+  next run traces the 2.5e-12 carry on hatteras (`lines/L0026/progress.md`).
 
 - **Collision sticker (L0025), from the Dec 3 16:55Z run:** give a chattering
   contact between two free balls a rule (question to Chris in the summary;

@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0026",
+ "instruction": "none: started by the service for repair",
+ "answers": [],
+ "headline": "The service started this run to fix the failing program check, whose only failure is the first record of blocker B0019 (line 37 of ledger/blockers.jsonl), which has a kind the schema rejects. The fix is a one-word edit of a record already committed, and Chris's ruling of Dec 3 on B0012 forbids editing committed records, even on an unmerged branch. So the record is left as it is, the open blocker B0020 still asks Chris to make or allow that edit, and nothing else was done. Until then program check fails and this line's work since Dec 4 06:44Z stays off main.",
+ "experiments": [],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Chris edits line 37 of ledger/blockers.jsonl, changing only its kind from 'infrastructure' to 'technical', or allows the line to do it (blocker B0020). The line's work then merges, and the next run goes on with finding which pair builds the large carried overlap.",
+   "rationale": "This is the only thing failing program check. Without it the service keeps starting repair runs that cannot repair anything."
+  },
+  {
+   "direction": "A rule in the program tool or in CLAUDE.md for repairing a committed record that the schema rejects (blocker B0018). The tool already accepts corrections to a line's own unmerged records, but Chris's ruling forbids them.",
+   "rationale": "The same conflict has now happened on two lines (L0027 and L0026). Repair runs started by the service cannot settle it."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1599.0,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018",
+  "B0019",
+  "B0020"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T07:49:00Z",
+  "actual_start": "2026-12-04T07:49:36Z",
+  "ended": "2026-12-04T07:58:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 56,
+   "end": 56
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. No experiments were run. Sleep and wake could not be checked: this worker has no pmset. Cores available are taken from the previous run (no uptime on this worker)."
+ }
+}

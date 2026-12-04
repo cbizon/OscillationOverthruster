@@ -30,6 +30,21 @@ With the fix, no run ends on an overlap stop. With the carried overlap switched 
 else kept, all six method-on runs end on an overlap stop of round-off size again (at 0.80 to 1.0
 cycles); the six method-off runs end exactly as in the table.
 
+What the stalls are (event-by-event count of the stall, one layer each, E0263 and E0264 on
+hatteras, `evidence/E0263-results.json`, `evidence/E0264-results.json`):
+
+- **Method on, walls f* 0.3 seed 2.** The engine repeats three events, about a third each:
+  ball 41 on the plate, ball 37 resting on 41, 37 touching 38. Their 192,000 repeats of 200,000
+  events all fall within 5.7e-5 time units. With the carried overlap switched off, the same run stops on the pair 37-38
+  at the same instant (time 6.8588). So with the method on, the carried overlap turns each stop
+  into a stall at the same contacts rather than removing the trouble.
+- **Method off, walls f* 0.4 seed 1 (cycle 45).** 97% of a million events are the plate touch of
+  one ball (98, in the corner at the right wall) that sits on the plate at the plate's own
+  speed; the engine predicts the touch a tiny step ahead and skips it as no collision, again and
+  again. Simulated time moves 1.2e-5 in the million events. Just before, about eight balls near
+  the plate collide with each other at gaps near 1e-12 and speeds near 1e-6. The plain engine
+  has no state for a ball at rest on the plate.
+
 Largest carried overlap (the deepest overlap a collision was booked at and then allowed from
 then on), after the fix: method off at most 8.4e-15; method on 1.4e-14 to 1.6e-13, except
 walls f* 0.4 seed 1 with 2.5e-12, at least 140 times the round-off limit of one pair
