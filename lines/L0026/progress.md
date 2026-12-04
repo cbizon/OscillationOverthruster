@@ -26,6 +26,11 @@
   check fails; left unedited per Chris's B0012 ruling, corrected by an appended record, and
   B0020 asks Chris to repair it (change only the kind to 'technical').
 
+- **Dec 4 07:49Z repair run** (`sessions/2026-12-04-L0026-3.json`): started by the service because
+  check fails on line 37. Left unedited again (Chris's B0012 ruling: no in-place edits even on an
+  unmerged branch). If Chris answers B0020 with an allowance, change only line 37's kind to
+  'technical', run check, and merge.
+
 ## Jobs in flight
 
 None. No wake timer set.

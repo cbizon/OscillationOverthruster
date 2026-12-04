@@ -419,6 +419,13 @@ collected; the run answered the checker's review of the 05:12Z run.
 - Blocker B0019 (local background jobs die with the run). Its first record has a kind the schema
   rejects, so program check fails; left unedited per Chris's ruling, blocker B0020 asks Chris.
 
+### L0026 (periodic sides), repair run: the failing check needs an edit Chris's ruling forbids (ran Dec 4 07:49Z, started by the service for repair)
+
+Session summary: `sessions/2026-12-04-L0026-3.json`. No instruction. program check fails only on
+the first record of blocker B0019 (kind 'infrastructure'). Fixing it means editing a committed
+record, which Chris's Dec 3 ruling forbids, so it was left. Blocker B0020 asks Chris to make or allow
+the edit. Nothing else was done.
+
 ### L0019 (ride method), wide box can't start without the method; wedged capture and narrow group merges freeze earlier (ran Dec 3 16:52Z, started by Chris)
 
 Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line instruction.
