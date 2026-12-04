@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0026",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. With the fix, none of the twelve test-layer runs ends on an overlap stop. One run carried an overlap about 140 times the round-off limit, so the experiment fails its own test, and the run says so. Switching the carry off brings the stops back in all six runs with the rolling-contact method on. Chris should know one thing the run did not say: with the method on, the carry does not remove the trouble so much as turn it into a stall at the same moment. In two layers the run with the carry stalls at the same instant, to four digits, where the run without it stops, and in the other four within half a percent of a cycle. Separately, every method-off stall is a single plate event repeated hundreds of millions of times without a collision, which looks like an engine loop rather than a pile-up of contacts.",
+ "findings": [
+  {
+   "title": "With the method on, the carried overlap moves the trouble rather than removing it: each run stalls where the same run without the carry stops on an overlap.",
+   "detail": "The run's simulated time at the CPU cap, with the carry, can be compared with the time of the overlap stop without it (E0258 against E0261, method on). For walls f* 0.3 seed 2, both are at 6.8588 time units. For walls f* 0.4 seed 1, both are at 5.669. For the other four layers the two times are 0.004 to 0.04 time units apart, under half a percent of a cycle. (The two runs agree exactly up to event 18,950 and then drift by round-off, so a perfect match is not expected.) Each stall with the method on is about seven to eleven searches for balls riding a support per event, run for 6 to 53 million events, or 117 million for periodic sides at f* 0.4. So the held contacts that hit the round-off limit without the carry are very likely the contacts the engine then spins on with it. The summary's reading, 'the fix does what Chris asked: no overlap stops remain, only stalls', is true as worded. But with the method on, the stalls are not clearly independent of the round-off problem the fix addresses. The line's state also lists the stalls separately, 'With the method on every layer still stalls in or just after its first cycle', and hands them to other lines. One method-on stall predates the fix: walls f* 0.3 seed 1 reached the cap at 0.80 cycles before the fix too.",
+   "action": "Before handing the method-on stalls to other lines, check that they are the same contacts. For walls f* 0.3 seed 2, method on, log the events around time 6.8588 with the carry on, and name the balls the engine spins on. Compare them with the pair that stops the run without the carry (balls 37 and 38). If they match, say in the state that with the method on the carry turns each overlap stop into a stall at the same contact."
+  },
+  {
+   "title": "The method-off 'stalls' are one plate event repeated hundreds of millions of times with no collision, which the run did not look at.",
+   "detail": "In all six method-off runs of E0258, nearly every event since the last completed cycle is a plate event that finds the ball already moving away, and the engine counts it as skipped. In walls f* 0.3 seed 2 that is about 320 million such events; in periodic f* 0.4 seed 1, 203.5 million of 203.6 million. Each one is predicted and found again and again. That fits the program's term for a stall (many events, simulated time barely advancing). But it is a specific pattern: a plate touch predicted again and again for a ball that is already leaving the plate. That looks like an engine defect, not a dense, collapsing layer. The registration listed 'loop' as a separate way a run can end, and the summary calls all twelve stalls without looking at what the events were. This matters for Chris's 'everything else is a stall'. These method-off runs, including the walled runs the line now reports as stalling at 45 to 480 cycles, may be ending on a bookkeeping loop at the plate.",
+   "action": "For one method-off run (walls f* 0.4 seed 1 is the shortest, at 45 cycles), log the last events before the cap: which ball, the plate touch times predicted, and the ball's speed relative to the plate. Say in the state whether the method-off stalls are a repeated plate prediction. If they are, propose it as an engine defect for the line that owns the plain engine."
+  },
+  {
+   "title": "The fact that local background jobs do not survive a run on this worker is recorded only as an experiment's takeaway, not as a blocker.",
+   "detail": "All twelve local runs started by the previous run (E0255) were gone by the next run, with no final record and empty logs. The run concludes that 'local background jobs do not survive a run on this worker'. That breaks the long-jobs procedure in CLAUDE.md, which every line relies on, and it cost about two CPU hours and a night here. It appears in an experiment's takeaway and in the outcome's text, but not in the blocker ledger or the questions, where Chris and the other lines would see it.",
+   "action": "Record a blocker saying that local background jobs started under the always-on service ended with the run that started them (with the evidence: the process ids not alive and the empty queue log). Until it is resolved, run long jobs on the cluster."
+  },
+  {
+   "title": "Ledger records were deleted and rewritten in place, and some timestamps are later than the commits that wrote them.",
+   "detail": "The run committed an outcome for E0255 at 05:25 that gave the wrong cause for the lost jobs, then appended a correction. Later it deleted both and left one rewritten record. It also rewrote a decision (D0267) to fix schema errors. None of these had reached main, and the summary discloses it. But CLAUDE.md allows correcting unmerged records only to renumber ids. Otherwise the ledger is append-only, and the first, wrong account is now gone from the ledger. Separately, the E0258 registration and D0267 carry the time 05:25, but they were committed at 05:15:36. The E0255 correction carries 05:35, but it was committed at 05:21:58. Those times were estimated, not taken from the clock. The commit history shows the registration was committed before the first cluster job started at 05:15:44, so the pre-registration itself holds.",
+   "action": "Keep the ledger append-only even before a merge: correct with a new record that says what it corrects. Take record times from the clock. Blocker B0018 already asks Chris how schema-rejected records should be repaired, so follow the answer when it comes."
+  },
+  {
+   "title": "Two of the six overlap stops without the carry are recorded with depth zero.",
+   "detail": "In walls f* 0.3 seed 2 and walls f* 0.4 seed 1 with the method on (E0261), the stop came from the search for balls riding a support. That search reports a depth of 0.0. The engine's check at the same instant shows the pair overlapping by about 1.3e-14 and 3.7e-15, just over their limits. So the summary's 'round-off size' is right, but 'depth up to 1.8e-14' takes the depth from four stops, not six.",
+   "action": "Report the overlap from the engine's check, not the search's depth field, for stops raised by that search, or make the search report the depth it found."
+  }
+ ],
+ "checked": [
+  "The run was started by the line's timer with no instruction section for L0026, so there were no items under 'Asked'. Its work followed the previous review's actions and the line's default plan, with nothing unrelated.",
+  "The previous review's challenges are answered. The walled method-off runs called 'still going' were confirmed as unfinished and rerun, and the reruns end in stalls. The largest carried overlap is now reported for every run. A carry-off rerun was done. The state now says three causes were traced from the stops and a fourth was found while fixing them.",
+  "The switch that turns the carry off acted: the event logs with and without it agree for 18,950 events and then differ.",
+  "In the two results tables, 22 of the 24 rows match the run records in the job mirror: cycles done, CPU, carried overlaps and events since the last cycle. The other two have only mid-run snapshots in the mirror, so their final files were fetched from the cluster, and their checksums match.",
+  "All 24 file checksums in the two results files match the data. Two mirrored copies were mid-run snapshots, so those two finals were fetched from the cluster and both match.",
+  "The largest carried overlap of 2.52e-12 is in walls f* 0.4 seed 1 with the method on. It is 140 times the largest pair limit printed by these layers' stops (1.8e-14), so 'at least 140 times' holds.",
+  "Without the carry, the six method-off runs end exactly as with it, with the same cycles reached and the same largest carried overlaps. So the carry never acts without the method.",
+  "The first experiment is honestly marked falsified on its own condition, and the carry-off experiment is supported as registered. Its packing into one six-core job is disclosed.",
+  "The line's state has six statements, matches the evidence apart from the first finding above, and the plan holds no questions. The open question to Chris on the carried overlap was asked on Dec 3 and is still open, so it was rightly not asked again.",
+  "Cluster CPU in the summary, 4.1 hours for the first experiment and 2.2 for the second, matches the job records.",
+  "program check passes. It flags two changed data folders from another line (L0019). The latest approval is from Dec 2.",
+  "The data folder is 3.8 GB of its 15 GB limit, and 56 GB of disk are free (the floor is 40). No job of this line is listed as active, the scratch folder is empty, and nothing was written outside the two allowed folders.",
+  "No claims on this line were proposed, changed or under challenge."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started 23 seconds after its timer and ended after 75 of its 120 minutes. Moving the runs to the cluster got both experiments finished within the run. The only limit on the science was the one-run-per-setting design, which was planned, not forced.",
+  "discrepancies": [
+   "About two minutes of the 0.4 local CPU hours are wall time, not measured CPU. That is small, but the previous review asked for measured figures.",
+   "Sleep could not be checked: this worker has no pmset, as the summary says."
+  ]
+ }
+}

@@ -391,6 +391,21 @@ Session summary: `sessions/2026-12-03-L0026-4.json`. Chris: "Overlap stop is a b
 - The checker's 0.1 energy gain is unbooked work on balls in lasting states; the audit
   closes to 1e-13 with it (`evidence/E0248-energy-leftover.json`).
 
+### L0026 (periodic sides), fix holds on the cluster: no overlap stops, all stalls; the carry does the work but grew to 2.5e-12 once (ran Dec 4 05:12Z, timer run started by the service)
+
+Session summary: `sessions/2026-12-04-L0026.json`. No new instruction; collected the twelve runs.
+
+- The local runs left by the 00:45Z run had died unfinished, without a final record (E0255,
+  abandoned), so the twelve runs were rerun on hatteras (E0258, D0267).
+- With the fix, none of the twelve runs ends on an overlap stop. All stall: method on in or just
+  after the first cycle; method off the walled layers at 45 to 480 cycles, the periodic ones at
+  1 to 4. The checker was right that the earlier "still going" walled runs were stalls.
+- Carried overlap switched off, everything else kept (E0261): all six method-on runs stop on
+  round-off overlaps again within the first cycle; the method-off runs end exactly as with it.
+- E0258 is falsified on its second condition: walls f* 0.4 seed 1 with the method on carried
+  an overlap of 2.5e-12, at least 140 times one round-off limit. Chris's question on the
+  carry stays open.
+
 ### L0019 (ride method), wide box can't start without the method; wedged capture and narrow group merges freeze earlier (ran Dec 3 16:52Z, started by Chris)
 
 Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line instruction.
@@ -3691,6 +3706,9 @@ These are findings, not edits; the referee is his.
 - **Periodic sides (L0026), from the Dec 4 00:45Z run:** collect the twelve test-layer runs
   with the overlap-stop fix (E0255, local jobs, wake timer), finish the pinned table, trace any
   run still ending on an overlap (`lines/L0026/progress.md`).
+- **Periodic sides (L0026), from the Dec 4 05:12Z run:** no jobs in flight. Waiting on Chris about
+  the carried overlap; by default it stays and the next run traces which pair builds the 2.5e-12
+  carry in walls f* 0.4 seed 1, method on (`lines/L0026/progress.md`).
 
 - **Collision sticker (L0025), from the Dec 3 16:55Z run:** give a chattering
   contact between two free balls a rule (question to Chris in the summary;

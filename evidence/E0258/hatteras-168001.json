@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "168001",
+  "experiment_id": "E0258",
+  "line_id": "L0026",
+  "commit": "d90e4345812695a69f197b54b0bb75a984ce766f",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0026",
+      "commit": "d90e4345812695a69f197b54b0bb75a984ce766f",
+      "branch": "line/L0026"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0026",
+      "commit": "413796dbfd5a17540eb64ec912bb3a7a9880c068",
+      "branch": null
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "104e0e0f10be736db1a61d6c5dbe11f5221ec024",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMBA_CACHE_DIR=$(mktemp -d); cd ../engine && PYTHONPATH=. uv run python tools/roll_layer.py --fstar 0.3 --seed 2 --vrest 0  --max-cpu-s 1200 --cycles 100000 --out \"$ROBOROBO_OUT/f0.3_s2_walls_v0.json\" > \"$ROBOROBO_OUT/f0.3_s2_walls_v0.log\" 2>&1",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0026"
+  ],
+  "sbatch": {
+    "time": "1:00:00",
+    "mem": "4G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0258/20261204T051835Z",
+  "submitted_at": "2026-12-04T05:18:35Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:20:26",
+  "cpu_hours": 0.341,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0258/hatteras-168001",
+  "synced_at": "2026-12-04T05:38:03Z",
+  "ended_at": "2026-12-04T05:39:59Z",
+  "artifact_id": "A0943",
+  "record": "evidence/E0258/hatteras-168001.json"
+}
