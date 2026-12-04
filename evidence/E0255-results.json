@@ -1,7 +1,7 @@
 {
  "experiment_id": "E0255",
  "line_id": "L0026",
- "status": "interim: runs still going at the end of the Dec 4 01:00Z run; a later run completes this file",
+ "status": "abandoned (Dec 4 05:35Z): no process of this batch was alive at 05:12Z and none wrote a final record; how they ended is not known (most likely together with the run that started them). The interim runs below are mid-run checkpoints, the last ones there will be. Superseded by E0258 on hatteras.",
  "code": {
   "final": "method/roll-periodic d59e312 (all fixes); method-off runs started on 989f2fa and c90bd75, whose method-off paths are the same as d59e312 (the later changes act only on rolling-contact searches and handlers, which never run with the rest speed 0: every method-off stop report shows zero bookings by those searches)",
   "event_logs_after": "3f4083e (pair and plate carry, rider steps capped; before the compensated advance)"
@@ -349,5 +349,12 @@
    "bytes": 171,
    "sha256": "9b0d7df08a7532e4db5330bc10e74c31f2406acecacafbb414169a4382729498"
   }
- ]
+ ],
+ "termination": {
+  "last_queue_log": "runs/E0253/driver3.log (queue started 01:48Z) is empty",
+  "earlier_queue_logs": "driver.log and driver2.log read 'Terminated' for runs stopped on purpose by the Dec 4 01:00Z run (folders nsbug_killed, third_fix_killed), not for this batch",
+  "method_on_logs": "the six method-on logs in runs/E0253/layers are empty and have no JSON record",
+  "checkpoint_records": "f0.3_s1_walls_v0, f0.3_s2_walls_v0, f0.4_s1_walls_v0, f0.3_s2_periodic_v0, f0.4_s1_periodic_v0.01: stop 'running'; last file written 01:48:48Z",
+  "processes_alive_at_05:12Z": "none of 5509, 3147, 3148, 3150, 4376, 4817"
+ }
 }
