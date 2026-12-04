@@ -146,7 +146,7 @@ Nov 30 17:42Z. No line instruction file yet.
   psi4 0.77, corr_100 0.81, squares from cycle 500. At 80 all mixed.
   Moving rule (mixed and corr_100 < 0.5) is D0202, fixed after first
   values; any threshold 0.06-0.81 gives the same count.
-- Seed 21 unsettled at end (1.27 -> 1.40 last 200 cycles). Jump after 200,
+- Seed 21 fails the settle rule at the end but has no trend (steady ~1.4 from cycle 500; see Dec 3 review below). Jump after 200,
   250, 250 cycles. 136.0 CPU-h. Audits clean.
 
 ## Jobs in flight (Hatteras)
@@ -155,12 +155,19 @@ Nov 30 17:42Z. No line instruction file yet.
 | --- | --- | --- | --- | --- |
 | E0219 | 167643 (seed 24), 167645 (25), 167649 (26) | squares jump test with periodic sides: periodic branch 525065f, SEQUEL_PERIODIC=1, square box, otherwise as E0188 (N 65500, L 100, depth 5.92, f* 0.27, 1.5 -> 3.0, 3000 cycles, SEQUEL_MU=0); line commit 41823ce | Dec 2 19:28Z | seeds 24, 25 ~Dec 4 10:30Z; seed 26 ~Dec 4 14:00Z |
 
-Checked Dec 3 12:07Z (mirror): all three settled at 1.5 and jumped (after
-200, 200, 300 cycles; 9.0, 8.8, 13.0 h settling at ~160 s/cycle). At 3.0
-~35-36 s/cycle (375 events/particle/cycle for 24, 25; 788 for 26); cycles
-done 750, 750, 350; amplitude ~1.0-1.1 in recent 50-cycle blocks; audits
-clean, 0 slow episodes. Remaining ~22.5 h (24, 25), ~26 h (26); well inside
-the 5-day limit (Dec 7 19:28Z). Job end starts the line; no timer set.
+Checked Dec 4 08:16Z (mirror, `program jobs`): seed 25 (167645) COMPLETED,
+artifact A0956, 3000 cycles at 3.0, 36.6 CPU-h, job record
+`evidence/E0219/hatteras-167645.json`. Seed 24 at 2950, seed 26 at 2400 of
+3000 (~35 s/cycle, so seed 26 ends ~14:00Z). Audits clean, no slow episodes;
+recent 50-cycle amplitudes 1.0-1.1 in all three (not judged). All three run at
+~187 events per sphere per cycle at 3.0 (checker, from audit/counter
+differences); the summary's events_per_particle_cycle counts settling events
+too and is inflated (more for 26, which settled 300 cycles): take rates from
+the audit file or counter differences. Each job end starts the line; no timer.
+
+Plan for judging (B0021, data volume): fetch ONE seed, copy its
+`out/jump/jump` folder into `sequel-data/tmp/L0021-e0219/<seed>`, delete
+tmp/fetch/<A>, next seed; run the shape tool on all three; empty the copies.
 
 Judge with `tools/l0021_e0188_shapes.py` (step folder names are the same:
 step-001-g3.0), compare with E0188 side by side; output
@@ -177,6 +184,15 @@ step-001-g3.0), compare with E0188 side by side; output
   at a time, copy what is needed, delete `tmp/fetch/<A>` and copies
   promptly. E0219 fetch: ~108 MB per seed.
 
+## Checker's Dec 3 review (answered Dec 4 08:17Z)
+
+- Seed 21 of E0188 is not growing: slope -0.001 per 1000 cycles, mean 1.41
+  (sd 0.11) from cycle 500 (`evidence/E0188-amplitude-trend.json` by
+  `tools/l0021_block_trend.py OUT SEED=blocks.json@A....`, mirror blocks).
+  Line state corrected.
+- Data volume blocker recorded: B0021.
+- Events rate corrected above.
+
 ## Checker's Dec 1 review (answered Dec 1 06:27Z in the line state)
 
 - Call the settled loop "mostly 200 to 300 cycles a step near the onset",
@@ -189,7 +205,8 @@ step-001-g3.0), compare with E0188 side by side; output
 
 ## Next
 
-1. E0219: collect ~Dec 4 10:30-14:00Z (job end wakes the line); judge; if periodic
+1. E0219: seed 25 done (A0956); 24 and 26 end ~08:45Z and ~14:00Z (job end
+   wakes the line; nothing to do until all three are done); judge; if periodic
    sides give squares in 2 of 3, walls decided E0188's outcome; otherwise
    this engine agrees with Moon's Fig. 4a after long runs.
 2. The onset part is answered for this engine (no hysteresis 1.8-2.1). A

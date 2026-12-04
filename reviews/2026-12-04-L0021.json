@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0021",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It was a four-minute service run with nothing asked and no claims, and it answered all three challenges from my last review: the line's state no longer says seed 21 of the side-wall jump test was still growing (its amplitude is steady at about 1.4, which I recomputed), the nearly full 10 GB data volume is now a recorded blocker (B0021), and the collision rate in the progress notes is corrected. The periodic-sides jump test (E0219) has one seed finished cleanly and two still running with clean energy audits; nothing is judged yet.",
+ "findings": [
+  {
+   "title": "The weekly cluster CPU figure in the summary was copied from another line's summary, not measured, and is about 56 hours low.",
+   "detail": "The summary's budget gives 1598.5 of 10,000 cluster CPU-hours for the week, and limits_hit says it was taken 'from the latest other-line summary'. program check now reports 1654.4 (17%). Part of the gap is this line's own finished seed-25 job (36.6 CPU-hours), whose record was committed before the run started. Both figures are far below the 50% mark, so nothing depends on it.",
+   "action": "Take the weekly figure from program check's budget line at the end of each run rather than from another line's summary."
+  },
+  {
+   "title": "The line's state carries progress detail that will be stale within hours.",
+   "detail": "The fifth statement of the state gives cycle counts of the running jobs ('the other two are at 2950 and 2400 of 3000 cycles (Dec 4 08:16Z)'). That is job progress, which belongs in the progress notes; seed 24 was due to finish about half an hour after the run, so the line page will show an out-of-date count until the next run.",
+   "action": "When the state is next rewritten (at judging), keep only what the periodic-sides test is for and its result; leave job counts in lines/L0021/progress.md."
+  }
+ ],
+ "checked": [
+  "The new amplitude-trend evidence reproduces exactly from the three side-wall blocks files: seed 21 averages 1.41 from cycle 500 with a spread of 0.11 and essentially no slope, seed 22 averages 1.43, and the squares seed 23 holds 1.96 with a spread of 0.01.",
+  "Seed 21's slope measured only from cycle 500 on is also flat (a change of about two hundredths per thousand cycles, well inside its spread), so 'steady, not growing' does not depend on including the first 500 cycles.",
+  "The three blocks files' sizes and SHA-256 checksums in the evidence file match the files and the recorded artifact manifests (A0839, A0842, A0844).",
+  "Seed 25 of the periodic-sides test completed 3000 cycles at Gamma 3.0 with every cycle's energy audit passing, no energy gains and no slow stretches; its job record gives 36.6 CPU-hours for the whole job, settling at Gamma 1.5 included (about 27.5 of them at Gamma 3.0).",
+  "Seeds 24 and 26 had completed 2950 and 2400 cycles at the last mirror sync, every audited cycle passing with no energy gains and no slow stretches, as the summary says.",
+  "All three periodic-sides seeds run at about 188 collisions per sphere per cycle at Gamma 3.0 from their audit files, matching the corrected progress notes.",
+  "The data-volume blocker (B0021) states the problem accurately: the volume holding sequel-data has 3.0 GB free of 10 GB now, while the home-disk and sequel-data-size limits in budgets.yaml both pass.",
+  "For Chris's information only, not judged by the run or by me: the recent amplitudes of all three periodic-sides seeds are about 1.0 to 1.1, below both outcomes of the side-wall test.",
+  "program check passes; the two artifacts it flags as changed belong to other lines' experiments, and the latest approval is from Dec 2, more than a day ago.",
+  "sequel-data is 3.8 GB (limit 15), the home disk has 56 GB free (floor 40), sequel-data/tmp is empty, and nothing from the run was written outside the two program folders.",
+  "The line's note and the PROGRAM.md entry say the same as the evidence; no experiment was put in the wrong line."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "A four-minute service run, started when seed 25's job ended, that collected it, answered the open challenges and correctly left judging until all three seeds finish; the machine limited nothing, and the cluster jobs have days of time limit left.",
+  "discrepancies": [
+   "The summary gives 08:18:34Z as the end, but the run's commit is at 08:20:25Z; a two-minute difference with no effect.",
+   "Sleep and wake could not be checked: pmset does not exist on this Linux machine, as the summary says."
+  ]
+ }
+}

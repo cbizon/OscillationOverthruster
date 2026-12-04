@@ -863,6 +863,19 @@ method is stopped. Summary: `sessions/2026-12-01-L0009-2.json`.
   search books 3.3e-15 inside the plate, which the overlap check refuses
   (D0185).
 
+### L0021 (checking Moon et al. 2004): one of three periodic-sides jump-test seeds finished; checker's challenges answered (ran Dec 4 08:14Z)
+
+Started by the service (job 167645 ended). Summary: `sessions/2026-12-04-L0021.json`.
+
+- Squares jump test with periodic sides (E0219): seed 25 finished cleanly
+  (3000 cycles, 36.6 CPU-hours, A0956); seeds 24 and 26 at 2950 and 2400 of
+  3000 cycles. Judged together when the last ends, about Dec 4 14:00Z.
+- Seed 21 of the side-wall jump test holds a steady amplitude of about 1.4
+  from cycle 500 (no trend), not still growing; line state corrected
+  (`evidence/E0188-amplitude-trend.json`).
+- The 10 GB data volume, which the disk budgets do not watch, is blocker
+  B0021 (2.9 GB free).
+
 ### L0021 (checking Moon et al. 2004): periodic-sides squares jump test has reached Gamma 3.0 in all seeds (ran Dec 3 12:06Z)
 
 Started by the service (timer). Summary: `sessions/2026-12-03-L0021.json`.
