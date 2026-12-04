@@ -155,15 +155,15 @@ Nov 30 17:42Z. No line instruction file yet.
 | --- | --- | --- | --- | --- |
 | E0219 | 167643 (seed 24), 167645 (25), 167649 (26) | squares jump test with periodic sides: periodic branch 525065f, SEQUEL_PERIODIC=1, square box, otherwise as E0188 (N 65500, L 100, depth 5.92, f* 0.27, 1.5 -> 3.0, 3000 cycles, SEQUEL_MU=0); line commit 41823ce | Dec 2 19:28Z | seeds 24, 25 ~Dec 4 10:30Z; seed 26 ~Dec 4 14:00Z |
 
-Checked Dec 4 08:16Z (mirror, `program jobs`): seed 25 (167645) COMPLETED,
-artifact A0956, 3000 cycles at 3.0, 36.6 CPU-h, job record
-`evidence/E0219/hatteras-167645.json`. Seed 24 at 2950, seed 26 at 2400 of
-3000 (~35 s/cycle, so seed 26 ends ~14:00Z). Audits clean, no slow episodes;
-recent 50-cycle amplitudes 1.0-1.1 in all three (not judged). All three run at
-~187 events per sphere per cycle at 3.0 (checker, from audit/counter
-differences); the summary's events_per_particle_cycle counts settling events
-too and is inflated (more for 26, which settled 300 cycles): take rates from
-the audit file or counter differences. Each job end starts the line; no timer.
+Checked Dec 4 09:17Z: seeds 25 (167645, A0956, 36.6 CPU-h) and 24 (167643,
+A0957, 37.1 CPU-h, job record `evidence/E0219/hatteras-167643.json`)
+COMPLETED, 3000 cycles at 3.0, audits all pass, no energy gains. Seed 26
+(167649) at 2500 of 3000 (~35 s/cycle, ends ~14:00Z); job end starts the
+line; no timer. Last 50-cycle amplitudes ~1.03-1.08 in 24 and 26 (not
+judged). All three run at ~187 events per sphere per cycle at 3.0 (checker,
+from audit/counter differences); the summary's events_per_particle_cycle
+counts settling events too and is inflated: take rates from the audit file
+or counter differences.
 
 Plan for judging (B0021, data volume): fetch ONE seed, copy its
 `out/jump/jump` folder into `sequel-data/tmp/L0021-e0219/<seed>`, delete
@@ -205,8 +205,8 @@ step-001-g3.0), compare with E0188 side by side; output
 
 ## Next
 
-1. E0219: seed 25 done (A0956); 24 and 26 end ~08:45Z and ~14:00Z (job end
-   wakes the line; nothing to do until all three are done); judge; if periodic
+1. E0219: seeds 25 (A0956) and 24 (A0957) done; 26 ends ~14:00Z (job end
+   wakes the line); judge all three; if periodic
    sides give squares in 2 of 3, walls decided E0188's outcome; otherwise
    this engine agrees with Moon's Fig. 4a after long runs.
 2. The onset part is answered for this engine (no hysteresis 1.8-2.1). A
@@ -218,4 +218,5 @@ step-001-g3.0), compare with E0188 side by side; output
    per geometry.
 4. Later: frictional onset loop (3.5 -> 2.1 -> 3.5) needs the nudge
    contact method; belongs with L0022.
-5. Take every record's `at` from `date -u`.
+5. Take every record's `at` from `date -u`; take the weekly CPU figure from
+   `program check`'s budget line (checker Dec 4).
