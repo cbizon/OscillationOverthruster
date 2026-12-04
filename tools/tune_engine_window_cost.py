@@ -42,7 +42,8 @@ def main():
         cpc = s["cpu_seconds"] / n
         peak = max(ev, key=ev.get)
         r = dict(seed=int(seed), source=rel, cycles=n, cpu_seconds_per_cycle_all=cpc,
-                 events_per_particle_cycle_all=all_mean, peak_cycle=peak, peak_events_per_particle=ev[peak],
+                 events_per_particle_cycle_all=all_mean,
+                 cpu_seconds_per_event_per_particle=cpc / all_mean, peak_cycle=peak, peak_events_per_particle=ev[peak],
                  median_events_per_particle=st.median(ev.values()), windows={},
                  summary=src(d / "summary.json"), audit=src(d / "audit.json"))
         for w, (lo, hi) in WINDOWS.items():
