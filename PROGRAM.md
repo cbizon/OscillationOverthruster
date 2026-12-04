@@ -599,6 +599,20 @@ instruction (make it faster, don't stall).
 - Movie: sequel-data/runs/E0220/figures/calm-vs-usual-8cycles.gif; pinned frames:
   lines/L0024/pinned/calm-vs-usual-frames.png. Waiting for Chris to look.
 
+### Dec 4 findings (L0020, grapenuts tuning done: stiffness 1e10 with 20 kicks; started by the service, Dec 4 07:55Z)
+
+- The last run, Gamma 5 seed 2 at 60,000 spheres, completed 120 cycles with
+  no slowdown at 789 CPU seconds per cycle (E0229). Stiffness 1e10 with 20
+  kicks per contact time now has three surviving seeds at every condition and
+  is the cheapest setting that passes every check.
+- One seed of every check costs 33.3 CPU hours; Gamma 5 at 60,000 spheres is
+  524 to 789 CPU seconds per cycle across seeds. No energy-gaining
+  collisions; 0.17 to 1.8 percent of spring contacts end with a small net
+  gain, at most 0.03 percent of the contacts' net loss.
+- Next: nothing to run. Closing the line, and the seed-spread rule used at
+  60,000 spheres, Gamma 6 (D0197), are put to Chris. Summary:
+  `sessions/2026-12-04-L0020-2.json`.
+
 ### Dec 4 findings (L0020, second Gamma 5 seed at 60,000 spheres survives; started by the service, Dec 4 06:50Z)
 
 - Seed 3 of stiffness 1e10 with 20 kicks at 60,000 spheres, Gamma 5, f* 0.44
