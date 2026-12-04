@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-03",
+  "line_id": "L0028",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "Chris's three new requests were not answered. His reply on the dashboard was committed to main three minutes before this run started, but the run's branch had been cut from main fifteen minutes earlier, so the run never saw it. Nothing was compared under the linear restitution law, the harder test cases were not run with it, and the nudge engine was not tested. The run instead fixed what the previous review found, and that part checks out: the stored data matches its records, a lone ball slow enough does stall both engines, and two balls stacked on the plate come to rest in finite time in exact arithmetic. Two things are worded more strongly than the evidence: 'exactly when' for the lone-ball threshold, and the pair's rest after the freeze, which is an extrapolated lower bound and not a computed value.",
+  "findings": [
+    {
+      "title": "Chris's dashboard reply, with three new requests and a ruling on the words 'collapse' and 'stall', never reached this run, and none of the three was done.",
+      "detail": "Chris's reply to the line's open question was committed to main at 03:30:38 (in lines/L0028/instruction.md). The run started at 03:33:29 on a branch cut from main at 03:15, and main was merged in only at 04:31:20, after the summary was written. The registration commit does not contain the reply. So the summary says 'instruction: none', answers only the four opening items, and the progress notes still list Chris's question as 'still open, default applied: yes'. Chris asked for three things. First, the two-ball exact calculation under both the paper's law and a linear law (1 - e = 0.3 u), vertical and then oblique, with each case called a collapse or a stall, and for a stall the event count and lowest impact speed compared with the elastic floor. Second, the five harder test cases run with the linear law, contact method off, on main's plate search. Third, the squeezed ball and the stalled pairs put in the nudge engine, to test his estimate of a settling speed near 5e-6. The run did the vertical two-ball calculation under the paper's law only, because it was already in the line's plan. The linear law and the nudge test were not touched. The run did, by chance, cover his 'also fix what the checker found' list. This is a failure in the machinery that starts runs, not the agent's judgement, but the line's state, next and closes_when now ignore Chris's instruction.",
+      "action": "Next run: read the merged instruction.md and do Chris's three items in his order. Use his definitions: a collapse is flight times summing to a finite time before lift-off; a stall is a finite number of events before lift-off. Rewrite next and closes_when around them, and close the question Chris answered. Separately, the runner should merge main into a line's branch at start so a reply sent minutes before a run reaches it."
+    },
+    {
+      "title": "The run uses 'stall' for what Chris calls a collapse.",
+      "detail": "The summary and the line's state say a lone ball 'stalls both engines exactly when the paper's model brings it to rest'. In Chris's words a stall can be waited out and a collapse cannot. The cases described, where the exact model reaches rest through infinitely many bounces inside the window, are collapses. What the engines do there (hit the five-million-event cap, or stop on a plate overlap) is a consequence of the collapse, not a stall in his sense. Chris's ruling arrived in the reply the run did not see, so the wording is understandable. But the state Chris reads now uses the word against his definition.",
+      "action": "Reword the state, the pinned explanation and the next summary. 'Collapse' for the exact model reaching rest before lift-off. A plain description for what the engine does: event cap reached, overlap stop, frozen time."
+    },
+    {
+      "title": "'Exactly when the exact model rests inside the window' is stronger than the runs show.",
+      "detail": "The threshold rests on one ball (ball 68): five starts finish and three stall, and all eight agree with the exact model's rest time. Ball 5 contradicts the one-to-one match in both directions. Its starts below the elastic floor (impact speeds 5e-10, 1.3e-10 and 1.2e-11) collapse inside the window in exact arithmetic, yet main's engine finishes them by bouncing on round-off. The summary says this. The test layers' engine also stopped on a plate overlap from impact speed 3.6e-8, whose exact rest (7.64) falls after the cycle end. The evidence reading mentions this, but the summary's 'exactly' does not. The window is also the run's own choice, the end of the cycle rather than lift-off (D0265).",
+      "action": "State it as: for ball 68, above the elastic floor, the engines fail in the three starts where the exact model collapses within the cycle and finish in the five where it does not. Add that the test layers' engine can also stop on an overlap when the exact rest comes later."
+    },
+    {
+      "title": "The pair's rest 'two to five thousandths after the freeze' is an extrapolated lower bound from a made-up configuration, not a computed value.",
+      "detail": "The evidence's squeezed-state entry takes only the bottom ball's impact speed at the freeze (about 5e-14 and 2e-14). It extrapolates to rest with the vertical stack's fitted rate (0.0796) and ignores the top ball's energy, which the note says 'would only add time'. The two-ball calculations themselves start from made-up states at the stall phase, not from the stalled pairs (D0264). The conclusion that the freeze comes before the exact rest holds, because the figure is a lower bound. But the state's line 'the engines stop 0.002 to 0.01 time units before the exact model would have the ball at rest, alone or in a vertical pair' reads as a computed result for the real pair.",
+      "action": "Call it 'at least' and 'extrapolated' in the state and the pinned explanation. Or start the two-ball calculation from the vertical projection of the stalled pairs' states, as the registration's method said it would."
+    },
+    {
+      "title": "The line's state, next and closes_when were written without Chris's instruction, and they lean on a default he did not give.",
+      "detail": "The sixth statement of the state ('Proposed fix direction: capture the ball onto the plate ... which is the model's own end state') and closes_when ('keeps going ... if Chris does not accept lasting contact as the model's end state') rest on the default applied to his question. His reply neither accepts nor rejects capture. It asks first whether a linear law turns the collapse into a stall, and whether the collapse is why the nudge works. The next field plans the oblique pair and a capture rule, and leaves out the linear-law and nudge work he asked for.",
+      "action": "Rewrite the state, next and closes_when at the next run once Chris's three items are under way."
+    }
+  ],
+  "checked": [
+    "All 137 files in the experiment's data folder (A0934) match the sizes and SHA-256 sums in the evidence file, and no file in the folder is unlisted.",
+    "The lone-ball table in the evidence gives the numbers the summary quotes: ball 68 finishes from impact speeds 2.3e-4 down to 1.2e-5. From 3.8e-6 and 2.8e-6, main reaches the five-million-event cap and the test layers' engine stops on a plate overlap, with exact rest at 7.37 and 7.30.",
+    "Last review's first challenge is answered: the summary, the state and the pinned explanation now say a lone ball does stall the engines once it is slow enough, and the 9.7e-7 start is in the evidence.",
+    "Last review's patch challenge is answered: main's two plate-search choices are committed as a patch file on the method/collapse branch, and the patched run reproduces main's 1,647,766 plate events.",
+    "Last review's elastic-floor challenge is answered: the engine's collision was called directly across the whole speed range. The floor is about 2e-9 at the stalls' plate speed, close to the earlier estimate of 3e-9, and the band from 0.01 to 1 now matches the law.",
+    "Last review's energy-gain challenge is answered: main's round-off speed gain is measured for both squeezed lone balls, with bounce energy growing from about 1e-27 to between 1e-16 and 4e-15.",
+    "The two-ball runs record what the summary says. Three of four starts fall below the stop energy before lift-off after about 34 million plate and 34 million pair collisions, at fitted rates 0.078 to 0.082 against 0.039 for one ball with the same code, with no gap clamps.",
+    "The registration was committed at 03:36, before the first run. Record times typed ahead of the clock are corrected by an appended decision (D0266), not by edits.",
+    "The run proposed no claims, and the line has no claims or blockers of its own open.",
+    "program check passes. Its two warnings concern other lines' data folders, and the latest approval is from December 2.",
+    "The data folder is 3.9 GB of a 15 GB limit and 56 GB of disk is free against a 40 GB floor. Scratch holds only another line's folder, no job of this line is in the active-jobs file, and nothing of this line's was written outside the program's folders."
+  ],
+  "reviews": [],
+  "answers": [
+    {
+      "asked": "Find the problematic ball",
+      "verdict": "answered",
+      "finding": "Carried over unchanged from the first run, which the previous review found answered."
+    },
+    {
+      "asked": "create a single ball simulation that isolates the problem",
+      "verdict": "answered",
+      "finding": "Now answered as asked: a lone ball from its own slow states stalls both engines, and the earlier 'never stalls' is withdrawn. The threshold for ball 68 lies between impact speeds of 1.2e-5 and 3.8e-6. 'Exactly when' overstates how general this is (see findings)."
+    },
+    {
+      "asked": "Then show me the sequence of events",
+      "verdict": "answered",
+      "finding": "Unchanged pinned explanation and figure, with the lone-ball and two-ball results added."
+    },
+    {
+      "asked": "And confirm for me that we're using the model of e that goes to 1 at low velocities.",
+      "verdict": "answered",
+      "finding": "Confirmed again by calling the engine's collision directly at every speed from 1e-13 to 1. The elastic floor is corrected to about 2e-9."
+    },
+    {
+      "asked": "Chris's reply of Dec 3, item 1: two-ball exact calculation, vertical then oblique, under the paper's law and a linear law (1 - e = 0.3 u); collapse or stall, events and lowest impact speed against the elastic floor.",
+      "verdict": "partly",
+      "finding": "Done for the vertical stack under the paper's law only, from made-up starts. There is no linear-law case and no oblique case, and nothing is labelled collapse or stall in Chris's sense. The run did not see the request."
+    },
+    {
+      "asked": "Chris's reply of Dec 3, item 2: the harder test cases with the linear law, contact method off, no nudge, main's plate search; show first where the laws first differ.",
+      "verdict": "not_answered",
+      "finding": "Not started; the run did not see the request."
+    },
+    {
+      "asked": "Chris's reply of Dec 3, item 3: is the collapse why the nudge works? Squeezed ball and stalled pairs in the nudge engine, against the settling speed of about 5e-6.",
+      "verdict": "not_answered",
+      "finding": "Not started; the run did not see the request."
+    },
+    {
+      "asked": "Chris's reply of Dec 3: also fix what the checker found (restate the lone ball, add the 9.7e-7 run, commit the plate-search patch).",
+      "verdict": "answered",
+      "finding": "All three done, from the previous review rather than from Chris's reply."
+    }
+  ],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started 29 seconds after its scheduled time and committed after 58 minutes, inside its 120-minute limit. The CPU-hour figure of five is an upper bound from wall time, honestly labelled. The machine did not limit the science; the run's real limit was that it started from a branch without Chris's latest instruction.",
+    "discrepancies": [
+      "The worker is a Linux machine without pmset or ps, so sleep, wake and process CPU time cannot be checked. The summary says so.",
+      "The summary reports a minute or two with thirteen single-core processes against the ten-core limit, stopped and rerun. This could not be checked after the fact."
+    ]
+  }
+}
