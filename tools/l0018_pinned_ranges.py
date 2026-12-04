@@ -91,9 +91,15 @@ p = R / "evidence" / "E0149-results.json"
 e149 = json.load(open(p)) if p.exists() else {}
 res = {l["f_star"]: l for l in e149.get("loops", [])}
 prog = {q["f_star"]: q for q in e149.get("in_progress", [])}
-L.append("Width 100 completed all 213 steps at every f*. No step has stopped at width 200 either. Seven width-200 loops were "
-         "cancelled when they passed the 100 CPU-hour per-run limit and are being run to the end from their last completed "
-         "step (E0149, friction set to zero at run time in the main engine); a row says \"running again\" until its loop is collected.")
+if len(res) == 7 and all(l["complete"] for l in res.values()):
+    L.append("Width 100 completed all 213 steps at every f*, and so did width 200: no step stopped at either width. Seven "
+             "width-200 loops were cancelled when they passed the 100 CPU-hour per-run limit and were then run to the end "
+             "from their last completed step (E0149, friction set to zero at run time in the main engine); their CPU-hours "
+             "add the run before the cancel and the run after it.")
+else:
+    L.append("Width 100 completed all 213 steps at every f*. No step has stopped at width 200 either. Seven width-200 loops were "
+             "cancelled when they passed the 100 CPU-hour per-run limit and are being run to the end from their last completed "
+             "step (E0149, friction set to zero at run time in the main engine); a row says \"running again\" until its loop is collected.")
 L.append("")
 L.append("| f* | width 200 | last completed step (Gamma, leg) | CPU-hours | cost a step, width 200 over width 100 (median up) |")
 L.append("|---|---|---|---|---|")

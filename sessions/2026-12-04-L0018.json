@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0018",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the last resumed friction-off loop in the wider box (f* 0.27) ended. It finished all 213 steps with no stop, friction zero in every resumed step and no step near its CPU cap, so all ten friction-off loops at width 200 are now complete, as at the paper's width, and the resume experiment's outcome is written as supported. Where the pattern appears, the line's registered test, is still unmeasured at either width.",
+ "experiments": [
+  {
+   "experiment_id": "E0149",
+   "question": "Do the seven friction-off loops at width 200 that were cancelled at the per-run CPU limit reach the end of their loop when resumed, as at width 100?",
+   "what_was_done": "Collected the last of the seven resumed loops (f* 0.27, Hatteras job 166359) from the mirror, ran the four collection checks, added totals over the seven loops to the evidence file, regenerated the pinned working-ranges table and wrote the experiment's outcome.",
+   "result": "The f* 0.27 loop completed all 213 steps with no stop. Its 127 resumed steps all ran with friction zero; the first resumed step cost 0.82 times as much a cycle as the step before the cancel; the costliest resumed step used 2.29 of its 4 CPU-hours; the whole loop used 210.5 CPU-hours, about 10.6 times the width-100 cost a step going up and 6.9 times going down. Over all seven resumed loops: 497 resumed steps, none stopped, no energy gain or audit failure, 361 CPU-hours on Hatteras.",
+   "takeaway": "The friction-off model runs the whole loop from Gamma 1.7 to 7.0 and back at width 200 for every one of the ten driving frequencies, just as at width 100, at about ten times the cost a step. The prediction of the resume experiment holds. The comparison the experiments were registered on, where the pattern first appears, still needs an onset rule."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Record a rule for where the pattern appears (the dominant spectral ring at the pattern wavelength in sphere diameters) and measure it at both widths for all three width-200 passes as one Hatteras job next to the run folders.",
+   "rationale": "All three passes are registered on pattern onset, not on how far a loop reaches; with every loop now ended, the test can be applied to all models at once."
+  },
+  {
+   "direction": "Write E0074's outcome over all ten friction-off loops together with that onset test, rather than a separate range-only outcome.",
+   "rationale": "E0074's registered test is the onset; a range-only outcome would answer a question it was not registered on. Its completion facts are already in the resume experiment's outcome."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1777.61,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T16:01:00Z",
+  "actual_start": "2026-12-04T16:01:00Z",
+  "ended": "2026-12-04T16:08:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 35.9,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. This run started no jobs and used no local CPU; the job it collected used 109.3 CPU-hours on Hatteras, making the f* 0.27 loop 210.5 CPU-hours, past the 100 CPU-hour per-run limit as Chris allowed on Nov 29. Weekly CPU is program check's figure, 1777.6 of 10000 (18%), below 50%. Host is Linux: pmset is unavailable, so sleep was not measured; cores_available is 40 minus the one-minute load average from /proc/loadavg (4.12). sequel-data is 3.8 GB of 15; this run wrote nothing to the shared scratch folder (B0014)."
+ }
+}

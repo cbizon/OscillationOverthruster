@@ -726,6 +726,17 @@ instruction (make it faster, don't stall).
   there (E0212), to say whether the 1e8 excess is outside the engine's
   spread, and grapenuts at stiffness 1e10 with 20 kicks (E0213) are running.
 
+### Dec 4 findings (L0018, started by the service for job hatteras-166359)
+
+No instruction. Session summary: `sessions/2026-12-04-L0018.json`.
+The last resumed friction-off loop in the width-200 box (f\* 0.27, E0149)
+finished all 213 steps with no stop; its 127 resumed steps ran with friction
+zero, the costliest at 2.29 of 4 CPU-hours; whole loop 210.5 CPU-hours.
+All ten width-200 friction-off loops are complete, none stopped, as at width
+100, and E0149's outcome is written: supported
+(`evidence/E0149-results.json`). Next for L0018: an onset rule, then the
+registered onset test at both widths. Nothing is running for this line.
+
 ### Dec 3 findings (L0018, started by the service for job hatteras-166357)
 
 No instruction. Session summary: `sessions/2026-12-03-L0018.json`.
