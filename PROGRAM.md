@@ -1569,6 +1569,20 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f\* 0.33 loop finished: no gap anywhere (ran Dec 4 12:48Z)
+
+Started by the service (job 167998, E0259, ended). Summary: `sessions/2026-12-04-L0017-2.json`.
+
+- Current state: the f\* 0.33 loop's last two way-down steps (Gamma 1.65 and
+  1.6) settled flat in 200 cycles, gaps +0.005 and +0.003 D over the last 100
+  cycles (E0259, 7.4 CPU-hours). The whole 25-step loop has no gap above
+  0.053 D; copied steps unchanged (46 checksums match). Evidence
+  `evidence/E0259-results.json`, `evidence/E0259-shape.json`; both pinned
+  figures redrawn with the whole loop. The rest of the line's state is as in
+  the run below.
+- Next: the four runs measuring the f\* 0.27 hysteresis window (E0260) are
+  still running on Hatteras and restart the line when they end.
+
 ### L0017 (slow loops), long runs at the square frequencies collected: the gaps hold (ran Dec 4 05:08Z)
 
 Started by the service (six job ends). Summary: `sessions/2026-12-04-L0017.json`.
