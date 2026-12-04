@@ -200,17 +200,23 @@ def big_text():
               f"| Gamma 5, f* 0.44 | no baseline | {cost('grapenuts', 1e10, 20, 5).replace('-', 'running')} | "
               f"{cost('grapenuts', 1e8, 20, 5)} | {cost('grapenuts', 1e8, 10, 5).replace('-', 'running')} |",
               "", "Stiffness 1e10 with 320 kicks (seed 1) cost 254 CPU seconds per cycle at Gamma 6."]
-    wf = ev / "L0020-engine-g6-window-cost-2026-12-03.json"
-    if wf.exists():
+    wfs = sorted(ev.glob("L0020-engine-g6-window-cost-*.json"))
+    if wfs:
+        wf = wfs[-1]
         w = sorted(json.loads(wf.read_text())["runs"], key=lambda r: r["seed"])
         lines += ["", "Sequel's engine at Gamma 6 runs in bursts: in each seed a few cycles take far more events (collisions and other scheduled updates) "
                   "than the rest, so its cost per cycle depends on which cycles are averaged. Its runs record only "
                   "total CPU time, so the cost over a window of cycles is estimated from the events counted in "
-                  "every cycle (CPU time taken as proportional to events).", "",
-                  "| engine seed | whole run | cycles 20-120 (estimated) | cycles 60-120 (estimated) | "
-                  "busiest cycle (events per sphere; median cycle) |", "|---|---|---|---|---|"]
+                  "every cycle (CPU time taken as proportional to events). That assumption is rough: whole-run CPU "
+                  "seconds per event per sphere differ between seeds by about a fifth (0.18 to 0.24), lowest in seed 5, "
+                  "the run with the largest burst. Settled, the engine costs about 21 CPU seconds per cycle; the "
+                  "windowed estimates carry about 20 percent uncertainty from the assumption "
+                  f"({wf.relative_to(HERE)}).", "",
+                  "| engine seed | whole run | CPU seconds per event per sphere (whole run) | cycles 20-120 (estimated) | cycles 60-120 (estimated) | "
+                  "busiest cycle (events per sphere; median cycle) |", "|---|---|---|---|---|---|"]
         for r in w:
             lines.append(f"| {r['seed']} | {r['cpu_seconds_per_cycle_all']:.0f} ({r['cycles']} cycles) | "
+                         f"{r['cpu_seconds_per_cycle_all'] / r['events_per_particle_cycle_all']:.3f} | "
                          f"{r['windows']['20-120']['est_cpu_seconds_per_cycle']:.0f} | "
                          f"{r['windows']['60-120']['est_cpu_seconds_per_cycle']:.0f} | cycle {r['peak_cycle']} "
                          f"({r['peak_events_per_particle']:,.0f}; {r['median_events_per_particle']:.0f}) |")

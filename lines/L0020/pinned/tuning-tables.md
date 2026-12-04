@@ -1,6 +1,6 @@
 # Grapenuts tuning: results per setting
 
-Updated 2026-12-03 07:43Z from evidence/L0020-judge-2026-12-03.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
+Updated 2026-12-04 06:52Z from evidence/L0020-judge-2026-12-03.json, drawn by tools/tune_tables.py. Grapenuts is the separate code under evaluation; lasting contacts in it become springs applied as small kicks. Only two of its settings change here: the spring stiffness and the kicks per contact time (time steps per spring contact). All runs: 120 drive cycles on Hatteras; 2D layers 100 sphere diameters wide with depth x 100 spheres; 3D case Gamma 5, f* 0.44, 2400 spheres, width 20.
 
 Columns: **survived** = cycles completed of 120 (slow episodes in brackets). **bulk** = the referee's rule (each quantity's 100-cycle mean, cycles 20 to 120, within 3.62 block standard deviations of a 10-block baseline) against sequel's unmodified engine; 'no baseline yet' where no run of sequel's engine or of the 1998 C code has completed the condition. **worst** = the bulk quantity furthest from the baseline, in block standard deviations, with grapenuts' and the baseline's means. **net** and **cycles** = energy error (energy change minus all booked energy flows, springs' dissipation counted) as a fraction of the booked throughput: summed over the run, and the smallest and largest single cycle; negative is a loss. **gaining contacts** = share of whole spring contacts that ended with more energy than they started with. **overlap** = largest overlap, in sphere diameters. **CPU** = CPU seconds per cycle, grapenuts then the baseline engine at the same condition on Hatteras.
 
@@ -28,19 +28,19 @@ Survival and CPU seconds per cycle on Hatteras (one value per seed). Every grape
 |---|---|---|---|---|
 | Gamma 6, f* 0.84 | 60 (seed 1), 38, 21, 153, 84 | 45, 43, 45 | 139, 142, 150 | 86, 87, 69 |
 | Gamma 3, f* 0.44 | stops in cycle 1 (3 seeds); no baseline | 68, 62, 62 | 190 | 95 |
-| Gamma 5, f* 0.44 | no baseline | 524 | 1056 | 479 |
+| Gamma 5, f* 0.44 | no baseline | 524, 756 | 1056 | 479 |
 
 Stiffness 1e10 with 320 kicks (seed 1) cost 254 CPU seconds per cycle at Gamma 6.
 
-Sequel's engine at Gamma 6 runs in bursts: in each seed a few cycles take far more events (collisions and other scheduled updates) than the rest, so its cost per cycle depends on which cycles are averaged. Its runs record only total CPU time, so the cost over a window of cycles is estimated from the events counted in every cycle (CPU time taken as proportional to events).
+Sequel's engine at Gamma 6 runs in bursts: in each seed a few cycles take far more events (collisions and other scheduled updates) than the rest, so its cost per cycle depends on which cycles are averaged. Its runs record only total CPU time, so the cost over a window of cycles is estimated from the events counted in every cycle (CPU time taken as proportional to events). That assumption is rough: whole-run CPU seconds per event per sphere differ between seeds by about a fifth (0.18 to 0.24), lowest in seed 5, the run with the largest burst. Settled, the engine costs about 21 CPU seconds per cycle; the windowed estimates carry about 20 percent uncertainty from the assumption (evidence/L0020-engine-g6-window-cost-2026-12-04.json).
 
-| engine seed | whole run | cycles 20-120 (estimated) | cycles 60-120 (estimated) | busiest cycle (events per sphere; median cycle) |
-|---|---|---|---|---|
-| 1 | 60 (1020 cycles) | 138 | 217 | cycle 291 (35,270; 123) |
-| 2 | 38 (120 cycles) | 42 | 57 | cycle 89 (11,702; 64) |
-| 4 | 21 (120 cycles) | 21 | 21 | cycle 7 (146; 65) |
-| 5 | 153 (120 cycles) | 17 | 17 | cycle 3 (89,411; 65) |
-| 6 | 84 (120 cycles) | 96 | 145 | cycle 89 (31,936; 64) |
+| engine seed | whole run | CPU seconds per event per sphere (whole run) | cycles 20-120 (estimated) | cycles 60-120 (estimated) | busiest cycle (events per sphere; median cycle) |
+|---|---|---|---|---|---|
+| 1 | 60 (1020 cycles) | 0.200 | 138 | 217 | cycle 291 (35,270; 123) |
+| 2 | 38 (120 cycles) | 0.203 | 42 | 57 | cycle 89 (11,702; 64) |
+| 4 | 21 (120 cycles) | 0.229 | 21 | 21 | cycle 7 (146; 65) |
+| 5 | 153 (120 cycles) | 0.183 | 17 | 17 | cycle 3 (89,411; 65) |
+| 6 | 84 (120 cycles) | 0.236 | 96 | 145 | cycle 89 (31,936; 64) |
 
 ## Overview
 
