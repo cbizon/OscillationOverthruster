@@ -879,6 +879,24 @@ method is stopped. Summary: `sessions/2026-12-01-L0009-2.json`.
   search books 3.3e-15 inside the plate, which the overlap check refuses
   (D0185).
 
+### L0021 (checking Moon et al. 2004): with periodic sides, Moon's squares jump test gives stripes, no squares (ran Dec 4 14:15Z)
+
+Started by the service (job 167649 ended). Summary: `sessions/2026-12-04-L0021-3.json`.
+
+- Squares jump test with periodic sides (E0219), three seeds, 3000 cycles at
+  Gamma 3.0, f* 0.27, no friction: no seed forms squares. All three form
+  stripes half the box apart that keep their direction for the whole run and
+  wander slowly (about 2 D per 100 cycles), with weaker heaps across them,
+  like Moon's "unstable stripe-like structure". The registered rule says
+  "Moon supported"; its moving threshold (correlation 0.5 at 100 cycles)
+  sits just above the measured 0.39 to 0.44, so the stripe analysis (added
+  after the data) carries the description. With side walls (E0188) the
+  same test gave two fully rearranging seeds and one of standing squares.
+- All three seeds chose the same stripe direction; a direction bias of the
+  periodic engine is untested.
+- No runs left. The onset disagreement waits on a second contact method
+  (L0022); asked Chris whether to pause the line.
+
 ### L0021 (checking Moon et al. 2004): second of three periodic-sides jump-test seeds finished (ran Dec 4 09:17Z)
 
 Started by the service (job 167643 ended). Summary: `sessions/2026-12-04-L0021-2.json`.

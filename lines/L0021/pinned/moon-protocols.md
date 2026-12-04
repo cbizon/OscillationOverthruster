@@ -1,6 +1,6 @@
 # Moon, Swift and Swinney (2004) and this program: protocols side by side
 
-As of 2 December 2026, 19:40 UTC. Sources: S. J. Moon, J. B. Swift and H. L. Swinney,
+As of 4 December 2026, 14:40 UTC. Sources: S. J. Moon, J. B. Swift and H. L. Swinney,
 "Role of friction in pattern formation in oscillated granular layers",
 Phys. Rev. E 69, 031301 (2004), arXiv cond-mat/0308541, read from the
 rendered pages including the figures (`evidence/E0188-moon-conditions.json`);
@@ -50,11 +50,11 @@ could still favour a square pattern.
 
 | | Moon et al. (2004) | This program (L0021) |
 | --- | --- | --- |
-| Layer | 65500 spheres, 100 D by 100 D, periodic sides, H about 6 D | 65500 spheres, 100 D by 100 D, depth 5.92 D; side walls (done), periodic sides (running) |
+| Layer | 65500 spheres, 100 D by 100 D, periodic sides, H about 6 D | 65500 spheres, 100 D by 100 D, depth 5.92 D; with side walls, and again with periodic sides |
 | Squares case | jump from flat to Gamma 3.0, f* 0.27: with friction squares in 20 cycles; without, "an unstable stripe-like structure slowly forms"; last frame shown at **80 cycles** | flat at Gamma 1.5, then jump to Gamma 3.0, f* 0.27, run for **3000 cycles**, three seeds |
 | Stripes case | Gamma 3.0, f* 0.44: stripes form slowly without friction (last frame 132 cycles) | not repeated (this engine also makes stripes there) |
 | Hexagons case | Gamma 4.0, f* 0.40: moving peaks, sometimes stripes, sometimes cells (last frame 198 cycles) | not repeated yet |
-| Found | "only stripe patterns are stable" without friction; the squares case gives "an unstable stripe-like structure", which "in larger containers" becomes like the disordered pattern of their Fig. 3 | squares near onset at f* 0.27 and 0.30 in L0017's runs (Gamma 1.85 to 2.6); squares jump test with side walls, after 3000 cycles: two of three seeds a rearranging pattern (heaps half the box apart that keep moving, no squares), one seed standing squares from cycle 500 on; at cycle 80 all three rearranging. Periodic sides: running |
+| Found | "only stripe patterns are stable" without friction; the squares case gives "an unstable stripe-like structure", which "in larger containers" becomes like the disordered pattern of their Fig. 3 | squares near onset at f* 0.27 and 0.30 in L0017's runs (Gamma 1.85 to 2.6); squares jump test with side walls, after 3000 cycles: two of three seeds a rearranging pattern (heaps half the box apart that keep moving, no squares), one seed standing squares from cycle 500 on; at cycle 80 all three rearranging. With periodic sides, after 3000 cycles: no squares in any of three seeds; all three form stripes half the box apart (about 40% of the height variation in the stripe mode, about 10% in the crossing one), which keep their direction for the whole run and wander slowly (about 2 D per 100 cycles), with weaker heaps across them; height maps 100 cycles apart correlate about 0.4 |
 
 Their Fig. 3 (181390 spheres, 200 D by 200 D, Gamma 3.0, f* 0.27): a square
 pattern made with friction loses order within about 20 cycles once the
@@ -68,7 +68,7 @@ to 0.5; last frame at 90 cycles.
    cycles a step.
 2. **Where in Gamma.** Their square test is at Gamma 3.0, far above onset;
    this engine's squares were seen near onset (Gamma 1.85 to 2.6).
-3. **Side walls versus periodic sides** (above).
+3. **Side walls versus periodic sides** (above). In the squares jump test they change the pattern: with periodic sides all three seeds formed slowly wandering stripes, close to Moon's "unstable stripe-like structure", and a pattern amplitude (the noise-corrected size of the surface height pattern, in D) of about 1.05; with walls two seeds formed a pattern that rearranged completely (amplitude about 1.4) and one formed standing squares (about 1.95). Three seeds each, so one squares seed against none is not by itself a difference.
 4. **Jump versus ramp.** Their test jumps from flat; this program's squares
    formed while Gamma was stepped.
 5. **Starting state of the jump test.** Moon shook the layer flat at a

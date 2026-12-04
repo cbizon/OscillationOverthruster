@@ -149,29 +149,32 @@ Nov 30 17:42Z. No line instruction file yet.
 - Seed 21 fails the settle rule at the end but has no trend (steady ~1.4 from cycle 500; see Dec 3 review below). Jump after 200,
   250, 250 cycles. 136.0 CPU-h. Audits clean.
 
-## Jobs in flight (Hatteras)
+## E0219 result (collected Dec 4 14:20Z)
 
-| experiment | jobs | what | started | expected end |
-| --- | --- | --- | --- | --- |
-| E0219 | 167643 (seed 24), 167645 (25), 167649 (26) | squares jump test with periodic sides: periodic branch 525065f, SEQUEL_PERIODIC=1, square box, otherwise as E0188 (N 65500, L 100, depth 5.92, f* 0.27, 1.5 -> 3.0, 3000 cycles, SEQUEL_MU=0); line commit 41823ce | Dec 2 19:28Z | seeds 24, 25 ~Dec 4 10:30Z; seed 26 ~Dec 4 14:00Z |
+- Periodic-sides squares jump test, seeds 24 (A0957, 37.1 CPU-h), 25 (A0956,
+  36.6), 26 (A0962, 42.6); 116.4 CPU-h. All 3000 cycles, audits pass, no
+  gains, worst residual 2.2e-12. fields.npz checksums match manifests.
+- Fetched folder is `<A>/<timestamp>/out/jump` (NOT doubled this time).
+  Copied without checkpoint*.npz (~90 MB per seed) into
+  `sequel-data/tmp/L0021-e0219/<seed>`; each fetch is ~470 MB with the code
+  tree, so fetch one at a time when disk is short.
+- `evidence/E0219-results.json` by `tools/l0021_e0188_shapes.py` unchanged
+  (it hard-codes experiment_id E0188: corrected afterwards, audit summary and
+  wall comparison added by hand-run python, noted in the file's `note`).
+  Verdict "Moon supported": all three "mixed", corr_100 0.39/0.44/0.41 < 0.5.
+  Threshold-sensitive here (below 0.39 -> "neither"); said in the outcome.
+- `evidence/E0219-drift.json` by `tools/l0021_e0219_drift.py OUT
+  SEED=fields.npz@A...` (added after data): (0,2) stripe mode 38-41% of
+  height variance in every 500-cycle block, crossing (2,0) 9-13%; stripe
+  position wanders rms 2.1-2.6 D per 100 cycles. So: persistent slowly
+  wandering stripes ("unstable stripe-like", like Moon).
+- All three seeds chose (0,2), the same direction: untested direction bias.
+- Amplitude 1.03-1.06 (walls: 1.40, 1.42, squares 1.95).
+- Pinned `moon-protocols.md` updated with this.
 
-Checked Dec 4 09:17Z: seeds 25 (167645, A0956, 36.6 CPU-h) and 24 (167643,
-A0957, 37.1 CPU-h, job record `evidence/E0219/hatteras-167643.json`)
-COMPLETED, 3000 cycles at 3.0, audits all pass, no energy gains. Seed 26
-(167649) at 2500 of 3000 (~35 s/cycle, ends ~14:00Z); job end starts the
-line; no timer. Last 50-cycle amplitudes ~1.03-1.08 in 24 and 26 (not
-judged). All three run at ~187 events per sphere per cycle at 3.0 (checker,
-from audit/counter differences); the summary's events_per_particle_cycle
-counts settling events too and is inflated: take rates from the audit file
-or counter differences.
+## Jobs in flight
 
-Plan for judging (B0021, data volume): fetch ONE seed, copy its
-`out/jump/jump` folder into `sequel-data/tmp/L0021-e0219/<seed>`, delete
-tmp/fetch/<A>, next seed; run the shape tool on all three; empty the copies.
-
-Judge with `tools/l0021_e0188_shapes.py` (step folder names are the same:
-step-001-g3.0), compare with E0188 side by side; output
-`evidence/E0219-results.json`, pictures `evidence/E0219-pictures/`.
+- None.
 
 ## Timers
 
@@ -205,17 +208,15 @@ step-001-g3.0), compare with E0188 side by side; output
 
 ## Next
 
-1. E0219: seeds 25 (A0956) and 24 (A0957) done; 26 ends ~14:00Z (job end
-   wakes the line); judge all three; if periodic
-   sides give squares in 2 of 3, walls decided E0188's outcome; otherwise
-   this engine agrees with Moon's Fig. 4a after long runs.
-2. The onset part is answered for this engine (no hysteresis 1.8-2.1). A
-   physical claim ("Moon's frictionless hysteresis is not reproduced")
-   needs a second contact method or insensitivity; not proposed yet; waits
-   on L0022's nudge method.
-3. Before any frictional run on the periodic branch: repeat the checker's
+1. No runs planned. The onset disagreement (no hysteresis here) needs a
+   second contact method: waits on L0022's nudge method. Asked Chris
+   (Dec 4 run 3) whether to pause the line until then; default: keep it
+   open with no runs.
+2. Before any frictional run on the periodic branch: repeat the checker's
    stall comparison (sequel-data/checker/L0021-2/probe3.py) with >= 10 seeds
    per geometry.
+3. Possible: stripe-direction bias of the periodic engine (many seeds,
+   small periodic box), only if another line needs it.
 4. Later: frictional onset loop (3.5 -> 2.1 -> 3.5) needs the nudge
    contact method; belongs with L0022.
 5. Take every record's `at` from `date -u`; take the weekly CPU figure from

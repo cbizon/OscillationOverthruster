@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0021",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the last of the three periodic-sides runs of Moon's squares jump test finished, so all three were judged. With periodic sides, as Moon had, no seed formed squares after 3000 cycles: all three formed stripes half the box apart that kept their direction and wandered slowly, much like Moon's 'unstable stripe-like structure'; with side walls the same test had given one squares seed and two seeds whose pattern rearranged completely. The onset-loop disagreement with Moon remains and waits on a second contact method.",
+ "experiments": [
+  {
+   "experiment_id": "E0219",
+   "question": "Does Moon's squares jump test (a flat layer switched from Gamma 1.5 to 3.0 at f* 0.27, no friction, run three thousand cycles), with periodic sides as Moon had, give standing squares or stripes and rearranging patterns, and does it differ from the same test with side walls?",
+   "what_was_done": "Fetched the three finished runs one at a time, checked the height-field files against the recorded checksums, and judged them with the same shape tool and rule used for the side-wall test. Then, after seeing the result, followed the strength and position of the two half-box modes through each whole run to tell whether the pattern was moving stripes or something else.",
+   "result": "No seed formed squares. The registered rule labels all three 'mixed' and counts them as moving, because their height maps correlate only about four tenths with themselves a hundred cycles later (the rule's limit is one half); with side walls that correlation was five hundredths for the rearranging seeds and eight tenths for the squares seed. The added analysis shows what the pattern is: in all three seeds about forty percent of the height variation sits in one stripe mode, with the stripes half the box apart, and about ten percent in the crossing mode, in every five-hundred-cycle stretch of the run; the stripes keep their direction throughout and drift about two sphere diameters per hundred cycles against a fifty-diameter stripe spacing. The pattern amplitude is about 1.05, against 1.4 for the side-wall rearranging seeds and 1.95 for the side-wall squares. All three seeds picked the same stripe direction. Every energy audit passed; the three runs used one hundred and sixteen CPU-hours on Hatteras.",
+   "takeaway": "With Moon's boundaries this engine agrees with Moon's jump test: stripes, not squares, slowly wandering. Side walls in a box only two wavelengths across change the pattern. The registered moving rule is close to its limit here, so the stripe analysis, not the rule, is what describes the pattern; and the shared stripe direction could be chance (one in four) or a bias of the periodic engine, untested."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Both of Moon's frictionless tests have now been run in this engine with their boundaries and long runs: the jump test agrees with them (stripes, no squares), the onset loop does not (no hysteresis, at their step speed and when settled). The remaining check, a second contact method on the onset loop, depends on L0022's nudge method. Should L0021 be paused until that method is ready, rather than stay active with nothing to run?",
+   "why_it_matters": "Pausing a line you opened is your decision; an active line with no runs only gets woken by the service and produces empty runs.",
+   "default_if_unanswered": "Keep the line active with no runs and no timers; it is started again only when you write to it or when L0022's nudge method is ready to try on Moon's onset loop."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Once L0022's nudge method runs without friction, repeat Moon's frictionless onset loop (the settled version) with it, three seeds, first counting how often the method acts at those conditions.",
+   "rationale": "This is what turns 'no hysteresis in this engine' into a physical statement about Moon's result, or shows it depends on how contacts are handled."
+  },
+  {
+   "direction": "Test the periodic engine for a preferred stripe direction: many seeds of a jump into stripes in a smaller periodic square box, counting which axis the stripes take.",
+   "rationale": "All three periodic-sides seeds took the same direction; a bias would matter for any line that uses periodic sides to judge pattern shape. Cheap at small size; only worth doing if another line needs periodic sides."
+  },
+  {
+   "direction": "Make the shape tool's moving test less sensitive to small-scale fluctuation, for example by correlating only the strongest modes rather than the whole height map.",
+   "rationale": "Here the whole-map correlation was about four tenths although the stripes barely moved, so the rule's 'moving' answer rested on noise; a future judgement should not depend on that."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1661.21,
+   "limit": 10000
+  },
+  "cpu_hours_per_run_local": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-04T14:15:51Z",
+  "actual_start": "2026-12-04T14:15:51Z",
+  "ended": "2026-12-04T14:30:00Z",
+  "interruptions": [],
+  "cpu_hours": 0.02,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none for the science. The 10 GB network volume holding sequel-data (blocker B0021) fell from 2.9 to 1.5 GB free while the three runs were fetched (about 470 MB each, mostly the code tree); only the needed files were copied, the fetched copies deleted at once, and the volume was back to 2.6 GB free at the end. Local work was about half a minute of judging and a few seconds of the added analysis (cpu_hours is that, timed; ps is absent here). The service's start time is not readable, so scheduled_start is the time I noted. pmset does not exist on this Linux machine, so sleep gaps cannot be read; no stalls. Cores: 40 (nproc) less a load average of about 2 (/proc/loadavg). Weekly cluster CPU 1661.21 of 10000 hours (17%, from program check), under 50%."
+ }
+}
