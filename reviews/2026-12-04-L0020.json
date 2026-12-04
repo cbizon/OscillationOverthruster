@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0020",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It was a six-minute service run with no instruction items: it collected the second Gamma 5 seed at 60,000 spheres, which really did complete 120 cycles with no slowdown, and it answered both findings of the last review. One phrase needs correcting before the line closes: 'no energy-gaining contacts' is true only of instant collisions. About 15 million of the run's 872 million spring contacts, roughly one in sixty, ended having gained a little energy. Energy is reported, not a gate, so the pass stands, but the final tables should say this plainly.",
+ "findings": [
+  {
+   "title": "'No energy-gaining contacts' is wrong for spring contacts: about one in sixty of them ends with a small net energy gain at Gamma 5",
+   "detail": "The zero the run reports is grapenuts' count of instant collisions that gain energy beyond round-off. Grapenuts keeps a separate count for spring contacts that end with net positive work. In seed 3 at Gamma 5 (E0229), 15.2 million of 872 million spring contacts gained energy, about 1.7 percent. Their gains add to 1,441 energy units, against a net loss through contacts of 4.5 million, so they come to about 0.03 percent of the loss. At least one contact returned all of its input energy (largest gain relative to the energy put in: 1.0). Seed 1 at Gamma 5 shows the same pattern (12.2 million), and so does seed 2 so far (16.5 million). At Gamma 3 and Gamma 6 the counts are about 110,000 and 49,000. The phrase has been repeated in earlier summaries and in this checker's earlier reviews. Energy is reported, not a pass condition (D0128), so no verdict changes, but a reader would take 'no energy-gaining contacts' to mean none at all.",
+  "action": "In the final tuning tables and the line's state, say 'no energy-gaining collisions', and give the share of spring contacts that end with a net gain and their total gain against the total loss for each setting (from the 'soft' block of each run's summary). Stop using 'no energy-gaining contacts'."
+ },
+  {
+   "title": "The Gamma 5 cost figures will move once seed 2 ends, and two spreads are stated loosely",
+   "detail": "'One seed of every check costs about 32 CPU hours' uses the mean of seeds 1 and 3 at Gamma 5 (524 and 756 CPU seconds per cycle). Seed 2, still running, has averaged 803 so far over 114 cycles. With it the Gamma 5 mean is about 694, and the total for one seed of every check rises to about 33.5. So seed 1 is the cheap outlier; the costs do not vary around the middle. Separately, the engine's CPU seconds per event per sphere range from 0.183 to 0.236. That spread is 'about a fifth' only when measured from the top (22 percent); from the bottom it is 29 percent. And 'survives at Gamma 5 in two of three seeds collected so far' can be read as if one seed failed: two have been collected, and both survived.",
+  "action": "When seed 2 is collected, recompute the Gamma 5 mean and the per-seed total from all three seeds, and give the Gamma 5 cost as a range across seeds. Write the engine's spread as '0.18 to 0.24, a difference of about a quarter'."
+ }
+ ],
+ "checked": [
+  "No instruction items: the run was started by the service when a job ended, and its empty answers list is correct.",
+  "Seed 3 at Gamma 5 (job record for E0229): the mirrored run summary's SHA-256 and size match the evidence. It completed 120 of 120 cycles with no slow episodes, the largest overlap was 6.3e-5 diameters, and it cost 756 CPU seconds per cycle and 25.3 CPU hours, all as the run says.",
+  "Seed 3's higher cost is not from more work alone: it handled 700 events per sphere per cycle against seed 1's 653, 7 percent more, but cost 44 percent more. The proposed direction to look at the cost spread is well founded.",
+  "Seed 2 at Gamma 5 was at 112 cycles at the run's sync, as stated; it has since reached 114.",
+  "The previous review's first finding was answered. The pinned tuning tables and the line's state now give the settled engine cost as about 21 CPU seconds per cycle. The window-cost evidence records CPU seconds per event per sphere for every engine run.",
+  "The previous review's second finding was answered. The cost summary now stores the 2D ratios as grapenuts over the engine (3.13, 3.52, 2.93 and 0.85), and notes that the engine side is one run.",
+  "The 32 CPU hours for one seed of every check follows from the evidence: 6.7 for the 2D grid, plus 1.5, 2.1 and 21.3 for the three 60,000-sphere conditions, gives 31.7.",
+  "The line's state is six statements and still holds after these checks. Its lead statement still says that one seed fails the referee's block rule at Gamma 6 and passes only by the line's own seed-spread rule. 'next' holds no questions.",
+  "No claims were proposed or changed, and none on this line is under challenge. The experiment (E0229) belongs to this line.",
+  "program check passes. The latest approval (Dec 2, 00:50Z) predates the run. The two artifacts it flags as changed belong to another line (L0019).",
+  "Disk: 56 GB free (floor 40); sequel-data is 3.8 GB (ceiling 15). The one folder in sequel-data/tmp belongs to another line (L0026) and was created at 06:47Z, before this run started. Nothing written by this run was found in /tmp or the home directory.",
+  "The weekly CPU figure (1,599 of 10,000 hours, 16 percent) matches program check. No budget threshold was crossed."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started a minute after the job ended (06:50Z) and took about eight minutes. It collected the finished job and answered the last review. The final Gamma 5 seed is left running on Hatteras, and its end will start the line again. No local CPU was used, and the machine did not limit the science.",
+  "discrepancies": [
+   "The summary's 'ended' time (06:56:47Z) is about a minute and a half before the run's last commit (06:58:21Z), which renamed fields in the summary.",
+   "Sleep and wake could not be checked: this Linux container has no pmset, as the summary says. cores_available was carried over from an earlier run, not measured, and the summary says so too."
+  ]
+ }
+}
