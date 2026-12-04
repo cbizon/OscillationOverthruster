@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "167998",
+  "experiment_id": "E0259",
+  "line_id": "L0017",
+  "commit": "9dde528378e1abd25dddb7644e211c6d57f2a754",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0017",
+      "commit": "9dde528378e1abd25dddb7644e211c6d57f2a754",
+      "branch": "line/L0017"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "104e0e0f10be736db1a61d6c5dbe11f5221ec024",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0932",
+      "path": "out/loop"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "set -e; src=$(dirname \"$(find \"$ROBOROBO_IN\" -name ramp.jsonl | head -1)\"); echo \"loop from $src\"; mkdir -p \"$ROBOROBO_OUT/loop\"; cp -rL \"$src\"/. \"$ROBOROBO_OUT/loop/\"; ls \"$ROBOROBO_OUT/loop\"; wc -l \"$ROBOROBO_OUT/loop/ramp.jsonl\"; SEQUEL_MU=0 SEQUEL_FIELD_FRAMES=0,8,16,24 uv run python tools/settle_ramp.py . \"$ROBOROBO_OUT/loop\" --fstar 0.33 --gammas 1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.15,2.1,2.05,2.0,1.95,1.9,1.85,1.8,1.75,1.7,1.65,1.6 --dim 3 --N 60000 --L 100 --seed 1 --block-cycles 50 --min-cycles 200 --max-cycles 3000 --max-cpu-hours-per-step 200 --keep-checkpoints-range 1.5:2.5",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0017"
+  ],
+  "sbatch": {
+    "time": "3-00:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0259/20261204T051716Z",
+  "submitted_at": "2026-12-04T05:17:16Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "07:21:44",
+  "cpu_hours": 7.362,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0259/hatteras-167998",
+  "synced_at": "2026-12-04T12:36:59Z",
+  "ended_at": "2026-12-04T12:43:58Z",
+  "artifact_id": "A0961",
+  "record": "evidence/E0259/hatteras-167998.json"
+}
