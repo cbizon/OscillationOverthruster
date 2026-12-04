@@ -13,6 +13,14 @@ threshold of decision D0127), hollow if below (weak pattern); a small grey dot
 if the tool calls it flat (below 0.002 D^2).  A step that did not finish is
 marked by why it stopped.
 
+Above Gamma 5 (a separate panel of the same axes): the loops started at Gamma
+6.0 (E0206, evidence/E0206-results.json; 100 cycles at 6.0, then 25 cycles a
+step of 0.1), the down loop left of the column, the up loop right of it, and
+the up loop's return from Gamma 7.0 further right.  These runs kept no height
+fields, so a finished step is a small open circle, except where a 25-cycle
+continuation of that step's end state was labelled (E0218,
+evidence/E0218-results.json), which draws the label's shape at that step.
+
 Usage: python3 tools/l0016_phase_diagram.py lines/L0016/pinned/phase-diagram.svg
 """
 import json
@@ -21,6 +29,8 @@ import sys
 from collections import Counter
 
 STEPS = "evidence/E0170-steps.json"
+HIGH = "evidence/E0206-results.json"
+CONT = "evidence/E0218-results.json"
 PATTERNED = 0.5
 
 INK, MUTED, GRID, SURF = "#1f1f1d", "#6b6b66", "#e4e3df", "#ffffff"
@@ -32,9 +42,10 @@ SHAPES = {  # label: (colour, marker, legend text)
     "mixed": ("#eda100", "circle", "mixed (none of the three)"),
 }
 
-W, H = 1000, 740
-X0, X1, Y0, Y1 = 90, 700, 120, 660
-G_LO, G_HI = 2.0, 4.55
+W, H = 1000, 1320
+X0, X1, Y0, Y1 = 90, 700, 140, 1240
+G_LO, G_HI = 2.0, 7.1
+G_GAP = (4.6, 4.95)  # nothing ran here; drawn as a break in the axis
 F_LO, F_HI = 0.25, 0.92
 
 
@@ -77,6 +88,56 @@ def stop_mark(mode, x, y, tip):
             f'<line x1="{x - 6:.1f}" y1="{y:.1f}" x2="{x + 6:.1f}" y2="{y:.1f}"/></g>')
 
 
+def high(add, counts):
+    """The Gamma-6 loops (E0206) and the labels of their continued states (E0218)."""
+    loops = json.load(open(HIGH))["loops"]
+    labels = {}
+    for r in json.load(open(CONT))["rows"]:
+        if r.get("shape_short"):
+            art, step = r["source"].split()[:2]
+            step = step.rstrip(",")
+            labels[(art, step)] = r
+            if step == "step-000":  # the 100-cycle hold is identical in both loops of a frequency
+                labels[(r["f_star"], "hold")] = r
+    dx = 8
+    for lp in loops:
+        f = lp["f_star"]
+        x = gx(f)
+        top = False
+        for st in lp["steps"]:
+            g = st["gamma"]
+            if st["step"] == "step-000-g6.0":
+                off = 0
+            elif lp["branch"] == "down":
+                off = -dx
+            else:
+                top = top or g >= 7.0 - 1e-9
+                off = 2 * dx if (top and g < 7.0 - 1e-9) else dx
+            y = gy(g)
+            tip = (f'f* {f}, Gamma {g}, {"down loop" if lp["branch"] == "down" else "up loop"}, {st["outcome"]}, '
+                   f'{st["cycles_completed"]} cycles')
+            if st["outcome"] != "completed":
+                if off == 0 and lp["branch"] == "up":
+                    off = dx // 2  # the two identical failed starts side by side
+                elif off == 0:
+                    off = -dx // 2
+                add(stop_mark(st["outcome"], x + off, y, tip))
+                counts["high stop " + st["outcome"]] += 1
+                continue
+            lab = labels.get((f, "hold")) if off == 0 else labels.get((lp["artifact"], st["step"][:8]))
+            if lab is not None:
+                bv = lab["short_var"]
+                tip += (f'; continued {lab["cycles_completed"]} cycles (E0218): pattern repeats every four cycles ({lab["short_period"]}), '
+                        f'{lab["shape_short"]}, band variance {bv} D^2')
+                c, kind, _ = SHAPES[lab["shape_short"]]
+                add(marker(kind, x + off, y, c, bv >= PATTERNED, tip))
+                counts["high " + lab["shape_short"] + (" patterned" if bv >= PATTERNED else " weak")] += 1
+                continue
+            add(f'<circle cx="{x + off:.1f}" cy="{y:.1f}" r="3" fill="none" stroke="{MUTED}">'
+                f'<title>{tip}; no height fields</title></circle>')
+            counts["high no fields"] += 1
+
+
 def main(out):
     d = json.load(open(STEPS))
     loops = sorted(d["loops"], key=lambda lp: lp["settings"]["f_star"] if lp["settings"] else 0)
@@ -90,6 +151,8 @@ def main(out):
     add(f'<rect width="{W}" height="{H}" fill="{SURF}"/>')
     add(f'<text x="{X0}" y="34" font-size="20" fill="{INK}" font-weight="bold">'
         'L0016 phase diagram: unmodified engine with friction, fast pass</text>')
+    add(f'<text x="{X0}" y="118" font-size="13" fill="{MUTED}">Above Gamma 5: loops started at Gamma 6.0, Hatteras, Dec 1-3 2026 '
+        '(E0206); labels of continued states (E0218), 2026-12-03.</text>')
     add(f'<text x="{X0}" y="58" font-size="13" fill="{MUTED}">Engine: main, no long-contact method '
         f'({len(commits)} commits, engine code identical). Box 100 x 100 sphere diameters (D), '
         f'N {st0["particle_count"]}, depth {st0["depth"]} D.</text>')
@@ -100,12 +163,16 @@ def main(out):
     g = G_LO
     while g <= G_HI + 1e-9:
         y = gy(g)
-        if round(g * 100) % 50 == 0:
+        if round(g * 100) % 50 == 0 and not (G_GAP[0] < g < G_GAP[1]):
             add(f'<line x1="{X0}" x2="{X1}" y1="{y:.1f}" y2="{y:.1f}" stroke="{GRID}"/>')
             add(f'<text x="{X0 - 8}" y="{y + 4:.1f}" font-size="12" fill="{MUTED}" text-anchor="end">{g:.1f}</text>')
         g = round(g + 0.05, 2)
     add(f'<line x1="{X0}" x2="{X1}" y1="{Y1}" y2="{Y1}" stroke="{MUTED}"/>')
     add(f'<line x1="{X0}" x2="{X0}" y1="{Y0}" y2="{Y1}" stroke="{MUTED}"/>')
+    add(f'<rect x="{X0 - 6}" y="{gy(G_GAP[1]):.1f}" width="{X1 - X0 + 6}" height="{gy(G_GAP[0]) - gy(G_GAP[1]):.1f}" '
+        f'fill="#f4f3f0"/>')
+    add(f'<text x="{(X0 + X1) / 2}" y="{(gy(G_GAP[0]) + gy(G_GAP[1])) / 2 + 4:.1f}" font-size="12" fill="{MUTED}" '
+        'text-anchor="middle">Below: loops from Gamma 3.0 (E0073). Above: loops started at Gamma 6.0 (E0206).</text>')
     add(f'<text x="30" y="{(Y0 + Y1) / 2}" font-size="14" fill="{INK}" text-anchor="middle" '
         f'transform="rotate(-90 30 {(Y0 + Y1) / 2})">Gamma (peak plate acceleration / g)</text>')
     add(f'<text x="{(X0 + X1) / 2}" y="{Y1 + 44}" font-size="14" fill="{INK}" text-anchor="middle">'
@@ -147,7 +214,9 @@ def main(out):
             add(f'<text x="{x:.1f}" y="{gy(3.0) - 10:.1f}" font-size="10" fill="{MUTED}" '
                 'text-anchor="middle">failed</text>')
 
-    lx, ly = 728, 140
+    high(add, counts)
+
+    lx, ly = 728, 160
     add(f'<text x="{lx}" y="{ly}" font-size="13" fill="{INK}" font-weight="bold">Pattern seen</text>')
     add(f'<text x="{lx}" y="{ly + 16}" font-size="11" fill="{MUTED}">(shape of the height field over the</text>')
     add(f'<text x="{lx}" y="{ly + 30}" font-size="11" fill="{MUTED}">step\'s last 25 cycles, by an automatic</text>')
@@ -160,6 +229,9 @@ def main(out):
         y += 22
     add(f'<circle cx="{lx + 8}" cy="{y - 4}" r="2.2" fill="{MUTED}"/>')
     add(f'<text x="{lx + 40}" y="{y}" font-size="12" fill="{INK}">flat (no pattern)</text>')
+    y += 22
+    add(f'<circle cx="{lx + 8}" cy="{y - 4}" r="3" fill="none" stroke="{MUTED}"/>')
+    add(f'<text x="{lx + 40}" y="{y}" font-size="12" fill="{INK}">finished, no height fields</text>')
     y += 22
     for t in ["Filled: patterned (band variance at",
               "least 0.5 D^2). Hollow: weak pattern",
@@ -187,7 +259,19 @@ def main(out):
               "forming, or one the box's integer",
               "wavelengths cannot fit, is 'mixed'.",
               "Wavelengths shorter than 12.5 D (an",
-              "eighth of the box) are not measured."]:
+              "eighth of the box) are not measured.",
+              "",
+              "Above Gamma 5: two loops per",
+              "frequency from Gamma 6.0 (100",
+              "cycles), steps of 0.1: down loop left,",
+              "up loop right, its return from 7.0",
+              "further right. No height fields were",
+              "kept: an open circle is a finished",
+              "step without a label. A shape is the",
+              "label of a 25-cycle continuation of",
+              "that step (all 14 labelled repeat",
+              "every four cycles). Identical starts",
+              "that failed are drawn as a pair."]:
         add(f'<text x="{lx}" y="{y}" font-size="11.5" fill="{MUTED}">{t}</text>')
         y += 15
     add("</svg>")
