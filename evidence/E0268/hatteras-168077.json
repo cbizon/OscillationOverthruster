@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "168077",
+  "experiment_id": "E0268",
+  "line_id": "L0028",
+  "commit": "416c581f3a60470aa85a6eb012229c1e161d5de4",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0028",
+      "commit": "416c581f3a60470aa85a6eb012229c1e161d5de4",
+      "branch": "line/L0028"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0028",
+      "commit": "3e2fc6f60c6043cbe8be3a9c16f8ebb3ad69ba7b",
+      "branch": "method/collapse-count"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "104e0e0f10be736db1a61d6c5dbe11f5221ec024",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMBA_CACHE_DIR=$(mktemp -d); R=$PWD; cd ../engine && uv sync -q && bash tools/l0028_e0266_hatteras.sh \"$R/referee\" \"$ROBOROBO_OUT\" \"$PWD/.venv/bin/python\" > \"$ROBOROBO_OUT/driver.out\" 2>&1",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0028"
+  ],
+  "sbatch": {
+    "time": "24:00:00",
+    "mem": "16G",
+    "cpus": 10
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0268/20261204T115729Z",
+  "submitted_at": "2026-12-04T11:57:29Z",
+  "state": "TIMEOUT",
+  "exit_code": "0:0",
+  "elapsed": "1-00:00:26",
+  "cpu_hours": 240.072,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0268/hatteras-168077",
+  "synced_at": "2026-12-05T11:55:04Z",
+  "ended_at": "2026-12-05T12:02:25Z",
+  "artifact_id": "A0987",
+  "record": "evidence/E0268/hatteras-168077.json"
+}
