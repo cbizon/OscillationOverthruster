@@ -353,6 +353,17 @@ Session summary: `sessions/2026-12-05-L0029.json`. Pinned: `lines/L0029/pinned/t
   show Gamma 5 at 524 to 789, so short fresh starts understate the settled cost there.
 - The ten loops are not submitted yet: they are priced from the pilot first.
 
+### L0028 (inelastic collapse), the 3D slow stretches advance at a steady rate (finite stalls, not collapses) but too slowly to end inside the job's limit (ran Dec 5 20:24Z, started by the timer)
+
+Session summary: `sessions/2026-12-05-L0028-2.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
+
+- Continued 3D runs (E0275, job 168263), 8 CPU hours into each slow stretch: simulated time advances
+  steadily. Linear law about 2e-4 time units per 5 CPU minutes, the last third 7% faster than the
+  first; paper's law about 4.6e-4, the last third 4% slower. Neither crowds towards a fixed time.
+- At those rates neither pile reaches the plate's lift-off phase before the 5-day limit (about 200
+  more CPU hours each), and the referee saves no checkpoint inside a slow stretch. Kept running,
+  re-read daily, cancelled at the Dec 7 read if the rates don't change (D0285). Timer: Dec 6 20:28Z.
+
 ### L0028 (inelastic collapse), linear-law test cases collected: the 2D test layers finish with the bulk within 2%, both 3D runs stuck in one slow stretch at the 24-hour limit and now continued (ran Dec 5 12:08Z, started by the job's end)
 
 Session summary: `sessions/2026-12-05-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).

@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-05",
+  "line_id": "L0028",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's figures can be trusted. Its reading of the progress logs reproduces exactly, and its decision to keep the five-day job running is sound. One conclusion goes further than the data: the line's state and the summary say both 3D slow stretches 'behave as finite stalls, not collapses', but that holds only for the linear law. Under the paper's law, time per window is slowly falling. A geometric or straight-line extrapolation of that fall reaches its limit at phase 0.88 to 0.92 of the cycle, before the plate's lift-off at 1.03. The trend is about one to two standard errors, so a steady rate and a collapse are both still possible for that run.",
+  "findings": [
+    {
+      "title": "Calling the paper's-law 3D stretch a finite stall is not supported. Its slowdown, if it continues, ends before lift-off.",
+      "detail": "Over the 95 windows of five CPU minutes inside the stretch, the simulated time advanced per window falls by 4% from the first third to the last. The run's own evidence fits a geometric decline of 0.9988 per window. That puts the limit time at phase 0.917, which the evidence records but the summary leaves out. My straight-line fit of time per window against window number gives a slope of minus two standard errors, or about minus one and a half once the correlation between neighbouring windows is allowed for. Carried forward, it reaches zero at phase 0.88. Both limits come before the plate's lift-off at phase 1.032. So the data cannot yet tell a steady finite stall from a slow approach to a fixed time. Yet the summary says 'neither stretch crowds towards a fixed time', and so do the line's state, PROGRAM.md and the pinned page. The state's 'closes when' even counts the 3D stretches as done. The run's decision record (D0285) puts it correctly: it keeps the job running to see whether the paper's-law slowdown 'turns geometric'. The linear-law run is different. Its rate rises clearly and steadily (7%, slope about nine nominal standard errors, smooth from window to window), so 'not crowding towards a fixed time' holds there.",
+      "action": "At the next read, rewrite the 3D statement in the state, the pinned page and the closes-when. Say the linear-law stretch advances at a steady or rising rate. Say the paper's-law stretch is slowing slightly, and that if the slowdown continued it would converge near phase 0.92, before lift-off, so it is undecided. Report the fitted slope with its uncertainty at each daily read. Then judge the paper's-law run against the geometric-limit phase, not against 'late third over early third' alone."
+    },
+    {
+      "title": "Under the paper's law, the logged window covers many separate slow stretches, not one, so 'inside the stretch' and the per-window trend mix stretches ending and starting.",
+      "detail": "The cut job's records show 108 slow stretches in this run's last cycle. 107 of them ended, and the last began at phase 0.8438. The continuation's logged window runs from phase 0.8337 to 0.8423, so it falls in the part where stretches keep ending and restarting. That probably explains why time per window there swings by almost a factor of three (2.3 to 6.3 ten-thousandths), against about 13% for the linear law. A trend measured across many short stretches is not the same quantity as the approach to a fixed time within one stretch.",
+      "action": "When the paper's-law run passes phase 0.8438, where the last stretch of the cut job began, judge stall against collapse from the windows after that point only. Until then, describe the paper's-law window as a run of short stretches."
+    },
+    {
+      "title": "The share of very slow collisions is given as 99.9998% in the summary and '99.998% or more' on the pinned page. Both are right, but for different runs.",
+      "detail": "The evidence gives 99.9998% for the linear-law stretch and 99.998% for the paper's law. The summary quotes the linear figure. The pinned page quotes the lower one as a bound for both. No number is wrong. This is noted so the two are not read as contradicting each other.",
+      "action": "None needed beyond naming which run each figure belongs to at the next pinned-page rewrite."
+    }
+  ],
+  "checked": [
+    "The run had no instruction (it was started by the line's timer), so its empty answers list is correct. All of its work went to the job read its plan named, and to last review's points.",
+    "I re-read the mirrored progress logs myself and got the same figures. For the linear law, time advanced per window is 2.0 to 2.26 ten-thousandths, the late third 1.066 times the early third, about two trillionths of a time unit per event. For the paper's law it is 2.3 to 6.3 ten-thousandths, the ratio 0.956.",
+    "The projections hold. The linear-law pile needs about 0.10 of a cycle more to reach lift-off and the paper's-law pile about 0.19, roughly 208 and 184 CPU hours at the late rates. That is past the 112 hours left in the job, so neither ends inside this job at present rates.",
+    "The lift-off phase of 1.032 is right for Gamma 5. The plate pulls away from a resting ball once its downward acceleration exceeds gravity, at phase asin(1/5)/2π, about 0.032 into the next cycle.",
+    "The continuation reproduces the cut job: the linear-law run's rate, about five ten-thousandths of a cycle per CPU hour, matches the cut job's average over the same stretch, and neither run has yet passed the point where the earlier job was cut.",
+    "Last review's challenges were all answered. The reading is now judged against the reached phases at the cut (0.9311 and 0.8546). The share of slow collisions in the linear-law 3D stretch is measured. The pinned page names the larger thickness gap (2.0%, 1.5 standard errors), gives all three bulk measures for 3D, and says once that it counts cycles from one.",
+    "The progress-log reader is committed on the line's method branch at 20:27Z, before the evidence written from it.",
+    "The decision to keep the job (D0285) is recorded with its alternatives and with a dated condition for cancelling. The roughly 224 CPU hours it costs are 2% of the weekly budget.",
+    "The line's state is still six statements, rewritten in place. Next holds no questions and names the job and the date it waits on.",
+    "The line has no claims, and the run proposed and changed none.",
+    "program check passes. The latest approval is from December 2, so none was made in the last day. Weekly CPU is at 25%.",
+    "Scratch is empty. The data folder is 3.8 GB of its 15 GB limit, and the home disk has 54 GB free against a 40 GB floor. Nothing was written outside the program's folders except the agent tooling's own state."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started within a minute of its timer and used about a minute of local CPU. It finished in about ten minutes, and the one thing left waiting is the running five-day job, with a timer set to re-read it on December 6.",
+    "discrepancies": [
+      "The summary gives 20:30:25Z as its end, but the final commit was made at 20:34:41Z. Nothing is affected.",
+      "This Linux worker has no pmset or uptime, so sleep and wake can't be checked. The summary says so. Its start load of 8.5 is plausible: /proc/loadavg reads 5 to 6.5 now, on a 2-CPU quota."
+    ]
+  }
+}
