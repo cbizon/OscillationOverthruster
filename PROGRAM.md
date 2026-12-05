@@ -298,6 +298,18 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), the Gamma 4.0 paper point matches the paper; the loop-order decision corrected (ran Dec 5 08:55Z, started by a finished job)
+
+Session summary: `sessions/2026-12-05-L0029-2.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
+
+- Paper point Gamma 4.0, f* 0.38 (E0272) finished: hexagons repeating every two cycles, alternating
+  between raised spots and a raised network, the paper's (c) and (d). Four of seven points now
+  match (`evidence/E0272-patterns.png`, `evidence/E0272-interim-2026-12-05-0900Z.json`); the
+  correlations are computed by the committed `tools/l0029_paper_points.py --stats`.
+- Correction to the loop order (D0282): this pass climbs from Gamma 3.0 to 7.0 from a fresh layer,
+  unlike every earlier pass (the nudge pass went down first); that climb will be marked so.
+- The ten loops (E0274) are one to four holds in. Low-frequency prices are minimums.
+
 ### L0029 (fast pass, grapenuts), the ten loops are priced and running, patterned range first; three paper points match the paper (ran Dec 5 07:49Z, started by finished jobs)
 
 Session summary: `sessions/2026-12-05-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop data yet).
@@ -3999,6 +4011,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 5 08:55Z run:** follow the ten loops (E0274);
+  collect the three remaining paper-point runs (E0272) and the two Gamma 1.7 pilot runs (E0273)
+  (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 5 07:49Z run:** follow the ten loops (E0274;
   continue each from its artifact when it hits the 5-day Slurm limit), label their holds and
   redraw the pinned hysteresis plots as loops end; collect the four remaining paper-point runs

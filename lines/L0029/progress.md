@@ -38,6 +38,21 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
     (worst referee residual 2-3.4%, no gains): grapenuts' springs, L0020's
     ruling (reported, not judged).
 
+- Dec 5 08:55Z run (started by E0272's Gamma 4.0 job ending; summary
+  sessions/2026-12-05-L0029-2.json): Gamma 4.0 f* 0.38 (A0986) drawn:
+  hexagons at f/2 in two alternating phases, as the paper's (c)/(d).
+  Correlations now computed by `tools/l0029_paper_points.py --stats`
+  (starts c = n-11..n-4, lags 1, 2, 4); evidence in
+  evidence/E0272-interim-2026-12-05-0900Z.json (g and h values differ
+  slightly from the first file's uncommitted ones; readings unchanged).
+  D0282 corrects D0280: the nudge pass went down first; here the climb
+  3.0 -> 7.0 starts fresh, unlike every earlier pass. Mark it so on the
+  hysteresis plots.
+- Checker notes to carry into E0274's outcome: jobs asked 8 GB, the
+  registration said 4 GB (no effect). Low-f* prices are minimums.
+  Timestamps: write them from `date -u` at the moment, never ahead; if
+  one is wrong after a commit, append a correction, never edit.
+
 ## Jobs in flight (Hatteras)
 
 - E0274 loops (submitted 07:53-08:01Z Dec 5, 5-day limit): f* 0.84 168196,
@@ -48,9 +63,11 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   `--input A<its artifact>:loop` and a first line that copies
   $ROBOROBO_IN/loop to $ROBOROBO_OUT/loop (ramp.py resumes from the last
   checkpoint; check that the input path layout matches before submitting).
-- E0272 still running at 07:49Z Dec 5: 168162 (G3.0 f0.27, cycle 92),
-  168164 (4.0 0.38, cycle 192), 168165 (5.0 0.44, cycle 26, ~500 s/cycle,
-  ~24 h more), 168166 (5.79 0.47, cycle 96).
+- E0274 at 09:00Z Dec 5: holds done 4 (0.84, 0.74), 3 (0.65), 2 (0.57,
+  0.50), 1 (others) (mirror step-*/summary.json minus the one running).
+- E0272 still running at 09:00Z Dec 5: 168162 (G3.0 f0.27, cycle 116),
+  168165 (5.0 0.44, cycle 30, ~500 s/cycle, ~24 h more), 168166 (5.79
+  0.47, cycle 122). 168164 done (A0986, drawn).
 - E0273 still running: 168169 (0.27, 1.7: no cycle after ~13,000 CPU s),
   168175 (0.44, 1.7: 1 cycle, 12,374 s). When both end, write E0273's
   outcome (rerun tools/l0029_pilot_cost.py and tools/l0029_price.py).
@@ -58,10 +75,10 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. `program jobs`. Paper points: when the four remaining end, fetch
+1. `program jobs`. Paper points: when the three remaining end, fetch
    fields.npz (`program fetch A....:out/run/fields.npz`) and redraw
    evidence/E0272-patterns.png with all seven (command below), compute the
-   correlations, write E0272's outcome. Paper: a squares f/2, c/d hexagons
+   correlations with `--stats`, write E0272's outcome. Paper: a squares f/2, c/d hexagons
    f/2, e flat f/2, f squares f/4.
 2. Loops: mirror shows ramp.jsonl per loop; report holds done. Fields are
    only on Hatteras; to redraw the pinned diagram before a loop ends,

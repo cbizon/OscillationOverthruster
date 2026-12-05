@@ -10,6 +10,15 @@ phase of the drive.  The phase is the stored one (0, 1/4, 1/2 or 3/4 of the
 cycle) whose height-field variance, averaged over the last eight cycles, is
 largest.  A pattern that repeats every two cycles shows as columns 1 and 3
 alike and 2 opposite; every four cycles, as only columns 1 and 1+4 alike.
+
+       python tools/l0029_paper_points.py --stats path/to/fields.npz
+prints, as JSON, the picture's phase and the cycle-to-cycle correlations:
+the Pearson correlation of the height field at that phase in cycle c with
+the field at the same phase in cycle c+k, for k = 1, 2 and 4, averaged over
+the eight start cycles c = n-11 ... n-4 (n the last completed cycle), so all
+three lags use the same eight starts and stay inside the run.  A pattern
+repeating every 2 cycles (f/2) gives about -1 at k=1 and +1 at k=2; every
+4 cycles (f/4), negative at k=2 and positive at k=4.
 """
 import sys
 
@@ -36,7 +45,29 @@ def pick(d):
     return kept[best], ncyc, cols
 
 
+def stats(path):
+    import json
+    d = np.load(path)
+    kept = list(d["kept_frames"])
+    per = len(kept)
+    f = d["field"]
+    frame, ncyc, _ = pick(d)
+    j = kept.index(frame)
+    at = lambda c: f[1 + (c - 1) * per + j].ravel()  # noqa: E731
+    out = {"phase_of_32": int(frame), "cycles": int(ncyc),
+           "start_cycles": [ncyc - 11, ncyc - 4]}
+    for k in (1, 2, 4):
+        out["corr_lag%d" % k] = round(float(np.mean(
+            [np.corrcoef(at(c), at(c + k))[0, 1] for c in range(ncyc - 11, ncyc - 3)])), 3)
+    out["field_variance_last8_mean"] = float(np.mean([at(c).var() for c in range(ncyc - 7, ncyc + 1)]))
+    print(json.dumps(out))
+
+
 def main():
+    if sys.argv[1] == "--stats":
+        for path in sys.argv[2:]:
+            stats(path)
+        return
     out, date, pts = sys.argv[1], sys.argv[2], [p.split("|") for p in sys.argv[3:]]
     fig, axes = plt.subplots(len(pts), 4, figsize=(9, 2.3 * len(pts) + 0.8), squeeze=False)
     for r, (lab, g, fs, paper, path) in enumerate(pts):
