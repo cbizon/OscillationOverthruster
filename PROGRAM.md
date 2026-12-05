@@ -298,6 +298,17 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), two more paper points: the paper's period at both, its squares not clearly (ran Dec 5 12:41Z, started by a finished job)
+
+Session summary: `sessions/2026-12-05-L0029-3.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
+
+- Paper points Gamma 3.0, f* 0.27 and Gamma 5.79, f* 0.47 (E0272) finished. They repeat every two and
+  every four cycles, the paper's periods, but the paper's squares are not clear at either: large
+  cells, and stripes with a weaker cross modulation, with two to three wavelengths in the box
+  (`evidence/E0272-patterns.png`, `evidence/E0272-interim-2026-12-05-1245Z.json`). Six of seven
+  points done: period matches at all six, pattern at four. Gamma 5.0 needs about two more days.
+- The ten loops (E0274) are 5 to 25 holds in. The total price is a minimum (at least about 8,500 CPU hours).
+
 ### L0029 (fast pass, grapenuts), the Gamma 4.0 paper point matches the paper; the loop-order decision corrected (ran Dec 5 08:55Z, started by a finished job)
 
 Session summary: `sessions/2026-12-05-L0029-2.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
@@ -4027,6 +4038,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 5 12:41Z run:** follow the ten loops (E0274);
+  collect the last paper-point run (E0272, Gamma 5.0) and write E0272's outcome; collect the two
+  Gamma 1.7 pilot runs (E0273) and rerun the price (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 5 08:55Z run:** follow the ten loops (E0274);
   collect the three remaining paper-point runs (E0272) and the two Gamma 1.7 pilot runs (E0273)
   (`lines/L0029/progress.md`).
