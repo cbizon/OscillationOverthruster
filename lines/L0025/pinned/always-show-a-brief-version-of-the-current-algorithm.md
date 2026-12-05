@@ -7,7 +7,7 @@ Source of the numbers: `evidence/E0234-results.json`, `evidence/E0235-results.js
 `evidence/E0238-results.json`, `evidence/E0243-results.json`,
 `evidence/E0244-results.json`, `evidence/E0257-results.json`,
 `evidence/E0277-results.json`, `evidence/E0278-results.json`, `evidence/E0280-pilot.json`,
-and the interim readings in `evidence/E0279/` and `evidence/E0280/`.
+`evidence/E0279-results.json`, `evidence/E0280-results.json`.
 
 ## What problem it solves
 
@@ -79,17 +79,29 @@ None of these is part of the method: none gets the test layers further overall.
 | group freeze, any group (setting 2) | see below | 18, 42, 59; more than 341, 457, 479 |
 | group freeze, plate collision within the burst gap (setting 3) | see below | 18, 11, 80; 59, 408, 862 |
 | setting 3 with the group solve | both | 18, 11, 50; 82, more than 622, 152 |
-| group freeze, on the plate now (setting 4) | see below | 18, 11, 66; 59, 175, still running (cluster, no cap) |
+| group freeze, on the plate now (setting 4) | see below | 18, 11, 66; 59, 175, 217 (on the cluster, no cap) |
 
 "More than" marks a run that was still advancing when its CPU cap of 240 seconds (or
 the batch's time limit) ended it. The runs of the first row had a cap of 300 seconds
 and a quicker start, so a count above about 400 in the group-freeze rows is not
-comparable with the first row. The same layers without a cap, all on one cluster node
-(E0279 and E0280, read while some were still running): the sticker alone 297, 49 and
-1,228 cycles at width 20.5; setting 3 gives 59, 244 and 1,044 there and setting 4 gives
-59, 175 and a run still going; at width 20 settings 1, 3 and 4 give 18, 11 and 65, 153
-or 66. Every one of these that has ended stopped on the round-off overlap check. The
-engine with no contact method: 18, 4, 50 at width 20; 0, 137, 274
+comparable with the first row.
+
+The same layers without a CPU cap, all on one cluster node (E0279, E0280), a run ending
+on the overlap check, a stall, or 5,000 cycles:
+
+| Rule | Whole cycles, width 20, then 20.5 | What ended the runs |
+|---|---|---|
+| none (the sticker alone) | 18, 11, 325; 297, 49, 1,228 | two stalls (18 and 11), four overlap reports |
+| group freeze, setting 1 | 18, 11, 65; not run on this node | overlap check |
+| group freeze, setting 3 | 18, 11, 153; 59, 244, 1,044 | overlap check |
+| group freeze, setting 4 | 18, 11, 66; 59, 175, 217 | overlap check; the 217 stalled |
+
+One layer gains (49 to 244 or 175 cycles) and three lose. In two layers the run is
+identical to the sticker alone until the first cycle in which a group is frozen, and
+stops in that cycle (after 65 cycles where the sticker alone reaches 325; after 59
+where it reaches 297).
+
+The engine with no contact method: 18, 4, 50 at width 20; 0, 137, 274
 at width 20.5. The rest-speed rule of the rolling-contact method on the same code
 completes no cycle in any of the six.
 
@@ -138,9 +150,9 @@ What it does (E0277, E0278, pilot of E0280; six layers, capped runs):
   every setting. The stall has become an overlap stop, not a longer run.
 - Most chattering groups are found not touching the plate: 3,027 to 39,932 a run with
   setting 1 against at most 209 frozen; 4,406 and 4,545 with setting 4. See special case 13.
-- Setting 2 is not physics: it froze groups whose lowest ball was up to 2.1 diameters
-  above the plate, and two of its runs ended with balls 4.7 and 9.4 times the round-off
-  limit into each other.
+- Setting 2 is not physics: it froze 1,032 to 18,884 groups a run that touched neither
+  the plate nor a stuck or frozen ball, and two of its runs ended with balls 4.7 and 9.4
+  times the round-off limit into each other.
 - Speed relative to the plate removed from a ball when it is frozen: up to 1.54 with
   setting 1 and 1.72 with setting 3 (the plate's own speed is about 2.4). Energy
   removed at group freezes: 6e-5 to 8e-4 of plate work with settings 1 and 3.
@@ -247,8 +259,10 @@ Each with what the code does now. Cases 1, 2, 4 and 13 are what stops the test l
    diameters above the plate, falling towards it at 0.25, 4e-5 time units from landing;
    400 collisions pass in 5e-9 time units, and the run stops on a round-off overlap
    before the ball lands. Nothing is done for such a group now; it has no lasting state.
-14. **A chattering group in mid-air** (setting 2 only). Frozen with the plate wherever
-   it is, up to 2.1 diameters above it. Not physics; the setting is rejected.
+14. **A chattering group with nothing under it** (setting 2 only). Frozen with the plate
+   wherever it is, though it touches neither the plate nor a stuck or frozen ball. Not
+   physics; the setting is rejected. (Under the other settings a frozen group can also
+   sit well above the plate, up to 1.7 diameters, but then it rests on frozen balls.)
 15. **A frozen group that is hit.** Only the ball that is hit is released; its frozen
    neighbours are released one by one as it collides with them. If the chatter resumes
    within the burst gap the next collision is still in the burst and the group is

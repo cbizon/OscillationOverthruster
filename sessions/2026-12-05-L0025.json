@@ -1,0 +1,122 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0025",
+ "instruction": "lines/L0025/instruction.md",
+ "answers": [
+  {
+   "asked": "I think that this makes sense.  I don't think it should be per row, but dynamically chosen based on the collection of balls involved in a chatter.  I don't have a clear rule, that's for you to determine.",
+   "status": "answered",
+   "answer": "Done: the group freeze is built, and the group is chosen dynamically, not per row. The rule I settled on: at the moment a collision of a free ball is number 8 or more of its burst, the group is that ball and every free ball reached from it, ball to ball, through contacts that are in a burst at that moment; if the group touches the plate while the plate pushes up, all its balls move with the plate until the plate lets go or an ordinary collision hits them (released one ball at a time as the disturbance passes). It uses no constant beyond the two the sticker already has. Result: it acts, and the two stalls at box width 20 are gone, but it does not get the layers further. Those two layers now stop in the same cycles (18 and 11) on the round-off overlap check, and run to their end without a CPU cap on one cluster node, one of the other four layers gains (49 to 244 cycles) and three lose (325 to 153, 297 to 59, 1,228 to 1,044). The reason is that most chattering groups are not on the plate at the moment they are found: the one I traced is a chain of five free balls wedged against a side wall whose bottom ball is a hair above the plate (a hundred-thousandth of a diameter, about to land) or on it with only 3 plate collisions in its burst. Freezing such a group anyway, wherever it is, I tried and reject: it froze thousands of groups that touched neither the plate nor a stuck or frozen ball, and produced real overlaps (4.7 and 9.4 times the round-off limit).",
+   "departures": "What 'touches the plate' means was not fixed in the question, so four meanings were tried as settings: the group's plate contact is itself in a burst or the group is in a burst contact with a ball already stuck or frozen; no test at all; also any plate collision within the burst gap; also a ball on the plate at this moment within round-off (D0286). The comparison runs without the rule and one registered combination (setting 1 with the group solve) were not completed locally, because the machine this run got has 2 cores; the full comparison without a CPU cap was run on Hatteras instead and finished before the run ended, except that the first version of the plate test at box width 20.5 landed on a different cluster node from its comparison and is not compared layer by layer. Release is one ball at a time when hit, not the whole group at once as the question's wording ('something from outside hits the group') could also be read."
+  }
+ ],
+ "headline": "This run built the group freeze Chris agreed to, with the group chosen dynamically from the balls in a chatter. It acts and removes the old stalls, but those layers stop in the same cycles on the round-off overlap check instead, and without a CPU cap one layer gains and three lose, because most chattering groups are a hair above the plate when found and still have no lasting state. It also turned out that the same layer and rule on two cluster nodes stop after 2 cycles and after more than 431, so the cycle count of one layer cannot rank rules.",
+ "experiments": [
+  {
+   "experiment_id": "E0277",
+   "question": "If a whole chattering group that touches the plate is frozen with the plate, do the six test layers run further than with the collision sticker alone?",
+   "what_was_done": "The rule was added behind a switch and run on the three 100-ball layers at both box widths, in two versions: the group must touch the plate (its plate contact in a burst, or a burst contact with a stuck or frozen ball), and any group at all. Each run had a cap of 240 CPU seconds. One stop was replayed event by event.",
+   "result": "With the plate test: 18, 11 and 50 whole cycles at width 20; 167 and two runs still advancing at 431 when the cap ended them at width 20.5. The sticker alone had 18, 11, 509; 678, 49, 435 in earlier runs. The rule froze groups up to 209 times a run, the largest group 31 balls, and the runs are identical to the sticker alone until the cycle of the old stall. The two f* 0.3 layers at width 20 no longer stall but stop in the same cycle on the overlap check, 1.01 and 1.03 times the round-off limit. Thousands of groups a run (3,027 to 39,932) were found not touching the plate and left alone. In the replayed stop the group is a chain of five free balls ending at a side wall; its bottom ball is on the plate within round-off but has only 3 plate collisions in its burst. Without the plate test the rule froze 1,032 to 18,884 groups a run that touched neither the plate nor a stuck or frozen ball, and two runs ended with balls 4.67 and 9.42 times the round-off limit into each other. The comparison runs without the rule were cut off when the batch ran out of time on a 2-core machine.",
+   "takeaway": "Freezing a group that touches the plate is sound as far as it goes and costs little energy (at most 6e-4 of plate work), but the groups that stop the layers are mostly not touching the plate by a burst test. Freezing them wherever they are is not physics and breaks the no-overlap rule."
+  },
+  {
+   "experiment_id": "E0278",
+   "question": "Does a looser plate test, or resolving the groups that are not frozen with zero-restitution collisions, get the layers further?",
+   "what_was_done": "Two additions were run on the same six layers with the same cap: counting any plate collision by a ball of the group within the burst gap as touching the plate, alone and together with the group solve of the earlier run.",
+   "result": "Looser test alone: 18, 11 and 80 (stalled) at width 20; 59, 408 and 862 at width 20.5. With the group solve: 18, 11, 50; 82 (stalled), 622 (still advancing at the cap), 152. The looser test froze groups far more often (46 to 1,825 times a run) but still left 2,282 to 132,713 groups a run untouched. The group solve ran up to 1.26 million times in a run and changed nothing about where runs end. One new stall appeared: a free ball chattering under a rolling ball, 105,997 times in one cycle. The six runs of the plate-burst test with the group solve were dropped for lack of cores.",
+   "takeaway": "Neither helps the two layers that stop first, and elsewhere the counts move both ways. Loosening the plate test is not the way; the groups need a state of their own while they are off the plate."
+  },
+  {
+   "experiment_id": "E0279",
+   "question": "Run to their end without a CPU cap, how far do the six layers get with the sticker alone and with the group freeze?",
+   "what_was_done": "Eighteen runs (sticker alone, plate-burst test, looser test) were sent to Hatteras with a stall stop instead of a cap and a limit of 5,000 cycles. Three of them ran twice, on a second node.",
+   "result": "On one node the sticker alone completes 18, 11 and 325 cycles at width 20 and 297, 49 and 1,228 at width 20.5; the first two stall, the others end on overlap reports. The looser test gives 18, 11 and 153, then 59, 244 and 1,044; the plate-burst test 18, 11 and 65 at width 20. Every run with the group freeze ends on the overlap check, 1.01 to 1.12 times the round-off limit. In two layers the run is identical to the sticker alone up to the cycle in which a group is first frozen and stops in that cycle (after 65 cycles against 325, after 59 against 297). On the other node the plate-burst test at width 20.5 gives 134 (stalled), 2 and 854, where capped runs on this machine gave 167, more than 431 and more than 431; those runs differ from the others in their event counts from the first cycle on, before any rule has acted, and repeat exactly when run again on the same node.",
+   "takeaway": "One layer gains (49 to 244), three lose, and in two of the losing layers the freeze itself brings the stop on. Round-off alone moves a layer's stop from cycle 2 to beyond 431, so rules have to be compared over many seeds, not three layers."
+  },
+  {
+   "experiment_id": "E0280",
+   "question": "If 'touching the plate' is taken literally, a ball of the group on the plate now within round-off, are the wedged groups frozen and do the layers get further?",
+   "what_was_done": "A fourth version of the test was added after the replay showed the bottom ball on the plate. Two local pilots on the traced layers, one replay of the stop, and six runs on Hatteras without a CPU cap.",
+   "result": "The groups found not touching the plate fall from 36,401 and 39,932 to 4,406 and 4,545, so the test acts, but the two layers stop in the same cycles (18 and 11) on a round-off overlap, 1.08 and 1.52 times the limit. In the replay the same chain of balls is caught with its bottom ball 1.07e-5 diameters above the plate, falling at 0.25, 4e-5 time units from landing; 400 collisions pass in 4.8e-9 time units and the overlap comes first. All six on Hatteras: 18, 11 and 66 cycles at width 20; 59, 175 and 217 at width 20.5, the last one stalled with a group found not touching the plate 9.3 million times.",
+   "takeaway": "The group is really off the plate for an instant, and nothing holds it in that instant. Chris's guess from Dec 3 is exactly this picture: the floor collision is coming and the run never gets there."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Should a chattering group that is not on the plate be joined into one body, its balls keeping one common velocity (momentum kept, relative motion removed) and not colliding with each other, until something from outside the group (the plate, a side wall, another ball) hits it?",
+   "why_it_matters": "It is what now ends every run looked at: a chain of chattering free balls a hair above the plate, with a floor collision coming that the run never reaches. It is your Dec 3 second reading ('joined and move as one body'), now for a whole group, and it removes relative motion in flight, which is a larger step away from the collision model than freezing a group that is already on the plate.",
+   "default_if_unanswered": "Yes: build it as a switched trial rule, release the whole body at the first collision from outside, let the group freeze take it if it is then on the plate, and compare over at least ten seeds per box width with the speeds and energy it removes reported."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Trace the two layers where the run stops in the cycle of its first group freeze, then give a chattering group that is off the plate a lasting state of its own (the question above).",
+   "rationale": "Both traces of this run end with a group that exists, is found thousands of times, and is held by nothing. The two layers that stop where the sticker alone runs on show the freeze can also do harm, and that has to be understood before more is built on it."
+  },
+  {
+   "direction": "Compare every rule over at least ten random starts per box width, without a CPU cap, on one cluster node type, and report how many stop and where.",
+   "rationale": "Round-off alone moved one layer's stop from cycle 2 to beyond 431. Every cycle-count table in this line so far, three layers at two widths, is weaker evidence than it looked. This applies to the neighbouring contact-method lines that use the same three layers (L0023, L0026) as well."
+  },
+  {
+   "direction": "Measure the two set constants (8 collisions, burst gap of 1e-7 period) at a driving condition they were not chosen on.",
+   "rationale": "The checker asked for it twice and it is still open; it fits naturally into the many-seed runs."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2481.78,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 1.35,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.1,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T21:46:00Z",
+  "actual_start": "2026-12-05T21:46:32Z",
+  "ended": "2026-12-05T23:01:16Z",
+  "interruptions": [
+   {
+    "start": "2026-12-05T21:55:00Z",
+    "end": "2026-12-05T22:24:00Z",
+    "cause": "A background batch of 18 local runs shared 2 cores and was killed by the shell's 30-minute limit with five runs unfinished (four comparison runs without the rule, one of setting 2) and two not started."
+   },
+   {
+    "start": "2026-12-05T22:24:00Z",
+    "end": "2026-12-05T22:34:00Z",
+    "cause": "Submitting to Hatteras one job per run took 1 to 4 minutes a job; stopped after 3 jobs and replaced by jobs holding several runs each."
+   }
+  ],
+  "cpu_hours": 1.35,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0277",
+    "reason": "Five local runs killed with the batch at the shell's time limit, two never started (the comparison runs without the rule and one run of setting 2); the comparison is in E0279 instead."
+   },
+   {
+    "experiment_id": "E0278",
+    "reason": "Six registered runs (setting 1 with the group solve) dropped when the pod turned out to give 2 cores."
+   }
+  ],
+  "limits_hit": "The pod this run got is limited to 2 CPU cores although it reports 40 (cgroup cpu.max 200000 100000; load average 3.8 at the start from /proc/loadavg; blocker B0022). Ten runs side by side each got about a fifth of a core, so the local batches ran about five times slower than planned: the comparison runs without the rule were not completed locally, one registered combination was dropped, caps of 240 CPU seconds (of which about 100 to 140 went to compiling) cut three advancing runs at 431 to 622 cycles, and the full comparison moved to Hatteras, where it finished within the run. Local CPU: 1.15 hours measured from the run records plus about 0.2 for the five killed runs (from /proc readings before they were killed). Hatteras: 5.21 CPU hours in six jobs (3.96 for the 18 runs and 3 repeats of the uncapped comparison, 1.25 for the six runs of the literal plate test). The data folder's volume had 2.0 GB free of 10 (B0021); the home disk 54 GB. Memory: 720 GB available of 790 on the host (/proc/meminfo). No pmset, ps or uptime on this machine (a Linux pod), so sleep gaps could not be checked; none is suspected."
+ }
+}

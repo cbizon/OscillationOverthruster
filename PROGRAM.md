@@ -595,6 +595,32 @@ Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line
   with no freeze, the first version to do so there; audited Gamma 5 runs follow.
 - B0012 closed per Chris's ruling. Two duplicate artifact records made by a git merge
   were removed so program check passes (D0243, disclosed).
+### L0025 (collision sticker): group freeze built; it acts but the layers stop in the same places (ran Dec 5 21:46Z, started by Chris)
+
+Session summary: `sessions/2026-12-05-L0025.json`. Instruction:
+`lines/L0025/instruction.md` (Chris, Dec 5 16:41). Algorithm and special cases:
+`lines/L0025/pinned/always-show-a-brief-version-of-the-current-algorithm.md`.
+
+- The group freeze (a chattering group that touches the plate moves with the plate) is
+  built as a switched trial rule, the group chosen at the collision as every free ball
+  joined through contacts in a burst (D0286). Four meanings of "touches the plate" were
+  tried (E0277, E0278, pilot of E0280).
+- It acts (groups of up to 31 balls), and the stalls of the two f* 0.3 layers at box width
+  20 are gone, but those layers now stop in the same cycles (18 and 11) on the round-off
+  overlap check. Without a CPU cap on one cluster node (E0279, E0280) the sticker alone
+  completes 18, 11, 325; 297, 49, 1,228 cycles and the group freeze 18, 11, 153; 59, 244,
+  1,044: one layer gains, three lose.
+- Reason: most chattering groups are not on the plate when found. The traced one is a chain
+  of five free balls wedged against a side wall, its bottom ball 1e-5 diameters above the
+  plate or on it with 3 plate collisions in its burst. It has no lasting state.
+- Freezing any group wherever it is was rejected (thousands of groups frozen that touched
+  neither the plate nor a stuck or frozen ball; overlaps 4.7 and 9.4 times the round-off limit).
+- The same layer and rule on two cluster nodes differ by round-off from the first cycle
+  and stop after 2 against more than 431 cycles: single-layer cycle counts cannot rank
+  rules (D0287: many seeds from now on).
+- The pod this run got has 2 cores, not the 40 it reports (B0022); the uncapped runs went
+  to Hatteras and finished there (E0279, E0280).
+
 ### L0025 (collision sticker): overlaps traced, e = 0 for chattering free balls tried (ran Dec 4 03:40Z, started by the service)
 
 Session summary: `sessions/2026-12-03-L0025-4.json`. Instruction:
@@ -4111,6 +4137,12 @@ These are findings, not edits; the referee is his.
   with the plate; one question to Chris in the summary), and replace the
   inherited rule for a free ball against a frozen ball it cannot rest on
   (`lines/L0025/progress.md`).
+
+- **Collision sticker (L0025), from the Dec 5 21:46Z run:** trace the two layers
+  where the run stops in the cycle of its first group freeze, then give a chattering
+  group that is not on the plate a lasting state of its own (one question to Chris
+  in the summary; default: build it), comparing over at least ten seeds
+  (`lines/L0025/progress.md`). No jobs in flight.
 
 - L0024 (calm state): closed Dec 2 at Chris's instruction. The states are now the Wave-4 state and the Wave-3 state (see Current state).
 
