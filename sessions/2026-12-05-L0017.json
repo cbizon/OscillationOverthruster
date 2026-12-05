@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the last of four cluster runs measuring the width of the f* 0.27 hysteresis window ended: squares brought down from Gamma 1.8 to 1.725 die within 200 cycles, as predicted. With all four runs in, the window where a flat layer and squares both persist (no friction, one run per Gamma, 1000 cycles a step) is at least Gamma 1.775 to 1.825, about 3 percent of Gamma, and at most 1.725 to 1.85, about 7 percent, against about 20 percent in experiments. A tool bug was found and fixed on the way: the patch counter read the wrong moment of the drive cycle, so the patches left at 1.75 were recounted (more of them, same every-cycle sign flip).",
+ "experiments": [
+  {
+   "experiment_id": "E0260",
+   "question": "How wide is the Gamma range at f* 0.27 where a flat layer stays flat coming from below while squares survive coming from above (no friction)?",
+   "what_was_done": "Collected the last of four 1000-cycle runs started from the slow loop's square pattern at Gamma 1.8 and lowered to 1.725, checked its continuity and engine health, judged it by the registered rule, and wrote the experiment's outcome from all four runs (squares lowered to 1.775, 1.75 and 1.725; flat layer raised to 1.825).",
+   "result": "At 1.725 the squares faded within 200 cycles to a flat layer (amplitude 0.043 diameters over the last 100 cycles, far under the 0.1 flat threshold, and steady). Earlier runs: squares hold at 1.775; at 1.75 they break up into a few raised and sunken patches; the flat layer raised to 1.825 stays flat for 1000 cycles, building up 25 to 40 times slower than squares do at 1.85.",
+   "takeaway": "The registered prediction is falsified only by its way-up part (it expected squares to form at 1.825). The window is at least 1.775 to 1.825 and at most 1.725 to 1.85, so this engine without friction shows hysteresis at onset, but about a third or less of the width seen in experiments. Still one run per Gamma and one way of handling contacts."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Repeat the window edges from two more starting states: squares lowered to 1.775 and 1.725, and the flat layer raised to 1.825, each from a different random seed.",
+   "rationale": "The window edges now rest on one run each; the line's closing condition asks for three initial conditions, and the 1.75 run shows the lower edge is not sharp."
+  },
+  {
+   "direction": "Run the second-contact-method check at f* 0.27, Gamma 1.8 (by default the nudge branch with friction off), first counting how often the new contact handling acts.",
+   "rationale": "Needed before the window can be proposed as a physical result; if the method never acts there, the run would repeat the baseline and say nothing."
+  },
+  {
+   "direction": "Check box size: run the flat layer at 1.825 in a box 1.5 times wider.",
+   "rationale": "The only thing that grew at 1.825 is a wave half the box wide, so the box may be choosing which pattern is allowed; a wider box would show whether squares then form."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 2153.41,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018",
+  "B0021"
+ ],
+ "decisions_needing_you": [],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T07:46:14Z",
+  "actual_start": "2026-12-05T07:46:14Z",
+  "ended": "2026-12-05T08:00:00Z",
+  "interruptions": [],
+  "cpu_hours": 20.39,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0270",
+    "reason": "Cluster job 168136 (the 1.75 step continued 1000 cycles) at cycle 700 at 07:55Z, expected to end about Dec 5 13:00Z; its end restarts the line."
+   }
+  ],
+  "limits_hit": "none. cpu_hours is the cluster job collected (Slurm accounting, 20.39 CPU-h); analysis here took a few CPU-minutes. The service's start time is not readable here, so scheduled_start is the time I noted. pmset and uptime are not available on this Linux host; no stalls seen. Cores: 40 less a load average of 2.7 from /proc/loadavg. Budget is program check's weekly total at the start (22 percent). Fetched files appeared in tmp/fetch a moment after the fetch command returned, which cost a few retries."
+ }
+}

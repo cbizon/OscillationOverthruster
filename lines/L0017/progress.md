@@ -19,6 +19,34 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
 
 ## Done (newest first)
 
+- **Dec 5 07:46Z run (started by job 168008 ending).** Collected the last
+  E0260 job: way down 1.725 (A0969, 20.39 CPU-h). Continuity exact, 30 copied
+  files match E0147; engine checks clean.
+  - **way down 1.725: flat** (last100 0.0427, 600-800 0.0384 / 800-1000
+    0.0399, band var 0.042, slope +0.0013/100). Squares gone by cycle 200
+    (square-mode strength 1.32 -> 0.35 -> 0.04-0.05 D per 100 cycles).
+  - **E0260 outcome written: falsified** (way up 1.825 flat). Window: at
+    least 1.775-1.825 (~3%), at most 1.725-1.85 exclusive (~7%).
+  - **Bug fixed: tools/l0017_localized.py** read index 4c+4 = phase 0 of
+    cycle c+1 (docstring said quarter 3). Now picks frames by field_time.
+    All four runs' `localized` recomputed at phase 3; old kept as
+    `localized_phase0_superseded`. 1.75 at phase 3: 4-8 peaks, 3-4 dips,
+    3-66 bins; corr -0.67/+0.91 vs intact squares 1.775 -0.67/+0.97.
+    NB fields.npz frames: index k has phase k mod 4 (frame 0 at t=0).
+  - **New tools/l0017_mode_amplitudes.py** (D0281): strongest single mode of
+    {(2,0),(0,2)} and {(3,0),(0,3),(2,2),(2,-2)}, phase 3, 100-cycle means.
+    Reproduces the 1.825 inline numbers within 0.02 D. In evidence
+    `mode_amplitudes` (six steps).
+  - Amplitude plot: E0260 extra points carry `new_gamma: true` and draw as
+    open triangles (apex down = way down, up = way up); the panel note is
+    wrapped onto lines; title shortened (checker Dec 4 run 4 finding 1).
+    Checker findings 2 (time limit + bracketed window) and 3 (committed
+    tool) applied in E0260's judgement and outcome.
+  - Snapshots evidence/E0260-snapshots.* now four rows (1.8, 1.775, 1.75, 1.725).
+  - Fetch paths differ per job: A0965/A0966/A0967 have out/loop/step-...,
+    A0969 out/loop/loop/step-.... Fetched files appear in tmp/fetch a
+    moment after `program fetch` returns; check with find before mv.
+
 - **Dec 4 21:53Z run (started by job 168009 ending).** Collected E0260 way
   up 1.825 (A0967, 15.78 CPU-h). Continues E0147 step 2 (way-up 1.8 flat)
   as new step 3; continuity exact (0), 6 copied files match E0147's list; no
@@ -141,11 +169,10 @@ chaotically.
 
 | experiment | job | what | commit | expected |
 | --- | --- | --- | --- | --- |
-| E0260 down 1.725 | 168008 | from E0147 step 14 (way-down 1.8 squares) to 1.725, fixed 1000 cycles (new step 15) | 93d31e5 | within hours of Dec 4 21:00Z |
-| E0270 down 1.75 more | 168136 | A0966 steps 0-15, then 1.75 again for 1000 cycles (new step 16) | e608edf | ~16 CPU-h, about Dec 5 13:00Z |
+| E0270 down 1.75 more | 168136 | A0966 steps 0-15, then 1.75 again for 1000 cycles (new step 16) | e608edf | at cycle 700 at Dec 5 07:55Z; ends about Dec 5 13:00Z |
 
-Collected: 168003 (1.775, A0965), 168005 (1.75, A0966), 168009 (1.825 up, A0967). Three E0260 jobs ran
-from 93d31e5, one from cae7b12; no engine or settle_ramp change between them.
+All four E0260 jobs collected: 168003 (1.775, A0965), 168005 (1.75, A0966),
+168009 (1.825 up, A0967), 168008 (1.725, A0969).
 
 ## Moon et al. (2004), read this run (for L0021, L0022)
 
@@ -158,27 +185,22 @@ zlib scan in tmp (Greek symbols lost).
 
 ## Next
 
-1. When 168008 ends: `program fetch A....:out/loop` (move it out of
-   tmp/fetch at once into tmp/L0017/, B0014), loop dir out/loop/loop.
-   tools/l0017_continuation.py OUT LOOPDIR 14 15 evidence/E0147-results.json.
-   Shape survey :25, tools/l0017_localized.py, labelled snapshots (second
-   figure like E0260-snapshots-up). Add to evidence/E0260-results.json
-   `runs` and `extra_points`, redraw the plot, then write E0260's outcome
-   (already falsified by 1.825 flat; report the window's edges: from above
-   lowest Gamma where squares hold, from below highest flat = 1.825).
-2. When 168136 ends: E0270 by its registration (continuation 15 -> 16,
+1. When 168136 ends: E0270 by its registration (continuation 15 -> 16,
    reference for copied checksums = A0966's step files; the continuation
    tool reads a `files` list, so build one from A0966's manifest or pass
-   "-" and compare checksums by hand). Add the checker's measures: sign-flip
-   corr of the intact squares (1.775, A0965) beside it; peaks and craters
-   together with spacing vs square cell spacing (33 D, diagonal ~35 D);
-   drift (field corr between cycles 500/1000/1500/2000); patch sizes in D.
-   Call them oscillons only if separate, well-apart structures survive.
-3. Then register: two more initial conditions at the window edges, and the
-   second-contact-method check (question asked Dec 4; default the nudge
-   branch with friction off, first a pilot counting how often it acts).
-4. A physical-result claim at f* 0.27 only after 3.
-5. L0021 (Moon check) and L0022 (friction) are proposed; they run when
+   "-" and compare checksums by hand). Add the checker's measures with the
+   fixed localized tool (phase 3): sign-flip corr beside the intact squares
+   (1.775: -0.67/+0.97); peaks and craters together with spacing vs square
+   cell spacing (33 D, diagonal ~35 D); drift (field corr between cycles
+   500/1000/1500/2000); patch sizes in D (n bins -> 2.5*sqrt(4n/pi)); mode
+   strengths with tools/l0017_mode_amplitudes.py. Call them oscillons only
+   if separate, well-apart structures survive.
+2. Then register: two more initial conditions at the window edges (1.775
+   and 1.725 from above, 1.825 from below), and the second-contact-method
+   check (question asked Dec 4; default the nudge branch with friction off,
+   first a pilot counting how often it acts).
+3. A physical-result claim at f* 0.27 only after 2.
+4. L0021 (Moon check) and L0022 (friction) are proposed; they run when
    Chris activates them.
 
 Analysis recipe: `program fetch A....:out/loop` (loop dir out/loop/loop);
