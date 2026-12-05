@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0028",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started by the end of the Hatteras job for the linear-law test cases (Chris's item 2 of Dec 3), which hit its 24-hour limit. Under the linear law (1 - e = 0.3 u) the three 2D test layers finish 200 cycles cheaply, with the bulk within 2% of the paper's law where both ran. In the thick layers it gets three to four times as many cycles but no further in kind: both 3D runs (linear law and paper's law) spent the job's last 12 to 17 CPU hours stuck in a single slow stretch. They are now continued from their checkpoints, with a log that will show whether simulated time is still moving. The plate-friction finding behind the open question about capture still holds only for the two-ball cut-outs, not yet for the real pile.",
+ "experiments": [
+  {
+   "experiment_id": "E0268",
+   "question": "Chris's item 2: under the linear restitution law, do the harder test cases finish, stall or stop, and at what cost, compared with the paper's law; and how does the bulk compare where both complete?",
+   "what_was_done": "Collected the Hatteras job after it reached its 24-hour limit (240 CPU hours on ten CPUs), fetched its full output, and read it with a committed collector. The collector also compares the bulk from cycle 21 onward in blocks of ten cycles.",
+   "result": "2D test layers: the linear law finishes all three at about sixteen thousand collisions and four hundredths of a CPU second per cycle, with no collision slower than 1e-8. The paper's law freezes one (cycle 96), finishes one normally, and finishes the third only after almost ten billion collisions in two slow stretches. Depth-10 layer at Gamma 5: both laws stop on two balls overlapping, the linear law in cycle 9 and the paper's in cycle 3. 3D at Gamma 5, f* 0.44: neither finished. The linear law completed 162 cycles, then spent the job's last twelve CPU hours in one slow stretch in cycle 163 (fifteen billion collisions, starting at nine tenths of the cycle). The paper's law completed 52 cycles, then spent its last seventeen CPU hours creeping through a short part of cycle 53 in a train of slow stretches (nineteen billion collisions). In every slow stretch, under either law, 99% of collisions were slower than 1e-8. Bulk where both laws ran: on the test layers, centre-of-mass height, layer thickness and kinetic energy agree within 2% (the largest gap, 1.5% in height on one layer, is three standard errors). In 3D, over only thirty cycles, the linear law's centre of mass is 1.6% higher and its kinetic energy 5.3% higher.",
+   "takeaway": "Item 2 is answered for every case but one. The linear law fixes the thin 2D layers. It does not fix the thick layers, which fits the two-ball result that the tilted-pile collapse needs plate friction under either law. Still open: whether the two 3D stretches would ever end. A very long finite stall can be waited out; a collapse can't.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0275",
+   "question": "Do the two 3D slow stretches, cut by the time limit, end if the runs go on (a finite stall), or does simulated time crowd towards a fixed moment (behaving as a collapse)?",
+   "what_was_done": "Submitted a continuation of both 3D runs from their last saved states (cycles 50 and 160) on Hatteras: two CPUs, five-day limit, no CPU cap. The run wrapper now writes a line every five CPU minutes giving simulated time and all collision counters, and saves its counters every cycle and when the job is killed. This only counts; the physics is unchanged, and resuming and the kill-time save were checked locally. A first submission was cancelled after two minutes and resubmitted, because its log file name was not one the program copies back while a job runs.",
+   "result": "Running (job 168263). A timer starts the line about eight hours after submission to read the log. The paper's-law run needs about seventeen CPU hours just to get back to where it was cut.",
+   "takeaway": "No result yet.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Three-ball exact calculation: the two-ball cut-out plus the top ball's second support, with friction switchable at each contact.",
+   "rationale": "So far the plate-friction collapse is shown only for two-ball cut-outs. Chris's open question about capture versus a plate-friction rule rests on it, and this calculation shows whether the real pile behaves the same way. It runs in minutes, locally."
+  },
+  {
+   "direction": "Work out in closed form the impulse balance over one plate bounce and one pair collision that gives the fixed ratio (about 0.96) per pair collision.",
+   "rationale": "It would say why plate friction is needed, and for which tilts and friction coefficients a pile collapses. That gives a capture rule a test that needs no long run."
+  },
+  {
+   "direction": "When the 3D continuation has run a few hours inside its stretch, also log the slowest balls' identities and their neighbours there.",
+   "rationale": "It would show whether the 3D stretch is the same tilted-pile-on-the-plate geometry as the 2D cut-outs, or something new. That decides whether one capture rule covers 3D."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2220,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.03,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T12:02:25Z",
+  "actual_start": "2026-12-05T12:08:12Z",
+  "ended": "2026-12-05T12:20:55Z",
+  "interruptions": [],
+  "cpu_hours": 0.03,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0275",
+    "reason": "Hatteras job 168263 (continuation of the two 3D runs), up to 5 days. A timer starts the line about 20:18Z Dec 5 to read its progress log, and the job's end starts it too."
+   }
+  ],
+  "limits_hit": "None for the science. The 24-hour Slurm limit of the earlier job cut both 3D runs, which are now continued from their checkpoints. This Linux worker has no pmset, ps or uptime, so sleep and wake could not be checked; /proc/loadavg read 2.7 to 4.8 against the worker's 2-CPU quota. Local CPU: 36 s of frozen tests, about 45 s of wrapper checks, plus reading. The data folder's 10 GB network volume has 2.3 GB free (blocker B0021); this run left nothing new there except the job mirror's small files. scheduled_start is when the job ended (12:02:25Z, which started the run). Budget: Weekly CPU 22% (program check at the start, including the ended 240-hour job). The continuation can add up to 240 CPU hours (2 CPUs for 5 days), which would bring the week to about 25%."
+ }
+}

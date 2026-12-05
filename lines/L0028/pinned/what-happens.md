@@ -5,8 +5,8 @@ few-ball study (E0254), the lone-ball threshold and the vertical two-ball
 calculation (E0256), the two-ball calculation under two restitution laws,
 vertical and oblique (E0265), which contact's friction the oblique
 collapse needs (E0269, with the plate-friction-off runs completed in
-E0271), the test cases under a linear law (E0268 on Hatteras, eight of ten
-runs ended so far), and the nudge engine (E0267); evidence in
+E0271), the test cases under a linear law (E0268 on Hatteras, ended at its 24-hour
+limit; the two 3D runs continue in E0275), and the nudge engine (E0267); evidence in
 the `evidence/` files named after each experiment; figure
 `lines/L0028/pinned/sequence.svg`. Units: ball diameter D, gravity g, time
 sqrt(D/g), speed sqrt(gD).
@@ -218,29 +218,40 @@ floor is about 50 times lower and the event rate about 80 times higher.
 
 Main's engine, contact method off, no nudge, the referee's long-contact
 script with only the restitution exponent changed, 200 cycles requested, no
-CPU cap (E0268 on Hatteras; read Dec 5 00:07, the job still running). The law acted in every case: the
-first difference is a ball-ball collision in the first cycle at impact
-speed 0.21 to 0.28, where the engine applied e = 0.88 to 0.91 (paper) and
-0.91 to 0.94 (linear), each its law to all digits.
+CPU cap (E0268 on Hatteras, one job of 24 hours). The law acted in every
+case: the first difference is a ball-ball collision in the first cycle at
+impact speed 0.21 to 0.28, where the engine applied e = 0.88 to 0.91 (paper)
+and 0.91 to 0.94 (linear), each its law to all digits. Cycles here count
+from 1 (the referee's files count from 0).
 
 | case | paper's law | linear law |
 | --- | --- | --- |
-| 2D test layer, f* 0.3, seed 1 | time froze in cycle 96 | 200 cycles |
-| 2D test layer, f* 0.3, seed 2 | 200 cycles, through two slow stretches (cycles 1 and 114) of 5.2 and 4.7 billion events, 6.8 CPU hours | 200 cycles, 4 million events, 21 CPU seconds |
+| 2D test layer, f* 0.3, seed 1 | time froze in cycle 96 | 200 cycles, about 16,000 events and 0.04 CPU s per cycle |
+| 2D test layer, f* 0.3, seed 2 | 200 cycles, through two slow stretches (cycles 1 and 114), 9.9 billion events, 6.8 CPU hours | 200 cycles, 4 million events, 17 CPU seconds |
 | 2D test layer, f* 0.4, seed 1 | 200 cycles | 200 cycles |
 | 2D Gamma 5, f* 0.3, depth 10 | overlap stop in cycle 3, after 4.4 billion events | overlap stop in cycle 9, after 2.2 billion events |
-| 3D Gamma 5, f* 0.44 | running: cycle 52 after 12 CPU hours, 6.7 billion events | running: cycle 162 after 12 CPU hours, 13 billion events |
+| 3D Gamma 5, f* 0.44 | not finished: 52 cycles, then stuck in cycle 53 for the job's last 17 CPU hours (19 billion events, from phase 0.834 to past 0.844) | not finished: 162 cycles, then one slow stretch in cycle 163 for the job's last 12 CPU hours (15 billion events, from phase 0.925) |
+
+Lowest impact speeds: on the three test layers the linear law never had a
+plate or ball-ball collision slower than 1e-8 (at most a few hundred slower
+than 1e-6). In every slow stretch, under either law, 99% or more of the
+events are plate or ball-ball collisions slower than 1e-8.
 
 On the three 2D test layers the linear law finishes all 200 cycles, and
-cheaply: on f* 0.3 seed 2 the paper's law spent 99.9% of its 9.9 billion
-events in collisions slower than 1e-8, the linear law none. In the thick
-layers the linear law helps (three to four times as many cycles for the same
-or less CPU)
-but does not remove the slow stretches or the depth-10 overlap: under both
-laws 99% or more of the events in the depth-10 and 3D runs are plate or
-ball-ball collisions slower than 1e-8. That fits the two-ball cut-out, whose
-collapse needs plate friction whatever the law. (Cycles here count from 1;
-the referee's files count from 0.)
+cheaply. In the thick layers it gets further (three times as many cycles in
+3D, four times in the depth-10 layer) but does not remove the slow stretches
+or the depth-10 overlap. That fits the two-ball cut-out, whose collapse needs
+plate friction whatever the law. Whether the two 3D stretches end at all
+(a finite stall) or keep crowding towards a fixed time (a collapse) is not
+known yet: the job's time limit cut both, and they are being continued from
+their last checkpoints with a log of simulated time against events (E0275).
+
+Where both laws ran (from cycle 21, blocks of 10 cycles), the bulk barely
+moves: on the test layers centre-of-mass height, layer thickness and kinetic
+energy agree within 2% (the largest difference, 1.5% in centre-of-mass
+height on f* 0.3 seed 2, is 3.1 standard errors). In 3D, over only 30
+cycles, the linear law's centre of mass is 1.6% higher and its kinetic
+energy 5.3% higher (4.3 and 3.4 standard errors).
 
 ## What this means
 

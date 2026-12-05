@@ -342,6 +342,22 @@ Session summary: `sessions/2026-12-05-L0029.json`. Pinned: `lines/L0029/pinned/t
   show Gamma 5 at 524 to 789, so short fresh starts understate the settled cost there.
 - The ten loops are not submitted yet: they are priced from the pilot first.
 
+### L0028 (inelastic collapse), linear-law test cases collected: the 2D test layers finish with the bulk within 2%, both 3D runs stuck in one slow stretch at the 24-hour limit and now continued (ran Dec 5 12:08Z, started by the job's end)
+
+Session summary: `sessions/2026-12-05-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
+
+- Linear-law test cases (E0268, Hatteras job 168077, ended at its 24-hour limit, 240 CPU hours):
+  the linear law finishes all three 2D test layers at about 0.04 CPU s per cycle, with no collision
+  slower than 1e-8; the paper's law freezes one (cycle 96) and grinds through 9.9 billion collisions
+  on another. Depth 10 stops on an overlap under both laws (cycle 9 linear, 3 paper's). In 3D both
+  runs were stuck in one slow stretch for the job's last 12 to 17 CPU hours (linear in cycle 163,
+  paper's in cycle 53). Settled bulk where both ran: within 2% on the test layers; in 3D (30 cycles)
+  centre of mass 1.6% and kinetic energy 5.3% higher under the linear law.
+- The two 3D runs continue from their checkpoints (E0275, job 168263, 2 CPUs, 5-day limit) with a
+  log of simulated time against events, to tell a long finite stall from a collapse. A timer starts
+  the line about 20:20Z Dec 5 to read it.
+- The plate-friction finding is still for two-ball cut-outs only; the three-ball calculation is next.
+
 ### L0028 (inelastic collapse), the linear law spares a test layer two five-billion-collision slow stretches; the plate-friction-off pairs all reach lift-off (ran Dec 5 00:06Z, started by the timer)
 
 Session summary: `sessions/2026-12-04-L0028-3.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
@@ -4018,6 +4034,10 @@ These are findings, not edits; the referee is his.
   continue each from its artifact when it hits the 5-day Slurm limit), label their holds and
   redraw the pinned hysteresis plots as loops end; collect the four remaining paper-point runs
   (E0272) and add them to the pictures (`lines/L0029/progress.md`).
+- **Inelastic collapse (L0028), from the Dec 5 12:08Z run:** read the continuation of the two 3D
+  runs (E0275, job 168263) when the timer starts the line: does the stretch still advance in time;
+  then the three-ball cut-out in the exact calculation, the impulse balance, and a capture rule for
+  collapsing piles (`lines/L0028/progress.md`).
 - **Inelastic collapse (L0028), from the Dec 4 11:09Z run:** collect the Hatteras job of E0268
   (linear-law test cases) and finish Chris's item 2; then the tilted pair with its second support
   in the exact calculation and a capture rule for collapsing piles (`lines/L0028/progress.md`).
