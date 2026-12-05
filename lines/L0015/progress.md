@@ -57,7 +57,30 @@ row: continue_loop.sh keeps it (it only removes steps with a non-completed
 ramp.jsonl row), and ramp.py (commit cc58ee7 on) resumes it from its last
 whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
-## Dec 4 07:33Z run (service timer) -- LATEST
+## Dec 5 07:51Z run (service timer) -- LATEST
+
+- All ten jobs RUNNING (program jobs 07:52Z); none ended, no artifact, nothing
+  labelled. Snapshots: `evidence/E0185/progress-20261205.json`,
+  `evidence/E0204/progress-20261205.json`, slow cycle
+  `evidence/E0185/slow-cycle-20261205.json`, f* 0.84 per-step table
+  `evidence/E0185/f084-steps-20261205.json` (new tool
+  `tools/l0015_step_costs.py OUT LOOP_DIR --from-step N`).
+- f* 0.84: up 4.6 (37.5 CPU-h) -> 4.75 (8.5) -> 5.0 (0.62) -> ~0.1 above 6,
+  reached 7.0 (step 132), coming down, at 5.6 (step 160). Will hit 4.6 again
+  on the way down (~step 168): watch that cost. Step totals only; E0185's
+  judgement (ii) needs per-cycle costs from audit.json.
+- 0.33 in 4.75 (4.7 = 13.9), 0.57 in 4.7 (4.65 = 41.9), 0.74 4.65 cycle 24,
+  0.65 4.6 cycle 20 (108 CPU-h), 0.38 4.6 cycle 2 running since Dec 3 21:16Z,
+  0.30 4.55 cycle 17. E0204 (0.27) 4.5 done (44.9 CPU-h), in 4.55.
+- 0.44/0.50 Gamma 4.6 cycle 2: summaries at 101.1 / 103.0 CPU-h (last written
+  Dec 4 23:13Z / Dec 5 01:20Z), phase 0.857 / 0.920. Not frozen (frozen_time =
+  zero advance; these advance ~8e-13 per event). Slow stretches 51 / 9, each
+  15.5-667 s / 20-165 s CPU, total 1.2% / 0.1% of step CPU (checker's Dec 4
+  point answered in note: stretches are not the cost; say "drive phase").
+- Zero energy gains / audit failures anywhere.
+- Timer set for Dec 6 ~08:00Z (24 h).
+
+## Dec 4 07:33Z run (service timer)
 
 - All ten jobs RUNNING (program jobs 07:34Z); none ended, no artifact, nothing
   labelled. Snapshots: `evidence/E0185/progress-20261204.json`,
