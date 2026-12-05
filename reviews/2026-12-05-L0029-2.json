@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It answered all six points of the last review. The Gamma 4.0 paper point does show the 1998 paper's hexagons repeating every two cycles: the surface alternates between raised spots and a raised network. I recomputed every correlation in the evidence from the stored height fields with the newly committed tool, and all twelve reproduce exactly. The one thing Chris should know: the line state still gives the loops' total price, about 8,500 CPU hours, as an estimate, but it is a lower bound for the same reason the low-frequency prices are.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "The line state gives the ten loops' total price as an estimate, but it is a minimum.",
+   "detail": "The state now correctly says the flat-layer holds cost 'at least' 1,000 to 13,000 CPU seconds a cycle, and that the slow loops take 'at least 55 days'. The next sentence still says 'Priced at about 8,500 CPU hours for the ten loops, three quarters of it below Gamma 2.3', with no qualifier. Three quarters of that total comes from the same flat-layer cycles whose costs are minimums. One of the two pilot runs at Gamma 1.7 (f* 0.27) still had not finished its first cycle. So the total can only grow.",
+   "action": "In the next state, write 'at least about 8,500 CPU hours'. Rerun the price when the two Gamma 1.7 pilot runs end, as the progress notes plan."
+  },
+  {
+   "title": "The evidence file's audit note gives a residual range that leaves out the new point.",
+   "detail": "The new interim file for the paper points says the worst referee residual is '2 to 3.4 percent'. Its own entry for the Gamma 4.0 point gives about 1.6 percent. I confirmed that figure from the run's audit: all 200 cycles fail both the strict and the referee audits, the worst residual is 1.57 percent, and no collision gains energy. The summary has it right ('about one and a half percent'). The range in the note was carried over from the earlier three points. This is minor.",
+   "action": "When E0272's outcome is written, give the residual range over all seven points."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the run was started by a finished job and a timer. It had no 'Asked' items, and it made or changed no claims.",
+  "All six findings of the previous review were answered. The loop-order error was corrected by an appended decision (D0282), not by an edit. The low-frequency prices are now minimums in the state. Timestamps were written from the clock: records at 09:01Z, commit at 09:07Z. The correlation calculation is committed. The Gamma 4.0 point is drawn. The note about 8 GB against the registered 4 GB is carried into the loops' outcome notes.",
+  "The Gamma 4.0 height field (A0986) matches its recorded checksum.",
+  "Running the committed tool on the four fetched height fields reproduces all twelve correlations in the evidence file. At Gamma 4.0 they are minus 0.84 one cycle later and plus 0.92 two cycles later.",
+  "In my own check of the Gamma 4.0 field, the shape of the surface flips each cycle. In alternate cycles the height distribution leans strongly upward (skewness about plus 1.7: isolated raised spots) and then downward (about minus 0.6: a raised network around sunken cells). The three strongest Fourier modes form a closed triangle, the signature of hexagons. The two-cycle repeat also holds at the neighbouring stored phase (correlations minus 0.75 and plus 0.89).",
+  "The Gamma 4.0 figures in the summary match the run's own summary and audit: 200 cycles completed, 13,923 CPU seconds, 183 events per sphere per cycle, every cycle failing the strict audit, no energy gains.",
+  "The cycle counts given for the three paper points still running (116, 30 and 122) fit the mirror twenty minutes later (122, 32 and 126). The 'about a day more' for Gamma 5.0 fits its rate of about 560 CPU seconds a cycle.",
+  "The hold counts given for the ten loops fit the mirror. Each loop is climbing from Gamma 3.0 in the registered order, and the f* 0.84 loop is the furthest along.",
+  "program check passes. The latest approval is from Dec 2, none in the last day.",
+  "The data folder is 3.9 GB (limit 15) and 54 GB of disk is free (floor 40). Weekly CPU is 2,220 of 10,000 hours (22 percent). The scratch folder held only my own fetches, which I removed.",
+  "Nothing outside the program folders was written in the session's window. The only file there was an empty matplotlib settings folder from my own check, which I removed."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started fifty seconds after its scheduled time and ended after twelve minutes, well inside its limit. It used seconds of local CPU, and all heavy work is on Hatteras. The machine did not limit the science. What is still waiting is the jobs: the ten loops, three paper points, and two pilot runs at Gamma 1.7.",
+  "discrepancies": [
+    "Sleep and wake could not be checked, because pmset is not available in this container, as the run noted. The two-minute stall it reports, a shell command that hung, cannot be checked from the machine either."
+  ]
+ }
+}
