@@ -1,11 +1,12 @@
 # What happens when a ball "collapses on the plate"
 
-Line L0028, inelastic collapse. As of Dec 4 2026. Data: the one-ball and
+Line L0028, inelastic collapse. As of Dec 5 2026. Data: the one-ball and
 few-ball study (E0254), the lone-ball threshold and the vertical two-ball
 calculation (E0256), the two-ball calculation under two restitution laws,
-vertical and oblique (E0265), which contact's friction drives the oblique
-collapse (E0269), the test cases under a linear law (E0268 on Hatteras,
-seven of ten runs ended so far), and the nudge engine (E0267); evidence in
+vertical and oblique (E0265), which contact's friction the oblique
+collapse needs (E0269, with the plate-friction-off runs completed in
+E0271), the test cases under a linear law (E0268 on Hatteras, eight of ten
+runs ended so far), and the nudge engine (E0267); evidence in
 the `evidence/` files named after each experiment; figure
 `lines/L0028/pinned/sequence.svg`. Units: ball diameter D, gravity g, time
 sqrt(D/g), speed sqrt(gD).
@@ -172,15 +173,16 @@ Which friction (checks only; the model has friction at both contacts):
 | nowhere (the model) | collapse, x 0.96 per pair collision, ends 7.27-7.28 | collapse, x 0.96, ends 6.70-6.71 |
 | both contacts | no collapse: ratio 0.995, top disk slides off | no collapse, top disk slides off |
 | the disk-disk contact only | collapse, x 0.969-0.986, ends 7.306-7.314 | collapse, x 0.958-0.972, ends 6.730-6.735 |
-| the plate only | no collapse: pair speed falls 1-2 decades (lowest 1.5e-5), top disk slides down to 40 degrees | no collapse: lowest 1.9e-4, top disk slides off (82-84 degrees) |
+| the plate only | no collapse: lift-off reached; pair approach speed x 1.007-1.010 per pair collision, lowest 1.5e-5, top disk slides down to 40 degrees | no collapse: lift-off reached; x 0.999-1.003, lowest 1.9e-4, top disk slides off (82-84 degrees) |
 
-(Both laws in each cell. With plate friction off, the runs come within 0.03
-of lift-off in 400-700 plate events; one reaches lift-off and three end in
-NaN after their last finite state at 8.048-8.059, a fault of the
-calculation not yet traced.) So it is friction at the plate, the bottom
-disk's contact with the plate, that drives the collapse: with it the pair
-collapses even with a frictionless disk-disk contact, and without it the
-pair does not collapse even with friction between the disks. The
+(Both laws in each cell. With plate friction off, the pairs stop colliding
+by 7.39 to 7.98 and all four runs reach lift-off after 413 to 711 plate
+events.) So friction at the plate, the bottom disk's contact with the
+plate, is needed for the collapse: with it the pair collapses even with a
+frictionless disk-disk contact, and without it the pair does not collapse
+even with friction between the disks. How plate friction makes each pair
+collision a fixed fraction slower (the impulse balance over one plate
+bounce and one pair collision) is not yet worked out. The
 engines failed on the same cut-outs at the same place (main reached five
 million events at 7.2745 and 6.7021; the test layers' engine stopped on an
 overlap at 7.2733).
@@ -216,7 +218,7 @@ floor is about 50 times lower and the event rate about 80 times higher.
 
 Main's engine, contact method off, no nudge, the referee's long-contact
 script with only the restitution exponent changed, 200 cycles requested, no
-CPU cap (E0268 on Hatteras; read Dec 4 18:13, the job still running). The law acted in every case: the
+CPU cap (E0268 on Hatteras; read Dec 5 00:07, the job still running). The law acted in every case: the
 first difference is a ball-ball collision in the first cycle at impact
 speed 0.21 to 0.28, where the engine applied e = 0.88 to 0.91 (paper) and
 0.91 to 0.94 (linear), each its law to all digits.
@@ -224,23 +226,28 @@ speed 0.21 to 0.28, where the engine applied e = 0.88 to 0.91 (paper) and
 | case | paper's law | linear law |
 | --- | --- | --- |
 | 2D test layer, f* 0.3, seed 1 | time froze in cycle 96 | 200 cycles |
-| 2D test layer, f* 0.3, seed 2 | running: cycle 113 after 6 CPU hours, 5.2 billion events | 200 cycles |
+| 2D test layer, f* 0.3, seed 2 | 200 cycles, through two slow stretches (cycles 1 and 114) of 5.2 and 4.7 billion events, 6.8 CPU hours | 200 cycles, 4 million events, 21 CPU seconds |
 | 2D test layer, f* 0.4, seed 1 | 200 cycles | 200 cycles |
 | 2D Gamma 5, f* 0.3, depth 10 | overlap stop in cycle 3, after 4.4 billion events | overlap stop in cycle 9, after 2.2 billion events |
-| 3D Gamma 5, f* 0.44 | running: cycle 38 after 6 CPU hours | running: cycle 112 after 6 CPU hours, 6.4 billion events |
+| 3D Gamma 5, f* 0.44 | running: cycle 52 after 12 CPU hours, 6.7 billion events | running: cycle 162 after 12 CPU hours, 13 billion events |
 
-On the three 2D test layers the linear law finishes all 200 cycles. In the
-thick layers (depth 10, 3D) it does not remove the slow stretches: there, as
-under the paper's law, billions of plate and ball-ball collisions are slower
-than 1e-8. That fits the two-ball cut-out, whose collapse is driven by
-friction whatever the law.
+On the three 2D test layers the linear law finishes all 200 cycles, and
+cheaply: on f* 0.3 seed 2 the paper's law spent 99.9% of its 9.9 billion
+events in collisions slower than 1e-8, the linear law none. In the thick
+layers the linear law helps (three to four times as many cycles for the same
+or less CPU)
+but does not remove the slow stretches or the depth-10 overlap: under both
+laws 99% or more of the events in the depth-10 and 3D runs are plate or
+ball-ball collisions slower than 1e-8. That fits the two-ball cut-out, whose
+collapse needs plate friction whatever the law. (Cycles here count from 1;
+the referee's files count from 0.)
 
 ## What this means
 
 - A ball pressed on the plate under a ball that leans on it at an angle
-  collapses in the model itself (shown for the two-ball cut-out): friction
-  at the plate drives the collisions into a finite time, whatever the
-  restitution law. Changing the law to 1 - e = 0.3 u removes the collapse of
+  collapses in the model itself (shown for the two-ball cut-out): the
+  collisions crowd into a finite time, whatever the restitution law, and
+  friction at the plate is needed for it. Changing the law to 1 - e = 0.3 u removes the collapse of
   a lone ball and of a vertical stack, but not this one.
 - An event-driven engine cannot step through a collapse. It freezes, grinds
   or overlaps, and the last stretch is round-off in any case.

@@ -298,6 +298,21 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0028 (inelastic collapse), the linear law spares a test layer two five-billion-collision slow stretches; the plate-friction-off pairs all reach lift-off (ran Dec 5 00:06Z, started by the timer)
+
+Session summary: `sessions/2026-12-04-L0028-3.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
+
+- Linear-law test cases on Hatteras (E0268, job 168077, still running; second interim read): on
+  the f* 0.3 seed 2 test layer the paper's law finished 200 cycles only through two slow stretches
+  of about five billion collisions each (99.9% slower than 1e-8); the linear law needed four
+  million collisions in all. In 3D, after 12 CPU hours each, the linear law is at cycle 162 and the
+  paper's law at cycle 52, both with about 99% of collisions slower than 1e-8. The job's end
+  (about 12:00Z Dec 5) starts the line.
+- Plate friction off (E0271, answering the checker): the NaN in three runs was the calculation
+  tool taking an infinite step once no collision was left; fixed, all four reach lift-off without
+  collapse. Plate friction is needed for the two-ball collapse; how it causes it is not yet worked
+  out. The question to Chris was corrected to name the plate's friction.
+
 ### L0028 (inelastic collapse), the tilted pairs' collapse is driven by friction at the plate, not between the balls; the linear law finishes the 2D test layers but not the thick layers (ran Dec 4 18:12Z, started by the timer)
 
 Session summary: `sessions/2026-12-04-L0028-2.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
