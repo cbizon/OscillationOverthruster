@@ -18,8 +18,9 @@ continues the Gamma 1.8 run, E0203 the Gamma 1.95 run), the continuation's last
 own run (E0228 continues the f* 0.38 way-down Gamma 2.0 step; E0230 both
 f* 0.30 Gamma 1.85 steps; E0231 the f* 0.27 way-up 1.8 step).  Extra runs at
 one Gamma from other initial conditions (E0231 seeds 2 and 3) are drawn as
-filled triangles; way-down steps continued to a new Gamma (E0260) as open
-triangles.  Repeat seeds of a quench Gamma (E0202,
+filled triangles; seed-1 loop steps continued to a new Gamma (E0260, extra
+points marked "new_gamma") as open triangles, pointing down for the way down
+and up for the way up.  Repeat seeds of a quench Gamma (E0202,
 seeds 16 and 17 at 1.85) are drawn as their own diamonds.
 """
 import json
@@ -76,7 +77,8 @@ def new_series(fstar, exp):
             for k in reps:
                 br = up if k["branch"] == "up" else dn
                 br[:] = [(g, k["A_last100"] if g == k["gamma"] else a) for g, a in br]
-            extra += [(e["gamma"], e["A_last100"], e.get("branch", "up")) for e in c.get("extra_points", [])]
+            extra += [(e["gamma"], e["A_last100"], e.get("branch", "up"), bool(e.get("new_gamma")))
+                      for e in c.get("extra_points", [])]
             if cont in CONT_NOTES:
                 notes.append(CONT_NOTES[cont])
     note = "; ".join(notes) or note
@@ -110,8 +112,8 @@ QCOL = "#b8860b"
 LOOP_CONT = {"E0145": ["E0228-results.json"], "E0163": ["E0230-results.json"], "E0147": ["E0231-results.json", "E0260-results.json"]}
 CONT_NOTES = {"E0228-results.json": "way-down Gamma 2.0 point: last 100 of 1000 more cycles (E0228); the stripes melted",
               "E0230-results.json": "both Gamma 1.85 points: last 100 of 1000 more cycles on each branch (E0230); the gap held",
-              "E0231-results.json": "way-up 1.8: last 100 of 1000 more cycles (E0231); filled triangles: seeds 2, 3",
-              "E0260-results.json": "open triangles: way down from 1.8, 1000 cycles at a new Gamma (E0260)"}
+              "E0231-results.json": "way-up 1.8: last 100 of 1000 more cycles (E0231); filled triangles: seeds 2 and 3 at 1.8",
+              "E0260-results.json": "open triangles: seed 1 run 1000 cycles at a new Gamma, apex down from the way-down 1.8 squares (1.775, 1.75, 1.725), apex up from the way-up 1.8 flat layer (1.825) (E0260)"}
 
 NOTES = {}
 
@@ -121,7 +123,7 @@ PANELS = [
     dict(title="f* 0.38, no friction, same layer, seed 1", fstar=0.38, exp="E0145"),
     dict(title="f* 0.33, no friction, same layer, seed 1 (whole loop: E0146 and its last two steps, E0259)", fstar=0.33, exp="E0259"),
     dict(title="f* 0.30, no friction, same layer, seed 1", fstar=0.30, exp="E0163"),
-    dict(title="f* 0.27, no friction, same layer, seed 1 (filled triangles: seeds 2 and 3; open triangles: way down to new Gammas; quench runs: seeds 11 to 17)",
+    dict(title="f* 0.27, no friction, same layer, seed 1 (triangles: see note; quench runs: seeds 11 to 17)",
          fstar=0.27, exp="E0147", quench=True),
 ]
 
@@ -183,11 +185,16 @@ def svg(out):
             ly = top + 34 + j * 15
             s.append(f'<line x1="{x0 + 10}" y1="{ly - 4}" x2="{x0 + 30}" y2="{ly - 4}" stroke="{c}" stroke-width="2"/>')
             s.append(f'<text x="{x0 + 36}" y="{ly}">{lab}</text>')
-        for g, a, br in extra:  # extra runs: filled = way up (other seeds), open = way down (new Gammas)
+        for g, a, br, newg in extra:  # filled = other seeds; open = seed 1 at a new Gamma
             cx, cy = X(g), Y(a)
-            fill = f'fill="{COL["settle"]}" fill-opacity="0.5"' if br == "up" else 'fill="white"'
-            s.append(f'<polygon points="{cx:.1f},{cy - 5:.1f} {cx + 5:.1f},{cy + 4:.1f} {cx - 5:.1f},{cy + 4:.1f}" '
-                     f'{fill} stroke="#333" stroke-width="0.6"/>')
+            if newg:
+                fill = 'fill="white"'
+                d = 1 if br == "down" else -1  # apex down on the way down, up on the way up
+                pts = f"{cx:.1f},{cy + 5 * d:.1f} {cx + 5:.1f},{cy - 4 * d:.1f} {cx - 5:.1f},{cy - 4 * d:.1f}"
+            else:
+                fill = f'fill="{COL["settle"]}" fill-opacity="0.5"'
+                pts = f"{cx:.1f},{cy - 5:.1f} {cx + 5:.1f},{cy + 4:.1f} {cx - 5:.1f},{cy + 4:.1f}"
+            s.append(f'<polygon points="{pts}" {fill} stroke="#333" stroke-width="0.6"/>')
         if qp:
             for g, a in qp:
                 cx, cy = X(g), Y(a)
@@ -202,8 +209,13 @@ def svg(out):
             # a note beside data: bottom right, where the patterned branch is high
             s.append(f'<text x="{x0 + PW - 10}" y="{top + PH - 34}" text-anchor="end" fill="#666">{note}</text>')
         elif note:
-            ny = top + PH - 34 if qp else top + PH / 2
-            s.append(f'<text x="{x0 + PW / 2}" y="{ny}" text-anchor="middle" fill="#666">{note}</text>')
+            # one line per part of the note ("; " separated), wrapped to the panel width
+            import textwrap
+            lines = [w for part in note.split("; ") for w in textwrap.wrap(part, 110)]
+            ny = (top + PH - 34 - 13 * (len(lines) - 1)) if qp else top + PH / 2
+            spans = "".join(f'<tspan x="{x0 + PW / 2}" dy="{0 if i == 0 else 13}">{t}</tspan>'
+                            for i, t in enumerate(lines))
+            s.append(f'<text x="{x0 + PW / 2}" y="{ny}" text-anchor="middle" fill="#666" font-size="11">{spans}</text>')
     s.append("</svg>")
     Path(out).write_text("\n".join(s) + "\n")
 

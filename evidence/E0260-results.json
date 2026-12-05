@@ -1,8 +1,8 @@
 {
  "experiment_id": "E0260",
  "line_id": "L0017",
- "made": "2026-12-04",
- "status": "interim: 3 of 4 jobs collected (168008 way-down 1.725 still running)",
+ "made": "2026-12-04, completed 2026-12-05",
+ "status": "final: all 4 jobs collected (Dec 5)",
  "rule": "patterned: last-100 amplitude >= 0.5 D and band variance >= 0.5 D^2; flat: amplitude < 0.1 D, band variance < 0.5 D^2, |mean 600-800 - mean 800-1000| <= 0.03 D; else unresolved (registration)",
  "runs": [
   {
@@ -348,7 +348,190 @@
     ],
     "cycles_used": 24
    },
+   "verdict": "patterned",
+   "verdict_inputs": {
+    "A_last100": 1.2936,
+    "band_variance": 3.89068,
+    "abs_diff_600_800_vs_800_1000": 0.0035
+   },
+   "engine_checks": {
+    "outcome": "completed",
+    "audit_failures": 0,
+    "energy_gains": 0,
+    "slow_episodes": 0,
+    "worst_energy_residual": 3.576e-12,
+    "C_TINYPP": 0,
+    "C_TINYPL": 0,
+    "C_PPSKIP": 0,
+    "C_PLSKIP": 0,
+    "mu": 0.0
+   },
+   "cpu_hours": 15.271,
    "localized": {
+    "counts": {
+     "250": {
+      "std": 1.984,
+      "peaks": 1,
+      "peak_bins": [
+       551
+      ],
+      "dips": 8,
+      "dip_bins": [
+       65,
+       71,
+       68,
+       66,
+       60,
+       71,
+       59,
+       77
+      ]
+     },
+     "500": {
+      "std": 2.017,
+      "peaks": 1,
+      "peak_bins": [
+       562
+      ],
+      "dips": 8,
+      "dip_bins": [
+       62,
+       72,
+       61,
+       75,
+       66,
+       64,
+       69,
+       64
+      ]
+     },
+     "700": {
+      "std": 1.976,
+      "peaks": 1,
+      "peak_bins": [
+       553
+      ],
+      "dips": 8,
+      "dip_bins": [
+       63,
+       73,
+       63,
+       67,
+       61,
+       68,
+       62,
+       60
+      ]
+     },
+     "900": {
+      "std": 2.019,
+      "peaks": 1,
+      "peak_bins": [
+       573
+      ],
+      "dips": 8,
+      "dip_bins": [
+       63,
+       63,
+       68,
+       64,
+       67,
+       69,
+       68,
+       60
+      ]
+     },
+     "990": {
+      "std": 2.003,
+      "peaks": 1,
+      "peak_bins": [
+       563
+      ],
+      "dips": 8,
+      "dip_bins": [
+       67,
+       70,
+       68,
+       65,
+       70,
+       67,
+       61,
+       63
+      ]
+     },
+     "995": {
+      "std": 2.019,
+      "peaks": 1,
+      "peak_bins": [
+       565
+      ],
+      "dips": 8,
+      "dip_bins": [
+       70,
+       68,
+       69,
+       67,
+       63,
+       67,
+       68,
+       70
+      ]
+     },
+     "998": {
+      "std": 2.015,
+      "peaks": 1,
+      "peak_bins": [
+       563
+      ],
+      "dips": 8,
+      "dip_bins": [
+       65,
+       67,
+       68,
+       63,
+       66,
+       60,
+       73,
+       62
+      ]
+     },
+     "999": {
+      "std": 2.014,
+      "peaks": 1,
+      "peak_bins": [
+       561
+      ],
+      "dips": 8,
+      "dip_bins": [
+       67,
+       65,
+       62,
+       74,
+       70,
+       64,
+       71,
+       70
+      ]
+     }
+    },
+    "corr": {
+     "900": [
+      -0.67,
+      0.97
+     ],
+     "950": [
+      -0.68,
+      0.97
+     ],
+     "996": [
+      -0.67,
+      0.97
+     ]
+    },
+    "phase_quarter": 3
+   },
+   "localized_phase0_superseded": {
+    "note": "computed Dec 4 by tools/l0017_localized.py before its Dec 5 fix: it read frame index 4c+4, which is drive phase 0 of cycle c+1, not phase 3 as its docstring said; kept for the record, do not use",
     "counts": {
      "250": {
       "std": 0.996,
@@ -566,26 +749,7 @@
       0.95
      ]
     }
-   },
-   "verdict": "patterned",
-   "verdict_inputs": {
-    "A_last100": 1.2936,
-    "band_variance": 3.89068,
-    "abs_diff_600_800_vs_800_1000": 0.0035
-   },
-   "engine_checks": {
-    "outcome": "completed",
-    "audit_failures": 0,
-    "energy_gains": 0,
-    "slow_episodes": 0,
-    "worst_energy_residual": 3.576e-12,
-    "C_TINYPP": 0,
-    "C_TINYPL": 0,
-    "C_PPSKIP": 0,
-    "C_PLSKIP": 0,
-    "mu": 0.0
-   },
-   "cpu_hours": 15.271
+   }
   },
   {
    "job": "hatteras-168005",
@@ -930,7 +1094,197 @@
     ],
     "cycles_used": 24
    },
+   "verdict": "unresolved",
+   "verdict_inputs": {
+    "A_last100": 0.4867,
+    "band_variance": 0.73986,
+    "abs_diff_600_800_vs_800_1000": 0.0152
+   },
+   "engine_checks": {
+    "outcome": "completed",
+    "audit_failures": 0,
+    "energy_gains": 0,
+    "slow_episodes": 0,
+    "worst_energy_residual": 3.758e-12,
+    "C_TINYPP": 0,
+    "C_TINYPL": 0,
+    "C_PPSKIP": 0,
+    "C_PLSKIP": 0,
+    "mu": 0.0
+   },
+   "cpu_hours": 15.321,
    "localized": {
+    "counts": {
+     "250": {
+      "std": 1.71,
+      "peaks": 2,
+      "peak_bins": [
+       206,
+       198
+      ],
+      "dips": 9,
+      "dip_bins": [
+       72,
+       29,
+       75,
+       43,
+       69,
+       60,
+       76,
+       41,
+       21
+      ]
+     },
+     "500": {
+      "std": 0.938,
+      "peaks": 7,
+      "peak_bins": [
+       40,
+       10,
+       33,
+       33,
+       4,
+       14,
+       10
+      ],
+      "dips": 5,
+      "dip_bins": [
+       7,
+       47,
+       61,
+       24,
+       14
+      ]
+     },
+     "700": {
+      "std": 0.951,
+      "peaks": 5,
+      "peak_bins": [
+       26,
+       39,
+       14,
+       35,
+       3
+      ],
+      "dips": 4,
+      "dip_bins": [
+       24,
+       63,
+       50,
+       36
+      ]
+     },
+     "900": {
+      "std": 0.859,
+      "peaks": 5,
+      "peak_bins": [
+       28,
+       34,
+       6,
+       3,
+       32
+      ],
+      "dips": 4,
+      "dip_bins": [
+       52,
+       61,
+       19,
+       6
+      ]
+     },
+     "990": {
+      "std": 0.88,
+      "peaks": 6,
+      "peak_bins": [
+       18,
+       42,
+       31,
+       16,
+       3,
+       25
+      ],
+      "dips": 3,
+      "dip_bins": [
+       66,
+       45,
+       15
+      ]
+     },
+     "995": {
+      "std": 0.857,
+      "peaks": 4,
+      "peak_bins": [
+       28,
+       31,
+       46,
+       8
+      ],
+      "dips": 4,
+      "dip_bins": [
+       14,
+       51,
+       4,
+       52
+      ]
+     },
+     "998": {
+      "std": 0.882,
+      "peaks": 8,
+      "peak_bins": [
+       34,
+       35,
+       3,
+       24,
+       12,
+       3,
+       31,
+       3
+      ],
+      "dips": 4,
+      "dip_bins": [
+       59,
+       42,
+       10,
+       3
+      ]
+     },
+     "999": {
+      "std": 0.879,
+      "peaks": 5,
+      "peak_bins": [
+       9,
+       11,
+       26,
+       52,
+       43
+      ],
+      "dips": 4,
+      "dip_bins": [
+       11,
+       49,
+       9,
+       56
+      ]
+     }
+    },
+    "corr": {
+     "900": [
+      -0.68,
+      0.91
+     ],
+     "950": [
+      -0.67,
+      0.92
+     ],
+     "996": [
+      -0.66,
+      0.91
+     ]
+    },
+    "phase_quarter": 3
+   },
+   "localized_phase0_superseded": {
+    "note": "computed Dec 4 by tools/l0017_localized.py before its Dec 5 fix: it read frame index 4c+4, which is drive phase 0 of cycle c+1, not phase 3 as its docstring said; kept for the record, do not use",
     "counts": {
      "250": {
       "std": 0.814,
@@ -1072,26 +1426,7 @@
       0.89
      ]
     }
-   },
-   "verdict": "unresolved",
-   "verdict_inputs": {
-    "A_last100": 0.4867,
-    "band_variance": 0.73986,
-    "abs_diff_600_800_vs_800_1000": 0.0152
-   },
-   "engine_checks": {
-    "outcome": "completed",
-    "audit_failures": 0,
-    "energy_gains": 0,
-    "slow_episodes": 0,
-    "worst_energy_residual": 3.758e-12,
-    "C_TINYPP": 0,
-    "C_TINYPL": 0,
-    "C_PPSKIP": 0,
-    "C_PLSKIP": 0,
-    "mu": 0.0
-   },
-   "cpu_hours": 15.321
+   }
   },
   {
    "job": "hatteras-168009",
@@ -1292,7 +1627,124 @@
     ],
     "cycles_used": 24
    },
+   "verdict": "flat",
+   "verdict_inputs": {
+    "A_last100": 0.052,
+    "band_variance": 0.10675,
+    "abs_diff_600_800_vs_800_1000": 0.0004
+   },
+   "engine_checks": {
+    "outcome": "completed",
+    "audit_failures": 0,
+    "energy_gains": 0,
+    "slow_episodes": 0,
+    "worst_energy_residual": 6.476597349006751e-13,
+    "C_TINYPP": 0,
+    "C_TINYPL": 0,
+    "C_PPSKIP": 0,
+    "C_PLSKIP": 0,
+    "C_EGAIN": 0,
+    "mu": 0.0
+   },
+   "cpu_hours": 15.779,
    "localized": {
+    "counts": {
+     "250": {
+      "std": 0.365,
+      "peaks": 2,
+      "peak_bins": [
+       3,
+       4
+      ],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "500": {
+      "std": 0.362,
+      "peaks": 1,
+      "peak_bins": [
+       5
+      ],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "700": {
+      "std": 0.379,
+      "peaks": 0,
+      "peak_bins": [],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "900": {
+      "std": 0.391,
+      "peaks": 1,
+      "peak_bins": [
+       4
+      ],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "990": {
+      "std": 0.372,
+      "peaks": 3,
+      "peak_bins": [
+       3,
+       3,
+       6
+      ],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "995": {
+      "std": 0.385,
+      "peaks": 1,
+      "peak_bins": [
+       3
+      ],
+      "dips": 1,
+      "dip_bins": [
+       5
+      ]
+     },
+     "998": {
+      "std": 0.391,
+      "peaks": 5,
+      "peak_bins": [
+       3,
+       3,
+       4,
+       5,
+       3
+      ],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "999": {
+      "std": 0.386,
+      "peaks": 0,
+      "peak_bins": [],
+      "dips": 0,
+      "dip_bins": []
+     }
+    },
+    "corr": {
+     "900": [
+      -0.59,
+      0.62
+     ],
+     "950": [
+      -0.58,
+      0.65
+     ],
+     "996": [
+      -0.59,
+      0.63
+     ]
+    },
+    "phase_quarter": 3
+   },
+   "localized_phase0_superseded": {
+    "note": "computed Dec 4 by tools/l0017_localized.py before its Dec 5 fix: it read frame index 4c+4, which is drive phase 0 of cycle c+1, not phase 3 as its docstring said; kept for the record, do not use",
     "counts": {
      "250": {
       "std": 0.172,
@@ -1366,7 +1818,7 @@
      ]
     }
    },
-   "mode_amplitudes_per_100_cycles": {
+   "mode_amplitudes_per_100_cycles_inline_superseded": {
     "what": "mean over cycles of 2|F_k| of the mean-removed height field (40x40 bins of 2.5 D, phase quarter 3 of each cycle), in D: 'half_box' = wavenumber 2 along x or y (wavelength 50 D), 'square_modes' = wavenumber 3 along x, y and the diagonals (wavelength 33 D, the squares' wavelength); 'height_std' = scatter of the binned height field. Rows: [first cycle of block, half_box, square_modes, height_std]. Computed this run from fields.npz (inline numpy, recorded here).",
     "step-002-g1.8 (start, flat)": [
      [
@@ -1450,19 +1902,363 @@
       0.386
      ]
     ]
+   }
+  },
+  {
+   "job": "hatteras-168008",
+   "artifact": "A0969",
+   "branch": "down",
+   "gamma": 1.725,
+   "start": "E0147 step 14 (way-down Gamma 1.8, squares), last checkpoint",
+   "prev_step": 14,
+   "new_step": 15,
+   "new_step_cycles": 1000,
+   "continuity": {
+    "max_abs_height_difference": 0.0,
+    "prev_field_time": 1724.5106261959727,
+    "new_field_time": 0.0
+   },
+   "copied_checksums": {
+    "all_match": true,
+    "files": [
+     {
+      "path": "step-000-g1.6/fields.npz",
+      "sha256": "d67ed712cf46d610fd38398ff31654906748f931f666b5a8ca77481bdd8af513",
+      "recorded": "d67ed712cf46d610fd38398ff31654906748f931f666b5a8ca77481bdd8af513",
+      "match": true
+     },
+     {
+      "path": "step-000-g1.6/quantities.npz",
+      "sha256": "48d9e5e98e4ce518dbb5d6dd0495dc15de70be32726795e42d11c6b24ec4fb8a",
+      "recorded": "48d9e5e98e4ce518dbb5d6dd0495dc15de70be32726795e42d11c6b24ec4fb8a",
+      "match": true
+     },
+     {
+      "path": "step-001-g1.7/fields.npz",
+      "sha256": "dbebe70abbe5a2e6bb7dc13ab7eff2acba04ce3d6191087ee2ea4a0781dd8fab",
+      "recorded": "dbebe70abbe5a2e6bb7dc13ab7eff2acba04ce3d6191087ee2ea4a0781dd8fab",
+      "match": true
+     },
+     {
+      "path": "step-001-g1.7/quantities.npz",
+      "sha256": "b91c44aaa0aa240a7ab0a5411b4402188309f4b528cf881a868e82c138738d80",
+      "recorded": "b91c44aaa0aa240a7ab0a5411b4402188309f4b528cf881a868e82c138738d80",
+      "match": true
+     },
+     {
+      "path": "step-002-g1.8/fields.npz",
+      "sha256": "16c72e0d13270d7972d0319f16a7425690708efc6bd23636c102591b7e56d47b",
+      "recorded": "16c72e0d13270d7972d0319f16a7425690708efc6bd23636c102591b7e56d47b",
+      "match": true
+     },
+     {
+      "path": "step-002-g1.8/quantities.npz",
+      "sha256": "c131531ce35913c546fe0e1a82ad227c1a4735c627befd12b5872face6553cd8",
+      "recorded": "c131531ce35913c546fe0e1a82ad227c1a4735c627befd12b5872face6553cd8",
+      "match": true
+     },
+     {
+      "path": "step-003-g1.85/fields.npz",
+      "sha256": "7b64a64d728484f3126065ed377187c0d9281c977ec09f5f43ba052235c60542",
+      "recorded": "7b64a64d728484f3126065ed377187c0d9281c977ec09f5f43ba052235c60542",
+      "match": true
+     },
+     {
+      "path": "step-003-g1.85/quantities.npz",
+      "sha256": "2f7a2d7c33a499c0673286122891bd0fb5bf337bd6cc63547212a56607f3b66e",
+      "recorded": "2f7a2d7c33a499c0673286122891bd0fb5bf337bd6cc63547212a56607f3b66e",
+      "match": true
+     },
+     {
+      "path": "step-004-g1.9/fields.npz",
+      "sha256": "1e90488ada94f85b4f239acb2c5ea1ed1e6b4f7e88507ad8a44d0f1be759d75d",
+      "recorded": "1e90488ada94f85b4f239acb2c5ea1ed1e6b4f7e88507ad8a44d0f1be759d75d",
+      "match": true
+     },
+     {
+      "path": "step-004-g1.9/quantities.npz",
+      "sha256": "dd5237cd4a46f0ecc80f8c3385027315bee013944657ed47f9df3918c6996c0c",
+      "recorded": "dd5237cd4a46f0ecc80f8c3385027315bee013944657ed47f9df3918c6996c0c",
+      "match": true
+     },
+     {
+      "path": "step-005-g1.95/fields.npz",
+      "sha256": "150cfa519300ea0e970152a4e1ff9018e62139a1b0202f9be92896c06376b5c1",
+      "recorded": "150cfa519300ea0e970152a4e1ff9018e62139a1b0202f9be92896c06376b5c1",
+      "match": true
+     },
+     {
+      "path": "step-005-g1.95/quantities.npz",
+      "sha256": "45569062eee80acea3ee98dd245b4fd7cea9174668f61ddc5a1c2c93f36c6d3b",
+      "recorded": "45569062eee80acea3ee98dd245b4fd7cea9174668f61ddc5a1c2c93f36c6d3b",
+      "match": true
+     },
+     {
+      "path": "step-006-g2.0/fields.npz",
+      "sha256": "7215c35a7b584dc76d487653d3fda2fc85871cdf4a05f1586e1bcc14b81d2b5b",
+      "recorded": "7215c35a7b584dc76d487653d3fda2fc85871cdf4a05f1586e1bcc14b81d2b5b",
+      "match": true
+     },
+     {
+      "path": "step-006-g2.0/quantities.npz",
+      "sha256": "d007c5e918de01aeef4ab6bb76c177d5cd8bdbca053b073a3fc5624611c5540a",
+      "recorded": "d007c5e918de01aeef4ab6bb76c177d5cd8bdbca053b073a3fc5624611c5540a",
+      "match": true
+     },
+     {
+      "path": "step-007-g2.1/fields.npz",
+      "sha256": "6fae1499c0420fb26616a512b43013887975b11418a0ac29e66eb8b9004bd682",
+      "recorded": "6fae1499c0420fb26616a512b43013887975b11418a0ac29e66eb8b9004bd682",
+      "match": true
+     },
+     {
+      "path": "step-007-g2.1/quantities.npz",
+      "sha256": "b64deed4e8a9524ccb4b54609efd4f4650dcef5ac1317722644e4ed603fbea0d",
+      "recorded": "b64deed4e8a9524ccb4b54609efd4f4650dcef5ac1317722644e4ed603fbea0d",
+      "match": true
+     },
+     {
+      "path": "step-008-g2.2/fields.npz",
+      "sha256": "ea26f86739186790dd4f1084f4c1f094f5044641906c1ca4b721491b14154d98",
+      "recorded": "ea26f86739186790dd4f1084f4c1f094f5044641906c1ca4b721491b14154d98",
+      "match": true
+     },
+     {
+      "path": "step-008-g2.2/quantities.npz",
+      "sha256": "bc26350c04917ba87fcffc97243154c1a5ed8c14d91084615b0344e4fcdb0349",
+      "recorded": "bc26350c04917ba87fcffc97243154c1a5ed8c14d91084615b0344e4fcdb0349",
+      "match": true
+     },
+     {
+      "path": "step-009-g2.1/fields.npz",
+      "sha256": "b2b2bdc98ed18ef3ac6927bbb37a55605dfe9ed7b7be406c53c30679685c1267",
+      "recorded": "b2b2bdc98ed18ef3ac6927bbb37a55605dfe9ed7b7be406c53c30679685c1267",
+      "match": true
+     },
+     {
+      "path": "step-009-g2.1/quantities.npz",
+      "sha256": "ff51b7a3165ee442f3110f2955973abd0a1cc6928e3d20a2cd967b5df3aab0a6",
+      "recorded": "ff51b7a3165ee442f3110f2955973abd0a1cc6928e3d20a2cd967b5df3aab0a6",
+      "match": true
+     },
+     {
+      "path": "step-010-g2.0/fields.npz",
+      "sha256": "d8cd0736d597282048d63d0b6daf8a4d4d665c09f42b4b222f3bb49ad5abdc31",
+      "recorded": "d8cd0736d597282048d63d0b6daf8a4d4d665c09f42b4b222f3bb49ad5abdc31",
+      "match": true
+     },
+     {
+      "path": "step-010-g2.0/quantities.npz",
+      "sha256": "e25e58bb19a44d8c8f7c3be1cf7fecf161e42ad58b0f4a57a59605b2a85153fa",
+      "recorded": "e25e58bb19a44d8c8f7c3be1cf7fecf161e42ad58b0f4a57a59605b2a85153fa",
+      "match": true
+     },
+     {
+      "path": "step-011-g1.95/fields.npz",
+      "sha256": "4295d25487b3a82bcf7c54560ed11c30607b1c08d4cd895a0b13eabe6e32b039",
+      "recorded": "4295d25487b3a82bcf7c54560ed11c30607b1c08d4cd895a0b13eabe6e32b039",
+      "match": true
+     },
+     {
+      "path": "step-011-g1.95/quantities.npz",
+      "sha256": "fb24eb6822683b2225e9297b381a586424611a5441d7fecd4b9c53123cbdc89d",
+      "recorded": "fb24eb6822683b2225e9297b381a586424611a5441d7fecd4b9c53123cbdc89d",
+      "match": true
+     },
+     {
+      "path": "step-012-g1.9/fields.npz",
+      "sha256": "e3a0a4653f1aa1cea3af1652cb71ac3c8f2bd04bd5323fe9c0dd6827dc63a209",
+      "recorded": "e3a0a4653f1aa1cea3af1652cb71ac3c8f2bd04bd5323fe9c0dd6827dc63a209",
+      "match": true
+     },
+     {
+      "path": "step-012-g1.9/quantities.npz",
+      "sha256": "59b0182a83de920b42716b6edbebec4f0f36f0beab341e938419eb36efc70b3f",
+      "recorded": "59b0182a83de920b42716b6edbebec4f0f36f0beab341e938419eb36efc70b3f",
+      "match": true
+     },
+     {
+      "path": "step-013-g1.85/fields.npz",
+      "sha256": "239f8b5310fe48ac44df13d1c621dc390e2338244510dbf6b48a6475d983613e",
+      "recorded": "239f8b5310fe48ac44df13d1c621dc390e2338244510dbf6b48a6475d983613e",
+      "match": true
+     },
+     {
+      "path": "step-013-g1.85/quantities.npz",
+      "sha256": "0ccb6978a5c82dd86133225d46cf9a331a1f0b260cf658f41e71ef0251bcdb35",
+      "recorded": "0ccb6978a5c82dd86133225d46cf9a331a1f0b260cf658f41e71ef0251bcdb35",
+      "match": true
+     },
+     {
+      "path": "step-014-g1.8/fields.npz",
+      "sha256": "e9cf618ad95b0be0d82adff2ef55c5421f46b87b35065c2c0b9f75516853f688",
+      "recorded": "e9cf618ad95b0be0d82adff2ef55c5421f46b87b35065c2c0b9f75516853f688",
+      "match": true
+     },
+     {
+      "path": "step-014-g1.8/quantities.npz",
+      "sha256": "821fcb8a215f4d43c3e62de1ee30762d0c850707eef54126a61f629eb128b81f",
+      "recorded": "821fcb8a215f4d43c3e62de1ee30762d0c850707eef54126a61f629eb128b81f",
+      "match": true
+     }
+    ]
+   },
+   "windows": {
+    "A_last100": 0.0427,
+    "A_600_800": 0.0384,
+    "A_800_1000": 0.0399
+   },
+   "blocks25": [
+    1.0504,
+    0.9734,
+    0.8208,
+    0.6377,
+    0.526,
+    0.4775,
+    0.3125,
+    0.0332,
+    0.0333,
+    0.0255,
+    0.0259,
+    0.0207,
+    0.0207,
+    0.0218,
+    0.0127,
+    0.0242,
+    0.0284,
+    0.0338,
+    0.0361,
+    0.0182,
+    0.0427,
+    0.0355,
+    0.033,
+    0.0176,
+    0.0246,
+    0.0398,
+    0.0449,
+    0.0415,
+    0.0286,
+    0.0425,
+    0.0385,
+    0.0394,
+    0.0334,
+    0.03,
+    0.0421,
+    0.0359,
+    0.0526,
+    0.034,
+    0.0386,
+    0.0409
+   ],
+   "slope_last400_D_per_100_cycles": 0.0013,
+   "new_step_files": [
+    {
+     "path": "step-015-g1.725/fields.npz",
+     "bytes": 26468733,
+     "sha256": "2336c598c6eb75feeb6a11a89ff0432c0eb3219d88e01c829577dc6b0f2d8738"
+    },
+    {
+     "path": "step-015-g1.725/quantities.npz",
+     "bytes": 2306634,
+     "sha256": "78bf21c6bb3c10d90c11ae6155b6f70771b41f628f276a9baf4b3d3abe847851"
+    }
+   ],
+   "shape_last25": {
+    "gamma": 1.725,
+    "branch": "down",
+    "shape": "mixed",
+    "band_variance": 0.04231,
+    "wavelength": 100.0,
+    "psi2": 0.323,
+    "psi4": 0.214,
+    "psi6": 0.323,
+    "ortho_ratio": 0.361,
+    "top_modes": [
+     {
+      "k": [
+       1,
+       0
+      ],
+      "share": 0.446
+     },
+     {
+      "k": [
+       -1,
+       1
+      ],
+      "share": 0.272
+     },
+     {
+      "k": [
+       0,
+       1
+      ],
+      "share": 0.161
+     },
+     {
+      "k": [
+       1,
+       1
+      ],
+      "share": 0.121
+     }
+    ],
+    "cycles_used": 24
+   },
+   "start_step_shape": {
+    "gamma": 1.8,
+    "branch": "down",
+    "shape": "squares",
+    "band_variance": 4.37038,
+    "wavelength": 33.3,
+    "psi2": 0.009,
+    "psi4": 0.997,
+    "psi6": 0.009,
+    "ortho_ratio": 0.982,
+    "top_modes": [
+     {
+      "k": [
+       -2,
+       2
+      ],
+      "share": 0.502
+     },
+     {
+      "k": [
+       2,
+       2
+      ],
+      "share": 0.493
+     },
+     {
+      "k": [
+       -2,
+       3
+      ],
+      "share": 0.001
+     },
+     {
+      "k": [
+       -3,
+       2
+      ],
+      "share": 0.001
+     }
+    ],
+    "cycles_used": 24
    },
    "verdict": "flat",
    "verdict_inputs": {
-    "A_last100": 0.052,
-    "band_variance": 0.10675,
-    "abs_diff_600_800_vs_800_1000": 0.0004
+    "A_last100": 0.0427,
+    "band_variance": 0.04231,
+    "abs_diff_600_800_vs_800_1000": 0.0015
    },
    "engine_checks": {
     "outcome": "completed",
     "audit_failures": 0,
     "energy_gains": 0,
     "slow_episodes": 0,
-    "worst_energy_residual": 6.476597349006751e-13,
+    "worst_energy_residual": 2.992202772360465e-12,
     "C_TINYPP": 0,
     "C_TINYPL": 0,
     "C_PPSKIP": 0,
@@ -1470,7 +2266,92 @@
     "C_EGAIN": 0,
     "mu": 0.0
    },
-   "cpu_hours": 15.779
+   "cpu_hours": 20.391,
+   "localized": {
+    "counts": {
+     "250": {
+      "std": 0.229,
+      "peaks": 0,
+      "peak_bins": [],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "500": {
+      "std": 0.253,
+      "peaks": 0,
+      "peak_bins": [],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "700": {
+      "std": 0.26,
+      "peaks": 1,
+      "peak_bins": [
+       7
+      ],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "900": {
+      "std": 0.275,
+      "peaks": 1,
+      "peak_bins": [
+       4
+      ],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "990": {
+      "std": 0.268,
+      "peaks": 1,
+      "peak_bins": [
+       6
+      ],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "995": {
+      "std": 0.282,
+      "peaks": 1,
+      "peak_bins": [
+       8
+      ],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "998": {
+      "std": 0.287,
+      "peaks": 1,
+      "peak_bins": [
+       5
+      ],
+      "dips": 0,
+      "dip_bins": []
+     },
+     "999": {
+      "std": 0.26,
+      "peaks": 0,
+      "peak_bins": [],
+      "dips": 0,
+      "dip_bins": []
+     }
+    },
+    "corr": {
+     "900": [
+      -0.27,
+      0.55
+     ],
+     "950": [
+      -0.27,
+      0.5
+     ],
+     "996": [
+      -0.35,
+      0.53
+     ]
+    },
+    "phase_quarter": 3
+   }
   }
  ],
  "extra_points": [
@@ -1478,32 +2359,348 @@
    "branch": "down",
    "gamma": 1.775,
    "A_last100": 1.2936,
-   "what": "way-down from 1.8 squares, 1000 cycles at 1.775 (E0260)"
+   "what": "way-down from 1.8 squares, 1000 cycles at 1.775 (E0260)",
+   "new_gamma": true
   },
   {
    "branch": "down",
    "gamma": 1.75,
    "A_last100": 0.4867,
-   "what": "way-down from 1.8 squares, 1000 cycles at 1.75 (E0260)"
+   "what": "way-down from 1.8 squares, 1000 cycles at 1.75 (E0260)",
+   "new_gamma": true
   },
   {
    "branch": "up",
    "gamma": 1.825,
    "A_last100": 0.052,
-   "what": "way-up from 1.8 flat, 1000 cycles at 1.825 (E0260)"
+   "what": "way-up from 1.8 flat, 1000 cycles at 1.825 (E0260)",
+   "new_gamma": true
+  },
+  {
+   "branch": "down",
+   "gamma": 1.725,
+   "A_last100": 0.0427,
+   "what": "way-down from 1.8 squares, 1000 cycles at 1.725 (E0260)",
+   "new_gamma": true
   }
  ],
- "judgement_so_far": [
-  "Way down 1.775: patterned (squares, wavelength 33 D, amplitude 1.29 D, unchanged over the 1000 cycles). As predicted.",
-  "Way down 1.75: unresolved by the registered rule (amplitude 0.487 D < 0.5, band variance 0.74 >= 0.5). The squares broke up between cycles about 200 and 500; from cycle 500 to 1000 a chain of alternating peaks and craters is left from the squares on an otherwise flat layer (checker Dec 4: neighbouring peak and crater 16-21 D apart, about half the squares' diagonal period; the every-cycle sign flip, correlation -0.8 with the next cycle, is as strong in the intact squares at 1.775). Prediction (squares hold at 1.75) not met as stated; not falsified either.",
-  "Way up 1.825: flat by the registered rule (last-100 amplitude 0.052 D < 0.1, band variance 0.107 < 0.5, cycles 600-800 against 800-1000 0.0532 against 0.0528). No squares formed in 1000 cycles: the squares' wavelength (33 D) stayed at the flat level (0.06-0.08 D in every 100-cycle block). A weak undulation half the box wide (wavelength 50 D, one direction) grew from about 0.12 D to about 0.37 D over the first 500 cycles and then held at 0.37 D to cycle 1000; the shape tool labels this 'stripes' at wavelength 50 D, but its band variance is a fortieth of the squares' at 1.775. This falsifies the prediction 'squares form at 1.825 within 1000 cycles' (falsification clause: way up at 1.825 flat). Coming from below, squares appear between 1.825 and 1.85 (way up 1.85 had squares in the loop E0147)."
- ],
- "snapshots": "evidence/E0260-snapshots.svg (.png, .json): way down; evidence/E0260-snapshots-up.svg (.png, .json): way up",
+ "snapshots": "evidence/E0260-snapshots.svg (.png, .json): way down 1.8 start, 1.775, 1.75, 1.725; evidence/E0260-snapshots-up.svg (.png, .json): way up",
  "tools": [
-  "tools/l0017_continuation.py OUT LOOPDIR 14 15 evidence/E0147-results.json",
+  "tools/l0017_continuation.py OUT LOOPDIR 14 15 evidence/E0147-results.json (way down); ... 2 3 ... (way up)",
   "tools/l0017_shape_survey.py OUT PNGDIR LABEL=LOOPDIR:25",
-  "tools/l0017_localized.py fields.npz OUT",
-  "tools/l0017_quench_snapshots.py",
-  "tools/l0017_continuation.py OUT LOOPDIR 2 3 evidence/E0147-results.json (way up)"
+  "tools/l0017_localized.py fields.npz OUT (fixed Dec 5: phase quarter 3 from frame times)",
+  "tools/l0017_mode_amplitudes.py OUT LABEL=fields.npz ...",
+  "tools/l0017_quench_snapshots.py"
+ ],
+ "mode_amplitudes": {
+  "tool": "tools/l0017_mode_amplitudes.py",
+  "what": "Strength of chosen Fourier modes of the layer's height, per block of cycles.",
+  "block_cycles": 100,
+  "columns": [
+   "first_cycle",
+   "half_box",
+   "square_modes",
+   "height_std"
+  ],
+  "way-up 1.8 (start, E0147 step 2)": [
+   [
+    0,
+    0.131,
+    0.058,
+    0.305
+   ],
+   [
+    100,
+    0.092,
+    0.063,
+    0.312
+   ],
+   [
+    200,
+    0.081,
+    0.064,
+    0.309
+   ]
+  ],
+  "way-up 1.825": [
+   [
+    0,
+    0.097,
+    0.06,
+    0.322
+   ],
+   [
+    100,
+    0.175,
+    0.077,
+    0.36
+   ],
+   [
+    200,
+    0.113,
+    0.062,
+    0.354
+   ],
+   [
+    300,
+    0.226,
+    0.064,
+    0.364
+   ],
+   [
+    400,
+    0.283,
+    0.059,
+    0.366
+   ],
+   [
+    500,
+    0.362,
+    0.047,
+    0.387
+   ],
+   [
+    600,
+    0.36,
+    0.054,
+    0.386
+   ],
+   [
+    700,
+    0.372,
+    0.051,
+    0.387
+   ],
+   [
+    800,
+    0.371,
+    0.062,
+    0.39
+   ],
+   [
+    900,
+    0.364,
+    0.055,
+    0.386
+   ]
+  ],
+  "way-down 1.8 (start, E0147 step 14)": [
+   [
+    0,
+    0.052,
+    1.912,
+    2.135
+   ],
+   [
+    100,
+    0.049,
+    1.911,
+    2.134
+   ]
+  ],
+  "way-down 1.775": [
+   [
+    0,
+    0.049,
+    1.811,
+    2.005
+   ],
+   [
+    100,
+    0.049,
+    1.811,
+    2.001
+   ],
+   [
+    200,
+    0.05,
+    1.819,
+    2.002
+   ],
+   [
+    300,
+    0.048,
+    1.812,
+    2.001
+   ],
+   [
+    400,
+    0.05,
+    1.814,
+    2.003
+   ],
+   [
+    500,
+    0.049,
+    1.811,
+    2.004
+   ],
+   [
+    600,
+    0.047,
+    1.812,
+    2.001
+   ],
+   [
+    700,
+    0.048,
+    1.815,
+    2.001
+   ],
+   [
+    800,
+    0.047,
+    1.815,
+    2.005
+   ],
+   [
+    900,
+    0.047,
+    1.815,
+    2.006
+   ]
+  ],
+  "way-down 1.75": [
+   [
+    0,
+    0.049,
+    1.707,
+    1.849
+   ],
+   [
+    100,
+    0.049,
+    1.694,
+    1.829
+   ],
+   [
+    200,
+    0.061,
+    1.652,
+    1.681
+   ],
+   [
+    300,
+    0.125,
+    0.886,
+    1.242
+   ],
+   [
+    400,
+    0.095,
+    0.588,
+    1.089
+   ],
+   [
+    500,
+    0.125,
+    0.465,
+    0.925
+   ],
+   [
+    600,
+    0.11,
+    0.471,
+    0.923
+   ],
+   [
+    700,
+    0.11,
+    0.472,
+    0.906
+   ],
+   [
+    800,
+    0.113,
+    0.422,
+    0.874
+   ],
+   [
+    900,
+    0.11,
+    0.409,
+    0.902
+   ]
+  ],
+  "way-down 1.725": [
+   [
+    0,
+    0.051,
+    1.32,
+    1.431
+   ],
+   [
+    100,
+    0.084,
+    0.351,
+    0.668
+   ],
+   [
+    200,
+    0.065,
+    0.044,
+    0.244
+   ],
+   [
+    300,
+    0.057,
+    0.039,
+    0.24
+   ],
+   [
+    400,
+    0.097,
+    0.046,
+    0.253
+   ],
+   [
+    500,
+    0.112,
+    0.052,
+    0.264
+   ],
+   [
+    600,
+    0.117,
+    0.05,
+    0.268
+   ],
+   [
+    700,
+    0.123,
+    0.05,
+    0.266
+   ],
+   [
+    800,
+    0.114,
+    0.05,
+    0.268
+   ],
+   [
+    900,
+    0.114,
+    0.054,
+    0.269
+   ]
+  ]
+ },
+ "judgement": [
+  "Way down 1.775: patterned (squares, wavelength 33 D, last-100 amplitude 1.29 D, unchanged over the 1000 cycles; square-mode strength 1.81 D in every 100-cycle block). As predicted.",
+  "Way down 1.75: unresolved by the registered rule (last-100 amplitude 0.487 D < 0.5, band variance 0.74 >= 0.5). The squares broke up between cycles about 200 and 500 (square-mode strength 1.69 D at cycles 100-200, 0.47 D from cycle 500 on). From cycle 500 to 1000, at the drive phase of largest height scatter (quarter 3), four to eight raised and three or four sunken patches remain (3 to 66 bins each, about 5 to 23 D across), height scatter 0.86-0.95 D, against 0.26-0.29 D for the flat layer at 1.725. The pattern flips sign every cycle (correlation -0.67 with the next cycle, +0.91 with the one after), exactly as the intact squares at 1.775 do (-0.67, +0.97). Prediction (squares hold at 1.75) not met as stated; not falsified either.",
+  "Way down 1.725: flat by the registered rule (last-100 amplitude 0.043 D < 0.1, band variance 0.042 < 0.5, cycles 600-800 against 800-1000 0.0384 against 0.0399, slope over the last 400 cycles +0.0013 D per 100 cycles). The squares died within 200 cycles (square-mode strength 1.32 D in cycles 0-100, 0.35 in 100-200, 0.04-0.05 after); no patch of more than 8 bins at any checked cycle. As predicted ('die at 1.725').",
+  "Way up 1.825: flat by the registered rule (last-100 amplitude 0.052 D < 0.1, band variance 0.107 < 0.5, cycles 600-800 against 800-1000 0.0532 against 0.0528). No squares within 1000 cycles: the slope of the 25-cycle-block amplitude over the last 400 cycles is +0.0004 D per 100 cycles, against a build-up rate of 0.01-0.015 D per 100 cycles at 1.85 in the same loop (D0231), 25 to 40 times slower; the square-mode strength stayed at 0.05-0.08 D, the flat layer's level. A weak undulation half the box wide (wavelength 50 D, one direction) grew from 0.10 to 0.36-0.37 D by cycle 500 and then held (tools/l0017_mode_amplitudes.py). This falsifies the prediction 'squares form at 1.825 within 1000 cycles'.",
+  "Window (one run per Gamma, seed 1, 1000 cycles a step): squares started on the way down hold at 1.775 and 1.8, and none form on the way up at 1.8 and 1.825 within 1000 cycles, so the onset is hysteretic at least from 1.775 to 1.825 (about 3 percent of Gamma). The outer edges are bracketed: from above squares hold at 1.775 and are gone at 1.725 (1.75 is a remnant, unresolved); from below none at 1.825, squares at 1.85. So the window is at most 1.725 to 1.85 (about 7 percent), exclusive. The experiments of Melo, Umbanhowar and Swinney (1995) report about 20 percent for squares."
+ ],
+ "outcome": "falsified (registered prediction: way up at 1.825 flat; the way-down predictions 1.775 holds and 1.725 dies were met, 1.75 unresolved)",
+ "corrections": [
+  "Dec 5: tools/l0017_localized.py read frame index 4c+4 (drive phase 0 of cycle c+1) while its docstring says phase quarter 3. Fixed to select frames by recorded time; all four runs' 'localized' blocks recomputed at phase 3. The Dec 4 phase-0 counts are kept as 'localized_phase0_superseded'. Effect: at 1.75, 2-3 small patches (phase 0) become 4-8 raised and 3-4 sunken patches (phase 3); sign-flip correlation -0.80 (phase 0) becomes -0.67 (phase 3), and the intact squares at 1.775 go from -0.85 to -0.67, so 'as strong as the intact squares' still holds.",
+  "Dec 5: the 1.825 mode strengths, first computed with uncommitted inline numpy, are recomputed with the committed tools/l0017_mode_amplitudes.py (strongest single mode of each group, phase quarter 3, mean over 100-cycle blocks): half-box wave 0.10 -> 0.36-0.37 D, square modes 0.05-0.08 D (inline: 0.12 -> 0.37 and 0.06-0.08). The inline numbers are kept as 'mode_amplitudes_per_100_cycles_inline_superseded'."
+ ],
+ "artifacts": [
+  "A0965",
+  "A0966",
+  "A0967",
+  "A0969"
  ]
 }

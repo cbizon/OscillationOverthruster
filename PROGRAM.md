@@ -1700,6 +1700,26 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f\* 0.27 window measured: squares die at 1.725, window 1.775-1.825 at least (ran Dec 5 07:46Z)
+
+Started by the service (job 168008, E0260, ended). Summary: `sessions/2026-12-05-L0017.json`.
+
+- Current state: the squares brought down from Gamma 1.8 to 1.725 (f\* 0.27,
+  no friction) are gone within 200 cycles (last-100 amplitude 0.043 D, band
+  variance 0.042: flat), as predicted. E0260 is complete: falsified by its
+  way-up prediction only (no squares at 1.825 within 1000 cycles). The
+  window where flat and squares both persist is at least 1.775 to 1.825
+  (about 3 percent of Gamma) and at most 1.725 to 1.85 (about 7 percent),
+  one run per Gamma. `tools/l0017_localized.py` read drive phase 0 instead
+  of the documented phase 3; fixed, and all four runs' patch counts redone
+  (1.75: 4-8 raised and 3-4 sunken patches, 5-23 D across, sign flip -0.67,
+  same as the intact squares). Mode strengths now from the committed
+  `tools/l0017_mode_amplitudes.py` (D0281). Pinned amplitude plot: new
+  point, legend fixed (open triangles = seed 1 at a new Gamma).
+- Next: collect 168136 (E0270, 1.75 continued, about Dec 5 13:00Z); then
+  two more initial conditions at the window edges and the second contact
+  method check.
+
 ### L0017 (slow loops), f\* 0.27 window from below: no squares at 1.825 either (ran Dec 4 21:53Z)
 
 Started by the service (job 168009, E0260, ended). Summary: `sessions/2026-12-04-L0017-4.json`.

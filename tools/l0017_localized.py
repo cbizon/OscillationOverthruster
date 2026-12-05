@@ -26,8 +26,12 @@ def label(mask):
                 sizes.append(s)
     return sizes
 f=np.load(sys.argv[1]); F=f['field'].astype(float); n=F.shape[0]; q=3
-out={'counts':{}, 'corr':{}}
-def dev(c): x=F[min(4*c+q+1,n-1)]; return x-np.median(x)
+T=float(f['T']); ft=f['field_time']
+# frame at phase quarter q of cycle c, from the recorded frame times
+# (until Dec 5 this read index 4c+q+1, which is phase 0 of cycle c+1)
+idx={int(round(t/T-q/4)):i for i,t in enumerate(ft) if int(round((t%T)/T*4))%4==q}
+out={'counts':{}, 'corr':{}, 'phase_quarter':q}
+def dev(c): x=F[idx[min(c,max(idx))]]; return x-np.median(x)
 for c in [250,500,700,900,990,995,998,999]:
     h=dev(c); up=[s for s in label(h>1.0) if s>=3]; dn=[s for s in label(h<-1.0) if s>=3]
     out['counts'][c]=dict(std=round(float(h.std()),3), peaks=len(up), peak_bins=up, dips=len(dn), dip_bins=dn)
