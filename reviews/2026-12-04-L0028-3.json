@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-04",
+  "line_id": "L0028",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. It was a short timer run with no instruction. It answered every challenge from the last review: the NaN in three of the four runs with plate friction off was a fault in the calculation tool, and my own recalculation confirms the fix is right. In each of those runs the bottom ball stays above the plate all the way to lift-off and the two balls are moving apart, so there really was no collision left. The one thing Chris should know: the new question to Chris says 'the tilted pairs collapse only when the bottom ball's contact with the plate has friction' without saying this is shown only for two balls cut out of the pile, not for the real pile, which the three-ball calculation has yet to test.",
+  "findings": [
+    {
+      "title": "The question waiting on Chris states the plate-friction result for 'the tilted pairs' without saying it is shown only in two-ball cut-outs.",
+      "detail": "The question opens 'In the model, the tilted pairs collapse under either restitution law, and they collapse only when the bottom ball's contact with the plate has friction'. Every run behind this is a two-ball cut-out, with the top ball's second support left out. The line's state and the pinned page say so, and the run's own second proposed direction (the three-ball calculation) exists to find out whether the real pile behaves the same way. Chris will choose between capture and a plate-friction rule from this question, so it should carry the same limit the state does.",
+      "action": "Don't reword the open question. In the next summary, or when the three-ball result is in, say plainly to Chris that the plate-friction finding so far covers two-ball cut-outs only."
+    },
+    {
+      "title": "The 3D paper's-law interim figures pair counters from about 6.9 CPU hours with a CPU time of 12.1 hours.",
+      "detail": "In the interim evidence for the Hatteras job (E0268), the 3D paper's-law run's cycle count and CPU time (cycle 52, 43,387 CPU seconds) come from the referee's latest save. Its event counts (6.73 billion, 99.5 percent slower than 1e-8) come from the per-cycle file's last save, which was taken at 24,956 CPU seconds. The evidence calls this a lag of '2 cycles'. In CPU it is a lag of about five hours, so those two cycles took about five hours, apparently in a slow stretch. The comparison in the state ('three to four times as many cycles for the same or less CPU') still holds, because it uses cycles and CPU from the same save. But '12.1 CPU h, 6.73e9 events' in the summary puts together numbers from different times.",
+      "action": "When the job is collected, take events, the share of slow collisions and CPU from the same final file for each run, and report where the 3D paper's-law run's time went after cycle 50."
+    },
+    {
+      "title": "'The top ball slides down the bottom one' fits one of the two cut-outs much better than the other.",
+      "detail": "With plate friction off, the top disk of the 68-69 pair slides from about 31 to 82-84 degrees, almost beside the bottom one. The 5-12 pair only moves from about 31 to 40 degrees and stays almost touching (gap about 1e-4). The pinned page's friction table says this correctly. The state's single sentence covers both cut-outs with the 68-69 behaviour.",
+      "action": "At the next state rewrite, say 'the top ball slides further down the bottom one (to 40 degrees in one cut-out, nearly beside it in the other)', or drop the clause."
+    }
+  ],
+  "checked": [
+    "The run had no instruction (timer start), and its answers list is correctly empty. Its work went to reading the still-running Hatteras job and answering the last review.",
+    "The tool fix (stop at lift-off when no plate or pair collision is left) was committed at 00:10:12. That is before the plate-friction-off registration (00:10:30) and before every data file (00:10:50 to 00:11:10), so last review's provenance gap is closed.",
+    "I recalculated it independently with the tool's flight formula. In all three runs where the new stop fired, the bottom ball's gap to the plate stays positive from the last event to lift-off and beyond, and the two balls are moving apart. The stop is real and not a missed root.",
+    "In the evidence, every pair collision before the new stop is identical to the earlier runs, and each new log is a prefix of the old one. The new stop fired in exactly the three runs that had gone to NaN, and the default-path reproduction is unchanged.",
+    "All six data files of the plate-friction-off re-runs (A0968) match their recorded sizes and SHA-256 sums.",
+    "The figures in the summary, state and pinned page match the evidence: per-collision ratios of 0.999 to 1.010 with plate friction off, last events at 8.048 to 8.080 against lift-off at 8.0747, and the f* 0.3 seed 2 slow stretches of 5.17 and 4.67 billion events at about 3.4 CPU hours each, 99.94 percent of events slower than 1e-8, against 3.96 million events and 17 to 21 CPU seconds under the linear law.",
+    "The referee's slow-episode rule is respected: the paper's-law f* 0.3 seed 2 run is reported as completing only after its slow stretches cleared after hours, not as a clean finish.",
+    "Last review's challenges are answered. The question was closed and asked again with plate friction as the premise. The state now says 'helps but does not remove the slow stretches' for the thick layers. 'Drives' became 'is needed for', and the NaN was traced.",
+    "The line's state has six statements, rewritten rather than added to. Next holds no questions and names the job it waits on.",
+    "The line has no claims. The run proposed and changed none.",
+    "program check passes, and the latest approval is from December 2. Scratch is empty. The data folder is 3.8 GB of its 15 GB limit, and the home disk has 54 GB free against a 40 GB floor. The data volume has 2.7 GB free, which is the open blocker B0021, listed in the summary.",
+    "Nothing was written outside the program's folders during the run, apart from the agent tooling's own home-directory state."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run took 13 minutes from the timer start, used under a minute of local CPU, and left only the still-running Hatteras job waiting, which starts this line when it ends.",
+    "discrepancies": [
+      "This Linux worker has no pmset, ps or uptime, so sleep and wake can't be checked; the summary says so, and its load average of 1.9 to 2.9 matches /proc/loadavg now (2.3 to 2.9).",
+      "The summary says the ledger timestamps were first written about 20 minutes ahead of the clock and corrected before committing. The corrected times agree with the file and commit times, so nothing is affected."
+    ]
+  }
+}
