@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started by ten finished Hatteras jobs. The cost pilot priced the ten grapenuts loops at about 8,500 CPU hours, three quarters of it in the nearly flat layer below Gamma 2.3, where one loop at low frequency would spend weeks; the ten loops are now running, each starting at Gamma 3.0 so the patterned range on both branches comes first and the slow flat-layer holds come last. Three of the seven runs at the 1998 paper's Figure 1 points finished, and each shows the paper's pattern and period.",
+ "experiments": [
+  {
+   "experiment_id": "E0273",
+   "question": "How much does grapenuts cost per cycle across Gamma and frequency, so the ten loops can be priced?",
+   "what_was_done": "Thirteen of the fifteen short pilot runs had ended; their per-cycle costs, together with the cost per cycle of the long runs at the paper's points, were interpolated in Gamma to price one loop at each frequency. Where a short run's cost was still rising, its last cycle was used, not its average, as the checker asked.",
+   "result": "Below Gamma 2.3 the layer is nearly flat and grapenuts is slow: about a thousand to two and a half thousand CPU seconds a cycle at Gamma 2.2 for the low frequencies, about twelve thousand for the one finished cycle at Gamma 1.7 and frequency 0.44, and no cycle finished after about thirteen thousand seconds at Gamma 1.7 and frequency 0.27. From Gamma 3 up a cycle costs thirty to one hundred and fifty seconds, and about five hundred at Gamma 5, frequency 0.44. Ten loops come to about eight and a half thousand CPU hours, six and a half thousand of it below Gamma 2.3. Since a loop runs on one core, that is about nine days for the three highest frequencies, forty for the middle four and fifty-five for the lowest three; the part from Gamma 2.3 up takes two to thirteen days.",
+   "takeaway": "Wall time, not the weekly budget, is what limits the loops (as the checker said): ten loops on ten cores use at most about seventeen hundred CPU hours a week. The price is rough: costs were measured at three frequencies only, and the Gamma 1.7 figures are a first cycle or a lower bound. Two pilot runs at Gamma 1.7 are still running.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0274",
+   "question": "Where do grapenuts' patterns appear and disappear as Gamma goes up and down, at each of the ten frequencies (the fast pass)?",
+   "what_was_done": "Registered and submitted ten loops on Hatteras, one per frequency, cheapest first. Each runs the fast pass's 213 holds of 25 cycles, but in the order Gamma 3.0 up to 7.0, down to 1.7, and back up to 3.0, storing the height of the layer four times a cycle.",
+   "result": "Running; nothing to report yet.",
+   "takeaway": "The first hysteresis plots, for the patterned range on both branches, are expected in about two days at the highest frequencies and up to two weeks at the lowest.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0272",
+   "question": "What patterns does grapenuts produce at the seven simulated points of the 1998 paper's Figure 1?",
+   "what_was_done": "Three of the seven 200-cycle runs finished. Their stored height fields were drawn for the last four cycles at the same phase of the drive, and each field was correlated with itself one, two and four cycles later.",
+   "result": "At Gamma 3.0 and frequency 0.44, bent stripes that swap every cycle and come back every two (correlation about minus 0.8 one cycle later, plus 0.9 two cycles later). At Gamma 6.0 and 0.84, stripes that come back every four cycles (minus 0.3 two cycles later, plus 0.6 four later). At Gamma 7.0 and 0.75, hexagonal peaks that turn into hexagonal cells two cycles later and come back every four (minus 0.5 and plus 0.8). Each is what the paper's figure shows at that point. All three ran their 200 cycles with no slow episode; every cycle fails the strict energy check, with the worst imbalance 2 to 3.4 percent of a cycle's energy and no collision that gained energy, which is how grapenuts' spring contacts behave (energy reported, not judged, as ruled in L0020).",
+   "takeaway": "Grapenuts reproduces the paper at the three points done so far; the four others (squares, hexagons and the flat layer at Gamma 3 to 5, squares every four cycles at 5.79) are still running. The readings of shape are the agent's; the picture is evidence/E0272-patterns.png.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Should the grapenuts loops go below Gamma 2.3 into the nearly flat layer at all? Those holds are about three quarters of the price (about 6,500 of 8,500 CPU hours) and keep a low-frequency loop running for one to six more weeks after its patterned range is done.",
+   "why_it_matters": "Below the onset of patterns the loop shows the flat layer and where patterns die and come back on the way down and up; the onset hysteresis is there. But it costs weeks of wall time per loop and most of the CPU.",
+   "default_if_unanswered": "The loops go on into the flat layer after the patterned range (Gamma 3.0 to 7.0 and down to 2.3) is done, and I report each loop's progress and cost as it goes, so it can be stopped at any time."
+  }
+ ],
+ "questions_closed": [
+  "If the ten grapenuts loops price above what is left of this week's CPU budget, mostly because of the steps at Gamma 1.7 to 2.3 at low frequency, should I run them anyway and let them spread over two or more weeks, or start with five frequencies (0.27, 0.33, 0.44, 0.57, 0.84) and add the others after?"
+ ],
+ "proposed_directions": [
+  {
+   "direction": "A small analysis job on Hatteras next to the running loops that labels each finished hold from its stored height fields and returns a small table, so the pinned hysteresis plots can be redrawn while the loops run instead of only when a job hits its 5-day limit.",
+   "rationale": "The fields are not mirrored; the loops will run for weeks, and Chris asked to always see the current phase diagram."
+  },
+  {
+   "direction": "Measure where the flat-layer cost comes from (events per sphere grow cycle after cycle at Gamma 1.7, frequency 0.84): if it is the springs' kicks in long-lasting contacts of a resting layer, a larger kick step there might cut the price several times; a question for the grapenuts tuning line (L0020).",
+   "rationale": "Three quarters of the loops' price is the flat layer."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2153.41,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T07:49:00Z",
+  "actual_start": "2026-12-05T07:49:01Z",
+  "ended": "2026-12-05T08:09:28Z",
+  "interruptions": [],
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local work only (drawing and pricing, seconds). Hatteras CPU is counted in each job's record when it ends.",
+  "cores_available": 33,
+  "cores_note": "40 processors (nproc) minus the load average of 6.6 from /proc/loadavg at the start (uptime is not installed).",
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0274",
+    "reason": "Ten loops of 9 to 55 days each on Hatteras; followed by later runs"
+   },
+   {
+    "experiment_id": "E0272",
+    "reason": "Four of seven paper-point runs still running on Hatteras (the Gamma 5 point needs about a day more)"
+   },
+   {
+    "experiment_id": "E0273",
+    "reason": "Two pilot runs at Gamma 1.7 still running; outcome written when they end"
+   }
+  ],
+  "limits_hit": "none. Sleep and wake could not be checked (pmset is not available in this container); no stall seen. The fetched height fields in the shared scratch folder disappeared once mid-run (another line emptied it) and were fetched again. The earlier run's wake timer for 08:32Z Dec 5 is still set and cannot be cancelled, so the line may be started again with nothing new to do. Weekly CPU 2,153 of 10,000 hours (22%, from program check; below the 50% warning); the ten loops add at most about 1,700 CPU hours a week."
+ }
+}

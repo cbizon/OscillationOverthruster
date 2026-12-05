@@ -298,6 +298,22 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), the ten loops are priced and running, patterned range first; three paper points match the paper (ran Dec 5 07:49Z, started by finished jobs)
+
+Session summary: `sessions/2026-12-05-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop data yet).
+
+- Price of the ten loops from the cost pilot and the paper-point runs
+  (`evidence/E0273-price-2026-12-05.json`): about 8,500 CPU hours, about 6,500 of them in the
+  holds below Gamma 2.3, where the layer is nearly flat and grapenuts costs 1,000 to 13,000 CPU
+  seconds a cycle (Gamma 3 and up: 30 to 150, and about 500 at Gamma 5, f* 0.44). One loop is one
+  core: 9 days (f* 0.65 to 0.84) to 55 days (0.27 to 0.33) of wall time.
+- The ten loops (E0274) were submitted on Hatteras, cheapest first, each running the fast pass's
+  213 holds in the order Gamma 3.0 up to 7.0, down to 1.7, up to 3.0 (D0280), so both branches
+  of the patterned range arrive in 2 to 13 days and the slow flat-layer holds come last.
+- Paper points (E0272): Gamma 3.0 f* 0.44 gives stripes repeating every 2 cycles; 6.0 / 0.84
+  stripes every 4 cycles; 7.0 / 0.75 hexagons every 4 cycles, each as the paper's Figure 1 says
+  (`evidence/E0272-patterns.png`). Four points are still running.
+
 ### L0029 (fast pass, grapenuts), first run: paper-point runs and a cost pilot submitted; the loops wait for the price (ran Dec 5 03:49Z, started by Chris)
 
 - Line opened by Chris on Dec 4: the fast pass (ten frequencies, Gamma 1.7 to 7.0 and back in
@@ -3951,9 +3967,10 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
-- **Fast pass, grapenuts (L0029), from the Dec 5 03:49Z run:** collect the cost pilot (E0273),
-  price the ten loops, register and submit them; collect the seven paper-point runs (E0272) and
-  draw their patterns (`lines/L0029/progress.md`).
+- **Fast pass, grapenuts (L0029), from the Dec 5 07:49Z run:** follow the ten loops (E0274;
+  continue each from its artifact when it hits the 5-day Slurm limit), label their holds and
+  redraw the pinned hysteresis plots as loops end; collect the four remaining paper-point runs
+  (E0272) and add them to the pictures (`lines/L0029/progress.md`).
 - **Inelastic collapse (L0028), from the Dec 4 11:09Z run:** collect the Hatteras job of E0268
   (linear-law test cases) and finish Chris's item 2; then the tilted pair with its second support
   in the exact calculation and a capture rule for collapsing piles (`lines/L0028/progress.md`).
