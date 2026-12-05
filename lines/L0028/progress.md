@@ -1,6 +1,20 @@
 # L0028 Inelastic collapse — progress
 
-## Current state (after the sixth run, Dec 5 12:08Z, started by the end of job 168077; summary `sessions/2026-12-05-L0028.json`)
+## Current state (after the seventh run, Dec 5 20:24Z, started by the timer; summary `sessions/2026-12-05-L0028-2.json`)
+
+Seventh run (timer): read E0275's progress logs 8 CPU h in (`evidence/E0275-interim.json`, reader
+tools/l0028_e0275_progress_read.py on method/collapse-count 05df43c). Both 3D stretches advance at a steady
+rate: linear dt 2.0-2.26e-4 per 300 CPU s (late third / early third 1.066, ~2e-12 time per event,
+3.6e5 events/CPU s, 31% pair collisions), phase 0.92517 -> 0.92911; paper 2.3-6.3e-4 per window (ratio
+0.956), phase 0.8337 -> 0.8423. Lift-off phase 1.032 (plate z = A sin, Gamma 5). Projected phase at the
+5-day limit: linear 0.985, paper 0.958 -> neither ends in this job; the referee skips checkpoints inside
+an open slow episode, so a stretch cannot be resumed (later job replays from cycle 160/50). Decision
+D0285: keep job, re-read daily, cancel at the Dec 7 read if linear rate flat and paper slowdown no larger.
+Correction: counters ARE restored from the checkpoint at resume (cumulative); only process CPU restarts.
+Neither run has yet passed E0268's cut point (linear 10.5e9 of 15.35e9 stretch events; paper 9.0e9 of
+19.3e9 since cycle 50).
+
+### Previous run (sixth, Dec 5 12:08Z, started by the end of job 168077; summary `sessions/2026-12-05-L0028.json`)
 
 Instruction: `lines/L0028/instruction.md`. Chris's entry of Dec 3 22:28 (local) asked three things;
 items 1 and 3 answered (Dec 4 11:09Z run); item 2 (linear-law test cases) answered by E0268's final
@@ -98,17 +112,18 @@ Wording (checker): plate friction "is needed for" the collapse, not "drives".
   tools/l0028_e0275_resume.sh (method/collapse-count 5a7c1ef). New in the wrapper: every 300 CPU s
   a JSON line in out/<run>.progress.log (cpu, cycle, t_next_event, phase, all counters; the mirror
   copies *.log), per_cycle.json dumped every cycle and on SIGTERM. Process CPU and counters restart
-  at the resume; the referee's summary cpu_seconds carries the old total (cycles 50-52 / 160-162
+  at the resume (counters do NOT: they are restored from the checkpoint); the referee's summary cpu_seconds carries the old total (cycles 50-52 / 160-162
   are run twice, so subtract). The paper run needs ~17 CPU h to get back to where it was cut.
   An earlier submission, 168262, was cancelled after 2 min (log was .jsonl, not mirrored; A0988).
-- Timer set: starts the line ~20:18Z Dec 5 to read the progress log of the linear run (is
-  t_next_event still increasing inside the stretch, and how: geometric approach to a limit =
-  collapse-like; steady = finite stall).
+- Timer set: starts the line ~20:28Z Dec 6 to re-read both progress logs (rerun
+  tools/l0028_e0275_progress_read.py MIRROR OUT; compare dt per window with evidence/E0275-interim.json).
+  Job ends by ~12:17Z Dec 10 (5-day limit). Cancel at the Dec 7 read if neither rate changed (D0285).
 
 ## Next
 
-- Read E0275's progress logs (mirror/E0275/hatteras-168263/out/*.progress.log): time vs events
-  inside the 3D stretches; when the job ends, collect, write outcome, update pinned test-case table.
+- Re-read E0275's progress logs daily (done once: steady advance, finite-stall-like); when the job ends
+  or is cancelled, collect, write the outcome (judge: steady advance = finite stall; stretch end if any),
+  update the pinned test-case table.
 - Three-ball calculation: the cut-out with the top ball's second support, does the plate-friction
   collapse persist (then say so to Chris: the finding so far is for two-ball cut-outs only).
 - Impulse balance for the per-pair-collision ratio (~0.96) with plate friction.

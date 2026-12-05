@@ -230,28 +230,37 @@ from 1 (the referee's files count from 0).
 | 2D test layer, f* 0.3, seed 2 | 200 cycles, through two slow stretches (cycles 1 and 114), 9.9 billion events, 6.8 CPU hours | 200 cycles, 4 million events, 17 CPU seconds |
 | 2D test layer, f* 0.4, seed 1 | 200 cycles | 200 cycles |
 | 2D Gamma 5, f* 0.3, depth 10 | overlap stop in cycle 3, after 4.4 billion events | overlap stop in cycle 9, after 2.2 billion events |
-| 3D Gamma 5, f* 0.44 | not finished: 52 cycles, then stuck in cycle 53 for the job's last 17 CPU hours (19 billion events, from phase 0.834 to past 0.844) | not finished: 162 cycles, then one slow stretch in cycle 163 for the job's last 12 CPU hours (15 billion events, from phase 0.925) |
+| 3D Gamma 5, f* 0.44 | not finished: 52 cycles, then stuck in cycle 53 for the job's last 17 CPU hours (19 billion events, from phase 0.834 to past 0.844) | not finished: 162 cycles, then one slow stretch in cycle 163 for the job's last 12 CPU hours (15 billion events, from phase 0.925); continued, time advances steadily (about 2e-12 time units per event) |
 
 Lowest impact speeds: on the three test layers the linear law never had a
 plate or ball-ball collision slower than 1e-8 (at most a few hundred slower
 than 1e-6). In every slow stretch, under either law, 99% or more of the
-events are plate or ball-ball collisions slower than 1e-8.
+events are plate or ball-ball collisions slower than 1e-8 (inside the two 3D
+stretches, measured over 8 CPU hours of their continuation, 99.998% or more of
+plate and ball-ball collisions).
 
 On the three 2D test layers the linear law finishes all 200 cycles, and
 cheaply. In the thick layers it gets further (three times as many cycles in
 3D, four times in the depth-10 layer) but does not remove the slow stretches
 or the depth-10 overlap. That fits the two-ball cut-out, whose collapse needs
-plate friction whatever the law. Whether the two 3D stretches end at all
-(a finite stall) or keep crowding towards a fixed time (a collapse) is not
-known yet: the job's time limit cut both, and they are being continued from
-their last checkpoints with a log of simulated time against events (E0275).
+plate friction whatever the law. The two 3D stretches, continued from their
+last checkpoints with a log of simulated time against events (E0275), do not
+crowd towards a fixed time: over 8 CPU hours inside them, simulated time
+advances at a steady slow rate, about 2e-4 time units (4e-5 of a cycle) per
+5 CPU minutes under the linear law, at most 5% slower at the end than at the
+start under the paper's law, so they behave as finite stalls, not collapses.
+At those rates the piles would need about 200 more CPU hours each to reach
+the plate's lift-off phase (0.032 into the next cycle), more than the job's
+5-day limit, and the engine saves no checkpoint inside a slow stretch.
 
 Where both laws ran (from cycle 21, blocks of 10 cycles), the bulk barely
 moves: on the test layers centre-of-mass height, layer thickness and kinetic
-energy agree within 2% (the largest difference, 1.5% in centre-of-mass
-height on f* 0.3 seed 2, is 3.1 standard errors). In 3D, over only 30
-cycles, the linear law's centre of mass is 1.6% higher and its kinetic
-energy 5.3% higher (4.3 and 3.4 standard errors).
+energy agree within 2% (the largest difference, 2.0% in layer thickness on
+f* 0.3 seed 2, is 1.5 standard errors; the most significant, 1.5% in
+centre-of-mass height on the same layer, is 3.1 standard errors). In 3D,
+over only 30 cycles, the linear law's centre of mass is 1.6% higher, its
+kinetic energy 5.3% higher and its thickness 3.4% lower (4.3, 3.4 and 1.4
+standard errors).
 
 ## What this means
 

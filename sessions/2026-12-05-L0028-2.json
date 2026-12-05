@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0028",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to check whether simulated time is still moving forward inside the 3D linear-law slow stretch (cycle 162, counting from 0 as the referee does). It is, at a steady rate that isn't slowing: about 2e-4 time units per 5 CPU minutes, with the last third of the log 7% faster than the first. The paper's-law run advances too, with only about 4% slowing. So both stretches look like finite stalls, not collapses. At these rates, though, neither pile reaches the plate's lift-off phase before the job's 5-day limit, and the engine saves no checkpoint inside a slow stretch, so the job is being kept running and re-read daily.",
+ "experiments": [
+  {
+   "experiment_id": "E0275",
+   "question": "Inside the two 3D slow stretches that cut the earlier 24-hour job short, does simulated time keep advancing at a steady rate (a long finite stall), or do the steps shrink towards a fixed time (a collapse)?",
+   "what_was_done": "Read the progress logs of the running continuation job (one line per 5 CPU minutes, 96 lines per run, about 8 CPU hours in) with a new reader that measures, per window, the simulated time advanced, the events processed and the share of very slow collisions, and fits the trend.",
+   "result": "Linear law: each 5-CPU-minute window advances time by 2.0 to 2.3 ten-thousandths of a time unit, and the last third of the windows advance 7% more than the first third. That is about two trillionths of a time unit per event, at 360 thousand events per CPU second. Practically every collision is slower than 1e-8 (99.9998%), and a third of them are between balls. Paper's law: 2.3 to 6.3 ten-thousandths per window, the last third 4% less than the first. Both runs are deterministic replays and have not yet reached the point where the earlier job was cut (the linear one is at phase 0.929 of the cycle, where the cut came at 0.931). Their rate matches the earlier job's average over the same stretch.",
+   "takeaway": "Neither stretch crowds towards a fixed time, so both behave as finite stalls under these conditions. But the piles would need about another 0.10 (linear) and 0.19 (paper's) of a cycle to reach the plate's lift-off phase, roughly 200 CPU hours each. That is past the job's limit, and since no checkpoint is saved inside a slow stretch, neither stretch can be finished by this job or by a resumed one unless the rate rises. On the checker's points: the reading is now judged against the phases the earlier job had reached when it was cut (0.9311 linear, 0.8546 paper's). The share of very slow collisions in the linear 3D stretch is now measured. The pinned page names the larger thickness gap on the f* 0.3 seed 2 layer (2.0%, 1.5 standard errors) and gives all three bulk measures for 3D. Cycle numbers in this summary count from 0, as the referee's files do; the pinned page says once that it counts from 1.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Ask whether the referee could save checkpoints inside an open slow stretch (for example every few CPU hours), so stretches that last longer than a job's limit can be continued instead of replayed.",
+   "rationale": "Both 3D stretches need about 200 CPU hours, more than the 5-day job limit, and today each one would have to be replayed from the last whole-cycle checkpoint. The referee is Chris's, so this is Chris's change to make."
+  },
+  {
+   "direction": "Find out which balls make up the 3D stretches by dumping their positions and contacts inside the stretch (a short local run from the cycle-160 checkpoint).",
+   "rationale": "This would tell whether the 3D stretch is the same pile on the plate as in the 2D cases and the cut-outs, and so whether the three-ball calculation and the capture rule would cover it."
+  },
+  {
+   "direction": "Go ahead with the three-ball calculation (the cut-out plus the top ball's second support) in the exact reference.",
+   "rationale": "The plate-friction collapse is so far shown only for two-ball cut-outs. Whether it holds with the second support decides whether capture is the right fix."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2475.47,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T20:24:00Z",
+  "actual_start": "2026-12-05T20:24:27Z",
+  "ended": "2026-12-05T20:30:25Z",
+  "interruptions": [],
+  "cpu_hours": 0.01,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0275",
+    "reason": "Hatteras job 168263 is still running (5-day limit, ends by about 12:17Z Dec 10). At current rates neither 3D stretch ends before then. Kept running and re-read daily; it will be cancelled at the Dec 7 read if the rates haven't changed (D0285). A timer starts the line at about 20:28Z Dec 6."
+   }
+  ],
+  "limits_hit": "None for the science in this run. The two 3D stretches will outlast the 5-day job limit at their current rate, and the referee saves no checkpoint inside a slow stretch. This Linux worker has no pmset or uptime, so sleep and wake could not be checked. /proc/loadavg read 8.5 at the start against the worker's 2-CPU quota. scheduled_start is not given in the prompt, so it is taken as the minute the run began."
+ }
+}
