@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It made no claims, built a working way to drive grapenuts through the fast pass's Gamma ramp, and started the two pieces of work Chris asked for; every number it reports matches its evidence. One thing Chris must know: the cost pilot has finished since the run ended, and the nearly flat layer is far dearer than the run's lower bound of 1,200 CPU seconds a cycle. Gamma 2.2 costs about 2,500 seconds a cycle, and at Gamma 1.7 with f* 0.27 or 0.44 no run has finished a single cycle after more than three hours. So the open question to Chris, framed around the weekly CPU budget, misses the real limit: at that speed one loop's low-Gamma steps would take weeks of wall time on one core.",
+ "answers": [
+  {
+   "asked": "This is a new line, fast pass, grape nuts, branching from L0013. Read L0013's progress notes and latest summary for where it starts from. What it is for: Run the fast pass for the grapenuts code from L0020 using its final set of parameters.",
+   "verdict": "partly",
+   "finding": "The item is copied faithfully, with only the blank lines between its sentences dropped. The run took a sound reading: the earlier passes' protocol at 60,000 spheres, with L0020's closing setting of stiffness 1e10 and 20 kicks per contact time. It built and tested the wrapper that lets the existing ramp tool drive grapenuts. The wrapper did act: each finished paper-point run shows 6,401 recorder calls and 801 stored height fields, run with the stated contact settings. No loop has been submitted. The cost pilot that delays them is in service of this item, not a detour. 'Partly' is the right status."
+  },
+  {
+   "asked": "For this first run: write the line's progress notes, say in the summary how you read the definition above and what you will do first, and begin.",
+   "verdict": "answered",
+   "finding": "Progress notes exist. The summary states the reading (protocol, what 'completed phase diagram' means, the pinned plot) and the first step, and work began. The pinned phase diagram exists, with empty, labelled panels."
+  },
+  {
+   "asked": "I also want to generate the patterns at the points in Bizon et al 1998.",
+   "verdict": "partly",
+   "finding": "Seven runs were submitted, one at each simulated point of the paper's Figure 1. The points match the list the baseline line recorded from the paper. Each runs 200 cycles from a fresh start, a choice recorded as a decision (D0277). Since the run ended, three have finished all 200 cycles: Gamma 3.0 at f* 0.44, Gamma 6.0 at f* 0.84, and Gamma 7.0 at f* 0.75. Four are still running, the Gamma 5 point at only 24 cycles. No pictures yet. All of the run's work served the asked items; none went to unasked work."
+  }
+ ],
+ "findings": [
+  {
+   "title": "The nearly flat layer costs ten or more times the run's stated lower bound, and wall time, not the weekly CPU budget, is what limits the loops.",
+   "detail": "Since the run ended, the cost pilot (E0273) has finished more runs. At Gamma 2.2 it cost about 2,450 CPU seconds a cycle at f* 0.27 and about 2,490 at f* 0.44. At Gamma 1.7 with f* 0.27 and 0.44, neither run had finished its first cycle three hours and twenty minutes after starting. That puts a cycle there above about 12,000 CPU seconds. The other pilot runs had already written their per-cycle records by then. At that rate one 25-cycle step at Gamma 1.7 takes more than 80 hours on the loop's single core, and each loop crosses the flat layer twice. Ten loops on ten cores cannot spend more than about 1,700 CPU hours in a week, so the weekly budget is not what binds. Instead, each loop would spend weeks below Gamma 2.3 before reaching the patterns. The open question to Chris offers 'run them anyway over two or more weeks' or 'five frequencies first'. Its default is to submit all ten. Both rest on the interim 1,200-second figure.",
+   "action": "Price the loops in wall time as well as CPU time from the finished pilot. If the Gamma 1.7 runs at f* 0.27 and 0.44 hit their one-day limit, record how far they got. Before submitting anything, add to the question the options that avoid the flat layer: start each loop at Gamma 3 and go down first, as the baseline pass did, or begin the ramp above the flat layer's range. Hold the default (submit all ten) until the price is known."
+  },
+  {
+   "title": "The pilot understates the low-Gamma cost too, not only the high-Gamma cost.",
+   "detail": "The progress notes plan to price high Gamma from L0020's settled runs and low Gamma from this pilot. They warn that only high-Gamma pilots understate the settled cost. But at Gamma 1.7, f* 0.84, events per sphere rose in every one of the four cycles: about 80, 480, 1,250, then 2,990. The four-cycle average of about 1,540 CPU seconds a cycle is therefore below what a settled step there would cost.",
+   "action": "For the low-Gamma pricing, use the last cycle's cost (or the trend over the last cycles), not the four-cycle average. Say in the price which one was used."
+  },
+  {
+   "title": "Every cycle of every grapenuts run fails the strict energy audit, and the registration and summary do not say so.",
+   "detail": "In all thirteen finished pilot runs and all seven paper-point runs, almost every cycle is listed under both audit_failures and referee_audit_failures. The worst referee residuals are about 1 to 7 percent of the cycle's energy, and there are no energy-gaining collisions. This matches what L0020 recorded for grapenuts' spring contacts: energy is reported, not judged. So it is not a new defect. But the paper-point registration (E0272) judges the runs only on survival. Someone reading 'no physical failure' could later take these pictures for runs with a clean audit.",
+   "action": "When collecting the paper-point runs, report their audit plainly: cycles that failed the strict audit, worst residual, and zero energy gains. Point to L0020's ruling that grapenuts' energy is reported, not judged."
+  },
+  {
+   "title": "The recorded run conditions are slightly off.",
+   "detail": "The summary says the run ended at 04:34:40. Its final commit, which includes the summary itself, is stamped 04:41:09. The 36 available cores were 'from uptime', but uptime is not installed in this container, and it has 40 processors, so the figure can't be checked. The CPU hours count only local work (0.11 hours). They leave out the roughly twenty Hatteras jobs the run started, which isn't stated.",
+   "action": "Record the end time after the last commit, say where the core count came from, and state that Hatteras CPU is counted in the jobs' records, not in the run's figure."
+  }
+ ],
+ "checked": [
+  "program check passes; no approvals were made in the last day (the latest is from Dec 2).",
+  "The session proposed no claims and changed none, so no claim needed a verdict.",
+  "Both experiments were registered before their jobs were submitted, with host, hypothesis, judging rule and falsifier, and both belong to this line.",
+  "Every cost figure in the summary matches the interim pilot table, including about 20 to 190 CPU seconds a cycle from Gamma 4 up and about 60 at Gamma 2.2, f* 0.84. The 524 to 789 seconds a cycle at Gamma 5 matches L0020's closing state.",
+  "The pilot tool's output, rerun on the current mirror, matches the committed interim table for every run that had finished by then.",
+  "Mirrored summary files for two artifacts match the SHA-256 checksums in their manifests: a paper-point run (A0985) and a pilot run (A0973).",
+  "The new wrapper only reads frames and passes every call through. It refuses to run without explicit contact settings, and the finished runs record the intended setting: stiffness 1e10, 20 kicks per contact time.",
+  "The seven paper points match the Figure 1 list recorded from the paper by the baseline line.",
+  "The line's purpose, state and next are plain. The state is three statements and still holds, except that the cost is now far above the run's lower bound. Every name used is defined in the terms list.",
+  "The pinned phase diagram is a 156 KB SVG drawn by a committed script, with each frequency labelled and marked 'not run yet'.",
+  "The data folder is 3.8 GB (limit 15), 54 GB of disk is free (floor 40), and the scratch folder is empty.",
+  "No files were written outside the program folders in the session's window, apart from uv's lock file and a pytest folder under ~/.tmp, which other lines' tools also write."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started within a minute of being scheduled and took about fifty minutes of its two hours. It used almost no local CPU and sent all heavy work to Hatteras, where nothing was cut short. What is waiting is the cost pilot (two Gamma 1.7 runs that have not finished a cycle) and four of the seven paper-point runs. The machine did not limit the science.",
+  "discrepancies": [
+   "The recorded end (04:34:40) comes before the run's final commit (04:41:09).",
+   "The 36 cores are said to come from uptime, which is not available here; the container has 40 processors.",
+   "Sleep and wake could not be checked because pmset is unavailable, as the run itself noted."
+  ]
+ }
+}

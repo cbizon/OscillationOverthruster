@@ -298,6 +298,22 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), first run: paper-point runs and a cost pilot submitted; the loops wait for the price (ran Dec 5 03:49Z, started by Chris)
+
+- Line opened by Chris on Dec 4: the fast pass (ten frequencies, Gamma 1.7 to 7.0 and back in
+  steps of 0.05, 25 cycles a step, 60,000 spheres) with grapenuts at L0020's final setting
+  (spring stiffness 1e10, 20 kicks per contact time), and the patterns at the seven simulated
+  points of the 1998 paper's Figure 1.
+- New wrapper `tools/gn_field_recorder.py` lets the existing ramp tool drive grapenuts and store
+  height fields (D0278); a 2,400-sphere test completed three short steps.
+- Seven paper-point runs (E0272, 200 cycles each from a fresh start, D0277) are running on
+  Hatteras.
+- Cost pilot (E0273, 15 four-cycle runs) is running. Near the flat layer grapenuts is dear: at
+  Gamma 1.7 and 2.2, f* 0.27 and 0.44, no run had finished its first cycle after about 20
+  minutes; above Gamma 4 the first cycles cost 20 to 80 CPU seconds, but L0020's settled runs
+  show Gamma 5 at 524 to 789, so short fresh starts understate the settled cost there.
+- The ten loops are not submitted yet: they are priced from the pilot first.
+
 ### L0028 (inelastic collapse), the linear law spares a test layer two five-billion-collision slow stretches; the plate-friction-off pairs all reach lift-off (ran Dec 5 00:06Z, started by the timer)
 
 Session summary: `sessions/2026-12-04-L0028-3.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
@@ -3935,6 +3951,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 5 03:49Z run:** collect the cost pilot (E0273),
+  price the ten loops, register and submit them; collect the seven paper-point runs (E0272) and
+  draw their patterns (`lines/L0029/progress.md`).
 - **Inelastic collapse (L0028), from the Dec 4 11:09Z run:** collect the Hatteras job of E0268
   (linear-law test cases) and finish Chris's item 2; then the tilted pair with its second support
   in the exact calculation and a capture rule for collapsing piles (`lines/L0028/progress.md`).
