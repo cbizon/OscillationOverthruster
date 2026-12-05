@@ -1755,6 +1755,23 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f\* 0.27: the 1.75 patches decay, layer flat after 2000 cycles; edge repeats submitted (ran Dec 5 12:49Z)
+
+Started by the service (job 168136, E0270, ended). Summary: `sessions/2026-12-05-L0017-2.json`.
+
+- Current state: coming down from the Gamma 1.8 squares to 1.75 (f\* 0.27,
+  no friction), the raised and sunken patches left after the squares broke
+  up lasted about 1000 cycles more, wandered, and vanished; after 2000
+  cycles the layer is flat (last-100 amplitude 0.045 D, band variance 0.047),
+  as E0270 predicted. Not lasting oscillons. Window for seed 1: at least
+  1.775 to 1.825 (about 3 percent of Gamma), at most from above 1.75 to below
+  1.85 (about 6 percent). Pinned amplitude plot's 1.75 point now the
+  2000-cycle value.
+- Next: E0276 (four Hatteras jobs, about a day) repeats the inner edges from
+  other starting states: seeds 2 and 3 flat at 1.8 taken to 1.825; quench
+  seeds 16 and 17 squares at 1.85 taken to 1.8 then 1.775. Then the second
+  contact-method check.
+
 ### L0017 (slow loops), f\* 0.27 window measured: squares die at 1.725, window 1.775-1.825 at least (ran Dec 5 07:46Z)
 
 Started by the service (job 168008, E0260, ended). Summary: `sessions/2026-12-05-L0017.json`.
