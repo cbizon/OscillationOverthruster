@@ -1,0 +1,87 @@
+{
+ "experiment_id": "E0272",
+ "line_id": "L0029",
+ "at": "2026-12-05T09:01:15Z",
+ "status": "interim: 4 of 7 points finished (200 cycles). Still running on Hatteras at 09:00Z Dec 5: Gamma 3.0 f* 0.27 (cycle 116), 5.0 0.44 (cycle 30), 5.79 0.47 (cycle 122).",
+ "supersedes_file": "evidence/E0272-interim-2026-12-05.json (its other per-point numbers, audits and checksums for b, g, h, still hold)",
+ "picture": "evidence/E0272-patterns.png (tools/l0029_paper_points.py), four points",
+ "correlation_method": "tools/l0029_paper_points.py --stats FIELDS.npz: Pearson correlation of the 40x40 height field at the picture's phase in cycle c with the field at the same phase in cycle c+k, k=1,2,4, averaged over the eight start cycles c=189..196 (last completed cycle 200), so all lags share the same starts. Committed now; the earlier file's values came from an uncommitted calculation, and at g and h differ slightly from these (listed per point). Signs and readings are unchanged.",
+ "points": [
+  {
+   "panel": "b",
+   "gamma": 3.0,
+   "f_star": 0.44,
+   "paper": "stripes, f/2",
+   "artifact": "A0985",
+   "job": "hatteras-168163",
+   "picture_phase_of_32": 24,
+   "corr_lag1": -0.822,
+   "corr_lag2": 0.895,
+   "corr_lag4": 0.881
+  },
+  {
+   "panel": "c,d",
+   "gamma": 4.0,
+   "f_star": 0.38,
+   "paper": "hexagons, f/2 (two phases)",
+   "artifact": "A0986",
+   "job": "hatteras-168164",
+   "picture_phase_of_32": 24,
+   "corr_lag1": -0.84,
+   "corr_lag2": 0.917,
+   "corr_lag4": 0.908,
+   "fields_npz": {
+    "path": "A0986:out/run/fields.npz",
+    "bytes": 5292554,
+    "sha256": "8baeb98a3476e49f3e3c614d40cd8c4633105a8bfa79f069a4babddd0f712bee"
+   },
+   "cycles_completed": 200,
+   "outcome": "completed",
+   "slow_episodes": 0,
+   "cycles_failing_strict_audit": 200,
+   "cycles_failing_referee_audit": 200,
+   "worst_referee_residual": 0.015703529707073744,
+   "energy_gains": 0,
+   "cpu_seconds": 13923.493241338,
+   "events_per_particle_cycle": 182.55236666666667,
+   "field_variance_last8_mean": 0.9847371578216553,
+   "source": "mirror of hatteras-168164 out/run/summary.json"
+  },
+  {
+   "panel": "g",
+   "gamma": 6.0,
+   "f_star": 0.84,
+   "paper": "stripes, f/4",
+   "artifact": "A0982",
+   "job": "hatteras-168167",
+   "picture_phase_of_32": 16,
+   "corr_lag1": 0.011,
+   "corr_lag2": -0.391,
+   "corr_lag4": 0.646,
+   "earlier_uncommitted_values_lag1_2_4": [
+    0.012,
+    -0.328,
+    0.605
+   ]
+  },
+  {
+   "panel": "h",
+   "gamma": 7.0,
+   "f_star": 0.75,
+   "paper": "hexagons, f/4",
+   "artifact": "A0980",
+   "job": "hatteras-168168",
+   "picture_phase_of_32": 16,
+   "corr_lag1": -0.003,
+   "corr_lag2": -0.525,
+   "corr_lag4": 0.786,
+   "earlier_uncommitted_values_lag1_2_4": [
+    -0.013,
+    -0.503,
+    0.773
+   ]
+  }
+ ],
+ "reading": "(c,d) Gamma 4.0, f* 0.38: hexagonal pattern alternating every cycle between isolated raised spots and a raised hexagonal network around sunken cells, repeating every two cycles (corr -0.84 at one cycle, +0.92 at two): the paper's hexagons at f/2, with its two phases (c) and (d). Four of four finished points match the paper's pattern and period by eye and by correlation.",
+ "audit_note": "Every cycle fails the strict energy audit (relative tolerance 1e-8) and the referee's, with worst referee residual 2 to 3.4 percent of the cycle's energy and no energy-gaining collision. This is how grapenuts' spring contacts behave (L0020: energy reported, not judged); not a new defect."
+}

@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job, timer",
+ "answers": [],
+ "headline": "Started because the paper-point run at Gamma 4.0, frequency 0.38 finished. Its height field shows the 1998 paper's hexagons repeating every two cycles in two alternating phases, so four of the seven Figure 1 points now match the paper. The run also answered the checker's review: the correlation calculation is now committed, and the loop-order decision is corrected (this pass climbs from Gamma 3.0 to 7.0 from a fresh layer, unlike every earlier pass). The ten loops are running.",
+ "experiments": [
+  {
+   "experiment_id": "E0272",
+   "question": "Does grapenuts produce the patterns of the 1998 paper's Figure 1 at its seven simulated points?",
+   "what_was_done": "The fourth of the seven runs (Gamma 4.0, frequency 0.38, 200 cycles) ended; its height field was fetched and drawn with the three earlier points. The cycle-to-cycle correlation, which had come from an uncommitted calculation, was added to the committed drawing tool with its averaging window stated (eight start cycles, the same for every lag) and recomputed for all four points.",
+   "result": "At Gamma 4.0 the surface alternates every cycle between isolated raised spots and a raised hexagonal network around sunken cells, and repeats every two cycles (correlation minus 0.84 one cycle later, plus 0.92 two cycles later), which is the paper's hexagons at half the drive frequency, its panels (c) and (d). The recomputed correlations for the other three points keep their signs and readings; at Gamma 6.0 and 7.0 they are slightly stronger than first reported (for example plus 0.65 rather than plus 0.61 four cycles later at Gamma 6.0), matching what the checker got. As before, every cycle fails the strict energy audit, the worst referee residual here being about one and a half percent, with no energy gains; this is how grapenuts' springs behave and is reported, not judged.",
+   "meaning": "Four of four finished points match the paper's pattern and period. Three are still running: Gamma 3.0 at frequency 0.27 (cycle 116 of 200), Gamma 5.0 at 0.44 (cycle 30, about a day more), Gamma 5.79 at 0.47 (cycle 122).",
+   "takeaway": "Four of the paper's seven simulated points now match in pattern and period; three are still running."
+  },
+  {
+   "experiment_id": "E0274",
+   "question": "What is the grapenuts phase diagram from the fast pass's ten loops?",
+   "what_was_done": "Checked the running loops from the mirror. Recorded a correction to the loop-order decision.",
+   "result": "Every loop is running; the two highest frequencies have finished four holds, the lowest frequencies one. The order decision had said the nudge pass used the same order; it did not: that pass went down first, and the friction-off and baseline passes climbed from Gamma 1.7. So here, unlike every earlier pass, the climb from Gamma 3.0 to 7.0 starts from a fresh layer.",
+   "meaning": "That climb will be marked as started from fresh on the hysteresis plots and compared with earlier passes only with that caveat; below Gamma 3 the order makes no difference. No results yet.",
+   "takeaway": "The loops are running; their climb from Gamma 3.0 to 7.0 starts from a fresh layer, unlike the earlier passes, and will be marked so."
+  },
+  {
+   "experiment_id": "E0273",
+   "question": "How much does grapenuts cost per cycle, especially at Gamma 1.7?",
+   "what_was_done": "Checked the two runs still going at Gamma 1.7.",
+   "result": "At frequency 0.44 one cycle has finished, at about twelve thousand CPU seconds; at frequency 0.27 none yet. The loop prices at the low frequencies are therefore minimums, as the checker said, and the line's state now says so.",
+   "meaning": "The price is rerun when both end.",
+   "takeaway": "Low-frequency loop prices remain minimums until the two Gamma 1.7 runs end."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "A small analysis job on Hatteras next to the running loops that labels each finished hold from its stored height fields and returns a small table, so the pinned hysteresis plots can be redrawn while the loops run instead of only when a job hits its 5-day limit.",
+   "rationale": "The fields are not mirrored; the loops will run for weeks, and Chris asked to always see the current phase diagram."
+  },
+  {
+   "direction": "Measure where the flat-layer cost comes from (events per sphere grow cycle after cycle at Gamma 1.7, frequency 0.84): if it is the springs' kicks in long-lasting contacts of a resting layer, a larger kick step there might cut the price several times; a question for the grapenuts tuning line (L0020).",
+   "rationale": "Three quarters of the loops' price is the flat layer."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2220.17,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.9,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T08:55:00Z",
+  "actual_start": "2026-12-05T08:55:50Z",
+  "ended": "2026-12-05T09:07:43Z",
+  "interruptions": [
+   {
+    "start": "2026-12-05T08:58:50Z",
+    "end": "2026-12-05T09:00:40Z",
+    "cause": "A mirror listing command hung on an empty file name (my shell error) and was stopped. Sleep and wake could not be checked (pmset is not available in this container)."
+   }
+  ],
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local work only (drawing and correlations, seconds). Hatteras CPU is counted in each job's record when it ends.",
+  "cores_available": 38,
+  "cores_note": "40 processors (nproc) minus the load average of 2.0 from /proc/loadavg at the start (uptime is not installed).",
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0274",
+    "reason": "Ten loops of at least 9 to 55 days each on Hatteras; followed by later runs"
+   },
+   {
+    "experiment_id": "E0272",
+    "reason": "Three of seven paper-point runs still running on Hatteras (the Gamma 5 point needs about a day more)"
+   },
+   {
+    "experiment_id": "E0273",
+    "reason": "Two pilot runs at Gamma 1.7 still running; outcome written when they end"
+   }
+  ],
+  "limits_hit": "none. Weekly CPU 2,220 of 10,000 hours (22%, from program check; below the 50% warning)."
+ }
+}
