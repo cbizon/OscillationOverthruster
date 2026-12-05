@@ -36,3 +36,13 @@ The other possiblity to investigate is recognizing an N-body chatter.  maybe dif
 Each overlap stop records a scan of the whole layer at that moment. In five of the six rest-speed comparison runs (both box widths) that scan finds two balls overlapping by between 1.2e-6 and 1.7e-4 diameters. That is up to ten billion times the round-off limit of about 1e-14. The sticker with 4 collisions on f* 0.3 seed 2 stopped after 40 cycles with two balls 2.4e-4 into each other and a ball 1.3e-7 into the plate.
 
 this is a bad bug and has to be fixed before anything else.
+
+## 2026-12-05 16:41:15, Chris, from the dashboard
+
+You asked:
+
+> Since taking the normal velocity out of chattering contacts does not stop them, should a connected group of chattering balls that touches the plate while the plate is pushing up be frozen as a whole, all its balls moving with the plate until the plate lets go or something from outside hits the group?
+
+Answer:
+
+I think that this makes sense.  I don't think it should be per row, but dynamically chosen based on the collection of balls involved in a chatter.  I don't have a clear rule, that's for you to determine.
