@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-05",
+  "line_id": "L0028",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. It was started by the end of a job and had no instruction. Its figures for the linear-law test cases match the job's files, and the continuation job it submitted is running and reproducing the earlier runs as expected. The one thing Chris should know: the evidence says it was not recorded whether simulated time was still moving in the two cut 3D runs. But the job's own files give the time each run had reached when the limit cut it. Inside its slow stretch, the linear-law run had moved on by about six thousandths of a cycle in 11.8 CPU hours, and the paper's-law run by about two hundredths in 16.9 hours, with its slow stretches ending and new ones starting. Neither run was frozen when it was cut. The continuation will show whether time is still advancing or creeping towards a fixed moment.",
+  "findings": [
+    {
+      "title": "The evidence says the 3D runs' simulated time at the cut was not recorded, but it was, and it shows both runs still moving forward slowly.",
+      "detail": "The evidence's reading of the 3D runs says only that the linear-law run's phase at the cut is 'below 0.989' and that 'whether time was still advancing is not recorded'. The run's own summary file, in the folder whose checksum the evidence records, also stores how far each slow stretch had got ('reached_phase'). The open linear-law stretch began at phase 0.9252 of its cycle and had reached 0.9311 at the cut, after 15.4 billion events and 11.8 CPU hours. The paper's-law run's 108 slow stretches in its last cycle began at phase 0.8336, and the last had reached 0.8546 at the cut. Of those stretches, 107 ended. The last one, open at the cut, had moved from 0.8438 to 0.8546. So neither run was frozen. This does not settle stall against collapse, because the rate near the end is not stored. But it gives the starting point for the continuation, and it fits a slow finite stall better than the bare 'no cycle progress'.",
+      "action": "In the next run, add the reached phases to the reading of the 3D runs. Judge the continuation's progress log against them (0.9311 for the linear law, 0.8546 for the paper's law), and report whether the steps in time shrink geometrically or stay steady."
+    },
+    {
+      "title": "'In every slow stretch, under either law, 99% of collisions were slower than 1e-8' is not measured for the linear-law 3D stretch the job ended in.",
+      "detail": "The counters for the 3D runs come from the last save, at cycle 160 for the linear law and cycle 50 for the paper's law. The evidence says so in its note on the counters. The slow-stretch records count only very slow collisions, using a stricter threshold than 1e-8, and they do this only for stretches that ended. For the paper's-law run, the 107 stretches that ended in its last cycle are essentially all very slow collisions, so the statement holds there. The linear-law run's final stretch never ended, so it has no count at all. The 99% for that run, 99.2% at its cycle-160 save, covers its earlier stretches only.",
+      "action": "Take the share for the linear-law 3D stretch from the continuation's progress log, which writes all the counters, and until then say 'in every slow stretch measured'."
+    },
+    {
+      "title": "Cycle numbers are counted from one in the summary and the line's state, but from zero in the outcome, the registration and the evidence.",
+      "detail": "The summary and state say the 3D runs were stuck 'in cycle 163' and 'in cycle 53', the paper's law froze a test layer 'in cycle 96', and the depth-10 overlaps happened in cycles 9 and 3. The outcome record, the continuation's registration and the evidence say cycles 162, 52, 95, 8 and 2 for the same events. Both are right in their own counting, but a reader checking the state against the evidence finds every number off by one.",
+      "action": "Pick one convention, preferably the referee's, which counts from zero. Use it in the next state rewrite and in the pinned page, or say once which one is used."
+    },
+    {
+      "title": "The '1.5% in height' gap is called the largest bulk gap on the test layers, but the thickness gap on the same layer is larger.",
+      "detail": "In the settled comparison (cycles 20 onward, blocks of 10 cycles), the f* 0.3 seed 2 test layer's thickness differs by 1.95% (1.5 standard errors), and its centre-of-mass height by 1.51% (3.1 standard errors). The 1.5% height gap is the largest in standard errors, not in size. 'Within 2%' still holds. In 3D the summary gives height (1.6%) and kinetic energy (5.3%), but leaves out the thickness gap, 3.4% thinner under the linear law (1.4 standard errors). It is not significant, but it is larger than the height gap.",
+      "action": "Say 'the most significant gap' or name the thickness gap. Report all three bulk measures for 3D."
+    }
+  ],
+  "checked": [
+    "The run had no instruction (the only instruction file is from November 23), so its empty answers list is correct. All of its work went to collecting the ended job and continuing its two cut runs, which is what the line's plan said.",
+    "Last review's challenges were answered. The summary says plainly that the plate-friction finding behind the open question holds only for two-ball cut-outs. The state now says how far the top ball slides in each cut-out, to 40 degrees in one and nearly beside the bottom ball in the other. Counters and CPU now come from the same save, and the evidence says which save that is.",
+    "The paper's-law 3D run spent all 108 of its slow stretches since the cycle-50 save in its last cycle: 19.3 billion events and 16.9 CPU hours. So 'its last seventeen CPU hours creeping through a short part of' that cycle is right. The continuation confirms it: in its first five CPU minutes it passed cycles 50 and 51 and reached the stretch's start.",
+    "The linear-law run's single open stretch, 15.4 billion events and 11.8 CPU hours from phase 0.925, matches the job's summary file.",
+    "All sixty file checksums in the evidence match the artifact manifest. The mirrored summary and audit files of both 3D runs have the recorded SHA-256 sums.",
+    "Energy audit, recomputed from all ten runs' audit files: every completed cycle passes, the worst relative residual is 4e-12, and no dissipation term ever adds energy.",
+    "The 2D test-layer figures match the evidence: about sixteen thousand events and four hundredths of a CPU second per cycle under the linear law, a freeze at phase 0.994 under the paper's law, and 9.86 billion events for the paper's law on the seed-2 layer. The run reports that layer as finishing only after its slow stretches cleared, not as a clean finish, as the referee's slow-episode rule asks.",
+    "The continuation's code change only counts. It adds a progress line every five CPU minutes, a counter save every cycle and a save when the job is killed, and leaves the physics untouched. It was committed before the job was submitted, and the job runs that commit.",
+    "The continuation job is running. Both progress logs are being copied back, and both resumed runs are approaching their stretch starts at the same phases as before (0.8337 against 0.8341, and 0.92517 against 0.92525), as a deterministic resume should.",
+    "The cancelled first submission is recorded with its reason. It used three CPU minutes.",
+    "The line's state has six statements and was rewritten, not added to. Next holds no questions and names the job it waits on. Both experiments are in this line.",
+    "The line has no claims, and the run proposed and changed none.",
+    "program check passes. The latest approval is from December 2, none in the last day. Weekly CPU is at 25%.",
+    "Scratch is empty. The data folder is 3.8 GB of its 15 GB limit, and the home disk has 54 GB free against a 40 GB floor. The data volume has 2.3 GB free, which is the open blocker B0021, listed in the summary.",
+    "Nothing was written outside the program's folders during the run, apart from the agent tooling's own home-directory state."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started six minutes after the job's end triggered it and committed its last record 16 minutes later, using about a minute of local CPU. It left only the five-day continuation job waiting, with a timer set to read its progress about eight hours in.",
+    "discrepancies": [
+      "This Linux worker has no pmset, ps or uptime, so sleep and wake can't be checked. The summary says so, and its load average of 2.7 to 4.8 is in line with /proc/loadavg now (3.0 to 3.4).",
+      "The summary gives 12:20:55 as its end, but the final commit was made at 12:24. Nothing is affected.",
+      "The summary gives the weekly CPU as 22%, and program check now reports 25%. The difference is jobs recorded after the run's own check, and the summary already expected about 25% with the continuation."
+    ]
+  }
+}
