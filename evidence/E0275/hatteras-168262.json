@@ -1,0 +1,62 @@
+{
+  "host": "hatteras",
+  "job_id": "168262",
+  "experiment_id": "E0275",
+  "line_id": "L0028",
+  "commit": "cf3d9823bde7e3b773791fb16283c57f33e10431",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0028",
+      "commit": "cf3d9823bde7e3b773791fb16283c57f33e10431",
+      "branch": "line/L0028"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0028",
+      "commit": "1c491d7bdea3918e84634bda3e7094127ec2fe6f",
+      "branch": "method/collapse-count"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "f5e309f5d544f92de87e8c32cd338651fd85dfb8",
+      "branch": "main"
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": "A0987",
+      "path": "out/g5_3d_f0.44_s1_a0.75"
+    },
+    {
+      "artifact_id": "A0987",
+      "path": "out/g5_3d_f0.44_s1_a1"
+    }
+  ],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMBA_CACHE_DIR=$(mktemp -d); R=$PWD; cd ../engine && uv sync -q && bash tools/l0028_e0275_resume.sh \"$R/referee\" \"$ROBOROBO_IN\" \"$ROBOROBO_OUT\" \"$PWD/.venv/bin/python\" > \"$ROBOROBO_OUT/driver.out\" 2>&1",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0028"
+  ],
+  "sbatch": {
+    "time": "5-00:00:00",
+    "mem": "8G",
+    "cpus": 2
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0275/20261205T121331Z",
+  "submitted_at": "2026-12-05T12:13:31Z",
+  "state": "CANCELLED",
+  "exit_code": "0:0",
+  "elapsed": "00:01:48",
+  "cpu_hours": 0.06,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0275/hatteras-168262",
+  "synced_at": "2026-12-05T12:16:20Z",
+  "cancel_requested": {
+    "at": "2026-12-05T12:16:24Z",
+    "reason": "progress log named .jsonl is not mirrored (fetch patterns); resubmitting with .progress.log, same code otherwise"
+  },
+  "ended_at": "2026-12-05T12:16:58Z",
+  "artifact_id": "A0988",
+  "record": "evidence/E0275/hatteras-168262.json"
+}
