@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0028",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to collect the Hatteras job of the linear-law test cases. The job is still running, with eight of ten runs ended. Newly ended: on the f* 0.3 seed 2 test layer the paper's restitution law finished 200 cycles only after two slow stretches of about five billion collisions each, all slower than 1e-8, while the linear law needed four million collisions in all. Answering the checker, the NaN in three of the plate-friction-off two-ball runs was a fault in the calculation tool, now fixed: all four runs reach lift-off without collapse, so friction at the plate is needed for the collapse (how it causes it is not yet worked out).",
+ "experiments": [
+  {
+   "experiment_id": "E0268",
+   "question": "Chris's item 2: under the linear restitution law, do the harder test cases finish, stall or stop, and at what cost, compared with the paper's law?",
+   "what_was_done": "Read the still-running Hatteras job's small files from the program's mirror (it is not yet an artifact) with a committed reader that also records file hashes.",
+   "result": "Eight of the ten runs have ended. New since the last read: on the 2D test layer at f* 0.3, seed 2, the paper's law completed all 200 cycles, but nearly ten billion of its collisions fell in two slow stretches, one in the first cycle and one in cycle 114, each taking about three and a half CPU hours, with 99.9 percent of all its collisions slower than 1e-8. The linear law on the same layer completed 200 cycles in four million collisions and 21 CPU seconds, with none that slow. In 3D after about 12 CPU hours each, the linear law is at cycle 162 and the paper's law at cycle 52, both with about 99 percent of their collisions slower than 1e-8.",
+   "takeaway": "On the 2D test layers the linear law removes the slow stretches. In the thick layers it gets three to four times as many cycles for the same or less CPU, but most collisions are still extremely slow. The 3D paper's-law run will be stopped by the 24-hour limit far short of 200 cycles. The full answer to item 2 waits for the job to end at about 12:00Z Dec 5.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0271",
+   "question": "The checker asked why three of the four two-ball runs with friction switched off at the plate went to NaN before lift-off.",
+   "what_was_done": "Traced it from their logs, fixed the calculation tool, committed the fix, then re-ran the four runs and the unchanged reference run, a few seconds each.",
+   "result": "In each failing run the two balls had stopped colliding, and the bottom ball's last bounce did not come back to the plate before lift-off. With no collision left, the tool advanced by an infinite time step, which produced the NaN. With the fix, the new stop ran in exactly those three runs. Every collision before it is identical to the earlier runs, and the other two runs are unchanged. All four plate-friction-off runs reach lift-off without collapse. Each pair collision comes back at between 0.999 and 1.010 times the speed of the one before, against 0.96 when the pair collapses.",
+   "takeaway": "Friction at the plate is needed for the two-ball collapse; that conclusion now rests on four complete runs instead of one. Following the checker, the line now says 'is needed for' rather than 'drives', until the impulse balance shows how plate friction makes each pair collision slower by a fixed fraction.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "In the model, the tilted pairs collapse under either restitution law, and they collapse only when the bottom ball's contact with the plate has friction; with friction off between the two balls they still collapse (lines/L0028/pinned/what-happens.md). Should the fix put a collapsing pile into lasting contact with the plate until lift-off (capture), or should a change to the plate's friction rule be tested first, such as no friction at vanishing approach speed?",
+   "why_it_matters": "This replaces the earlier question, whose premise (friction at the tilted contact between the balls) turned out wrong; the checker asked for it to be corrected. Capture keeps the paper's model and changes only the engine. Changing the plate's friction rule changes the model, and that is your decision.",
+   "default_if_unanswered": "Collect the Hatteras runs, then compute the tilted pair with its second support exactly and write down a capture rule for a collapsing pile, with its error bounded by the exact calculation; no change to the model."
+  }
+ ],
+ "questions_closed": [
+  "The tilted pairs collapse in the model under either restitution law, driven by friction at the tilted contact (lines/L0028/pinned/what-happens.md). Should the fix put a collapsing pile into lasting contact with the plate until lift-off (capture), or do you want a change to the collision model tested first, such as the friction rule at vanishing approach speed?"
+ ],
+ "proposed_directions": [
+  {
+   "direction": "When the Hatteras job ends, run the 3D paper's-law case on from its last checkpoint in a second job.",
+   "rationale": "Item 2 asks for each case whether it finishes, stalls or stops. At about four cycles per CPU hour, the 3D paper's-law run stops at the 24-hour limit near cycle 100, far short of 200."
+  },
+  {
+   "direction": "Three-ball exact calculation: the cut-out plus the top ball's second support, with friction at each contact switchable.",
+   "rationale": "Shows whether the plate-friction collapse holds in the real pile. That decides whether piles need a capture rule, and how the rule should detect them."
+  },
+  {
+   "direction": "Work out the impulse balance over one plate bounce and one pair collision that gives the fixed per-collision ratio (about 0.96) in closed form.",
+   "rationale": "It would say why plate friction is needed and for which tilts and friction coefficients a pile collapses, giving a capture rule a test that needs no long run."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2155,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.02,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T00:06:00Z",
+  "actual_start": "2026-12-05T00:06:23Z",
+  "ended": "2026-12-05T00:19:10Z",
+  "interruptions": [],
+  "cpu_hours": 0.02,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0268",
+    "reason": "Hatteras job 168077 still running (12 h 8 min of its 24 h at 00:07Z). The 3D linear-law run is at cycle 162 of 200; the 3D paper's-law run, at cycle 52, will reach the 24-hour limit before 200 cycles. The job's end (about 12:00Z Dec 5) starts this line, so no timer was set."
+   }
+  ],
+  "limits_hit": "None for the science. This Linux worker has no pmset, ps or uptime, so sleep and wake could not be checked; the load average from /proc/loadavg was 1.9 to 2.9, against the worker's 2-CPU quota. Local CPU was about 26 seconds for the five re-runs (timed) plus a few seconds of reading. Weekly CPU is 2,155 hours (22 percent) as program check reports it, which includes the Hatteras job so far. The data folder's 10 GB network volume has 2.7 GB free (blocker B0021); this run added 2 MB. The ledger timestamps of this run's records were first written about 20 minutes ahead of the clock, and were corrected from the file and commit times before committing."
+ }
+}
