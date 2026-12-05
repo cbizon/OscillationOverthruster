@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. Both new paper points repeat with the 1998 paper's period: I recomputed all six correlations from the stored height fields and they match exactly. Leaving the two square points undecided is the right call. But the evidence file gives the wrong reason for it. It says the strongest wave modes at Gamma 3.0 include no pair at right angles with equal wavelength. In fact the strongest mode does have such a partner, at about half its strength. So the shape there is lopsided, not simply non-square. One more thing for Chris: the Gamma 5.0 run that is still going already has a worst energy residual of about 4.7 percent, above the 1.6 to 3.4 percent range now quoted for the finished points.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "The evidence says Gamma 3.0, f* 0.27 has no pair of equal-wavelength modes at right angles, but its strongest mode has one.",
+   "detail": "The new interim evidence file describes the Gamma 3.0 field's strongest modes as '(1,3) and (1,2) ... 45 degrees apart' with 'no pair of equal perpendicular modes, so no square signature'. I repeated the check: power spectrum of the height field at the picture's phase, summed over the last eight cycles. The strongest mode is (1,-3), about 10 percent of the pattern's power. Its perpendicular partner of the same wavelength, (3,1), carries about 5 percent and ranks fifth. That pair is a tilted square lattice that fits this box. It is lopsided, about two to one, and other modes carry comparable power, so 'not clearly square' still fits. The stated reason is wrong, though. The angles are muddled too: (1,3) and (1,2) are about 8 degrees apart, not 45. The Gamma 5.79 description (strongest along one axis, the same wave number about five times weaker across it) reproduces. The check was an uncommitted one-off, which is why nobody can rerun it as written.",
+   "action": "Before E0272's outcome is written, commit the Fourier check to the drawing tool. Report for each square point the power of the strongest mode and of its perpendicular partner at the same wavelength, and describe Gamma 3.0 as a lopsided square-lattice pair rather than 'no square signature'."
+  },
+  {
+   "title": "The still-running Gamma 5.0 point already falls outside the residual range the line now quotes.",
+   "detail": "The new evidence and the summary give the worst referee energy residual over the six finished points as 1.6 to 3.4 percent, and that is correct for those six. The mirror of the Gamma 5.0, f* 0.44 run, at cycle 46 at 12:50Z, shows a worst referee residual of 4.65 percent, with no energy-gaining collision. The flat-layer point is also the most expensive per cycle (about 660 events per sphere per cycle).",
+   "action": "In E0272's outcome, give the residual range over all seven points, as planned. If Gamma 5.0 stays above the others, say so and say in which cycles."
+  },
+  {
+   "title": "'About two more days' for the Gamma 5.0 point is longer than the evidence's own rate gives.",
+   "detail": "The evidence gives cycle 44 at about 670 CPU seconds a cycle. The 156 cycles left then take about 29 CPU hours, a little over a day on its one core. The mirror at 12:50Z (cycle 46, about 680 seconds a cycle) agrees. 'About two more days' can be defended only if the run slows down, and the summary doesn't say that.",
+   "action": "Derive the estimate from the rate in the evidence, or say why a slowdown is expected."
+  },
+  {
+   "title": "The line state has a typo and still carries progress detail.",
+   "detail": "The state's price sentence reads 'Priced at at least about 8,500 CPU hours', which answers the last review's point about the minimum. Its first statement includes timestamped hold counts ('at 12:45Z Dec 5 they had finished 5 to 25 holds'), which go stale within hours and belong in the progress notes. The state is otherwise six statements, most important first. Minor.",
+   "action": "Next state: fix the doubled 'at', and drop the timestamped hold counts in favour of where the loops stand in the plan."
+  },
+  {
+   "title": "The recorded end time is before the run's own commit.",
+   "detail": "run_conditions gives the end as 12:46Z. The run's commit is stamped 12:48:02Z. That is a two-minute gap, minor, but the end time should come from the clock after the last step.",
+   "action": "Take 'ended' from the clock after the final commit, or just before it, and say which."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the run was started when a Hatteras job ended, so it had no 'Asked' items, and it made or changed no claims.",
+  "Both findings of the previous review were answered. The state and PROGRAM.md now give the ten loops' price as a minimum. The new evidence's residual range includes the Gamma 4.0 point's 1.6 percent.",
+  "Both new height fields, Gamma 3.0 (A0990) and Gamma 5.79 (A0989), match the checksums recorded in the evidence and the manifest.",
+  "Running the committed correlation tool on both fields reproduces all six correlations exactly. At Gamma 3.0: minus 0.73 one cycle later and plus 0.94 two cycles later. At Gamma 5.79: minus 0.03, minus 0.65 and plus 0.89 at one, two and four cycles. These are the paper's half- and quarter-frequency responses.",
+  "The redrawn picture shows what the run describes: at Gamma 3.0, large sunken cells bounded by raised horizontal bands; at Gamma 5.79, stripes with cells along them. Neither looks clearly square by eye.",
+  "Each new point's audit figures in the evidence (200 cycles, every cycle failing both audits, worst residuals 2.4 and 3.2 percent, no energy-gaining collision, one cycle with a net gain at Gamma 5.79) are copied from the run's mirrored summary. The job records give 8.62 and 8.50 Hatteras CPU hours.",
+  "The new note and the state's paper-point sentences say what the evidence says: the period matches at six points, the pattern at four, and the two square points are undecided.",
+  "Both new runs belong to the paper-points experiment (E0272) on this line. No line was opened.",
+  "program check passes. The latest approval is from Dec 2, none in the last day. Weekly CPU is 2,460 of 10,000 hours (25 percent).",
+  "The data folder is 4.1 GB (limit 15) and 54 GB of disk is free (floor 40). This run left the fetch folder empty. The only scratch present, under tmp and the home tmp folder, belongs to the L0017 run that started after this one ended. I removed my own fetches.",
+  "Nothing outside the program folders was written in this run's window."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started five seconds after it was triggered and finished in about seven minutes, well inside its limit. It used seconds of local CPU, with all heavy work on Hatteras. The machine did not limit it, apart from the box-size limit it names, which is a choice of the experiment, not of the machine. Still waiting on jobs: the ten loops, the Gamma 5.0 paper point, and the two Gamma 1.7 pilot runs.",
+  "discrepancies": [
+   "Recorded end 12:46Z, but the commit is stamped 12:48Z.",
+   "Sleep and wake could not be checked, because pmset is not available in this container, as the run noted."
+  ]
+ }
+}
