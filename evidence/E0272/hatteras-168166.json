@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "168166",
+  "experiment_id": "E0272",
+  "line_id": "L0029",
+  "commit": "69f47e3ca8c1887727cad7d37b8cb0f4d3f05b76",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0029",
+      "commit": "69f47e3ca8c1887727cad7d37b8cb0f4d3f05b76",
+      "branch": "line/L0029"
+    },
+    "grapenuts": {
+      "repo": "/Users/bizon/Projects/experiments/sequel-data/grapenuts",
+      "commit": "8ae75b5b3d1041c955db674656e7f6b82dfa5588",
+      "branch": null
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "2b64189d6c48462e4f202ca26d1dfa8f0e246008",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 GN_CONTACT='--mode tc --stiffness 1e10 --steps-per-contact 20' SEQUEL_FIELD_FRAMES=0,8,16,24; uv run python tools/gn_field_recorder.py --engine ../grapenuts --outdir \"$ROBOROBO_OUT/run\" --dim 3 --gamma 5.79 --fstar 0.47 --N 60000 --L 100 --seed 1 --cycles 200 --checkpoint-every 2 --max-cpu-hours 1e9 --resume",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0029"
+  ],
+  "sbatch": {
+    "time": "5-00:00:00",
+    "mem": "8G",
+    "cpus": 1
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0272/20261205T040546Z",
+  "submitted_at": "2026-12-05T04:05:46Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "08:29:48",
+  "cpu_hours": 8.497,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0272/hatteras-168166",
+  "synced_at": "2026-12-05T12:32:41Z",
+  "ended_at": "2026-12-05T12:36:47Z",
+  "artifact_id": "A0989",
+  "record": "evidence/E0272/hatteras-168166.json"
+}
