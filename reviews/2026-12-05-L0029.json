@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. It priced the ten grapenuts loops, submitted them only after registering them, and drew three of the paper's Figure 1 points; the pictures do show the paper's pattern and period at all three. Chris should know two things. First, the loop prices for the lowest frequencies are lower bounds: the Gamma 1.7 run at f* 0.27 still had not finished one cycle after more than 14,600 CPU seconds, so 'about 55 days' a loop is a minimum. Second, the loops go up from a fresh start at Gamma 3.0 before coming down. The earlier nudge pass went down first. So this pass's upper branch is not measured the same way as the earlier passes' upper branches, and the run's claim that the nudge pass 'used the same shape' is wrong.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "The loop order is not the one the nudge pass used, so this pass's upper branch is not measured the same way as the earlier passes'.",
+   "detail": "The order decision (D0280) runs each loop from a fresh layer at Gamma 3.0 up to 7.0, then down to 1.7, then back up to 3.0. The job commands confirm this order. The decision says 'the nudge pass used the same shape (start at 3.0) for the same reason'. The nudge pass did start at 3.0, but it went down first, to its floor, and then climbed to 7.0. The friction-off and baseline passes climbed from Gamma 1.7. In those passes, then, the climb from 3.0 to 7.0 started from a layer that had come up through pattern onset. Here it starts from a layer that has settled for only one 25-cycle hold. Below Gamma 3 the order makes no difference: that part of the climb is still measured, at the end of each loop. Above Gamma 3, where the climb's states depend on history, the comparison with the earlier diagrams is not like for like. The decision does note that the climb starts from a fresh layer. It does not say that this differs from all three earlier passes.",
+   "action": "Append a correction to the order decision saying that the nudge pass went down first, and that the climb from 3.0 to 7.0 here starts from a fresh layer, unlike every earlier pass. When the hysteresis plots are drawn, mark the climb from 3.0 to 7.0 as started from fresh. Compare it with the earlier passes' climbs only with that caveat, or rerun the climb at one frequency once the loop has come back up to 3.0."
+  },
+  {
+   "title": "The low-frequency loop prices are lower bounds, but the line state gives them as estimates.",
+   "detail": "At f* 0.27, the price uses 13,000 CPU seconds a cycle at Gamma 1.7. That was the elapsed time of a pilot run that had not yet finished one cycle. When I checked, about eight minutes after the run ended, that pilot (Hatteras job 168169) had used about 14,600 CPU seconds, and its first cycle was still not done. At f* 0.84, events per sphere at Gamma 1.7 were still rising each cycle (80, 480, 1,250, 2,990). The price uses the last cycle, as asked, but 25 cycles may cost more again. The price file and the summary's takeaway say 'rough' and 'a lower bound'. The line state, which Chris reads first, says 'about 55 days' and '1,000 to 13,000 CPU seconds a cycle', with no qualifier. The same state also says '30 to 150 from Gamma 3 up (about 500 at Gamma 5)', which contradicts itself.",
+   "action": "In the next state, give the low-frequency figures as minimums ('at least 55 days a loop at f* 0.27 to 0.33'). Say that from Gamma 3 up a cycle costs 30 to 150 CPU seconds, except about 500 near Gamma 5. Rerun the price when the two Gamma 1.7 pilot runs end, as the progress notes plan."
+  },
+  {
+   "title": "Committed ledger records were edited in place to correct clock times that had been written ahead of the real time.",
+   "detail": "The commit that registered the loops (E0274) and their order decision (D0280) stamped both at 08:20Z. The actual time was about 07:52Z. A minute later a second commit edited those two committed lines, and the price file, to 07:52Z. The ledger is append-only. Chris's ruling of Dec 3 (B0012) says to append a correction, never edit a committed record. The edit was made before the records reached main, and it moved the times to the true ones: jobs went in from 07:53Z, after the registration commit at 07:52:58Z. So the order of registration and data is not in doubt. But this is the second time a time was written ahead of the clock (the L0019 correction, D0276, was the first), and here it was fixed by an edit.",
+   "action": "Write timestamps from the clock at the moment of writing (for example `date -u`), never ahead of it. If one is wrong after a commit, append a correction record. Do not edit the line."
+  },
+  {
+   "title": "The pattern correlations in the evidence file come from code that is not committed, and two of them do not reproduce exactly.",
+   "detail": "The committed drawing script only draws the pictures. No committed tool computes the 'corr_' numbers in the paper-point interim file. I recomputed them from the three fetched height-field files, whose checksums match the manifests. I used the same phase and the same correlations one, two and four cycles later, averaged over the last eight cycles. Gamma 3.0 matches exactly: minus 0.82, plus 0.90, plus 0.88. Gamma 6.0 gives minus 0.39 and plus 0.65 against the reported minus 0.33 and plus 0.61. Gamma 7.0 gives minus 0.53 and plus 0.79 against minus 0.50 and plus 0.77. The signs and the readings (2 cycles at Gamma 3.0, 4 cycles at the other two) hold, and they are stronger at the other stored phases.",
+   "action": "Commit the correlation calculation, for example in tools/l0029_paper_points.py with its averaging window stated. Use it for the remaining four points and the outcome."
+  },
+  {
+   "title": "The summary lists the Gamma 4.0 paper point as still running, but it had ended and been recorded during the run.",
+   "detail": "Hatteras job 168164 (Gamma 4.0, f* 0.38) completed and was recorded as an artifact (A0986) at 08:04Z. The summary, written about five minutes later, still counts it among the four runs still running, and the progress notes list it at cycle 192. Its mean cost is already used in the price.",
+   "action": "At the next run, draw the Gamma 4.0 point from A0986 together with the other remaining points."
+  },
+  {
+   "title": "The loop registration says 4 GB per job; the jobs asked for 8 GB.",
+   "detail": "The registration's method says 'One core, 4 GB'. All ten job records show 8 GB requested, which the progress notes also give. This has no effect on the science.",
+   "action": "Note it in the loops' outcome."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the run was started by finished jobs. The summary has no 'Asked' items, and its new question and closed question are proper.",
+  "Last review's four challenges were answered: the loops are priced in wall time, the low-Gamma price uses the last cycle, the audit is reported, and the run conditions give their sources.",
+  "program check passes; the latest approval is from Dec 2, none in the last day.",
+  "All ten loop jobs were submitted between 07:53 and 08:01Z, after the registration was committed at 07:52:58Z. Each runs the 213 holds in the stated order with the stated contact setting.",
+  "Every price figure in the summary and the line state matches the price file. That file reproduces the pilot table, including about 8,470 CPU hours in total and about 6,490 of them below Gamma 2.3.",
+  "The weekly budget is not at risk: 2,153 of 10,000 CPU hours used, and ten one-core loops add at most about 1,700 a week.",
+  "The three paper-point height fields match their manifest checksums (A0985, A0982, A0980).",
+  "The picture shows stripes repeating every 2 cycles at Gamma 3.0, and stripes and hexagons repeating every 4 cycles at Gamma 6.0 and 7.0, as the paper's Figure 1 labels those points.",
+  "The audit figures are right: every cycle fails the strict audit, the worst referee residual is 2 to 3.4 percent, and no collision gains energy. This is reported, not judged, under L0020's ruling.",
+  "Every experiment of the run belongs to this line, and the session made or changed no claims.",
+  "The data folder is 3.8 GB (limit 15) and 54 GB of disk is free (floor 40). The scratch folder is empty after my own fetches were removed.",
+  "Nothing outside the program folders was written in the window except tool caches and the harness's own files."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started a second after it was scheduled and took about twenty minutes. It used almost no local CPU and sent all heavy work to Hatteras, where the ten loops now run for weeks with five-day job limits. Each limit means a resubmission, and the progress notes record how to do it. The machine did not limit the science. What waits is the jobs: the loops, four paper points (one already ended), and two pilot runs at Gamma 1.7.",
+  "discrepancies": [
+   "Sleep and wake could not be checked, because pmset is not available in this container, as the run noted.",
+   "The Gamma 4.0 paper point ended and was recorded at 08:04Z, yet the summary lists it as running."
+  ]
+ }
+}

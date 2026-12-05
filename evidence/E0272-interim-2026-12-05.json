@@ -1,0 +1,103 @@
+{
+ "experiment_id": "E0272",
+ "line_id": "L0029",
+ "at": "2026-12-05T08:02:00Z",
+ "status": "interim: 3 of 7 points finished (200 cycles); 4 running on Hatteras (Gamma 3.0 f* 0.27 at cycle 92, 4.0 0.38 at 192, 5.0 0.44 at 26, 5.79 0.47 at 96, at 07:49Z Dec 5)",
+ "picture": "evidence/E0272-patterns.png (tools/l0029_paper_points.py): height field in the last four cycles at the drive phase of largest variance",
+ "correlation_note": "corr_*: Pearson correlation of the 40x40 height field with itself one, two and four cycles later at the same phase, mean over the last eight cycles. A pattern repeating every 2 cycles (f/2) gives about -1 at one cycle and +1 at two; every 4 cycles (f/4), negative at two and positive at four.",
+ "audit_note": "Every cycle fails the strict energy audit (relative tolerance 1e-8) and the referee's, with worst referee residual 2 to 3.4 percent of the cycle's energy and no energy-gaining collision. This is how grapenuts' spring contacts behave (L0020: energy reported, not judged); not a new defect.",
+ "points": [
+  {
+   "panel": "b",
+   "gamma": 3.0,
+   "f_star": 0.44,
+   "artifact": "A0985",
+   "job": "hatteras-168163",
+   "fields_npz": {
+    "path": "A0985:out/run/fields.npz",
+    "bytes": 5296304,
+    "sha256": "60f1deffdaee931570a1cb8cfc93965a01c19946f19a7f40f0d030149e6873f7"
+   },
+   "cycles_completed": 200,
+   "outcome": "completed",
+   "slow_episodes": 0,
+   "cycles_failing_strict_audit": 200,
+   "cycles_failing_referee_audit": 200,
+   "worst_referee_residual": 0.03425109424964452,
+   "energy_gains": 0,
+   "cpu_seconds": 11871.861923548,
+   "picture_phase_of_32": 24,
+   "field_variance_last8_mean": 0.4030650854110718,
+   "corr_next_cycle_mean": -0.822,
+   "corr_two_cycles_mean": 0.895,
+   "corr_four_cycles_mean": 0.884
+  },
+  {
+   "panel": "g",
+   "gamma": 6.0,
+   "f_star": 0.84,
+   "artifact": "A0982",
+   "job": "hatteras-168167",
+   "fields_npz": {
+    "path": "A0982:out/run/fields.npz",
+    "bytes": 5281935,
+    "sha256": "8c957a05a6144d1fe14f19cba0cee77a3e97f8d3f1a8eab208c520eafa252536"
+   },
+   "cycles_completed": 200,
+   "outcome": "completed",
+   "slow_episodes": 0,
+   "cycles_failing_strict_audit": 200,
+   "cycles_failing_referee_audit": 200,
+   "worst_referee_residual": 0.021848680906291915,
+   "energy_gains": 0,
+   "cpu_seconds": 8503.274871742999,
+   "picture_phase_of_32": 16,
+   "field_variance_last8_mean": 0.33703941106796265,
+   "corr_next_cycle_mean": 0.012,
+   "corr_two_cycles_mean": -0.328,
+   "corr_four_cycles_mean": 0.605
+  },
+  {
+   "panel": "h",
+   "gamma": 7.0,
+   "f_star": 0.75,
+   "artifact": "A0980",
+   "job": "hatteras-168168",
+   "fields_npz": {
+    "path": "A0980:out/run/fields.npz",
+    "bytes": 5277074,
+    "sha256": "bd4002dcbb7272a4f980aef39b96f8ecff43486230dd0fff21758feb4265f4ff"
+   },
+   "cycles_completed": 200,
+   "outcome": "completed",
+   "slow_episodes": 0,
+   "cycles_failing_strict_audit": 200,
+   "cycles_failing_referee_audit": 200,
+   "worst_referee_residual": 0.02060649647248482,
+   "energy_gains": 0,
+   "cpu_seconds": 6472.339264566,
+   "picture_phase_of_32": 16,
+   "field_variance_last8_mean": 1.2776051759719849,
+   "corr_next_cycle_mean": -0.013,
+   "corr_two_cycles_mean": -0.503,
+   "corr_four_cycles_mean": 0.773
+  }
+ ],
+ "reading": [
+  {
+   "panel": "b",
+   "paper": "stripes, f/2",
+   "agent_reading": "stripes (bent, with defects), repeating every 2 cycles: matches"
+  },
+  {
+   "panel": "g",
+   "paper": "stripes, f/4",
+   "agent_reading": "stripes on alternate cycles (the layer nearly flat at the picture's phase in between), repeating every 4 cycles: matches"
+  },
+  {
+   "panel": "h",
+   "paper": "hexagons, f/4",
+   "agent_reading": "hexagonal peaks and, two cycles later, hexagonal cells, repeating every 4 cycles: matches"
+  }
+ ]
+}
