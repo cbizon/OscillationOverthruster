@@ -20,7 +20,9 @@ f* 0.30 Gamma 1.85 steps; E0231 the f* 0.27 way-up 1.8 step).  Extra runs at
 one Gamma from other initial conditions (E0231 seeds 2 and 3) are drawn as
 filled triangles; seed-1 loop steps continued to a new Gamma (E0260, extra
 points marked "new_gamma") as open triangles, pointing down for the way down
-and up for the way up.  Repeat seeds of a quench Gamma (E0202,
+and up for the way up; an extra run continued later (E0270 continues
+E0260's 1.75 run, extra point marked "replaces_extra") replaces that point
+with the continuation's last 100 cycles.  Repeat seeds of a quench Gamma (E0202,
 seeds 16 and 17 at 1.85) are drawn as their own diamonds.
 """
 import json
@@ -77,8 +79,10 @@ def new_series(fstar, exp):
             for k in reps:
                 br = up if k["branch"] == "up" else dn
                 br[:] = [(g, k["A_last100"] if g == k["gamma"] else a) for g, a in br]
-            extra += [(e["gamma"], e["A_last100"], e.get("branch", "up"), bool(e.get("new_gamma")))
-                      for e in c.get("extra_points", [])]
+            for e in c.get("extra_points", []):
+                if e.get("replaces_extra"):  # a continued extra run: its last 100 cycles replace the earlier point
+                    extra = [x for x in extra if (x[0], x[2]) != (e["gamma"], e.get("branch", "up"))]
+                extra.append((e["gamma"], e["A_last100"], e.get("branch", "up"), bool(e.get("new_gamma"))))
             if cont in CONT_NOTES:
                 notes.append(CONT_NOTES[cont])
     note = "; ".join(notes) or note
@@ -109,11 +113,11 @@ def quench_points():
 
 QCOL = "#b8860b"
 
-LOOP_CONT = {"E0145": ["E0228-results.json"], "E0163": ["E0230-results.json"], "E0147": ["E0231-results.json", "E0260-results.json"]}
+LOOP_CONT = {"E0145": ["E0228-results.json"], "E0163": ["E0230-results.json"], "E0147": ["E0231-results.json", "E0260-results.json", "E0270-results.json"]}
 CONT_NOTES = {"E0228-results.json": "way-down Gamma 2.0 point: last 100 of 1000 more cycles (E0228); the stripes melted",
               "E0230-results.json": "both Gamma 1.85 points: last 100 of 1000 more cycles on each branch (E0230); the gap held",
               "E0231-results.json": "way-up 1.8: last 100 of 1000 more cycles (E0231); filled triangles: seeds 2 and 3 at 1.8",
-              "E0260-results.json": "open triangles: seed 1 run 1000 cycles at a new Gamma, apex down from the way-down 1.8 squares (1.775, 1.75, 1.725), apex up from the way-up 1.8 flat layer (1.825) (E0260)"}
+              "E0260-results.json": "open triangles: seed 1 run 1000 cycles at a new Gamma, apex down from the way-down 1.8 squares (1.775, 1.75, 1.725), apex up from the way-up 1.8 flat layer (1.825) (E0260); the 1.75 triangle is the last 100 of 2000 cycles (E0270)"}
 
 NOTES = {}
 
