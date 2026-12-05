@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. I recomputed the continued Gamma 1.75 run from the cluster data, and every amplitude, the flat verdict and the patch counts match. At f* 0.27 without friction, the patches left after the squares broke up are a slow decay, not lasting oscillons. The window where both states persist is now at least 1.775 to 1.825 and at most from above 1.75 to below 1.85, about 3 to 6 percent of Gamma. Two descriptions are looser than the data: the patches lasted about 550 more cycles in the continuation, not '1000 cycles more', and their arrangement did not reliably hold over 200 cycles.",
+ "findings": [
+  {
+   "title": "The headline and the line's note say the patches 'lasted about 1000 cycles more', but in the continuation they vanished after about 550 cycles.",
+   "detail": "The continuation picked up at cycle 1000 of the 1.75 run. Its 25-cycle amplitude was flat-level (0.04 diameters) by cycles 525 to 550 and stayed there. The patches therefore lasted about 1000 cycles counted from the squares breaking up (around cycle 500 to about cycle 1550). The outcome, the judgement and the line's state say it this way, correctly. The headline and the note add 'more', which a reader takes to mean 1000 cycles beyond the first 1000. No conclusion changes.",
+   "action": "If the 1.75 run is described again, say 'about 1000 cycles after the squares broke up (flat by cycle 1550)'. No correction record is needed."
+  },
+  {
+   "title": "The claim that the patch arrangement 'held over 200 cycles' is true for only two of the five 200-cycle gaps measured.",
+   "detail": "I recomputed the drift correlation matrix (evidence/E0270-results.json, 'drift') from the height files and it matches exactly. Correlations across 200-cycle gaps are 0.67 (cycle 500 to 700), 0.51 (700 to 900), 0.05 (1000 to 1200), 0.40 (1200 to 1400) and 0.23 (1300 to 1500). The evidence text gives the range as '0.5-0.7', which leaves out the three lower values. In plain terms, the patches held their places for a few hundred cycles soon after the squares broke up, and later rearranged within 200 cycles. This does not affect the decay verdict.",
+   "action": "Describe it as 'held for a few hundred cycles at first, then rearranged within 200 cycles', or quote the full range."
+  }
+ ],
+ "checked": [
+  "No instruction applied. The service started the run when the 1.75 continuation job ended, so the empty answers list is right and no time went to unasked work.",
+  "Both fetched height files, the original 1.75 step and its continuation, match the checksums in the evidence and in the artifact's manifest.",
+  "Continuity is exact: the first height field of the continuation equals the last one of the original step.",
+  "I recomputed the amplitudes with the line's formula. Last 100 cycles: 0.0445 diameters. Cycles 600 to 800: 0.0435. Cycles 800 to 1000: 0.0442. Slope over the last 400 cycles: -0.0002 per 100 cycles. All forty 25-cycle blocks match the evidence exactly, and the flat verdict follows the registered rule.",
+  "The height scatter at phase three-quarters (0.72, 0.42, 0.30, 0.28 and 0.28 diameters at continuation cycles 250, 500, 700, 900 and 999) matches the patch-count tool's recorded values. The late layer is comparable to the flat 1.725 layer (0.26 to 0.29).",
+  "The prediction was registered before the job was submitted and is judged by its own rule. The outcome 'supported' is correct, and the 1000-cycle horizon at 1.775 is acknowledged (a 2000-cycle run there is proposed).",
+  "The CPU figure is now taken from Slurm (15.813 CPU-hours, matching the job record), which answers the previous review's finding. The cycle-500 sunken-patch count was not quoted again.",
+  "The window arithmetic is right: 0.05 over 1.8 is about 3 percent, and 0.1 over 1.8 is about 6 percent. As noted before, the 'at least' bound still infers two branches that were not run (squares from above at 1.825, flat from below at 1.775).",
+  "The pinned amplitude plot regenerates byte for byte from its committed script. The 1.75 way-down triangle is now the 2000-cycle point, and the plot's note says so.",
+  "Engine health for the continuation is clean: the job completed with no audit failures, energy gains, slow episodes, skips or tiny-collision counts, friction is zero, and the worst energy residual is about 4 in a trillion.",
+  "The new edge-repeat experiment (E0276) was committed before its four jobs were submitted. The jobs use the registered inputs, Gamma lists, seeds and frictionless settings. The quench starting states are locked squares at 1.85 (amplitude about 1.5 diameters), and the from-below ones are flat at 1.8. The decision to repeat only the inner edges is recorded (D0284).",
+  "The line's state still has six statements, and 'next' holds plans only. The fifth statement grew with the 1.75 decay detail, but that detail answers the oscillon question, so it is reasonable to keep it for now.",
+  "No claims exist on this line, and none was proposed or changed. The hysteresis still rests on one way of handling contacts, and the state says so.",
+  "program check passes. The latest approval is still Dec 2 at 00:50Z. Weekly CPU stands at 25 percent of the 10,000-hour budget.",
+  "Housekeeping is clean: sequel-data is 3.9 GB against the 15 GB ceiling, free disk is 54 GB against the 40 GB floor, and tmp/ was empty when I started. The only recent files outside the program folders belong to the agent harness."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 12:49Z, under five minutes after the job ended, and committed by 13:05Z. It collected one job and submitted four more, which hold the line for about a day. The machine did not limit the science.",
+  "discrepancies": [
+   "The summary gives 13:01Z as the end, but the run's final commit is at 13:05Z.",
+   "pmset does not exist on this Linux machine, so sleep can't be checked. The commit times show no gap."
+  ]
+ }
+}
