@@ -1,17 +1,18 @@
 # L0028 Inelastic collapse — progress
 
-## Current state (after the fifth run, Dec 5 00:06Z, started by the timer; summary `sessions/2026-12-04-L0028-3.json`)
+## Current state (after the sixth run, Dec 5 12:08Z, started by the end of job 168077; summary `sessions/2026-12-05-L0028.json`)
 
 Instruction: `lines/L0028/instruction.md`. Chris's entry of Dec 3 22:28 (local) asked three things;
-items 1 and 3 answered (Dec 4 11:09Z run), item 2 (linear-law test cases) waits on E0268.
+items 1 and 3 answered (Dec 4 11:09Z run); item 2 (linear-law test cases) answered by E0268's final
+read (this run), except whether the two 3D slow stretches end: continued in E0275.
 Words (Chris, D0273): **collapse** = flight times sum to a finite time before lift-off (cannot be
 waited out); **finite stall** (term T0121) = finite number of events before lift-off. Engine
 behaviour in plain words (event cap, overlap stop, frozen time, slow stretch). Term T0124
 "two-ball cut-out" (the oblique pair without the top ball's other neighbours).
-Question to Chris: the old capture-vs-friction question was closed (premise "tilted contact" wrong)
-and asked again naming PLATE friction (checker asked). Default: capture rule, no model change.
-Wording (checker): plate friction "is needed for" the collapse, not "drives", until the impulse
-balance is worked out.
+Question to Chris (open, asked Dec 4 18:12Z run; do not repeat): capture vs a plate-friction rule.
+Default: capture rule, no model change. Say plainly to Chris that the plate-friction finding covers
+two-ball cut-outs only (checker, done in this run's summary).
+Wording (checker): plate friction "is needed for" the collapse, not "drives".
 
 ### Results so far
 1. E0254, E0256: stalled ball = bottom of a pile; paper's e = 1 - 0.3 u^0.75 in both engines; one
@@ -33,6 +34,17 @@ balance is worked out.
    no_collision_left_before_lift_off). Identical to E0269 before that step; all 4 reach lift-off,
    no collapse; median pair-speed ratio 0.999-1.010. Default path unchanged.
 4. E0266 (local, partial, superseded by E0268): don't reuse its cycle numbers (checker).
+5b. E0268 FINAL (this run; `evidence/E0268-results.json`, A0987; job TIMEOUT at 24 h, 240.07 CPU h;
+   collector tools/l0028_e0268_final.py on method/collapse-count). Linear: 3 test layers 200 cycles
+   (~16k events, 0.04 CPU s per cycle, 0 collisions < 1e-8); depth 10 overlap stop referee cycle 8.
+   Paper: f*0.3 s1 frozen referee cycle 95; f*0.4 s1 done; f*0.3 s2 done via 9.86e9 events;
+   depth 10 overlap referee cycle 2. 3D NOT finished: linear 162 cycles then one slow episode open
+   from phase 0.92525 (15.35e9 events, 42,621 CPU s); paper 52 cycles then a train of slow
+   episodes in referee cycle 52 from phase 0.834 (19.3e9 events, 16.9 CPU h since the cycle-50
+   save). per_cycle.json was saved every 10 cycles and not at the kill: 3D counters are at cycles
+   50/160 (answers checker's mixed-time point). Settled bulk (cycles 20+, blocks of 10, D0283):
+   test layers within 2% (max zcm +1.5%, 3.1 SE, f*0.3 s2); 3D (3 blocks) zcm +1.6% (4.3 SE),
+   KE +5.3% (3.4 SE) under linear.
 5. E0268 (Hatteras **168077**, submitted 11:58Z Dec 4, 24 h limit, 10 CPUs) — second interim read
    at 00:07Z Dec 5, `evidence/E0268-interim-2.json` (reader tools/l0028_e0268_mirror_read.py on
    method/collapse-count, 830c6c1): paper f* 0.3 s2 DONE 200 cycles, through two slow stretches
@@ -62,7 +74,8 @@ balance is worked out.
 - `method/collapse-count` (worktree `.../worktrees/collapse-count`, from main 5d14505): main's
   engine + counters of plate/pair collisions below 1e-4, 1e-6, 1e-8 (count only; reproduces
   main's event count); `tools/l0028_law_run.py` (referee long-contact with `--alpha`),
-  `l0028_first_diff.py`, `l0028_e0266_summary.py`, `l0028_e0266_hatteras.sh`.
+  `l0028_first_diff.py`, `l0028_e0266_summary.py`, `l0028_e0266_hatteras.sh`, `l0028_e0268_mirror_read.py`,
+  `l0028_e0268_final.py` (final collector + settled bulk), `l0028_e0275_resume.sh` (resume from A0987).
 - `method/nudge` worktree at `.../worktrees/nudge` (16f3334), used as an engine only.
 
 ## How to run
@@ -80,20 +93,25 @@ balance is worked out.
 
 ## Jobs in flight
 
-- Hatteras 168077 (E0268), running. No timer set: the job's end (Slurm limit ~11:58Z Dec 5) starts
-  the line. 3D linear should reach 200 cycles ~3 h after 00:07Z; 3D paper will be cut at ~cycle 100.
+- Hatteras **168263** (E0275), submitted 12:17Z Dec 5, 5-day limit, 2 CPUs, 8G: resumes E0268's two
+  3D runs (inputs A0987:out/g5_3d_f0.44_s1_a0.75 and _a1) from checkpoints at cycles 50 / 160 with
+  tools/l0028_e0275_resume.sh (method/collapse-count 5a7c1ef). New in the wrapper: every 300 CPU s
+  a JSON line in out/<run>.progress.log (cpu, cycle, t_next_event, phase, all counters; the mirror
+  copies *.log), per_cycle.json dumped every cycle and on SIGTERM. Process CPU and counters restart
+  at the resume; the referee's summary cpu_seconds carries the old total (cycles 50-52 / 160-162
+  are run twice, so subtract). The paper run needs ~17 CPU h to get back to where it was cut.
+  An earlier submission, 168262, was cancelled after 2 min (log was .jsonl, not mirrored; A0988).
+- Timer set: starts the line ~20:18Z Dec 5 to read the progress log of the linear run (is
+  t_next_event still increasing inside the stretch, and how: geometric approach to a limit =
+  collapse-like; steady = finite stall).
 
 ## Next
 
-- Collect E0268 when it ends (program jobs, then program fetch the artifact for quantities.npz): per case and law, finish / finite stall / stop; events and CPU per
-  cycle; lowest impact speeds INSIDE the slow stretches (counters PL/PP_lt_1e-8, C_TINY*); bulk
-  over common cycles. Replace all local E0266 numbers. Answer item 2 in full; write E0268 outcome.
-- Submit a continuation of the 3D paper's-law run from its last checkpoint (Hatteras), if the
-  limit cuts it (expected).
+- Read E0275's progress logs (mirror/E0275/hatteras-168263/out/*.progress.log): time vs events
+  inside the 3D stretches; when the job ends, collect, write outcome, update pinned test-case table.
 - Three-ball calculation: the cut-out with the top ball's second support, does the plate-friction
-  collapse persist.
+  collapse persist (then say so to Chris: the finding so far is for two-ball cut-outs only).
 - Impulse balance for the per-pair-collision ratio (~0.96) with plate friction.
 - Then the fix: capture (lasting contact) where the model collapses.
-- Commit tool changes before running them (checker); write ledger timestamps from `date -u`, not
-  guesses (this run had to correct them).
-- Run pytest with --basetemp under sequel-data/tmp/L0028 (checker: it wrote to ~/.tmp).
+- Commit tool changes before running them; write ledger timestamps from `date -u`.
+- Run pytest with --basetemp under sequel-data/tmp/L0028.
