@@ -19,6 +19,25 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
 
 ## Done (newest first)
 
+- **Dec 5 12:49Z run (started by job 168136 ending).** Collected **E0270 =
+  supported** (A0991, 15.813 CPU-h Slurm). Way-down 1.75 step continued as
+  step 16: **flat** (last100 0.0445, 600-800 0.0435 / 800-1000 0.0442, band
+  var 0.047, slope -0.0002/100). 25-cycle amp 0.49 to cycle 150, 0.34 at 425,
+  0.04 by 550. Patches (5-18 D) gone by ~cycle 1550 of the 1.75 run; late
+  field = flat 1.725 (std 0.28-0.30 vs 0.26-0.29; specks 5-7 D; corr
+  -0.33..-0.45/+0.52..+0.57 vs -0.27..-0.35/+0.50..+0.55). Drift: field corr
+  0.5-0.7 over 200 cycles, -0.5..+0.1 over >=500 (they wander). Continuity
+  exact; 113 copied files match A0966's manifest (reference list built from
+  ledger/manifests/A0966-1.tsv, see tmp recipe below). Evidence
+  E0270-results.json, -snapshots.*. Window seed 1: at least 1.775-1.825
+  (~3%), at most (1.75, 1.85) exclusive (~6%).
+  - Amplitude plot: extra points with `replaces_extra` replace an earlier
+    extra point at same (gamma, branch); E0270 added to LOOP_CONT[E0147].
+  - Checker Dec 5: cost from Slurm record used; "three to five sunken
+    patches" if the 1.75 cycle-500 count is quoted (not quoted this run).
+  - Registered and submitted **E0276** (D0284): edge repeats from other
+    starting states, 4 jobs (table below).
+
 - **Dec 5 07:46Z run (started by job 168008 ending).** Collected the last
   E0260 job: way down 1.725 (A0969, 20.39 CPU-h). Continuity exact, 30 copied
   files match E0147; engine checks clean.
@@ -167,12 +186,18 @@ chaotically.
 
 ## Jobs in flight (Hatteras)
 
-| experiment | job | what | commit | expected |
+| experiment | job | what | input | expected |
 | --- | --- | --- | --- | --- |
-| E0270 down 1.75 more | 168136 | A0966 steps 0-15, then 1.75 again for 1000 cycles (new step 16) | e608edf | at cycle 700 at Dec 5 07:55Z; ends about Dec 5 13:00Z |
+| E0276 from below | 168267 | seed 2 flat 1.8 -> 1.825, 1000 cycles (new step 2) | A0936 | ~16 CPU-h, ends ~Dec 6 05:00Z |
+| E0276 from below | 168268 | seed 3 flat 1.8 -> 1.825, 1000 cycles | A0935 | same |
+| E0276 from above | 168269 | quench seed 16 squares 1.85 -> 1.8 (settle) -> 1.775, 1000 cycles (steps 2, 3) | A0780 | ~25-30 CPU-h, ends ~Dec 6 12:00Z |
+| E0276 from above | 168271 | quench seed 17, same | A0782 | same |
 
-All four E0260 jobs collected: 168003 (1.775, A0965), 168005 (1.75, A0966),
-168009 (1.825 up, A0967), 168008 (1.725, A0969).
+All commit 32d3e52. Judge each by E0260's rule on its last step; also check
+from-above 1.8 step is patterned (flat there would falsify too). Copied
+checksums: build {"files":[{path,sha256}]} from ledger/manifests/<input>-1.tsv
+(paths from "step-") and pass as REF to tools/l0017_continuation.py
+(PREV = 1 from below; from above PREV = 2, NEW = 3, and compare steps 0-1 only).
 
 ## Moon et al. (2004), read this run (for L0021, L0022)
 
@@ -185,21 +210,11 @@ zlib scan in tmp (Greek symbols lost).
 
 ## Next
 
-1. When 168136 ends: E0270 by its registration (continuation 15 -> 16,
-   reference for copied checksums = A0966's step files; the continuation
-   tool reads a `files` list, so build one from A0966's manifest or pass
-   "-" and compare checksums by hand). Add the checker's measures with the
-   fixed localized tool (phase 3): sign-flip corr beside the intact squares
-   (1.775: -0.67/+0.97); peaks and craters together with spacing vs square
-   cell spacing (33 D, diagonal ~35 D); drift (field corr between cycles
-   500/1000/1500/2000); patch sizes in D (n bins -> 2.5*sqrt(4n/pi)); mode
-   strengths with tools/l0017_mode_amplitudes.py. Call them oscillons only
-   if separate, well-apart structures survive.
-2. Then register: two more initial conditions at the window edges (1.775
-   and 1.725 from above, 1.825 from below), and the second-contact-method
-   check (question asked Dec 4; default the nudge branch with friction off,
-   first a pilot counting how often it acts).
-3. A physical-result claim at f* 0.27 only after 2.
+1. Collect E0276 as each job ends (above). Outcome when all four are in.
+2. Second-contact-method check (question asked Dec 4, unanswered; default:
+   the nudge branch with friction off, first a pilot counting how often it
+   acts at f* 0.27, Gamma 1.8; if it never acts, it is not a second method).
+3. A physical-result claim at f* 0.27 only after 1 and 2.
 4. L0021 (Moon check) and L0022 (friction) are proposed; they run when
    Chris activates them.
 

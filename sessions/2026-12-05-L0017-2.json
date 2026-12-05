@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the 1.75 continuation at f* 0.27 (E0270) finished. Coming down from squares to Gamma 1.75 without friction, the patches left after the squares broke up lasted about 1000 cycles more and then vanished, so the layer is flat after 2000 cycles, as predicted; they were a slow decay, not lasting oscillons. For seed 1 the window where both states persist is at least 1.775 to 1.825 and at most from above 1.75 to below 1.85; four jobs now repeat its inner edges from other starting states.",
+ "experiments": [
+  {
+   "experiment_id": "E0270",
+   "question": "At f* 0.27 without friction, coming down from squares at Gamma 1.8 to 1.75, does the state of a few isolated raised and sunken patches seen after 1000 cycles last, or does the layer go flat?",
+   "what_was_done": "The same run was continued for another thousand drive cycles at 1.75 from its last saved state on the cluster, then measured with the line's usual amplitude, pattern-shape and patch-counting tools, and compared with the flat layer at 1.725.",
+   "result": "The pattern amplitude stayed near half a sphere diameter for the first hundred and fifty cycles, sank slowly for three hundred more, then collapsed to the flat level (about four hundredths of a diameter) by cycle five hundred and fifty, and stayed there. The last hundred cycles meet the flat rule on all three counts. In the end the layer looks like the flat layer at 1.725: same height scatter, only tiny specks of noise. Before vanishing, the patches moved about: their arrangement held over two hundred cycles but not over five hundred.",
+   "takeaway": "The patches were a slow decay of the squares, not stable localized states. Squares coming from above survive at 1.775 for a thousand cycles but not at 1.75 or 1.725, so for this one run the lower edge of the window lies between 1.75 and 1.775. The prediction was supported."
+  },
+  {
+   "experiment_id": "E0276",
+   "question": "Do the window's inner edges (squares hold at 1.775 coming from above; no squares at 1.825 coming from below) hold for other starting states?",
+   "what_was_done": "Registered and submitted four cluster jobs: the flat layers of two other seeds, already run a thousand cycles at 1.8, taken to 1.825 for a thousand cycles; and the squares of two other seeds made by dropping from 2.2 to 1.85, stepped to 1.8 until settled and then to 1.775 for a thousand cycles.",
+   "result": "Running; about a day.",
+   "takeaway": "Not yet known."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Once the edge repeats are in, run the second way of handling contacts at f* 0.27 Gamma 1.8 (default: the nudge branch with friction off, with a pilot that counts how often it acts).",
+   "rationale": "It is the remaining condition before the f* 0.27 hysteresis can be proposed as a physical result."
+  },
+  {
+   "direction": "Test whether squares at 1.775 coming from above are truly lasting by running one of them to 2000 cycles.",
+   "rationale": "At 1.75 the squares broke up only after about 200 cycles and the remains took 1500 cycles to vanish; 1.775 looked steady over 1000 cycles, but a slower decay there cannot be ruled out without a longer run."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 2459.66,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T12:49:04Z",
+  "actual_start": "2026-12-05T12:49:04Z",
+  "ended": "2026-12-05T13:01:33Z",
+  "interruptions": [],
+  "cpu_hours": 15.813,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0276",
+    "reason": "Four Hatteras jobs (168267, 168268, 168269, 168271) submitted this run, about a day each; each end restarts the line."
+   }
+  ],
+  "limits_hit": "none. cpu_hours is the collected job's Slurm record (15.813 CPU-h); local analysis took a few CPU-minutes. Cores: 40 less a load average of 4.3 (/proc/loadavg; uptime, pmset and free are not on this Linux host, so sleep could not be checked; no stalls seen). Budget is program check's weekly total at the start (25 percent; E0276 adds about 100 CPU-hours). sequel-data 4.1 GB."
+ }
+}
