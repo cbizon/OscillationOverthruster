@@ -37,9 +37,21 @@ with tools/l0013_phase_survey.py, drawn as band variance against Gamma.
   168164 (4.0 0.38), 168165 (5.0 0.44), 168166 (5.79 0.47), 168167 (6.0
   0.84), 168168 (7.0 0.75). Slurm limit 5 days. Expect G5 and 5.79 ~40 h,
   the others a few hours.
-- E0273 cost pilot, 4 cycles, fresh start, f* 0.27/0.44/0.84 x Gamma
-  1.7/2.2/4.0/5.5/7.0: jobs 168169, 168171-168181 and three more for f*
-  0.84 (Gamma 4.0, 5.5, 7.0) — see the session summary / `program jobs`.
+- E0273 cost pilot, 4 cycles, fresh start. Jobs (f*, Gamma): 168169 (0.27,
+  1.7), 168171 (0.27, 2.2), 168172 (0.27, 4.0), 168173 (0.27, 5.5), 168174
+  (0.27, 7.0), 168175 (0.44, 1.7), 168176 (0.44, 2.2), 168177 (0.44, 4.0),
+  168178 (0.44, 5.5), 168179 (0.44, 7.0), 168180 (0.84, 1.7), 168181 (0.84,
+  2.2), 168183 (0.84, 4.0), 168184 (0.84, 5.5), 168185 (0.84, 7.0).
+  At 04:33Z Dec 5 still running: 168169, 168171, 168175, 168176 (none had
+  finished cycle 1 after ~20 min) and 168180. All others ended; some were
+  recorded by other lines' `program jobs` (B0010), records on main.
+  Interim table: evidence/E0273-interim-2026-12-05.json
+  (`python3 tools/l0029_pilot_cost.py ~/Projects/experiments/sequel-data/mirror/E0273 OUT.json`).
+  Caveat: 4 cycles from a fresh start understate the settled cost at high
+  Gamma (pilot Gamma 5.5 f* 0.44: 66 s/cycle; L0020's settled Gamma 5: 524
+  to 789). Price high Gamma from L0020's settled runs and E0272's per-cycle
+  events (its Gamma 5 and 5.79 runs), low Gamma from the pilot.
+- Wake timer set for 08:32Z Dec 5.
 
 ## Next
 

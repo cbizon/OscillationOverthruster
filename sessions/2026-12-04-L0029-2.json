@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-04",
+ "line_id": "L0029",
+ "instruction": "lines/L0029/instruction.md",
+ "answers": [
+  {
+   "asked": "This is a new line, fast pass, grape nuts, branching from L0013. Read L0013's progress notes and latest summary for where it starts from. What it is for: Run the fast pass for the grapenuts code from L0020 using its final set of parameters.",
+   "status": "partly",
+   "answer": "Not run yet; started. Grapenuts can now be driven through the fast pass's Gamma ramp with height fields stored, and a cost pilot is running on Hatteras before the ten loops are submitted, because grapenuts turned out very slow near the flat layer: at Gamma 1.7 and 2.2, f* 0.27 and 0.44, none of the 60,000-sphere pilot runs had finished one cycle after about 20 minutes, against about 65 CPU seconds a cycle at Gamma 3. The next run (timer set for 08:32Z) prices the loops from the pilot and submits them if they fit the weekly budget.",
+   "departures": "I read 'fast pass' as the protocol the earlier passes used (evidence/phase-diagram-plan.md, section 0b): 60,000 spheres, box 100 sphere diameters, depth 5.42, seed 1, ten f* from 0.27 to 0.84, Gamma 1.7 up to 7.0 and back in steps of 0.05, 25 cycles a step. 'Final set of parameters' as L0020's closing answer: spring stiffness 1e10, 20 kicks per contact time. The loops wait for a cost pilot (E0273), not in the instruction, because a 2,400-sphere test showed about 2,000 events per sphere a cycle at Gamma 1.7, more than ten times the 60,000-sphere cost at Gamma 3."
+  },
+  {
+   "asked": "For this first run: write the line's progress notes, say in the summary how you read the definition above and what you will do first, and begin.",
+   "status": "answered",
+   "answer": "Done. Progress notes are in lines/L0029/progress.md. Reading: the line repeats the earlier fast pass (protocol above) with grapenuts at stiffness 1e10 and 20 kicks per contact time; 'a completed phase diagram' means all ten loops run up and back with every step labelled and drawn; the pinned item is lines/L0029/pinned/the-current-phase-diagram.svg, pattern strength (band variance) against Gamma for each frequency, way up and way down marked (empty panels until loops run). First: price the loops with a cost pilot, then submit the ten loops on Hatteras."
+  },
+  {
+   "asked": "I also want to generate the patterns at the points in Bizon et al 1998.",
+   "status": "partly",
+   "answer": "Running: one grapenuts run at each of the seven simulated points of the paper's Figure 1 (Gamma 3.0 f* 0.27; 3.0, 0.44; 4.0, 0.38; 5.0, 0.44; 5.79, 0.47; 6.0, 0.84; 7.0, 0.75), 200 cycles each from a fresh start, 60,000 spheres, height fields stored four times a cycle. After about 15 minutes they had done 2 to 26 cycles. Pictures come when they finish (a few hours for most; about two days for Gamma 5 and 5.79).",
+   "departures": "I read 'the points' as the seven simulated points of Figure 1 (as listed by L0016 in evidence/E0207-results.json), each run from a fresh start at fixed driving for 200 cycles with seed 1 (D0277), not taken from the fast-pass loops."
+  }
+ ],
+ "headline": "First run of the grapenuts fast pass. The ramp tool of the earlier fast passes now drives grapenuts and stores height fields; the seven runs at the 1998 paper's Figure 1 points are running on Hatteras. The ten loops are not started: grapenuts is very slow on the nearly flat layer at Gamma 1.7 to 2.2, so a cost pilot runs first.",
+ "experiments": [
+  {
+   "experiment_id": "E0272",
+   "question": "What patterns does grapenuts produce at the seven simulated points of the 1998 paper's Figure 1?",
+   "what_was_done": "Seven runs on Hatteras, one per point, 60,000 spheres, from a fresh start at fixed driving, 200 cycles each, height of the layer recorded four times a cycle.",
+   "result": "Running. After about fifteen minutes the runs had done between two and twenty-six cycles, none stopped.",
+   "takeaway": "Nothing yet; pictures once they finish.",
+   "graded_by_referee": false
+  },
+  {
+   "experiment_id": "E0273",
+   "question": "What does a cycle of grapenuts cost at 60,000 spheres across the fast pass's range of Gamma and frequency, so the ten loops can be priced?",
+   "what_was_done": "Fifteen four-cycle runs from a fresh start, at three frequencies (f* 0.27, 0.44, 0.84) and five Gamma values (1.7, 2.2, 4.0, 5.5, 7.0).",
+   "result": "Ten of fifteen finished. From Gamma 4 up the four cycles cost about 20 to 190 CPU seconds each. At Gamma 1.7 and 2.2 at f* 0.27 and 0.44, no run had finished its first cycle after about twenty minutes, so a cycle there costs more than about 1,200 CPU seconds. At f* 0.84, Gamma 2.2 cost about 60 seconds a cycle. Short fresh starts understate the settled cost at high Gamma: L0020's settled runs at Gamma 5, f* 0.44 cost 524 to 789 seconds a cycle against 66 in this pilot at Gamma 5.5.",
+   "takeaway": "The flat and nearly flat layer at low Gamma and low frequency is likely the most expensive part of each loop. The price waits for the remaining five runs.",
+   "graded_by_referee": false
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "If the ten grapenuts loops price above what is left of this week's CPU budget, mostly because of the steps at Gamma 1.7 to 2.3 at low frequency, should I run them anyway and let them spread over two or more weeks, or start with five frequencies (0.27, 0.33, 0.44, 0.57, 0.84) and add the others after?",
+   "why_it_matters": "Each loop is one core running steps in order, so a costly loop takes many days of wall time; the budget is weekly. The pilot so far puts a cycle at Gamma 1.7, f* 0.27 and 0.44 above 1,200 CPU seconds.",
+   "default_if_unanswered": "Submit all ten loops, cheapest first, and stop submitting at 80 percent of the weekly budget; the remainder follows when the week rolls over."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "After the loops, run the slow loops of L0017 with grapenuts at the frequencies where the friction-off and baseline engines differ most.",
+   "rationale": "Grapenuts survives where the baseline engine stalls, so it can test whether the hysteresis seen without friction persists with friction."
+  },
+  {
+   "direction": "Profile grapenuts on the nearly flat layer (Gamma 1.7 to 2.2) to see what dominates the cost there.",
+   "rationale": "Those steps dominate the price of every loop; a speed-up that does not change results would make the fast pass much cheaper. This would be another line's work."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2155,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.11,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T03:49:00Z",
+  "actual_start": "2026-12-05T03:49:51Z",
+  "ended": "2026-12-05T04:34:40Z",
+  "interruptions": [],
+  "cpu_hours": 0.11,
+  "cores_available": 36,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0272",
+    "reason": "Hatteras runs of 200 cycles take hours to two days; collected by a later run"
+   },
+   {
+    "experiment_id": "E0273",
+    "reason": "Five low-Gamma pilot runs still running on Hatteras; timer set for 08:32Z"
+   }
+  ],
+  "limits_hit": "none (pmset is not available in this container, so sleep and wake were not checked)"
+ }
+}
