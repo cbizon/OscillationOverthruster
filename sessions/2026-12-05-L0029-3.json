@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the paper-point run at Gamma 5.79, frequency 0.47 finished; the run at Gamma 3.0, frequency 0.27 had finished too. Both repeat with the 1998 paper's period (every four and every two cycles), but neither clearly shows the paper's squares, with only two to three pattern wavelengths across the box. Six of the seven Figure 1 points are done: the period matches at all six and the pattern at four. The ten loops are running.",
+ "experiments": [
+  {
+   "experiment_id": "E0272",
+   "question": "Does grapenuts produce the patterns of the 1998 paper's Figure 1 at its seven simulated points?",
+   "what_was_done": "Collected the two runs that had ended (Gamma 3.0 at frequency 0.27, and Gamma 5.79 at frequency 0.47, 200 cycles each), fetched their height fields, redrew the picture with all six finished points, and computed the cycle-to-cycle correlations with the committed tool. Because neither shape was obviously square, I also ran a rough, uncommitted check of the strongest wave patterns in each field.",
+   "result": "At Gamma 3.0, frequency 0.27 the surface repeats every two cycles (correlation minus 0.73 one cycle later, plus 0.94 two cycles later), the paper's half-frequency response. Its shape is large sunken cells bounded by raised bands. The two strongest wave directions are 45 degrees apart rather than at right angles, so it is not clearly the paper's squares. At Gamma 5.79, frequency 0.47 the surface repeats every four cycles (minus 0.03, minus 0.65, plus 0.89 at one, two and four cycles), the paper's quarter-frequency response. Its shape is stripes with cells along them and a weaker cross modulation, so it is partly square at most. At both points the 100-wide box holds only two to three wavelengths, too few to judge square symmetry well. As at every point, all cycles fail the strict energy audit. Over the six points the worst referee residual is 1.6 to 3.4 percent and no collision gains energy. At Gamma 5.79 one cycle shows a small net energy gain over the whole cycle, the only such cycle so far.",
+   "meaning": "The period matches the paper at all six finished points and the pattern at four. At the two points where the paper has squares, the shape is undecided at this box size. The outcome will say so rather than count them as matches. The last point (Gamma 5.0, frequency 0.44, where the paper has a flat layer) needs about two more days.",
+   "takeaway": "Six of seven paper points done: the paper's period at all six, its pattern at four, and its squares not clearly reproduced at either square point in a box only two to three wavelengths wide."
+  },
+  {
+   "experiment_id": "E0274",
+   "question": "What is the grapenuts phase diagram from the fast pass's ten loops?",
+   "what_was_done": "Checked the running loops in the mirror.",
+   "result": "All ten are running. The highest frequency has finished about 25 of its 213 holds and is at Gamma 4.25; the lowest has finished about 5.",
+   "meaning": "No hysteresis results yet. The pinned diagram is unchanged.",
+   "takeaway": "The loops are 5 to 25 holds in."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Rerun the two square points of the paper (Gamma 3.0 at frequency 0.27, Gamma 5.79 at 0.47) in a box twice as wide (four times the spheres, 100 cycles), to see whether grapenuts forms squares when the box holds five or more wavelengths.",
+   "rationale": "At box width 100 the shape cannot be judged at these low frequencies. A wider box would decide whether the two mismatches are real or an effect of the box size. The cost is about four times the original runs, roughly 35 CPU hours each."
+  },
+  {
+   "direction": "A small analysis job on Hatteras next to the running loops that labels each finished hold from its stored height fields and returns a small table, so the pinned hysteresis plots can be redrawn while the loops run.",
+   "rationale": "The fields are not mirrored, and the loops will run for weeks."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2459.66,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 3.8,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T12:41:00Z",
+  "actual_start": "2026-12-05T12:41:05Z",
+  "ended": "2026-12-05T12:46:00Z",
+  "interruptions": [],
+  "interruptions_note": "None seen. Sleep and wake could not be checked: pmset is not available in this container.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local work only: drawing, correlations and the Fourier check took seconds. Hatteras CPU for the two finished jobs (8.62 CPU-h for job 168162, 8.50 for job 168166) is in their job records.",
+  "cores_available": 37,
+  "cores_note": "40 processors minus a load average of 2.5 (/proc/loadavg; uptime is not installed).",
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0274",
+    "reason": "Ten loops of at least 9 to 55 days each on Hatteras; followed by later runs"
+   },
+   {
+    "experiment_id": "E0272",
+    "reason": "The Gamma 5.0 paper point is still running on Hatteras (cycle 44 of 200)"
+   },
+   {
+    "experiment_id": "E0273",
+    "reason": "Two pilot runs at Gamma 1.7 still running"
+   }
+  ],
+  "limits_hit": "Weekly CPU is 2,460 of 10,000 hours (25%), below the 50% warning. One limit on the science: the 100-wide box holds only two to three wavelengths at the two low-frequency paper points, too few to judge square symmetry."
+ }
+}
