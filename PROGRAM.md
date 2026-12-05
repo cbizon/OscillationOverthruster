@@ -2021,6 +2021,18 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): f* 0.84 up to Gamma 7.0 and back to 5.6, cost peak at 4.6; slow 4.6 cycle at f* 0.44/0.50 neither finished nor frozen (ran Dec 5 07:51Z)
+
+No job has ended, so there is no artifact and nothing new is labelled. f\* 0.84
+went up through Gamma 7.0 and is coming down (at 5.6): its step cost fell from
+37.5 CPU-hours at 4.6 to 0.6 at 5.0 and about 0.1 above 6 (one loop, one seed;
+`evidence/E0185/f084-steps-20261205.json`). f\* 0.27 (E0204) finished 4.5
+(44.9 CPU-hours) and is in 4.55. At f\* 0.44 and 0.50 the expensive second
+cycle of Gamma 4.6 has run about 101 and 103 CPU-hours (drive phase 0.857 and
+0.920); not frozen; its slow stretches (15 s to 11 min each) are about 1% and
+0.1% of that CPU. No energy gains or audit failures. Next check in 24 hours
+(timer). Summary: `sessions/2026-12-05-L0015.json`.
+
 ### L0015 (nudge fast pass): f* 0.84 past 4.7 with falling cost; slow 4.6 cycle at f* 0.44/0.50 still unfinished (ran Dec 4 07:33Z)
 
 No job has ended, so nothing new is labelled. f\* 0.84 finished Gamma 4.65 and

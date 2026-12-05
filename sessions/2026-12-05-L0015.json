@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "A timer run to check the uncapped nudge loops on Hatteras. None has ended, so there is still no stored data to label, and nothing was labelled. The f* 0.84 loop has gone all the way up to Gamma 7.0 and is coming back down. Its step cost peaked at Gamma 4.6 and fell almost a hundredfold by 5.0, which is what the inelastic ball model predicts (one loop, one seed). At f* 0.44 and 0.50 the expensive Gamma 4.6 cycle has neither finished nor frozen after about 100 more CPU-hours.",
+ "experiments": [
+  {
+   "experiment_id": "E0185",
+   "question": "Has the slow Gamma 4.6 cycle at f* 0.44 and 0.50 finished or frozen, how many steps above 4.6 now exist, and does any loop have stored data that can be labelled?",
+   "what_was_done": "Collected job status (all nine running) and read every step summary in the job mirrors (evidence/E0185/progress-20261205.json). Tabulated the f* 0.84 loop step by step from Gamma 4.55 with a new small script (evidence/E0185/f084-steps-20261205.json). Summarised the slow stretches in the Gamma 4.6 step at f* 0.44 and 0.50 (evidence/E0185/slow-cycle-20261205.json).",
+   "result": "f* 0.84 went up through Gamma 7.0 and is back down at 5.6. Its step cost was 37.5 CPU-hours at 4.6, 8.5 at 4.75, 0.6 at 5.0, and about a tenth of an hour above 6. f* 0.33 is in 4.75, 0.57 in 4.7, 0.74 in 4.65, 0.38 and 0.65 in 4.6, and 0.30 in 4.55. At f* 0.44 and 0.50 the second cycle of Gamma 4.6 has run about 101 and 103 CPU-hours in this run. It has reached drive phase 0.857 and 0.920, where phase is the fraction of the drive period's simulated time, not of the work. It has not frozen: simulated time still advances, though slowly. There are 51 and 9 slow stretches, each lasting from about 15 seconds to 11 minutes of CPU. Together they are about 1% and 0.1% of the cycle's CPU, so they do not explain its cost. No step has an energy gain or an audit failure.",
+   "takeaway": "Above about 5 the nudge becomes cheap again, at least at f* 0.84, so the loops that get past 4.6 to 4.75 should finish their upper branch quickly. The expensive range is narrow, and it is where the time goes. f* 0.84 will cross 4.6 again on the way down within hours, which gives a second look at that cost. The step totals here are not the per-cycle comparison E0185 is judged on; that waits until the loops finish."
+  },
+  {
+   "experiment_id": "E0204",
+   "question": "How far has the f* 0.27 continuation got?",
+   "what_was_done": "Read its step summaries in the job mirror (evidence/E0204/progress-20261205.json).",
+   "result": "It finished Gamma 4.5, which cost 44.9 CPU-hours, and is in its first cycle of 4.55. Every step from 2.1 up has completed with no energy gain and no audit failure.",
+   "takeaway": "It is entering the expensive range near 4.6 that the other frequencies also hit."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When the loops reach the 7-day cluster limit (about Dec 7 17:30Z), continue each from its checkpoint, label the new steps with the same survey, and redraw the pinned diagram, marking the frozen f* 0.27 step and the step after it. f* 0.84 will by then have most of its upper half, the first loop that does.",
+   "rationale": "This completes the upper half of the diagram Chris asked for. Labels need stored data, and running jobs don't have any."
+  },
+  {
+   "direction": "If the Gamma 4.6 cycle at f* 0.44 or 0.50 ends frozen, replay it from its last whole-cycle checkpoint in a method line, recording the events in the slow stretches.",
+   "rationale": "It would be the second freeze in these loops and the first in the expensive range. The slow stretches already recorded show where to look."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2153.41,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-05T07:51:50Z",
+  "actual_start": "2026-12-05T07:51:50Z",
+  "ended": "2026-12-05T08:00:19Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0185",
+    "reason": "Nine uncapped nudge loops on Hatteras. By design they take days to weeks."
+   },
+   {
+    "experiment_id": "E0204",
+    "reason": "The f* 0.27 continuation is at Gamma 4.55 going up, then goes to 7.0 and back down."
+   }
+  ],
+  "limits_hit": "none. Weekly CPU is 2153.4 of 10,000 CPU-hours (22%, from program check), under 50%. This host runs Linux, so there is no pmset or uptime. Cores come from /proc/loadavg (load 3.3 on 40 cores), and sleep could not be checked. Memory: 688 GB available of 754 GB. No local jobs ran. sequel-data is 3.8 GB. scheduled_start is the time this run noted, because the runner's start time was not given. sequel-data/tmp was left alone because it holds other lines' folders (fetch, l0029; B0014). Next timer set for Dec 6 about 07:55Z. The end time was taken after the records commit, and the summary is committed alone after it."
+ }
+}
