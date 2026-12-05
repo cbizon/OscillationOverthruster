@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-05",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this eight-minute timer run's account of the loops. Its step costs, positions and clean energy audits match the job mirror, and it fixed both wordings the last review challenged. Two things are missing or stale. First, f* 0.38 has now been inside its second Gamma 4.6 cycle for about 35 hours since a 3-minute first cycle, the same pattern as f* 0.44 and 0.50, so the expensive cycle now shows at three frequencies, not two; the run lists 0.38 only as 'in 4.6'. Second, the '101 and 103 CPU-hours' and the drive phases for f* 0.44 and 0.50 come from files last written 6.5 and 9 hours before the snapshot, so the real cost by then was nearer 110 CPU-hours at each.",
+  "findings": [
+    {
+      "title": "The expensive second Gamma 4.6 cycle now appears at f* 0.38 too, and the run doesn't say so.",
+      "detail": "The f* 0.38 loop's Gamma 4.6 step summary in the job mirror was last written on Dec 3 at 21:16Z, at the end of its first cycle, which took 170 CPU-seconds. Nothing has been written since. The runner rewrites that file only at the end of a cycle, or every few minutes inside a slow stretch, so by the 07:53Z snapshot f* 0.38 had spent about 35 hours in its second cycle with no slow stretch at all. That is the pattern at f* 0.44 and 0.50: a cheap first cycle, then a second one that runs for days. The run's own progress file shows the 0.047 CPU-hour, one-cycle entry, but the summary, the line note and the state list f* 0.38 only as 'in 4.6' next to f* 0.65, which has completed 20 cycles. The state's sentence about the expensive cycle names only f* 0.44 and 0.50. The last review also described f* 0.38 only as having 'done one cycle of 4.6', so this wasn't flagged before.",
+      "action": "In the next note and state, say that f* 0.38 is also in a long second Gamma 4.6 cycle, give its hours from the file's last write time, and widen the expensive-cycle statement to three frequencies. Watch f* 0.38 together with 0.44 and 0.50 for a finish or a freeze."
+    },
+    {
+      "title": "The CPU hours and drive phase given for the slow cycle at f* 0.44 and 0.50 are hours old, and 'last stretch open' is a misreading.",
+      "detail": "The cited step summaries were written at Dec 4 23:13Z (f* 0.44) and Dec 5 01:20Z (f* 0.50), about 8.7 and 6.5 hours before the snapshot. The runner (referee/long_contact.py) saves mid-cycle only while a slow stretch is open, every few minutes. A stretch shown as still open in a file nobody has touched for hours therefore closed right after the last write, and the run has been advancing at its ordinary pace since then. So 'about 101 and 103 CPU-hours' and 'phase 0.857 and 0.920' describe those write times. At the snapshot each cycle had used about 110 CPU-hours, with wall time running at about one CPU-hour per hour, and was at a later phase. The evidence file's 'last_episode_open: true' reads the file literally. The conclusion that the cycle has not frozen still holds, and more firmly: a freeze would have stopped the run and written the outcome. The slow stretches' share of the cost (about 1 percent and 0.1 percent) shrinks a little more.",
+      "action": "When a summary file is older than the snapshot, report its write time beside its CPU hours and phase, or add the hours since, and don't treat an episode as open unless the file is recent."
+    },
+    {
+      "title": "The state still carries progress detail that belongs in the progress notes.",
+      "detail": "Two of the six statements are mostly running positions: which Gamma step each frequency is in, the f* 0.27 loop's 'is in 4.55 (Dec 5 07:53Z)', and its 44.9 CPU-hours at 4.5. Each statement is long and holds several findings at once. That is a list of where the jobs stand. It is not a top-level finding.",
+      "action": "Shorten them to what matters for judging the line: how far the loops have got overall, and where the cost sits. Leave the step positions to lines/L0015/progress.md."
+    }
+  ],
+  "checked": [
+    "The last review's two challenges were answered. The slow stretches are now given as about 15 seconds to 11 minutes each, about 1 percent and 0.1 percent of the cycle's CPU, with the plain statement that they don't explain its cost. Drive phase is defined as a fraction of simulated time, not of the work. The state's f* 0.84 sentence now says 'one loop, one seed; not yet judged per cycle'.",
+    "The f* 0.84 table matches the mirror. Gamma 4.6, 4.75 and 5.0 cost 37.5, 8.5 and 0.6 CPU-hours. Every step from 6.0 up to 7.0 and back down to 6.0 cost between 0.08 and 0.14 CPU-hours. The loop is in its Gamma 5.6 step on the way down. Seventy-seven of the 78 step-file checksums match; the one that doesn't belongs to the step still running.",
+    "The slow-stretch figures match the step summaries at f* 0.44 and 0.50: 51 and 9 stretches, the longest 667 and 165 CPU-seconds, totalling about 4,300 and 390 seconds. Both checksums match.",
+    "f* 0.27 completed Gamma 4.5 at 44.9 CPU-hours and is one cycle into 4.55. The other frequencies' positions match the progress file. No step in any loop shows an energy gain or an audit failure.",
+    "There were no Asked items, because the timer started this run, and the run did only the check its timer was set for. It made no claims, no claim on this line is open, and both experiments belong to this line. next holds no questions, and closes_when is given.",
+    "program check passes. Weekly CPU is 2,153 of 10,000 hours (22 percent). The latest approval is from Dec 2, more than a day ago.",
+    "Housekeeping: sequel-data is 3.8 GB against a 15 GB ceiling, free disk is 54 GB against a 40 GB floor, runs/active.jsonl is empty, and tmp/ is now empty. The only recent files outside the allowed folders are the harness's own session folders and the shared uv cache."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "This was an eight-minute monitoring run that used no local CPU, so the machine limited nothing. The run recorded 54 GB of free disk and the low load the machine shows. The host runs Linux, so sleep can't be checked with pmset, as the summary says. The line is waiting on the cluster loops. Three frequencies (f* 0.38, 0.44 and 0.50) are stuck inside one Gamma 4.6 cycle, and every job reaches its 7-day limit around Dec 7 at 17:30Z.",
+    "discrepancies": [
+      "The summary says sequel-data/tmp was left holding other lines' folders. At review time it was empty, presumably cleaned by another line, so this isn't a fault of this run."
+    ]
+  }
+}
