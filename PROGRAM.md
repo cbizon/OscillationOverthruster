@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), all seven paper points done: the paper's period at seven, its pattern at five; the loops' slowdown is soft contacts (ran Dec 6 14:43Z, started by a finished job)
+
+Session summary: `sessions/2026-12-06-L0029-3.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
+
+- The last paper point (Gamma 5.0 f* 0.44, E0272) gives a flat surface with the whole layer
+  repeating every two cycles, as the paper. E0272 supported: period at all seven points, pattern
+  at five, the two square points not clearly square; audit misses 1.6 to 5.2% by point, all losses
+  (`evidence/E0272-results.json`, `evidence/E0272-patterns.png`).
+- The ten loops (E0274) are at Gamma 4.45 to 4.55. The slowdown there is grapenuts' soft spring
+  contacts: tens to hundreds of millions a costly cycle against 0.1 to 3 million at 4.3 to 4.4
+  (`evidence/E0274-soft-contacts-2026-12-06.json`). Costliest cycle about 5.4 CPU hours, so
+  checkpoints inside a cycle are due before the loops are continued at their limit, about Dec 10 (D0292).
+
 ### L0029 (fast pass, grapenuts), the loops slowed sharply near Gamma 4.5; the checker's review answered (ran Dec 6 08:09Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-06-L0029-2.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
@@ -4181,6 +4194,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 6 14:43Z run:** follow the ten loops (E0274); build
+  and test checkpoints inside a cycle before their 5-day limit about Dec 10, then continue them from
+  their artifacts (D0292); reprice the climb past Gamma 4.5 (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 6 08:09Z run:** collect the last paper point (E0272,
   about 9 hours more) and write E0272's outcome; follow the ten loops (E0274), reprice the climb
   once past Gamma 4.5, build sub-cycle checkpoints before any loop reaches Gamma 2.3 going down
