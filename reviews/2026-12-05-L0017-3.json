@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. I recomputed both new runs from the cluster data with my own code, and every amplitude, mode strength, band variance and the continuity check match the evidence exactly. At f* 0.27 without friction, flat layers from seeds 2 and 3 stepped from Gamma 1.8 to 1.825 stay flat for 1000 cycles, as seed 1 did, so three of three runs coming from below form no squares at 1.825. One caution: 'flat' here means no pattern at the square wavelength or shorter. All three seeds carry a box-sized undulation of about 0.4 diameters, which the registered amplitude measure leaves out by design and the shape tool labels 'stripes'.",
+ "findings": [
+  {
+   "title": "The 'flat' verdict depends on the amplitude measure leaving out a box-sized undulation of about 0.4 diameters, and the shape tool labels these layers 'stripes'. The summary doesn't make that link.",
+   "detail": "The registered amplitude counts only Fourier modes from the third box harmonic up. The squares are at the third harmonic (wavelength 33 diameters), so they count. The undulation half the box long (second harmonic, 50 diameters) does not. In both new runs that undulation grew over the first 300 cycles to about 0.37 to 0.39 diameters, as in seed 1. At the last 25 cycles the shape tool calls both layers 'stripes' with that wavelength (band variance 0.117 and 0.114). The square-wavelength modes stay at about 0.06 diameters, so no squares form, and the verdict follows the registered rule correctly. The summary does mention 'a weak undulation half the box long'. It does not say the measure leaves that mode out by design, or that the shape label is 'stripes'. A reader could take 'flat' to mean featureless. Seed 3 rotated its undulation by 90 degrees between cycles 500 and 800, so it is not locked in. In a 100-diameter box it may be a box-size effect.",
+   "action": "When E0276's outcome is written, say in one sentence that 'flat' means no pattern at the square wavelength or shorter, and that a half-box undulation of about 0.4 diameters is present in all three seeds. If it matters for the window, check one 1.825 from-below run in a 200-diameter box rather than only running longer."
+  },
+  {
+   "title": "The summary gives the run's end as 03:36:45Z, but its final commit is at 03:39:55Z.",
+   "detail": "This is the same small gap noted in the previous review, where the summary's end time came before the final commit. It doesn't affect any result.",
+   "action": "Take 'ended' after the last commit, or from the commit time."
+  }
+ ],
+ "checked": [
+  "No instruction applied. The service started the run when two of the four edge-repeat jobs ended, so the empty answers list is right, and no time went to unasked work.",
+  "Both new height files match the checksums in the evidence and in the artifacts' manifests (A1006 seed 2, A1005 seed 3). The previous steps' files also match.",
+  "Continuity is exact for both seeds: the first height field at 1.825 equals the last one at 1.8.",
+  "My own amplitude computation agrees with the evidence for both seeds. Seed 2: last 100 cycles 0.0547 diameters, cycles 600 to 800 0.0558, 800 to 1000 0.0574. Seed 3: 0.0509, 0.0612 and 0.0553. All forty 25-cycle blocks match for each seed.",
+  "Under the registered rule, both runs are flat: amplitude under 0.1 diameters, band variance under 0.5, and the two 200-cycle windows within 0.03 of each other (they differ by 0.002 and 0.006).",
+  "My own Fourier computation reproduces the half-box and square-mode strengths per 100 cycles exactly, including seed 3's dip to 0.14 at cycles 700 to 800 when the undulation rotated.",
+  "The summary's numbers appear in the evidence: about 0.055 and 0.05 diameters, agreement within six thousandths, band variance about a quarter of the patterned threshold, half-box mode about 0.4, square modes about 0.06.",
+  "Engine health is clean for both jobs. Both completed with no slow episodes, no audit failures and no energy gains. Skip and tiny-collision counters are zero, friction is zero, the engine tree was clean, and the worst energy residual is about one in a trillion.",
+  "The runs match their registration (written before submission): the inputs, the 1.6, 1.8, 1.825 Gamma list, seeds 2 and 3, 1000 fixed cycles, and no friction.",
+  "The two from-above jobs show 13 blocks of 50 cycles (650 cycles) at 1.775 in the mirror, with squares near 1.29 diameters. That matches the summary's 'two-thirds done'; they were not judged, correctly.",
+  "The pinned amplitude plot regenerates byte for byte from its committed script. The only script change adds the two new points and their note.",
+  "The line's state still holds after these checks. Its first and fifth statements were updated with the three-seed upper edge, the state stays at six statements, and 'next' holds plans only. Statements remain long, but nothing in them is now wrong.",
+  "No claims exist on this line, and none was proposed or changed. The state still says the hysteresis rests on one way of handling contacts.",
+  "The CPU figure (28.9 CPU-hours) equals the two jobs' Slurm records, 14.48 and 14.449. The weekly budget stands at 25 percent.",
+  "program check passes. The latest approval is still the one from Dec 2.",
+  "Housekeeping is clean: sequel-data is 4.1 GB against the 15 GB ceiling, free disk is 54 GB against the 40 GB floor, tmp/ was empty when I started, and I found no recent files outside the program folders. pmset does not exist on this Linux host, so sleep can't be checked."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 03:30Z, five minutes after the first job record was written, and committed by 03:40Z. It collected two jobs and left two running with their ids recorded. The machine did not limit the science.",
+  "discrepancies": [
+   "The summary gives 03:36:45Z as the end, but the final commit is at 03:39:55Z.",
+   "pmset does not exist on this Linux machine, so sleep can't be checked. Commit times show no gap."
+  ]
+ }
+}
