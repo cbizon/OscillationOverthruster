@@ -118,7 +118,7 @@ CONT_NOTES = {"E0228-results.json": "way-down Gamma 2.0 point: last 100 of 1000 
               "E0230-results.json": "both Gamma 1.85 points: last 100 of 1000 more cycles on each branch (E0230); the gap held",
               "E0231-results.json": "way-up 1.8: last 100 of 1000 more cycles (E0231); filled triangles: seeds 2 and 3 at 1.8",
               "E0260-results.json": "open triangles: seed 1 run 1000 cycles at a new Gamma, apex down from the way-down 1.8 squares (1.775, 1.75, 1.725), apex up from the way-up 1.8 flat layer (1.825) (E0260); the 1.75 triangle is the last 100 of 2000 cycles (E0270)",
-              "E0276-results.json": "filled triangles at 1.825: seeds 2 and 3 run 1000 cycles from their flat 1.8 layer (E0276)"}
+              "E0276-results.json": "filled triangles at 1.825: seeds 2 and 3 run 1000 cycles from their flat 1.8 layer; filled triangles apex down at 1.8 and 1.775: quench seeds 16 and 17, squares stepped down from 1.85, 1000 cycles at 1.775 (E0276)"}
 
 NOTES = {}
 
@@ -192,13 +192,9 @@ def svg(out):
             s.append(f'<text x="{x0 + 36}" y="{ly}">{lab}</text>')
         for g, a, br, newg in extra:  # filled = other seeds; open = seed 1 at a new Gamma
             cx, cy = X(g), Y(a)
-            if newg:
-                fill = 'fill="white"'
-                d = 1 if br == "down" else -1  # apex down on the way down, up on the way up
-                pts = f"{cx:.1f},{cy + 5 * d:.1f} {cx + 5:.1f},{cy - 4 * d:.1f} {cx - 5:.1f},{cy - 4 * d:.1f}"
-            else:
-                fill = f'fill="{COL["settle"]}" fill-opacity="0.5"'
-                pts = f"{cx:.1f},{cy - 5:.1f} {cx + 5:.1f},{cy + 4:.1f} {cx - 5:.1f},{cy + 4:.1f}"
+            fill = 'fill="white"' if newg else f'fill="{COL["settle"]}" fill-opacity="0.5"'
+            d = 1 if br == "down" else -1  # apex down on the way down, up on the way up
+            pts = f"{cx:.1f},{cy + 5 * d:.1f} {cx + 5:.1f},{cy - 4 * d:.1f} {cx - 5:.1f},{cy - 4 * d:.1f}"
             s.append(f'<polygon points="{pts}" {fill} stroke="#333" stroke-width="0.6"/>')
         if qp:
             for g, a in qp:

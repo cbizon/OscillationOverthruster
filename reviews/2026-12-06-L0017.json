@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0017",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. I recomputed the two new runs coming from above, squares stepped down to Gamma 1.775, from the cluster data, and every amplitude, window and continuity figure matches the evidence exactly. The nudge pilot is sound: its counters only count, and its engine differs from the main engine only by the nudge. One thing Chris should know: the squares are not at the 33-diameter wavelength the line states. They sit on the box diagonal at about 35 diameters, and both new starting states settled into the same box-fitted square lattice, only shifted. So 'three starting states' tests less than it sounds, and a larger box is the check that would matter.",
+ "findings": [
+  {
+   "title": "The squares at f* 0.27 have a wavelength of about 35 diameters along the box diagonal, not 33, and both new starting states end in the same box-fitted lattice.",
+   "detail": "I took a 2D Fourier transform of the height fields over the last 100 cycles. In both runs (seeds 16 and 17), at 1.8 and at 1.775, 81 to 82 percent of the pattern's power is in the four diagonal modes two box harmonics along each axis. Their wavelength is 100 divided by 2.83, about 35.4 diameters. The shape tool rounds the wavenumber 2.83 to 3 and reports 33.3; the line's state and pattern statement repeat that figure. Both runs land on the same lattice: shifted to line up, their final height fields correlate at 0.955. In a 100-diameter periodic box only a few square lattices fit near this wavelength. Different starting states can therefore converge on the same one, and the edges of the window may move with box size. This does not change the verdict of the window-edge experiment (E0276). It does limit what 'three starting states' shows.",
+   "action": "In the line's state, give the square wavelength as about 35 diameters (on the box diagonal), or say that the shape tool rounds it to 33. Extend the proposed 200-diameter-box run to include one run from above at 1.775, not only the 1.825 run from below."
+  },
+  {
+   "title": "The summary says the nudge run's difference from the main engine is the same size as the difference between this machine and the cluster. In the first cycle it is four times larger.",
+   "detail": "In the first cycle the largest height difference between the nudge run and the local main-engine run is 1.33 diameters. Between the main engine here and on the cluster it is 0.30. From cycle two on the two are similar: 1.9 to 2.3 against 2.5 to 3.0 (E0284, E0285 evidence). The faster early divergence fits the nudge touching about 800,000 spheres a cycle. It doesn't change the conclusion that the nudge only sends the run down another chaotic path.",
+   "action": "Next time this comparison is cited, say 'the same size after the first cycle'."
+  },
+  {
+   "title": "The line's first state statement grew with pilot detail that belongs in the progress notes.",
+   "detail": "The first statement now carries the nudge pilot's mechanics, such as '80 percent of plate collisions' and 'only by round-off'. The point that matters for the state is shorter: without friction no long-contact handling ever acts here, so the nudge cannot be the second method. The state is still six statements, and none is wrong apart from the wavelength above.",
+   "action": "At the next state update, shorten the first statement to the conclusion and leave the counts to the progress notes."
+  }
+ ],
+ "checked": [
+  "No instruction applied. The service started the run when the last two window-edge jobs ended, so the empty answers list is right. The nudge pilot carried out the stated default of the open second-method question (Dec 4), so it was not unasked work.",
+  "Both challenges from the previous review were answered. The summary and the outcome now say that 'flat' means no pattern at the square wavelength or shorter, with a half-box undulation of about 0.4 diameters. The end time matches the final commit.",
+  "The four fetched height files (steps at 1.8 and 1.775 for both jobs) match the checksums in the artifacts' manifests and the evidence.",
+  "My own recomputation reproduces the evidence for both new runs. Seed 16 at 1.775: 1.2918 over the last 100 cycles, 1.2902 over cycles 600 to 800, 1.2917 over 800 to 1000. Seed 17: 1.2914, 1.2904 and 1.2903. At 1.8: 1.38 and 1.3813.",
+  "Continuity is exact. The first height field at 1.775 equals the last one at 1.8 to the last digit, in both runs.",
+  "The squares are stationary: the same-phase field at the start and end of the 1000 cycles correlates at minus 0.84, which is the sign flip expected of a pattern repeating every two drive cycles.",
+  "Engine health is clean for both cluster jobs. They show no slow episodes, worst energy residual about one in a trillion, no energy gains, and zero skip and tiny-collision counts at 1.8 and 1.775. So no long-contact handling acts here, which is the premise of the nudge pilot.",
+  "The counting engine differs from the nudge branch only by two counter increments in unused counter slots, never read back. The nudge branch's engine differs from the main engine only by the nudge. So the first difference between the runs is the nudge's doing.",
+  "The nudge figures appear in the evidence: 806,762 to 821,882 moves a cycle, about 80 percent of plate collisions, none over a million-millionth of a diameter, and energy added about 1.7 parts in a million billion of the plate's work.",
+  "The repeat of the main engine on this machine is identical to the first run in every stored frame. Marking the cluster comparison void and the pilot inconclusive is an honest reading of the registration.",
+  "Both local artifacts (A1011, A1012) match their manifests file by file.",
+  "The CPU figure of 40.084 hours equals the two jobs' Slurm records (19.909 and 19.999) plus 0.176 hours of local runs. The weekly budget stands at 26 percent.",
+  "The pinned amplitude plot regenerates byte for byte from its committed script.",
+  "No claims exist on this line, and none was proposed or changed. The state still says the hysteresis rests on one way of handling contacts.",
+  "program check passes, and the latest approval is still the one from Dec 2. Housekeeping is clean: tmp/ was empty when I started, sequel-data is 4.1 GB against the 15 GB ceiling, free disk is 54 GB against the 40 GB floor, and no local runs are active."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 09:01Z, right after the second job ended, and finished its last commit at 09:24Z, well within its limit. It collected both jobs, ran three local four-cycle runs, and left nothing running. The line now waits on Chris's choice of second method. The machine did not limit the science.",
+  "discrepancies": [
+   "pmset does not exist on this Linux machine, so sleep can't be checked. Commit times show no gap.",
+   "The summary gives sequel-data as 4.2 GB; I measured 4.1 GB. The difference is rounding or my clean-up of fetched files, and it doesn't matter."
+  ]
+ }
+}

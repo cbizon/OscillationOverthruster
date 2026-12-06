@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the last two jobs repeating the edges of the f* 0.27 hysteresis window had finished. Squares from two more starting states, stepped down to Gamma 1.775, held intact for 1000 cycles, so without friction both the flat state and the squares persist from 1.775 to 1.825 from three starting states each. Applying the default of the open question on a second contact method, a short pilot showed the nudge with friction off acts only at round-off size, so it cannot serve as that second method; the line now waits for Chris's choice.",
+ "experiments": [
+  {
+   "experiment_id": "E0276",
+   "question": "At f* 0.27 without friction, do the edges of the window where both flat and square states persist hold for other starting states? This run: coming from above, do squares from two other starting states hold when stepped down to Gamma 1.8 and then 1.775?",
+   "what_was_done": "Two cluster jobs took the squares of two earlier quench runs (patterns formed at Gamma 2.2 and held at 1.85), stepped them to 1.8 until settled and then to 1.775 for 1000 drive cycles. This run measured pattern amplitude over the last hundred cycles and in two 200-cycle windows, pattern shape and band variance, the strength of the square modes, and checked that each step starts exactly where the one before ended and that copied files match their recorded checksums.",
+   "result": "Both runs kept intact squares. At 1.8 they settled in 200 cycles at about 1.38 sphere diameters; at 1.775 the last-hundred-cycle amplitude was 1.29 diameters in both, the same as the first starting state, steady to within two thousandths of a diameter between the two late windows, with band variance about eight times the patterned threshold. Continuity was exact, the copied files matched, and the engine's checks were clean. With the two from-below runs collected earlier, all four came out as predicted.",
+   "takeaway": "Supported: without friction, at f* 0.27 a flat layer stays flat at 1.8 and 1.825 and squares survive at 1.8 and 1.775, from three starting states each, so the window is at least 1.775 to 1.825 (about 3 percent of Gamma). Here 'flat' means no pattern at the square wavelength or shorter; the from-below layers carry a weak undulation half the box long (about 0.4 diameters). This is still one contact method."
+  },
+  {
+   "experiment_id": "E0284",
+   "question": "Does the nudge (contact option 1: after each plate collision a sphere is placed two floating-point steps above the plate if it sits lower) act at all without friction at f* 0.27, Gamma 1.8, and if so by how much?",
+   "what_was_done": "Locally, four drive cycles from the same saved state of squares, once with the program's main engine and once with the nudge engine with two counters added that only record how often the nudge moves a sphere and how often by more than a million-millionth of a diameter. The main-engine run was meant to reproduce the cluster run of the same step exactly, as a control.",
+   "result": "The nudge moved a sphere after about 80 percent of plate collisions, roughly 810,000 a cycle, but never by more than a million-millionth of a diameter; the energy it added was about two parts in a thousand million million of the plate's work. The control did not reproduce the cluster run bit for bit: it differs already within the first cycle, before any restart, most likely because compiled arithmetic differs between the two machines.",
+   "takeaway": "Inconclusive as registered, because its control was void; the counts themselves show the nudge acts constantly but only at round-off size at these conditions."
+  },
+  {
+   "experiment_id": "E0285",
+   "question": "On this machine, does the main engine reproduce itself exactly, and where does the nudge run first depart from it?",
+   "what_was_done": "Repeated the four-cycle main-engine run with identical inputs and compared it, and the nudge run, against the first main-engine run frame by frame.",
+   "result": "The repeat was identical in every stored frame. The nudge run differed from the first stored frame, a quarter cycle in; the largest local height difference was about 1.3 diameters in the first cycle and about 2 after, the same size as the difference between this machine and the cluster.",
+   "takeaway": "Supported: the nudge's round-off moves only send the run down another chaotic path, as any round-off difference does. Without friction at these conditions a nudge run is another sample of the same engine, not a second way of handling contacts, so the default for the second-method question does not provide one."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Second contact method for the f* 0.27 result: the 1998 C code in 3D at Gamma 1.8 and 1.825 from below and 1.775 from above, if Chris chooses it.",
+   "rationale": "Without friction this engine has no stalls or tiny plate collisions here, so any method that acts only on long contacts stays idle (as the nudge did, E0284, E0285); an independent implementation of the same collision model is the comparison that can change the answer."
+  },
+  {
+   "direction": "Repeat the window's outer bounds (squares dying at 1.75, forming from flat at 1.85) from the E0276 starting states.",
+   "rationale": "Both edges inside the window now rest on three starting states, but the outer bounds rest on one run each; three more jobs of about 15 to 30 CPU-hours each would bracket the window at the same standard."
+  },
+  {
+   "direction": "One 1.825 from-below run in a 200-diameter box.",
+   "rationale": "The checker noted a weak undulation half the box long in all three from-below layers; a larger box shows whether it is a box-size effect and whether it matters for the window."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 2610.74,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-06T09:01:38Z",
+  "actual_start": "2026-12-06T09:01:38Z",
+  "ended": "2026-12-06T09:24:24Z",
+  "interruptions": [],
+  "cpu_hours": 40.084,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [],
+  "limits_hit": "none. cpu_hours is the two collected jobs' Slurm records (19.909 and 19.999 CPU-h) plus the three local pilot runs (215, 216 and 203 CPU-seconds from their summaries, 0.176 CPU-h). The pod is limited to 2 cores (B0022) though nproc reports 40; load average 2.4 at the start. pmset is not on this Linux host, so sleep could not be checked; no stalls seen. The first nudge run stopped at once because the referee needs the engine to be a git checkout; it was rerun from a committed branch. Weekly budget 26 percent. sequel-data 4.2 GB."
+ }
+}
