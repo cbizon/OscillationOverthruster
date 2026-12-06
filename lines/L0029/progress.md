@@ -78,6 +78,20 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   1.3%). Gamma 5.0 residual so far: 58 of 134 cycles above 3.4%, all odd,
   worst 4.9%, no gains (evidence/E0272-interim-2026-12-06.json). State's
   doubled 'at' and timestamped hold counts fixed.
+- Dec 6 08:09Z run (started by this line's timer; summary
+  sessions/2026-12-06-L0029-2.json): loops slowed sharply near Gamma 4.5
+  (700-3,600 CPU s a cycle, 5-80x the price's assumption; costly cycles
+  every other one, growing within the hold); evidence
+  evidence/E0274-progress-2026-12-06.json from new tool
+  tools/l0029_mirror_report.py (`loops` / `pilot` modes; also compares to
+  the price). Checker review of Dec 6 05:13Z answered: pilot residuals
+  cycle by cycle in evidence/E0273-audit-residuals.json (Gamma 1.7 and
+  2.2: 1-7%, rising; Gamma 4-7: 0-2.5%); D0289 (sub-cycle checkpoints
+  before Gamma 2.3 going down, or hold the loops there); D0290 + 
+  evidence/E0273-ratio-correction.json (ratios vs the price's own Gamma 4.0
+  anchors: 464; 286-396; 53-132); paper_points.py imports matplotlib only
+  for drawing (--fourier reproduced A0990 in `uv run`). Gamma 5.0 point:
+  evidence/E0272-interim-2026-12-06-0815Z.json.
 
 ## Jobs in flight (Hatteras)
 
@@ -100,7 +114,13 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 - E0272 still running: 168165 (Gamma 5.0 f* 0.44): cycle 134 of 200 at
   05:15Z Dec 6, about 672 CPU s a cycle, about 12 hours more. All others done and
   drawn (A0980 A0982 A0985 A0986 A0989 A0990).
-- Wake timer: Dec 6 08:03Z.
+- E0274 at 08:11Z Dec 6: 31 holds done (0.84, 0.74, running 4.55), 30
+  (0.65 0.57 0.50 0.44 0.33 0.27, running 4.5), 29 (0.38), 28 (0.30);
+  each loop about 20-24 CPU-h so far. Jobs end at the 5-day limit about
+  08:00Z Dec 10.
+- E0272 168165 at 08:11Z Dec 6: cycle 152 of 200, 660 CPU s a cycle,
+  about 9 h left; worst residual 5.2%, 67 cycles above 3.4%, all odd.
+- Wake timer: Dec 6 17:33Z.
 
 ## Next
 
@@ -116,13 +136,18 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    consider a small analysis job next to the data, or wait for the
    artifact at the 5-day limit. Label with tools/l0013_phase_survey.py and
    draw with tools/l0029_phase_diagram.py.
-3. Open question to Chris (Dec 5): whether the loops should go below
+3. Sub-cycle checkpoints (D0289): build in tools/ramp.py or the recorder a
+   checkpoint by CPU time (<= 30 min), and test resumed == uninterrupted,
+   before any loop reaches Gamma 2.3 going down; else hold loops at 2.3.
+   Reprice the climb with tools/l0029_mirror_report.py once loops are past
+   Gamma 4.5 (the price's anchors there are 5-80x low).
+4. Open question to Chris (Dec 5): whether the loops should go below
    Gamma 2.3 at all. Default: they do, after the patterned range. Don't
    re-ask; the Dec 6 repricing (about 13,000 of 15,000 CPU-h below 2.3)
    is reported in that run's summary. The loops reach Gamma 2.3 on the way
-   down only after about 175 holds (81 up, 94 down), at least five more
-   days (30 holds a day so far; holds near Gamma 5 cost about 500 CPU s a
-   cycle at f* 0.44).
+   down only after about 175 holds (81 up, 94 down); at the Dec 6 rate
+   near Gamma 4.5 (5-25 h a hold) that is weeks away. Answer the Gamma
+   1.7/2.2 audit residuals in the summary alongside this question.
 
 ## Notes
 

@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to look at the ten grapenuts loops and the last paper point. All ten loops have slowed sharply near Gamma 4.5: a cycle there costs about 700 to 3,600 CPU seconds, 5 to 80 times what the price assumed, so a hold now takes 5 to 25 hours and the price of the climb above Gamma 2.3 is too low as well. The last paper point (Gamma 5.0) has about 9 hours left, and the checker's five points on the previous run were answered, including that the flat-layer holds below Gamma 2.3 carry the line's largest energy-audit misses.",
+ "experiments": [
+  {
+   "experiment_id": "E0274",
+   "question": "How far have the ten fast-pass loops got, and are they running at the cost they were priced at?",
+   "what_was_done": "Read every hold's summary and audit for the ten loops from the mirror with a new committed report tool, and compared each hold's cost per cycle with the cost the price had assumed at that Gamma.",
+   "result": "Each loop has finished twenty-eight to thirty-one holds and is near Gamma 4.5 on its first climb, after about one day on its core. Up to about Gamma 4.35 a cycle cost forty to three hundred CPU seconds; from Gamma 4.4 to 4.55 it rose to about seven hundred to three thousand six hundred. The extra cost is in every other cycle (the layer repeats every two cycles there), and those cycles are getting costlier as the hold goes on. The price had assumed about thirty to one hundred and ninety seconds there.",
+   "takeaway": "The price of the climb above Gamma 2.3 is too low, by how much is not known until the loops are past this stretch; at present rates the loops take weeks rather than days to reach the way down. The energy audit in these holds misses by up to about 3.5 percent, all losses, as in earlier holds."
+  },
+  {
+   "experiment_id": "E0272",
+   "question": "Has the last paper point (Gamma 5.0, f* 0.44) finished?",
+   "what_was_done": "Read its mirrored summary and audit.",
+   "result": "It is at cycle 152 of 200, at about 660 CPU seconds a cycle, so about 9 hours remain. Its worst energy-audit miss is now 5.2 percent; all 67 cycles that miss by more than 3.4 percent are odd-numbered; no energy gains.",
+   "takeaway": "Nothing new about the pattern yet; the outcome waits for the run to end."
+  },
+  {
+   "experiment_id": "E0273",
+   "question": "The checker's points on the cost pilot: how large are the energy-audit misses below Gamma 2.3, and what are the cost ratios against the price's own Gamma 4.0 costs?",
+   "what_was_done": "Collected every pilot cycle's audit miss into evidence, and recomputed the Gamma 1.7 to Gamma 4.0 cost ratios against the same Gamma 4.0 costs the price uses.",
+   "result": "At Gamma 1.7 and 2.2 the audit misses by 1 to 7 percent a cycle and grows from cycle to cycle (at f* 0.44 and Gamma 1.7: 3.1, 5.1, 6.5 percent; at f* 0.27 and Gamma 2.2: 1.1, 5.8, 6.2, 6.8), all losses; from Gamma 4 up it misses by 0 to 2.5 percent. The ratios are 464 at f* 0.27 (680 was quoted), 286 to 396 at 0.44 and 53 to 132 at 0.84.",
+   "takeaway": "The nearly flat layer is both where the loops would spend most of their CPU and where grapenuts' energy bookkeeping is worst; that belongs with the open question about running below Gamma 2.3. The pilot's conclusion (far more than five times dearer) stands."
+  }
+ ],
+ "claims_changed": [],
+ "reviews_answered": [
+  {
+   "review": "reviews/2026-12-06-L0029.json",
+   "finding": "The energy audit at Gamma 1.7 is the worst on the line and gets worse each cycle, and the run did not report it.",
+   "answer": "Every pilot cycle's audit miss is now in evidence/E0273-audit-residuals.json (tool tools/l0029_mirror_report.py pilot); the line state says the flat-layer holds carry the line's largest misses; the summary puts it beside the open question on running below Gamma 2.3."
+  },
+  {
+   "review": "reviews/2026-12-06-L0029.json",
+   "finding": "Below about Gamma 2.0 the loops can lose about half a day of work each time a job hits its limit, far over the program's 30-minute rule.",
+   "answer": "Decision D0289: checkpoints inside a cycle (by CPU time, at most 30 minutes apart, with a resumed-equals-uninterrupted test) are built before any loop reaches Gamma 2.3 on the way down, or the loops are held there. Until then whole-cycle checkpoints lose at most about an hour per 5-day job near Gamma 4.5, which is over the 30-minute rule and accepted for the climb."
+  },
+  {
+   "review": "reviews/2026-12-06-L0029.json",
+   "finding": "The '680 times' figure compares a single Gamma 1.7 cycle with a four-cycle average at Gamma 4.0 that includes start-up.",
+   "answer": "Decision D0290 and evidence/E0273-ratio-correction.json: 464 at f* 0.27, 286 to 396 at 0.44, 53 to 132 at 0.84, against the price's own Gamma 4.0 anchors; the departure (first-cycle anchor at 0.27, third at 0.44, not the registered cycles 3 and 4) is recorded there. Outcome stands."
+  },
+  {
+   "review": "reviews/2026-12-06-L0029.json",
+   "finding": "The committed square-lattice check does not run in the project's own environment.",
+   "answer": "tools/l0029_paper_points.py now imports matplotlib only for drawing; `uv run python tools/l0029_paper_points.py --fourier` on the Gamma 3.0 field (A0990) reproduces the recorded numbers (strongest wave 10.4%, partner at right angles 4.8%, rank 5)."
+  },
+  {
+   "review": "reviews/2026-12-06-L0029.json",
+   "finding": "The state still carries a running count, and the recorded end time is two minutes before the last commit.",
+   "answer": "The state has no running counts. 'ended' is now taken after the records commit, and only the summary's end time is committed after it."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "rank": 1,
+   "direction": "Find out why grapenuts' cost per cycle jumps near Gamma 4.5 in the loops but not in the stationary 200-cycle Gamma 5.0 run (about 660 CPU s a cycle): look at the costly every-other cycles (events per sphere, long-lasting contacts made) in one loop's hold, as a small job next to the data.",
+   "rationale": "If the cost is a transient of the period-doubling change in the climb, the price above Gamma 2.3 recovers after it; if it persists, the climb alone takes weeks a loop and Chris may want fewer f* or wider steps."
+  },
+  {
+   "rank": 2,
+   "direction": "Build and test checkpoints inside a cycle for the ramp tool now, while the loops are still far above Gamma 2.3.",
+   "rationale": "Required before the flat-layer holds (D0289); building it early also cuts the up-to-an-hour loss per job limit near Gamma 4.5."
+  },
+  {
+   "rank": 3,
+   "direction": "Rerun one square point (Gamma 3.0 f* 0.27) in a box twice as wide.",
+   "rationale": "At box 100 only two to three wavelengths fit, so whether grapenuts makes the paper's squares stays undecided."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2542.2,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.0,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-06T08:03:00Z",
+  "actual_start": "2026-12-06T08:09:26Z",
+  "ended": "PENDING",
+  "interruptions": [],
+  "interruptions_note": "None seen. Sleep and wake could not be checked: pmset is not available in this container.",
+  "cpu_hours": 0.0,
+  "cpu_hours_note": "Local work only: reading mirrored files and one Fourier check took seconds. No Hatteras job ended this run.",
+  "cores_available": 36,
+  "cores_note": "40 processors minus a load average of 3.6 (/proc/loadavg; uptime is not installed).",
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0274",
+    "reason": "Ten loops on Hatteras, 28 to 31 holds of 213 done, now slowed near Gamma 4.5; followed by later runs"
+   },
+   {
+    "experiment_id": "E0272",
+    "reason": "The Gamma 5.0 paper point is still running on Hatteras (cycle 152 of 200, about 9 hours more)"
+   }
+  ],
+  "limits_hit": "none. Weekly CPU is 2,542 of 10,000 hours (25%), below the 50% warning.",
+  "ended_note": "Taken from the clock after the commit of all records; only this field was committed after it."
+ }
+}

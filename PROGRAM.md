@@ -298,6 +298,20 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), the loops slowed sharply near Gamma 4.5; the checker's review answered (ran Dec 6 08:09Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-06-L0029-2.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
+
+- All ten loops (E0274) are near Gamma 4.5 on the first climb, 28 to 31 holds done. There a cycle
+  costs about 700 to 3,600 CPU seconds, 5 to 80 times what the price assumed, the costly cycles
+  every other one and growing; a hold now takes 5 to 25 hours (`evidence/E0274-progress-2026-12-06.json`).
+- The last paper point (E0272, Gamma 5.0 f* 0.44) is at cycle 152 of 200, about 9 hours left;
+  worst audit residual 5.2%, all large ones in odd cycles, no gains.
+- Checker answered: the flat-layer audit misses (1 to 7%, rising cycle on cycle, at Gamma 1.7 and
+  2.2) are in `evidence/E0273-audit-residuals.json` and the line state; checkpoints inside a cycle
+  before the loops go below Gamma 2.3, or the loops wait there (D0289); the pilot's cost ratios
+  corrected (D0290); the square check now runs in the project environment.
+
 ### L0029 (fast pass, grapenuts), the cost pilot is finished: the nearly flat layer costs about twice what was priced (ran Dec 6 05:13Z, started by two finished jobs)
 
 Session summary: `sessions/2026-12-06-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
@@ -4137,6 +4151,10 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 6 08:09Z run:** collect the last paper point (E0272,
+  about 9 hours more) and write E0272's outcome; follow the ten loops (E0274), reprice the climb
+  once past Gamma 4.5, build sub-cycle checkpoints before any loop reaches Gamma 2.3 going down
+  (D0289) (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 6 05:13Z run:** follow the ten loops (E0274) and
   continue each from its artifact at the 5-day limit; collect the last paper-point run (E0272,
   Gamma 5.0, about 12 hours more) and write E0272's outcome (`lines/L0029/progress.md`).
