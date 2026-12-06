@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0017",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because two of the four jobs repeating the edges of the f* 0.27 hysteresis window had finished. Both start from a flat layer at Gamma 1.8 (seeds 2 and 3) stepped up to 1.825, and both stayed flat for 1000 cycles, as seed 1 did, so without friction no squares form from below at 1.825 in three of three runs. The two runs from the other side (squares stepped down to 1.775) are about two-thirds done and end in about six hours.",
+ "experiments": [
+  {
+   "experiment_id": "E0276",
+   "question": "At f* 0.27 without friction, do the edges of the window where both flat and square states persist hold for other starting states? This run: coming from below, does a flat layer at Gamma 1.8 stay flat when stepped to 1.825, for seeds 2 and 3?",
+   "what_was_done": "Two cluster jobs continued the flat layers of seeds 2 and 3 (each flat after 1000 cycles at 1.8) for 1000 drive cycles at Gamma 1.825. This run measured them with the line's usual tools: pattern amplitude over the last hundred cycles and in two 200-cycle windows, pattern shape and band variance over the last 25 cycles, strength of the square and half-box modes, and patch counts; it also checked that each continuation starts exactly where the earlier run ended and that the copied earlier files match their recorded checksums.",
+   "result": "Both layers stayed flat. Last-hundred-cycle amplitude was about five and a half hundredths of a sphere diameter for seed 2 and about five hundredths for seed 3, against a threshold of one tenth for flat and one half for patterned; the two 200-cycle windows agree within six thousandths, and the band variance is about a quarter of the patterned threshold. As with seed 1, a weak undulation half the box long (about four tenths of a diameter) is all there is; the square modes stay at about six hundredths. Continuity was exact, every copied file matched, and the engine's checks were clean.",
+   "takeaway": "Prediction (a), that layers coming from below stay flat at 1.825, holds for seeds 2 and 3, so the window's upper edge now rests on three starting states. The experiment's outcome waits for the two runs from above (squares at 1.775)."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Once both from-above edge repeats are in, run the second way of handling contacts at f* 0.27, Gamma 1.8 (default: the nudge branch with friction off, with a pilot that counts how often it acts).",
+   "rationale": "It is the remaining condition before the f* 0.27 hysteresis can be proposed as a physical result."
+  },
+  {
+   "direction": "Run one of the 1.775 square states coming from above to 2000 cycles.",
+   "rationale": "At 1.75 the squares broke up only after about 200 cycles and the remains took until cycle 1550 to vanish; a slower decay at 1.775 cannot be ruled out from 1000 cycles."
+  },
+  {
+   "direction": "Repeat the 1.825 from-below runs for 2000 cycles for one seed.",
+   "rationale": "The half-box undulation grew in the first few hundred cycles in all three seeds and then held at about 0.4 diameters; a longer run would show whether it ever seeds squares at 1.825."
+  }
+ ],
+ "budget": {
+  "cpu_hours": {
+   "spent": 2487.51,
+   "limit": 10000
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-06T03:30:48Z",
+  "actual_start": "2026-12-06T03:30:48Z",
+  "ended": "2026-12-06T03:36:45Z",
+  "interruptions": [],
+  "cpu_hours": 28.929,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0276",
+    "reason": "The two from-above jobs (168269, 168271) are at cycle 650 of 1000 at Gamma 1.775 and should end about Dec 6 09:30Z; each end restarts the line."
+   }
+  ],
+  "limits_hit": "none. cpu_hours is the two collected jobs' Slurm records (14.48 and 14.449 CPU-h); local analysis took a few CPU-minutes. Cores: the pod is limited to 2 (B0022) though nproc reports 40; load average 4.4. pmset is not on this Linux host, so sleep could not be checked; no stalls seen. Budget is program check's weekly total at the start (25 percent). sequel-data 4.2 GB."
+ }
+}
