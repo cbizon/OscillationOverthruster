@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "168307",
+  "experiment_id": "E0282",
+  "line_id": "L0025",
+  "commit": "e2cdd431a9aaf03b6f1ef3a3c953673f45319744",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0025",
+      "commit": "e2cdd431a9aaf03b6f1ef3a3c953673f45319744",
+      "branch": "line/L0025"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0025",
+      "commit": "5dd19049540494a7b32151a3f389a37aa684252d",
+      "branch": "method/sticker"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "f5e309f5d544f92de87e8c32cd338651fd85dfb8",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "export NUMBA_CACHE_DIR=$(mktemp -d) OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONPATH=.; cd ../engine && uv sync -q && PY=$PWD/.venv/bin/python && $PY tools/overlap_stop_replay.py 0.4 1 20.5 0 \"$ROBOROBO_OUT/replay_w20.5.json\" > \"$ROBOROBO_OUT/replay_w20.5.out.txt\" 2>&1; $PY tools/overlap_stop_replay.py 0.4 1 20 0 \"$ROBOROBO_OUT/replay_w20.json\" > \"$ROBOROBO_OUT/replay_w20.out.txt\" 2>&1 & $PY tools/overlap_stop_replay.py 0.4 1 20.5 0 \"$ROBOROBO_OUT/replay_w20.5_again.json\" > \"$ROBOROBO_OUT/replay_w20.5_again.out.txt\" 2>&1; wait",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0025"
+  ],
+  "sbatch": {
+    "time": "1:00:00",
+    "mem": "8G",
+    "cpus": 2
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0282/20261206T004527Z",
+  "submitted_at": "2026-12-06T00:45:27Z",
+  "state": "TIMEOUT",
+  "exit_code": "0:0",
+  "elapsed": "01:00:10",
+  "cpu_hours": 2.006,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0282/hatteras-168307",
+  "synced_at": "2026-12-06T01:45:50Z",
+  "ended_at": "2026-12-06T01:46:56Z",
+  "artifact_id": "A1002",
+  "record": "evidence/E0282/hatteras-168307.json"
+}

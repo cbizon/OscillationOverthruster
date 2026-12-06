@@ -1,13 +1,14 @@
 # Collision sticker: the current algorithm, and every special case met so far
 
-As it stands on 2026-12-05, in code on branch `method/sticker` (made from the
+As it stands on 2026-12-06, in code on branch `method/sticker` (made from the
 rolling-contact code of line L0023). Two dimensions only so far: balls move in the
 x–z plane (z up). Units: ball diameter D, gravity g, ball mass; one drive period is T.
 Source of the numbers: `evidence/E0234-results.json`, `evidence/E0235-results.json`,
 `evidence/E0238-results.json`, `evidence/E0243-results.json`,
 `evidence/E0244-results.json`, `evidence/E0257-results.json`,
 `evidence/E0277-results.json`, `evidence/E0278-results.json`, `evidence/E0280-pilot.json`,
-`evidence/E0279-results.json`, `evidence/E0280-results.json`.
+`evidence/E0279-results.json`, `evidence/E0279-machines-and-shares.json`,
+`evidence/E0280-results.json`, `evidence/E0281-results.json`, `evidence/E0283-results.json`.
 
 ## What problem it solves
 
@@ -153,9 +154,16 @@ What it does (E0277, E0278, pilot of E0280; six layers, capped runs):
 - Setting 2 is not physics: it froze 1,032 to 18,884 groups a run that touched neither
   the plate nor a stuck or frozen ball, and two of its runs ended with balls 4.7 and 9.4
   times the round-off limit into each other.
-- Speed relative to the plate removed from a ball when it is frozen: up to 1.54 with
-  setting 1 and 1.72 with setting 3 (the plate's own speed is about 2.4). Energy
-  removed at group freezes: 6e-5 to 8e-4 of plate work with settings 1 and 3.
+- Speed relative to the plate removed from a ball when it is frozen (the plate's own
+  speed is about 2.4), and energy removed at group freezes as a share of plate work,
+  over every run made, local and cluster: setting 1 up to 1.64 and 9e-6 to 6e-4 (8e-3
+  in one run that stopped after 2 cycles); setting 2 up to 2.07 and 1e-4 to 6e-3;
+  setting 3 up to 1.72 and 8e-5 to 1.1e-3 (with the group solve 1.46 and 2e-4 to
+  1.5e-3); setting 4 up to 1.49 and 8e-5 to 7e-4.
+- "Touches the plate" is wider than it sounds: a group in burst contact with a ball
+  already stuck or frozen counts, and nothing checks that that ball is itself on the
+  plate. The lowest ball of a frozen group was up to 1.66 diameters above the plate
+  with setting 1, 1.60 with setting 3 and 1.74 with setting 4.
 - Energy books of completed cycles close to 1.1e-9 once a cycle is joined with its
   neighbour (work on a ball in a lasting state is booked when the ball is next brought
   up to date, which can fall in the next cycle).
@@ -256,13 +264,14 @@ Each with what the code does now. Cases 1, 2, 4 and 13 are what stops the test l
    bottom ball is on the plate within round-off (gap -1e-16) while the plate pushes up,
    but that ball's plate contact is only 3 collisions into its burst, so the burst test
    says the group does not touch. With setting 4 the same chain is caught 1.1e-5
-   diameters above the plate, falling towards it at 0.25, 4e-5 time units from landing;
-   400 collisions pass in 5e-9 time units, and the run stops on a round-off overlap
-   before the ball lands. Nothing is done for such a group now; it has no lasting state.
+   diameters above the plate, falling towards it at 0.25; it would land in 4e-5 time
+   units if nothing hit it (its booked next event was not recorded). 400 collisions
+   pass in 5e-9 time units, and the run stops on a round-off overlap. Nothing is done for such a group now; it has no lasting state.
 14. **A chattering group with nothing under it** (setting 2 only). Frozen with the plate
    wherever it is, though it touches neither the plate nor a stuck or frozen ball. Not
    physics; the setting is rejected. (Under the other settings a frozen group can also
-   sit well above the plate, up to 1.7 diameters, but then it rests on frozen balls.)
+   sit well above the plate, up to 1.7 diameters; it is then in burst contact with a
+   stuck or frozen ball, and whether that ball is itself on the plate is not checked.)
 15. **A frozen group that is hit.** Only the ball that is hit is released; its frozen
    neighbours are released one by one as it collides with them. If the chatter resumes
    within the burst gap the next collision is still in the burst and the group is
@@ -273,8 +282,26 @@ Each with what the code does now. Cases 1, 2, 4 and 13 are what stops the test l
    rolling and released again each time, and the run stalls there. A second run on
    another machine (setting 1, f* 0.3, seed 1, width 20.5) stalls in the rules of
    special case 4 after 134 cycles, 3.2 million times, where the group freeze declined.
-17. **The same layer on another machine.** One cluster node gives runs that differ in
-   their event counts from the first cycle on, with identical settings and code, before
-   any rule has acted; another node and this machine agree for the first 11 to 18
-   cycles and can differ later. Whole cycles for the same layer and setting: 2 against
-   more than 431; 134 against 167; 854 against more than 431; 65 against 50; 153 against 80.
+17. **The same layer on another machine.** One cluster node (compute-13-1) gives runs
+   that differ in their event counts from the first cycle on, with identical settings
+   and code, before any rule has acted (f* 0.3 seed 2, width 20.5: 70,367 events in
+   the first cycle there, 77,530 on the other cluster node and on the local machine).
+   The other node (compute-6-1) and the local machine agree for the first 11 to 18
+   cycles and can differ later. Whole cycles for the same layer and setting, cluster
+   node against local machine: 2 against more than 431; 134 against 167; 854 against
+   more than 431; 65 against 50; 153 against 80. For the sticker alone, f* 0.4: 325
+   (compute-6-1) against 509 (local) at width 20; 1,228 (compute-6-1), 1,363
+   (compute-13-1) and 435 (local) at width 20.5.
+18. **A pair resting within round-off, opening very slowly while pressed together.**
+   A free ball lies on a ball stuck to the plate at a gap inside the round-off limit,
+   opening at a rate near 1e-8 while gravity and the plate press the two together, so
+   it touches again within about 1e-8 time units. The search for the stuck ball's
+   next touch steps forward from such a pair only as far as cannot reach the
+   round-off limit, then books the touch when it finds the pair closing. (With a
+   fixed step of about 1e-7 here the search passed the touch, found the pair 2.4
+   times the limit deep at a time later than the layer's present time, and reported
+   an overlap that no scan of the layer showed; seen twice on cluster node
+   compute-6-1, sticker alone, f* 0.4, after 325 cycles at width 20 and 1,228 at
+   width 20.5, and gone with the present rule.) With the present rule the width 20
+   layer stalls in the next cycle, which is not yet traced, and the width 20.5 layer
+   ends after 886 cycles on an overlap the scan confirms.

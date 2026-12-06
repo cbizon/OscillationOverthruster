@@ -1,0 +1,151 @@
+{
+ "experiment_id": "E0281",
+ "line_id": "L0025",
+ "units": "lengths in ball diameters, times in sqrt(D/g)",
+ "the_two_cluster_stops_as_recorded": [
+  {
+   "layer": "f* 0.4 seed 1 width 20",
+   "machine": "hatteras compute-6-1 (E0279, job 168300)",
+   "whole_cycles": 325,
+   "raised_in": "edmd.rider_status (status 3 of a stuck-ball search), from the traceback",
+   "reported_pair": [
+    88,
+    4
+   ],
+   "search_time_minus_present_time": 1.0610995905546705e-07,
+   "reported_pair_gap": {
+    "at_t_now": 0.0,
+    "at_search_time": -3.3306690738754696e-15
+   },
+   "deepest_in_scan_at_present_time_over_limit": {
+    "pair": 0.008316936965019879,
+    "plate": -0.015625,
+    "wall": -0.1875
+   },
+   "events_in_cycles_1_2": [
+    34541,
+    34604
+   ]
+  },
+  {
+   "layer": "f* 0.4 seed 1 width 20.5",
+   "machine": "hatteras compute-6-1 (E0279, job 168300)",
+   "whole_cycles": 1228,
+   "raised_in": "edmd.rider_status (status 3 of a stuck-ball search), from the traceback",
+   "reported_pair": [
+    3,
+    97
+   ],
+   "search_time_minus_present_time": 9.936856494585644e-08,
+   "reported_pair_gap": {
+    "at_t_now": -4.440892098500626e-16,
+    "at_search_time": -2.4424906541753444e-15
+   },
+   "deepest_in_scan_at_present_time_over_limit": {
+    "pair": 0.17603300397611524,
+    "plate": 0.03125,
+    "wall": -0.0
+   },
+   "events_in_cycles_1_2": [
+    33972,
+    17132
+   ]
+  }
+ ],
+ "local_reruns_same_command": [
+  {
+   "layer": "f* 0.4 seed 1 width 20",
+   "machine": "local pod",
+   "whole_cycles": 509,
+   "cpu_s": 131.009218771,
+   "stop": "OverlapStop: overlap beyond round-off: {'found_by': 'kernel ",
+   "reported_by": "kernel search",
+   "search_time_minus_present_time": 0.0,
+   "reported_pair_gap_at_present_time": -1.3211653993039363e-14,
+   "deepest_pair_overlap_in_scan_over_limit": 1.102737466396501,
+   "scan_confirms": true,
+   "events_in_cycles_1_2": [
+    34541,
+    34604
+   ]
+  },
+  {
+   "layer": "f* 0.4 seed 1 width 20.5",
+   "machine": "local pod",
+   "whole_cycles": 435,
+   "cpu_s": 34.207411945000004,
+   "stop": "OverlapStop: overlap beyond round-off: {'found_by': 'kernel ",
+   "reported_by": "kernel search",
+   "search_time_minus_present_time": 0.0,
+   "reported_pair_gap_at_present_time": -1.7985612998927536e-14,
+   "deepest_pair_overlap_in_scan_over_limit": 1.0532709702502818,
+   "scan_confirms": true,
+   "events_in_cycles_1_2": [
+    33972,
+    17132
+   ]
+  }
+ ],
+ "replay_tool_check": {
+  "what": "tools/overlap_stop_replay.py on the local width 20.5 layer gives the same stop as the layer runner",
+  "whole_cycles": 435,
+  "pair": [
+   11,
+   80
+  ],
+  "events_end_of_cycle_1": 33972
+ },
+ "reading_of_the_code": {
+  "file": "granular/rest_kernel.py at 5dd1904, first_contact_rider_free and first_contact_rider_rider",
+  "step_when_overlapping_within_round_off_and_not_closing": "max(2 d / M, sqrt(gap_tol / M), 1e-14), gap_tol = 1e-13 (squared distance)",
+  "largest_fall_of_squared_gap_that_step_allows": 5e-14,
+  "round_off_limit_for_squared_gap": "2 sig OVL max(sig, coordinates): 1.8e-15 for unit balls near the origin to 3.6e-14 at x = 20",
+  "general_search": "roll_engine.first_contact_any steps (d + sqrt(d^2 + 2 M (hv + limit))) / M there, which cannot reach the limit",
+  "status": "a reading, not shown on a run: the stops did not reproduce locally or on compute-13-1 (E0282)"
+ },
+ "result": "Not reproduced locally: both local reruns stop in other cycles on overlaps the scan confirms. First two cycles have the same event counts locally and on compute-6-1.",
+ "files": [
+  {
+   "path": "runs/E0281/compile_only.json",
+   "bytes": 35716,
+   "sha256": "ab7cb67337421e84835ef4bf89f5985e31d58c762844c1f33008012a074d5b2a"
+  },
+  {
+   "path": "runs/E0281/compile_only.out.txt",
+   "bytes": 60,
+   "sha256": "9c9db951f06ed7fd975b566615d75ffb43ac82b5988caa6fe597830c374fbfdf"
+  },
+  {
+   "path": "runs/E0281/g0_w20.5_f0.4_s1.json",
+   "bytes": 623835,
+   "sha256": "2efd94da9dbb812f0ed2d3a287ae42f839b5ef1d4e3e44ad3b52ad38278a950a"
+  },
+  {
+   "path": "runs/E0281/g0_w20.5_f0.4_s1.out.txt",
+   "bytes": 1143,
+   "sha256": "3f2e83b7f4b34f1a3247dedc2dfe5bced5de4b864bcad2840458084f07a70115"
+  },
+  {
+   "path": "runs/E0281/g0_w20_f0.4_s1.json",
+   "bytes": 742838,
+   "sha256": "b57ed409853e97d786ef16135a60c596b6ed78a617fb9906964155271027fe62"
+  },
+  {
+   "path": "runs/E0281/g0_w20_f0.4_s1.out.txt",
+   "bytes": 1201,
+   "sha256": "1f6bc618eb6e80458f1e0670deec4a43c9dd27a562bb85d89617740b82ecf6b5"
+  },
+  {
+   "path": "runs/E0281/replay_local_w20.5.json",
+   "bytes": 3630,
+   "sha256": "e87a064bb088035d8743a2dbca074c43241ecf80c86318a8294a62c1756f4b85"
+  }
+ ],
+ "code": {
+  "branch": "method/sticker",
+  "commit_runs": "ae5596c",
+  "commit_replay_tool": "5dd1904"
+ },
+ "cpu_hours": 0.133,
+ "cpu_note": "run records plus about 95 CPU s of compiling per start"
+}

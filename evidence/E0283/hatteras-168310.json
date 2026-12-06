@@ -1,0 +1,54 @@
+{
+  "host": "hatteras",
+  "job_id": "168310",
+  "experiment_id": "E0283",
+  "line_id": "L0025",
+  "commit": "daa9435915f0f81be560ac257edf07ac86dfa8a7",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0025",
+      "commit": "daa9435915f0f81be560ac257edf07ac86dfa8a7",
+      "branch": "line/L0025"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0025",
+      "commit": "c61d7546de7337283d6ddf5a291d1750991c8698",
+      "branch": "method/sticker"
+    },
+    "old": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0025",
+      "commit": "5dd19049540494a7b32151a3f389a37aa684252d",
+      "branch": null
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "f5e309f5d544f92de87e8c32cd338651fd85dfb8",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "export OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONPATH=.; mkdir -p \"$ROBOROBO_OUT/unchanged\" \"$ROBOROBO_OUT/changed\"; (export NUMBA_CACHE_DIR=$(mktemp -d); cd ../old && uv sync -q && PY=$PWD/.venv/bin/python && bash tools/sticker_batch.sh \"$ROBOROBO_OUT/unchanged\" \"$PY\" \"0 20 0.4 1\" \"0 20.5 0.4 1\" && for w in 20 20.5; do $PY tools/overlap_stop_replay.py 0.4 1 $w 0 \"$ROBOROBO_OUT/unchanged/replay_w$w.json\" > \"$ROBOROBO_OUT/unchanged/replay_w$w.out.txt\" 2>&1 & done; wait) & (export NUMBA_CACHE_DIR=$(mktemp -d); cd ../engine && uv sync -q && bash tools/sticker_batch.sh \"$ROBOROBO_OUT/changed\" \"$PWD/.venv/bin/python\" \"0 20 0.3 1\" \"0 20 0.3 2\" \"0 20 0.4 1\" \"0 20.5 0.3 1\" \"0 20.5 0.3 2\" \"0 20.5 0.4 1\") & wait",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0025"
+  ],
+  "sbatch": {
+    "time": "3:00:00",
+    "mem": "16G",
+    "cpus": 10
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0283/20261206T012831Z",
+  "submitted_at": "2026-12-06T01:28:31Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:20:31",
+  "cpu_hours": 3.419,
+  "nodes": "compute-6-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0283/hatteras-168310",
+  "synced_at": "2026-12-06T01:49:07Z",
+  "ended_at": "2026-12-06T01:50:12Z",
+  "artifact_id": "A1003",
+  "record": "evidence/E0283/hatteras-168310.json"
+}
