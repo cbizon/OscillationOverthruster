@@ -19,6 +19,25 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
 
 ## Done (newest first)
 
+- **Dec 6 03:30Z run (started by jobs 168267, 168268 ending).** Collected
+  the two from-below E0276 jobs. seed 2 = **A1006** (job 168267, 14.48 CPU-h),
+  seed 3 = **A1005** (job 168268, 14.449 CPU-h); seeds read from summary.json.
+  Both **flat at 1.825**: last100 0.0547 / 0.0509, 600-800 vs 800-1000
+  0.0558/0.0574 and 0.0612/0.0553, band var 0.117 / 0.114, slope
+  +0.0016 / -0.0020 per 100. Shape tool "stripes" k=2 (50 D): the same weak
+  half-box undulation as seed 1 (half-box mode ~0.37-0.39 D, square modes
+  0.05-0.07 D); seed 3 rotated it by 90 degrees between cycles 500 and 800.
+  Patches: only 3-7-bin specks (like flat 1.725). Continuity exact; 4 copied
+  files each match A0936 / A0935 manifests. Audits pass, no gains/skips.
+  evidence/E0276-results.json (interim, `runs`, `extra_points`),
+  E0276-snapshots-below.*. Amplitude plot: E0276 added to LOOP_CONT[E0147]
+  (filled triangles at 1.825). Prediction (a) holds; outcome waits for (b).
+  - Mirror peek (not judged): both from-above jobs settled 1.8 at 200 cycles,
+    at cycle 650 of 1000 at 1.775 at 03:35Z, ~60 s/cycle -> end ~09:30Z.
+  - Checker Dec 5 (run 2) wording points (patches "about 1000 cycles after
+    the squares broke up, flat by cycle 1550"; drift "held a few hundred
+    cycles at first, then rearranged within 200") applied wherever re-said.
+
 - **Dec 5 12:49Z run (started by job 168136 ending).** Collected **E0270 =
   supported** (A0991, 15.813 CPU-h Slurm). Way-down 1.75 step continued as
   step 16: **flat** (last100 0.0445, 600-800 0.0435 / 800-1000 0.0442, band
@@ -188,9 +207,7 @@ chaotically.
 
 | experiment | job | what | input | expected |
 | --- | --- | --- | --- | --- |
-| E0276 from below | 168267 | seed 2 flat 1.8 -> 1.825, 1000 cycles (new step 2) | A0936 | ~16 CPU-h, ends ~Dec 6 05:00Z |
-| E0276 from below | 168268 | seed 3 flat 1.8 -> 1.825, 1000 cycles | A0935 | same |
-| E0276 from above | 168269 | quench seed 16 squares 1.85 -> 1.8 (settle) -> 1.775, 1000 cycles (steps 2, 3) | A0780 | ~25-30 CPU-h, ends ~Dec 6 12:00Z |
+| E0276 from above | 168269 | quench seed 16 squares 1.85 -> 1.8 (settle) -> 1.775, 1000 cycles (steps 2, 3) | A0780 | ~25-30 CPU-h, at cycle 650/1000 of 1.775 at Dec 6 03:35Z, ends ~09:30Z |
 | E0276 from above | 168271 | quench seed 17, same | A0782 | same |
 
 All commit 32d3e52. Judge each by E0260's rule on its last step; also check
@@ -210,7 +227,10 @@ zlib scan in tmp (Greek symbols lost).
 
 ## Next
 
-1. Collect E0276 as each job ends (above). Outcome when all four are in.
+1. Collect the two from-above E0276 jobs when they end (above); the
+   from-below half is collected (flat, flat). Outcome when both are in;
+   merge the from-above runs into evidence/E0276-results.json `runs`
+   (keep `extra_points`; from-above points are branch down).
 2. Second-contact-method check (question asked Dec 4, unanswered; default:
    the nudge branch with friction off, first a pilot counting how often it
    acts at f* 0.27, Gamma 1.8; if it never acts, it is not a second method).

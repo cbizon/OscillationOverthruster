@@ -1810,6 +1810,20 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f\* 0.27: the window's upper edge holds for two more starting states (ran Dec 6 03:30Z)
+
+Started by the service (jobs 168267 and 168268 of E0276 ended). Summary: `sessions/2026-12-05-L0017-3.json`.
+
+- Current state: the flat layers of seeds 2 and 3 at Gamma 1.8 (f\* 0.27, no
+  friction), stepped to 1.825, stayed flat for 1000 cycles (last-100
+  amplitude 0.055 and 0.051 D, band variance 0.12 and 0.11), like seed 1; so
+  no squares from below at 1.825 in three of three runs. Engine checks clean,
+  continuity exact, copied files match. Evidence `evidence/E0276-results.json`
+  (interim, 2 of 4 jobs). Pinned amplitude plot has the two new points.
+- Next: the two from-above runs (quench seeds 16, 17: squares at 1.775, jobs
+  168269 and 168271) end about Dec 6 09:30Z; then E0276's outcome, then the
+  second contact-method check.
+
 ### L0017 (slow loops), f\* 0.27: the 1.75 patches decay, layer flat after 2000 cycles; edge repeats submitted (ran Dec 5 12:49Z)
 
 Started by the service (job 168136, E0270, ended). Summary: `sessions/2026-12-05-L0017-2.json`.
