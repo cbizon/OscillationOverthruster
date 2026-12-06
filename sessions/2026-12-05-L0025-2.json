@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0025",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "The timer that started this run had nothing left to collect: the group-freeze runs on Hatteras were collected and written up in the previous run. The time went to the checker's first finding instead. The two stops of the collision sticker alone that a scan of the layer did not confirm were false overlap reports from a fault in a search (not the Dec 3 fault, a new one in a neighbouring place); it is reproduced, explained and repaired, and the repair makes no run longer.",
+ "experiments": [
+  {
+   "experiment_id": "E0281",
+   "question": "Do the two overlap stops that a scan of the layer does not confirm appear again when the same runs are repeated on the local machine?",
+   "what_was_done": "The collision sticker alone was rerun on the two layers (f* 0.4, box widths 20 and 20.5) with the command the cluster used. A small tool was written that runs a layer exactly as the layer runner does and, at an overlap stop, records the two balls and replays the search step by step.",
+   "result": "No. Locally the layers complete five hundred and nine and four hundred and thirty-five cycles, against three hundred and twenty-five and one thousand two hundred and twenty-eight on the cluster node, and both end on overlaps the scan confirms, about one and a tenth and one and a twentieth times the round-off limit. The first two cycles have identical event counts on the two machines. The cluster records show both false reports came from the search for the next touch of a ball stuck to the plate, at a time one ten-millionth of a time unit later than the layer's present time.",
+   "takeaway": "The stops belong to one kind of cluster node and had to be studied there. Reading the search's code gave a candidate cause."
+  },
+  {
+   "experiment_id": "E0282",
+   "question": "Do the two stops reproduce on the cluster, and what were the search's own numbers?",
+   "what_was_done": "The replay tool was sent to Hatteras as one job for both layers.",
+   "result": "Not tested. The job landed on the other kind of node, the one whose runs differ from the first cycle, where the width 20.5 layer runs one thousand three hundred and sixty-three cycles and ends on a real overlap with the plate. The width 20 run had not finished when the job hit the one-hour limit I had set, so the job ended as timed out.",
+   "takeaway": "Nothing learned about the cause; one more example that the two node types give different runs. The time limit was my misjudgment: that node took twenty-eight minutes for one run."
+  },
+  {
+   "experiment_id": "E0283",
+   "question": "Is the false overlap report caused by the fixed step the stuck-ball search takes from a pair resting within round-off, and does stepping only as far as cannot reach the round-off limit remove it?",
+   "what_was_done": "One Hatteras job on one node ran the unchanged code on the two layers (with the layer runner and with the replay tool) and the changed code on all six test layers, the collision sticker alone, no CPU cap. A ten-core request was used because the earlier large job had landed on the node type that gave the stops; this one did too. The change was also run locally on the two layers.",
+   "result": "Yes to both. The unchanged code reproduces both stops exactly. In the replay at width 20 a free ball rests on a ball stuck to the plate, opening at a rate of about two and a half hundred-millionths while being pressed together; the search steps on by one ten-millionth of a time unit and finds the pair two point four times the round-off limit deep, having passed the moment the pair touches again. With the change neither report occurs. The width 20 layer is identical up to cycle three hundred and twenty-five and then stalls in the next cycle; the width 20.5 layer first differs in cycle two hundred and sixty-nine and ends after eight hundred and eighty-six cycles on an overlap the scan confirms. The other four layers complete the same cycles as before. All six changed runs end on a stall or on a confirmed overlap. Locally the change did not act: both runs are identical in every cycle to the unchanged ones, so the local pilot tested nothing.",
+   "takeaway": "The false report is a real fault in the search and is repaired, on by default on the line's code branch. It is not the Dec 3 fault coming back but a different one in the same family. The repair does not make the layers run longer; what stopped them is still there. The new stall on the width 20 layer is not traced, and the change's shorter steps could be its cause. The rolling-contact line's code has the same two functions unrepaired."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Trace the stall the repaired search leaves on the f* 0.4 layer at box width 20, then rerun the group-freeze comparison on the repaired code over at least ten random starts per box width on one cluster node type.",
+   "rationale": "The repair changed what ends two of the six sticker-alone runs, and the group-freeze counts were measured against the unrepaired code. The stall has few events for its CPU time, which points at slow searches, possibly made by the repair itself; that has to be ruled out before anything is compared."
+  },
+  {
+   "direction": "Carry the same repair into the rolling-contact code of L0023, by that line.",
+   "rationale": "Its two stuck-ball searches are the same functions with the same fixed step, so it can report the same overlap that is not in the layer. This line does not touch that line's code."
+  },
+  {
+   "direction": "Let a job ask for a node type on Hatteras, or record the node type in the job request.",
+   "rationale": "Whether a run reproduces depends on which of two node types it lands on, and nothing in the submit command chooses. This run got the right one only on the second try, by asking for more cores than the work needed."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2487.51,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.29,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.1,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-06T00:36:00Z",
+  "actual_start": "2026-12-06T00:36:14Z",
+  "ended": "2026-12-06T01:55:52Z",
+  "interruptions": [
+   {
+    "start": "2026-12-06T00:53:00Z",
+    "end": "2026-12-06T01:27:00Z",
+    "cause": "Waiting for the first cluster replay (E0282), which ran on a slow node and in the end did not answer; nothing else could move until it reported."
+   }
+  ],
+  "cpu_hours": 5.72,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0282",
+    "reason": "The width 20 replay was cut off by the one-hour job limit on node compute-13-1; it was repeated inside E0283 on the other node type and finished there."
+   }
+  ],
+  "limits_hit": "The node a Hatteras job lands on cannot be chosen, and only one of the two node types reproduces the stops studied: the first job (2.0 CPU hours) landed on the wrong one. The pod has 2 cores (B0022; load average 2.8 at the start from /proc/loadavg), which was enough for the two local reruns. CPU: 0.29 hours local from run records and test timings, 5.43 on Hatteras from the two job records. The data folder's volume has 2.0 GB free of 10 (B0021); the home disk 54 GB; memory 719 GB available (/proc/meminfo). No pmset or uptime on this Linux pod, so sleep gaps could not be checked; none is suspected."
+ }
+}

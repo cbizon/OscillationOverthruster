@@ -595,6 +595,24 @@ Session summary: `sessions/2026-12-03-L0019-3.json`. Followed Chris's Dec 3 line
   with no freeze, the first version to do so there; audited Gamma 5 runs follow.
 - B0012 closed per Chris's ruling. Two duplicate artifact records made by a git merge
   were removed so program check passes (D0243, disclosed).
+### L0025 (collision sticker): two overlap stops were false reports from a search; cause found and repaired (ran Dec 6 00:36Z, started by the service for a timer)
+
+Session summary: `sessions/2026-12-05-L0025-2.json`. No new instruction; the timer had
+nothing left to collect, and the run answered the checker's first finding of the Dec 5 review.
+
+- Two stops of the sticker alone on one cluster node (f* 0.4; 325 cycles at box width 20,
+  1,228 at width 20.5) were reports of an overlap that was not in the layer. The search for
+  the next touch of a ball stuck to the plate took a fixed step of about 1e-7 from a pair
+  resting within round-off, passed its next touch and found it 2.4 times the round-off
+  limit deep (E0283). A different fault from the Dec 3 one.
+- Repaired on `method/sticker` (D0288): the search steps only as far as cannot reach the
+  limit. Neither report occurs any more. No run gets longer: width 20 now stalls in the
+  next cycle (not traced), width 20.5 ends after 886 cycles on a real overlap; the other
+  four layers are unchanged (E0283).
+- The stops reproduce only on node compute-6-1; locally and on compute-13-1 the same runs
+  end elsewhere on real overlaps (E0281, E0282).
+- The rolling-contact code of L0023 has the same two search functions, unrepaired.
+
 ### L0025 (collision sticker): group freeze built; it acts but the layers stop in the same places (ran Dec 5 21:46Z, started by Chris)
 
 Session summary: `sessions/2026-12-05-L0025.json`. Instruction:
@@ -4137,6 +4155,10 @@ These are findings, not edits; the referee is his.
   with the plate; one question to Chris in the summary), and replace the
   inherited rule for a free ball against a frozen ball it cannot rest on
   (`lines/L0025/progress.md`).
+
+- **Collision sticker (L0025), from the Dec 6 00:36Z run:** trace the stall the
+  repaired search leaves on the f* 0.4 layer at width 20, then rerun the group-freeze
+  comparison on the repaired code (`lines/L0025/progress.md`). No jobs in flight.
 
 - **Collision sticker (L0025), from the Dec 5 21:46Z run:** trace the two layers
   where the run stops in the cycle of its first group freeze, then give a chattering
