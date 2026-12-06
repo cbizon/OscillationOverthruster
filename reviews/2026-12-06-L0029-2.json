@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. I reran its new report tool on the mirror and got the same loop costs and pilot energy-audit misses, and all five points of my last review were answered. Chris should know two things. First, the line's state now says the energy audit misses only about 0 to 2.5 percent from Gamma 4 up, but this run's own numbers say otherwise: 5.2 percent on the Gamma 5.0 paper point and 3.5 percent in the loops near Gamma 4.5. So the nearly flat layer is not as uniquely bad as the state suggests. Second, the slowdown near Gamma 4.5 already has a visible cause in the mirrored audits, and the run did not report it: in every other cycle the number of soft spring contacts jumps about four-hundredfold, while ordinary collisions rise only about sixfold, and those same cycles carry the larger audit misses.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "The line's state says the energy audit misses only 0 to 2.5 percent from Gamma 4 up, but this run's own evidence shows up to 5.2 percent there.",
+   "detail": "The state's fourth statement contrasts the nearly flat layer (1 to 7 percent at Gamma 1.7 and 2.2) with 'about 0 to 2.5 percent from Gamma 4 up'. That range comes only from the cost pilot's four-cycle runs (E0273), which I reproduced. In the same run's evidence, the Gamma 5.0 paper point (E0272) has a worst miss of 5.2 percent, with 67 cycles above 3.4 percent. The loops (E0274) reach 3.5 percent at Gamma 4.45 to 4.5 (f* 0.65 and 0.57). In the loops, the misses have also roughly tripled across the slow stretch: at f* 0.84, from 0.8 percent at Gamma 4.2 to 2.7 percent at 4.5. The summary's phrase 'up to about 3.5 percent, all losses, as in earlier holds' reads as if nothing changed. Note too that the pilot runs are only four cycles long, and the flat-layer misses were still rising when they stopped, so the comparison sets short runs against long ones. The flat layer still shows the largest misses (6.8 percent), but by a much smaller margin than the state says.",
+   "action": "Rewrite that statement: give the range over every grapenuts run at Gamma 4 and above (pilot, paper points and loops), and say that the misses grow with the slowdown near Gamma 4.5. In the summary, say plainly that the loops' misses rose through this stretch."
+  },
+  {
+   "title": "The cause of the slowdown near Gamma 4.5 is already visible in the mirrored audits, and the run left it as an open question.",
+   "detail": "The audit.json files record springs_made and hard_pair counts for each cycle. At f* 0.84, cycles at Gamma 4.2 make about 40 to 180 thousand soft spring contacts and 2 to 6 million hard pair collisions. In the running Gamma 4.55 hold, the costly cycles make 60 to 66 million spring contacts and about 33 million hard collisions, and the cheap cycles make about 2.5 million and 5 million. So the extra cost is almost all grapenuts' soft-contact path, about four hundred times more springs, not more ordinary collisions. The costly cycles are also the ones with the larger audit misses: 2.4 percent against 0.9 percent in the cheap cycles. The run's first proposed direction (a job next to the data) is therefore partly answerable from small files already here. The answer also matters for 'contact-method artifacts read as physics': the period-doubled layer near Gamma 4.5 is where grapenuts' contact model does most of the work.",
+   "action": "Add spring contacts made and hard collisions per cycle to the mirror report tool. Report them for the slow holds and the cheap holds before them. Say in the state whether the slowdown is soft contacts. Keep the larger job for the question the files cannot settle, which is whether this is a passing effect of the period-doubling change."
+  },
+  {
+   "title": "The run's limit on what the whole-cycle checkpoints can lose is already out of date.",
+   "detail": "The checkpoint decision (D0289) accepts whole-cycle checkpoints for the climb because a cycle 'costs at most about 3,600 CPU seconds', so about an hour is lost per job limit. The loops do save every cycle (their command has checkpoint-every 1). But at f* 0.27, the running Gamma 4.5 hold's third cycle has about 6,800 events per sphere, against about 2,000 in a cycle averaging 3,600 seconds. That puts it near two hours, and costs were still rising with Gamma when the run looked. The loss is still small next to a 5-day job, so this does not change the decision. It does mean the stated bound no longer holds, and it will keep moving as long as the climb gets slower.",
+   "action": "In the next decision or progress note, state the loss per job limit from the costliest cycle seen, not a fixed figure. Revisit the decision if a cycle above Gamma 4.5 passes about four hours."
+  },
+  {
+   "title": "'The price of the climb is too low' is true going forward, but three loops are still within their price so far.",
+   "detail": "In the run's own evidence, the ten loops have used 231 CPU hours against 164 priced for the same cycles, about 1.4 times over. At f* 0.65 to 0.84 they are about three times over (24 hours against 8). At f* 0.27, 0.30 and 0.33 they are still at or under the price (20 to 24 hours against 23 to 25), because the price assumed costlier cycles there below Gamma 4.4. The statement about current holds, 5 to 80 times the price, is correct. The headline does not misstate anything, but a reader could take 'too low' to describe the money already spent.",
+   "action": "When the climb is repriced, give the spent-against-priced totals by f* alongside the per-cycle ratios."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the run was started by the line's timer, so it had no 'Asked' items. It made or changed no claims.",
+  "All five points of the previous review were answered. The pilot's audit misses are now in evidence and in the state. Checkpoints inside a cycle are promised before Gamma 2.3, or the loops wait there (D0289). The cost ratios are corrected (D0290). The square check runs without matplotlib. The state has no running counts. 'Ended' now matches the records commit.",
+  "Rerunning the committed mirror report tool reproduces the pilot's audit misses cycle by cycle, exactly (1 to 6.8 percent at Gamma 1.7 and 2.2, all losses). It reproduces the loop progress too; the only differences are the one or two cycles the running holds have added since.",
+  "The loop figures hold. 28 to 31 holds are done. Up to Gamma 4.35 a cycle cost about 40 to 300 CPU seconds. The running holds cost 675 to 3,600 seconds a cycle, 5 to 81 times what the price assumed. The costly cycles alternate and grow within a hold.",
+  "The corrected cost ratios (464 at f* 0.27, 286 to 396 at 0.44, 53 to 132 at 0.84) follow from the recorded Gamma 1.7 run costs and the price's own Gamma 4.0 anchors.",
+  "The Gamma 5.0 paper point matches its interim evidence: 152 cycles at the time (154 now), about 660 CPU seconds a cycle, worst miss 5.2 percent, every miss above 3.4 percent in an odd cycle, and no energy gains.",
+  "The paper-points tool now imports matplotlib only for drawing. With the project's own environment, which has no matplotlib, it gets past its imports in Fourier mode.",
+  "The loops' running holds report no slow episodes. Every cycle fails the strict audit tolerance, as reported, not judged, for grapenuts throughout this line. There are no energy gains.",
+  "The note and the other state statements say what the evidence says. All three experiments belong to this line. No line was opened, and next holds no questions.",
+  "program check passes. The latest approval is from Dec 2, none in the last day. Weekly CPU is 2,542 of 10,000 hours (25 percent).",
+  "The data folder is 4.0 GB (limit 15) and 54 GB of disk is free (floor 40). tmp is empty, and nothing outside the program folders was written in the run's window. I removed my own scratch files."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run finished in about eleven minutes, well inside its limit. It used only seconds of local CPU, with all heavy work running on Hatteras. The machine did not limit the science. Still waiting on jobs: the ten loops, which hit their 5-day limit around Dec 10, and the Gamma 5.0 paper point, with about nine hours left.",
+  "discrepancies": [
+   "The run started at 08:09Z against a scheduled 08:03Z. The summary records both times but does not explain the six-minute gap. Another line's run was going at the same time, which may be why.",
+   "Sleep and wake could not be checked: pmset is not available in this container, as the run noted."
+  ]
+ }
+}
