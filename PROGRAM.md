@@ -393,6 +393,19 @@ Session summary: `sessions/2026-12-05-L0029.json`. Pinned: `lines/L0029/pinned/t
   show Gamma 5 at 524 to 789, so short fresh starts understate the settled cost there.
 - The ten loops are not submitted yet: they are priced from the pilot first.
 
+### L0028 (inelastic collapse), both 3D slow stretches ended before lift-off (finite stalls); the linear-law 3D run finished 200 cycles (ran Dec 6 20:37Z, started by the timer)
+
+Session summary: `sessions/2026-12-06-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
+
+- Continued 3D runs (E0275, job 168263; `evidence/E0275-interim-2.json`): the linear-law stretch
+  ended at phase 0.938 after 19 billion events and 15 CPU hours, the paper's-law stretch at phase
+  0.870 after 29 billion events and 26 CPU hours, both well before lift-off (1.032), and both sped
+  up before ending (time per 5 CPU minutes 3.0 and 1.6 times higher in the last third than the
+  first). Finite stalls, not collapses.
+- The linear-law run then finished 200 cycles (Dec 6 05:09Z), energy audit clean. The paper's-law
+  run is at cycle 160, in a new slow stretch from phase 0.923. The job is kept until it finishes or
+  hits its limit (D0293, replacing the Dec 7 cancel condition of D0285). Timer: Dec 7 20:42Z.
+
 ### L0028 (inelastic collapse), the 3D slow stretches advance at a steady rate (finite stalls, not collapses) but too slowly to end inside the job's limit (ran Dec 5 20:24Z, started by the timer)
 
 Session summary: `sessions/2026-12-05-L0028-2.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
@@ -4214,6 +4227,10 @@ These are findings, not edits; the referee is his.
   continue each from its artifact when it hits the 5-day Slurm limit), label their holds and
   redraw the pinned hysteresis plots as loops end; collect the four remaining paper-point runs
   (E0272) and add them to the pictures (`lines/L0029/progress.md`).
+- **Inelastic collapse (L0028), from the Dec 6 20:37Z run:** collect E0275 (job 168263) when the
+  paper's-law 3D run finishes or the job ends (about 12:17Z Dec 10): does its cycle-160 stretch end
+  before lift-off, and the 3D bulk under both laws over 200 cycles; then the three-ball cut-out, the
+  impulse balance, and a capture rule for collapsing piles (`lines/L0028/progress.md`).
 - **Inelastic collapse (L0028), from the Dec 5 12:08Z run:** read the continuation of the two 3D
   runs (E0275, job 168263) when the timer starts the line: does the stretch still advance in time;
   then the three-ball cut-out in the exact calculation, the impulse balance, and a capture rule for

@@ -1,6 +1,29 @@
 # L0028 Inelastic collapse — progress
 
-## Current state (after the seventh run, Dec 5 20:24Z, started by the timer; summary `sessions/2026-12-05-L0028-2.json`)
+## Current state (after the eighth run, Dec 6 20:37Z, started by the timer; summary `sessions/2026-12-06-L0028.json`)
+
+Eighth run (timer, D0285's daily read): both 3D slow stretches of E0275 ENDED before lift-off
+(`evidence/E0275-interim-2.json`, reader tools/l0028_e0275_stretch_ends.py on method/collapse-count
+6ca5918, args MIRROR OUT g5_3d_f0.44_s1_a0.75=0.8438). Run names: _a1 = linear law, _a0.75 = paper's.
+- Linear, referee cycle 162: start 0.92509, last slow chunk 0.93772 (episode closed 0.94396);
+  1.919e10 events, 53,918 CPU s; dt per window late/early third 3.0 (slope +2.0 SE lag-1 corrected).
+  Run COMPLETED 200 cycles 05:09Z Dec 6 (384 slow episodes, worst energy residual 3.7e-13, 0 gains).
+  Later long stretch at cycle 194 (0.8543 -> 0.8567, 2e9 events) also ended.
+- Paper, referee cycle 52: start 0.83362, last slow 0.87033 (closed on frame 0.875); 2.873e10 events,
+  93,099 CPU s; late/early 1.64; after phase 0.8438 (checker): 199 windows, late/early 1.337, slope
+  +11.6 SE corrected -> sped up, not converging. Then stretches at 54, 86, 122 all ended < lift-off.
+  Now (20:37Z Dec 6) at cycle 160 in a new stretch from 0.92314, at 0.92514 after 4,131 CPU s,
+  first 14 windows slowing (late/early 0.73, slope -3.1 SE). Open.
+- Bookkeeping: the referee closes an episode whenever run_to reaches a frame time (k/32), so
+  end_phase often sits on k/32; frames only read positions. Use last_slow_phase (max reached_phase).
+- The old reader's projection fields (phase/CPU to lift-off from the last line) are meaningless once
+  the log spans cycles; don't use them.
+- Decision D0293 (supersedes D0285): keep job 168263 until the paper's run finishes 200 cycles or the
+  5-day limit (~12:17Z Dec 10). Checker's Dec 5 points answered: wording rewritten (state, pinned,
+  closes_when), slope with SE reported, paper judged after 0.8438 only, the 99.9998 / 99.998% figures
+  named per run on the pinned page.
+
+### Previous run (seventh, Dec 5 20:24Z, Dec 5 20:24Z, timer; summary `sessions/2026-12-05-L0028-2.json`)
 
 Seventh run (timer): read E0275's progress logs 8 CPU h in (`evidence/E0275-interim.json`, reader
 tools/l0028_e0275_progress_read.py on method/collapse-count 05df43c). Both 3D stretches advance at a steady
@@ -89,7 +112,8 @@ Wording (checker): plate friction "is needed for" the collapse, not "drives".
   engine + counters of plate/pair collisions below 1e-4, 1e-6, 1e-8 (count only; reproduces
   main's event count); `tools/l0028_law_run.py` (referee long-contact with `--alpha`),
   `l0028_first_diff.py`, `l0028_e0266_summary.py`, `l0028_e0266_hatteras.sh`, `l0028_e0268_mirror_read.py`,
-  `l0028_e0268_final.py` (final collector + settled bulk), `l0028_e0275_resume.sh` (resume from A0987).
+  `l0028_e0268_final.py` (final collector + settled bulk), `l0028_e0275_resume.sh` (resume from A0987),
+  `l0028_e0275_progress_read.py` (first read), `l0028_e0275_stretch_ends.py` (stretch starts/ends, trends).
 - `method/nudge` worktree at `.../worktrees/nudge` (16f3334), used as an engine only.
 
 ## How to run
@@ -115,15 +139,17 @@ Wording (checker): plate friction "is needed for" the collapse, not "drives".
   at the resume (counters do NOT: they are restored from the checkpoint); the referee's summary cpu_seconds carries the old total (cycles 50-52 / 160-162
   are run twice, so subtract). The paper run needs ~17 CPU h to get back to where it was cut.
   An earlier submission, 168262, was cancelled after 2 min (log was .jsonl, not mirrored; A0988).
-- Timer set: starts the line ~20:28Z Dec 6 to re-read both progress logs (rerun
-  tools/l0028_e0275_progress_read.py MIRROR OUT; compare dt per window with evidence/E0275-interim.json).
-  Job ends by ~12:17Z Dec 10 (5-day limit). Cancel at the Dec 7 read if neither rate changed (D0285).
+- Linear-law run finished (05:09Z Dec 6); paper's-law run running (cycle 160 at 20:37Z Dec 6).
+- Timer set: starts the line ~20:42Z Dec 7 to re-read (rerun tools/l0028_e0275_stretch_ends.py
+  MIRROR OUT g5_3d_f0.44_s1_a0.75=0.8438; look at cycle 160's stretch and cycles done).
+  Job ends by ~12:17Z Dec 10 (5-day limit), which starts the line anyway (D0293).
 
 ## Next
 
-- Re-read E0275's progress logs daily (done once: steady advance, finite-stall-like); when the job ends
-  or is cancelled, collect, write the outcome (judge: steady advance = finite stall; stretch end if any),
-  update the pinned test-case table.
+- E0275: the question it was registered for is answered (both cut stretches ended: finite stalls).
+  When the job ends: collect (artifact), write the outcome, run tools/l0028_e0266_summary.py-style
+  settled-bulk comparison of the two 3D runs over 200 cycles (fetch quantities.npz), update the
+  pinned test-case table; say whether the paper's cycle-160 stretch ended.
 - Three-ball calculation: the cut-out with the top ball's second support, does the plate-friction
   collapse persist (then say so to Chris: the finding so far is for two-ball cut-outs only).
 - Impulse balance for the per-pair-collision ratio (~0.96) with plate friction.
