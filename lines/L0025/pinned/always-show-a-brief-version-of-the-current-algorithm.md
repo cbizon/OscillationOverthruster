@@ -8,7 +8,7 @@ Source of the numbers: `evidence/E0234-results.json`, `evidence/E0235-results.js
 `evidence/E0244-results.json`, `evidence/E0257-results.json`,
 `evidence/E0277-results.json`, `evidence/E0278-results.json`, `evidence/E0280-pilot.json`,
 `evidence/E0279-results.json`, `evidence/E0279-machines-and-shares.json`,
-`evidence/E0280-results.json`, `evidence/E0281-results.json`.
+`evidence/E0280-results.json`, `evidence/E0281-results.json`, `evidence/E0283-results.json`.
 
 ## What problem it solves
 
@@ -292,13 +292,16 @@ Each with what the code does now. Cases 1, 2, 4 and 13 are what stops the test l
    more than 431; 65 against 50; 153 against 80. For the sticker alone, f* 0.4: 325
    (compute-6-1) against 509 (local) at width 20; 1,228 (compute-6-1), 1,363
    (compute-13-1) and 435 (local) at width 20.5.
-18. **A search reports an overlap that a scan of the layer does not find.** Seen twice,
-   sticker alone, on cluster node compute-6-1 (f* 0.4, width 20 after 325 cycles;
-   width 20.5 after 1,228). The report comes from a search for the next touch of a
-   ball stuck to the plate, at a time 1.0e-7 after the layer's present time; at the
-   present time the pair is at gap 0 and -4e-16 and nothing in the layer is deeper
-   than 0.18 of the round-off limit. Likely cause, from the code, not yet shown on a
-   run: from a pair touching within round-off and not closing, that search stepped on
-   by a fixed amount (about 1e-7) which can carry the pair past its next touch and
-   beyond the limit. The search now steps only as far as cannot reach the limit, as
-   the general search already did; the test of this on the cluster is running.
+18. **A pair resting within round-off, opening very slowly while pressed together.**
+   A free ball lies on a ball stuck to the plate at a gap inside the round-off limit,
+   opening at a rate near 1e-8 while gravity and the plate press the two together, so
+   it touches again within about 1e-8 time units. The search for the stuck ball's
+   next touch steps forward from such a pair only as far as cannot reach the
+   round-off limit, then books the touch when it finds the pair closing. (With a
+   fixed step of about 1e-7 here the search passed the touch, found the pair 2.4
+   times the limit deep at a time later than the layer's present time, and reported
+   an overlap that no scan of the layer showed; seen twice on cluster node
+   compute-6-1, sticker alone, f* 0.4, after 325 cycles at width 20 and 1,228 at
+   width 20.5, and gone with the present rule.) With the present rule the width 20
+   layer stalls in the next cycle, which is not yet traced, and the width 20.5 layer
+   ends after 886 cycles on an overlap the scan confirms.
