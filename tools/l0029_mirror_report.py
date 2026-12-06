@@ -1,0 +1,98 @@
+"""Report L0029's running jobs from the mirror (small files only).
+
+usage: python3 tools/l0029_mirror_report.py loops OUT.json
+       python3 tools/l0029_mirror_report.py pilot OUT.json
+
+loops: for each E0274 loop, holds finished, the hold now running, and per hold
+       (last eight) Gamma, cycles done, CPU seconds per cycle and what the
+       price (tools/l0029_price.py) assumed for it, events per
+       sphere per cycle (audit), worst referee residual.
+pilot: for each E0273 pilot run, Gamma, f*, and every cycle's referee energy
+       residual and events per sphere, from its audit.json.
+"""
+import glob
+import json
+import os
+import sys
+
+MIRROR = os.path.expanduser("~/Projects/experiments/sequel-data/mirror")
+
+
+def load(p):
+    with open(p) as f:
+        return json.load(f)
+
+
+def hold_row(step_dir):
+    s = load(os.path.join(step_dir, "summary.json"))
+    a = load(os.path.join(step_dir, "audit.json"))
+    n = s["cycles_completed"]
+    return {
+        "step": os.path.basename(step_dir),
+        "gamma": s["gamma"],
+        "outcome": s["outcome"],
+        "cycles_completed": n,
+        "cpu_seconds": round(s["cpu_seconds"], 1),
+        "cpu_seconds_per_cycle": round(s["cpu_seconds"] / n, 1) if n else None,
+        "events_per_sphere_by_cycle": [round(c["events_per_particle"], 1) for c in a],
+        "worst_referee_residual": s["worst_referee_residual"],
+        "energy_gains": s["energy_gains"],
+    }
+
+
+def priced(f_star, gamma):
+    """CPU s per cycle the committed price (tools/l0029_price.py) assumed."""
+    import math
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import l0029_price as lp
+    near = min(lp.ANCHORS, key=lambda m: abs(math.log(m) - math.log(f_star)))
+    return round(lp.cost(lp.ANCHORS[near], gamma), 1)
+
+
+def loops():
+    out = []
+    for d in sorted(glob.glob(os.path.join(MIRROR, "E0274", "hatteras-*"))):
+        steps = sorted(glob.glob(os.path.join(d, "out", "loop", "step-*")))
+        steps = [s for s in steps if os.path.isdir(s)]
+        rows = [hold_row(s) for s in steps]
+        f_star = load(os.path.join(steps[0], "summary.json"))["f_star"]
+        for r in rows:
+            r["priced_cpu_seconds_per_cycle"] = priced(f_star, r["gamma"])
+        done = [r for r in rows if r["outcome"] != "running"]
+        out.append({
+            "job": os.path.basename(d),
+            "f_star": f_star,
+            "holds_finished": len(done),
+            "running": rows[-1] if rows and rows[-1]["outcome"] == "running" else None,
+            "cpu_hours_so_far": round(sum(r["cpu_seconds"] for r in rows) / 3600, 1),
+            "priced_cpu_hours_for_same_cycles": round(sum(r["priced_cpu_seconds_per_cycle"] * r["cycles_completed"]
+                                                          for r in rows) / 3600, 1),
+            "last_holds": rows[-8:],
+        })
+    return out
+
+
+def pilot():
+    out = []
+    for d in sorted(glob.glob(os.path.join(MIRROR, "E0273", "hatteras-*"))):
+        run = os.path.join(d, "out", "run")
+        s = load(os.path.join(run, "summary.json"))
+        a = load(os.path.join(run, "audit.json"))
+        out.append({
+            "job": os.path.basename(d),
+            "gamma": s["gamma"],
+            "f_star": s["f_star"],
+            "outcome": s["outcome"],
+            "referee_residual_by_cycle": [c["referee_residual_rel"] for c in a],
+            "events_per_sphere_by_cycle": [round(c["events_per_particle"], 1) for c in a],
+            "energy_gains": sum(c["energy_gains"] for c in a),
+        })
+    return sorted(out, key=lambda r: (r["gamma"], r["f_star"]))
+
+
+if __name__ == "__main__":
+    kind, path = sys.argv[1], sys.argv[2]
+    data = {"loops": loops, "pilot": pilot}[kind]()
+    with open(path, "w") as f:
+        json.dump({"source": "mirror of hatteras jobs, " + kind, "rows": data}, f, indent=1)
+    print("wrote", path)

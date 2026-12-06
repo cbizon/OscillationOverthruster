@@ -1,0 +1,35 @@
+{
+ "what": "Answer to the checker's review of Dec 6 05:13Z (reviews/2026-12-06-L0029.json), third finding: E0273's Gamma 1.7 / Gamma 4.0 cost ratios recomputed against the same Gamma 4.0 cost per cycle the price (tools/l0029_price.py, evidence/E0273-price-2026-12-06.json) uses.",
+ "inputs": "Gamma 1.7 run means from the mirrored summaries (cpu_seconds / cycles_completed) of hatteras-168169 (f* 0.27, 1 cycle), 168175 (0.44, 3 cycles), 168180 (0.84, 4 cycles); last-cycle values as in the price anchors.",
+ "rows": [
+  {
+   "f_star": 0.27,
+   "gamma17_run_mean_cpu_s": 45008.5,
+   "gamma17_last_cycle_cpu_s": null,
+   "gamma4_cpu_s": 97.0,
+   "gamma4_source": "E0273 hatteras-168172 last cycle (price anchor)",
+   "ratio_run_mean": 464,
+   "ratio_last_cycle": null
+  },
+  {
+   "f_star": 0.44,
+   "gamma17_run_mean_cpu_s": 19902.3,
+   "gamma17_last_cycle_cpu_s": 27575.0,
+   "gamma4_cpu_s": 69.7,
+   "gamma4_source": "E0272 hatteras-168164 (f* 0.38) mean of 192 cycles (price anchor)",
+   "ratio_run_mean": 286,
+   "ratio_last_cycle": 396
+  },
+  {
+   "f_star": 0.84,
+   "gamma17_run_mean_cpu_s": 1543.7,
+   "gamma17_last_cycle_cpu_s": 3840.0,
+   "gamma4_cpu_s": 29.0,
+   "gamma4_source": "E0273 hatteras-168183 four-cycle mean (price anchor)",
+   "ratio_run_mean": 53,
+   "ratio_last_cycle": 132
+  }
+ ],
+ "departure": "The registration said costs come from cycles 3 and 4 because cycles 1 and 2 include settling. At f* 0.27 only cycle 1 of the Gamma 1.7 run finished, so its anchor is a first cycle; at f* 0.44 the anchor is cycle 3 (cycle 4 unfinished). The recorded outcome (05:16Z Dec 6) quoted 680 at f* 0.27 against the Gamma 4.0 four-cycle mean (66.1 s, including start-up); against the price's own anchor (97 s) it is 464. All ratios remain far above the five times predicted, so the outcome (supported) stands.",
+ "corrected_by": "D-record of this run (ledger/decisions.jsonl)"
+}

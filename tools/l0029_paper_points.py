@@ -31,10 +31,8 @@ square pattern has the two about equal; stripes have a weak or no partner.
 """
 import sys
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np  # matplotlib is imported only for drawing (main), so --stats
+#                     and --fourier run in the project's own environment
 
 
 def pick(d):
@@ -115,6 +113,9 @@ def main():
         for path in sys.argv[2:]:
             stats(path)
         return
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
     out, date, pts = sys.argv[1], sys.argv[2], [p.split("|") for p in sys.argv[3:]]
     fig, axes = plt.subplots(len(pts), 4, figsize=(9, 2.3 * len(pts) + 0.8), squeeze=False)
     for r, (lab, g, fs, paper, path) in enumerate(pts):
