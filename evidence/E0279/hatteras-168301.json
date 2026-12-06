@@ -1,0 +1,49 @@
+{
+  "host": "hatteras",
+  "job_id": "168301",
+  "experiment_id": "E0279",
+  "line_id": "L0025",
+  "commit": "0c853c99ce2924cfc9229b442ac35e1aeabac498",
+  "trees": {
+    "code": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0025",
+      "commit": "0c853c99ce2924cfc9229b442ac35e1aeabac498",
+      "branch": "line/L0025"
+    },
+    "engine": {
+      "repo": "/Users/bizon/Projects/experiments/sequel.L0025",
+      "commit": "ed2e1fd3630add0118140c37a3a6c0ff8084c2c2",
+      "branch": "method/sticker"
+    },
+    "research-programs": {
+      "repo": "/Users/bizon/Projects/experiments/research-programs",
+      "commit": "f5e309f5d544f92de87e8c32cd338651fd85dfb8",
+      "branch": "main"
+    }
+  },
+  "inputs": [],
+  "command": [
+    "bash",
+    "-c",
+    "export NUMBA_CACHE_DIR=$(mktemp -d); cd ../engine && git checkout -q a865b52 2>/dev/null; uv sync -q && bash tools/sticker_batch.sh \"$ROBOROBO_OUT\" \"$PWD/.venv/bin/python\" \"1 20.5 0.3 1\" \"1 20.5 0.3 2\" \"1 20.5 0.4 1\"",
+    "--repo",
+    "/Users/bizon/Projects/experiments/sequel.L0025"
+  ],
+  "sbatch": {
+    "time": "8:00:00",
+    "mem": "8G",
+    "cpus": 3
+  },
+  "run_dir": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0279/20261205T224022Z",
+  "submitted_at": "2026-12-05T22:40:22Z",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:12:20",
+  "cpu_hours": 0.617,
+  "nodes": "compute-13-1",
+  "mirror": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0279/hatteras-168301",
+  "synced_at": "2026-12-05T22:52:12Z",
+  "ended_at": "2026-12-05T22:55:24Z",
+  "artifact_id": "A1000",
+  "record": "evidence/E0279/hatteras-168301.json"
+}

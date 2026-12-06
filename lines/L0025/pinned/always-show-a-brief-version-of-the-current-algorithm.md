@@ -1,11 +1,13 @@
 # Collision sticker: the current algorithm, and every special case met so far
 
-As it stands on 2026-12-04, in code on branch `method/sticker` (made from the
+As it stands on 2026-12-05, in code on branch `method/sticker` (made from the
 rolling-contact code of line L0023). Two dimensions only so far: balls move in the
 x–z plane (z up). Units: ball diameter D, gravity g, ball mass; one drive period is T.
 Source of the numbers: `evidence/E0234-results.json`, `evidence/E0235-results.json`,
 `evidence/E0238-results.json`, `evidence/E0243-results.json`,
-`evidence/E0244-results.json`, `evidence/E0257-results.json`.
+`evidence/E0244-results.json`, `evidence/E0257-results.json`,
+`evidence/E0277-results.json`, `evidence/E0278-results.json`, `evidence/E0280-pilot.json`,
+`evidence/E0279-results.json`, `evidence/E0280-results.json`.
 
 ## What problem it solves
 
@@ -73,10 +75,93 @@ None of these is part of the method: none gets the test layers further overall.
 | group solve | after such a collision, all touching burst contacts among the free balls joined to it are resolved at that instant by repeated e = 0 collisions, down to round-off | 18, 11, 50; 54, 13, 50 |
 | propped-ball freeze | a free ball propped between two contacts in a burst becomes frozen | 18, 11, 50; 85, 15, 50 |
 | propped-ball freeze with group solve | both | 18, 11, 50; 324, 46, 910 |
+| group freeze, burst test (setting 1) | see below | 18, 11, 50; 167, more than 431, more than 431 |
+| group freeze, any group (setting 2) | see below | 18, 42, 59; more than 341, 457, 479 |
+| group freeze, plate collision within the burst gap (setting 3) | see below | 18, 11, 80; 59, 408, 862 |
+| setting 3 with the group solve | both | 18, 11, 50; 82, more than 622, 152 |
+| group freeze, on the plate now (setting 4) | see below | 18, 11, 66; 59, 175, 217 (on the cluster, no cap) |
 
-The engine with no contact method: 18, 4, 50 at width 20; 0, 137, 274 at width 20.5.
-The rest-speed rule of the rolling-contact method on the same code completes no cycle
-in any of the six.
+"More than" marks a run that was still advancing when its CPU cap of 240 seconds (or
+the batch's time limit) ended it. The runs of the first row had a cap of 300 seconds
+and a quicker start, so a count above about 400 in the group-freeze rows is not
+comparable with the first row.
+
+The same layers without a CPU cap, all on one cluster node (E0279, E0280), a run ending
+on the overlap check, a stall, or 5,000 cycles:
+
+| Rule | Whole cycles, width 20, then 20.5 | What ended the runs |
+|---|---|---|
+| none (the sticker alone) | 18, 11, 325; 297, 49, 1,228 | two stalls (18 and 11), four overlap reports |
+| group freeze, setting 1 | 18, 11, 65; not run on this node | overlap check |
+| group freeze, setting 3 | 18, 11, 153; 59, 244, 1,044 | overlap check |
+| group freeze, setting 4 | 18, 11, 66; 59, 175, 217 | overlap check; the 217 stalled |
+
+One layer gains (49 to 244 or 175 cycles) and three lose. In two layers the run is
+identical to the sticker alone until the first cycle in which a group is frozen, and
+stops in that cycle (after 65 cycles where the sticker alone reaches 325; after 59
+where it reaches 297).
+
+The engine with no contact method: 18, 4, 50 at width 20; 0, 137, 274
+at width 20.5. The rest-speed rule of the rolling-contact method on the same code
+completes no cycle in any of the six.
+
+### The group freeze
+
+What it is for: a jam is many balls chattering against each other at once, and no rule
+that treats them one or two at a time ends it. The group freeze gives the whole
+chattering group a lasting state in one step.
+
+1. **When it is tried.** At a collision that involves a free ball, is number 8 or more
+   of its burst, and would otherwise stay an ordinary collision: two free balls; a free
+   ball and a side wall; a free ball against a stuck, rolling or frozen ball where the
+   rules of step 3 above hold nothing (special case 4).
+2. **Which balls.** Start from the free ball that collided. Follow each of its contacts
+   that is in a burst now (number 8 or more, last collision within the burst gap) to
+   the ball at the other end; if that ball is free it joins the group, and its burst
+   contacts are followed in turn. The group is whatever this reaches: no row, no shape,
+   no size limit below 128 balls. Balls already stuck, rolling or frozen are not taken.
+3. **Does the group touch the plate.** Four meanings were tried, each a setting:
+   - setting 1: a ball of the group has its plate contact in a burst (number 8 or
+     more), or a burst contact with a ball that is already stuck or frozen;
+   - setting 2: no test at all;
+   - setting 3: setting 1, or a ball of the group collided with the plate, any number,
+     within the last burst gap;
+   - setting 4: setting 3, or a ball of the group is on the plate at this moment within
+     the round-off limit.
+4. **Freeze.** If the group touches the plate and the plate is pushing up (its downward
+   acceleration is below g), every ball of the group becomes frozen where it is: its
+   velocity is set to the plate's, its spin to zero, and the kinetic energy it had in
+   the plate's frame is booked as a loss. The collision that triggered it is not done.
+   Nothing is moved.
+5. **Release.** As for any frozen ball: all at the moment the plate's downward
+   acceleration reaches g; one ball at a time when an ordinary collision (not in a
+   burst) hits it. A group therefore comes apart as a disturbance passes through it.
+
+It adds no constant: it uses the 8 collisions and the burst gap, and setting 4 the
+round-off limit.
+
+What it does (E0277, E0278, pilot of E0280; six layers, capped runs):
+
+- It acts. Groups of up to 31 balls are frozen; with setting 1 up to 209 group freezes
+  a run (none in one layer, where no chattering group touched the plate), sizes spread
+  from one ball to more than 16.
+- At box width 20 the two f* 0.3 layers no longer stall in cycles 19 and 12; they stop
+  there on the round-off overlap check instead (1.01 to 1.52 times the limit), with
+  every setting. The stall has become an overlap stop, not a longer run.
+- Most chattering groups are found not touching the plate: 3,027 to 39,932 a run with
+  setting 1 against at most 209 frozen; 4,406 and 4,545 with setting 4. See special case 13.
+- Setting 2 is not physics: it froze 1,032 to 18,884 groups a run that touched neither
+  the plate nor a stuck or frozen ball, and two of its runs ended with balls 4.7 and 9.4
+  times the round-off limit into each other.
+- Speed relative to the plate removed from a ball when it is frozen: up to 1.54 with
+  setting 1 and 1.72 with setting 3 (the plate's own speed is about 2.4). Energy
+  removed at group freezes: 6e-5 to 8e-4 of plate work with settings 1 and 3.
+- Energy books of completed cycles close to 1.1e-9 once a cycle is joined with its
+  neighbour (work on a ball in a lasting state is booked when the ball is next brought
+  up to date, which can fall in the next cycle).
+- Where the same layer and setting were run on two different machines, the runs differ
+  by round-off from the first cycle and stop at very different cycles (special case 17).
+  A cycle count of one layer cannot rank two rules.
 
 ## Where it departs from the rules of the line, said plainly
 
@@ -88,6 +173,7 @@ in any of the six.
   instant, booked as a loss. A contact in a burst is not always slow: the largest
   approach speed removed was 0.19 to 0.47 √(gD) in the runs at the chosen setting,
   up to 1.23 √(gD) with the trial rules, and 5.1 √(gD) in one run at 4 collisions.
+  A group freeze removes a ball's whole velocity relative to the plate, up to 1.72 √(gD).
 - **A rolling ball does not press on the ball under it, and a stuck or frozen ball is
   not moved by a ball that hits it slowly** (inherited known error of the
   rolling-contact method). The work this puts in is booked on its own: 2,787 against
@@ -95,12 +181,14 @@ in any of the six.
   (4.8 percent) over 185 cycles in another run with 16 collisions.
 - **No overlaps**: none accepted. Every run ends on the round-off overlap check or on
   its CPU cap while stalled. At each overlap stop the deepest overlap anywhere in the
-  layer, at the layer's present time, is 0.63 to 1.14 times the round-off limit
-  (about 1e-14 D). **No time steps**: none.
+  layer, at the layer's present time, is 0.63 to 1.52 times the round-off limit
+  (about 1e-14 D) in every run of the method and of the trial rules except group
+  freeze setting 2 (4.7 and 9.4 times, which rules that setting out). **No time
+  steps**: none.
 
 ## Special cases met so far
 
-Each with what the code does now. Cases 1, 2 and 4 are what stops the test layers.
+Each with what the code does now. Cases 1, 2, 4 and 13 are what stops the test layers.
 
 1. **A contact between two free balls reaches burst number 8.** Neither ball is in a
    lasting state, so there is nothing for either to stick to. The collision stays an
@@ -114,7 +202,8 @@ Each with what the code does now. Cases 1, 2 and 4 are what stops the test layer
    to 19 of them case 1. The engine with no contact method stops at the same moment in
    two of the three layers. In a box 20.5 diameters wide the layers run longer; the one
    stop looked at is a row of 16 touching balls with a frozen ball at its end in place
-   of a wall. Picture: `lines/L0025/pinned/wall-to-wall-row.svg`.
+   of a wall. Every stall examined in full is at width 20. Picture:
+   `lines/L0025/pinned/wall-to-wall-row.svg`.
 3. **A free ball chattering against a side wall.** A wall alone cannot hold a free
    ball in this method (it needs a support under it), so the collision stays ordinary.
    The wedging ball of case 2 is in this case and case 4 together: two contacts that
@@ -149,11 +238,43 @@ Each with what the code does now. Cases 1, 2 and 4 are what stops the test layer
 10. **Balls left touching with no approach** (after an e = 0 collision or group solve)
    fly side by side and can drift a round-off into each other; three group-solve runs
    end on the overlap check this way, 1.02 to 1.14 times the limit deep.
-11. **The floor collision of a ball in the jammed row is predicted but not reached.**
-   Each free ball in the row would touch the plate 3.7e-6 to 7.1 time units ahead
-   (median 6.1e-3) if nothing else hit it; its next collision with a neighbour is a
-   median 3.2e-8 ahead, and 6 of 19 are moving up relative to the plate.
+11. **The floor collision of a ball in the jammed row is mostly not even booked.** At
+   the stall examined, 3 of the 19 free balls in the jam have the plate as their booked
+   next event; 12 have a neighbouring ball, 2 a side wall, 2 a cell crossing. Worked out
+   afterwards, each would touch the plate 3.7e-6 to 7.1 time units ahead (median
+   6.1e-3) if nothing else hit it, but 6 of the 19 are moving up, away from the plate,
+   and each ball's next neighbour collision is a median 3.2e-8 ahead. The plate is
+   never reached either way.
 12. **A search for the next touch against a stuck ball that will stop dead** ends at
    the moment it stops, where its velocity jumps to the plate's; the ball is predicted
    again from there. A search that runs across that moment follows a path the ball
    does not take and reports an overlap that is not in the layer.
+13. **A chattering group that is not on the plate by the test used.** The commonest
+   outcome of the group freeze: the group is found and left alone. Traced once
+   (f* 0.3, seed 2, width 20, cycle 12): a chain of five free balls ending at a side
+   wall, pair contacts 310 to 859 collisions into their bursts. With setting 1 its
+   bottom ball is on the plate within round-off (gap -1e-16) while the plate pushes up,
+   but that ball's plate contact is only 3 collisions into its burst, so the burst test
+   says the group does not touch. With setting 4 the same chain is caught 1.1e-5
+   diameters above the plate, falling towards it at 0.25, 4e-5 time units from landing;
+   400 collisions pass in 5e-9 time units, and the run stops on a round-off overlap
+   before the ball lands. Nothing is done for such a group now; it has no lasting state.
+14. **A chattering group with nothing under it** (setting 2 only). Frozen with the plate
+   wherever it is, though it touches neither the plate nor a stuck or frozen ball. Not
+   physics; the setting is rejected. (Under the other settings a frozen group can also
+   sit well above the plate, up to 1.7 diameters, but then it rests on frozen balls.)
+15. **A frozen group that is hit.** Only the ball that is hit is released; its frozen
+   neighbours are released one by one as it collides with them. If the chatter resumes
+   within the burst gap the next collision is still in the burst and the group is
+   frozen again at once.
+16. **A free ball under a rolling ball, chattering.** Inherited rule: the rolling ball
+   leaves its state and the collision is an ordinary one. In one run (setting 3, f*
+   0.4, width 20) this repeats 105,997 times in one cycle, the upper ball being stuck,
+   rolling and released again each time, and the run stalls there. A second run on
+   another machine (setting 1, f* 0.3, seed 1, width 20.5) stalls in the rules of
+   special case 4 after 134 cycles, 3.2 million times, where the group freeze declined.
+17. **The same layer on another machine.** One cluster node gives runs that differ in
+   their event counts from the first cycle on, with identical settings and code, before
+   any rule has acted; another node and this machine agree for the first 11 to 18
+   cycles and can differ later. Whole cycles for the same layer and setting: 2 against
+   more than 431; 134 against 167; 854 against more than 431; 65 against 50; 153 against 80.

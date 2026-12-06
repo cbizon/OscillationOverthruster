@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0025",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted on what matters: the group freeze was built as Chris asked, it acts, and it does not get the test layers further. The cycle counts, overlap depths and group counts match the evidence, and every data file matches its checksum. The new point that the machine alone can move a layer's stop from cycle 2 to past cycle 431 holds: I reran that layer here on the same code and it passed cycle 6, where one cluster node stopped it after 2. But the headline and the line's state say the two results came from 'two cluster nodes'; the longer run was on this local machine. Chris should also know two things the summary leaves out. Two of the sticker-alone runs counted as beating the freeze stopped on overlap reports that a scan of the whole layer does not confirm, which looks like the false-overlap bug Chris called 'a bad bug' coming back. And the 'touches the plate' freeze also froze groups whose lowest ball was up to 1.7 diameters above the plate, removing up to 1.7 units of speed relative to it.",
+ "answers": [
+  {
+   "asked": "I think that this makes sense.  I don't think it should be per row, but dynamically chosen based on the collection of balls involved in a chatter.  I don't have a clear rule, that's for you to determine.",
+   "verdict": "answered",
+   "finding": "Copied word for word from Chris's Dec 5 16:41 entry in the line's instruction file. What was built matches the words. The group is not a row: it is found at the moment of a burst collision, as every free ball reached through contacts that are in a burst at that moment. The rule is the agent's own and is recorded as a decision (D0286), as Chris asked. It was tested, and it acted: up to 209 group freezes a run with the burst plate test. On the same cluster node the runs match the sticker alone event for event up to the cycle of the first freeze, then differ. One reading goes past the words, and it is disclosed. 'Touches the plate' also counts a group in burst contact with a ball that is already stuck or frozen. So the answer's sentence 'if the group touches the plate ... all its balls move with the plate' undersells how wide the rule is (see the findings). Almost no time went to work nobody asked for. The looser and literal plate tests and the uncapped cluster comparison are all versions of the asked rule. The cross-machine finding came out of that comparison."
+  }
+ ],
+ "findings": [
+  {
+   "title": "Two of the sticker-alone runs that 'beat' the group freeze stopped on overlap reports that a scan of the layer does not confirm, and the summary does not say so.",
+   "detail": "In the uncapped cluster comparison (E0279), the sticker alone stops after 325 cycles (f* 0.4, width 20) and after 1,228 cycles (f* 0.4, width 20.5) on the overlap check. But the deepest overlap anywhere in the layer at that moment is 0.01 and 0.18 of the round-off limit, so nothing in the layer is actually past the limit. The experiment's outcome record says so ('not examined yet'), and 'next' lists it. The summary just says these runs 'end on overlap reports', and counts both layers among the 'three lose'. This is the same symptom as the Dec 3 bug, where a search ran past a stuck ball's stop and reported an overlap that was not in the layer, and Chris asked for that to be fixed before anything else. It does not reverse the comparison: a false stop can only make the sticker alone look worse. But it means the line's overlap check may still stop runs that are fine.",
+   "action": "Before more trial rules, replay one of these two stops (f* 0.4 seed 1, width 20, cycle 326, on the node that produced it) and find which pair the check reported and why the scan disagrees. Say it in the next summary's headline if it is the old bug in a new place."
+  },
+  {
+   "title": "The headline and the line's state say the 2-cycle and the more-than-431-cycle runs came from 'two cluster nodes'; the second was on the local machine.",
+   "detail": "The evidence (E0279, 'same run on two machines') pairs two runs of setting 1 at width 20.5. One ran on cluster node compute-13-1: 134, 2 and 854 cycles, repeated exactly. The other ran on this machine with a 240 CPU-second cap: 167, more than 431, and more than 431. Setting 1 at width 20.5 was never run on the other cluster node. The substance holds, and I checked it. I reran f* 0.3 seed 2 at width 20.5 here on the same code version compute-13-1 used, and it completed 6 cycles where compute-13-1 stopped after 2. Its first cycle has 77,530 events against 70,367 on compute-13-1. The sticker alone on the other cluster node (compute-6-1) also has 77,530 events in its first cycle and 20,482 in its second, so this machine and compute-6-1 agree and compute-13-1 is the odd one. The record for the repeat job also names a different code version from the one its command checked out. The difference between the two is only tools, so it does no harm, but the record is wrong.",
+   "action": "In the next state, say 'on a cluster node and on the local machine'. Add the first-cycle event counts on each machine to the evidence, so the claim rests on a direct comparison. Pin the node type for the many-seed runs (D0287) in the job request."
+  },
+  {
+   "title": "The freeze 'when the group touches the plate' also froze groups whose lowest ball was up to 1.7 diameters up, and the summary calls the rule sound.",
+   "detail": "With the burst plate test (setting 1), the lowest ball of a frozen group was up to 1.66 diameters above the plate. The speed relative to the plate removed from a ball at a freeze was up to 1.54, and up to 1.72 with the looser test. The plate's own top speed is about 2.4. Those groups were taken because they were in burst contact with a ball already stuck or frozen. The pinned page says 'then it rests on frozen balls', but nothing checks that those balls are themselves on the plate. The pinned page and the state list the removed speeds as a deviation, which is honest. But the experiment takeaway in the summary ('sound as far as it goes and costs little energy') and the answer's 'if the group touches the plate' do not tell Chris that the rule freezes groups well off the plate, or that it removes speeds that are not small. In two layers the run stops in the very cycle of the first group freeze (65 against 325 cycles; 59 against 297). So the freeze may be doing harm, and these wide freezes are a likely place to look.",
+   "action": "In the replay of the two layers that stop at their first freeze (already in 'next'), record for each frozen group the height of its lowest ball, and whether the stuck or frozen ball it leans on is itself on the plate. Narrow the takeaway to what that shows."
+  },
+  {
+   "title": "The state ranks the sticker against the engine with no contact method from single-layer counts on different machines, which the same state says cannot rank rules.",
+   "detail": "The first statement says the sticker 'was ahead in four of six layers, level in one and behind in one (49 against 137)'. The no-method counts are earlier capped local runs. The sticker counts are now uncapped runs on one cluster node, which moved two of them a long way (678 to 297, and 435 to 1,228). The fifth statement says one layer's stop can move from cycle 2 to past 431 on round-off alone. Both statements cannot be kept as they stand.",
+   "action": "Drop the four-of-six ranking from the state until the many-seed comparison exists, or label it as indicative only."
+  },
+  {
+   "title": "The two set constants are still untested at another driving condition, three reviews in a row.",
+   "detail": "The 8-collision count and the burst gap of 1e-7 period were chosen on the six test layers. Every count this run reports depends on them. The first two reviews asked for one neighbouring condition. It is in 'next' and in the proposed directions again, but not done.",
+   "action": "Fold it into the first many-seed batch: one other driving condition (another Gamma or f*), counts of 4, 8 and 16, gaps of 1e-7 and 1e-6 period."
+  },
+  {
+   "title": "The first experiment's outcome is 'inconclusive' though its registered falsifier fired for setting 2.",
+   "detail": "The registration (E0277) said the result is falsified if 'a stop shows an overlap deeper than 2 times the round-off limit'. Two setting-2 runs stopped at 4.67 and 9.42 times the limit. The outcome notes 'the registration's limit was 2' and rejects setting 2, but records the whole experiment as inconclusive. The registration also said a 300 CPU-second cap and at most six runs at once; the runs had 240 seconds and up to ten at once. That is disclosed as a consequence of the two-core pod, but not as a departure from the registration.",
+   "action": "When a registration covers several settings, record the outcome per setting: setting 2 falsified, setting 1 inconclusive."
+  },
+  {
+   "title": "The 'floor collision is coming' wording is back, after the last review showed most plate touches are not booked events.",
+   "detail": "The literal-plate-test experiment's takeaway says Chris's Dec 3 guess 'is exactly this picture: the floor collision is coming and the run never gets there'. The evidence for the traced ball gives its height (1.1e-5 diameters), its falling speed (0.25) and 'time to reach plate if nothing hit it' (4.2e-5). It does not give its booked next event. So 'coming' is a time worked out assuming nothing else hits the ball, as before. Special case 11 on the pinned page was corrected; this sentence was not.",
+   "action": "Say 'would land in 4e-5 time units if nothing hit it' in the progress notes and the pinned special case 13, or record the ball's booked next event in the trace."
+  },
+  {
+   "title": "The energy share removed at group freezes is given three different ways.",
+   "detail": "The summary says 'at most 6e-4 of plate work' for setting 1. The pinned page says 6e-5 to 8e-4 for settings 1 and 3. The state says 6e-5 to 1.5e-3. In the evidence, setting 1 on compute-13-1 reaches 8.2e-3, in a 2-cycle run where plate work is small, and setting 3 with the group solve reaches 1.5e-3.",
+   "action": "Give one range per setting, from all runs, in the pinned page and the state."
+  },
+  {
+   "title": "The line's state still reads partly as a results table.",
+   "detail": "It holds six statements, within the limit, and the old 'Chris's guess holds' wording is gone. But it still carries about twenty cycle counts, plus group counts and energy shares. Both earlier reviews asked for findings only.",
+   "action": "Keep one line of counts at most; the rest belongs in the progress notes."
+  }
+ ],
+ "checked": [
+  "The Asked item is copied word for word from Chris's Dec 5 dashboard entry.",
+  "Each of the four experiments was registered before its runs. The first group-freeze registration came three minutes before the code it tests was committed. The cluster jobs were submitted after their registrations.",
+  "All 62 data files in the three local run folders match their recorded sizes and checksums, and so do the 57 files fetched back from the three main cluster jobs.",
+  "The cycle counts, stops and overlap depths in the summary match the evidence for every run: 18, 11, 325 / 297, 49, 1,228 for the sticker alone; 18, 11, 153 / 59, 244, 1,044 for the looser test; 18, 11, 66 / 59, 175, 217 for the literal test; 1.01 to 1.12 times the limit for the uncapped freeze runs.",
+  "Group counts match: up to 209 freezes and largest group 31 balls (setting 1); 3,027 to 39,932 groups left alone; 4,406 and 4,545 with the literal test; 1,032 to 18,884 groups frozen with nothing under them (setting 2), stopping at 4.67 and 9.42 times the limit.",
+  "On one cluster node, the freeze runs match the sticker alone event for event up to the cycle of their first freeze. So the rule acted, and in two layers it is followed by the stop in that same cycle.",
+  "Repeats on compute-13-1 at a later code version give the same cycle counts and overlap depths as the first jobs there.",
+  "My own rerun of setting 1, f* 0.3 seed 2, width 20.5, at the code version compute-13-1 ran, passed 6 cycles here where compute-13-1 stopped after 2. Its first two cycles have the same event counts as the sticker alone on compute-6-1. The machine-dependence is real.",
+  "Between the code versions used, the group-freeze path for setting 1 is unchanged: the later commits add setting 3, setting 4, the stall stop and tools only.",
+  "Cluster CPU adds up: 0.05 + 0.21 + 0.05 + 3.04 + 0.62 + 1.25 = 5.21 hours, as the summary says. The weekly budget is at 25 percent, under the 50 percent warning.",
+  "No claims were proposed or changed, and no claim challenge is open on this line.",
+  "The new term for the group freeze (T0126) is defined in plain words. The pinned algorithm page was updated in one commit with a message saying what changed.",
+  "program check passes. The latest approval is from December 2, not the last day.",
+  "Free disk is 54 GB (floor 40) and the data folder is 4.1 GB (ceiling 15). Its network volume has 2.1 GB free of 10, a known blocker (B0021). The scratch folder is empty, and the list of running local jobs is empty.",
+  "Outside the two program folders, the only thing the session wrote was a pytest temporary folder in the system temporary directory at 21:49."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "strained",
+  "assessment": "The run started within a minute of Chris pressing Start and ended at 23:01, 75 minutes into its two-hour limit. It finished all four experiments, with nothing left on the cluster. The pod gave only two cores, so the local batch ran about five times slower than planned and was cut off: the local comparison runs without the rule were lost, one registered combination was dropped, and CPU caps cut three runs that were still advancing. Moving the comparison to the cluster rescued the science, but it put the two halves of the key comparison on different machines.",
+  "discrepancies": [
+   "The two 'interruptions' are the run's own batch hitting the shell's time limit and slow job submission, not sleep or stalls; there is no pmset on this Linux pod, as the run says.",
+   "Local CPU of 1.35 hours cannot be checked per process here. The outcomes record 0.44 and 0.62 hours for the first two experiments and 0.03 for the local pilot, which fits 1.15 measured plus about 0.2 for the killed runs.",
+   "The cluster job record for the repeat runs names a later code version than the one its command checked out. The difference is tools only."
+  ]
+ }
+}
