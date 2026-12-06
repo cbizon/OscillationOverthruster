@@ -1,8 +1,8 @@
 {
  "experiment_id": "E0276",
  "line_id": "L0017",
- "made": "2026-12-06T03:34:42Z",
- "status": "interim: 2 of 4 jobs collected (both from below); from-above jobs hatteras-168269 and hatteras-168271 still running",
+ "made": "2026-12-06T09:06:09Z",
+ "status": "final: 4 of 4 jobs collected",
  "rule": "E0260's rule: patterned if last-100 >= 0.5 D and band variance >= 0.5; flat if last-100 < 0.1 D, band variance < 0.5 and cycles 600-800 vs 800-1000 within 0.03 D; else unresolved. Prediction (a): from-below runs stay flat at 1.825.",
  "runs": [
   {
@@ -469,6 +469,694 @@
     }
    ],
    "verdict": "flat"
+  },
+  {
+   "job": "hatteras-168269",
+   "artifact": "A1009",
+   "input": "A0780",
+   "seed": 16,
+   "branch": "down",
+   "side": "from above",
+   "gamma": 1.775,
+   "start": "E0202 quench seed 16: squares from Gamma 2.2 dropped to 1.85 and held 400 cycles (input A0780); stepped to 1.8 (settled by the loop rule) then 1.775",
+   "prev_step": 2,
+   "new_step": 3,
+   "new_step_cycles": 1000,
+   "settle_step_1_8": {
+    "step": 2,
+    "cycles": 200,
+    "settled_by_loop_rule": true,
+    "A_last100": 1.38,
+    "blocks50": [
+     1.384639,
+     1.379791,
+     1.380226,
+     1.379783
+    ],
+    "shape_last25": {
+     "k_peak": 3,
+     "wavelength": 33.3,
+     "psi2": 0.014,
+     "psi4": 0.996,
+     "psi6": 0.015,
+     "band_variance": 4.37086,
+     "shape": "squares",
+     "fields_sha256": "be8c0d14ce02d13eb289da39a254892d424499c512cc59eb1063b123360d7f7a"
+    },
+    "verdict": "patterned",
+    "continuity_from_1_85": {
+     "max_abs_height_difference": 0.0,
+     "prev_field_time": 3449.0212523919454,
+     "new_field_time": 0.0
+    }
+   },
+   "continuity": {
+    "max_abs_height_difference": 0.0,
+    "prev_field_time": 1724.5106261959727,
+    "new_field_time": 0.0
+   },
+   "copied_checksums": {
+    "all_match": true,
+    "files": [
+     {
+      "path": "step-000-g2.2/fields.npz",
+      "sha256": "234e8403fac9516e4cb5393338c11575ca927cae0e9c5ed3618d312ccafb0b00",
+      "recorded": "234e8403fac9516e4cb5393338c11575ca927cae0e9c5ed3618d312ccafb0b00",
+      "match": true
+     },
+     {
+      "path": "step-000-g2.2/quantities.npz",
+      "sha256": "1042a50887f9699c8bd25f9b366de691644b1e4eae67f397e981c15e0aad0edc",
+      "recorded": "1042a50887f9699c8bd25f9b366de691644b1e4eae67f397e981c15e0aad0edc",
+      "match": true
+     },
+     {
+      "path": "step-001-g1.85/fields.npz",
+      "sha256": "524ce69a99e363cea18ddc78f23950aead20773d97d7e034564a426eadb77bb2",
+      "recorded": "524ce69a99e363cea18ddc78f23950aead20773d97d7e034564a426eadb77bb2",
+      "match": true
+     },
+     {
+      "path": "step-001-g1.85/quantities.npz",
+      "sha256": "b67494603bef783ca20659dda96e2b59f8c08b59919a8b5f1a496d64f025c52f",
+      "recorded": "b67494603bef783ca20659dda96e2b59f8c08b59919a8b5f1a496d64f025c52f",
+      "match": true
+     }
+    ],
+    "reference": "ledger/manifests/A0780-1.tsv"
+   },
+   "windows": {
+    "A_last100": 1.2918,
+    "A_600_800": 1.2902,
+    "A_800_1000": 1.2917
+   },
+   "blocks25": [
+    1.2994,
+    1.2908,
+    1.2904,
+    1.2955,
+    1.2904,
+    1.2875,
+    1.2919,
+    1.2915,
+    1.2937,
+    1.2976,
+    1.2992,
+    1.2926,
+    1.2886,
+    1.2908,
+    1.2907,
+    1.289,
+    1.2882,
+    1.2864,
+    1.2894,
+    1.2845,
+    1.2928,
+    1.2884,
+    1.2925,
+    1.2901,
+    1.2921,
+    1.2887,
+    1.2911,
+    1.2871,
+    1.285,
+    1.2925,
+    1.2968,
+    1.2867,
+    1.2916,
+    1.2899,
+    1.2905,
+    1.2948,
+    1.2958,
+    1.2879,
+    1.2905,
+    1.2928
+   ],
+   "slope_last400_D_per_100_cycles": 0.0007,
+   "shape_last25": {
+    "k_peak": 3,
+    "wavelength": 33.3,
+    "psi2": 0.002,
+    "psi4": 0.995,
+    "psi6": 0.002,
+    "band_variance": 3.86205,
+    "shape": "squares",
+    "fields_sha256": "5b848978a1842309149eae590e9c7209fe907ab5e36822629e3a2cac3bc93ff9"
+   },
+   "localized": {
+    "counts": {
+     "250": {
+      "std": 2.0,
+      "peaks": 1,
+      "peak_bins": [
+       569
+      ],
+      "dips": 8,
+      "dip_bins": [
+       63,
+       69,
+       64,
+       67,
+       74,
+       61,
+       70,
+       67
+      ]
+     },
+     "500": {
+      "std": 1.994,
+      "peaks": 1,
+      "peak_bins": [
+       555
+      ],
+      "dips": 8,
+      "dip_bins": [
+       69,
+       67,
+       61,
+       62,
+       66,
+       69,
+       74,
+       65
+      ]
+     },
+     "700": {
+      "std": 2.007,
+      "peaks": 1,
+      "peak_bins": [
+       561
+      ],
+      "dips": 8,
+      "dip_bins": [
+       69,
+       68,
+       65,
+       65,
+       69,
+       71,
+       69,
+       70
+      ]
+     },
+     "900": {
+      "std": 1.993,
+      "peaks": 1,
+      "peak_bins": [
+       551
+      ],
+      "dips": 8,
+      "dip_bins": [
+       70,
+       71,
+       69,
+       61,
+       69,
+       65,
+       65,
+       69
+      ]
+     },
+     "990": {
+      "std": 2.009,
+      "peaks": 1,
+      "peak_bins": [
+       547
+      ],
+      "dips": 8,
+      "dip_bins": [
+       66,
+       67,
+       75,
+       56,
+       68,
+       67,
+       66,
+       62
+      ]
+     },
+     "995": {
+      "std": 2.016,
+      "peaks": 1,
+      "peak_bins": [
+       553
+      ],
+      "dips": 8,
+      "dip_bins": [
+       60,
+       67,
+       72,
+       63,
+       64,
+       68,
+       73,
+       67
+      ]
+     },
+     "998": {
+      "std": 1.992,
+      "peaks": 1,
+      "peak_bins": [
+       550
+      ],
+      "dips": 8,
+      "dip_bins": [
+       78,
+       71,
+       70,
+       62,
+       69,
+       64,
+       69,
+       59
+      ]
+     },
+     "999": {
+      "std": 1.998,
+      "peaks": 1,
+      "peak_bins": [
+       543
+      ],
+      "dips": 8,
+      "dip_bins": [
+       66,
+       79,
+       70,
+       67,
+       68,
+       67,
+       73,
+       69
+      ]
+     }
+    },
+    "corr": {
+     "900": [
+      -0.68,
+      0.97
+     ],
+     "950": [
+      -0.68,
+      0.97
+     ],
+     "996": [
+      -0.68,
+      0.97
+     ]
+    },
+    "phase_quarter": 3
+   },
+   "engine": {
+    "step-002-g1.8": {
+     "outcome": "completed",
+     "cycles_completed": 200,
+     "worst_energy_residual": 3.322890499759005e-13,
+     "energy_gains": 0,
+     "audit_all_pass": true,
+     "skip_and_tiny_counters": 0,
+     "slow_episodes": 0,
+     "mu": 0.0
+    },
+    "step-003-g1.775": {
+     "outcome": "completed",
+     "cycles_completed": 1000,
+     "worst_energy_residual": 9.91231437226017e-13,
+     "energy_gains": 0,
+     "audit_all_pass": true,
+     "skip_and_tiny_counters": 0,
+     "slow_episodes": 0,
+     "mu": 0.0
+    }
+   },
+   "cpu_hours_slurm": 19.909,
+   "new_step_files": [
+    {
+     "path": "step-002-g1.8/fields.npz",
+     "bytes": 5321639,
+     "sha256": "be8c0d14ce02d13eb289da39a254892d424499c512cc59eb1063b123360d7f7a"
+    },
+    {
+     "path": "step-002-g1.8/quantities.npz",
+     "bytes": 463434,
+     "sha256": "53d737b2bcfe95ffcef323eddbb33479061c2bebe6c002011ac5604e0b2335ef"
+    },
+    {
+     "path": "step-003-g1.775/fields.npz",
+     "bytes": 26612734,
+     "sha256": "5b848978a1842309149eae590e9c7209fe907ab5e36822629e3a2cac3bc93ff9"
+    },
+    {
+     "path": "step-003-g1.775/quantities.npz",
+     "bytes": 2306634,
+     "sha256": "47e5459e7d181129cfcc729695b13882503bddc26e067444939f98aec8e52be1"
+    }
+   ],
+   "loop_rule_note": "the job log says step 3 unsettled after 1000 cycles: that is the settle rule of tools/settle_ramp.py (not the judging rule here); the step ran its fixed 1000 cycles as registered",
+   "verdict": "patterned"
+  },
+  {
+   "job": "hatteras-168271",
+   "artifact": "A1010",
+   "input": "A0782",
+   "seed": 17,
+   "branch": "down",
+   "side": "from above",
+   "gamma": 1.775,
+   "start": "E0202 quench seed 17: squares from Gamma 2.2 dropped to 1.85 and held 400 cycles (input A0782); stepped to 1.8 (settled by the loop rule) then 1.775",
+   "prev_step": 2,
+   "new_step": 3,
+   "new_step_cycles": 1000,
+   "settle_step_1_8": {
+    "step": 2,
+    "cycles": 200,
+    "settled_by_loop_rule": true,
+    "A_last100": 1.3813,
+    "blocks50": [
+     1.383977,
+     1.380334,
+     1.382306,
+     1.38025
+    ],
+    "shape_last25": {
+     "k_peak": 3,
+     "wavelength": 33.3,
+     "psi2": 0.016,
+     "psi4": 0.996,
+     "psi6": 0.015,
+     "band_variance": 4.37199,
+     "shape": "squares",
+     "fields_sha256": "57d2df1897ab64631954ef31e2fd43acc1976a03b8f1e084d54256afed58a74a"
+    },
+    "verdict": "patterned",
+    "continuity_from_1_85": {
+     "max_abs_height_difference": 0.0,
+     "prev_field_time": 3449.0212523919454,
+     "new_field_time": 0.0
+    }
+   },
+   "continuity": {
+    "max_abs_height_difference": 0.0,
+    "prev_field_time": 1724.5106261959727,
+    "new_field_time": 0.0
+   },
+   "copied_checksums": {
+    "all_match": true,
+    "files": [
+     {
+      "path": "step-000-g2.2/fields.npz",
+      "sha256": "3e21143b7cb46f6a33daeaf3d7193c3627da0d50a50099546603228218b483e9",
+      "recorded": "3e21143b7cb46f6a33daeaf3d7193c3627da0d50a50099546603228218b483e9",
+      "match": true
+     },
+     {
+      "path": "step-000-g2.2/quantities.npz",
+      "sha256": "a6cd9f145bdc41df90f2053fb97e5d25ad9884c6986b5512cf13d906b99f95a8",
+      "recorded": "a6cd9f145bdc41df90f2053fb97e5d25ad9884c6986b5512cf13d906b99f95a8",
+      "match": true
+     },
+     {
+      "path": "step-001-g1.85/fields.npz",
+      "sha256": "1513fc3cab5d08ded84e486847938cd2bac1a2180482309f74de20cd49cfb2ad",
+      "recorded": "1513fc3cab5d08ded84e486847938cd2bac1a2180482309f74de20cd49cfb2ad",
+      "match": true
+     },
+     {
+      "path": "step-001-g1.85/quantities.npz",
+      "sha256": "7fdae020268a351c51474924156119a127c873ed6574d78782297dded2749e74",
+      "recorded": "7fdae020268a351c51474924156119a127c873ed6574d78782297dded2749e74",
+      "match": true
+     }
+    ],
+    "reference": "ledger/manifests/A0782-1.tsv"
+   },
+   "windows": {
+    "A_last100": 1.2914,
+    "A_600_800": 1.2904,
+    "A_800_1000": 1.2903
+   },
+   "blocks25": [
+    1.297,
+    1.2943,
+    1.2912,
+    1.2958,
+    1.2931,
+    1.29,
+    1.2963,
+    1.2904,
+    1.2906,
+    1.2926,
+    1.2907,
+    1.2917,
+    1.2902,
+    1.2901,
+    1.2908,
+    1.2918,
+    1.2882,
+    1.288,
+    1.2892,
+    1.2927,
+    1.2879,
+    1.2899,
+    1.2908,
+    1.2927,
+    1.2862,
+    1.2926,
+    1.2858,
+    1.293,
+    1.2894,
+    1.2901,
+    1.2911,
+    1.2939,
+    1.2888,
+    1.2912,
+    1.2891,
+    1.2875,
+    1.2886,
+    1.2953,
+    1.2924,
+    1.2887
+   ],
+   "slope_last400_D_per_100_cycles": 0.0005,
+   "shape_last25": {
+    "k_peak": 3,
+    "wavelength": 33.3,
+    "psi2": 0.022,
+    "psi4": 0.996,
+    "psi6": 0.022,
+    "band_variance": 3.84614,
+    "shape": "squares",
+    "fields_sha256": "bd24a3140c03eef6613c5401041b0106d4cf24b12497ea5694137e0fdebd360d"
+   },
+   "localized": {
+    "counts": {
+     "250": {
+      "std": 2.014,
+      "peaks": 1,
+      "peak_bins": [
+       553
+      ],
+      "dips": 8,
+      "dip_bins": [
+       71,
+       64,
+       71,
+       70,
+       63,
+       71,
+       67,
+       67
+      ]
+     },
+     "500": {
+      "std": 2.01,
+      "peaks": 1,
+      "peak_bins": [
+       562
+      ],
+      "dips": 8,
+      "dip_bins": [
+       65,
+       69,
+       68,
+       72,
+       68,
+       63,
+       67,
+       71
+      ]
+     },
+     "700": {
+      "std": 1.981,
+      "peaks": 1,
+      "peak_bins": [
+       562
+      ],
+      "dips": 8,
+      "dip_bins": [
+       66,
+       65,
+       68,
+       65,
+       66,
+       69,
+       68,
+       62
+      ]
+     },
+     "900": {
+      "std": 2.005,
+      "peaks": 1,
+      "peak_bins": [
+       539
+      ],
+      "dips": 8,
+      "dip_bins": [
+       70,
+       71,
+       67,
+       67,
+       68,
+       66,
+       72,
+       71
+      ]
+     },
+     "990": {
+      "std": 2.002,
+      "peaks": 1,
+      "peak_bins": [
+       553
+      ],
+      "dips": 8,
+      "dip_bins": [
+       67,
+       71,
+       64,
+       66,
+       65,
+       65,
+       62,
+       67
+      ]
+     },
+     "995": {
+      "std": 2.001,
+      "peaks": 1,
+      "peak_bins": [
+       554
+      ],
+      "dips": 8,
+      "dip_bins": [
+       65,
+       67,
+       67,
+       60,
+       72,
+       71,
+       66,
+       65
+      ]
+     },
+     "998": {
+      "std": 2.016,
+      "peaks": 1,
+      "peak_bins": [
+       551
+      ],
+      "dips": 8,
+      "dip_bins": [
+       69,
+       60,
+       70,
+       73,
+       67,
+       71,
+       67,
+       65
+      ]
+     },
+     "999": {
+      "std": 2.011,
+      "peaks": 1,
+      "peak_bins": [
+       565
+      ],
+      "dips": 8,
+      "dip_bins": [
+       66,
+       67,
+       58,
+       62,
+       69,
+       70,
+       71,
+       70
+      ]
+     }
+    },
+    "corr": {
+     "900": [
+      -0.68,
+      0.97
+     ],
+     "950": [
+      -0.68,
+      0.98
+     ],
+     "996": [
+      -0.68,
+      0.97
+     ]
+    },
+    "phase_quarter": 3
+   },
+   "engine": {
+    "step-002-g1.8": {
+     "outcome": "completed",
+     "cycles_completed": 200,
+     "worst_energy_residual": 3.516102774960803e-13,
+     "energy_gains": 0,
+     "audit_all_pass": true,
+     "skip_and_tiny_counters": 0,
+     "slow_episodes": 0,
+     "mu": 0.0
+    },
+    "step-003-g1.775": {
+     "outcome": "completed",
+     "cycles_completed": 1000,
+     "worst_energy_residual": 9.794019738159699e-13,
+     "energy_gains": 0,
+     "audit_all_pass": true,
+     "skip_and_tiny_counters": 0,
+     "slow_episodes": 0,
+     "mu": 0.0
+    }
+   },
+   "cpu_hours_slurm": 19.999,
+   "new_step_files": [
+    {
+     "path": "step-002-g1.8/fields.npz",
+     "bytes": 5321401,
+     "sha256": "57d2df1897ab64631954ef31e2fd43acc1976a03b8f1e084d54256afed58a74a"
+    },
+    {
+     "path": "step-002-g1.8/quantities.npz",
+     "bytes": 463434,
+     "sha256": "00a3e71e00a9496d8bba7b24438386e2584bddc479a304ee290e5a0875986961"
+    },
+    {
+     "path": "step-003-g1.775/fields.npz",
+     "bytes": 26611767,
+     "sha256": "bd24a3140c03eef6613c5401041b0106d4cf24b12497ea5694137e0fdebd360d"
+    },
+    {
+     "path": "step-003-g1.775/quantities.npz",
+     "bytes": 2306634,
+     "sha256": "d3266bd2a889fda34a035196c5ddad5fa525b35c73d4c4e818537a54464ef682"
+    }
+   ],
+   "loop_rule_note": "the job log says step 3 unsettled after 1000 cycles: that is the settle rule of tools/settle_ramp.py (not the judging rule here); the step ran its fixed 1000 cycles as registered",
+   "verdict": "patterned"
   }
  ],
  "seed1_reference": {
@@ -615,6 +1303,158 @@
     0.062,
     0.396
    ]
+  ],
+  "seed16_1.8": [
+   [
+    0,
+    0.049,
+    1.912,
+    2.135
+   ],
+   [
+    100,
+    0.047,
+    1.913,
+    2.132
+   ]
+  ],
+  "seed16_1.775": [
+   [
+    0,
+    0.048,
+    1.811,
+    2.006
+   ],
+   [
+    100,
+    0.05,
+    1.825,
+    2.002
+   ],
+   [
+    200,
+    0.046,
+    1.824,
+    2.009
+   ],
+   [
+    300,
+    0.046,
+    1.82,
+    2.001
+   ],
+   [
+    400,
+    0.049,
+    1.814,
+    1.998
+   ],
+   [
+    500,
+    0.047,
+    1.809,
+    2.002
+   ],
+   [
+    600,
+    0.044,
+    1.82,
+    2.001
+   ],
+   [
+    700,
+    0.047,
+    1.82,
+    2.003
+   ],
+   [
+    800,
+    0.05,
+    1.81,
+    2.003
+   ],
+   [
+    900,
+    0.052,
+    1.813,
+    2.003
+   ]
+  ],
+  "seed17_1.8": [
+   [
+    0,
+    0.048,
+    1.922,
+    2.135
+   ],
+   [
+    100,
+    0.051,
+    1.912,
+    2.134
+   ]
+  ],
+  "seed17_1.775": [
+   [
+    0,
+    0.049,
+    1.816,
+    2.007
+   ],
+   [
+    100,
+    0.047,
+    1.811,
+    2.005
+   ],
+   [
+    200,
+    0.05,
+    1.817,
+    2.003
+   ],
+   [
+    300,
+    0.047,
+    1.82,
+    2.002
+   ],
+   [
+    400,
+    0.046,
+    1.817,
+    2.0
+   ],
+   [
+    500,
+    0.048,
+    1.813,
+    2.002
+   ],
+   [
+    600,
+    0.05,
+    1.815,
+    2.0
+   ],
+   [
+    700,
+    0.045,
+    1.814,
+    2.003
+   ],
+   [
+    800,
+    0.047,
+    1.815,
+    2.0
+   ],
+   [
+    900,
+    0.047,
+    1.819,
+    2.003
+   ]
   ]
  },
  "extra_points": [
@@ -629,6 +1469,30 @@
    "gamma": 1.825,
    "A_last100": 0.0509,
    "what": "seed 3, from its flat 1.8 layer, 1000 cycles at 1.825 (E0276)"
+  },
+  {
+   "branch": "down",
+   "gamma": 1.8,
+   "A_last100": 1.38,
+   "what": "quench seed 16, squares from 1.85 settled 200 cycles at 1.8 (E0276)"
+  },
+  {
+   "branch": "down",
+   "gamma": 1.775,
+   "A_last100": 1.2918,
+   "what": "quench seed 16, from its 1.8 squares, 1000 cycles at 1.775 (E0276)"
+  },
+  {
+   "branch": "down",
+   "gamma": 1.8,
+   "A_last100": 1.3813,
+   "what": "quench seed 17, squares from 1.85 settled 200 cycles at 1.8 (E0276)"
+  },
+  {
+   "branch": "down",
+   "gamma": 1.775,
+   "A_last100": 1.2914,
+   "what": "quench seed 17, from its 1.8 squares, 1000 cycles at 1.775 (E0276)"
   }
  ],
  "snapshots": {
@@ -644,9 +1508,18 @@
   "tools/l0017_mode_amplitudes.py",
   "tools/l0017_quench_snapshots.py"
  ],
- "judgement_so_far": "Both from-below runs are flat at 1.825: prediction (a) holds for seeds 2 and 3. Outcome waits for the two from-above runs.",
+ "judgement_so_far": "Supported. From below, seeds 2 and 3 stay flat at 1.825 for 1000 cycles (as seed 1). From above, quench seeds 16 and 17 keep squares at 1.8 (settled, 200 cycles) and at 1.775 for 1000 cycles (last 100 cycles 1.2918 and 1.2914 D, band variance 3.86 and 3.85, 600-800 vs 800-1000 within 0.0015 D), as seed 1 (1.2936). Both states therefore persist at 1.775, 1.8 and 1.825 from three starting states each, at f* 0.27, no friction, one contact method (this engine without a long-contact method). \"Flat\" means no pattern at the square wavelength or shorter: all three from-below seeds carry a half-box undulation of about 0.4 D (50 D wavelength) that the registered amplitude measure leaves out by design and the shape tool labels stripes.",
  "artifacts": [
   "A1006",
-  "A1005"
- ]
+  "A1005",
+  "A1009",
+  "A1010"
+ ],
+ "snapshots_above": {
+  "png": "evidence/E0276-snapshots-above.png",
+  "svg": "evidence/E0276-snapshots-above.svg",
+  "json": "evidence/E0276-snapshots-above.json",
+  "note": "rows: seed 16 at 1.8 (settled) and 1.775 (1000 cycles), seed 17 the same; each map scaled to its own range; intact squares in every frame"
+ },
+ "judgement": "Supported. From below, seeds 2 and 3 stay flat at 1.825 for 1000 cycles (as seed 1). From above, quench seeds 16 and 17 keep squares at 1.8 (settled, 200 cycles) and at 1.775 for 1000 cycles (last 100 cycles 1.2918 and 1.2914 D, band variance 3.86 and 3.85, 600-800 vs 800-1000 within 0.0015 D), as seed 1 (1.2936). Both states therefore persist at 1.775, 1.8 and 1.825 from three starting states each, at f* 0.27, no friction, one contact method (this engine without a long-contact method). \"Flat\" means no pattern at the square wavelength or shorter: all three from-below seeds carry a half-box undulation of about 0.4 D (50 D wavelength) that the registered amplitude measure leaves out by design and the shape tool labels stripes."
 }
