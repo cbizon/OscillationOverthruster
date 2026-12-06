@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. I reproduced the new price exactly: at least about 15,000 CPU hours for the ten loops, about 13,000 of it below Gamma 2.3. I also reproduced the pilot's cycle costs and the square-lattice check, and all five points of my last review were answered. Chris should know two things the run did not say. First, at Gamma 1.7 the energy audit misses by more each cycle (3, then 5, then 6.5 percent at f* 0.44), the worst seen on this line, and that is where seven eighths of the loops' CPU will go. Second, the loops can only save a checkpoint at the end of a whole cycle, so at Gamma 1.7 each job that hits its time limit loses up to about half a day of work, as both pilot runs just did.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "The energy audit at Gamma 1.7 is the worst on the line and gets worse each cycle, and the run did not report it.",
+   "detail": "The two Gamma 1.7 pilot runs' audit files show the referee energy residual growing every cycle. At f* 0.44 the cycles miss balance by 3.1, 5.1 and 6.5 percent. At f* 0.27 the one finished cycle misses by 1.1 percent. Every cycle loses energy and none gains. The finished paper points ranged from 1.6 to 3.4 percent, and the running Gamma 5.0 point reaches 4.9. The pilot outcome, its evidence files, the note and the summary give costs only. The loops' registration says the audit is reported, not judged (the line's earlier ruling for grapenuts' spring contacts), so this is not a rule broken. But the holds below Gamma 2.3 are now about seven eighths of the price, and they are exactly where the audit is worst and still rising.",
+   "action": "Add the Gamma 1.7 and 2.2 pilot residuals, cycle by cycle, to the pilot evidence. Say in the line's state that the flat-layer holds carry the line's largest audit residuals. Include this in what Chris is weighing on the open question about running below Gamma 2.3."
+  },
+  {
+   "title": "Below about Gamma 2.0 the loops can lose about half a day of work each time a job hits its limit, far over the program's 30-minute rule.",
+   "detail": "The ramp tool's checkpoint interval is a whole number of cycles, and the loops save once a cycle. At Gamma 1.7 a cycle takes about 45,000 CPU seconds (12.5 hours) at f* 0.27. The pilot already showed what happens. When the one-day limit stopped them, the f* 0.27 run lost about 11.5 hours of an unfinished second cycle and the f* 0.44 run about 7.4 hours, so about 19 of the 48 CPU hours were thrown away. The loops run in 5-day jobs that are continued from their artifacts, so every continuation in the flat range will waste up to one cycle. Nothing in the progress notes or decisions mentions it. The loops reach Gamma 2.3 on the way down in a week or more, so there is time to fix it.",
+   "action": "Before any loop goes below Gamma 2.3, add checkpoints inside a cycle (by CPU time or by a fraction of a cycle) to the recorder or the ramp tool. Show that a run resumed from such a checkpoint matches the same run left uninterrupted. Or record a decision saying why the loss is accepted."
+  },
+  {
+   "title": "The '680 times' figure compares a single Gamma 1.7 cycle with a four-cycle average at Gamma 4.0 that includes start-up.",
+   "detail": "At f* 0.27 the ratio is 45,008 CPU seconds at Gamma 1.7 divided by 66.1 at Gamma 4.0. The 66.1 is the Gamma 4.0 run's four-cycle mean, which includes settling from the start lattice. The price tool's own Gamma 4.0 anchor is that run's last cycle, 97 seconds, and against it the ratio is about 460. The registration also said costs would be taken from cycles 3 and 4 because cycles 1 and 2 include settling, but at f* 0.27 only cycle 1 exists. The run calls the result a minimum and did not list that as a departure. Either ratio is far above the five times predicted, so the outcome stands.",
+   "action": "Quote the ratios against the same Gamma 4.0 cycle the price uses. In the outcome's departures, note that the f* 0.27 anchor is a first cycle, against the registered cycles 3 and 4."
+  },
+  {
+   "title": "The committed square-lattice check does not run in the project's own environment.",
+   "detail": "`uv run python tools/l0029_paper_points.py --fourier ...` fails at once. The tool imports matplotlib at the top, and matplotlib is not among the project's dependencies. I could only run the Fourier part by stubbing the import out. With the stub, it reproduces the evidence's numbers exactly. So the check is committed, but nobody can rerun it from the project as written. Minor.",
+   "action": "Import matplotlib only inside the drawing path, or add it to the project's dependencies."
+  },
+  {
+   "title": "The state still carries a running count, and the recorded end time is two minutes before the last commit.",
+   "detail": "The state's last statement ends 'The Gamma 5.0 point is at cycle 134 of 200', which will be stale within hours. The rest of the state is six statements, with the timestamped hold counts gone and the doubled 'at' fixed. 'Ended' is 05:23:26Z, 'taken just before the final commit', but that commit is stamped 05:25:27Z. Both minor.",
+   "action": "Drop running counts from the state. Take 'ended' after the final commit."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the run was started when two Hatteras jobs ended, so it had no 'Asked' items. It made or changed no claims.",
+  "All five points of the previous review were answered. The Fourier check is committed, Gamma 3.0 is now described as a lopsided square pair, the Gamma 5.0 residuals are reported, the time estimate follows the rate, and the state's typo and timestamped counts are fixed.",
+  "The two Gamma 1.7 pilot runs' mirrored summaries and audits match the outcome. At f* 0.27, one cycle took 45,008 CPU seconds at 15,803 events per sphere. At f* 0.44, three cycles took 59,707 seconds at 7,200, 9,866 and 14,644 events per sphere, which gives about 27,600 seconds for the third. Both jobs ended at the one-day limit after about 24 CPU hours each.",
+  "Rerunning the committed price tool gives exactly the recorded loop table: 15,025 CPU hours in total, 13,044 of it below Gamma 2.3. One loop on one core takes 113 days at f* 0.27 to 0.33, 65 at 0.38 to 0.57 and 9 at 0.65 to 0.84.",
+  "Both square-point height fields match their recorded checksums. The Fourier check reproduces the evidence exactly. At Gamma 3.0 the strongest wave carries about 10 percent of the power and its partner at right angles about 5 percent, ranking fifth. At Gamma 5.79 the partner carries a twentieth of the strongest wave's power.",
+  "The running Gamma 5.0 point's audit matches the evidence: 134 cycles, worst residual 4.9 percent, 58 cycles above 3.4 percent (all odd-numbered), and no energy gains. At its rate of about 670 seconds a cycle, about 12 hours remain, as stated. Its job has a 5-day limit, so it will finish.",
+  "The ten loops are 28 to 31 holds in, at Gamma 4.4 to 4.55, as the state and PROGRAM.md say. All eleven of the line's jobs are running.",
+  "The note and the state say what the evidence says, and both treat the price as a minimum. Both experiments belong to this line. No line was opened.",
+  "program check passes. The latest approval is from Dec 2, none in the last day. Weekly CPU is 2,544 of 10,000 hours (25 percent).",
+  "The data folder is 4.0 GB (limit 15) and 54 GB of disk is free (floor 40). The run left tmp empty, and nothing outside the program folders was written in its window. I removed my own fetches."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started two seconds after it was scheduled and finished in about twelve minutes, well inside its limit. It used seconds of local CPU, with all heavy work on Hatteras. The machine itself did not limit the science. The one-day job limit cut the two Gamma 1.7 pilot runs short, as the run says, and that is why the flat-layer price is only a minimum. Still waiting on jobs: the ten loops and the Gamma 5.0 paper point.",
+  "discrepancies": [
+   "The recorded end is 05:23Z, but the final commit is stamped 05:25Z.",
+   "Sleep and wake could not be checked: pmset is not available in this container, as the run noted."
+  ]
+ }
+}
