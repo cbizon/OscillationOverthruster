@@ -57,7 +57,35 @@ row: continue_loop.sh keeps it (it only removes steps with a non-completed
 ramp.jsonl row), and ramp.py (commit cc58ee7 on) resumes it from its last
 whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
-## Dec 5 07:51Z run (service timer) -- LATEST
+## Dec 6 08:02Z run (service timer) -- LATEST
+
+- All ten jobs RUNNING (program jobs 08:03Z); none ended, no artifact, nothing
+  labelled. Snapshots: `evidence/E0185/progress-20261206.json`,
+  `evidence/E0204/progress-20261206.json`, `evidence/E0185/f084-steps-20261206.json`,
+  `evidence/E0185/slow-cycle-20261206.json` (NEW tool
+  `tools/l0015_slow_cycle.py OUT NOTE LABEL=summary.json...`: gives write
+  time, hours since write; stretch "open" only if file < 15 min old -- the
+  checker's Dec 5 point. Always quote hours-since-write with stale files).
+- Long second cycle after a cheap first one, four frequencies:
+  0.27 (E0204, 4.55): cycle 1 0.086 h, cycle 2 FINISHED ~31.4 CPU-h (file
+  08:03Z, 2 cycles done, now in cycle 3). 0.38 (4.6): cycle 1 170 s, cycle 2
+  since Dec 3 21:16Z, ~59 h, no slow stretches. 0.44: 133.8 CPU-h at 08:03Z,
+  84 slow stretches (2.2% of CPU), one open, phase 0.8756. 0.50: 103.0 at
+  Dec 5 01:20Z write (30.7 h stale -> ~134), phase 0.920.
+- 0.84 down branch: 5.0 0.40, 4.75 3.34, 4.7 8.66 CPU-h (up: 0.62, 8.47,
+  18.68); in 4.65 down cycle 9 (4.8 h). Next 4.6 down (up cost 37.5).
+- Others: 0.33 4.9 cycle 16 (4.85 = 8.5); 0.57 4.75 cycle 24 (4.7 = 25.1);
+  0.74 4.7 cycle 15 (4.65 = 58.3); 0.65 4.6 cycle 22 (127.5 CPU-h, file
+  02:16Z); 0.30 4.55 cycle 21 (98.9, file 01:29Z).
+- Zero energy gains / audit failures anywhere.
+- Checker Dec 5 review: (1) 0.38 named in the expensive-cycle statement; (2)
+  stale-file times reported; (3) state shortened, positions moved here. Done.
+- Timer set for Dec 7 08:07Z. 7-day limit for E0185 jobs ~Dec 7 17:45Z (each
+  end starts the line): continue each from its own artifact
+  (`--input <artifact>:out/loop`, same command as logs/E0185-submit.sh), one
+  submit at a time; E0204 (167224) limit ~Dec 8 19:50Z.
+
+## Dec 5 07:51Z run (service timer)
 
 - All ten jobs RUNNING (program jobs 07:52Z); none ended, no artifact, nothing
   labelled. Snapshots: `evidence/E0185/progress-20261205.json`,

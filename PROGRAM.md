@@ -2189,6 +2189,20 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): long second cycle now at f* 0.27 (finished, ~31 CPU-h), 0.38, 0.44, 0.50; f* 0.84 back down at 4.65 (ran Dec 6 08:02Z)
+
+No job has ended, so there is no artifact and nothing new is labelled. A cheap
+first cycle followed by a day-long second one now shows at four frequencies:
+at f\* 0.27 (E0204, Gamma 4.55) the second cycle finished after about 31
+CPU-hours; at Gamma 4.6, f\* 0.38 has been in it about 59 hours, 0.44 133.8
+CPU-hours, 0.50 103.0 when its file was last written 31 hours earlier (so about
+134 now); none frozen (`evidence/E0185/slow-cycle-20261206.json`, new tool
+`tools/l0015_slow_cycle.py`, which gives each file's write time). f\* 0.84 is
+back down at 4.65; near 4.7 the way down cost under half the way up (8.7 against
+18.7 CPU-hours at 4.7). No energy gains or audit failures. The jobs reach the
+7-day limit about Dec 7 17:45Z; timer for Dec 7 08:07Z. Summary:
+`sessions/2026-12-06-L0015.json`.
+
 ### L0015 (nudge fast pass): f* 0.84 up to Gamma 7.0 and back to 5.6, cost peak at 4.6; slow 4.6 cycle at f* 0.44/0.50 neither finished nor frozen (ran Dec 5 07:51Z)
 
 No job has ended, so there is no artifact and nothing new is labelled. f\* 0.84

@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Timer check of the uncapped nudge loops (E0185) and the f* 0.27 continuation (E0204): all ten jobs still run, none has ended, so no new steps could be labelled. The cheap-then-expensive cycle near Gamma 4.6 now shows at four frequencies. At f* 0.27 the long cycle finished after about 31 CPU-hours, and at f* 0.38, 0.44 and 0.50 it is still running after about 59 to 134 hours. None has frozen and no step has an energy gain.",
+ "experiments": [
+  {
+   "experiment_id": "E0185",
+   "question": "Do all nudge loops finish up to Gamma 7.0 and back without the CPU cap, with the cost falling above 4.6 as the inelastic ball model predicts?",
+   "what_was_done": "Read every running loop's step summaries from the job mirror. A new script reports each file's write time, because a file can be hours older than the snapshot. (evidence/E0185/progress-20261206.json, evidence/E0185/slow-cycle-20261206.json, evidence/E0185/f084-steps-20261206.json)",
+   "result": "No loop has ended. At f* 0.38 the second cycle of Gamma 4.6 has run about fifty-nine hours, after a first cycle of three minutes. f* 0.44 has spent about one hundred and thirty-four CPU-hours in the same cycle. f* 0.50 had spent one hundred and three when its file was last written, thirty-one hours earlier, so about one hundred and thirty-four now. f* 0.84 has come back down to Gamma 4.65; near 4.7 its way down cost under half its way up (8.7 against 18.7 CPU-hours at 4.7). There are no energy gains or audit failures.",
+   "takeaway": "The expensive single cycle near Gamma 4.6 is not peculiar to two frequencies. Whether its cost is physics or the nudge is untested. The judgement waits for the loops to finish."
+  },
+  {
+   "experiment_id": "E0204",
+   "question": "Does the f* 0.27 loop, continued from Gamma 2.0 past its frozen 2.05 step, carry on cleanly?",
+   "what_was_done": "Read its step summaries from the job mirror. (evidence/E0204/progress-20261206.json, evidence/E0185/slow-cycle-20261206.json)",
+   "result": "It finished the second cycle of Gamma 4.55 after about thirty-one CPU-hours (the first took five minutes), and is in the third.",
+   "takeaway": "At least one of the long cycles does end, in about a day and a half of CPU."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When the loops finish, compare the long second cycle at Gamma 4.6 with the plain engine at one frequency (L0018), to tell physics from the nudge.",
+   "rationale": "It now appears at four frequencies and dominates the cost of the whole loop."
+  },
+  {
+   "direction": "Once f* 0.84 has passed 4.6 on the way down, compare costs per cycle on the way up and down from audit.json.",
+   "rationale": "Near 4.7 the way down costs about half the way up. Per-cycle costs would show whether this follows the pattern state rather than Gamma alone."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2542.2,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0018"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-06T08:02:34Z",
+  "actual_start": "2026-12-06T08:02:34Z",
+  "ended": "2026-12-06T08:13:35Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0185",
+    "reason": "Nine uncapped nudge loops on Hatteras. By design they take days to weeks, and they reach the 7-day cluster limit about Dec 7 17:45Z."
+   },
+   {
+    "experiment_id": "E0204",
+    "reason": "The f* 0.27 continuation is in Gamma 4.55 going up, then goes to 7.0 and back down."
+   }
+  ],
+  "limits_hit": "none. Weekly CPU is 2542.2 of 10,000 CPU-hours (25%, from program check), under 50%. This host runs Linux, so there is no pmset or uptime. Cores come from /proc/loadavg (load 1.6 on 40 cores), and sleep could not be checked. Memory: about 690 GB available. No local jobs ran. sequel-data is 4.0 GB and tmp is empty. scheduled_start is the time this run noted. The mirror was refreshed mid-run by another line's program jobs, so every snapshot was retaken at 08:05Z. Next timer: Dec 7 08:07Z. The summary is committed alone, after the records."
+ }
+}
