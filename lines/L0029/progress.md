@@ -72,6 +72,12 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   ten loops >= ~15,000 CPU-h (13,000 below Gamma 2.3); per loop >= 113 days
   (0.27-0.33), 65 (0.38-0.57), 9 (0.65-0.84). Evidence
   evidence/E0273-results.json. Pilot cost 56 CPU-h (estimated 30).
+  Checker review of Dec 5 12:41Z answered: `--fourier` added to
+  tools/l0029_paper_points.py; Gamma 3.0 = lopsided square pair ((1,-3)
+  10.4%, partner (3,1) 4.8%, rank 5); 5.79 stripes ((0,2) 26%, partner
+  1.3%). Gamma 5.0 residual so far: 58 of 134 cycles above 3.4%, all odd,
+  worst 4.9%, no gains (evidence/E0272-interim-2026-12-06.json). State's
+  doubled 'at' and timestamped hold counts fixed.
 
 ## Jobs in flight (Hatteras)
 
@@ -101,9 +107,10 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 1. `program jobs`. Paper points: when the last one (Gamma 5.0) ends, fetch
    fields.npz (`program fetch A....:out/run/fields.npz`) and redraw
    evidence/E0272-patterns.png with all seven (command below), compute the
-   correlations with `--stats`, write E0272's outcome. Paper for the last point: e flat f/2. Outcome: period at all, shape
+   correlations with `--stats` and the square check with `--fourier`, write E0272's outcome. Paper for the last point: e flat f/2. Outcome: period at all, shape
    at four, squares undecided at box 100 (state it so); residual range
-   over all seven.
+   over all seven; say Gamma 5.0 is above the others and in which cycles
+   (odd ones so far). Take 'ended' from the clock just before the final commit.
 2. Loops: mirror shows ramp.jsonl per loop; report holds done. Fields are
    only on Hatteras; to redraw the pinned diagram before a loop ends,
    consider a small analysis job next to the data, or wait for the

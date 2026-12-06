@@ -19,6 +19,15 @@ the eight start cycles c = n-11 ... n-4 (n the last completed cycle), so all
 three lags use the same eight starts and stay inside the run.  A pattern
 repeating every 2 cycles (f/2) gives about -1 at k=1 and +1 at k=2; every
 4 cycles (f/4), negative at k=2 and positive at k=4.
+
+       python tools/l0029_paper_points.py --fourier path/to/fields.npz
+prints, as JSON, a square-lattice check: the power spectrum of the height
+field at the picture's phase, summed over the last eight completed cycles,
+with each mode (m, n) (m and n whole waves across the box in x and y) folded
+together with (-m, -n).  It lists the six strongest modes with their share of
+the total power (mean removed), and for the strongest mode its partner at
+right angles with the same wavelength, (-n, m), with its share and rank.  A
+square pattern has the two about equal; stripes have a weak or no partner.
 """
 import sys
 
@@ -63,7 +72,45 @@ def stats(path):
     print(json.dumps(out))
 
 
+def fourier(path):
+    import json
+    d = np.load(path)
+    kept = list(d["kept_frames"])
+    per = len(kept)
+    f = d["field"]
+    frame, ncyc, _ = pick(d)
+    j = kept.index(frame)
+    nb = f.shape[1]
+    power = np.zeros((nb, nb))
+    for c in range(ncyc - 7, ncyc + 1):
+        h = f[1 + (c - 1) * per + j]
+        power += np.abs(np.fft.fft2(h - h.mean())) ** 2
+    k = np.fft.fftfreq(nb, 1.0 / nb).astype(int)
+    modes = {}
+    for a in range(nb):
+        for b in range(nb):
+            m, n = int(k[a]), int(k[b])
+            if (m, n) == (0, 0):
+                continue
+            key = max((m, n), (-m, -n))           # fold (m, n) with (-m, -n)
+            modes[key] = modes.get(key, 0.0) + float(power[a, b])
+    total = sum(modes.values())
+    ranked = sorted(modes, key=modes.get, reverse=True)
+    top = ranked[0]
+    partner = max((-top[1], top[0]), (top[1], -top[0]))
+    out = {"phase_of_32": int(frame), "cycles": [ncyc - 7, ncyc],
+           "strongest": [{"mode": list(m), "share": round(modes[m] / total, 3)} for m in ranked[:6]],
+           "partner_of_strongest": {"mode": list(partner), "share": round(modes[partner] / total, 3),
+                                    "rank": ranked.index(partner) + 1},
+           "partner_over_strongest": round(modes[partner] / modes[top], 2)}
+    print(json.dumps(out))
+
+
 def main():
+    if sys.argv[1] == "--fourier":
+        for path in sys.argv[2:]:
+            fourier(path)
+        return
     if sys.argv[1] == "--stats":
         for path in sys.argv[2:]:
             stats(path)
