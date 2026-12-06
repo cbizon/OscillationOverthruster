@@ -93,6 +93,24 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   for drawing (--fourier reproduced A0990 in `uv run`). Gamma 5.0 point:
   evidence/E0272-interim-2026-12-06-0815Z.json.
 
+- Dec 6 14:43Z run (started by E0272's last job, Gamma 5.0, ending; summary
+  sessions/2026-12-06-L0029-3.json): Gamma 5.0 f* 0.44 (A1013) drawn;
+  evidence/E0272-patterns.png now has all seven. (e) is flat (strongest
+  wave 4.4% of power; side-wall rims in alternate cycles) and the whole
+  layer repeats every 2 cycles (mean-height peaks 15.3 / 10.4). E0272
+  outcome written: supported (period 7/7, shape 5/7, squares undecided;
+  residual 1.6-5.2%, worst at 5.0, 91 odd cycles above 3.4%; 62.9 CPU-h).
+  Evidence evidence/E0272-results.json. Checker review of Dec 6 08:09Z
+  answered: tools/l0029_mirror_report.py now reports springs made, hard
+  collisions and residual per cycle (evidence/E0274-progress-2026-12-06-1448Z.json);
+  slowdown is soft spring contacts (term T0127), costly cycles tens to
+  hundreds of millions of springs vs 0.1-3 M at Gamma 4.3-4.4, hard 5-10x
+  (evidence/E0274-soft-contacts-2026-12-06.json); spent 292 vs priced 167
+  CPU-h by f* there; audit statement in state now covers all runs at
+  Gamma >= 4 (0-5.2%). Costliest cycle ~19,400 CPU s (f* 0.27, 4.5) > 4 h:
+  D0292 moves the sub-cycle checkpoint deadline to before the Dec 10
+  continuations.
+
 ## Jobs in flight (Hatteras)
 
 - E0274 loops (submitted 07:53-08:01Z Dec 5, 5-day limit): f* 0.84 168196,
@@ -111,43 +129,44 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 - E0274 at 05:15Z Dec 6: 31 holds done (0.84, 0.74, at Gamma 4.55), 30
   (0.65 0.57 0.50 0.44 0.33 0.27, at 4.5), 28 (0.38, 0.30, at 4.4)
   (count of step dirs minus the running one).
-- E0272 still running: 168165 (Gamma 5.0 f* 0.44): cycle 134 of 200 at
-  05:15Z Dec 6, about 672 CPU s a cycle, about 12 hours more. All others done and
-  drawn (A0980 A0982 A0985 A0986 A0989 A0990).
 - E0274 at 08:11Z Dec 6: 31 holds done (0.84, 0.74, running 4.55), 30
   (0.65 0.57 0.50 0.44 0.33 0.27, running 4.5), 29 (0.38), 28 (0.30);
   each loop about 20-24 CPU-h so far. Jobs end at the 5-day limit about
   08:00Z Dec 10.
-- E0272 168165 at 08:11Z Dec 6: cycle 152 of 200, 660 CPU s a cycle,
-  about 9 h left; worst residual 5.2%, 67 cycles above 3.4%, all odd.
-- Wake timer: Dec 6 17:33Z.
+- E0272 finished (all seven drawn; outcome written in the Dec 6 14:43Z run).
+- E0274 at 14:48Z Dec 6: 31 holds done (0.84, 0.74, 0.65, 0.44; running
+  4.55), 30 (0.57 0.50 0.33 0.27, running 4.5), 29 (0.38, 0.30, running
+  4.45). Each loop 25-31 CPU-h so far. Jobs end at the 5-day limit about
+  08:00Z Dec 10.
+- Wake timer: Dec 6 17:33Z (set by an earlier run).
 
 ## Next
 
-1. `program jobs`. Paper points: when the last one (Gamma 5.0) ends, fetch
-   fields.npz (`program fetch A....:out/run/fields.npz`) and redraw
-   evidence/E0272-patterns.png with all seven (command below), compute the
-   correlations with `--stats` and the square check with `--fourier`, write E0272's outcome. Paper for the last point: e flat f/2. Outcome: period at all, shape
-   at four, squares undecided at box 100 (state it so); residual range
-   over all seven; say Gamma 5.0 is above the others and in which cycles
-   (odd ones so far). Take 'ended' from the clock just before the final commit.
-2. Loops: mirror shows ramp.jsonl per loop; report holds done. Fields are
-   only on Hatteras; to redraw the pinned diagram before a loop ends,
-   consider a small analysis job next to the data, or wait for the
-   artifact at the 5-day limit. Label with tools/l0013_phase_survey.py and
+1. `program jobs`; report holds done with
+   `python3 tools/l0029_mirror_report.py loops evidence/E0274-progress-DATE.json`.
+2. Sub-cycle checkpoints (D0292, replacing D0289's deadline): build on
+   line/L0029 in tools/ramp.py or tools/gn_field_recorder.py (or grapenuts'
+   scripts/sequel_long_contact.py if the checkpoint has to be inside its
+   cycle loop) a checkpoint by CPU time (<= 30 min), and test that a run
+   resumed from one equals the uninterrupted run (small N, a few cycles).
+   Must be ready before the loops hit their 5-day limit (~Dec 10 08:00Z).
+   Then continue each loop: same command plus `--input A<artifact>:loop`
+   and a first step copying $ROBOROBO_IN/loop to $ROBOROBO_OUT/loop.
+   Without them, continue with whole-cycle checkpoints and state the loss
+   from the costliest cycle seen (now ~5.4 h).
+3. Reprice the climb with spent vs priced by f* (checker) once loops are
+   past Gamma 4.5 (tools/l0029_price.py anchors there are 5-80x low).
+4. Fields are only on Hatteras; to redraw the pinned diagram before a
+   loop ends, run a small analysis job next to the data, or wait for the
+   artifacts at the 5-day limit. Label with tools/l0013_phase_survey.py,
    draw with tools/l0029_phase_diagram.py.
-3. Sub-cycle checkpoints (D0289): build in tools/ramp.py or the recorder a
-   checkpoint by CPU time (<= 30 min), and test resumed == uninterrupted,
-   before any loop reaches Gamma 2.3 going down; else hold loops at 2.3.
-   Reprice the climb with tools/l0029_mirror_report.py once loops are past
-   Gamma 4.5 (the price's anchors there are 5-80x low).
-4. Open question to Chris (Dec 5): whether the loops should go below
+5. Open question to Chris (Dec 5): whether the loops should go below
    Gamma 2.3 at all. Default: they do, after the patterned range. Don't
-   re-ask; the Dec 6 repricing (about 13,000 of 15,000 CPU-h below 2.3)
-   is reported in that run's summary. The loops reach Gamma 2.3 on the way
-   down only after about 175 holds (81 up, 94 down); at the Dec 6 rate
-   near Gamma 4.5 (5-25 h a hold) that is weeks away. Answer the Gamma
-   1.7/2.2 audit residuals in the summary alongside this question.
+   re-ask. They reach Gamma 2.3 going down only after ~175 holds; weeks
+   away at present rates.
+6. Possible follow-up (proposed, not asked): is the soft-contact surge a
+   passing effect of the change in the two-cycle pattern near Gamma 4.5?
+   Watch the springs-made counts as the loops climb past 4.6.
 
 ## Notes
 

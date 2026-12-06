@@ -6,7 +6,9 @@ usage: python3 tools/l0029_mirror_report.py loops OUT.json
 loops: for each E0274 loop, holds finished, the hold now running, and per hold
        (last eight) Gamma, cycles done, CPU seconds per cycle and what the
        price (tools/l0029_price.py) assumed for it, events per
-       sphere per cycle (audit), worst referee residual.
+       sphere per cycle, soft spring contacts made and hard pair collisions
+       per cycle, and referee energy residual per cycle (all from audit.json),
+       worst referee residual.
 pilot: for each E0273 pilot run, Gamma, f*, and every cycle's referee energy
        residual and events per sphere, from its audit.json.
 """
@@ -35,6 +37,9 @@ def hold_row(step_dir):
         "cpu_seconds": round(s["cpu_seconds"], 1),
         "cpu_seconds_per_cycle": round(s["cpu_seconds"] / n, 1) if n else None,
         "events_per_sphere_by_cycle": [round(c["events_per_particle"], 1) for c in a],
+        "springs_made_by_cycle": [c["springs_made"] for c in a],
+        "hard_pair_collisions_by_cycle": [c["hard_pair"] for c in a],
+        "referee_residual_by_cycle": [round(c["referee_residual_rel"], 4) for c in a],
         "worst_referee_residual": s["worst_referee_residual"],
         "energy_gains": s["energy_gains"],
     }

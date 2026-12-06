@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the last paper-point run (Gamma 5.0, f* 0.44) finished. It gives a flat surface with the whole layer repeating every two cycles, as the 1998 paper shows, so grapenuts now matches the paper's period at all seven Figure 1 points and its pattern at five; the two square points stay not clearly square in this box. The checker's points were answered: the loops' slowdown near Gamma 4.5 is grapenuts' soft spring contacts, and since the costliest cycle now takes about five and a half CPU hours, checkpoints inside a cycle are due before the loops are continued at their limit around December 10.",
+ "experiments": [
+  {
+   "experiment_id": "E0272",
+   "question": "Does grapenuts reproduce the patterns at the seven simulated points of the 1998 paper's Figure 1, now that the last one (Gamma 5.0, f* 0.44) has finished?",
+   "what_was_done": "Fetched the last run's height fields, energy audit and bulk quantities, redrew the seven-point picture, and ran the committed correlation and square checks on all seven; checked the layer's mean height cycle by cycle for the two-cycle repeat the paper gives at this point.",
+   "result": "The last run finished its two hundred cycles with no slow stretch. Its surface carries no dominant wave (the strongest has about four percent of the power), apart from raised rims at the side walls in alternate cycles, and the whole layer repeats exactly every two cycles: its highest point in a cycle alternates between about fifteen and about ten sphere diameters. Over all seven points the period matches the paper everywhere, and the pattern at five: stripes, hexagons in two alternating phases, a flat layer, stripes, hexagons. The two points the paper calls squares are a lopsided square-like pair and stripes. Every cycle at every point misses the energy audit, all losses, by at most about one and a half to five percent depending on the point, worst at this last one, where all the big misses fall in the odd cycles; those cycles make about forty-seven times the soft spring contacts and eleven times the hard collisions of the even ones. The seven runs cost about sixty-three CPU hours against one hundred and twenty estimated.",
+   "takeaway": "The experiment is supported, exactly at its bar of five of seven shapes. One seed and one contact method, so these are pictures, not a physical result; the square points need a larger box to decide."
+  },
+  {
+   "experiment_id": "E0274",
+   "question": "Where does the cost go in the ten loops' slow stretch near Gamma 4.5, and how do they stand against their price?",
+   "what_was_done": "Added soft spring contacts made, hard collisions and the energy-audit miss per cycle to the committed mirror report tool and compared the costly and cheap cycles of each loop's last holds; summed spent against priced CPU hours by f*.",
+   "result": "All ten loops are at Gamma 4.45 to 4.55, twenty-nine to thirty-one holds done. In the costly cycles (every other one) they make tens to hundreds of millions of soft spring contacts against about a tenth of a million to three million a few holds earlier, while hard collisions rise only five to ten times; those cycles also miss the energy audit by about two to four percent against a tenth of a percent to one percent in the cheap ones. The costliest single cycle took about five and a half CPU hours (f* 0.27, Gamma 4.5, estimated from its event count). The loops have used about two hundred and ninety CPU hours against about one hundred and seventy priced: nearly four times over at high frequency, under twice at middle frequency, one to one and a third times at low frequency.",
+   "takeaway": "The slowdown is grapenuts' soft-contact path, at the same place the nudge loops met their wall at Gamma 4.4; whether it passes once the layer is past this change in its two-cycle pattern is not known yet. Losing a five-hour cycle when a job hits its limit is too much, so checkpoints inside a cycle are to be built before the loops are continued around December 10."
+  }
+ ],
+ "claims_changed": [],
+ "reviews_answered": [
+  {
+   "review": "reviews/2026-12-06-L0029-2.json",
+   "answers": [
+    "Audit statement: the line's state now gives the range over every grapenuts run at Gamma 4 and above (0 to 5.2 percent: up to 5.2 at the Gamma 5.0 paper point, up to 3.8 in the loops) and says the loops' misses rose through the slow stretch and sit in the costly, contact-heavy cycles; the flat layer's 1 to 7 percent comes from four-cycle pilot runs, as noted.",
+    "Cause of the slowdown: tools/l0029_mirror_report.py now reports springs made, hard pair collisions and residual per cycle; for the slow holds and the cheap holds before them, evidence/E0274-soft-contacts-2026-12-06.json. The state says the slowdown is soft spring contacts. Whether it passes after the pattern change is left to watching the counts past Gamma 4.6 (progress.md).",
+    "Checkpoint loss: the costliest cycle seen is about 19,400 CPU seconds, past the four-hour mark, so D0292 revisits D0289: checkpoints inside a cycle must be ready before the loops are continued at their 5-day limit, and any loss is stated from the costliest cycle seen.",
+    "Spent against priced: given by f* in the evidence and the state (about 290 against 170 CPU hours; 3.8 times over at f* 0.65 to 0.84, 1.6 to 1.8 at 0.38 to 0.57, 1.0 to 1.3 at 0.27 to 0.33), and will be given again at the repricing."
+   ]
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Build and test checkpoints inside a cycle for the grapenuts loops before December 10",
+   "rationale": "The costliest cycles now take about five and a half CPU hours and are still rising with Gamma; each job limit would otherwise lose up to that much, more than ten times the program's half-hour rule (D0292)."
+  },
+  {
+   "direction": "Watch whether the soft-contact surge near Gamma 4.5 passes as the loops climb on",
+   "rationale": "If it stays, the climb to Gamma 7.0 costs many times the price and the line should be repriced and perhaps reshaped; if it passes, it was the change in the two-cycle pattern, and the costly holds are a narrow band."
+  },
+  {
+   "direction": "Rerun the two square points in a box twice as wide",
+   "rationale": "At box width 100 only two to three wavelengths fit, too few to tell squares from stripes or a lopsided pair; a larger box would settle the two paper points left undecided."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2610.7,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.1,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-06T14:37:16Z",
+  "actual_start": "2026-12-06T14:43:28Z",
+  "ended": "2026-12-06T14:55:23Z",
+  "scheduled_start_note": "Taken as the time the job's artifact was recorded (A1013, 14:37:16Z), which triggered the run.",
+  "interruptions": [],
+  "interruptions_note": "None seen. Sleep and wake could not be checked: pmset is not available in this container.",
+  "cpu_hours": 0.0,
+  "cpu_hours_note": "Local work only: fetching seven small field files and running the drawing and checks took seconds. The Hatteras job that ended (E0272, 34.4 CPU hours) was recorded before this run started.",
+  "cores_available": 37,
+  "cores_note": "40 processors minus a load average of about 2.6 (/proc/loadavg; uptime is not installed).",
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0274",
+    "reason": "Ten loops on Hatteras, 29 to 31 holds of 213 done, slowed near Gamma 4.5; followed by later runs"
+   }
+  ],
+  "limits_hit": "none. Weekly CPU is 2,611 of 10,000 hours (26%), below the 50% warning.",
+  "ended_note": "Taken from the clock after the commit of all records; only this field was committed after it."
+ }
+}
