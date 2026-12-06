@@ -113,11 +113,12 @@ def quench_points():
 
 QCOL = "#b8860b"
 
-LOOP_CONT = {"E0145": ["E0228-results.json"], "E0163": ["E0230-results.json"], "E0147": ["E0231-results.json", "E0260-results.json", "E0270-results.json"]}
+LOOP_CONT = {"E0145": ["E0228-results.json"], "E0163": ["E0230-results.json"], "E0147": ["E0231-results.json", "E0260-results.json", "E0270-results.json", "E0276-results.json"]}
 CONT_NOTES = {"E0228-results.json": "way-down Gamma 2.0 point: last 100 of 1000 more cycles (E0228); the stripes melted",
               "E0230-results.json": "both Gamma 1.85 points: last 100 of 1000 more cycles on each branch (E0230); the gap held",
               "E0231-results.json": "way-up 1.8: last 100 of 1000 more cycles (E0231); filled triangles: seeds 2 and 3 at 1.8",
-              "E0260-results.json": "open triangles: seed 1 run 1000 cycles at a new Gamma, apex down from the way-down 1.8 squares (1.775, 1.75, 1.725), apex up from the way-up 1.8 flat layer (1.825) (E0260); the 1.75 triangle is the last 100 of 2000 cycles (E0270)"}
+              "E0260-results.json": "open triangles: seed 1 run 1000 cycles at a new Gamma, apex down from the way-down 1.8 squares (1.775, 1.75, 1.725), apex up from the way-up 1.8 flat layer (1.825) (E0260); the 1.75 triangle is the last 100 of 2000 cycles (E0270)",
+              "E0276-results.json": "filled triangles at 1.825: seeds 2 and 3 run 1000 cycles from their flat 1.8 layer (E0276)"}
 
 NOTES = {}
 
