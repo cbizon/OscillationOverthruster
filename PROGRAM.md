@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), the cost pilot is finished: the nearly flat layer costs about twice what was priced (ran Dec 6 05:13Z, started by two finished jobs)
+
+Session summary: `sessions/2026-12-06-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
+
+- The two Gamma 1.7 cost-pilot runs (E0273) ended at their 1-day limit: 45,000 CPU s for one cycle
+  at f* 0.27, and about 27,600 s for the third (still rising) at 0.44. The pilot's prediction
+  (Gamma 1.7 at least five times Gamma 4.0) holds: 54 to 680 times.
+- Repriced: the ten loops at least about 15,000 CPU hours (was 8,500), about 13,000 of it below
+  Gamma 2.3; a loop at f* 0.27 to 0.33 at least 113 days on one core (`evidence/E0273-results.json`).
+  The holds from Gamma 2.3 up are unchanged, about 2,000 CPU hours.
+- The ten loops (E0274) are 28 to 31 holds in, near Gamma 4.4 to 4.55 on the first climb. The last
+  paper point (Gamma 5.0) is at cycle 134 of 200.
+
 ### L0029 (fast pass, grapenuts), two more paper points: the paper's period at both, its squares not clearly (ran Dec 5 12:41Z, started by a finished job)
 
 Session summary: `sessions/2026-12-05-L0029-3.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
@@ -4124,6 +4137,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 6 05:13Z run:** follow the ten loops (E0274) and
+  continue each from its artifact at the 5-day limit; collect the last paper-point run (E0272,
+  Gamma 5.0, about 12 hours more) and write E0272's outcome (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 5 12:41Z run:** follow the ten loops (E0274);
   collect the last paper-point run (E0272, Gamma 5.0) and write E0272's outcome; collect the two
   Gamma 1.7 pilot runs (E0273) and rerun the price (`lines/L0029/progress.md`).

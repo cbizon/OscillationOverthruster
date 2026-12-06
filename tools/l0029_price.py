@@ -21,13 +21,13 @@ import sys
 
 # (Gamma, CPU s per cycle, source)
 ANCHORS = {
-    0.27: [(1.7, 13000.0, "E0273 hatteras-168169: no cycle finished after about 13,000 CPU s; a lower bound"),
+    0.27: [(1.7, 45008.0, "E0273 hatteras-168169: first cycle 45,008 CPU s (15,803 events per sphere); the second not finished after about 41,000 s more when the 1-day limit ended the job"),
            (2.2, 2452.0, "E0273 hatteras-168171: 4 cycles, steady at about 1,800 events per sphere"),
            (3.0, 145.4, "E0272 hatteras-168162: mean of 92 cycles"),
            (4.0, 97.0, "E0273 hatteras-168172: last cycle 255 events per sphere x 0.38 s"),
            (5.5, 225.0, "E0273 hatteras-168173: last cycle 414 events per sphere x 0.54 s"),
            (7.0, 136.0, "E0273 hatteras-168174: last cycle 389 events per sphere x 0.35 s")],
-    0.44: [(1.7, 12374.0, "E0273 hatteras-168175: first cycle, 7,200 events per sphere; the second not finished"),
+    0.44: [(1.7, 27575.0, "E0273 hatteras-168175: third cycle 14,644 events per sphere x 1.88 s (run mean); rising every cycle (7,200, 9,866, 14,644); the fourth not finished after about 26,600 s when the 1-day limit ended the job"),
            (2.2, 1005.0, "E0273 hatteras-168176: last cycle 781 events per sphere x 1.29 s (falling)"),
            (3.0, 59.4, "E0272 hatteras-168163: mean of 200 cycles"),
            (4.0, 69.7, "E0272 hatteras-168164 (f* 0.38): mean of 192 cycles"),

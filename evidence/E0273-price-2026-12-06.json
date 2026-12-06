@@ -1,0 +1,199 @@
+{
+ "what": "Rough price of one grapenuts fast-pass loop per f* (213 holds of 25 cycles, Gamma 1.7 to 7.0 and back by 0.05), split at Gamma 2.3 into the flat-layer holds and the rest",
+ "method": "Rough price of the grapenuts fast-pass loops (L0029) from measured costs per cycle.\n\nusage: python3 tools/l0029_price.py OUT.json\n\nCost per cycle (CPU seconds, one core) is known at a few Gamma for three\nfrequencies (the anchors below, each with its source).  Between anchors it is\ninterpolated linearly in log(cost) against Gamma.  Each of the ten f* takes\nthe anchors of the nearest measured f* in log f*.  A loop is the fast pass's\n213 holds of 25 cycles (Gamma 1.7 to 7.0 and back by 0.05).  The price is split\ninto the flat-layer part (holds below Gamma 2.3) and the rest.  One loop runs\non one core, so its CPU hours are also its wall hours.\n\nWhere a pilot run (E0273, four cycles from a fresh start) is used, the anchor\nis its last cycle's events per sphere times that run's CPU seconds per event\nper sphere, not the four-cycle mean (the low-Gamma runs were still rising).\nWhere a 200-cycle paper-point run (E0272) exists, its mean cost is used.",
+ "anchors": {
+  "0.27": [
+   {
+    "gamma": 1.7,
+    "cpu_seconds_per_cycle": 45008.0,
+    "source": "E0273 hatteras-168169: first cycle 45,008 CPU s (15,803 events per sphere); the second not finished after about 41,000 s more when the 1-day limit ended the job"
+   },
+   {
+    "gamma": 2.2,
+    "cpu_seconds_per_cycle": 2452.0,
+    "source": "E0273 hatteras-168171: 4 cycles, steady at about 1,800 events per sphere"
+   },
+   {
+    "gamma": 3.0,
+    "cpu_seconds_per_cycle": 145.4,
+    "source": "E0272 hatteras-168162: mean of 92 cycles"
+   },
+   {
+    "gamma": 4.0,
+    "cpu_seconds_per_cycle": 97.0,
+    "source": "E0273 hatteras-168172: last cycle 255 events per sphere x 0.38 s"
+   },
+   {
+    "gamma": 5.5,
+    "cpu_seconds_per_cycle": 225.0,
+    "source": "E0273 hatteras-168173: last cycle 414 events per sphere x 0.54 s"
+   },
+   {
+    "gamma": 7.0,
+    "cpu_seconds_per_cycle": 136.0,
+    "source": "E0273 hatteras-168174: last cycle 389 events per sphere x 0.35 s"
+   }
+  ],
+  "0.44": [
+   {
+    "gamma": 1.7,
+    "cpu_seconds_per_cycle": 27575.0,
+    "source": "E0273 hatteras-168175: third cycle 14,644 events per sphere x 1.88 s (run mean); rising every cycle (7,200, 9,866, 14,644); the fourth not finished after about 26,600 s when the 1-day limit ended the job"
+   },
+   {
+    "gamma": 2.2,
+    "cpu_seconds_per_cycle": 1005.0,
+    "source": "E0273 hatteras-168176: last cycle 781 events per sphere x 1.29 s (falling)"
+   },
+   {
+    "gamma": 3.0,
+    "cpu_seconds_per_cycle": 59.4,
+    "source": "E0272 hatteras-168163: mean of 200 cycles"
+   },
+   {
+    "gamma": 4.0,
+    "cpu_seconds_per_cycle": 69.7,
+    "source": "E0272 hatteras-168164 (f* 0.38): mean of 192 cycles"
+   },
+   {
+    "gamma": 5.0,
+    "cpu_seconds_per_cycle": 500.6,
+    "source": "E0272 hatteras-168165: mean of 26 cycles"
+   },
+   {
+    "gamma": 5.79,
+    "cpu_seconds_per_cycle": 136.4,
+    "source": "E0272 hatteras-168166 (f* 0.47): mean of 96 cycles"
+   },
+   {
+    "gamma": 7.0,
+    "cpu_seconds_per_cycle": 56.4,
+    "source": "E0273 hatteras-168179: four-cycle mean (last cycle lower)"
+   }
+  ],
+  "0.84": [
+   {
+    "gamma": 1.7,
+    "cpu_seconds_per_cycle": 3840.0,
+    "source": "E0273 hatteras-168180: last cycle 2,992 events per sphere x 1.28 s, still rising"
+   },
+   {
+    "gamma": 2.2,
+    "cpu_seconds_per_cycle": 77.0,
+    "source": "E0273 hatteras-168181: last cycle 222 events per sphere x 0.35 s"
+   },
+   {
+    "gamma": 4.0,
+    "cpu_seconds_per_cycle": 29.0,
+    "source": "E0273 hatteras-168183: four-cycle mean"
+   },
+   {
+    "gamma": 6.0,
+    "cpu_seconds_per_cycle": 42.5,
+    "source": "E0272 hatteras-168167: mean of 200 cycles"
+   },
+   {
+    "gamma": 7.0,
+    "cpu_seconds_per_cycle": 32.4,
+    "source": "E0272 hatteras-168168 (f* 0.75): mean of 200 cycles"
+   }
+  ]
+ },
+ "loops": [
+  {
+   "f_star": 0.27,
+   "anchors_from": 0.27,
+   "flat_layer_cpu_hours": 2404,
+   "rest_cpu_hours": 307,
+   "total_cpu_hours": 2710,
+   "wall_days_one_core": 112.9,
+   "rest_wall_days": 12.8
+  },
+  {
+   "f_star": 0.3,
+   "anchors_from": 0.27,
+   "flat_layer_cpu_hours": 2404,
+   "rest_cpu_hours": 307,
+   "total_cpu_hours": 2710,
+   "wall_days_one_core": 112.9,
+   "rest_wall_days": 12.8
+  },
+  {
+   "f_star": 0.33,
+   "anchors_from": 0.27,
+   "flat_layer_cpu_hours": 2404,
+   "rest_cpu_hours": 307,
+   "total_cpu_hours": 2710,
+   "wall_days_one_core": 112.9,
+   "rest_wall_days": 12.8
+  },
+  {
+   "f_star": 0.38,
+   "anchors_from": 0.44,
+   "flat_layer_cpu_hours": 1335,
+   "rest_cpu_hours": 226,
+   "total_cpu_hours": 1561,
+   "wall_days_one_core": 65.0,
+   "rest_wall_days": 9.4
+  },
+  {
+   "f_star": 0.44,
+   "anchors_from": 0.44,
+   "flat_layer_cpu_hours": 1335,
+   "rest_cpu_hours": 226,
+   "total_cpu_hours": 1561,
+   "wall_days_one_core": 65.0,
+   "rest_wall_days": 9.4
+  },
+  {
+   "f_star": 0.5,
+   "anchors_from": 0.44,
+   "flat_layer_cpu_hours": 1335,
+   "rest_cpu_hours": 226,
+   "total_cpu_hours": 1561,
+   "wall_days_one_core": 65.0,
+   "rest_wall_days": 9.4
+  },
+  {
+   "f_star": 0.57,
+   "anchors_from": 0.44,
+   "flat_layer_cpu_hours": 1335,
+   "rest_cpu_hours": 226,
+   "total_cpu_hours": 1561,
+   "wall_days_one_core": 65.0,
+   "rest_wall_days": 9.4
+  },
+  {
+   "f_star": 0.65,
+   "anchors_from": 0.84,
+   "flat_layer_cpu_hours": 164,
+   "rest_cpu_hours": 53,
+   "total_cpu_hours": 217,
+   "wall_days_one_core": 9.0,
+   "rest_wall_days": 2.2
+  },
+  {
+   "f_star": 0.74,
+   "anchors_from": 0.84,
+   "flat_layer_cpu_hours": 164,
+   "rest_cpu_hours": 53,
+   "total_cpu_hours": 217,
+   "wall_days_one_core": 9.0,
+   "rest_wall_days": 2.2
+  },
+  {
+   "f_star": 0.84,
+   "anchors_from": 0.84,
+   "flat_layer_cpu_hours": 164,
+   "rest_cpu_hours": 53,
+   "total_cpu_hours": 217,
+   "wall_days_one_core": 9.0,
+   "rest_wall_days": 2.2
+  }
+ ],
+ "ten_loops": {
+  "flat_layer_cpu_hours": 13044,
+  "rest_cpu_hours": 1984,
+  "total_cpu_hours": 15025
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "experiment_id": "E0273",
+ "line_id": "L0029",
+ "at": "2026-12-06T05:15:53Z",
+ "status": "final: all 15 pilot runs ended (13 completed 4 cycles; Gamma 1.7 at f* 0.27 and 0.44 ended at the 1-day Slurm limit, 1 and 3 cycles)",
+ "gamma_1_7_final": {
+  "f027": {
+   "job": "hatteras-168169",
+   "artifact": "A1007",
+   "cycles_completed": 1,
+   "cpu_seconds_cycle_1": 45008.5,
+   "events_per_sphere_cycle_1": 15802.7,
+   "note": "second cycle not finished in the remaining ~41,000 CPU s of the 24 h limit"
+  },
+  "f044": {
+   "job": "hatteras-168175",
+   "artifact": "A1008",
+   "cycles_completed": 3,
+   "cpu_seconds_3_cycles": 59707.0,
+   "events_per_sphere_by_cycle": [
+    7200.2,
+    9865.9,
+    14644.0
+   ],
+   "cpu_seconds_per_event_per_sphere": 1.883,
+   "cycle_3_cpu_seconds_estimate": 27575,
+   "note": "rising every cycle; fourth cycle not finished in the remaining ~26,600 CPU s"
+  }
+ },
+ "test": {
+  "prediction": "cost per cycle at Gamma 1.7 at least five times that at Gamma 4.0 at each f*",
+  "ratios": {
+   "0.27": {
+    "gamma_1_7": 45008,
+    "gamma_4_0": 66.1,
+    "ratio": 681
+   },
+   "0.44": {
+    "gamma_1_7_run_mean": 19902,
+    "gamma_1_7_cycle_3": 27575,
+    "gamma_4_0": 49.8,
+    "ratio_run_mean": 399,
+    "ratio_cycle_3": 553
+   },
+   "0.84": {
+    "gamma_1_7_run_mean": 1544,
+    "gamma_1_7_cycle_4": 3840,
+    "gamma_4_0": 28.7,
+    "ratio_run_mean": 54,
+    "ratio_cycle_4": 134
+   }
+  },
+  "verdict": "supported at all three f* (ratios 54 to 680)"
+ },
+ "price_before": {
+  "file": "evidence/E0273-price-2026-12-05.json",
+  "ten_loops_cpu_hours": 8500,
+  "flat_layer_cpu_hours": 6500
+ },
+ "price_now": {
+  "file": "evidence/E0273-price-2026-12-06.json",
+  "flat_layer_cpu_hours": 13044,
+  "rest_cpu_hours": 1984,
+  "total_cpu_hours": 15025,
+  "loops": [
+   {
+    "f_star": 0.27,
+    "anchors_from": 0.27,
+    "flat_layer_cpu_hours": 2404,
+    "rest_cpu_hours": 307,
+    "total_cpu_hours": 2710,
+    "wall_days_one_core": 112.9,
+    "rest_wall_days": 12.8
+   },
+   {
+    "f_star": 0.3,
+    "anchors_from": 0.27,
+    "flat_layer_cpu_hours": 2404,
+    "rest_cpu_hours": 307,
+    "total_cpu_hours": 2710,
+    "wall_days_one_core": 112.9,
+    "rest_wall_days": 12.8
+   },
+   {
+    "f_star": 0.33,
+    "anchors_from": 0.27,
+    "flat_layer_cpu_hours": 2404,
+    "rest_cpu_hours": 307,
+    "total_cpu_hours": 2710,
+    "wall_days_one_core": 112.9,
+    "rest_wall_days": 12.8
+   },
+   {
+    "f_star": 0.38,
+    "anchors_from": 0.44,
+    "flat_layer_cpu_hours": 1335,
+    "rest_cpu_hours": 226,
+    "total_cpu_hours": 1561,
+    "wall_days_one_core": 65.0,
+    "rest_wall_days": 9.4
+   },
+   {
+    "f_star": 0.44,
+    "anchors_from": 0.44,
+    "flat_layer_cpu_hours": 1335,
+    "rest_cpu_hours": 226,
+    "total_cpu_hours": 1561,
+    "wall_days_one_core": 65.0,
+    "rest_wall_days": 9.4
+   },
+   {
+    "f_star": 0.5,
+    "anchors_from": 0.44,
+    "flat_layer_cpu_hours": 1335,
+    "rest_cpu_hours": 226,
+    "total_cpu_hours": 1561,
+    "wall_days_one_core": 65.0,
+    "rest_wall_days": 9.4
+   },
+   {
+    "f_star": 0.57,
+    "anchors_from": 0.44,
+    "flat_layer_cpu_hours": 1335,
+    "rest_cpu_hours": 226,
+    "total_cpu_hours": 1561,
+    "wall_days_one_core": 65.0,
+    "rest_wall_days": 9.4
+   },
+   {
+    "f_star": 0.65,
+    "anchors_from": 0.84,
+    "flat_layer_cpu_hours": 164,
+    "rest_cpu_hours": 53,
+    "total_cpu_hours": 217,
+    "wall_days_one_core": 9.0,
+    "rest_wall_days": 2.2
+   },
+   {
+    "f_star": 0.74,
+    "anchors_from": 0.84,
+    "flat_layer_cpu_hours": 164,
+    "rest_cpu_hours": 53,
+    "total_cpu_hours": 217,
+    "wall_days_one_core": 9.0,
+    "rest_wall_days": 2.2
+   },
+   {
+    "f_star": 0.84,
+    "anchors_from": 0.84,
+    "flat_layer_cpu_hours": 164,
+    "rest_cpu_hours": 53,
+    "total_cpu_hours": 217,
+    "wall_days_one_core": 9.0,
+    "rest_wall_days": 2.2
+   }
+  ]
+ },
+ "cpu_hours_actual": 56.08,
+ "cpu_hours_estimated": 30,
+ "pilot_table": "evidence/E0273-pilot-final-2026-12-06.json",
+ "caveats": [
+  "Gamma 1.7 costs at f* 0.27 and 0.44 are still rising (or a single first cycle): the flat-layer price is a minimum.",
+  "Anchors at three f* only; the seven others take the nearest.",
+  "The 213 holds counted from 1.7 to 7.0 and back; the loops run 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280), the same holds."
+ ]
+}

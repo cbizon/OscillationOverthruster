@@ -63,6 +63,22 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   Timestamps: write them from `date -u` at the moment, never ahead; if
   one is wrong after a commit, append a correction, never edit.
 
+- Dec 6 05:13Z run (started by E0273's two Gamma 1.7 jobs ending TIMEOUT
+  at the 1-day limit; summary sessions/2026-12-06-L0029.json): E0273
+  outcome written (supported; ratios 54-680). 0.27: 1 cycle 45,008 s
+  (15,803 ev/sphere), cycle 2 unfinished; 0.44: 3 cycles 59,707 s, ev/sphere
+  7,200 / 9,866 / 14,644, cycle 4 unfinished. Price anchors in
+  tools/l0029_price.py raised; new price evidence/E0273-price-2026-12-06.json:
+  ten loops >= ~15,000 CPU-h (13,000 below Gamma 2.3); per loop >= 113 days
+  (0.27-0.33), 65 (0.38-0.57), 9 (0.65-0.84). Evidence
+  evidence/E0273-results.json. Pilot cost 56 CPU-h (estimated 30).
+  Checker review of Dec 5 12:41Z answered: `--fourier` added to
+  tools/l0029_paper_points.py; Gamma 3.0 = lopsided square pair ((1,-3)
+  10.4%, partner (3,1) 4.8%, rank 5); 5.79 stripes ((0,2) 26%, partner
+  1.3%). Gamma 5.0 residual so far: 58 of 134 cycles above 3.4%, all odd,
+  worst 4.9%, no gains (evidence/E0272-interim-2026-12-06.json). State's
+  doubled 'at' and timestamped hold counts fixed.
+
 ## Jobs in flight (Hatteras)
 
 - E0274 loops (submitted 07:53-08:01Z Dec 5, 5-day limit): f* 0.84 168196,
@@ -78,12 +94,12 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 - E0274 at 12:45Z Dec 5: about 25 holds done at f* 0.84 (at Gamma 4.25),
   22 (0.74), 18 (0.65), 16 (0.57), 15 (0.50), 13 (0.44), 10 (0.38),
   6 (0.33), 7 (0.30), 5 (0.27) (mirror step summaries minus one).
-- E0272 still running: 168165 (Gamma 5.0 f* 0.44): cycle 44 at 12:45Z Dec
-  5, about 670 CPU s a cycle, about two days more. All others done and
+- E0274 at 05:15Z Dec 6: 31 holds done (0.84, 0.74, at Gamma 4.55), 30
+  (0.65 0.57 0.50 0.44 0.33 0.27, at 4.5), 28 (0.38, 0.30, at 4.4)
+  (count of step dirs minus the running one).
+- E0272 still running: 168165 (Gamma 5.0 f* 0.44): cycle 134 of 200 at
+  05:15Z Dec 6, about 672 CPU s a cycle, about 12 hours more. All others done and
   drawn (A0980 A0982 A0985 A0986 A0989 A0990).
-- E0273 still running: 168169 (0.27, 1.7: no cycle after ~13,000 CPU s),
-  168175 (0.44, 1.7: 1 cycle, 12,374 s). When both end, write E0273's
-  outcome (rerun tools/l0029_pilot_cost.py and tools/l0029_price.py).
 - Wake timer: Dec 6 08:03Z.
 
 ## Next
@@ -91,16 +107,22 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 1. `program jobs`. Paper points: when the last one (Gamma 5.0) ends, fetch
    fields.npz (`program fetch A....:out/run/fields.npz`) and redraw
    evidence/E0272-patterns.png with all seven (command below), compute the
-   correlations with `--stats`, write E0272's outcome. Paper for the last point: e flat f/2. Outcome: period at all, shape
+   correlations with `--stats` and the square check with `--fourier`, write E0272's outcome. Paper for the last point: e flat f/2. Outcome: period at all, shape
    at four, squares undecided at box 100 (state it so); residual range
-   over all seven.
+   over all seven; say Gamma 5.0 is above the others and in which cycles
+   (odd ones so far). Take 'ended' from the clock just before the final commit.
 2. Loops: mirror shows ramp.jsonl per loop; report holds done. Fields are
    only on Hatteras; to redraw the pinned diagram before a loop ends,
    consider a small analysis job next to the data, or wait for the
    artifact at the 5-day limit. Label with tools/l0013_phase_survey.py and
    draw with tools/l0029_phase_diagram.py.
 3. Open question to Chris (Dec 5): whether the loops should go below
-   Gamma 2.3 at all. Default: they do, after the patterned range.
+   Gamma 2.3 at all. Default: they do, after the patterned range. Don't
+   re-ask; the Dec 6 repricing (about 13,000 of 15,000 CPU-h below 2.3)
+   is reported in that run's summary. The loops reach Gamma 2.3 on the way
+   down only after about 175 holds (81 up, 94 down), at least five more
+   days (30 holds a day so far; holds near Gamma 5 cost about 500 CPU s a
+   cycle at f* 0.44).
 
 ## Notes
 
