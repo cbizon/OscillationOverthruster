@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the two cost-pilot runs at Gamma 1.7 (the nearly flat layer) reached their one-day limit; their numbers are now in, the pilot's outcome is written and the loops are repriced. A cycle at Gamma 1.7 takes about 45,000 CPU seconds at f* 0.27 and about 27,600 (still rising) at 0.44, so the ten fast-pass loops now cost at least about 15,000 CPU hours instead of 8,500, and about 13,000 of those are the holds below Gamma 2.3. Nothing else needed doing: the loops and the last paper point are running normally.",
+ "experiments": [
+  {
+   "experiment_id": "E0273",
+   "title": "Cost pilot for the grapenuts fast pass at 60,000 spheres",
+   "question": "What does a cycle cost at each Gamma and frequency, so the fast-pass loops can be priced, and is the nearly flat layer at Gamma 1.7 much dearer than the patterned range?",
+   "what_was_done": "Fifteen four-cycle runs on Hatteras at three frequencies and five Gamma. The last two, at Gamma 1.7 for f* 0.27 and 0.44, ran until the one-day job limit stopped them; this run read their final numbers and redid the price with them.",
+   "result": "At f* 0.27 the first cycle took 45,008 CPU seconds and the second had not finished after about 41,000 more. At f* 0.44 three cycles finished, each slower than the last (7,200, then 9,866, then 14,644 events per sphere; the third about 27,600 seconds), and the fourth had not finished. That is 680 times the cost at Gamma 4.0 at f* 0.27, 400 to 550 times at 0.44 and 54 to 134 times at 0.84; the prediction of at least five times holds everywhere. The pilot used 56 CPU hours against 30 estimated.",
+   "takeaway": "The price of the ten loops rises from about 8,500 to at least about 15,000 CPU hours; the holds from Gamma 2.3 up are unchanged at about 2,000. A low-frequency loop (f* 0.27 to 0.33) now needs at least 113 days on its one core, a middle one (0.38 to 0.57) at least 65, a high one (0.65 to 0.84) about 9. It is still a minimum, because the cost at Gamma 1.7 was still rising when the runs stopped. This bears on the open question about going below Gamma 2.3: those holds are now about seven eighths of the price, not three quarters."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Price the flat-layer holds at the intermediate Gamma (1.8 to 2.2) at f* 0.27 and 0.44 before the loops reach them, with a few short runs started from the loops' own layers rather than a fresh lattice.",
+   "rationale": "The new price rests on one point at Gamma 1.7 and one at 2.2, with log interpolation between; the cost may rise steeply only near 1.7, which would change how long the flat-layer part really takes. The loops reach Gamma 2.3 on the way down in a week or more, so there is time."
+  },
+  {
+   "direction": "If Chris keeps the holds below Gamma 2.3, run the slowest loops' flat-layer part in two or more pieces in parallel (for example, the descending holds below 2.3 and the ascending ones from 1.7 started from the same checkpoint).",
+   "rationale": "A single core takes at least about 100 days for the flat part at f* 0.27 to 0.33; splitting it would shorten the wait to weeks at no extra CPU cost, though the ascending branch would then not follow on from the descending one exactly."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2487.51,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.0,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-06T05:13:00Z",
+  "actual_start": "2026-12-06T05:13:02Z",
+  "ended": "2026-12-06T05:17:48Z",
+  "interruptions": [],
+  "interruptions_note": "None seen. Sleep and wake could not be checked: pmset is not available in this container.",
+  "cpu_hours": 0.0,
+  "cpu_hours_note": "Local work only: reading mirrored files and redoing the price took seconds. Hatteras CPU for the two ended jobs (24.01 CPU-h for job 168169, 24.00 for job 168175) is in their job records.",
+  "cores_available": 37,
+  "cores_note": "40 processors minus a load average of 3.4 (/proc/loadavg; uptime is not installed).",
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0274",
+    "reason": "Ten loops of at least 9 to 113 days each on Hatteras, 28 to 31 holds of 213 done; followed by later runs"
+   },
+   {
+    "experiment_id": "E0272",
+    "reason": "The Gamma 5.0 paper point is still running on Hatteras (cycle 134 of 200, about 12 hours more)"
+   }
+  ],
+  "limits_hit": "Weekly CPU is 2,488 of 10,000 hours (25%), below the 50% warning. The one-day job limit stopped both Gamma 1.7 pilot runs before their fourth cycle, so the flat-layer cost is still a minimum."
+ }
+}
