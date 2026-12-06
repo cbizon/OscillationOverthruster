@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-05",
+ "line_id": "L0025",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account of the width 20 false overlap holds. I checked the replay numbers and the code change: a fixed step of about one ten-millionth of a time unit carried a resting pair past its next touch, to 2.4 times the round-off limit, and the new step cannot reach the limit. But 'repaired, and gone' claims more than the evidence shows. At width 20.5 the repaired run took a different path from cycle 269 and never reached the old stop, so that report was never tested. The same cause there rests on an estimate that lands only 0.07 percent past the limit. At width 20 the repair turned the false stop into a stall in which the run's event rate fell about a hundredfold and rounding holds rose from 71 to 46,473. That points at the repair's own short steps, and the repair is on by default with no switch.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "The one layer where the repair acted at the old fault now stalls, and the counts point at the repair itself, yet it is on by default with no switch.",
+   "detail": "On cluster node compute-6-1 the repaired width 20 run is identical to the old run through cycle 325. It then spends about 595 CPU seconds in cycle 326 and covers less than a hundredth of a cycle before the stall stop. Over the whole earlier run it averaged about 73,000 events per CPU second; in that cycle it managed about 590. In that cycle, searches for the next touch of a stuck ball rose from 19,223 (old run, up to its stop) to 796,334, and holds within round-off rose from 71 to 46,473. Over the whole run there are only 46,487 such holds, so nearly all of them happen in this one cycle. A step that 'cannot reach the limit' shrinks towards nothing as a pair sits near the limit, so this looks like a search crawling in tiny steps on a pair resting within round-off. The state calls the stall 'not yet traced', which is honest. But the decision (D0288) turns the change on by default with no switch, and the note says the fault is 'repaired, and gone'. The other stalls the line knows, which run millions of events, are a different picture.",
+   "action": "Do what 'next' already plans first. In the stalled cycle, count the iterations of the two stuck-ball searches and the step sizes they take. Name the pair. Say whether the old fixed step would have booked its touch correctly there. Until then, call the change a candidate repair in the state and the note. Either put it behind a switch, or record in D0288 that the group-freeze reruns depend on it."
+  },
+  {
+   "title": "The width 20.5 false report was never tested by the repair, and its cause there is shown only by an estimate at the very edge of the limit.",
+   "detail": "The repaired width 20.5 run first differs from the old one in cycle 269 and ends after 886 cycles, so it never reached cycle 1,229, where the old report was. 'With the change neither report occurs' is therefore true only because the run went elsewhere. The step-by-step replay at width 20.5 stopped at its horizon, not at the report, as the outcome says. The cause rests on a quadratic estimate: the fixed step lands at 5.053e-15 against a limit of 5.050e-15, which is 1.0007 times the limit. At width 20 the real path ended about a quarter shallower than the same estimate (6.2e-15 against 8.5e-15), because the pair's curvature eased along the step. The same easing at width 20.5 would leave the pair inside the limit, and then no report would be predicted. The line's state says 'two earlier stops ... cause found and repaired' as if both were shown.",
+   "action": "Rerun the width 20.5 replay with the horizon the reported search actually used, to the report itself, and record the gap the code computed at the reported time. Until then, write 'shown at width 20; at width 20.5 the run took another path and the same cause is likely but not shown'."
+  },
+  {
+   "title": "No count of how often the new step ran, and four of the six layers are identical to before.",
+   "detail": "The project rules ask, for a change under test, where its output first differs and how often the new code path ran. The first is given: cycle 326 at width 20, cycle 269 at width 20.5, and never on the other four layers or in the local pilot. The second is not counted anywhere. On the four unchanged layers, 'same cycles as before' means the change was either never reached or made no difference, and nothing records which.",
+   "action": "Add a counter for the new branch in the two search functions and report it per run in the reruns 'next' already plans."
+  },
+  {
+   "title": "Two earlier challenges are still open: the set constants at another driving condition, and per-setting outcomes.",
+   "detail": "The 8-collision count and the burst gap of one ten-millionth of a period are still tested only on the six layers they were chosen on. This is the fourth review to say so, and the item is again in 'next'. The first group-freeze experiment (E0277) is still recorded as inconclusive overall, although its own falsifier fired for setting 2. Its outcome could be followed by a per-setting outcome without editing the ledger. This run was busy with the more urgent false-overlap finding, which is a fair choice, but neither item was touched.",
+   "action": "Fold one other driving condition into the first many-seed batch, as before. Append a corrected per-setting outcome record for E0277."
+  },
+  {
+   "title": "Registration times were rewritten after commit, and one registration is dated after the commit that holds it.",
+   "detail": "The registrations of the two replay experiments (E0281, E0282) were first committed with times of 00:50 and 01:08, later than their commits at 00:38 and 00:45. A follow-up commit then changed the times in the ledger lines. The third registration (E0283) says 01:31, but it was committed at 01:28, before its job was submitted at 01:28:31 and before the local pilot. Every registration did reach git before its results, so pre-registration holds. But the ledger is meant to be append-only, and a registration time later than its own commit cannot be trusted as a time.",
+   "action": "Write the 'at' time from the clock when the record is written. If a time is wrong, append a correcting record rather than edit the line."
+  },
+  {
+   "title": "Pinned special case 18 tells the fault's history, and says 'gone' for both layers.",
+   "detail": "The pinned algorithm page should show the rule as it stands. Special case 18 also tells, in brackets, what the old fixed step did, on which node, after which cycles, and that it is 'gone with the present rule'. That is history, which belongs in the progress notes. 'Gone' is also untested at width 20.5 (see above).",
+   "action": "Keep the rule and the reason for it in plain words. Move the account of the two stops to the progress notes."
+  },
+  {
+   "title": "The state gives the energy removed at group freezes as 'up to 6e-4 of plate work', dropping the 8e-3 run the pinned page keeps.",
+   "detail": "The pinned page now gives one range per setting, as asked: setting 1 from 9e-6 to 6e-4, plus 8e-3 in a 2-cycle run on compute-13-1. The state's last statement says only 'up to 6e-4'.",
+   "action": "Use the pinned page's wording in the state, or say 'up to 6e-4, except one 2-cycle run at 8e-3'."
+  }
+ ],
+ "checked": [
+  "The run was started by the timer with no instruction and no 'Asked' items, so the empty answers are correct. It spent the night on the previous review's first finding and recorded that choice in a decision (D0288). The previous review asked for that work before more trial rules.",
+  "The previous review's challenges were answered or carried forward. The unconfirmed overlap stops were replayed and explained, and the summary's headline says it is a new fault, not the Dec 3 one. The state now says 'on a cluster node and on the local machine'. The first-cycle event counts per machine are in an evidence supplement. The four-of-six ranking is gone from the state. Special case 13 now says 'would land if nothing hit it'. The pinned page gives one energy range per setting.",
+  "The diagnosis at width 20 holds against the raw replay. The pair is a free ball on a stuck ball, at a squared gap of -1.1e-16, opening at 2.5e-8. The fixed step of 1.05e-7 lands at -6.2e-15, which is 2.4 times the limit of 2.6e-15. The same search with a longer horizon takes a shorter step and books the touch correctly.",
+  "The new step is the correct bound: it solves for the time at which the gap could first reach the round-off limit if its second derivative is at the search's bound. It is the same rule the general search already uses, and the code diff touches only those two functions.",
+  "Unchanged code on compute-6-1 reproduces both old stops cycle for cycle. All six repaired runs end on a stall or on an overlap the scan confirms (1.02 to 1.06 times the limit), so the registered falsifier did not fire.",
+  "The summary is honest that the local pilot tested nothing, and that the first cluster job landed on the wrong node type and timed out.",
+  "The cycle counts, overlap depths, step sizes and event counts in the summary match the evidence files.",
+  "Every file in the two local run folders and the twelve mirrored cluster outputs of the repair job matches its recorded checksum.",
+  "Cluster CPU adds up: 2.01 hours for the timed-out job and 3.42 for the repair job, 5.43 in all, as the summary says. With 0.29 local hours that makes 5.72. The weekly budget is at 25 percent, under the 50 percent warning.",
+  "No claims were proposed or changed, and no claim challenge is open on this line.",
+  "program check passes. The latest approval is from December 2, not the last day.",
+  "Free disk is 54 GB (floor 40) and the data folder is 4.0 GB (ceiling 15). The scratch folder is empty. Nothing was written outside the two program folders except the tool caches the harness uses."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started fourteen seconds after its timer and ended at 01:56, 80 minutes into its two-hour limit, with no jobs left in flight. The science was limited by the cluster, not the pod: the job's node cannot be chosen, and only one of the two node types reproduces the stops. That cost one wasted job (2 CPU hours) and about half an hour of waiting, until a ten-core request happened to land on the right node.",
+  "discrepancies": [
+   "The listed interruption, 00:53 to 01:27, is waiting for a cluster job, not a sleep or stall. There is no pmset on this Linux pod, as the run says.",
+   "Registration times in the ledger do not match their commit times (see findings)."
+  ]
+ }
+}
