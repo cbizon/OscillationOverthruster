@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0028",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "The line's timer started this run to read how far the two continued 3D runs had got through the slow stretches that cut the earlier 24-hour job short. Both stretches have ended by themselves, well before the plate lifts the pile, after 19 billion events (linear law) and 29 billion (paper's law). Both sped up before ending rather than slowing towards a fixed time, so they were finite stalls, not collapses. The linear-law 3D run then finished all 200 cycles; the paper's-law run is at cycle 160, inside another slow stretch, and the job is kept running for it.",
+ "experiments": [
+  {
+   "experiment_id": "E0275",
+   "question": "Inside the two 3D slow stretches that cut the earlier 24-hour job short, does simulated time keep advancing until the stretch ends (a long finite stall), or do the steps shrink towards a fixed time before the plate lifts the pile (a collapse)?",
+   "what_was_done": "Read the running job's mirrored progress logs and run summaries with a new reader. For each cycle it gives where the slow stretch started and where its last slow step was, the events and CPU it took, and the trend of simulated time advanced per five CPU minutes, with the slope's uncertainty. As the checker asked, the paper's-law run was also judged on the part after phase 0.8438 alone.",
+   "result": "Linear law: the stretch began at phase 0.925 of the cycle and its last slow step was at 0.938. It took 19 billion events and 15 CPU hours, well before the plate's lift-off at 1.032. Time advanced per window was three times larger in the last third of the stretch than in the first. The run then finished all 200 cycles at 05:09 on December 6, with a clean energy audit. Paper's law: the stretch began at phase 0.834 and its last slow step was at 0.870, after 29 billion events and 26 CPU hours. After phase 0.8438, time per window rose by a third, with a clear upward trend (about 12 standard errors once correlated neighbouring windows are allowed for). That run then passed three more long slow stretches, all ended before lift-off. It is now at cycle 160, inside a new stretch that began at phase 0.923. Over that stretch's first hour of steps, time per window has fallen by about a quarter. Nearly every collision in these stretches (99.998% or more) was slower than one hundred-millionth of a unit of speed.",
+   "takeaway": "Under both laws the 3D slow stretches are finite stalls: very expensive, from hours to a day of CPU each, but they end, and the engine gets through. They are not collapses the engine cannot pass. Whether the paper's-law run's new stretch also ends is open. Five of the stretches appear to end exactly on one of the referee's 32 frame times per cycle. That is how the referee keeps its books (it closes a slow episode at every frame), not a change in the simulation, so the last slow step is used as the end."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Once the paper's-law 3D run finishes, compare the 3D bulk under the two laws over all 200 cycles, not the 30 cycles the earlier job gave.",
+   "rationale": "The linear law's 3D centre of mass and kinetic energy differed by 1.6% and 5.3% over 30 cycles (3 to 4 standard errors). A full-length comparison says whether the linear law is acceptable in 3D, where it does not remove the slow stretches."
+  },
+  {
+   "direction": "Three-ball cut-out in the exact calculation: the tilted pair with the top ball's second support.",
+   "rationale": "The collapse, and the finding that it needs friction at the plate, are shown so far only for two balls cut out of the pile. Whether the real pile collapses the same way decides whether capture is needed at all."
+  },
+  {
+   "direction": "Measure how CPU per cycle in 3D is spread over the slow stretches.",
+   "rationale": "The linear-law 3D run spent about 28 of its 41 CPU hours in its seven longest slow stretches. A capture rule that ended them early would make the 3D layer affordable, and the size of the saving prices the fix."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2673.69,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.0,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0014",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-06T20:37:00Z",
+  "actual_start": "2026-12-06T20:37:41Z",
+  "ended": "2026-12-06T20:45:54Z",
+  "interruptions": [],
+  "cpu_hours": 0.01,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0275",
+    "reason": "Hatteras job 168263 is still running for the paper's-law 3D run (cycle 160, inside a new slow stretch); the linear-law run finished. Kept until the paper's-law run finishes 200 cycles or the 5-day limit, about 12:17Z Dec 10 (D0293). A timer starts the line at about 20:42Z Dec 7."
+   }
+  ],
+  "limits_hit": "None for the science in this run. This Linux worker has no pmset or uptime, so sleep and wake could not be checked; /proc/loadavg read 2.7 at the start against the worker's 2-CPU quota. scheduled_start is not given in the prompt, so it is taken as the minute the run began."
+ }
+}
