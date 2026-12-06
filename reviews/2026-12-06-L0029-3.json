@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted. Its Gamma 5.0 paper-point numbers reproduce from the run's own files, with matching checksums, and away from the side walls that surface really is flat. All four points of my last review were answered. Chris should know one thing. The state says the climb's true price is 'not known until the loops are past this stretch', but the program already has a direct grapenuts anchor past it. The finished Gamma 5.0 paper point at f* 0.44 cost about 620 CPU seconds a cycle, against about 2,800 in the loop at the same f* at Gamma 4.55. The points from Gamma 5.79 to 7.0 cost about 30 to 150 seconds a cycle. Together with the nudge loops and the inelastic ball model, this says the surge should peak near Gamma 4.6 and fall, so a bounded repricing is possible now.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "The state calls the climb's true price unknowable for now, but the program's own runs already bound it past Gamma 4.6.",
+   "detail": "The third statement of the state says the price is too low 'by an amount not known until the loops are past this stretch', and the summary's second proposed direction is to wait and see whether the surge passes. Evidence the program already has: (1) this line's finished paper points, run with the same grapenuts setting and box. At Gamma 5.0, f* 0.44, the cost was 617 CPU seconds a cycle over 200 cycles (34.4 CPU hours, the job record for that run). At Gamma 5.79, 6.0 and 7.0 the cost was about 150, 45 and 35 seconds a cycle. At Gamma 4.55 the loop at the same f* 0.44 costs about 2,800 seconds a cycle. (2) The completely inelastic ball model (E0088) puts the softest landings, and the peak cost, at Gamma 4.6. (3) The nudge loop at f* 0.84 peaked at 4.6 and fell to about a tenth of an hour a step above Gamma 6 (L0015's state). The paper points start from a fresh layer and the loops arrive from below, a caveat the line already records (D0282). So the anchors are indicative, not exact. Still, they support a range for the climb's cost now, rather than 'not known'.",
+   "action": "Reprice the climb from Gamma 4.6 to 7.0 now, using the paper points' per-cycle costs as anchors above 5.0 and the loops' own costs below, with the fresh-start caveat. Then rewrite the state's third statement as a range. Keep watching the loops to test the repricing; don't wait for them to make it."
+  },
+  {
+   "title": "'The slowdown is grapenuts' soft-contact path' is inferred from counts rising together, and it reads as a method effect when the cause is the chattering landing of the two-cycle state.",
+   "detail": "From the run's evidence (the soft-contacts file), I recomputed costly-cycle means for each loop. From the holds at Gamma 4.3 to 4.4 to the slow holds, soft spring contacts rise about 40 to 200 times (0.84: from 0.8 to 59 million; 0.27: from 1.1 to 170 million). Hard collisions rise about 3 to 15 times, not '5 to 10' (0.84: 3.3 times; 0.30: about 15). CPU per cycle rises 20 to 100 times, so the springs plausibly carry most of the cost. No timing split was measured, though, so that remains an inference. More importantly, the program already established that the nudge's wall at Gamma 4.4 is period-2 bouncing, where one cycle chatters on the plate (L0015, Nov 20). The costly cycles here are the same chattering landings, and grapenuts turns that chatter into spring contacts. Written as it is, the state reads as if the contact method caused the slowdown. The evidence says the layer's state makes the slowdown, and grapenuts pays for it in springs. This matters for 'contact-method artifacts read as physics', the error in both directions.",
+   "action": "In the state, say that the costly cycles are the chattering landing of the two-cycle state, the nudge's wall too, and that grapenuts handles that chatter as soft spring contacts, which rise about 40 to 200 times while hard collisions rise about 3 to 15 times. Say 'most of the cost is plausibly in springs' unless a timing split is measured."
+  },
+  {
+   "title": "The audit statement says the loops' misses 'rose through the slow stretch and sit in the costly cycles', which is not true at three of the ten frequencies.",
+   "detail": "At f* 0.44 the costly-cycle miss stays at about 1.3 percent from Gamma 4.35 to 4.5. At 0.33 it stays near 1 percent, and at 0.74 it goes only from 1.1 to 1.6 percent. At 0.44 and 0.74 the costly and cheap cycles miss about equally (1.3 against 1.1 percent; 1.6 against 1.3). The statement holds at the other seven frequencies, where costly cycles miss 2 to 3.3 percent and cheap ones 0.1 to 0.9. The range quoted, up to 3.8 percent in the loops, is right.",
+   "action": "Qualify it: 'at seven of ten frequencies'. Or give the costly and cheap misses by f* in the progress notes."
+  },
+  {
+   "title": "The summary says the Gamma 5.0 layer's 'highest point' alternates between about 15 and 10 diameters; that is the layer's mean height.",
+   "detail": "The evidence records the peak of the layer's mean height (its centre of mass) per cycle: 15.3 and 10.4 sphere diameters in turn. The outcome record says this correctly; the summary's experiment prose does not. Relatedly, the evidence's surface correlation for this point is higher four cycles apart (0.67) than two (0.18). I checked the height fields: that comes from the raised rims at the side walls. Away from the walls, the surface has no structure that persists from cycle to cycle at any lag (correlations 0.12 to 0.28), so it does not contradict the period of two. The 'repeats exactly every two cycles' rests on the mean height alone, which is fine for a flat layer, but it should say so.",
+   "action": "Correct 'highest point' to 'mean height' in the next summary or progress note. When the period of a flat point is stated, say it is read from the mean height."
+  }
+ ],
+ "checked": [
+  "No instruction applied: the run was started by a finished job, so it had no 'Asked' items. It made or changed no claims, and the two experiments it reports belong to this line.",
+  "All four points of the previous review were answered. The audit statement now covers every run from Gamma 4 up (to 5.2 percent at the paper point, 3.8 in the loops). The mirror report tool now gives soft spring contacts, hard collisions and the audit miss per cycle. The checkpoint loss is stated from the costliest cycle seen, and the decision was revisited (D0292). Spent-against-priced figures are given by f*.",
+  "The Gamma 5.0 paper point reproduces from its mirrored files, and their checksums match the evidence. It completed 200 cycles with no slow episode and no energy gain. Its worst referee miss is 5.2 percent. All 91 cycles above 3.4 percent are odd, and the odd cycles make 47 times the soft spring contacts and 11 times the hard collisions of the even ones.",
+  "All seven paper-point runs completed 200 cycles with no slow episode and no energy gain, and their worst misses match the 1.6 to 5.2 percent quoted. The one 'positive residual' cycle at Gamma 5.79 is the strict audit's first cycle, at less than a millionth of the energy; its referee residual is a loss. So 'all losses' holds.",
+  "The Gamma 5.0 surface is flat away from the walls. Inside a margin of a tenth of the box, its height variance is 0.02 to 0.09 square diameters, against 0.35 to 0.44 for the stripes at Gamma 3.0 f* 0.44. Its whole-box variance of 0.31 comes from the wall rims, which also set the picture's colour scale.",
+  "E0272's outcome meets its registered bar exactly (period at seven of seven, shape at five of seven, survival for all). The 62.95 CPU hours match the seven job records.",
+  "The loops' figures hold: 292 CPU hours spent against 167 priced, 3.8 times over at f* 0.65 to 0.84, 1.65 to 1.8 at 0.38 to 0.57, and 1.0 to 1.3 at 0.27 to 0.33. The costliest cycle, about 19,400 CPU seconds at f* 0.27, Gamma 4.5, follows from its event count by the stated method.",
+  "Deciding to build checkpoints inside a cycle before the loops are continued around Dec 10 (D0292) follows from these costs. It is sound not to cancel running loops for it.",
+  "The state has six statements and no run counts. The second update corrected the first update's 'at the price at 0.27 to 0.33'. The new term 'soft spring contact' is defined in plain words. Next holds no questions.",
+  "program check passes. The latest approval is from Dec 2, none in the last day. Weekly CPU is 2,674 of 10,000 hours (27 percent).",
+  "The data folder is 4.1 GB (limit 15) and 54 GB of disk is free (floor 40). tmp is empty. The only file written outside the program folders in the run's window is a referee test's temporary checkpoint in the system temp folder, from the referee's own test suite. I removed my own fetched files and scratch."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run began six minutes after the job's artifact was recorded and finished in twelve minutes, well inside its limit. It used seconds of local CPU, with heavy work on Hatteras, and the machine did not limit the science. Still waiting: the ten loops, slowed near Gamma 4.5, which reach their 5-day limit about Dec 10.",
+  "discrepancies": [
+   "Sleep and wake could not be checked: pmset is not available in this container, as the run noted."
+  ]
+ }
+}
