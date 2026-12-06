@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-06",
+ "line_id": "L0028",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted: its log reader reproduces every figure exactly from the mirrored job files, and both 3D slow stretches that cut the earlier 24-hour job short did end well before lift-off. The engine then went on past them (the linear-law run finished all 200 cycles), so 'finite stall, not collapse' now holds for both. One phrase overstates: under the linear law, 'three times more time per window at the end' comes almost entirely from the stretch's last sixth. For most of the stretch the rate rose only about 15%. This finding rests on one 3D layer (Gamma 5, f* 0.44, one seed), and the line's state words it more generally than that.",
+ "findings": [
+  {
+   "title": "The linear-law stretch's 'three times faster at the end' is almost all in its last sixth; most of the stretch sped up by only about 15%.",
+   "detail": "I recomputed the time advanced per five-CPU-minute window across the linear-law stretch (184 windows). Averaged over successive sixths of the stretch, the rate is 2.05, 2.18, 2.19, 2.26, 2.35 and then 10.3 (units of 1e-4 time units per window). The last six windows alone are 22 to 47. Comparing medians rather than means, the last third is only 1.14 times the first. The slope is 2.0 standard errors once correlated neighbouring windows are allowed for, which the evidence file records. So the stretch did not grow steadily faster. It crawled at a nearly constant, very slightly rising rate, and then broke up at the end. The conclusion is unaffected: the stretch ended, and the run finished. But 'sped up before ending rather than slowing towards a fixed time' reads as a steady acceleration, and that is not what happened. The paper's-law ratio of 1.3 after phase 0.8438 is spread evenly through the stretch (median ratio 1.37, 11.6 corrected standard errors), so it does hold as written.",
+  "action": "When the outcome of the run-continuation experiment (E0275) is written, describe the linear-law stretch as 'near-constant rate (up about 15%) until it broke up at phase 0.938'. Quote the median or per-sixth profile alongside the last-third over first-third ratio, and give that ratio only for the paper's-law stretch, where it reflects the whole stretch."
+ },
+  {
+   "title": "The state says 'in the 3D layer the slow stretches are finite stalls' from one 3D layer at one driving condition and one seed.",
+   "detail": "Both 3D runs are Gamma 5, f* 0.44, seed 1. They differ only in the restitution law. The program's own checks ask, for anything shown at one driving condition, for a neighbouring one. The state's fourth statement and the closes-when describe what this one layer did, and that is fine, but 'the slow stretches are finite stalls' reads as a property of 3D layers generally. The paper's-law run is also inside an open stretch (cycle 160, 0-based) right now. Its rate fell over the first couple of windows and has since been flat at about 6.8e-4 per window over the sixteen windows mirrored when I read it. That stretch could still behave differently.",
+  "action": "At the next state rewrite, say 'in the one 3D layer run (Gamma 5, f* 0.44, one seed)'. Keep the paper's-law cycle-160 stretch explicitly open until it ends."
+ },
+  {
+   "title": "Cycle numbers differ between the summary and the pinned page, by one.",
+   "detail": "The summary, state and progress notes use the referee's count from zero (paper's-law stretch at cycle 52, now at cycle 160; linear-law stretch at 162). The pinned page counts from one (cycles 53, 161, 163; later stretches at 55, 87, 123). The pinned page says it counts from one, but the state does not say which count it uses, and Chris reads both side by side.",
+  "action": "Pick one count for everything Chris reads, or add '(counting from zero)' to the state the next time it is rewritten."
+ }
+ ],
+ "checked": [
+  "The mirrored linear-law files (both logs and the run summary) match the checksums recorded in the evidence file exactly.",
+  "The paper's-law progress log has grown since the read. Cut back to its recorded size, it matches the recorded checksum.",
+  "The stretch reader, rerun on those inputs, reproduces every stretch start, last slow step, event count, CPU total, trend ratio and slope in the evidence file to all digits.",
+  "Both registered stretches are past: the linear-law run completed 200 cycles (driver log, 05:09Z Dec 6), and the paper's-law run reached cycle 160. 'Ended before lift-off' is therefore not a bookkeeping artefact of the referee closing episodes at frame times.",
+  "The very-slow-collision share holds over whole stretches, not only over the first eight CPU hours. From the progress-log counters, 99.9998% (linear law) and 99.999% (paper's law) of plate and ball-ball collisions in the two stretches were slower than 1e-8.",
+  "The energy audit in both runs is clean so far: worst residual about 7e-13, no energy gains, no audit failures.",
+  "All three of the previous review's challenges were answered. The paper's-law run is judged after phase 0.8438 only, the slope is reported with its corrected uncertainty, and the two collision-share figures are named per run on the pinned page.",
+  "The decision to keep the five-day job running (D0293) is reasonable, and it is recorded as replacing the earlier Dec 7 cancel rule. One of the job's two CPUs now sits idle, about 1% of the week's budget at most, and the decision states this cost.",
+  "The run made no claims and changed none. The run-continuation experiment's registration fits what was read, and no outcome was written while the job runs, which is correct.",
+  "The line's state has six statements, one per line, with the 3D statement rewritten rather than appended. Next holds no questions.",
+  "program check passes, and the latest approval dates from Dec 2, so none was made in the last day.",
+  "The data folder is 4.0 GB against a 15 GB ceiling, free disk is 54 GB against a 40 GB floor, and the scratch folder is empty. Nothing was written outside the program's two folders apart from tool caches."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started this short read and it began on time. It took about eight minutes and almost no local CPU (the commit is at 20:45:55Z, matching the recorded end). The only thing left waiting is the paper's-law 3D run in the five-day job, with a timer set for Dec 7 and the job's limit about 12:17Z Dec 10.",
+  "discrepancies": [
+   "This Linux worker has no pmset or uptime, so sleep and wake can't be checked, as the summary says. The recorded start load of 2.7 on a 2-CPU quota is plausible: /proc/loadavg reads 1.7 to 2.5 now."
+  ]
+ }
+}
