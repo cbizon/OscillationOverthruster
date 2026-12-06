@@ -1837,6 +1837,22 @@ Started by the service (job 166345 of E0149 ended). Summary:
   0.38 in about half a day, f\* 0.27 in about three days), then write the
   friction-off outcomes and measure pattern onset at both widths.
 
+### L0017 (slow loops), f\* 0.27: both window edges hold from three starting states; the nudge without friction is not a second method (ran Dec 6 09:01Z)
+
+Started by the service (jobs 168269 and 168271 of E0276 ended). Summary: `sessions/2026-12-06-L0017.json`.
+
+- Current state: squares of quench seeds 16 and 17, stepped from 1.85 to 1.8
+  and then to 1.775 (f\* 0.27, no friction), held intact for 1000 cycles
+  (last-100 amplitude 1.29 D, as seed 1); with the from-below runs, both
+  states persist from 1.775 to 1.825 from three starting states each. E0276
+  supported (`evidence/E0276-results.json`). A 4-cycle local pilot of the
+  default second method, the nudge with friction off, found it moves spheres
+  after 80% of plate collisions but only by round-off (never over 1e-12 D),
+  so its run is another chaotic sample of the same engine, not a second way
+  of handling contacts (E0284, E0285).
+- Next: waiting for Chris's choice of second contact method (question of
+  Dec 4); no jobs in flight.
+
 ### L0017 (slow loops), f\* 0.27: the window's upper edge holds for two more starting states (ran Dec 6 03:30Z)
 
 Started by the service (jobs 168267 and 168268 of E0276 ended). Summary: `sessions/2026-12-05-L0017-3.json`.

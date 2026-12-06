@@ -19,6 +19,37 @@ about 20% hysteresis for squares (low f) and little or none for stripes.
 
 ## Done (newest first)
 
+- **Dec 6 09:01Z run (started by job 168269 ending; 168271 ended during it).**
+  Collected the from-above E0276 jobs: seed 16 = **A1009** (19.909 CPU-h),
+  seed 17 = **A1010** (19.999). 1.8 settled at 200 cycles, patterned
+  (1.380 / 1.381, band var 4.37); 1.775 for 1000 cycles **patterned**
+  (last100 1.2918 / 1.2914, 600-800 vs 800-1000 within 0.0015, band var
+  3.86 / 3.85, slope +0.0007 / +0.0005), intact squares (k=3, modes
+  (2,2),(-2,2)). Job log "unsettled after 1000 cycles" = settle_ramp's own
+  rule, not the judging rule. Continuity exact 1.85->1.8 and 1.8->1.775;
+  4 copied files each match A0780 / A0782 manifests. Engine clean.
+  **E0276 outcome: supported** (edges hold from three starting states each).
+  evidence/E0276-results.json final (4 runs, extra_points incl. 1.8 and 1.775
+  down), E0276-snapshots-above.*. Amplitude plot: filled down triangles now
+  point down (script fix), E0276 note extended.
+  - **E0284 / E0285 (local, nudge pilot, default of the Dec 4 question).**
+    From A1009's 1.85 checkpoint stepped to 1.8, friction off, 4 cycles.
+    Nudge (branch method/nudge-count = method/nudge + write-only counters
+    c14/c15, worktree sequel-data/worktrees/nudge-count) moves a sphere after
+    ~80% of plate events (806k-822k of 1.01-1.03 M a cycle), never > 1e-12 D;
+    energy added 1.7e-15 of plate work. Local main-engine control does NOT
+    reproduce the hatteras run bit for bit (differs within cycle 1, before any
+    restart: machine arithmetic) -> E0284 inconclusive by its void control;
+    E0285: local control repeat identical; nudge differs from frame 1, max bin
+    diff 1.3 D cycle 1, ~2 D after (same as local-vs-cluster). Conclusion: the
+    nudge without friction is not a second method here. Tool
+    tools/l0017_nudge_pilot.py (run / counting-engine / compare). A1011, A1012.
+    NB the referee needs --engine to be a git checkout.
+  - Checker Dec 5 (run 3): finding 1 ('flat' = no pattern at square
+    wavelength or shorter; half-box undulation ~0.4 D in all three seeds)
+    written into E0276's outcome and evidence judgement; finding 2 ('ended'
+    taken after the last commit) applied.
+
 - **Dec 6 03:30Z run (started by jobs 168267, 168268 ending).** Collected
   the two from-below E0276 jobs. seed 2 = **A1006** (job 168267, 14.48 CPU-h),
   seed 3 = **A1005** (job 168268, 14.449 CPU-h); seeds read from summary.json.
@@ -205,16 +236,7 @@ chaotically.
 
 ## Jobs in flight (Hatteras)
 
-| experiment | job | what | input | expected |
-| --- | --- | --- | --- | --- |
-| E0276 from above | 168269 | quench seed 16 squares 1.85 -> 1.8 (settle) -> 1.775, 1000 cycles (steps 2, 3) | A0780 | ~25-30 CPU-h, at cycle 650/1000 of 1.775 at Dec 6 03:35Z, ends ~09:30Z |
-| E0276 from above | 168271 | quench seed 17, same | A0782 | same |
-
-All commit 32d3e52. Judge each by E0260's rule on its last step; also check
-from-above 1.8 step is patterned (flat there would falsify too). Copied
-checksums: build {"files":[{path,sha256}]} from ledger/manifests/<input>-1.tsv
-(paths from "step-") and pass as REF to tools/l0017_continuation.py
-(PREV = 1 from below; from above PREV = 2, NEW = 3, and compare steps 0-1 only).
+None.
 
 ## Moon et al. (2004), read this run (for L0021, L0022)
 
@@ -227,14 +249,16 @@ zlib scan in tmp (Greek symbols lost).
 
 ## Next
 
-1. Collect the two from-above E0276 jobs when they end (above); the
-   from-below half is collected (flat, flat). Outcome when both are in;
-   merge the from-above runs into evidence/E0276-results.json `runs`
-   (keep `extra_points`; from-above points are branch down).
-2. Second-contact-method check (question asked Dec 4, unanswered; default:
-   the nudge branch with friction off, first a pilot counting how often it
-   acts at f* 0.27, Gamma 1.8; if it never acts, it is not a second method).
-3. A physical-result claim at f* 0.27 only after 1 and 2.
+1. Waiting for Chris's choice of second contact method (question of Dec 4,
+   still open). Its default (nudge, friction off) is done: it acts only at
+   round-off (E0284, E0285), so it is not a second method. Other options
+   named in the question: a newer contact method from another line, or the
+   1998 C code in 3D.
+2. A physical-result claim at f* 0.27 only after 1.
+3. Optional if asked: repeat the outer bounds (squares die at 1.75, form at
+   1.85: one run each) from the E0276 starting states; and the checker's
+   suggestion of a 200 D box at 1.825 from below if the half-box undulation
+   matters.
 4. L0021 (Moon check) and L0022 (friction) are proposed; they run when
    Chris activates them.
 
