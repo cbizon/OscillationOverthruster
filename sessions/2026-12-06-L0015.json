@@ -6,18 +6,18 @@
  "headline": "Timer check of the uncapped nudge loops (E0185) and the f* 0.27 continuation (E0204): all ten jobs still run, none has ended, so no new steps could be labelled. The cheap-then-expensive cycle near Gamma 4.6 now shows at four frequencies. At f* 0.27 the long cycle finished after about 31 CPU-hours, and at f* 0.38, 0.44 and 0.50 it is still running after about 59 to 134 hours. None has frozen and no step has an energy gain.",
  "experiments": [
   {
-   "id": "E0185",
+   "experiment_id": "E0185",
    "question": "Do all nudge loops finish up to Gamma 7.0 and back without the CPU cap, with the cost falling above 4.6 as the inelastic ball model predicts?",
-   "did": "Read every running loop's step summaries from the job mirror. A new script reports each file's write time, because a file can be hours older than the snapshot.",
-   "happened": "No loop has ended. At f* 0.38 the second cycle of Gamma 4.6 has run about fifty-nine hours, after a first cycle of three minutes. f* 0.44 has spent about one hundred and thirty-four CPU-hours in the same cycle. f* 0.50 had spent one hundred and three when its file was last written, thirty-one hours earlier, so about one hundred and thirty-four now. f* 0.84 has come back down to Gamma 4.65; near 4.7 its way down cost under half its way up (8.7 against 18.7 CPU-hours at 4.7). There are no energy gains or audit failures.",
-   "means": "The expensive single cycle near Gamma 4.6 is not peculiar to two frequencies. Whether its cost is physics or the nudge is untested. The judgement waits for the loops to finish."
+   "what_was_done": "Read every running loop's step summaries from the job mirror. A new script reports each file's write time, because a file can be hours older than the snapshot. (evidence/E0185/progress-20261206.json, evidence/E0185/slow-cycle-20261206.json, evidence/E0185/f084-steps-20261206.json)",
+   "result": "No loop has ended. At f* 0.38 the second cycle of Gamma 4.6 has run about fifty-nine hours, after a first cycle of three minutes. f* 0.44 has spent about one hundred and thirty-four CPU-hours in the same cycle. f* 0.50 had spent one hundred and three when its file was last written, thirty-one hours earlier, so about one hundred and thirty-four now. f* 0.84 has come back down to Gamma 4.65; near 4.7 its way down cost under half its way up (8.7 against 18.7 CPU-hours at 4.7). There are no energy gains or audit failures.",
+   "takeaway": "The expensive single cycle near Gamma 4.6 is not peculiar to two frequencies. Whether its cost is physics or the nudge is untested. The judgement waits for the loops to finish."
   },
   {
-   "id": "E0204",
+   "experiment_id": "E0204",
    "question": "Does the f* 0.27 loop, continued from Gamma 2.0 past its frozen 2.05 step, carry on cleanly?",
-   "did": "Read its step summaries from the job mirror.",
-   "happened": "It finished the second cycle of Gamma 4.55 after about thirty-one CPU-hours (the first took five minutes), and is in the third.",
-   "means": "At least one of the long cycles does end, in about a day and a half of CPU."
+   "what_was_done": "Read its step summaries from the job mirror. (evidence/E0204/progress-20261206.json, evidence/E0185/slow-cycle-20261206.json)",
+   "result": "It finished the second cycle of Gamma 4.55 after about thirty-one CPU-hours (the first took five minutes), and is in the third.",
+   "takeaway": "At least one of the long cycles does end, in about a day and a half of CPU."
   }
  ],
  "claims_changed": [],
@@ -52,7 +52,7 @@
  "run_conditions": {
   "scheduled_start": "2026-12-06T08:02:34Z",
   "actual_start": "2026-12-06T08:02:34Z",
-  "ended": "2026-12-06T08:09:28Z",
+  "ended": "2026-12-06T08:13:35Z",
   "interruptions": [],
   "cpu_hours": 0.0,
   "cores_available": 38,
