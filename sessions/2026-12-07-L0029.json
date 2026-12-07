@@ -9,15 +9,15 @@
    "experiment_id": "E0274",
    "question": "Where are the ten grapenuts hysteresis loops, and what does the rest of their climb cost?",
    "what_was_done": "Read the loops' small files from the mirror (the report tool was fixed to read a step that has just started) and priced the rest of the climb to Gamma 7.0 as a range: below Gamma 5.0 from each loop's own present cost under three assumptions about where the cost peaks, above 5.0 from the finished paper-point runs of this line, which started from a fresh layer.",
-   "what_happened": "In the day since the last look each loop finished about one 25-cycle step; they are at Gamma 4.45 to 4.6. The cost per cycle is still rising at 4.6 (about 1.6 times the step before at the two highest frequencies), so the surge seen since 4.5 has not peaked yet. Cycles average one to two and a half CPU hours. Together the loops have used about 430 CPU hours against about 170 the old price gave for the same cycles. The rest of the climb costs about 1,900 CPU hours if every loop is at its peak now, about 12,000 if the rise continues to Gamma 4.7, and about 30,000 if the cost then stays high until 4.95; the slowest loop would need 12, 115 or 305 days on one core. No energy gains; the audit's worst miss in the loops is still about 3.8 percent.",
-   "what_it_means": "The checker expected the cost to peak near Gamma 4.6, as in the earlier nudge loops; at 4.6 it has not yet. Until the loops pass the peak the price stays a wide range, and the 'fast pass' may take months rather than weeks. Chris is asked whether to shorten the holds through this stretch."
+   "result": "In the day since the last look each loop finished about one 25-cycle step; they are at Gamma 4.45 to 4.6. The cost per cycle is still rising at 4.6 (about 1.6 times the step before at the two highest frequencies), so the surge seen since 4.5 has not peaked yet. Cycles average one to two and a half CPU hours. Together the loops have used about 430 CPU hours against about 170 the old price gave for the same cycles. The rest of the climb costs about 1,900 CPU hours if every loop is at its peak now, about 12,000 if the rise continues to Gamma 4.7, and about 30,000 if the cost then stays high until 4.95; the slowest loop would need 12, 115 or 305 days on one core. No energy gains; the audit's worst miss in the loops is still about 3.8 percent.",
+   "takeaway": "The checker expected the cost to peak near Gamma 4.6, as in the earlier nudge loops; at 4.6 it has not yet. Until the loops pass the peak the price stays a wide range, and the 'fast pass' may take months rather than weeks. Chris is asked whether to shorten the holds through this stretch."
   },
   {
    "experiment_id": "E0286",
    "question": "Can a grapenuts run be checkpointed inside a cycle and resumed exactly, so that a killed loop loses minutes rather than a whole costly cycle?",
    "what_was_done": "Added to grapenuts' long-contact script (on a new branch) a checkpoint taken at a recorded frame once a set amount of CPU time has passed, carrying the cycle's energy-audit starting values. Ran a small system (2,400 spheres, Gamma 4.5) once uninterrupted and once killed seven times at random moments and resumed each time.",
-   "what_happened": "All seven resumes were from inside a cycle, and the resumed run equals the uninterrupted one bit for bit in every output. A first version differed only in one bookkeeping total of the engine's per-contact work, because that scratch record was never saved in checkpoints (whole-cycle ones included); saving it fixed it. The new code demonstrably ran: with it, the run departs from the old code's run right after the first checkpoint inside a cycle, because saving rebuilds the event list.",
-   "what_it_means": "The loops can be continued at their Dec 10 limit with a checkpoint every 20 CPU minutes, meeting the program's 30-minute rule. The price: where checkpoints fall picks which of many equivalent chaotic trajectories a loop follows, so a loop can be resumed exactly but not re-run bit for bit from scratch."
+   "result": "All seven resumes were from inside a cycle, and the resumed run equals the uninterrupted one bit for bit in every output. A first version differed only in one bookkeeping total of the engine's per-contact work, because that scratch record was never saved in checkpoints (whole-cycle ones included); saving it fixed it. The new code demonstrably ran: with it, the run departs from the old code's run right after the first checkpoint inside a cycle, because saving rebuilds the event list.",
+   "takeaway": "The loops can be continued at their Dec 10 limit with a checkpoint every 20 CPU minutes, meeting the program's 30-minute rule. The price: where checkpoints fall picks which of many equivalent chaotic trajectories a loop follows, so a loop can be resumed exactly but not re-run bit for bit from scratch."
   }
  ],
  "claims_changed": [],
@@ -31,8 +31,8 @@
  "questions": [
   {
    "question": "The loops now spend one to three days on each 25-cycle step near Gamma 4.5 to 4.6, and the cost is still rising. Should the holds through this slow stretch stay at 25 cycles, as in every earlier pass, or be shortened (say to 10 cycles between Gamma 4.4 and 5.0, on the way up and down)?",
-   "why": "At 25 cycles the climb alone takes the slowest loop between about two weeks and ten months, and the way down crosses the same stretch again; shortening the holds there changes the protocol from the earlier passes, which only Chris can decide.",
-   "default": "Keep 25 cycles a hold, unchanged from the earlier passes, and keep reporting the cost."
+   "why_it_matters": "At 25 cycles the climb alone takes the slowest loop between about two weeks and ten months, and the way down crosses the same stretch again; shortening the holds there changes the protocol from the earlier passes, which only Chris can decide.",
+   "default_if_unanswered": "Keep 25 cycles a hold, unchanged from the earlier passes, and keep reporting the cost."
   }
  ],
  "questions_closed": [],
@@ -58,8 +58,7 @@
   "disk_gb": {
    "spent": 4.0,
    "limit": 15
-  },
-  "note": "Weekly CPU 27 percent, below the 50 percent warning. The ten loops add about 240 CPU hours a day on Hatteras."
+  }
  },
  "open_blockers": [
   "B0010",
@@ -76,7 +75,7 @@
   "scheduled_start": "2026-12-07T05:11:00Z",
   "scheduled_start_note": "Started by this line's timer; the exact firing time is not recorded here, so the time noted at start is used.",
   "actual_start": "2026-12-07T05:11:42Z",
-  "ended": "ENDED",
+  "ended": "2026-12-07T05:33:00Z",
   "interruptions": [],
   "interruptions_note": "None seen. Sleep and wake could not be checked: pmset is not available in this container.",
   "cpu_hours": 0.1,
@@ -94,5 +93,6 @@
    }
   ],
   "limits_hit": "none. The resume test used a small system by design."
- }
+ },
+ "budget_note": "Weekly CPU 27 percent, below the 50 percent warning. The ten loops add about 240 CPU hours a day on Hatteras."
 }
