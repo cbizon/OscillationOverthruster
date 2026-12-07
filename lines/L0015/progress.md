@@ -32,7 +32,8 @@
 - **E0287:** checkpoints inside a cycle resume exactly (six kills, bit for
   bit). DEPARTURE (checker Dec 7): registered for 3 cycles, ran 12 so that
   saves and resumes fell inside cycles; pass condition unchanged.
-- **E0288:** loops continued with checkpoints inside a cycle (every 20 CPU min).
+- **E0288:** loops continued with checkpoints inside a cycle (every 20 CPU min);
+  cancelled Dec 7 19:54Z for E0291 (same + snapshots).
 - **E0289 (Dec 7 18:40Z, checker's challenge):** do those saves change cycle
   cost? 10 seeds, small system (2,400 spheres, Gamma 4.6, f* 0.44, 12 cycles).
   Save after every chunk vs unchanged: geometric-mean ratio 0.92 (95% 0.78 to
@@ -43,77 +44,80 @@
   D0296: keep the saves; read restarted cycle cost as a second sample only
   within that margin. Evidence `evidence/E0289-results.json`, data A1025.
 
-## Jobs in flight (Hatteras, 7-day limit, 1 CPU, 4G; all E0288 unless said)
+## E0291 (Dec 7 19:50-20:50Z run): snapshots ON from Dec 7 ~20:00Z
+
+E0290 found no step since Nov 30 kept height snapshots (SEQUEL_FIELD_FRAMES
+unset). D0297 done this run: local pilot (evidence/E0291/pilot.json, A1033)
+shows snapshots kept from a resume that switches them on. All nine E0288
+jobs cancelled 19:54Z (artifacts A1034-A1042, state in
+evidence/E0291/at-cancel-20261207.json; last save 2-17 min old, no slow
+stretch open) and continued with logs/E0291-submit.sh (= E0288-submit.sh +
+`export SEQUEL_FIELD_FRAMES=0,8,16,24` inside bash -c, experiment E0291).
+Resume check (evidence/E0291/resume-check-20261207.json): 0.44, 0.50, 0.33,
+0.38, 0.57 carried on from their saves (CPU and saves continued, not zero);
+0.30, 0.65, 0.74, 0.84 had not saved again yet: CONFIRM next run.
+NOT YET CONFIRMED on the cluster: snapshots kept. Check counters.json of the
+first step completed after the switch: field_recorder.fields_kept > 0 and
+kept_frames [0,8,16,24] (0.33 at 5.05 and 0.57 at 4.85 finish first).
+continue_loop.sh only removes steps with a ramp.jsonl row that isn't
+'completed'; a killed/cancelled step has no row, so ramp.py resumes it from
+checkpoint.npz (--resume). So cancel == timeout for resuming.
+
+## Jobs in flight (Hatteras, 7-day limit, 1 CPU, 4G; all E0291 unless said)
 
 | f* | job | input | started | where it starts |
 |---|---|---|---|---|
-| 0.27 | 167224 (E0204) | A0781:out/loop | Dec 1 19:51Z | 4.55 cycle 4 at Dec 7 snapshot; limit ~Dec 8 19:50Z |
-| 0.30 | 168532 | A1024 | Dec 7 18:37Z | 4.6 cycle 3 |
-| 0.33 | 168525 | A1018 | Dec 7 18:10Z | 5.05 cycle 10 |
-| 0.38 | 168526 | A1019 | Dec 7 18:14Z | 4.6 cycle 2 (restarted from cycle-1 end) |
-| 0.44 | 168460 | A1016 | Dec 7 08:36Z | 4.6 cycle 2: 9.76 CPU-h at 18:23Z, 29 saves, no slow stretches |
-| 0.50 | 168461 | A1017 | Dec 7 08:38Z | 4.6 cycle 2: 9.76 CPU-h at 18:26Z, 29 saves |
-| 0.57 | 168528 | A1020 | Dec 7 18:17Z | 4.95 down, cycle 25 |
-| 0.65 | 168529 | A1021 | Dec 7 18:24Z | 4.6 cycle 25 |
-| 0.74 | 168530 | A1022 | Dec 7 18:28Z | 4.8 cycle 12 |
-| 0.84 | 168531 | A1023 | Dec 7 18:32Z | 4.6 down, cycle 15 |
+| 0.27 | 167224 (E0204, NO snapshots) | A0781:out/loop | Dec 1 19:51Z | 4.55 cycle 4 at Dec 7 snapshot; limit ~Dec 8 19:50Z |
+| 0.30 | 168553 | A1042 | Dec 7 20:30Z | 4.6 cycle 3 |
+| 0.33 | 168546 | A1036 | Dec 7 20:05Z | 5.05 cycle 22 |
+| 0.38 | 168548 | A1037 | Dec 7 20:10Z | 4.6 cycle 2 (restarted attempt) |
+| 0.44 | 168544 | A1034 | Dec 7 19:56Z | 4.6 cycle 2 (restarted), 166.8 CPU-h on counter |
+| 0.50 | 168545 | A1035 | Dec 7 20:03Z | 4.6 cycle 2 (restarted), 162.9 CPU-h on counter |
+| 0.57 | 168549 | A1038 | Dec 7 20:14Z | 4.85 down, cycle 8 |
+| 0.65 | 168550 | A1039 | Dec 7 20:18Z | 4.6 cycle 25 |
+| 0.74 | 168551 | A1040 | Dec 7 20:22Z | 4.8 cycle 16 |
+| 0.84 | 168552 | A1041 | Dec 7 20:25Z | 4.6 down, cycle 15 |
 
 The 0.44/0.50 step cpu_seconds carries the lost attempt: restarted cycle's
 own cost = step CPU minus 155.74 (0.44) / 151.84 (0.50) h. For 0.38: step
 CPU carries 89.18 h at the limit; cycle 1 took ~170 s, so own cost = step
-CPU minus ~89.2. E0288 (i) falsified for a loop if a restarted cycle passes
-300 CPU-h unfinished.
+CPU minus ~89.2. E0288 (i) (carried into E0291) falsified for a loop if a
+restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (~Dec 14 08:40Z for 0.44/0.50, ~Dec 14 18:10-18:40Z for
-the rest; each end starts the line):** continue from ITS OWN new artifact with
-`bash ~/Projects/experiments/sequel-data/logs/E0288-submit.sh F=AXXXX ...`,
-one submit after another (2.5-7 min each; run it in the background with a
-long timeout: a 10-min foreground wait gets killed, though the submit itself
-still goes through). Report, per the checker: the age of the checkpoint it
-resumes from, and whether a slow stretch was open at the limit (no save is
-taken inside one; 0.44's longest was 72 CPU min).
+**At each 7-day limit (~Dec 14 19:56Z-20:30Z; each end starts the line):**
+continue from ITS OWN new artifact with
+`bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
+(NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
+min each; run it in the background with a long timeout, don't touch the tree
+while it runs). Report the age of the checkpoint it resumes from, and
+whether a slow stretch was open at the limit.
 E0204 (0.27) at ~Dec 8 19:50Z: its Gamma list is logs/E0204-gammas-027.txt,
 NOT the full list: write the command by hand from logs/E0204-submit.sh +
-`--checkpoint-cpu-minutes 20`, under E0288. Never resubmit without the flag.
+`--checkpoint-cpu-minutes 20` + `export SEQUEL_FIELD_FRAMES=0,8,16,24`,
+under E0291. Never resubmit without both.
 
-## E0290 (Dec 7 19:00-19:25Z, collected): NO SNAPSHOTS SINCE NOV 30
+## Relabelling (D0297 step 4, still to do)
 
-Survey of the seven ended loops (jobs 168535-168541, artifacts A1026-A1032,
-`evidence/E0290-labels.json`). Reproducible: 457 of 458 shared steps agree
-with E0198 (the other, 0.30 at 4.35, was re-run by E0185). But ALL 204 steps
-run by E0185 are 'unreadable': fields.npz has var/spec per frame but field
-and kept_frames empty, because tools/field_recorder.py keeps snapshots only
-if SEQUEL_FIELD_FRAMES is set, and E0185/E0288 never set it (L0016 hit the
-same, see tools/l0016_relabel_run.sh). Outcome: inconclusive.
-
-**D0297, to do at the next run (timer 20:41Z Dec 7):**
-1. Register a new experiment (E0288's command + `SEQUEL_FIELD_FRAMES=0,8,16,24`
-   exported inside the job's bash -c, before continue_loop.sh). Write
-   logs/E0291?-submit.sh (copy of E0288-submit.sh with the export).
-2. Check first that continuing from a CANCELLED job's artifact resumes the
-   running step from its checkpoint inside a cycle: read tools/continue_loop.sh
-   (does it pass --resume for the unfinished step and keep checkpoint.npz?).
-   If not, fix and test locally before cancelling anything.
-3. Then one loop at a time: `program cancel <job> --reason D0297`, wait for
-   `program jobs` to give its artifact, submit from it. Jobs: 168532 (0.30),
-   168525 (0.33), 168526 (0.38), 168460 (0.44), 168461 (0.50), 168528 (0.57),
-   168529 (0.65), 168530 (0.74), 168531 (0.84). Background the chain with a
-   long timeout.
-4. Relabel the steps without snapshots: from kept checkpoints (every 0.5 in
-   Gamma, --keep-checkpoints-every 0.5) by a 25-cycle rerun with snapshots
-   (as l0016_relabel_run.sh), or patterned/unpatterned from the 'var' series.
+Steps without snapshots: 204 from E0185/E0288 (all loops, Nov 30 - Dec 7) and
+the E0204 0.27 steps. Either a 25-cycle rerun with snapshots from kept
+checkpoints (only every 0.5 in Gamma, --keep-checkpoints-every 0.5; as
+tools/l0016_relabel_run.sh), or patterned/unpatterned from 'var'/'spec'.
 Redraw: `uv run python tools/l0015_pattern_diagram.py lines/L0015/pinned/phase-diagram.svg
 <E0198 survey files> <new survey files> --date <d> --source "..."` (last
 file per f* wins). 0.27's 2.05-up drawn as stopped, 2.1 follows a double step.
+E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 
 ## What's next
 
-1. `program jobs`; then D0297 (above): snapshots kept from now on; relabel.
-2. Follow 0.38/0.44/0.50 restarted Gamma 4.6 cycles (cost, saves rising,
-   slow stretches, pace with tools/l0015_slow_cycle.py PREV=).
-3. E0204 limit ~Dec 8 19:50Z: continue under E0288 (see above).
-4. Judge E0185 when loops finish (falsified on frozen time at f* 0.27 2.05
-   up, A0781 step-021-g2.05; per-cycle costs from audit.json).
+1. `program jobs`; confirm snapshots kept (counters.json) and the four
+   unconfirmed resumes; write to evidence/E0291/.
+2. E0204 limit ~Dec 8 19:50Z: continue under E0291 (see above).
+3. Relabel the steps without snapshots; redraw the pinned diagram.
+4. Follow 0.38/0.44/0.50 restarted Gamma 4.6 cycles (cost, saves, slow
+   stretches, pace with tools/l0015_slow_cycle.py PREV=).
+5. Judge E0185 when loops finish (falsified on frozen time at f* 0.27 2.05
+   up, A0781 step-021-g2.05; per-cycle costs from audit.json). E0288's
+   outcome likewise (its loops now continue under E0291).
 
 ## Rules learned
 
@@ -123,6 +127,7 @@ file per f* wins). 0.27's 2.05-up drawn as stopped, 2.1 follows a double step.
   first, and don't edit tracked files while a chain of submits runs.
 - The service records ended jobs on main itself: merge main into the line
   branch to see them (Dec 7: three of seven were recorded only there).
+- A run started for already-collected jobs: check progress.md; do planned work.
 - The system python3 has no numpy: run tools with `uv run python`.
 - Per-cycle costs from each cycle's audit.json count, never step averages.
 - Tests: pytest with `--basetemp ~/Projects/experiments/sequel-data/tmp/pytest/...`.
@@ -131,6 +136,8 @@ file per f* wins). 0.27's 2.05-up drawn as stopped, 2.1 follows a double step.
 
 ## Key evidence files
 
+- `evidence/E0291/pilot.json`, `evidence/E0291/resume-check-20261207.json`,
+  `evidence/E0291/at-cancel-20261207.json`
 - `evidence/E0185/limit-20261207.json`, `evidence/E0288/progress-20261207b.json`,
   `evidence/E0289-results.json`, `evidence/E0287-results.json`
 - `evidence/E0198-labels.json`, `evidence/E0185/progress-2026120*.json`,

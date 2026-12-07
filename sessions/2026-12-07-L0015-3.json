@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-07",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started for nine ended jobs that the previous run had already collected, so there was nothing new to collect. The run instead did the planned switch to keeping height snapshots in the nudge loops, which are needed to put new steps on the pattern diagram. All nine running loops were cancelled and continued with snapshots on. Each loop's last save was at most 17 minutes old. Five were seen carrying on from their saves; the other four had not saved again yet. A local test shows snapshots are kept after such a resume. That the cluster steps keep them is to be confirmed once a step completes.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Can the running loops be switched to keep height snapshots without losing their place, so new steps can be labelled by pattern?",
+   "what_was_done": "First, a small local run (2,400 spheres): two drive cycles with snapshots off, then resumed to four cycles with them on. Then each of the nine cluster loops was cancelled and continued from its own end state with the same command and snapshots on, four per cycle.",
+   "result": "Locally, the height-variance record covered all four cycles and snapshots were kept for the two cycles after the switch. At the cancel, each loop's last save was 2 to 17 minutes old, and no slow stretch was open. About half an hour later, the f* 0.44, 0.50, 0.33, 0.38 and 0.57 continuations had saved again, carrying on from the cancelled job's cycle and CPU count rather than starting their step over. The f* 0.30, 0.65, 0.74 and 0.84 continuations had not saved yet. No step had finished yet, so it isn't yet shown on the cluster that snapshots are written.",
+   "takeaway": "From now on the loops should keep what the pattern survey needs. The next run checks this on the first completed steps. The 204 steps already run without snapshots still need relabelling."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Relabel the 204 steps run without height snapshots: rerun 25 cycles with snapshots from each stored checkpoint (every 0.5 in Gamma), and label the rest patterned/unpatterned from the stored variance series.",
+   "rationale": "Without this, the steps above Gamma 4.6 can't go on the diagram Chris asked for, and neither can f* 0.57/0.84's way back down from 7.0, short of rerunning whole loops."
+  },
+  {
+   "direction": "If the restarted f* 0.38, 0.44 or 0.50 Gamma 4.6 cycle finishes far faster than the lost attempt (several times, well beyond the 20% margin), run a few more full-size realisations of that cycle from the first cycle's end with different save timings.",
+   "rationale": "That separates one unusually slow realisation from a real cost of the state at Gamma 4.6."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2555.45,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.01,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-07T19:50:13Z",
+  "actual_start": "2026-12-07T19:50:13Z",
+  "ended": "2026-12-07T20:37:46Z",
+  "interruptions": [],
+  "cpu_hours": 0.01,
+  "cores_available": 34,
+  "disk_free_gb": {
+   "start": 51,
+   "end": 51
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Nine nudge loops on Hatteras (f* 0.30 to 0.84), continued with height snapshots; days to weeks to finish."
+   },
+   {
+    "experiment_id": "E0204",
+    "reason": "The f* 0.27 loop going up near Gamma 4.55, still without snapshots; 7-day limit about Dec 8 19:50Z, when it is continued under E0291."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
