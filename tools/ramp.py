@@ -69,7 +69,8 @@ ap.add_argument("--keep-checkpoints-every", type=float, default=None,
                      "Gamma is a multiple of this or it is step 0 (a 3D checkpoint is 7 MB)")
 ap.add_argument("--checkpoint-cpu-minutes", type=float, default=None,
                 help="passed to the engine script: also checkpoint inside a cycle after this many CPU "
-                     "minutes (grapenuts' sequel_long_contact.py on branch l0029-subcycle; default off)")
+                     "minutes (grapenuts' sequel_long_contact.py on branch l0029-subcycle, or, through "
+                     "field_recorder.py, tools/lc_subcycle.py for sequel engines; default off)")
 ap.add_argument("--checkpoint-every", type=int, default=None,
                 help="cycles between checkpoints inside a step (default: --hold, i.e. only at the step's end); "
                      "1 makes a killed job lose at most the cycle in progress (Nov 30, uncapped loops)")
