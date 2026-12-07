@@ -1,6 +1,22 @@
 # L0028 Inelastic collapse — progress
 
-## Current state (after the eighth run, Dec 6 20:37Z, started by the timer; summary `sessions/2026-12-06-L0028.json`)
+## Current state (after the ninth run, Dec 7 20:55Z, started by the timer; summary `sessions/2026-12-07-L0028.json`)
+
+Ninth run (timer, D0293 read): the paper's-law 3D stretch of referee cycle 160 (cycle 161 counting from 1)
+ENDED before lift-off: start 0.92314, last slow 0.96549 (closed on frame 0.96875), 2.047e10 events,
+63,063 CPU s; flat rate (slope 0.5 corrected SE, median late/early 1.32; sixths 7.6e-4 7.8e-4 1.8e-3
+8.5e-4 1.04e-3 1.04e-3). Referee cycle 168 stretch also ended (0.88871 -> 0.89582, 3.5e9 events).
+At read (20:57Z Dec 7): 172 cycles done, 28 left; open stretch referee cycle 172 from 0.94843, at 0.97488,
+last window jumped 0.013 in phase (breaking up). Worst energy residual 2.1e-12, 0 gains, 0 audit failures.
+Mean 0.46 CPU h/cycle since resume; 63 h to the job limit. Evidence `evidence/E0275-interim-3.json`
+(reader on method/collapse-count 623ab03: adds per-sixth means and median late/early ratio, which
+reproduce the checker's linear-law profile 2.05...10.3e-4, median 1.14).
+Checker's Dec 6 points answered: linear stretch reworded (near-constant +15%, broke up at the end) on
+the pinned page; state says "one 3D layer run (Gamma 5, f* 0.44, one seed)"; state and pinned page now
+both count cycles from 1 (ledger/evidence/progress keep the referee's count from 0 — say which).
+No timer set: the job's end starts the line.
+
+### Previous run (eighth, Dec 6 20:37Z, started by the timer; summary `sessions/2026-12-06-L0028.json`)
 
 Eighth run (timer, D0285's daily read): both 3D slow stretches of E0275 ENDED before lift-off
 (`evidence/E0275-interim-2.json`, reader tools/l0028_e0275_stretch_ends.py on method/collapse-count
@@ -139,10 +155,9 @@ Wording (checker): plate friction "is needed for" the collapse, not "drives".
   at the resume (counters do NOT: they are restored from the checkpoint); the referee's summary cpu_seconds carries the old total (cycles 50-52 / 160-162
   are run twice, so subtract). The paper run needs ~17 CPU h to get back to where it was cut.
   An earlier submission, 168262, was cancelled after 2 min (log was .jsonl, not mirrored; A0988).
-- Linear-law run finished (05:09Z Dec 6); paper's-law run running (cycle 160 at 20:37Z Dec 6).
-- Timer set: starts the line ~20:42Z Dec 7 to re-read (rerun tools/l0028_e0275_stretch_ends.py
-  MIRROR OUT g5_3d_f0.44_s1_a0.75=0.8438; look at cycle 160's stretch and cycles done).
-  Job ends by ~12:17Z Dec 10 (5-day limit), which starts the line anyway (D0293).
+- Linear-law run finished (05:09Z Dec 6); paper's-law run running (172 cycles at 20:57Z Dec 7).
+- No timer set. Job ends by ~12:17Z Dec 10 (5-day limit) or when the run finishes 200 cycles,
+  which starts the line (D0293).
 
 ## Next
 

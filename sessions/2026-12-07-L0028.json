@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-07",
+ "line_id": "L0028",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "The line's timer started this run to check whether the paper's-law 3D run's slow stretch in cycle 161 (counting from 1) ends before the plate lifts the pile. It did: its last slow step was at phase 0.965, before lift-off at 1.032, after 20 billion events and 18 CPU hours, at a flat rate with no trend towards a fixed time. The run is at 172 of 200 cycles, inside another stretch that is already moving fast. The job is kept running until it finishes or reaches its limit on December 10.",
+ "experiments": [
+  {
+   "experiment_id": "E0275",
+   "question": "Does the paper's-law 3D run's slow stretch in cycle 161 end before lift-off, and how many cycles are left to 200?",
+   "what_was_done": "Re-read the running job's mirrored progress log and run summary with the stretch reader. As the checker asked, the reader now also gives the time advanced per five CPU minutes in each sixth of a stretch, and the ratio of the medians of the last and first thirds.",
+   "result": "The cycle-161 stretch began at phase 0.923 and its last slow step was at 0.965, before the plate's lift-off at 1.032. It took 20 billion events and 18 CPU hours. Time advanced per window was flat through it: the slope is half a standard error, and the median of the last third is 1.3 times that of the first. The run then passed another long stretch in cycle 169, which also ended before lift-off. It has finished 172 of 200 cycles, so 28 are left. It is now inside a new stretch from phase 0.948. That stretch has reached 0.975, and its last logged window moved more than ten times as far as the earlier ones. The energy audit is still clean: worst residual two parts in a million million, no gains, no audit failures. The checker's profile of the linear-law stretch is reproduced exactly: a near-constant rate, rising about 15%, then breaking up in its last sixth.",
+   "takeaway": "Every slow stretch of the one 3D layer that has run (Gamma 5, f* 0.44, one seed) has ended before lift-off under both laws so far: finite stalls, not collapses. Over the 122 cycles since the resume the paper's-law run has averaged about half a CPU hour per cycle, and the job has 63 hours left. It will probably finish 200 cycles, but one stretch has cost as much as 26 CPU hours, so that is not certain."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Once the paper's-law 3D run finishes, compare the 3D bulk under the two laws over all 200 cycles.",
+   "rationale": "Over the 30 cycles the earlier job gave, the linear law's 3D centre of mass and kinetic energy differed by 1.6% and 5.3% (3 to 4 standard errors). A full-length comparison says whether the linear law is acceptable in 3D."
+  },
+  {
+   "direction": "Three-ball cut-out in the exact calculation: the tilted pair with the top ball's second support.",
+   "rationale": "The collapse, and the finding that it needs friction at the plate, are shown so far only for two balls cut out of the pile. Whether the real pile collapses decides whether capture is needed."
+  },
+  {
+   "direction": "Run one neighbouring 3D driving condition (another f* or seed) under the paper's law.",
+   "rationale": "The finding that the 3D slow stretches end rests on one layer at one condition and one seed (checker)."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2555.45,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-07T20:55:00Z",
+  "actual_start": "2026-12-07T20:55:13Z",
+  "ended": "2026-12-07T21:01:17Z",
+  "interruptions": [],
+  "cpu_hours": 0.01,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 51,
+   "end": 51
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0275",
+    "reason": "Hatteras job 168263 is still running the paper's-law 3D run (172 of 200 cycles, inside a slow stretch from phase 0.948). It is kept until the run finishes 200 cycles or the 5-day limit, about 12:17Z Dec 10 (D0293); the job's end starts the line."
+   }
+  ],
+  "limits_hit": "None. This Linux worker has no pmset or uptime, so sleep and wake could not be checked; /proc/loadavg read 3.96 at the start against the worker's 2-CPU quota. The prompt does not give scheduled_start, so it is taken as the minute the run began."
+ }
+}
