@@ -2242,6 +2242,22 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): all loops continued past the 7-day limit with checkpoints inside a cycle; new steps kept no height snapshots (ran Dec 7 18:08Z)
+
+Started by the seven uncapped loops ending on the 7-day cluster limit. Each
+was continued from its own artifact with checkpoints every 20 CPU minutes
+inside a cycle (E0288). The old whole-cycle saves cost f\* 0.38 about 93
+CPU-hours of its unfinished Gamma 4.6 cycle, 0.65 about 19 and 0.30 about 16
+(`evidence/E0185/limit-20261207.json`). On the checker's challenge, ten small
+seeds show no sign that those saves change a cycle's cost (0.92 of the
+unchanged cost on average, 95% interval 0.78 to 1.08; medians equal), but
+about 20% is not excluded (E0289, inconclusive; D0296). The pattern survey of
+the new steps (E0290) is reproducible on the 458 old steps, but none of the
+204 steps run since Nov 30 kept height snapshots (the recorder's frame
+setting was never set), so they are not yet on the diagram; the loops are to
+be switched to keep them at the next run (D0297, timer about 20:41Z).
+Summary: `sessions/2026-12-07-L0015-2.json`.
+
 ### L0015 (nudge fast pass): checkpoints inside a cycle added and tested exact; f\* 0.44 and 0.50 restarted with them (ran Dec 7 08:18Z)
 
 The checker's point: the loops saved only at cycle ends, so the long second
