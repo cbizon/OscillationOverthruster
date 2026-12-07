@@ -28,6 +28,11 @@ def load(p):
 def hold_row(step_dir):
     s = load(os.path.join(step_dir, "summary.json"))
     a = load(os.path.join(step_dir, "audit.json"))
+    if "cycles_completed" not in s:
+        # a hold that has just started: ramp.py writes a stub summary first
+        s = {"gamma": s["ramp"]["gamma"], "f_star": s.get("f_star"), "outcome": "running",
+             "cycles_completed": 0, "cpu_seconds": s.get("cpu_seconds", 0.0),
+             "worst_referee_residual": None, "energy_gains": 0}
     n = s["cycles_completed"]
     return {
         "step": os.path.basename(step_dir),

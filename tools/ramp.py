@@ -67,6 +67,9 @@ ap.add_argument("--max-cpu-hours-total", type=float, default=None,
 ap.add_argument("--keep-checkpoints-every", type=float, default=None,
                 help="delete a completed step's checkpoint once the next step has completed, unless its "
                      "Gamma is a multiple of this or it is step 0 (a 3D checkpoint is 7 MB)")
+ap.add_argument("--checkpoint-cpu-minutes", type=float, default=None,
+                help="passed to the engine script: also checkpoint inside a cycle after this many CPU "
+                     "minutes (grapenuts' sequel_long_contact.py on branch l0029-subcycle; default off)")
 ap.add_argument("--checkpoint-every", type=int, default=None,
                 help="cycles between checkpoints inside a step (default: --hold, i.e. only at the step's end); "
                      "1 makes a killed job lose at most the cycle in progress (Nov 30, uncapped loops)")
@@ -108,6 +111,8 @@ def referee(k, cycles, resume):
            "--cycles", str(cycles),
            "--checkpoint-every", str(min(cycles, a.checkpoint_every) if a.checkpoint_every else cycles),
            "--max-cpu-hours", str(step_cap(k))]
+    if a.checkpoint_cpu_minutes is not None:
+        cmd += ["--checkpoint-cpu-minutes", str(a.checkpoint_cpu_minutes)]
     if a.depth is not None:
         cmd += ["--depth", str(a.depth)]
     if resume:
@@ -153,7 +158,7 @@ for k, g in enumerate(gammas):
         continue                # below or at the floor: skipped after a stop
     if s is not None and "outcome" in s and s["outcome"] != "running":
         # "running": the job was killed inside this step (e.g. a Slurm time limit); it is
-        # resumed below from the step's last whole-cycle checkpoint (--checkpoint-every)
+        # resumed below from the step's last checkpoint (--checkpoint-every, or inside a cycle with --checkpoint-cpu-minutes)
         if a.turn_on_stop and last is not None and floor is None and g < gammas[last]:
             floor = gammas[last]
             continue
