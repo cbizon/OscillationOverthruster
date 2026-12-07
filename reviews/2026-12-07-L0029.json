@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-07",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can be trusted on the main points. Checkpoints inside a cycle work: I re-checked every file's checksum, and the run killed seven times equals the uninterrupted one bit for bit. Each loop's spending reproduces. One reading goes too far, and it bears on the question put to Chris. The two loops at Gamma 4.6 show the cost at 4.6 is higher than at 4.55, not that it is still rising past 4.6, so 'the surge has not peaked' is not shown. If every loop climbs like those two until 4.6 and then falls, the rest of the climb costs about 4,200 CPU hours, with the slowest loop taking about five weeks. That case sits between the run's 'two weeks' and 'four months', and Chris should weigh it when deciding the hold length.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "The state and summary say the cost 'has not peaked' at Gamma 4.6, but the data only show 4.6 costs more than 4.55; 4.6 may be the peak.",
+   "detail": "Only the loops at f* 0.84 and 0.74 have reached 4.6. Their holds there average 1.56 and 1.64 times the 4.55 holds, so the cost rose into 4.6. Whether it rises past 4.6 needs the 4.65 hold, which has not started. Inside the 4.6 hold at f* 0.84, the costly cycles fall slightly: about 4,290, then 4,000, then 3,830 collisions per sphere. At f* 0.74 they are flat at about 2,240 to 2,540. That is weak, but it leans toward a peak near 4.6, not away from it. So the takeaway 'the checker expected the cost to peak near Gamma 4.6; at 4.6 it has not yet' is not supported. The third statement of the state ('so the surge has not peaked there') has the same problem.",
+   "action": "Rewrite the state's third statement to 'the cost per cycle at Gamma 4.6 is about 1.6 times that at 4.55 for the two loops there; the 4.65 hold will show whether 4.6 is the peak'. Correct the takeaway in the next summary."
+  },
+  {
+   "title": "The climb's price range has a low end the run's own data already make unlikely, and it lacks the case the evidence points to most.",
+   "detail": "The low case (about 1,900 CPU hours; slowest loop 12 days) assumes every loop's present hold is its peak. Eight loops are at Gamma 4.45 to 4.55, and their last step multiplied the cost 2.4 to 3.6 times, or far more where the costly cycles had just begun (capped at 2 in the tool). Meanwhile the two leading loops kept rising until at least 4.6. I reran the line's own pricing tool with the peak placed at Gamma 4.6 instead of 4.7, with nothing else changed (its PEAK_BY setting set to 4.6). In that case each loop rises by its own factor until 4.6, then falls to the Gamma 5.0 paper-point cost. The rest of the climb costs about 4,200 CPU hours, and the slowest loop takes about 37 days. Holding that peak until 4.95 gives about 10,000 CPU hours and 97 days. The state also calls the range 'bounded', but its high case is not an upper bound, because the rise is capped at twice a step. And 'the whole price is far above the old minimum of 15,000' holds only in the middle and high cases. The low case adds about 2,000 hours, before the unpriced return crossing on the way down.",
+   "action": "Add the 'peak at 4.6' case to tools/l0029_climb_price.py and to the state's fourth statement, and call the three or four figures scenarios, not bounds. Qualify 'far above 15,000' by case. Once a loop has finished its 4.65 hold, say which case it follows, as the plan already intends."
+  }
+ ],
+ "checked": [
+  "The resume test is real. Its registration was committed before any of its runs, all six run folders match the evidence's checksums, and in the final-code test the killed run and the uninterrupted one have identical audit files and final checkpoints.",
+  "All seven resumes started from inside a cycle (cycles 2 to 6, frames 25 to 30 of 32), as the log of the killed run shows.",
+  "The new code demonstrably acted. The run with checkpoints inside a cycle differs from the unchanged code in every audit cycle. Its energy misses stay of the same size (worst referee miss 2.4 against 2.6 percent; no gains in either), so the change gives a different realisation of the chaotic motion, not different physics.",
+  "The engine diff against the line's grapenuts setting is small and bookkeeping-only. It adds a checkpoint option that is off by default. It saves the per-contact work array, and on resume it restores the cycle's audit baseline. Collisions and springs are untouched.",
+  "Two side effects are negligible at the planned 20 CPU minutes, but worth knowing. Each save rebuilds the event list, which added about 30 events per sphere per cycle when saving at every frame. And no checkpoint is written while a slow episode is open. None of the 317 mirrored hold summaries has a slow episode, so the latter has not mattered yet.",
+  "The loops' figures reproduce from the progress evidence: 434 CPU hours spent against 170 priced, running-hold costs 3,170 to 9,450 CPU seconds a cycle (about one to 2.6 hours), 29 to 32 holds done. The climb totals (1,943, 12,258 and 30,497 CPU hours; 12, 115 and 305 days) follow from the tool as written.",
+  "All four points of my last review were answered. There is now a priced range with the paper points as anchors. The state names the chattering landing as the cause, and calls springs only 'plausibly' the main cost. The audit statement is qualified by frequency. 'Highest point' is corrected to mean height in the progress notes.",
+  "The state has six statements and next holds no questions. The new question on hold length is asked for the first time and has a clear default. The decision to keep the loops running, and to switch checkpoints at their Dec 10 limit (D0294), follows from the costs.",
+  "program check passes, with no approval since Dec 2. Weekly CPU is 2,668 of 10,000 hours (27 percent).",
+  "The data folder is 4.3 GB (limit 15), with 54 GB free (floor 40). tmp is empty. Nothing was written outside the program folders in the run's window, apart from the agent harness's own files."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "Started by the line's timer at 05:11Z and finished at 05:33Z, well inside its limit. The run used minutes of local CPU, and the machine did not limit the science. The resume test used a small system by design. Still waiting: the ten loops, which reach their 5-day limit about Dec 10.",
+  "discrepancies": [
+   "Sleep and wake could not be checked: pmset is not available in this container, as the run noted.",
+   "The timer's stated purpose (collect the last paper point) was already done the day before; the run said so and moved on to the loops, which is reasonable."
+  ]
+ }
+}
