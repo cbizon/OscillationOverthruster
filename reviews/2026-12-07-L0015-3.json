@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this run's account. It made the planned switch to keeping height snapshots in all nine running nudge loops, and lost at most 17 minutes of any loop's work. The cluster check it left for later already passes. One step finished just after the run ended (f* 0.33, Gamma 5.05), and it kept 16 snapshots at the intended frames, where the step before it kept none. What to know: the line's state still says that the 204 steps run without snapshots 'will be relabelled', and it still gives the save-cost margin as 'about 20% either way'. Last review showed both are wrong, and this run rewrote the state without fixing either.",
+  "findings": [
+    {
+      "title": "The state still promises that the 204 steps run without snapshots 'will be relabelled', which last review showed is not possible for most of them.",
+      "detail": "The run rewrote the state, but its third statement still ends 'the steps already run will be relabelled'. The summary's takeaway says the same ('still need relabelling'), and so does its first proposed direction ('Relabel the 204 steps... Without this, the steps above Gamma 4.6 can't go on the diagram'). Nothing has changed since last review. A stored state to rerun from exists only every 0.5 in Gamma. A rerun from a step's end shows that state after another 25 cycles, not the state the ramp passed through. The variance series is averaged over direction, so it can say patterned or flat but not stripes, squares or hexagons. The proposed direction does mention 'patterned/unpatterned' for the rest, but the state, which Chris reads first, does not. The question to Chris that last review suggested, whether pattern types are needed on the way down from 7.0 (which would need new runs), was not asked.",
+      "action": "Next update: rewrite that statement to say that steps from the switch on get a pattern type; that of the steps already run, about one in ten can get one by rerunning from a stored checkpoint, read as a state held 25 more cycles; and that the rest can be marked only patterned or not. Ask Chris once in `questions` whether the way down from 7.0 needs pattern types, which would mean running it again."
+    },
+    {
+      "title": "The state still gives the save-cost margin as 'up to about 20% either way' and applies it to single rerun cycles.",
+      "detail": "The ten-seed test (E0289) bounds the average effect of saves inside a cycle at about 22% cheaper to 8% dearer. That is a bound on the average over many cycles. It is not the spread of a single full-size cycle, whose cost varies by a factor of two or more from its path alone. The fourth statement of the state, and decision D0296, still say 'about 20% either way' and that 'a rerun cycle is a second sample only within that margin'. The run's second proposed direction (compare groups of cycles) is the right plan. But the state's wording was carried over unchanged.",
+      "action": "Next update: give the margin as 'about 22% cheaper to 8% dearer, on average', and say that one rerun Gamma 4.6 cycle is a single draw that may differ from the lost attempt by a factor of two or more for reasons unrelated to saves."
+    },
+    {
+      "title": "The state says every loop but f* 0.27 has run with snapshots since 20:00Z, but the nine continuations started between 20:03 and 20:34Z.",
+      "detail": "The loops were cancelled at 19:54Z and resubmitted one after another. Their cluster logs were first written between 20:03Z (f* 0.44) and 20:34Z (f* 0.30). So some loops sat idle for up to about 40 minutes. That costs nothing in results, but the time in the state is wrong by up to half an hour. Separately, the four steps that were part-way through at the switch keep snapshots only for their remaining cycles: one cycle of 25 for f* 0.65 at Gamma 4.6, and four of 25 for the f* 0.33 step that just finished. The survey labels whatever cycles a step stored, so those steps rest on fewer frames than a full step.",
+      "action": "Say 'since between 20:03 and 20:34Z' or 'since the evening of Dec 7'. When labelling, note the cycle count behind each part-way step's label."
+    }
+  ],
+  "checked": [
+    "The switch works on the cluster. The f* 0.33 continuation finished its Gamma 5.05 step at about 20:37Z with 16 snapshots kept at frames 0, 8, 16 and 24, covering the four cycles run after the resume. The step before it (Gamma 5.0) kept none.",
+    "The continuations carry on from their saves rather than restarting. The five the run saw doing so match their evidence. Since the run, f* 0.65 has also saved again: its CPU hours went from about 149.7 to 150.1 and its saves inside the cycle from four to five. That leaves f* 0.30, 0.74 and 0.84 still to show it.",
+    "Each loop's last save at the cancel was 2 to 17 minutes old, and no slow stretch was open. This answers last review's question about how old a checkpoint is when a job resumes.",
+    "The continuation script differs from the earlier one only by setting the snapshot frames inside the job. It uses the same engine commit, the same settings and the same 20-minute saves.",
+    "The registration of E0291 (19:52:53Z) came before the pilot's first file (19:53:13Z) and before the cancels (19:54Z).",
+    "The pilot's fields file matches its recorded checksum. It holds a variance series for all four cycles and eight snapshots for the two cycles after the switch. The summary files cited in the cancel and resume evidence match their checksums.",
+    "The nine cancelled jobs are recorded as artifacts with manifests and job records. They show no energy gains or audit failures.",
+    "No Asked items: the run was started when jobs ended and followed no instruction. It made no claims, and none are open for this line. Its one experiment belongs to this line, and `next` holds no questions.",
+    "program check passes. Weekly CPU is 2,555 of 10,000 hours (26 percent). The latest approval is from Dec 2, so none was made in the last day.",
+    "Housekeeping is in order. sequel-data is 4.4 GB against a 15 GB ceiling, free disk is 51 GB against a 40 GB floor, and tmp/ is empty. The only recent files outside the allowed folders belong to the harness and the uv cache."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run lasted from 19:50Z to about 20:41Z, well inside its 120-minute limit. Almost all of that was cancelling and resubmitting nine cluster jobs, and it used about a hundredth of a CPU-hour locally. The machine limited nothing. Free disk and the size of sequel-data match what the run recorded. The host runs Linux, so sleep can't be checked with pmset. The line now waits for the remaining continuations to save again and for the f* 0.27 loop to reach its 7-day limit on Dec 8.",
+    "discrepancies": [
+      "The summary records the end as 20:37:46Z, but the run's last commit was at 20:41:06Z, about three minutes later.",
+      "The state gives 20:00Z as the time snapshots were switched on. The continuations actually started between 20:03 and 20:34Z."
+    ]
+  }
+}

@@ -2253,6 +2253,19 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): loops switched to keep height snapshots (ran Dec 7 19:50Z)
+
+Started for jobs the previous run had already collected. The run did the
+planned switch (D0297): a small local test showed height snapshots are kept
+from a resume that turns them on (`evidence/E0291/pilot.json`). Then the nine
+running loops were cancelled and continued from their own artifacts with
+snapshots on (E0291). Each loop's last save was 2 to 17 minutes old, with no
+slow stretch open. Five continuations were seen carrying on from their saves;
+the other four had not saved yet (`evidence/E0291/resume-check-20261207.json`).
+Next run (20:41Z timer): confirm that snapshots are kept on the cluster, and
+the four resumes. The f\* 0.27 loop switches at its limit, about Dec 8 19:50Z.
+Summary: `sessions/2026-12-07-L0015-3.json`.
+
 ### L0015 (nudge fast pass): all loops continued past the 7-day limit with checkpoints inside a cycle; new steps kept no height snapshots (ran Dec 7 18:08Z)
 
 Started by the seven uncapped loops ending on the 7-day cluster limit. Each
