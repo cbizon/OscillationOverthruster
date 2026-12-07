@@ -2242,6 +2242,23 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): checkpoints inside a cycle added and tested exact; f\* 0.44 and 0.50 restarted with them (ran Dec 7 08:18Z)
+
+The checker's point: the loops saved only at cycle ends, so the long second
+Gamma 4.6 cycles would be lost at the 7-day limit (about Dec 7 17:45Z), and at
+f\* 0.44 (lately 0.0003 of a cycle per CPU-hour) could never finish in one job.
+New `tools/lc_subcycle.py` (the referee's loop plus a checkpoint every 20 CPU
+minutes between event chunks; `field_recorder.py` uses it when given
+`--checkpoint-cpu-minutes`): a small run killed six times and resumed equals
+the uninterrupted run bit for bit, and with the option off it equals the
+referee (E0287). The f\* 0.44 and 0.50 jobs, which would have lost the same
+cycle at the limit anyway, were cancelled and restarted from their first
+cycle's end with it (E0288, D0295). The other loops continue the same way when
+their jobs end this evening. f\* 0.84 coming down is cheaper than going up at
+every step from 5.05 (4.65: 19.0 against 26.2 CPU-hours); f\* 0.57 is past
+7.0 and coming down. No energy gains or audit failures. Summary:
+`sessions/2026-12-07-L0015.json`.
+
 ### L0015 (nudge fast pass): long second cycle now at f* 0.27 (finished, ~31 CPU-h), 0.38, 0.44, 0.50; f* 0.84 back down at 4.65 (ran Dec 6 08:02Z)
 
 No job has ended, so there is no artifact and nothing new is labelled. A cheap

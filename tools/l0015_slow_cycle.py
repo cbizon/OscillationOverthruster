@@ -6,7 +6,13 @@ particle). The runner rewrites a step summary at every cycle end and, inside
 a slow stretch, every few minutes; so a stretch counts as open only if the
 file was written within the last 15 minutes.
 
-usage: python3 tools/l0015_slow_cycle.py OUT.json NOTE LABEL=SUMMARY_PATH...
+Pace: with PREV=<an earlier snapshot of this tool>, each job also gets the
+change in drive phase and in CPU hours since that snapshot (both as of the
+files' writes) and the pace, fraction of a cycle per CPU hour, beside the
+pace averaged over the cycle so far (phase / CPU hours of the cycle, taking the
+cycle's start at the first cycle's end, cpu_hours_cycle1).
+
+usage: python3 tools/l0015_slow_cycle.py OUT.json NOTE [PREV=prev.json] LABEL=SUMMARY_PATH...
 """
 import hashlib
 import json
@@ -19,6 +25,9 @@ RECENT_S = 15 * 60
 
 def main():
     out, note, items = sys.argv[1], sys.argv[2], sys.argv[3:]
+    prev = {}
+    if items and items[0].startswith("PREV="):
+        prev = json.load(open(items.pop(0)[5:]))["jobs"]
     now = time.time()
     res = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "what": note,
            "rule": "CPU hours and phase are as of summary_mtime_utc; a slow stretch is open only if the file is under 15 minutes old",
@@ -48,6 +57,16 @@ def main():
             "energy_gains": j.get("energy_gains"),
             "audit_failures": len(j.get("audit_failures") or []),
         }
+    for label, v in res["jobs"].items():
+        pv = prev.get(label)
+        ph, cpu = v["last_reached_phase_at_write"], v["cpu_hours_at_write"]
+        if pv and ph is not None and pv.get("last_reached_phase_at_write") is not None \
+                and pv.get("cycles_completed") == v["cycles_completed"]:
+            dph = ph - pv["last_reached_phase_at_write"]
+            dcpu = cpu - pv["cpu_hours_at_write"]
+            v["since_previous"] = {"previous_at": pv.get("summary_mtime_utc"),
+                                   "phase_change": round(dph, 5), "cpu_hours": round(dcpu, 2),
+                                   "pace_cycle_per_cpu_hour": round(dph / dcpu, 6) if dcpu > 0 else None}
     json.dump(res, open(out, "w"), indent=1)
     for k, v in res["jobs"].items():
         print(k, v["f_star"], v["gamma"], v["cycles_completed"], v["cpu_hours_at_write"],

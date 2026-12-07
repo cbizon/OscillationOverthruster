@@ -30,34 +30,66 @@
   where the kind changes; reads L0013's E0167 survey JSON format; tested on
   the baseline survey with `--model baseline`). Frozen tests: 74 passed.
 
-## Jobs in flight (E0185, Hatteras, 7-day Slurm limit each, 1 CPU, 4G)
+## Jobs in flight (Hatteras, 7-day Slurm limit each, 1 CPU, 4G)
 
-| f* | job | input | starts at |
-|---|---|---|---|
-| 0.27 | ~~166896~~ ENDED Dec 1 19:41Z (A0781): frozen time at step 21 (Gamma 2.05 going up). Now **E0204, job 167224** (input A0781:out/loop; Gamma list sequel-data/logs/E0204-gammas-027.txt = E0185's minus index 21; script logs/E0204-submit.sh) | from step 20's state (Gamma 2.0), new step 21 = Gamma 2.1 |
-| 0.30 | 166895 | A0061:nudge-3d-f0.30 | step 79, Gamma 4.35 |
-| 0.33 | 166882 | A0177:out/loop | step 84, Gamma 4.6 |
-| 0.38 | 166884 | A0180:out/loop | step 83, Gamma 4.55 |
-| 0.44 | 166869 | A0200:out/loop | step 84, Gamma 4.6 (first cycle checked identical to E0089) |
-| 0.50 | 166879 | A0194:out/loop | step 84, Gamma 4.6 |
-| 0.57 | 166888 | A0176:out/loop | step 84 |
-| 0.65 | 166889 | A0184:out/loop | step 84 |
-| 0.74 | 166891 | A0183:out/loop | step 84 |
-| 0.84 | 166894 | A0181:out/loop | step 84 |
+| f* | job | exp | input | where it is (Dec 7 snapshot) |
+|---|---|---|---|---|
+| 0.27 | 167224 | E0204 | A0781:out/loop | 4.55 cycle 4, running since Dec 6 09:30Z (another long cycle); limit ~Dec 8 19:50Z |
+| 0.30 | 166895 | E0185 | A0061:nudge-3d-f0.30 | 4.6 cycle 3 |
+| 0.33 | 166882 | E0185 | A0177:out/loop | 5.0 cycle 3 |
+| 0.38 | 166884 | E0185 | A0180:out/loop | 4.6 cycle 2 since Dec 3 21:16Z, nothing written since (no slow stretches) |
+| 0.44 | **168460** | **E0288** | A1016:out/loop | restarted Dec 7 08:36Z at 4.6 cycle 2 from the cycle-1 checkpoint, WITH checkpoints inside a cycle |
+| 0.50 | **168461** | **E0288** | A1017:out/loop | same, restarted Dec 7 08:38Z |
+| 0.57 | 166888 | E0185 | A0176:out/loop | past 7.0, down at 6.75 |
+| 0.65 | 166889 | E0185 | A0184:out/loop | 4.6 cycle 25 (24 done, 148 CPU-h) |
+| 0.74 | 166891 | E0185 | A0183:out/loop | 4.75 cycle 17 |
+| 0.84 | 166894 | E0185 | A0181:out/loop | down at 4.6, cycle 9 (8.8 CPU-h after 8 cycles; up was 37.5 for 25) |
 
-Submitted with `~/Projects/experiments/sequel-data/logs/E0185-submit.sh` (commands
-there; Gamma lists in `logs/E0185-gammas-*.txt`). 166869, 166879 ran commit
-61e6457, 166882 584d6f1, the rest cc58ee7 (same ramp.py logic for running
-jobs; cc58ee7 adds the resume of a "running" step). Each job's
-outputs: `$ROBOROBO_OUT/loop` (ramp.jsonl, step folders with fields.npz).
-If a job hits the 7-day limit: continue it from its own artifact
-(`--input <its artifact>:out/loop`, same command), never from scratch.
-A job killed inside a step leaves that step "running" with no ramp.jsonl
-row: continue_loop.sh keeps it (it only removes steps with a non-completed
-ramp.jsonl row), and ramp.py (commit cc58ee7 on) resumes it from its last
-whole-cycle checkpoint. Tested on a tiny 2D ramp only.
+Cancelled Dec 7 (D0295): 166869 (0.44, -> A1016) and 166879 (0.50, -> A1017);
+both lost their unfinished second Gamma 4.6 cycle (step CPU at last write,
+first cycle cheap: 0.44 155.7 CPU-h, phase 0.883; 0.50 151.8, phase 0.948;
+plus ~48 CPU-h each in E0089's capped run before). NOTE: the step's cpu_seconds carries on from the summary, so the
+restarted cycle's own cost = step CPU minus 155.74 (0.44) / 151.84 (0.50).
+E0288 (i) falsified for a loop if that passes 300 CPU-h unfinished.
 
-## Dec 6 08:02Z run (service timer) -- LATEST
+**At the 7-day limit (~Dec 7 17:45Z, each end starts the line):** continue
+each E0185 loop from ITS OWN new artifact with
+`bash ~/Projects/experiments/sequel-data/logs/E0288-submit.sh F=AXXXX [F=AXXXX ...]`
+(E0185's command + `--checkpoint-cpu-minutes 20`, experiment E0288), one
+submit after another (~2.5 min each). E0204 (0.27) at its limit the same
+way (its Gamma list is logs/E0204-gammas-027.txt, NOT the full list: write
+the command by hand from logs/E0204-submit.sh + --checkpoint-cpu-minutes 20,
+under E0288). Never resubmit without the flag.
+
+Checkpoints inside a cycle (tools/lc_subcycle.py; field_recorder.py uses it
+when --checkpoint-cpu-minutes is given): after an event chunk, once 20 CPU
+min have passed, advance to a time strictly between the last processed
+event and the next one (processes no event), save. Skipped while a slow
+stretch is open. Stores the cycle's audit baseline, last recorded frame and
+slow-episode count. Exact on resume (E0287: six kills, bit for bit).
+Step summaries now carry `checkpoints_inside_cycle` (check it rises).
+
+## Dec 7 08:18Z run (service timer) -- LATEST
+
+- Checker Dec 6: (1) whole-cycle checkpoints lose the long 4.6 cycles at the
+  limit -> built tools/lc_subcycle.py, tested E0287 (exact), D0295, E0288;
+  0.44/0.50 cancelled and restarted with it. (2) pace beside 'not frozen'
+  -> slow-cycle tool takes PREV=<earlier snapshot> and reports phase change
+  and pace: 0.44 0.00033 cycle/CPU-h since Dec 6 (0.876 -> 0.883 in 21.9
+  CPU-h; 157 slow stretches, 6.3% of CPU), 0.50 0.00055 since Dec 5
+  (0.920 -> 0.948 in 48.9 CPU-h).
+- Snapshots: evidence/E0185/progress-20261207.json,
+  evidence/E0204/progress-20261207.json, evidence/E0185/slow-cycle-20261207.json,
+  evidence/E0185/f084-steps-20261207.json.
+- f* 0.84 way down: 4.65 18.95 CPU-h (up 26.2), 4.6 8 cycles 8.8 CPU-h.
+- f* 0.27 (E0204) 4.55: cycle 3 done at 32.9 CPU-h (Dec 6 09:30Z), cycle 4
+  running ~23 h with nothing written: long cycles repeat at 4.55.
+- E0288 check: 168460 (0.44) wrote its first checkpoint inside the cycle at
+  08:56Z (checkpoints_inside_cycle 1, step CPU 156.079 = 0.335 h after restart).
+  168461 (0.50) had not yet at 08:57Z (started 2.5 min later): check next run.
+- Zero energy gains / audit failures anywhere.
+
+## Dec 6 08:02Z run (service timer)
 
 - All ten jobs RUNNING (program jobs 08:03Z); none ended, no artifact, nothing
   labelled. Snapshots: `evidence/E0185/progress-20261206.json`,
@@ -227,17 +259,19 @@ whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 
 ## What's next
 
-1. `program jobs`, then `tools/l0015_loop_progress.py` on the mirror dirs
-   (E0185 and E0204); compare with the Dec 2 snapshot above.
-2. Label new E0185 steps (above 4.6 and f* 0.27/0.30's new steps) once
-   several exist: running jobs have no artifact yet, so wait for an end
-   (7-day limit ~Dec 7 17:50Z) or a continuation, then run
-   tools/l0013_phase_survey.py on it (inputs `<artifact>:out/loop`), and
-   redraw with all survey files, newest last (last one wins per f*).
-   At ~25-50 h a step above 4.6, few new steps before the 7-day limit.
-3. Judge E0185 when the loops finish: (i) no non-physical/frozen steps,
-   (ii) expensive-cycle cost at 5.0 below 4.6 (ball model), (iii) no
-   energy gains. Per-cycle costs from audit.json (D0090), per pair of cycles.
+1. `program jobs`. At each E0185 job end (limit ~Dec 7 17:45Z): continue it
+   with logs/E0288-submit.sh (see Jobs in flight). Record what each lost.
+2. Check E0288 jobs 168460/168461: step-084-g4.6/summary.json
+   `checkpoints_inside_cycle` > 0 and rising; restarted cycle cost =
+   cpu_seconds/3600 - 155.74 (0.44) / 151.84 (0.50); slow-cycle tool with
+   PREV= the last snapshot for pace (NB: the restarted cycle's phases start
+   again from the cycle start, so compare only snapshots after the restart).
+3. Label new steps (above 4.6, 0.27/0.30) from the ended jobs' artifacts with
+   tools/l0013_phase_survey.py (as E0198 did, inputs <artifact>:out/loop),
+   redraw the pinned diagram (0.27's 2.05-up drawn as stopped; 2.1 follows a
+   double step).
+4. Judge E0185 when the loops finish (outcome: falsified on frozen time at
+   f* 0.27 2.05 up, A0781 step-021-g2.05); per-cycle costs from audit.json.
 
 ## Rules learned
 
@@ -272,4 +306,6 @@ whole-cycle checkpoint. Tested on a tiny 2D ramp only.
 - `tools/l0015_phase_diagram.py` (old amplitude diagram, superseded)
 - `tools/l0015_pattern_diagram.py` (pattern-type diagram, the pinned file since Dec 1)
 - `tools/l0013_phase_survey.py` (L0013's survey; used by E0198)
+- `tools/lc_subcycle.py` (referee loop + checkpoints inside a cycle), `tools/l0015_subcycle_test.py` (E0287 test)
+- `tools/l0015_slow_cycle.py OUT NOTE [PREV=old.json] LABEL=summary...` (pace since PREV)
 - Hand-written ledger timestamps drift from the clock: take every `at` from `date -u` when writing the record (E0198's registration says 06:41Z, committed 06:38:39Z).

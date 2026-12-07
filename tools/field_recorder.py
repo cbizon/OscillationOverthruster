@@ -41,6 +41,8 @@ from pathlib import Path
 import numpy as np
 
 REFEREE = Path(__file__).resolve().parent.parent / "referee/long_contact.py"
+# with --checkpoint-cpu-minutes, the referee's loop with checkpoints inside a cycle (tools/lc_subcycle.py)
+SUBCYCLE = Path(__file__).resolve().parent / "lc_subcycle.py"
 FRAMES_PER_CYCLE = 32
 
 
@@ -126,7 +128,8 @@ def main(argv):
         p = outdir / "fields.npz"
         if p.exists():
             d = np.load(p)
-            limit = self.cycle * self.T * (1 + 1e-9)
+            # a checkpoint may be inside a cycle (lc_subcycle.py --checkpoint-cpu-minutes)
+            limit = (self.cycle * self.T + self.t_local) * (1 + 1e-9)
             n = int(np.count_nonzero(d["time"] <= limit))
             g = int(np.count_nonzero(d["field_time"] <= limit))
             rec["time"], rec["frame"] = list(d["time"][:n]), list(d["frame"][:n])
@@ -137,7 +140,8 @@ def main(argv):
     simmod.Simulation.save_checkpoint = save_checkpoint
     simmod.Simulation.load_checkpoint = load_checkpoint
 
-    spec_ = importlib.util.spec_from_file_location("long_contact", REFEREE)
+    script = SUBCYCLE if "--checkpoint-cpu-minutes" in argv else REFEREE
+    spec_ = importlib.util.spec_from_file_location("long_contact", script)
     lc = importlib.util.module_from_spec(spec_)
     spec_.loader.exec_module(lc)
     _load_bulk = lc.load_bulk
