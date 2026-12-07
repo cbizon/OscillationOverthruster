@@ -84,6 +84,9 @@ Step summaries now carry `checkpoints_inside_cycle` (check it rises).
 - f* 0.84 way down: 4.65 18.95 CPU-h (up 26.2), 4.6 8 cycles 8.8 CPU-h.
 - f* 0.27 (E0204) 4.55: cycle 3 done at 32.9 CPU-h (Dec 6 09:30Z), cycle 4
   running ~23 h with nothing written: long cycles repeat at 4.55.
+- E0288 check: 168460 (0.44) wrote its first checkpoint inside the cycle at
+  08:56Z (checkpoints_inside_cycle 1, step CPU 156.079 = 0.335 h after restart).
+  168461 (0.50) had not yet at 08:57Z (started 2.5 min later): check next run.
 - Zero energy gains / audit failures anywhere.
 
 ## Dec 6 08:02Z run (service timer)
