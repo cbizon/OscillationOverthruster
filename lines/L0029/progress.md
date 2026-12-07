@@ -111,6 +111,31 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   D0292 moves the sub-cycle checkpoint deadline to before the Dec 10
   continuations.
 
+- Dec 7 05:11Z run (started by this line's timer; summary
+  sessions/2026-12-07-L0029.json; the timer's "collect the last paper point"
+  was already done on Dec 6): loops at Gamma 4.45-4.6, one hold further in
+  a day; cost per cycle still rising at 4.6 (x1.56 at 0.84, x1.64 at 0.74 vs
+  4.55), running-hold means 3,500-9,450 CPU s a cycle; spent 434 vs priced
+  170 CPU-h (evidence/E0274-progress-2026-12-07.json; mirror report now
+  reads a hold's stub summary). Climb repriced as a range with
+  tools/l0029_climb_price.py (scenarios low/mid/high: peak now / rise to 4.7
+  / stay to 4.95; paper points as anchors above 5.0): 1,943 / 12,258 /
+  30,497 CPU-h, slowest loop 12 / 115 / 305 days
+  (evidence/E0274-climb-price-2026-12-07.json). Checkpoints inside a cycle
+  built: grapenuts branch l0029-subcycle (worktree
+  ~/Projects/experiments/sequel-data/worktrees/grapenuts-l0029-subcycle, commit 6424052;
+  `--checkpoint-cpu-minutes`; also saves the per-contact work scratch cscr),
+  ramp.py passes `--checkpoint-cpu-minutes`, gn_field_recorder.py cuts fields
+  at cycle*T + t_local. E0286 resume test passed (7 resumes inside a cycle,
+  bitwise equal; evidence/E0286-results.json, A1014). D0294: continue the
+  loops at Dec 10 with 20 CPU minutes. Checker review of Dec 6 14:43Z
+  answered (summary's checker_review_answered). Correction to the Dec 6
+  14:43Z summary: at Gamma 5.0 it is the layer's mean height (centre of
+  mass), not its highest point, whose peaks alternate 15.3 / 10.4 sphere
+  diameters; the period of two at that flat point is read from the mean
+  height. New question to Chris: hold length through the slow stretch
+  (default: keep 25 cycles).
+
 ## Jobs in flight (Hatteras)
 
 - E0274 loops (submitted 07:53-08:01Z Dec 5, 5-day limit): f* 0.84 168196,
@@ -138,35 +163,34 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   4.55), 30 (0.57 0.50 0.33 0.27, running 4.5), 29 (0.38, 0.30, running
   4.45). Each loop 25-31 CPU-h so far. Jobs end at the 5-day limit about
   08:00Z Dec 10.
-- Wake timer: Dec 6 17:33Z (set by an earlier run).
+- E0274 at 05:15Z Dec 7: holds done 32 (0.84, 0.74; running 4.6), 31
+  (0.65 0.57 0.44 0.33; running 4.55), 30 (0.50 0.38 0.27; running 4.5),
+  29 (0.30; running 4.45). Each loop 38-45 CPU-h so far. Jobs end at the
+  5-day limit about 08:00Z Dec 10.
+- Wake timer: 05:25Z Dec 8 (set Dec 7).
 
 ## Next
 
-1. `program jobs`; report holds done with
-   `python3 tools/l0029_mirror_report.py loops evidence/E0274-progress-DATE.json`.
-2. Sub-cycle checkpoints (D0292, replacing D0289's deadline): build on
-   line/L0029 in tools/ramp.py or tools/gn_field_recorder.py (or grapenuts'
-   scripts/sequel_long_contact.py if the checkpoint has to be inside its
-   cycle loop) a checkpoint by CPU time (<= 30 min), and test that a run
-   resumed from one equals the uninterrupted run (small N, a few cycles).
-   Must be ready before the loops hit their 5-day limit (~Dec 10 08:00Z).
-   Then continue each loop: same command plus `--input A<artifact>:loop`
-   and a first step copying $ROBOROBO_IN/loop to $ROBOROBO_OUT/loop.
-   Without them, continue with whole-cycle checkpoints and state the loss
-   from the costliest cycle seen (now ~5.4 h).
-3. Reprice the climb with spent vs priced by f* (checker) once loops are
-   past Gamma 4.5 (tools/l0029_price.py anchors there are 5-80x low).
-4. Fields are only on Hatteras; to redraw the pinned diagram before a
-   loop ends, run a small analysis job next to the data, or wait for the
-   artifacts at the 5-day limit. Label with tools/l0013_phase_survey.py,
-   draw with tools/l0029_phase_diagram.py.
-5. Open question to Chris (Dec 5): whether the loops should go below
-   Gamma 2.3 at all. Default: they do, after the patterned range. Don't
-   re-ask. They reach Gamma 2.3 going down only after ~175 holds; weeks
-   away at present rates.
-6. Possible follow-up (proposed, not asked): is the soft-contact surge a
-   passing effect of the change in the two-cycle pattern near Gamma 4.5?
-   Watch the springs-made counts as the loops climb past 4.6.
+1. `program jobs`; report with
+   `python3 tools/l0029_mirror_report.py loops evidence/E0274-progress-DATE.json`;
+   then `python3 tools/l0029_climb_price.py <that file> evidence/E0274-climb-price-DATE.json`
+   and say which of the three cases the loops follow (has the cost peaked?).
+2. At the 5-day limit (TIMEOUT, ~Dec 10 08:00Z) continue each loop (D0294):
+   same command as E0274 plus `--checkpoint-cpu-minutes 20`, grapenuts
+   from branch l0029-subcycle (6424052) instead of tune 8ae75b5 (check how
+   E0274's job record names the grapenuts tree and swap the revision),
+   `--input A<artifact>:loop`, first step copying $ROBOROBO_IN/loop to
+   $ROBOROBO_OUT/loop. Check the input layout before submitting. Register
+   the continuation (new experiment id or as E0274 continuation, per how
+   earlier lines did it) with host hatteras.
+3. If Chris answers the hold-length question, apply it at the continuation.
+4. Fields are only on Hatteras; label with tools/l0013_phase_survey.py and
+   draw with tools/l0029_phase_diagram.py once artifacts exist (at the limit).
+5. Open questions to Chris: below Gamma 2.3 (Dec 5; default: go, after the
+   patterned range) and hold length in the slow stretch (Dec 7; default:
+   keep 25). Don't re-ask.
+6. Proposed (not asked): timing split of a costly cycle, springs against
+   hard collisions, small system.
 
 ## Notes
 

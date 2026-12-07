@@ -1,0 +1,246 @@
+{
+ "experiment_id": "E0286",
+ "line_id": "L0029",
+ "at": "2026-12-07T05:24:39Z",
+ "artifact": "A1014",
+ "path": "/Users/bizon/Projects/experiments/sequel-data/runs/E0286",
+ "code": {
+  "grapenuts": "branch l0029-subcycle 6424052 (from tune 8ae75b5)",
+  "sequel": "line/L0029 93a004b (tools/gn_field_recorder.py)"
+ },
+ "setup": "3D, N 2400, L 20, Gamma 4.5, f* 0.5, seed 1, GN_CONTACT '--mode tc --stiffness 1e10 --steps-per-contact 20', height fields at frames 0,8,16,24, --checkpoint-every 1, --checkpoint-cpu-minutes 0 (checkpoint at every recorded frame)",
+ "runs": {
+  "A": "4 cycles uninterrupted, code before the cscr fix",
+  "C": "4 cycles, killed once (SIGKILL) and resumed, code before the cscr fix",
+  "B": "4 cycles uninterrupted (first kill landed after the end)",
+  "A2": "8 cycles uninterrupted, final code",
+  "D": "8 cycles, killed 7 times (SIGKILL at 11-14 s of wall time) and resumed each time, final code",
+  "E": "8 cycles, final code without --checkpoint-cpu-minutes (the unchanged path)"
+ },
+ "resumes_D": [
+  "resume from cycle 2 t_local 3.6376396021321296 phase 25",
+  "resume from cycle 2 t_local 4.21966193847327 phase 29",
+  "resume from cycle 4 t_local 3.6376396021321296 phase 25",
+  "resume from cycle 4 t_local 4.074156354387985 phase 28",
+  "resume from cycle 5 t_local 3.9286507703027 phase 27",
+  "resume from cycle 6 t_local 3.9286507703027 phase 27",
+  "resume from cycle 6 t_local 4.365167522558556 phase 30"
+ ],
+ "resumes_D_inside_cycle": 7,
+ "compare_A2_D": {
+  "audit_equal": true,
+  "quantities.npz": {
+   "keys_compared": 10,
+   "keys_differing": [],
+   "only_in_one": []
+  },
+  "fields.npz": {
+   "keys_compared": 11,
+   "keys_differing": [],
+   "only_in_one": []
+  },
+  "checkpoint.npz": {
+   "keys_compared": 19,
+   "keys_differing": [],
+   "only_in_one": []
+  },
+  "summary_fields_differing": []
+ },
+ "compare_A_C_before_fix": {
+  "audit_equal": true,
+  "quantities.npz": {
+   "keys_compared": 10,
+   "keys_differing": [],
+   "only_in_one": []
+  },
+  "fields.npz": {
+   "keys_compared": 11,
+   "keys_differing": [],
+   "only_in_one": []
+  },
+  "checkpoint.npz": {
+   "keys_compared": 18,
+   "keys_differing": [
+    "sf"
+   ],
+   "only_in_one": []
+  },
+  "summary_fields_differing": [
+   "soft"
+  ]
+ },
+ "before_fix_note": "With the first code, positions, audit rows, quantities and fields matched after a resume from inside a cycle, but the engine's per-contact work diagnostic (array sf, entries SF_CT_*) differed, because the per-contact scratch array cscr was not saved in checkpoints (also true of whole-cycle checkpoints before). Fixed by saving cscr in grapenuts' save_checkpoint and loading it when present; dynamics unchanged.",
+ "acted": "Run E (no checkpoints inside a cycle) and run A2 first differ at recorded frame 2 (time 0.291, first cycle), right after the first checkpoint inside a cycle at frame 1: saving rebuilds the event queue, so the trajectory is a different realisation from then on; all 8 audit cycles differ. A2/D wrote a checkpoint at each of the 31 inner frames of every cycle; D resumed from inside a cycle 7 times (cycles 2-6, frames 25-30).",
+ "verdict": "supported: run D, killed and resumed 7 times from inside a cycle, equals run A2 bitwise in audit rows, recorded quantities, height fields, final checkpoint (19 arrays) and summary.",
+ "consequence": "The trajectory of a run depends on where checkpoints were written (each save rebuilds the event queue); with a CPU-timed schedule a loop is resumable exactly but not re-runnable bit for bit from scratch. Physics unaffected (a different realisation of the same chaotic dynamics).",
+ "files": {
+  "A.log": {
+   "bytes": 165,
+   "sha256": "2eae3ef51db76191035c1faa02927ed2584e9fe1d580ab304762ce70b3386d73"
+  },
+  "A/audit.json": {
+   "bytes": 2777,
+   "sha256": "59070bbed3a79df3949f212a41f37477be8662b817019a2a051d2911736cffe4"
+  },
+  "A/checkpoint.npz": {
+   "bytes": 292802,
+   "sha256": "613609b400c9e453d2658fd79981f1cf830cd91b8c5c2d71ac08bd1035bf0d5e"
+  },
+  "A/counters.json": {
+   "bytes": 1097,
+   "sha256": "7861eefafcdd21c13f5907b8d29ab9d43df3778fc0c922f3d694e9f97b98e873"
+  },
+  "A/fields.npz": {
+   "bytes": 9476,
+   "sha256": "c9b63ecc4141fae0bd68a3c1421faf9dbf8333eace2ddfc733c45c79d7be72bc"
+  },
+  "A/quantities.npz": {
+   "bytes": 11850,
+   "sha256": "d86274080582a198fcb6df74b9ec26fdc069c623c1e98b696ad6a4c7759f4c02"
+  },
+  "A/summary.json": {
+   "bytes": 1722,
+   "sha256": "d5a4ae8f32f77f5eba523841bf3a7f5171aa6083d6f77ba8f94ebcbe1e2fd264"
+  },
+  "A2.log": {
+   "bytes": 166,
+   "sha256": "eff6b7d15750dde7cc5baa1ff62684127000384c87b3f1d1562540dde04d4a40"
+  },
+  "A2/audit.json": {
+   "bytes": 5551,
+   "sha256": "86cfbbbd1a136c30a30ad65c418971469b05e93333917215e7901ac97d826177"
+  },
+  "A2/checkpoint.npz": {
+   "bytes": 293042,
+   "sha256": "4f6fa28da338b597691431b870d14a4bf145d11c868bb166d80788b5ecd4ca72"
+  },
+  "A2/counters.json": {
+   "bytes": 1104,
+   "sha256": "2405bab418ae0ca3233881b2d9730e9e934c316b8da4a436aade88c074cca0a0"
+  },
+  "A2/fields.npz": {
+   "bytes": 16339,
+   "sha256": "78ce0b0529464797194a22cb95cc8777e2035333462d9476153a95a1eada42d5"
+  },
+  "A2/quantities.npz": {
+   "bytes": 21066,
+   "sha256": "ed3a04cad634de2e21e496f54b29c39ce5282f7c8c4dfd3d8bf6c62d98330d96"
+  },
+  "A2/summary.json": {
+   "bytes": 1758,
+   "sha256": "81cb4e4fd5952e1bdc1d23bf04d503f7e42b52b351fc545347dcb8bdf635e2c7"
+  },
+  "B.log": {
+   "bytes": 176,
+   "sha256": "8bb7a4cdd477b401346c0e9ef5366aff2438421feb407588e36231d63cb16733"
+  },
+  "B/audit.json": {
+   "bytes": 2777,
+   "sha256": "59070bbed3a79df3949f212a41f37477be8662b817019a2a051d2911736cffe4"
+  },
+  "B/checkpoint.npz": {
+   "bytes": 292802,
+   "sha256": "613609b400c9e453d2658fd79981f1cf830cd91b8c5c2d71ac08bd1035bf0d5e"
+  },
+  "B/counters.json": {
+   "bytes": 1097,
+   "sha256": "7861eefafcdd21c13f5907b8d29ab9d43df3778fc0c922f3d694e9f97b98e873"
+  },
+  "B/fields.npz": {
+   "bytes": 9476,
+   "sha256": "c9b63ecc4141fae0bd68a3c1421faf9dbf8333eace2ddfc733c45c79d7be72bc"
+  },
+  "B/quantities.npz": {
+   "bytes": 11850,
+   "sha256": "d86274080582a198fcb6df74b9ec26fdc069c623c1e98b696ad6a4c7759f4c02"
+  },
+  "B/summary.json": {
+   "bytes": 1721,
+   "sha256": "921638d5b602ee1cb9b1869fbeb71953fc2c1be8df8151a3d70dec840bddc3cf"
+  },
+  "C.log": {
+   "bytes": 270,
+   "sha256": "d42f27d14d4c198f5cfccac5fcb7b93a78bc6c0fa0dfa2aced2c3b28fa17ee3a"
+  },
+  "C/audit.json": {
+   "bytes": 2777,
+   "sha256": "59070bbed3a79df3949f212a41f37477be8662b817019a2a051d2911736cffe4"
+  },
+  "C/checkpoint.npz": {
+   "bytes": 292802,
+   "sha256": "f0aedc35d4769d39b475fdae177888d53f1513e4824d59f9fcbd72c5b2663785"
+  },
+  "C/counters.json": {
+   "bytes": 1096,
+   "sha256": "489665de860f244129ef2553be409e81c501f29c4412c5acf38388b7173e9b56"
+  },
+  "C/fields.npz": {
+   "bytes": 9476,
+   "sha256": "c9b63ecc4141fae0bd68a3c1421faf9dbf8333eace2ddfc733c45c79d7be72bc"
+  },
+  "C/quantities.npz": {
+   "bytes": 11850,
+   "sha256": "d86274080582a198fcb6df74b9ec26fdc069c623c1e98b696ad6a4c7759f4c02"
+  },
+  "C/summary.json": {
+   "bytes": 1722,
+   "sha256": "dd2e4c813b5ba83ed638e101061adbd6565f4eafd2e1102fe05f3ffe4cfa349a"
+  },
+  "D.log": {
+   "bytes": 743,
+   "sha256": "3f138d88b68459c4109498417a5a59393c6c24b1ed0d6715c387f1cd7697812d"
+  },
+  "D/audit.json": {
+   "bytes": 5551,
+   "sha256": "86cfbbbd1a136c30a30ad65c418971469b05e93333917215e7901ac97d826177"
+  },
+  "D/checkpoint.npz": {
+   "bytes": 293042,
+   "sha256": "4f6fa28da338b597691431b870d14a4bf145d11c868bb166d80788b5ecd4ca72"
+  },
+  "D/counters.json": {
+   "bytes": 1103,
+   "sha256": "7d3e80ab62a85672b77999d17851ec46d69c7e16861222184d9d777beea22f12"
+  },
+  "D/fields.npz": {
+   "bytes": 16339,
+   "sha256": "78ce0b0529464797194a22cb95cc8777e2035333462d9476153a95a1eada42d5"
+  },
+  "D/quantities.npz": {
+   "bytes": 21066,
+   "sha256": "ed3a04cad634de2e21e496f54b29c39ce5282f7c8c4dfd3d8bf6c62d98330d96"
+  },
+  "D/summary.json": {
+   "bytes": 1766,
+   "sha256": "99b4198ba40f010e47c07c85f37b60493490ffc342b51a931b24282054e7c0b1"
+  },
+  "E.log": {
+   "bytes": 165,
+   "sha256": "024cf4bdb1ec4eaf4932209f8e0b6561fea5eeb0f37ff0aa5878f4a1cbae7b26"
+  },
+  "E/audit.json": {
+   "bytes": 5553,
+   "sha256": "7e72a0f50ae6f96d6f66bc1aa5f20f144d8aa482b4ef8551d7780f71439e9bd1"
+  },
+  "E/checkpoint.npz": {
+   "bytes": 293042,
+   "sha256": "f9cbd84392fc5f8a54d196a911376b5c35d4fb077a32b844fb7a74b9801d1911"
+  },
+  "E/counters.json": {
+   "bytes": 1101,
+   "sha256": "ee6ccd7c64b505cd79bee99d884f0e2ae9e587f50eccbdc07836f12ab80ef5c9"
+  },
+  "E/fields.npz": {
+   "bytes": 16323,
+   "sha256": "bfc53920a37f1f912b419b57cb48a93f41d0d51352349a7ab884a8a3fc02f10a"
+  },
+  "E/quantities.npz": {
+   "bytes": 21066,
+   "sha256": "67d465b2f5b22c490c51d9d1e1de87413085fc9d4def7c933e8a3a92b129816c"
+  },
+  "E/summary.json": {
+   "bytes": 1757,
+   "sha256": "d2786c9ef6698783cff59714677f9f11e06576e29f55aa1f0df37cd43291ebc8"
+  }
+ }
+}

@@ -298,6 +298,17 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), the loops are still getting dearer at Gamma 4.6; checkpoints inside a cycle are ready (ran Dec 7 05:11Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-07-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
+
+- The ten loops (E0274) are at Gamma 4.45 to 4.6, about one step further in a day; a cycle costs 1 to
+  2.6 CPU hours and is still rising at 4.6. The rest of the climb is priced as a range, about 1,900
+  to 30,000 CPU hours by where the cost peaks (`evidence/E0274-climb-price-2026-12-07.json`).
+- Checkpoints inside a cycle built on a grapenuts branch and tested exact over seven resumes
+  (E0286, `evidence/E0286-results.json`); the loops are continued with them at their Dec 10 limit (D0294).
+- Asked Chris whether to keep 25-cycle holds through the slow stretch (default: keep).
+
 ### L0029 (fast pass, grapenuts), all seven paper points done: the paper's period at seven, its pattern at five; the loops' slowdown is soft contacts (ran Dec 6 14:43Z, started by a finished job)
 
 Session summary: `sessions/2026-12-06-L0029-3.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).

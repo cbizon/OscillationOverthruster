@@ -100,7 +100,8 @@ def main(argv):
         p = outdir / "fields.npz"
         if p.exists():
             d = np.load(p)
-            limit = self.cycle * self.T * (1 + 1e-9)
+            # a checkpoint may be inside a cycle (sequel_long_contact.py --checkpoint-cpu-minutes)
+            limit = (self.cycle * self.T + self.t_local) * (1 + 1e-9)
             n = int(np.count_nonzero(d["time"] <= limit))
             g = int(np.count_nonzero(d["field_time"] <= limit))
             rec["time"], rec["frame"] = list(d["time"][:n]), list(d["frame"][:n])
