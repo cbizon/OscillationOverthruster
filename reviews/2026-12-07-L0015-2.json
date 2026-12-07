@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-07",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this run's account. Every number I checked matches its evidence, and the ten-seed test of whether checkpoints inside a cycle change a cycle's cost was registered before it ran, reproduces my own earlier four seeds exactly, and is honestly called inconclusive. The thing to know: the loops have kept no height snapshots since Nov 30, and the line's state says the 204 steps run without them 'will be relabelled'. That overstates it. The stored files can say only whether a step is patterned, not whether it shows stripes, squares or a mix. A stored state to rerun from exists only every 0.5 in Gamma, about one step in ten. So most of the steps above Gamma 4.6, and the way down from 7.0, cannot get a pattern type unless they are run again.",
+  "findings": [
+    {
+      "title": "The state says the steps run without height snapshots 'will be relabelled', but most of them can only ever be marked patterned or not, not given a pattern type.",
+      "detail": "The pattern survey (E0290) found that none of the 204 steps run since Nov 30 kept height snapshots. Decision D0297 offers two ways to label them afterwards. The first is to rerun from stored step-end checkpoints. But the ended loops kept a checkpoint only every 0.5 in Gamma: for f* 0.84 (A1023), 20 checkpoints across 170 steps. And a rerun from a step's end shows the state after another 25 cycles at that Gamma, not the state the ramp passed through. The second way is the variance series. The recorder keeps only the total height variance and a spectrum averaged over rings of the same wavenumber (tools/field_recorder.py, spectrum()). Averaging over direction throws away exactly what tells stripes from squares or hexagons. So the variance series can say patterned or flat, and nothing more. The fourth proposed direction says this ('label the rest patterned/unpatterned'), but the state's third statement says plainly that the steps 'will be relabelled'. A reader of the dashboard would expect the full diagram to come.",
+      "action": "Rewrite that statement of the state to say that from the switch on, new steps get a pattern type. Of the steps already run, about one in ten (the checkpointed Gamma values) can get a pattern type by rerunning from a checkpoint. The rest can be marked only patterned or not. Draw those steps on the pinned diagram with a mark of their own. If Chris needs pattern types on the way down from 7.0, that needs new runs. That is worth one question in the next summary."
+    },
+    {
+      "title": "The 'about 20% either way' margin is a limit on an average bias, but the line plans to apply it to single full-size cycles, whose cost scatters by a factor of two or more from path alone.",
+      "detail": "The test (E0289) gives a geometric-mean ratio of 0.92 for saving after every chunk, with a 95% interval of 0.78 to 1.08. So the bound is lopsided: up to about 22% cheaper, but only about 8% dearer, not '20% either way'. More important, the interval is for the average over ten seeds and ten cycles. A single cycle varies far more. In seed 1, one save inside a cycle in the scaled arm changed nothing up to cycle 8, and then cut cycles 9 and 11 from about 2,600 and 2,800 collisions per particle to about 1,100 and 1,000. Decision D0296 and the state read a rerun Gamma 4.6 cycle as 'a second sample only within that margin', which treats a bound on bias as a bound on one cycle. The conclusion the line draws is still right: a quick finish would not by itself show the first attempt was unlucky. But it is right because one full-size cycle is a single draw from a wide spread, not because of the 20%. One point in the run's favour that it doesn't make: the every-chunk arm saved about every 200 collisions per particle, more often than the full-size loops' roughly 1,550. So that arm is the harsher test.",
+      "action": "In the next update, say the margin as 'about 22% cheaper to 8% dearer, on average', and say that a single rerun cycle is one draw whose cost can differ from the first attempt by a factor of two or more for reasons that have nothing to do with saves. Compare full-size cycles only in groups, as the second proposed direction already plans."
+    },
+    {
+      "title": "The missing height snapshots went unnoticed for a week, and the survey was registered on the belief that they were there.",
+      "detail": "The uncapped loops' submit script never set the recorder's snapshot setting (SEQUEL_FIELD_FRAMES), from Nov 30 on. The continuation started on Dec 7 has the same gap. The pattern survey's registration (E0290) says its inputs are 'the loops' height snapshots, about 1 GB each'. No one had opened a single file to check, and a one-line check would have found the gap before seven cluster jobs ran. The gap cost the survey little (0.014 CPU-hours), but every hour the loops run before the switch adds more steps that can never get a pattern type. I checked the recorder's code: keeping snapshots only copies a height map the recorder already computes for every frame. So D0297 is right that switching it on cannot change the simulation.",
+      "action": "Make the switch the first thing next run, as planned. After it, open one new step's fields.npz and confirm it holds snapshots (field not empty, kept_frames 0, 8, 16 and 24) before ending the run."
+    },
+    {
+      "title": "Last review's question about how old a checkpoint is when a job resumes during a long slow stretch is deferred, not answered.",
+      "detail": "No save is taken while a slow stretch is open, and at f* 0.44 one such stretch lasted about 72 CPU minutes. The run puts 'at each limit, the age of the checkpoint resumed from' in next, which is the right plan. But no continued job has hit a limit or been cancelled yet, so nothing has been measured. Tonight's planned cancel of every loop (D0297) is the first chance to measure it.",
+      "action": "When the loops are cancelled for the switch, record for each one the age of the checkpoint it resumed from and whether a slow stretch was open at the cancel."
+    }
+  ],
+  "checked": [
+    "The save-cost test (E0289) was registered at 18:40Z and its first run files are from 18:44Z. The pattern survey (E0290) was registered at 18:59:14Z and its first job was submitted at 18:59:22Z. Both were registered before any data.",
+    "The save-cost evidence reproduces the summary: ratio 0.92 (interval 0.78 to 1.08), cheaper in six of ten seeds; odd cycles 0.91 (0.76 to 1.07), cheaper in seven of ten; medians 5,469 and 5,518. Seeds 1 to 4 give exactly the ratios I got in my own runs last review (0.68, 0.55, 1.26 and 0.86).",
+    "'Inconclusive' follows the registered rule: every interval contains 1 but reaches below 0.8. The medians and the expensive-seed reading are marked as added after the results, and the scaled arm's weakness is listed as a departure. In that arm, four of ten runs saved nothing inside a cycle and were identical to the unchanged run.",
+    "The losses at the 7-day limit match the evidence table: f* 0.38 lost about 93 hours (its unfinished cycle began Dec 3 21:16Z), 0.65 about 19, 0.30 about 16, 0.84 about 2, the rest under half an hour. All seven jobs ended between 18:02 and 18:25Z with no energy gains or audit failures.",
+    "The survey reproduces itself: 457 of the 458 steps both surveys labelled agree. The one difference (f* 0.30, Gamma 4.35) is a step that was run again. All 204 new steps are unreadable, as the summary says.",
+    "The continued f* 0.38 job is running at Gamma 4.6 with saves every 20 CPU minutes, and it had saved four times inside the cycle by the last mirror copy. Its CPU counter still carries the lost attempt's hours, as the progress notes warn.",
+    "Last review's other challenges were answered. The state no longer calls the rerun cycle a plain fresh sample. Its cost statement is now short. The resume test's change from three to twelve cycles is recorded in the line's note.",
+    "No Asked items: the run was started when the jobs ended, with no instruction. It made no claims, and none are open for this line. All three experiments belong to this line. Next holds no questions, and closes_when is given.",
+    "program check passes. Weekly CPU is 2,555 of 10,000 hours (26 percent). The latest approval is from Dec 2, so none in the last day.",
+    "Housekeeping: sequel-data is 4.3 GB against a 15 GB ceiling, free disk is 52 GB against a 40 GB floor, and tmp/ is empty. The only recent files outside the allowed folders are the harness's own and the uv cache."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A run started when the jobs ended, from 18:08Z to about 19:34Z, inside its 120-minute limit. It used about half a CPU-hour locally for the ten-seed test on eight cores, and the machine limited nothing; the small test system was chosen on purpose. Recorded free disk and the size of sequel-data match the machine. The host runs Linux, so sleep can't be checked with pmset, as the summary says. Nine continued loops and the f* 0.27 loop are running on the cluster, and the line waits on tonight's timer run to switch on height snapshots.",
+    "discrepancies": [
+      "The summary records the end as 19:32:51Z, but its last commit was made at 19:33:59Z, about a minute later. This is the same small gap as last run."
+    ]
+  }
+}

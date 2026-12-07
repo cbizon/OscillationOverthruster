@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-07",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started when the seven uncapped nudge loops hit their 7-day cluster limit; each was continued from its own end state with checkpoints every 20 CPU minutes inside a cycle. Before that, only whole cycles were saved, and the limit cost f* 0.38 about 93 CPU-hours of an unfinished Gamma 4.6 cycle. On the checker's challenge, ten small seeds show no sign that those saves change a cycle's cost, but about 20% either way is not excluded. The pattern survey of the new steps found that none run since Nov 30 kept height snapshots, so they cannot yet be put on the diagram; the fix is set for tonight's next run.",
+ "experiments": [
+  {
+   "experiment_id": "E0185",
+   "question": "Where did each uncapped loop stand when its 7-day job ended, and what did it lose?",
+   "what_was_done": "Read the last step summaries of the seven ended jobs and the job end times, and continued each loop from its own artifact with saves inside a cycle.",
+   "result": "All seven ended on the time limit between 18:02 and 18:25 UTC, with no energy gains or audit failures. Before this, saves were taken only at the end of a drive cycle. So f* 0.38 lost about 93 CPU-hours of its unfinished second Gamma 4.6 cycle, f* 0.65 about 19 hours of its last 4.6 cycle, f* 0.30 about 16, f* 0.84 about 2 and the others under half an hour. f* 0.33 had reached Gamma 5.05 going up, 0.74 4.8 going up, 0.57 4.95 coming down from 7.0, and 0.84 4.6 coming down.",
+   "takeaway": "The loops go on. The 0.38 loop now repeats its second Gamma 4.6 cycle as a new path, as 0.44 and 0.50 did this morning."
+  },
+  {
+   "experiment_id": "E0289",
+   "question": "Do saves taken inside a drive cycle change how many collisions a cycle costs? (the checker's challenge)",
+   "what_was_done": "Ran ten seeds of a small system (2,400 spheres, Gamma 4.6, f* 0.44, twelve cycles) three ways: unchanged, a save after every chunk of events, and a save every 0.2 CPU minutes (scaled to the full-size spacing). Compared collisions per particle over cycles 3 to 12.",
+   "result": "Saving after every chunk gave 0.92 times the unchanged cost on average (95% interval 0.78 to 1.08). It was cheaper in six seeds of ten, and the medians were equal. The two large drops came at the two seeds whose unchanged runs were unusually expensive. The scaled arm saved inside a cycle only 0 to 2 times per run, so it tested little.",
+   "takeaway": "Inconclusive by the registered rule. There is no sign of a bias, but a change of up to about 20% is not excluded. The restarted Gamma 4.6 cycles' cost is read as a second sample only within that margin."
+  },
+  {
+   "experiment_id": "E0290",
+   "question": "What pattern does each step the loops have run since Dec 1 show, for the pinned diagram?",
+   "what_was_done": "Submitted the same pattern survey as on Dec 1, one cluster job per ended loop.",
+   "result": "The survey reproduces itself: 457 of the 458 steps both surveys label agree exactly (the other was re-run, so it is new data). But none of the 204 steps run since Nov 30 could be labelled. Their files keep only the frame-by-frame variance and spectrum, not the height snapshots, because the recorder keeps snapshots only when a setting is turned on, and the uncapped loops' command never turned it on.",
+   "takeaway": "Inconclusive. The steps above Gamma 4.6 cannot go on the pinned diagram yet. Decided (D0297): at tonight's next run, check that a cancelled loop resumes from its checkpoint inside a cycle, then switch each loop to keep snapshots (a cancel loses under 20 minutes). The steps already run are relabelled afterwards from stored checkpoints, or as patterned/unpatterned from the variance series."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Relabel the 204 steps run without height snapshots: rerun 25 cycles with snapshots from each stored checkpoint (every 0.5 in Gamma), and label the rest patterned/unpatterned from the stored variance series.",
+   "rationale": "It is the only way to put the steps above Gamma 4.6, and f* 0.57/0.84's way back down from 7.0, on the diagram Chris asked for without rerunning whole loops."
+  },
+  {
+   "direction": "If the restarted f* 0.38, 0.44 or 0.50 Gamma 4.6 cycle finishes far faster than the lost attempt (several times, well beyond the 20% margin), run a few more full-size realisations of that cycle from the first cycle's end with different save timings.",
+   "rationale": "That separates one unlucky path from a systematic slowdown at Gamma 4.6, the line's open cost question, without changing method."
+  },
+  {
+   "direction": "Run the same Gamma 4.6, f* 0.44 state on the plain engine (L0018's comparison) from the first cycle's checkpoint.",
+   "rationale": "Tests whether the days-long cycles come from the nudge contact rule or from the physics; still untested."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2555.45,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.53,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-07T18:08:36Z",
+  "actual_start": "2026-12-07T18:08:36Z",
+  "ended": "2026-12-07T19:32:51Z",
+  "interruptions": [],
+  "cpu_hours": 0.53,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 52,
+   "end": 52
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0288",
+    "reason": "Nine nudge loops on Hatteras (f* 0.30 to 0.84), continued from their ended jobs' artifacts with checkpoints inside a cycle; days to weeks to finish. To be cancelled and continued with height snapshots kept at the next run (D0297)."
+   },
+   {
+    "experiment_id": "E0204",
+    "reason": "The f* 0.27 loop at Gamma 4.55 going up; 7-day limit about Dec 8 19:50Z."
+   },
+   {
+    "experiment_id": "E0185",
+    "reason": "Its seven jobs ended on the 7-day limit; the loops go on under E0288. Outcome written when they finish."
+   }
+  ],
+  "limits_hit": "none. Weekly CPU 2,555 of 10,000 CPU-hours (26%), under 50%. Local CPU: the ten-seed test, 0.51 CPU-hours on 8 cores of 40 (load 1.2 to 3 from /proc/loadavg). sequel-data 4.3 GB of 15; free disk 52 GB (floor 40). Timer set for about 20:41Z Dec 7 for D0297. Not interruptions (no time lost): Linux host: no pmset, so sleep could not be checked. Two waits on submit chains passed the 10-minute tool limit and were stopped, but the submits themselves went through (checked with program jobs); one test launch failed in 2 s (system python has no numpy) and was rerun with uv run."
+ }
+}
