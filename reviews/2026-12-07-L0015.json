@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-07",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this run's account. It answered the last review's main challenge properly: the loops now save every twenty CPU minutes inside a drive cycle, and the test that a killed-and-resumed run equals the uninterrupted one holds exactly in the run's own data. The f* 0.44 and 0.50 jobs restarted with these saves are running and have started saving. One thing to know: each save re-sorts the particles and rebuilds the list of upcoming collisions. That sends the simulation down a different path from then on, and in small test runs it made the expensive cycles cheaper in three of four seeds. So the claim that the restarted Gamma 4.6 cycle is 'a second sample of the same condition' is not yet shown, and a quick finish of that cycle would not prove that the days-long first attempt was bad luck.",
+  "findings": [
+    {
+      "title": "It is not shown that saving inside a cycle leaves the cost of a cycle unchanged, yet the line plans to read the restarted cycle's cost as a fair second sample.",
+      "detail": "A save brings every particle to the same moment, re-sorts them in memory and rebuilds the list of upcoming collisions. The run's own test shows this changes the path of the dynamics from the first save on. In that test (one seed, 2,400 spheres, Gamma 4.6, f* 0.44, twelve cycles), the run with saves after every chunk of events processed 531 collisions per particle per cycle against 766 for the unchanged referee, about 30 percent fewer. Almost all of the gap is in the expensive odd-numbered cycles: in four of the five, the run with saves was cheaper, by up to a factor of 2.6. I repeated the comparison for seeds 2, 3 and 4 (scratch runs, about six CPU minutes, sequel-data/checker/L0015-1207). Summed over cycles three to twelve, the runs with saves needed 0.68, 0.55, 1.26 and 0.86 times as many collisions as the unchanged runs for seeds 1 to 4. Every run passed the energy audit with no gains. So there is no clear effect, but nor does the result rule one out. At full size the restarted cycle will be saved and rebuilt every twenty minutes, hundreds of times over a cycle that takes days, whereas the lost attempt ran days without a rebuild. The decision behind the restart (D0295), the summary and the line's state all call the restarted cycle 'a fresh sample of the same condition', and the first proposed direction reads a quick finish as 'one unlucky path'. Neither follows until rebuilding is shown not to shorten expensive cycles.",
+      "action": "Before reading anything into the cost of the restarted f* 0.44 and 0.50 cycles, run the small-system comparison with and without saves inside a cycle over about ten seeds, using the save interval scaled to the small system rather than after every chunk, and compare collisions per particle in the expensive cycles. Until then, drop 'a fresh sample of the same condition' from the state, or qualify it."
+    },
+    {
+      "title": "The resume test ran twelve cycles, not the three it was registered for, and the outcome does not record the change.",
+      "detail": "The registration of the resume test (E0287) says '3 cycles'. The evidence and the outcome use twelve, and the registration lists no departures. The change made the test stronger (more saves and more resumes inside cycles, which needed the extra cycles), and the pass condition was not changed. But it is a departure from the registration and should be recorded as one.",
+      "action": "Note the change from three to twelve cycles, and why, as a departure in the next outcome or progress note for this experiment."
+    },
+    {
+      "title": "No save is taken while a slow stretch is open, and at f* 0.44 one such stretch has lasted 72 CPU minutes, beyond the hour the continuation experiment allows.",
+      "detail": "The new loop skips a save while a slow stretch is open, as the referee does, and the summary says this path was not exercised (the small test had no slow stretches). In the lost f* 0.44 attempt, slow stretches took 6.3 percent of the step's CPU, and the longest lasted 4,322 CPU seconds, about 72 minutes. A job killed at the end of such a stretch would lose more than an hour. That breaks the half-hour goal in CLAUDE.md, and it would falsify the continuation experiment's (E0288) third expectation that every resume starts from a checkpoint less than an hour old. The run lists this as untested but does not connect it to that expectation.",
+      "action": "When the 0.44 job resumes after its first 7-day limit, report the age of the checkpoint it resumed from and whether a slow stretch was open. If long stretches recur, consider allowing a save inside a slow stretch, and test that resume with one open is exact."
+    },
+    {
+      "title": "The state's fourth statement has grown into history and detail.",
+      "detail": "The statement about the cost near Gamma 4.6 now holds the CPU-hours of the lost attempts, the 48 hours of the old capped run, two pace figures against an average, the restart and its date, the f* 0.38 and f* 0.27 positions, and a caveat. That is the trail of the work, which belongs in the progress notes. What matters for judging the line is shorter: single cycles near Gamma 4.6 take days and crawl rather than freeze; the 0.44 and 0.50 cycles were restarted with saves inside a cycle; physics or method is untested.",
+      "action": "Rewrite that statement as two or three plain clauses and move the hour counts and positions to the progress notes."
+    }
+  ],
+  "checked": [
+    "The last review's challenges were answered. Saves inside a cycle were built and tested before the limit, the 0.44 and 0.50 loops are no longer set to replay the same cycle, and next says never to continue with whole-cycle checkpoints only. The pace is now tracked between snapshots and given in the state beside 'not frozen'.",
+    "The resume test holds in the recorded data. The killed-and-resumed run and the uninterrupted run with saves agree in every per-cycle audit row, in collisions per particle (530.5 per cycle), in the energy residual and in the save count (35). All six resumes began part-way through a cycle. With saves off, the new loop equals the referee: 765.9 collisions per particle per cycle in both, and the same residual.",
+    "The new loop's only change to the simulation is the save itself. It advances to a moment strictly between the last processed collision and the next one, which processes no event. The contact method's only extra effect, the position nudge onto the plate, keeps no state that a save could drop.",
+    "The pace and remaining-cost figures match the step summaries. f* 0.44 moved 0.0072 of a cycle in 21.9 CPU-hours (0.00033 per hour), leaving about 360 hours. f* 0.50 moved 0.027 in 48.9 hours (0.00055), leaving about 95. The earlier average for 0.44 was 0.857 of a cycle in about 101 hours.",
+    "Both restarted jobs are running. The f* 0.44 job wrote its first save inside a cycle at 08:56Z. The progress notes correctly warn that the step's CPU counter carries the lost attempt's 155.7 and 151.8 hours, so the restarted cycle's own cost has to be found by subtraction.",
+    "Checksums: 34 of the 37 mirror files cited in the evidence match. The three that differ are steps still running whose files the mirror rewrote after the snapshot. The f* 0.84 table matches the mirror: 18.95 CPU-hours at Gamma 4.65 coming down, and 8.8 after 8 cycles at 4.6.",
+    "There were no Asked items, because the timer started this run, and there is no instruction for this line since Nov 23. The run made no claims, and the claims ledger holds none for this line. Both new experiments belong to this line. Next holds no questions, and closes_when is given.",
+    "program check passes. Weekly CPU is 2,667 of 10,000 hours (27 percent). The latest approval is from Dec 2.",
+    "Housekeeping: sequel-data is 4.3 GB against a 15 GB ceiling, free disk is 54 GB against a 40 GB floor, and tmp/ is empty. The only recent files outside the allowed folders are the harness's own."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "A forty-minute timer run, from 08:18Z to about 09:00Z, well inside its limit. It used about four CPU minutes locally for the resume test, so the machine limited nothing; the test's twelve-cycle, 2,400-sphere system was small by design. The recorded free disk and load match the machine. The host runs Linux, so sleep can't be checked with pmset, as the summary says. Two restarted jobs and eight others are running on the cluster; seven reach their 7-day limit about Dec 7 17:45Z, and the line waits on that.",
+    "discrepancies": [
+      "The summary records the end as 08:58:24Z, but its own commit was made at 09:00:26Z, about two minutes later."
+    ]
+  }
+}
