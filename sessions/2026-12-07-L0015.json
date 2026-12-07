@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-07",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "A timer run to watch the nudge loops before their 7-day cluster limit. Acting on the checker's warning that the loops saved only at the end of a drive cycle, so the very long second cycles at Gamma 4.6 would be lost at the limit and at f* 0.44 could never finish, this run added checkpoints inside a cycle, showed on a small system that a run killed six times and resumed equals the uninterrupted run exactly, and restarted the f* 0.44 and 0.50 loops with them.",
+ "experiments": [
+  {
+   "experiment_id": "E0287",
+   "question": "Can a nudge run save part-way through a drive cycle and resume exactly as if it had never stopped?",
+   "what_was_done": "A copy of the referee's run loop that also saves every set number of CPU minutes, between two chunks of events, at a moment strictly between the last collision processed and the next one. On a small three-dimensional system at the stuck condition (Gamma 4.6, f* 0.44, 2,400 spheres, twelve cycles) one run went uninterrupted; another was killed six times at arbitrary moments and resumed each time; a third ran the copy with the option off, to compare with the referee itself. (evidence/E0287-results.json)",
+   "result": "The killed-and-resumed run matches the uninterrupted one bit for bit in every recorded number, field and the final state; all six resumes started part-way through a cycle. With the option off the copy matches the referee exactly. The option acted: thirty-five saves inside cycles, and from the third cycle on the run differs from the referee's (saving rebuilds the event queue, which picks a different but equally valid path of the chaotic dynamics).",
+   "takeaway": "The loops can now be continued across the 7-day limit losing at most about twenty CPU minutes. Untested: no save is taken while a slow stretch is open, and none occurred in the small run."
+  },
+  {
+   "experiment_id": "E0288",
+   "question": "Do the loops finish when continued with these saves, and does a fresh attempt at the f* 0.44 and 0.50 second Gamma 4.6 cycle finish?",
+   "what_was_done": "Cancelled the f* 0.44 and 0.50 jobs nine hours before their limit (they could not finish the cycle in time and would have lost it there anyway) and restarted each from the end of its first Gamma 4.6 cycle with a save every twenty CPU minutes. The other loops will be continued the same way when their jobs end this evening. (submit script sequel-data/logs/E0288-submit.sh; decision D0295; inputs are the cancelled jobs' artifacts A1016 and A1017)",
+   "result": "Both jobs started at 08:36 and 08:38 UTC and are running. The f* 0.44 job took its first checkpoint inside the cycle at 08:56 UTC, twenty CPU minutes after the restart, as intended; the f* 0.50 job had not yet reached that point when this run ended.",
+   "takeaway": "Nothing yet. Because saving changes the path of the dynamics, the restarted cycle is a second sample of the same condition, not a replay: its cost says whether the days-long cycle is typical there."
+  },
+  {
+   "experiment_id": "E0185",
+   "question": "Where do the uncapped loops stand?",
+   "what_was_done": "Read each job's step files from the mirror. (evidence/E0185/progress-20261207.json, evidence/E0185/slow-cycle-20261207.json, evidence/E0185/f084-steps-20261207.json, evidence/E0204/progress-20261207.json)",
+   "result": "Before being cancelled, the f* 0.44 second cycle was moving 0.0003 of a cycle per CPU-hour (phase 0.876 to 0.883 in 22 CPU-hours) against about 0.009 on average over its first hundred hours, and f* 0.50 0.0006; at those rates they needed about 360 and 95 CPU-hours more. f* 0.84 coming down cost 19.0 CPU-hours at Gamma 4.65 against 26.2 going up, and is at 4.6 (8.8 after 8 of 25 cycles, against 37.5 for the whole step going up). f* 0.57 is past 7.0 and coming down at 6.75; f* 0.33 is at 5.0, 0.74 at 4.75, 0.65 in the last cycle of 4.6, 0.30 at 4.6; f* 0.38 has been in its second Gamma 4.6 cycle since Dec 3 with nothing written. The f* 0.27 loop is in its fourth Gamma 4.55 cycle, again a long one. No energy gains or audit failures anywhere.",
+   "takeaway": "The long single cycles near Gamma 4.6 slow to a crawl rather than freeze; the runner's frozen-time test does not catch that, so the pace is now tracked from run to run."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Once the restarted f* 0.44 second cycle has run a few days, compare its cost and pace with the lost attempt: if it finishes quickly, the days-long cycle was one unlucky path; if it crawls again near the same drive phase, it is a property of the state.",
+   "rationale": "Separates a rare event from a systematic slowdown at Gamma 4.6 with no extra CPU, since the restart is a new path anyway."
+  },
+  {
+   "direction": "Run the same Gamma 4.6, f* 0.44 state on the plain engine (L0018's comparison) from the first cycle's checkpoint.",
+   "rationale": "Tests whether the near-stall is the nudge contact rule or the physics; the line's state says this is untested."
+  },
+  {
+   "direction": "Teach the slow-cycle tool to flag a cycle whose pace falls below a set fraction of its own average, as a 'crawl' beside 'frozen'.",
+   "rationale": "The runner's frozen test only catches zero time advance; the checker found the f* 0.44 cycle crawling at three times its slow threshold."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2666.67,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.07,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-07T08:18:43Z",
+  "actual_start": "2026-12-07T08:18:43Z",
+  "ended": "2026-12-07T08:58:24Z",
+  "interruptions": [],
+  "cpu_hours": 0.07,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 54,
+   "end": 54
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0185",
+    "reason": "Seven uncapped nudge loops on Hatteras (f* 0.30, 0.33, 0.38, 0.57, 0.65, 0.74, 0.84) reach the 7-day limit about Dec 7 17:45Z and are then continued under E0288."
+   },
+   {
+    "experiment_id": "E0204",
+    "reason": "The f* 0.27 loop is in Gamma 4.55 going up; limit about Dec 8 19:50Z."
+   },
+   {
+    "experiment_id": "E0288",
+    "reason": "f* 0.44 and 0.50 restarted at Gamma 4.6 with checkpoints inside a cycle; days to weeks to finish."
+   }
+  ],
+  "limits_hit": "none. Weekly CPU 2,667 of 10,000 CPU-hours (27%, program check), under 50%. Linux host: no pmset or uptime, so sleep could not be checked; cores from /proc/loadavg (load 0.9 to 1.8 on 40). Local CPU was the E0287 test, about 4 minutes. sequel-data 4.3 GB. Timer set for Dec 8 08:40Z; the jobs ending at the limit start the line earlier."
+ }
+}
