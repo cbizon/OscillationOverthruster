@@ -1,6 +1,28 @@
 # L0028 Inelastic collapse — progress
 
-## Current state (after the ninth run, Dec 7 20:55Z, started by the timer; summary `sessions/2026-12-07-L0028.json`)
+## Current state (after the tenth run, Dec 8 19:34Z, started by the end of job 168263; summary `sessions/2026-12-08-L0028.json`)
+
+Tenth run (job end): E0275 COMPLETED (3 d 7 h, 158.07 CPU h, artifact A1043); outcome written, status
+supported. Both 3D runs 200 cycles. Every slow stretch ended before lift-off: paper 11 cycles with
+stretches (all > 1e8 events; 8.9e10 events, 284,286 CPU s = 77% of the referee's 369,234), linear 8
+(7 > 1e8; 3.4e10 events, 100,012 CPU s = 68% of 146,314). Closest call: paper referee cycle 172 last
+slow 0.98847 (0.044 before lift-off 1.03205). Referee cycle 180 (paper, 0.874 -> 0.882, 1.85e10 ev,
+56,472 CPU s) SLOWED (median l/e 0.61, log fit -3.4 SE corr) and still ended.
+Reader now has robust trends (log-step fit with lag-1-corrected SE, Theil-Sen, sixth medians;
+method/collapse-count 9f9565c; checker Dec 7). Cycle-161 stretch reworded "rising steadily, 1.3"
+on the pinned page (checker); cycle-173 stretch ended at 0.988 (rising, median l/e 2.0).
+Settled bulk over 200 cycles (tools/l0028_e0275_final.py, 38e4037; D0299 adds window from referee
+cycle 60 and lag-1 SE inflation): linear vs paper, cycles 60-199: horizontal KE +58% (18 SE), zcm
++1.3% (3.8), thickness +2.9% (2.6), vertical KE -3.2% (1.0), total KE +1.7% (0.5). The linear run's
+horizontal KE rises 0.16 -> 0.41 over cycles 20-50. E0268's 30-cycle 3D figures are superseded.
+Evidence `evidence/E0275-results.json` (inputs checksummed; per-stretch table and log trends inside).
+Reproduce: `program fetch A1043:out/<run>/quantities.npz` for both runs, then on collapse-count
+  python tools/l0028_e0275_stretch_ends.py MIRROR OUT1 g5_3d_f0.44_s1_a0.75=0.8438
+  python tools/l0028_e0275_final.py FETCH/A1043/out OUT1 MIRROR OUT
+(MIRROR = sequel-data/mirror/E0275/hatteras-168263).
+No timer set, no job in flight. Chris's capture-vs-plate-friction question still open (default capture).
+
+### Previous run (ninth, Dec 7 20:55Z, started by the timer; summary `sessions/2026-12-07-L0028.json`)
 
 Ninth run (timer, D0293 read): the paper's-law 3D stretch of referee cycle 160 (cycle 161 counting from 1)
 ENDED before lift-off: start 0.92314, last slow 0.96549 (closed on frame 0.96875), 2.047e10 events,
@@ -147,24 +169,10 @@ Wording (checker): plate friction "is needed for" the collapse, not "drives".
 
 ## Jobs in flight
 
-- Hatteras **168263** (E0275), submitted 12:17Z Dec 5, 5-day limit, 2 CPUs, 8G: resumes E0268's two
-  3D runs (inputs A0987:out/g5_3d_f0.44_s1_a0.75 and _a1) from checkpoints at cycles 50 / 160 with
-  tools/l0028_e0275_resume.sh (method/collapse-count 5a7c1ef). New in the wrapper: every 300 CPU s
-  a JSON line in out/<run>.progress.log (cpu, cycle, t_next_event, phase, all counters; the mirror
-  copies *.log), per_cycle.json dumped every cycle and on SIGTERM. Process CPU and counters restart
-  at the resume (counters do NOT: they are restored from the checkpoint); the referee's summary cpu_seconds carries the old total (cycles 50-52 / 160-162
-  are run twice, so subtract). The paper run needs ~17 CPU h to get back to where it was cut.
-  An earlier submission, 168262, was cancelled after 2 min (log was .jsonl, not mirrored; A0988).
-- Linear-law run finished (05:09Z Dec 6); paper's-law run running (172 cycles at 20:57Z Dec 7).
-- No timer set. Job ends by ~12:17Z Dec 10 (5-day limit) or when the run finishes 200 cycles,
-  which starts the line (D0293).
+- None. Hatteras 168263 (E0275) COMPLETED 19:20Z Dec 8, collected (A1043, outcome written).
 
 ## Next
 
-- E0275: the question it was registered for is answered (both cut stretches ended: finite stalls).
-  When the job ends: collect (artifact), write the outcome, run tools/l0028_e0266_summary.py-style
-  settled-bulk comparison of the two 3D runs over 200 cycles (fetch quantities.npz), update the
-  pinned test-case table; say whether the paper's cycle-160 stretch ended.
 - Three-ball calculation: the cut-out with the top ball's second support, does the plate-friction
   collapse persist (then say so to Chris: the finding so far is for two-ball cut-outs only).
 - Impulse balance for the per-pair-collision ratio (~0.96) with plate friction.

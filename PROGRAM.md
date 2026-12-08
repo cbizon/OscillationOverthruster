@@ -415,6 +415,20 @@ Session summary: `sessions/2026-12-05-L0029.json`. Pinned: `lines/L0029/pinned/t
   show Gamma 5 at 524 to 789, so short fresh starts understate the settled cost there.
 - The ten loops are not submitted yet: they are priced from the pilot first.
 
+### L0028 (inelastic collapse), both continued 3D runs finished 200 cycles: every slow stretch ended before lift-off under both laws; the linear law raises horizontal energy 58% there (ran Dec 8 19:34Z, started by the end of job 168263)
+
+Session summary: `sessions/2026-12-08-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).
+
+- Continued 3D runs (E0275; outcome written, `evidence/E0275-results.json`, data A1043): in the one
+  3D layer (Gamma 5, f* 0.44, one seed) every slow stretch ended before lift-off, eleven under the
+  paper's law and eight under the linear law, the closest 0.044 of a cycle before it; one slowed by
+  about 40% and still ended. They are finite stalls, not collapses, but took about three quarters
+  (paper's law) and two thirds (linear law) of each run's CPU.
+- Settled bulk over cycles 61-200 (D0299): the linear law gives 58% more horizontal kinetic energy
+  (18 standard errors), a centre of mass 1.3% higher and a layer 2.9% thicker than the paper's law.
+- No job in flight, no timer. Next: the three-ball cut-out, then a capture rule (default while the
+  capture-or-plate-friction question is open).
+
 ### L0028 (inelastic collapse), the paper's-law 3D run's cycle-161 stretch also ended before lift-off; 172 of 200 cycles done (ran Dec 7 20:55Z, started by the timer)
 
 Session summary: `sessions/2026-12-07-L0028.json`. Pinned: `lines/L0028/pinned/what-happens.md` (updated).

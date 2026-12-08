@@ -1,14 +1,13 @@
 # What happens when a ball "collapses on the plate"
 
-Line L0028, inelastic collapse. As of Dec 7 2026. Data: the one-ball and
+Line L0028, inelastic collapse. As of Dec 8 2026. Data: the one-ball and
 few-ball study (E0254), the lone-ball threshold and the vertical two-ball
 calculation (E0256), the two-ball calculation under two restitution laws,
 vertical and oblique (E0265), which contact's friction the oblique
 collapse needs (E0269, with the plate-friction-off runs completed in
 E0271), the test cases under a linear law (E0268 on Hatteras, ended at its 24-hour
 limit; the two 3D runs were continued from their checkpoints in E0275,
-where the linear-law run finished and the paper's-law run is still
-running), and the nudge engine (E0267); evidence in
+where both finished 200 cycles), and the nudge engine (E0267); evidence in
 the `evidence/` files named after each experiment; figure
 `lines/L0028/pinned/sequence.svg`. Units: ball diameter D, gravity g, time
 sqrt(D/g), speed sqrt(gD).
@@ -232,7 +231,7 @@ from 1 (the referee's files count from 0).
 | 2D test layer, f* 0.3, seed 2 | 200 cycles, through two slow stretches (cycles 1 and 114), 9.9 billion events, 6.8 CPU hours | 200 cycles, 4 million events, 17 CPU seconds |
 | 2D test layer, f* 0.4, seed 1 | 200 cycles | 200 cycles |
 | 2D Gamma 5, f* 0.3, depth 10 | overlap stop in cycle 3, after 4.4 billion events | overlap stop in cycle 9, after 2.2 billion events |
-| 3D Gamma 5, f* 0.44, one seed | continued past the 24-hour limit: the slow stretch of cycle 53 ended at phase 0.870 after 29 billion events and 26 CPU hours; 172 cycles so far; every slow stretch so far (eight of over 100 million events) ended before lift-off; now inside another (cycle 173, from phase 0.948) | continued past the 24-hour limit: 200 cycles; the slow stretch of cycle 163 ended at phase 0.938 after 19 billion events and 15 CPU hours; seven slow stretches of over 100 million events in all, every one ended before lift-off |
+| 3D Gamma 5, f* 0.44, one seed | continued past the 24-hour limit: 200 cycles, 103 CPU hours; eleven slow stretches of over 100 million events (89 billion events, 79 CPU hours in all), every one ended before lift-off; the longest, cycle 53, 29 billion events and 26 CPU hours | continued past the 24-hour limit: 200 cycles, 41 CPU hours; seven slow stretches of over 100 million events (34 billion events, 28 CPU hours in all), every one ended before lift-off; the longest, cycle 163, 19 billion events and 15 CPU hours |
 
 Lowest impact speeds: on the three test layers the linear law never had a
 plate or ball-ball collision slower than 1e-8 (at most a few hundred slower
@@ -248,36 +247,51 @@ depth-10 overlap. That fits the two-ball cut-out, whose collapse needs
 plate friction whatever the law.
 
 The two 3D runs were continued from their last checkpoints with no CPU
-limit and a log of simulated time every 5 CPU minutes (E0275). Both slow
-stretches the 24-hour job was cut in ended by themselves, well before the
-plate's lift-off phase (0.032 into the next cycle): finite stalls, not
-collapses.
+limit and a log of simulated time every 5 CPU minutes (E0275), and both
+finished 200 cycles. Every slow stretch, under either law, ended by itself
+before the plate's lift-off phase (0.032 into the next cycle; the closest
+call ended 0.044 of a cycle before it): finite stalls, not collapses. The
+log covers the long stretches below; the trend is the change in simulated
+time advanced per 5 CPU minutes, judged by the median of the last third
+over the first third, and by a fit to the logarithm of the step in
+standard errors corrected for correlation between neighbouring windows
+(a single burst window cannot dominate either).
 
 | 3D slow stretch | from phase | last slow step at phase | events | CPU hours | simulated time per 5 CPU minutes, through the stretch |
 | --- | --- | --- | --- | --- | --- |
 | linear law, cycle 163 | 0.925 | 0.938 | 19 billion | 15 | near-constant, rising about 15% (median of last third / first third 1.14), then breaking up in the last sixth |
 | paper's law, cycle 53 | 0.834 | 0.870 | 29 billion | 26 | rising steadily through the stretch: last third / first third 1.3, counting only the part after phase 0.844, where the earlier job's last short stretch began |
-| paper's law, cycle 161 | 0.923 | 0.965 | 20 billion | 18 | flat: no significant trend (median of last third / first third 1.3, slope 0.5 standard errors) |
+| paper's law, cycle 161 | 0.923 | 0.965 | 20 billion | 18 | rising steadily: median of last third / first third 1.3 (log fit 2.5 standard errors) |
+| paper's law, cycle 173 | 0.948 | 0.988 | 5 billion | 4 | rising: median of last third / first third 2.0 (log fit 6.9 standard errors) |
+| paper's law, cycle 181 | 0.874 | 0.882 | 18 billion | 16 | slowing: median of last third / first third 0.61 (log fit -3.4 standard errors), yet it ended |
 
 Inside each stretch 99.998% or more of plate and ball-ball collisions were
-slower than 1e-8, and simulated time advanced by about 2e-12 to 9e-12 time
-units per event. None slowed towards a fixed time. The linear-law run then
-finished 200 cycles. The paper's-law run has passed five more long slow
-stretches (cycles 55, 87, 123, 161 and 169), all ended before lift-off, and
-at 172 cycles is inside another (cycle 173, from phase 0.948, already moving
-fast). Each long stretch costs hours to a day of CPU, so in this one 3D layer
-(Gamma 5, f* 0.44, one seed) these are finite stalls that are very
-expensive, not collapses the engine cannot pass; other 3D driving
-conditions have not been run.
+slower than 1e-8 (measured in the first 8 CPU hours of the continuation),
+and simulated time advanced by about 2e-12 to 9e-12 time units per event.
+One stretch (cycle 181) slowed by about 40% over its length and still
+ended, so a slowing stretch is not by itself a sign of collapse. Each long
+stretch costs hours to a day of CPU: in this one 3D layer (Gamma 5, f* 0.44,
+one seed) the slow stretches took about three quarters of the paper's-law
+run's CPU and two thirds of the linear-law run's. They are finite stalls
+that are very expensive, not collapses the engine cannot pass; other 3D
+driving conditions have not been run.
 
 Where both laws ran (from cycle 21, blocks of 10 cycles), the bulk barely
 moves: on the test layers centre-of-mass height, layer thickness and kinetic
 energy agree within 2% (the largest difference, 2.0% in layer thickness on
 f* 0.3 seed 2, is 1.5 standard errors; the most significant, 1.5% in
-centre-of-mass height on the same layer, is 3.1 standard errors). In 3D,
-over only 30 cycles, the linear law's centre of mass is 1.6% higher, its
-kinetic energy 5.3% higher and its thickness 3.4% lower (4.3, 3.4 and 1.4
-standard errors).
+centre-of-mass height on the same layer, is 3.1 standard errors). In 3D, over the full 200 cycles, the linear law's horizontal kinetic
+energy (the share of motion along the plate) keeps rising until about
+cycle 50 and then settles about 58% higher than under the paper's law
+(0.41 against 0.26). Over cycles 61 to 200 (14 blocks of 10 cycles, error
+corrected for correlation between neighbouring blocks) that difference is
+18 standard errors; the centre of mass is 1.3% higher (3.8 standard
+errors), the thickness 2.9% higher (2.6), vertical kinetic energy 3.2%
+lower (1.0) and total kinetic energy 1.7% higher (0.5). The earlier 30-cycle
+comparison (thickness 3.4% lower) came before the linear run had settled.
+So in 3D the law changes the horizontal motion a lot and the layer's height
+and thickness by a few percent: for one seed, it is not a drop-in
+replacement there.
 
 ## What this means
 
