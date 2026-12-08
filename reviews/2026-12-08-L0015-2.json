@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-08",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this run's account. It was a nine-minute timer check, and every number in it reproduces. The three restarted Gamma 4.6 cycles have cost about 24, 24 and 14 CPU-hours of their own, nowhere near the 300 hours that would count against them, and none has slowed. All 37 steps finished since the switch kept height snapshots. Last review's one point, that the amounts subtracted for the lost first attempts were in no evidence file, is fixed; the only thing left is a stale time range in the line's plan.",
+  "findings": [
+    {
+      "title": "The line's plan still gives the other nine loops' 7-day limits as about Dec 14 20:00 to 20:35Z, while the state and the summary now say the continuations started 19:56 to 20:30Z.",
+      "detail": "Last review corrected the start times to 19:56 to 20:30Z from the cluster folders. This run put that range into the state and into the summary's unfinished runs, but `next` in the same update still says 20:00 to 20:35Z. The gap is a few minutes and changes nothing about what the line does. It does mean the plan Chris reads disagrees with the state next to it.",
+      "action": "At the next update, give the limits in `next` as about Dec 14 19:56 to 20:30Z, the same range as the state."
+    }
+  ],
+  "checked": [
+    "I reran the run's new cost tool on its own check file. It gives exactly the recorded figures: 23.67 CPU-hours of its own for the restarted cycle at f* 0.44, 23.66 at 0.50 and 13.87 at 0.38.",
+    "The amounts subtracted for the lost first attempts (155.7, 151.8 and 89.2 CPU-hours) are now read from the summary files the restarts resumed from. All three files match the checksums in the earlier evidence that cites them.",
+    "The separate wall-clock estimate of those amounts agrees to within about three minutes at f* 0.44 and 0.50, and under one minute at 0.38, as the summary says.",
+    "The run corrected my last review. I had put the f* 0.38 amount at 89.18 hours plus about 170 seconds for cycle 1. The resumed-from summary already records one cycle completed inside its 89.18 hours, so no extra should be added. The run's figure is right. The difference is about three CPU-minutes.",
+    "The 37 steps finished since the switch are 21 at f* 0.33, 14 at 0.74 and 2 at 0.57. Every one has the snapshot frames 0, 8, 16 and 24. The other six continued loops are all still on their Gamma 4.6 step, as the summary says.",
+    "No loop shows a slow stretch. No continued step has an energy audit failure or an energy gain, and the worst energy residual in any continued step stays near rounding error.",
+    "Of the 46 files the check cites, 42 match their checksums. The other four are summary files of running steps. The mirror updated them at 08:59 to 09:01Z, after the check was taken at 08:54Z. That is expected for running jobs.",
+    "The line's new state replaces the old figures (19 steps, 10 to 20 CPU-hours) rather than adding to them, and keeps six statements. The note matches the evidence.",
+    "There were no Asked items (timer run, no instruction), no claims proposed or under challenge, and no new experiment. The check belongs to the snapshot continuation experiment (E0291), on this line.",
+    "program check passes. Weekly CPU is about 2,533 of 10,000 hours (25 percent). The latest approval is from Dec 2.",
+    "Housekeeping is in order. sequel-data is 4.4 GB against a 15 GB ceiling, free disk is 49 GB against a 40 GB floor, and tmp/ is empty. The only recent files outside the allowed folders belong to the harness and uv's cache."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run lasted from 08:51Z to about 09:02Z and used no local CPU. It only read the mirror and wrote records, which is all this check needs, and the machine limited nothing. Free disk and the size of sequel-data match what the run recorded. The host runs Linux, so sleep can't be checked with pmset. The line now waits for the f* 0.27 loop's limit, about Dec 8 19:51Z, and for the other loops' limits on Dec 14.",
+    "discrepancies": [
+      "The summary records the end as 09:00:48Z, but the run's commit is at 09:02:02Z, about a minute later."
+    ]
+  }
+}
