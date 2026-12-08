@@ -80,7 +80,7 @@ written and the pace through the cycle cannot be read from the summary.
 
 | f* | job | input | started | where it starts |
 |---|---|---|---|---|
-| 0.27 | 167224 (E0204, NO snapshots) | A0781:out/loop | Dec 1 19:51Z | 4.55 cycle 4 at Dec 7 snapshot; limit ~Dec 8 19:50Z |
+| 0.27 | 168682 | A1044 | Dec 8 20:07Z | 4.55 up, cycle 6 (rerun from end-of-cycle-5 save; E0204 job 167224 ended TIMEOUT Dec 8 19:53Z, lost ~26.3 h of cycle 6) |
 | 0.30 | 168553 | A1042 | Dec 7 20:30Z | 4.6 cycle 3 |
 | 0.33 | 168546 | A1036 | Dec 7 20:05Z | 5.05 cycle 22 |
 | 0.38 | 168548 | A1037 | Dec 7 20:10Z | 4.6 cycle 2 (restarted attempt) |
@@ -95,17 +95,15 @@ Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (~Dec 14 19:56Z-20:30Z; each end starts the line):**
+**At each 7-day limit (~Dec 14 19:56Z-20:30Z, 0.27 ~Dec 15 20:07Z; each end starts the line):**
 continue from ITS OWN new artifact with
 `bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
 (NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
 min each; run it in the background with a long timeout, don't touch the tree
 while it runs). Report the age of the checkpoint it resumes from, and
 whether a slow stretch was open at the limit.
-E0204 (0.27) at ~Dec 8 19:50Z: its Gamma list is logs/E0204-gammas-027.txt,
-NOT the full list: write the command by hand from logs/E0204-submit.sh +
-`--checkpoint-cpu-minutes 20` + `export SEQUEL_FIELD_FRAMES=0,8,16,24`,
-under E0291. Never resubmit without both.
+f* 0.27 (limit ~Dec 15 20:07Z): `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX`
+(its own Gamma list from logs/E0204-gammas-027.txt, --first-hold 50, inside-cycle saves, snapshots).
 
 ## Relabelling (D0297 step 4, still to do)
 
@@ -126,7 +124,9 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 ## What's next
 
 1. (done Dec 8) snapshots and resumes confirmed.
-2. E0204 limit ~Dec 8 19:51Z (job end starts the line): continue under E0291 (see above).
+2. (done Dec 8 20:07Z) f* 0.27 continued under E0291 as job 168682 from A1044
+   (evidence/E0204/limit-20261208.json). Confirm at the Dec 9 timer that step 070
+   (resume confirmed Dec 8 20:33Z: cycle 5, 65.26 h, 1 save inside cycle 6); confirm new 0.27 steps keep snapshots.
 3. Relabel the steps without snapshots; redraw the pinned diagram.
 4. Follow 0.38/0.44/0.50 restarted Gamma 4.6 cycles: rerun
    tools/l0015_snapshot_check.py then tools/l0015_rerun_cost.py (timer set

@@ -1,0 +1,62 @@
+{
+ "experiment_id": "E0204",
+ "line_id": "L0015",
+ "written_at": "2026-12-08T20:11:22Z",
+ "job": "hatteras-167224",
+ "artifact": "A1044",
+ "job_state": "TIMEOUT",
+ "job_cpu_hours": 168.008,
+ "slurm_cancel_utc": "2026-12-08T19:52:57Z (slurm log says 14:52:57 local, UTC-5)",
+ "last_completed_step": {
+  "step": 69,
+  "gamma": 4.5,
+  "outcome": "completed",
+  "cycles_completed": 25,
+  "cpu_hours": 44.852
+ },
+ "step_at_limit": {
+  "step": 70,
+  "gamma": 4.55,
+  "direction": "up",
+  "outcome": "running",
+  "cycles_completed": 5,
+  "cpu_hours_in_step": 64.924,
+  "mean_cpu_hours_per_completed_cycle": 12.98,
+  "step_started_utc": "2026-12-05T00:26:53Z",
+  "last_save_utc (summary.json mtime = end of cycle 5 checkpoint)": "2026-12-07T17:36:56Z",
+  "hours_lost_since_last_save": 26.27,
+  "slow_episodes": [],
+  "energy_gains": 0,
+  "audit_failures": []
+ },
+ "note": "E0204 saved only at whole cycles (--checkpoint-every 1); the unfinished cycle 6 of Gamma 4.55 (about 26 h of one CPU, twice the mean cycle so far) is lost and reruns from the end-of-cycle-5 save. No height snapshots in any E0204 step.",
+ "continuation": {
+  "experiment": "E0291",
+  "job": "hatteras-168682",
+  "input": "A1044:out/loop",
+  "submitted_utc": "2026-12-08T20:07:36Z",
+  "script": "sequel-data/logs/E0291-submit-027.sh (E0204-submit.sh + --checkpoint-cpu-minutes 20 + SEQUEL_FIELD_FRAMES=0,8,16,24)"
+ },
+ "sources": {
+  "/Users/bizon/Projects/experiments/sequel-data/mirror/E0204/hatteras-167224/out/loop/step-070-g4.55/summary.json": {
+   "sha256": "59a39eba6ba968ae95759be0c4d328d7ab93e5197e3a1ee8717ba150bbde1d19",
+   "bytes": 811
+  },
+  "/Users/bizon/Projects/experiments/sequel-data/mirror/E0204/hatteras-167224/out/loop/step-069-g4.5/summary.json": {
+   "sha256": "2162d1291916d339546da5a556044bb5a4f2c073ecf984c51182f3a674f21168",
+   "bytes": 813
+  }
+ },
+ "resume_check": {
+  "checked_utc": "2026-12-08T20:33:05Z",
+  "mirror_summary": "/Users/bizon/Projects/experiments/sequel-data/mirror/E0291/hatteras-168682/out/loop/step-070-g4.55/summary.json",
+  "sha256": "da1c714b61e46a0f62fba1dc029d955fa67d4f1bc0ea4ace2684664b56f68cc1",
+  "engine_path": "/projects/sequence_analysis/vol3/bizon/roborobo/sequel/E0291/20261208T200736Z/engine",
+  "cycles_completed": 5,
+  "cpu_hours": 65.258,
+  "checkpoints_inside_cycle": 1,
+  "checkpoint_cpu_minutes": 20.0,
+  "energy_gains": 0,
+  "verdict": "resumed from the end-of-cycle-5 save (counter carried on from 64.924 h, not restarted) and saved once inside cycle 6 after 20 CPU-minutes; snapshots will be checked when the step completes"
+ }
+}

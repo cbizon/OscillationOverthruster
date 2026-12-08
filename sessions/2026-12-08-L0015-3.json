@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-08",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the f* 0.27 nudge loop's job (E0204) ended at its 7-day limit. It stopped part-way through the sixth cycle of its Gamma 4.55 step on the way up; it saved only at whole cycles, so about 26 CPU-hours of that cycle are lost and will be rerun. It was continued from its own data under E0291 with height snapshots and saves inside a cycle, so all ten loops now keep snapshots.",
+ "experiments": [
+  {
+   "experiment_id": "E0204",
+   "question": "Where did the f* 0.27 loop stand when its week on the cluster ran out, and can it go on with height snapshots like the other nine loops?",
+   "what_was_done": "Read the step summaries the job left, wrote down where it stopped and what was lost, and submitted the continuation from the job's own output with the same settings plus height snapshots four times a cycle and a save every 20 CPU-minutes inside a cycle (under E0291, as registered).",
+   "what_happened": "The loop had finished every step up to Gamma 4.5 on the way up (4.5 took about 45 CPU-hours for 25 cycles) and was in its Gamma 4.55 step: five cycles done in about 65 CPU-hours, about 13 hours a cycle, with no energy gain, no audit failure and no slow stretch recorded. The sixth cycle had been running about 26 hours, twice the average, when the job was stopped; that part is lost because this job saved only at cycle ends. The new job started at 20:07Z on Dec 8. By 20:33Z the new job had picked up the Gamma 4.55 step at the end of its fifth cycle, its CPU counter carrying on from 64.9 hours, and had made its first save inside the sixth cycle 20 CPU-minutes later, as planned.",
+   "meaning": "Nothing about the physics changes. The f* 0.27 loop's steps from now on will get a pattern type like the other loops; its steps before this switch can only be relabelled from band variance or from stored checkpoints."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Mark the steps run without snapshots (all loops before Dec 7, and f* 0.27 up to Gamma 4.5) patterned or not from the band variance, give a pattern type to those with a stored checkpoint, and redraw the pinned diagram.",
+   "rationale": "This is the remaining work on the diagram Chris asked for (Nov 30), following the default of the still-open question about the way down from Gamma 7.0."
+  },
+  {
+   "direction": "Judge the cost of the rerun Gamma 4.6 cycles (and now the rerun sixth Gamma 4.55 cycle at f* 0.27) against the other cycles of their step as a group, never one rerun against one lost attempt.",
+   "rationale": "The save test bounds only the average effect of saves; one cycle's cost varies by a factor of two or more from its path alone (D0298)."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2605.3,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-08T20:04:48Z",
+  "actual_start": "2026-12-08T20:04:48Z",
+  "ended": "2026-12-08T20:33:28Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 38,
+  "disk_free_gb": {
+   "start": 46,
+   "end": 46
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Ten nudge loops on Hatteras keeping height snapshots; 7-day limits about Dec 14 19:56 to 20:30Z (nine loops) and Dec 15 20:07Z (f* 0.27); loops take weeks to finish."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
