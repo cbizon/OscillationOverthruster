@@ -136,6 +136,23 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   height. New question to Chris: hold length through the slow stretch
   (default: keep 25 cycles).
 
+- Dec 8 05:34Z run (started by this line's timer; summary
+  sessions/2026-12-08-L0029.json): progress
+  evidence/E0274-progress-2026-12-08.json. Climb price now five scenarios
+  (low; peak46 = rise to 4.6 then fall; plateau46 = rise to 4.6, stay to
+  4.95; mid; high), called scenarios not bounds (checker Dec 7):
+  evidence/E0274-climb-price-2026-12-08.json (2,559 / 5,096 / 13,101 /
+  15,332 / 39,556 CPU-h; slowest loop f* 0.33 24 / 45 / 132 / 154 / 424
+  days); Dec 7 data rerun: evidence/E0274-climb-price-2026-12-07-five-cases.json
+  (checker's 4,233 / 9,985 reproduced). New tools/l0029_case_check.py
+  (old price vs new progress) -> evidence/E0274-cases-2026-12-08.json:
+  f* 0.74 at 4.65 (13 cycles) = 0.98 x plateau46, 1.22 x peak46, 0.6 x mid;
+  0.84 one cycle at 4.65 (cheap-parity, 146 ev/sphere vs ~250 at 4.6);
+  0.50 1.57 x all rising cases; 0.33 8.4 x (into 4.55, ~7 CPU-h a cycle);
+  0.30 0.83 x. Spent ~674 vs priced ~174 CPU-h. Note: climb_price places a
+  just-started hold (<2 cycles) at the previous hold's cost, which
+  underpriced 0.33's 4.55.
+
 ## Jobs in flight (Hatteras)
 
 - E0274 loops (submitted 07:53-08:01Z Dec 5, 5-day limit): f* 0.84 168196,
@@ -167,14 +184,21 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   (0.65 0.57 0.44 0.33; running 4.55), 30 (0.50 0.38 0.27; running 4.5),
   29 (0.30; running 4.45). Each loop 38-45 CPU-h so far. Jobs end at the
   5-day limit about 08:00Z Dec 10.
-- Wake timer: 05:25Z Dec 8 (set Dec 7).
+- E0274 at 05:36Z Dec 8: holds done 33 (0.84, 0.74; running 4.65), 32
+  (0.44; running 4.6), 31 (0.65 0.57 0.50 0.33; running 4.55), 30 (0.38
+  0.30 0.27; running 4.5). Each loop 64-69 CPU-h so far. Parity of the
+  costly cycle flips each hold (25 cycles), so a hold's cycle 0 may be the
+  cheap one.
+- Wake timer: about 05:40Z Dec 9 (set Dec 8).
 
 ## Next
 
 1. `program jobs`; report with
    `python3 tools/l0029_mirror_report.py loops evidence/E0274-progress-DATE.json`;
    then `python3 tools/l0029_climb_price.py <that file> evidence/E0274-climb-price-DATE.json`
-   and say which of the three cases the loops follow (has the cost peaked?).
+   and `python3 tools/l0029_case_check.py evidence/E0274-climb-price-2026-12-08.json <new progress> evidence/E0274-cases-DATE.json`;
+   say which of the five scenarios the loops follow (has the cost peaked,
+   flat top or fall?). Key: 0.84 and 0.74 at 4.65/4.7.
 2. At the 5-day limit (TIMEOUT, ~Dec 10 08:00Z) continue each loop (D0294):
    same command as E0274 plus `--checkpoint-cpu-minutes 20`, grapenuts
    from branch l0029-subcycle (6424052) instead of tune 8ae75b5 (check how
