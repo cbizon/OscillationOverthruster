@@ -2253,6 +2253,19 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): snapshots confirmed kept on the cluster; all nine continuations resumed from their saves (ran Dec 8 05:07Z)
+
+Started by the timer set for the switch to height snapshots, which the
+previous run had already made. All nine continued loops carried on from their
+saves inside a cycle, including the four not yet seen doing so, and all 19
+steps finished since the switch kept snapshots at frames 0, 8, 16 and 24
+(three of them were part-way at the switch and kept 4, 10 and 18 cycles' worth)
+(`evidence/E0291/check-20261208.json`). The line's state now says what the 204
+steps run without snapshots can still get (a pattern type for about one in
+ten, from stored checkpoints; patterned or not for the rest), and gives the
+save-cost margin as a bound on the average only (D0298).
+Summary: `sessions/2026-12-08-L0015.json`.
+
 ### L0015 (nudge fast pass): loops switched to keep height snapshots (ran Dec 7 19:50Z)
 
 Started for jobs the previous run had already collected. The run did the
@@ -4275,6 +4288,10 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Nudge fast pass (L0015), from the Dec 8 05:07Z run:** continue the f\* 0.27 loop (E0204) at
+  its 7-day limit about Dec 8 19:50Z with snapshots on, under E0291; continue the other nine at
+  their limits about Dec 14 20:00Z; relabel the steps run without snapshots and redraw the pinned
+  diagram (`lines/L0015/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 6 14:43Z run:** follow the ten loops (E0274); build
   and test checkpoints inside a cycle before their 5-day limit about Dec 10, then continue them from
   their artifacts (D0292); reprice the climb past Gamma 4.5 (`lines/L0029/progress.md`).

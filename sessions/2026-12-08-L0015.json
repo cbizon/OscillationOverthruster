@@ -1,0 +1,79 @@
+{
+ "date": "2026-12-08",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by the timer set for switching the nudge loops to keep height snapshots, a switch the previous run had already made, so this run only checked it. It works on the cluster: all nine continued loops carried on from their saves, and every one of the 19 steps finished since the switch kept its snapshots. The line's state now also answers the checker's Dec 7 points.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "After being cancelled and continued with height snapshots turned on, do the nine nudge loops carry on from where they were saved, and do their new steps keep the snapshots needed to label pattern type?",
+   "what_was_done": "Read the copies of each running loop's small output files and compared each loop's progress with where it stood at the cancel. Checked every step finished since the switch for its count of kept snapshots and the frames they were taken at.",
+   "result": "All nine loops carried on from their saves: CPU time and the count of saves inside a cycle went on from their values at the cancel, never back to zero. That includes the four loops not yet seen doing so last run (f* 0.30, 0.65, 0.74, 0.84). All nineteen steps finished since the switch kept snapshots at frames 0, 8, 16 and 24 of the cycle. Three of them were part-way through at the switch and so kept snapshots only for the four, ten and eighteen cycles they ran afterwards. No loop is in a slow stretch. The three Gamma 4.6 cycles being rerun after the earlier limit have used about twenty CPU-hours (f* 0.44 and 0.50) and about ten (f* 0.38) so far, without finishing.",
+   "takeaway": "Every new step of these nine loops can be placed on the pattern diagram by its pattern type. The f* 0.27 loop still keeps no snapshots until it is continued at its limit this evening. The steps run before the switch remain to be relabelled."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "The f* 0.57 and 0.84 loops already went up to Gamma 7.0 and back down without height snapshots. Do you need the pattern type (stripes, squares and so on) on those ways down, which would mean running them again, or is patterned versus unpatterned enough there?",
+   "why_it_matters": "The stored data can only tell patterned from unpatterned for most of those steps. A pattern type is possible for about one step in ten, from a stored checkpoint, and that label shows the state after 25 more cycles, not the one the ramp passed through. A full type label on the way down means rerunning those two loops from 7.0, which takes days of cluster time each.",
+   "default_if_unanswered": "No new runs. Mark those steps patterned or not from the band variance, and give a pattern type only where a stored checkpoint exists, drawn so it is clear it is a state held 25 more cycles."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Mark the 204 steps run without snapshots patterned or not from the band variance, give a pattern type to those with a stored checkpoint (as a state held 25 more cycles), and redraw the pinned diagram.",
+   "rationale": "This puts the steps above Gamma 4.6 on the diagram Chris asked for, as far as the stored data allow."
+  },
+  {
+   "direction": "Judge the cost of the rerun Gamma 4.6 cycles at f* 0.38, 0.44 and 0.50 against the other cycles of that step as a group, never one rerun against one lost attempt.",
+   "rationale": "The save test bounds only the average effect of saves; one cycle's cost varies by a factor of two or more from its path alone (D0298)."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2550.22,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-08T05:07:42Z",
+  "actual_start": "2026-12-08T05:07:42Z",
+  "ended": "2026-12-08T05:12:48Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 37,
+  "disk_free_gb": {
+   "start": 49,
+   "end": 49
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Nine nudge loops on Hatteras (f* 0.30 to 0.84), keeping height snapshots; 7-day limits about Dec 14 20:00Z, loops take weeks to finish."
+   },
+   {
+    "experiment_id": "E0204",
+    "reason": "The f* 0.27 loop going up near Gamma 4.6, still without snapshots; 7-day limit about Dec 8 19:50Z, when it is continued under E0291."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

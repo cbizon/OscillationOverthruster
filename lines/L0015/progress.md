@@ -44,24 +44,25 @@
   D0296: keep the saves; read restarted cycle cost as a second sample only
   within that margin. Evidence `evidence/E0289-results.json`, data A1025.
 
-## E0291 (Dec 7 19:50-20:50Z run): snapshots ON from Dec 7 ~20:00Z
+## E0291: snapshots ON since Dec 7 20:03-20:34Z — CONFIRMED (Dec 8 05:07Z run)
 
-E0290 found no step since Nov 30 kept height snapshots (SEQUEL_FIELD_FRAMES
-unset). D0297 done this run: local pilot (evidence/E0291/pilot.json, A1033)
-shows snapshots kept from a resume that switches them on. All nine E0288
-jobs cancelled 19:54Z (artifacts A1034-A1042, state in
-evidence/E0291/at-cancel-20261207.json; last save 2-17 min old, no slow
-stretch open) and continued with logs/E0291-submit.sh (= E0288-submit.sh +
-`export SEQUEL_FIELD_FRAMES=0,8,16,24` inside bash -c, experiment E0291).
-Resume check (evidence/E0291/resume-check-20261207.json): 0.44, 0.50, 0.33,
-0.38, 0.57 carried on from their saves (CPU and saves continued, not zero);
-0.30, 0.65, 0.74, 0.84 had not saved again yet: CONFIRM next run.
-NOT YET CONFIRMED on the cluster: snapshots kept. Check counters.json of the
-first step completed after the switch: field_recorder.fields_kept > 0 and
-kept_frames [0,8,16,24] (0.33 at 5.05 and 0.57 at 4.85 finish first).
+D0297 done Dec 7: all nine E0288 jobs cancelled 19:54Z (A1034-A1042, state in
+evidence/E0291/at-cancel-20261207.json) and continued with logs/E0291-submit.sh
+(= E0288-submit.sh + `export SEQUEL_FIELD_FRAMES=0,8,16,24`). Dec 8 check
+(evidence/E0291/check-20261208.json, tools/l0015_snapshot_check.py): all nine
+resumed from their saves (CPU and inside-cycle saves counted on from the cancel
+values), and all 19 steps completed since the switch have fields_kept > 0 and
+kept_frames [0,8,16,24]. Part-way steps at the switch: 0.33 step-093 g5.05
+(4 cycles kept), 0.57 step-175 g4.85 (18), 0.74 step-088 g4.8 (10); 0.30, 0.38,
+0.44, 0.50, 0.65, 0.84 are still in their switch step (0.65's g4.6 will keep 1
+cycle). When labelling, record the cycle count behind each part-way label.
 continue_loop.sh only removes steps with a ramp.jsonl row that isn't
 'completed'; a killed/cancelled step has no row, so ramp.py resumes it from
 checkpoint.npz (--resume). So cancel == timeout for resuming.
+D0298 (Dec 8): E0289 bounds the AVERAGE save effect at 22% cheaper to 8%
+dearer; a single rerun cycle is one draw (can differ x2+ from path alone).
+Restarted g4.6 cycle own cost at Dec 8 ~05:00Z: 0.44 ~20.0 h, 0.50 ~19.9 h,
+0.38 ~10.1 h (from cpu_h_now in the check file minus the offsets below).
 
 ## Jobs in flight (Hatteras, 7-day limit, 1 CPU, 4G; all E0291 unless said)
 
@@ -98,6 +99,11 @@ under E0291. Never resubmit without both.
 
 ## Relabelling (D0297 step 4, still to do)
 
+Asked Chris Dec 8 (question, default if unanswered): does the way down from
+Gamma 7.0 (f* 0.57, 0.84) need pattern types? Default: no new runs; mark those
+steps patterned or not from the band variance, types only where a stored
+checkpoint exists (about one step in ten, read as a state held 25 more cycles).
+
 Steps without snapshots: 204 from E0185/E0288 (all loops, Nov 30 - Dec 7) and
 the E0204 0.27 steps. Either a 25-cycle rerun with snapshots from kept
 checkpoints (only every 0.5 in Gamma, --keep-checkpoints-every 0.5; as
@@ -109,8 +115,7 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 
 ## What's next
 
-1. `program jobs`; confirm snapshots kept (counters.json) and the four
-   unconfirmed resumes; write to evidence/E0291/.
+1. (done Dec 8) snapshots and resumes confirmed.
 2. E0204 limit ~Dec 8 19:50Z: continue under E0291 (see above).
 3. Relabel the steps without snapshots; redraw the pinned diagram.
 4. Follow 0.38/0.44/0.50 restarted Gamma 4.6 cycles (cost, saves, slow
