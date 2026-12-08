@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-08",
+ "line_id": "L0028",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The slow-stretch account can be trusted: every figure reproduces from the run files, and every slow stretch in both 3D runs did end before lift-off. The bulk comparison cannot be trusted as worded. Most of the linear law's '58% more horizontal kinetic energy' is the whole layer sliding sideways together, not extra agitation. Under the linear law, agitation along the plate (horizontal temperature) is about a third lower than under the paper's law. The paper's-law run starts the same sideways drift around cycle 140 and is still speeding up at cycle 200, so it is not settled over the window compared. The state sentence 'the linear law gives about 58% more horizontal kinetic energy than the paper's law and a layer 1-3% higher and thicker' needs rewriting.",
+ "findings": [
+  {
+   "title": "Most of the linear law's extra horizontal kinetic energy is the whole layer drifting sideways; agitation along the plate is lower, not higher.",
+   "detail": "The engine's per-frame file records horizontal kinetic energy in the lab frame. It also records the horizontal granular temperature, which is the same energy measured relative to the layer's centre-of-mass velocity. Over cycles 61 to 130, the linear-law run has horizontal kinetic energy 0.41 but horizontal temperature only 0.18. The other 0.23 is a collective sideways motion of the whole layer. It grows from cycle 30 to cycle 50, which is the 'transient' the run's decision cites for starting the window at cycle 61. The paper's-law run has 0.27 and 0.26 over the same cycles: no drift. So on agitation the linear law is about 33% lower, the opposite sign to the reported +58%. Momentum is accounted (worst momentum residual about 1e-12), so the drift is driven through the plate's friction and is not a bookkeeping leak. Whether a sustained sideways drift of a narrow periodic layer is physics or an artefact of the restitution law is open. Either way, '58% more motion along the plate' describes it wrongly. The third proposed direction (where the extra horizontal energy comes from) is answered in part by this.",
+  "action": "Rewrite the state's 3D sentence and the pinned page's 3D bulk paragraph from horizontal temperature and the centre-of-mass horizontal velocity, reported separately for both runs. Say that both runs develop a whole-layer drift, the linear-law run by cycle 50 and the paper's-law run from about cycle 140. Before proposing any reason for the drift, check its direction and whether it shows up on the 2D test layers."
+ },
+  {
+   "title": "The paper's-law run is not settled over the window it is compared in, so the height and thickness differences depend on which cycles are chosen.",
+   "detail": "From about cycle 130 the paper's-law run drifts steadily. Its sideways drift energy grows from under 0.01 to 0.15 by cycles 191 to 200. Over the same cycles its horizontal temperature falls from 0.27 to 0.15, its vertical kinetic energy rises from 2.93 to 3.16, and its thickness falls from 2.94 to 2.83. Split the reported window in two. Over cycles 61 to 130 the linear law's layer is 1.7% higher and 1.7% thicker, with total kinetic energy 4.0% higher. Over cycles 131 to 200 it is 1.0% higher and 4.2% thicker, with total kinetic energy 0.5% lower. Over the last twenty cycles the centre-of-mass heights are equal. The run's decision to start the window at cycle 61 looked only at the linear-law run's transient, not at the paper's-law run's later one. The 'settled bulk' figures of +1.3% height (3.8 standard errors) and +2.9% thickness (2.6) average over two different states. The listed failure mode 'unequilibrated results' applies.",
+  "action": "Report the bulk comparison only over cycles where both runs are stationary (about cycles 61 to 130), or by halves, with the paper's-law drift named. Drop 'a layer 1-3% higher and thicker' from the state until a stationary window, or a second seed, supports it."
+ },
+  {
+   "title": "Small wording and record slips.",
+   "detail": "The summary says that under the linear law 'eight cycles had them', meaning slow stretches of over a hundred million events. It was seven: the eighth (cycle 85) had only 240,000 events. The outcome record has this right. The evidence file also lists among its inputs a scratch file in the data folder's scratch area that has since been emptied, so that input can no longer be checked. Its content appears to be the stretch table, which is now inside the evidence file.",
+  "action": "Say 'seven' in the next summary or state. In future, write intermediate files that evidence cites into the experiment's run folder, not into scratch."
+ }
+ ],
+ "checked": [
+  "The mirrored logs, run summaries, energy audits and per-cycle files, and both fetched per-frame files, match the checksums in the evidence file and in the artifact's manifest.",
+  "Recomputed from the run summaries, the paper's law had eleven cycles with slow stretches, all over a hundred million events. Together they took 89 billion events and 284,286 CPU seconds, 77% of the run's CPU. The linear law had seven such stretches, with 34 billion events and 100,012 CPU seconds, 68% of its CPU. Every stretch's last slow step fell before lift-off at phase 1.032, the closest at 0.988, as reported.",
+  "Both runs completed 200 cycles with no audit failures and no energy gains. The worst energy residuals were about two and four parts in ten million million.",
+  "The cycle-181 stretch slowed in the way described: the medians per sixth fall from about 2.3e-4 to 1.25e-4. It still ended.",
+  "The block means and both sets of standard errors in the evidence file reproduce, including the inflation for correlation between neighbouring blocks. The horizontal-energy gap between the laws is present in every block from cycle 41 on, so its size is not a product of the window choice. Only its meaning is wrong.",
+  "All three challenges from the previous review were answered. The cycle-173 stretch is now described only by how it ended. The cycle-161 stretch is now 'rising steadily, 1.3', and the reader now reports trends that a single burst window cannot dominate. The state's 3D statement is now one finding instead of a list of per-stretch figures.",
+  "The run made no claims and changed none. Its one experiment belongs to this line. The outcome was written only after the job ended.",
+  "The service started the run when the job ended, with no instruction, so there were no 'Asked' items. All of the work was collecting that job.",
+  "The state has six statements, next holds no questions, and closes_when says what would close the line.",
+  "program check passes, and the latest approval dates from Dec 2. The data folder is 4.4 GB against a 15 GB ceiling, free disk is 46 GB against a 40 GB floor, the scratch folder is empty, and nothing was written outside the program's folders during the run."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The job's end started this short collection run at 19:34Z, seven minutes after the job was recorded as ended. It ran for about eight minutes, used almost no local CPU, and left nothing in flight. The machine did not limit the science; the single seed and single driving condition were choices made in the registration.",
+  "discrepancies": [
+   "The summary gives 19:41:47Z as the end, but the run's commit is at 19:43:57Z, two minutes later. This is harmless.",
+   "This Linux worker has no pmset or uptime, so sleep and wake can't be checked, as the summary says. The recorded start load of 2.1 is plausible: /proc/loadavg read about 2.8 at the time of this review."
+  ]
+ }
+}
