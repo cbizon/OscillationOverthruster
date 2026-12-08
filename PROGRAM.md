@@ -2264,6 +2264,20 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): rerun Gamma 4.6 cycles 14 to 24 CPU-hours in, nothing slow; 37 steps with snapshots (ran Dec 8 08:51Z)
+
+Started by this line's 24-hour timer. All ten jobs are running and no loop
+was waiting to be continued. The three restarted Gamma 4.6 second cycles have
+cost, of their own, 23.7 CPU-hours (f* 0.44), 23.7 (0.50) and 13.9 (0.38), with
+70, 70 and 41 saves inside the cycle and no slow stretch; none is finished,
+and each is far from the 300 CPU-hour mark that would falsify E0288's
+expectation. Each figure is the step's CPU minus the CPU of the summary the
+restart resumed from: the engine carries that on at a resume, and the file
+and its checksum are now recorded (`evidence/E0291/rerun-cost-20261208.json`).
+Since the switch, 37 steps have finished, all with height snapshots
+(`evidence/E0291/check-20261208b.json`).
+Summary: `sessions/2026-12-08-L0015-2.json`.
+
 ### L0015 (nudge fast pass): snapshots confirmed kept on the cluster; all nine continuations resumed from their saves (ran Dec 8 05:07Z)
 
 Started by the timer set for the switch to height snapshots, which the
@@ -4299,6 +4313,10 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Nudge fast pass (L0015), from the Dec 8 08:51Z run:** at the f\* 0.27 loop's 7-day limit
+  (about Dec 8 19:51Z; its end starts the line) continue it under E0291 with snapshots on and
+  checkpoints inside a cycle, then relabel the steps run without snapshots and redraw the pinned
+  diagram; keep following the rerun Gamma 4.6 cycles (`lines/L0015/progress.md`).
 - **Nudge fast pass (L0015), from the Dec 8 05:07Z run:** continue the f\* 0.27 loop (E0204) at
   its 7-day limit about Dec 8 19:50Z with snapshots on, under E0291; continue the other nine at
   their limits about Dec 14 20:00Z; relabel the steps run without snapshots and redraw the pinned
