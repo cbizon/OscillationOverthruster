@@ -61,8 +61,20 @@ continue_loop.sh only removes steps with a ramp.jsonl row that isn't
 checkpoint.npz (--resume). So cancel == timeout for resuming.
 D0298 (Dec 8): E0289 bounds the AVERAGE save effect at 22% cheaper to 8%
 dearer; a single rerun cycle is one draw (can differ x2+ from path alone).
-Restarted g4.6 cycle own cost at Dec 8 ~05:00Z: 0.44 ~20.0 h, 0.50 ~19.9 h,
-0.38 ~10.1 h (from cpu_h_now in the check file minus the offsets below).
+
+## Restarted Gamma 4.6 cycles (Dec 8 08:51Z run)
+
+evidence/E0291/rerun-cost-20261208.json (tools/l0015_rerun_cost.py OUT CHECK,
+CHECK from tools/l0015_snapshot_check.py, here evidence/E0291/check-20261208b.json):
+own CPU = step CPU now minus the CPU in the summary the restart resumed from
+(long_contact.py carries cpu_seconds from summary.json on --resume). Offsets,
+read from those summaries, checksums matching their citing evidence:
+0.44 155.744 h, 0.50 151.835 h, 0.38 89.180 h (NOT 89.2 + 170 s: cycle 1 is
+already inside 89.18). Wall-clock cross-check 155.69 / 151.78 / 89.19.
+At Dec 8 08:40-08:48Z: 0.44 23.67 h own (70 saves), 0.50 23.66 h (70),
+0.38 13.87 h (41); none finished; no slow stretch, so no drive phase is
+written and the pace through the cycle cannot be read from the summary.
+37 steps finished since the switch, all with snapshots.
 
 ## Jobs in flight (Hatteras, 7-day limit, 1 CPU, 4G; all E0291 unless said)
 
@@ -79,10 +91,8 @@ Restarted g4.6 cycle own cost at Dec 8 ~05:00Z: 0.44 ~20.0 h, 0.50 ~19.9 h,
 | 0.74 | 168551 | A1040 | Dec 7 20:22Z | 4.8 cycle 16 |
 | 0.84 | 168552 | A1041 | Dec 7 20:25Z | 4.6 down, cycle 15 |
 
-The 0.44/0.50 step cpu_seconds carries the lost attempt: restarted cycle's
-own cost = step CPU minus 155.74 (0.44) / 151.84 (0.50) h. For 0.38: step
-CPU carries 89.18 h at the limit; cycle 1 took ~170 s, so own cost = step
-CPU minus ~89.2. E0288 (i) (carried into E0291) falsified for a loop if a
+Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
+89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
 **At each 7-day limit (~Dec 14 19:56Z-20:30Z; each end starts the line):**
@@ -116,10 +126,11 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 ## What's next
 
 1. (done Dec 8) snapshots and resumes confirmed.
-2. E0204 limit ~Dec 8 19:50Z: continue under E0291 (see above).
+2. E0204 limit ~Dec 8 19:51Z (job end starts the line): continue under E0291 (see above).
 3. Relabel the steps without snapshots; redraw the pinned diagram.
-4. Follow 0.38/0.44/0.50 restarted Gamma 4.6 cycles (cost, saves, slow
-   stretches, pace with tools/l0015_slow_cycle.py PREV=).
+4. Follow 0.38/0.44/0.50 restarted Gamma 4.6 cycles: rerun
+   tools/l0015_snapshot_check.py then tools/l0015_rerun_cost.py (timer set
+   for Dec 9 ~09:00Z).
 5. Judge E0185 when loops finish (falsified on frozen time at f* 0.27 2.05
    up, A0781 step-021-g2.05; per-cycle costs from audit.json). E0288's
    outcome likewise (its loops now continue under E0291).
@@ -157,5 +168,7 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 - `tools/l0015_loop_progress.py OUT EXP NOTE <mirror job dirs>`
 - `tools/l0015_slow_cycle.py OUT NOTE [PREV=old.json] LABEL=summary...`
 - `tools/l0015_step_costs.py OUT LOOP_DIR --from-step N`
+- `tools/l0015_snapshot_check.py OUT evidence/E0291/resume-check-20261207.json MIRROR/E0291`
+- `tools/l0015_rerun_cost.py OUT CHECK.json` (own CPU of restarted cycles)
 - `tools/l0015_pattern_diagram.py` (the pinned file), `tools/l0013_phase_survey.py`
 - `tools/l0015_subcycle_test.py` (E0287), `tools/l0015_save_cost_test.py` (E0289)
