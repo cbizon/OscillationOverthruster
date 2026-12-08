@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-08",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this run's account. It was a five-minute check, and what it reports holds. All nine loops continued from their saves. All 19 steps finished since the switch kept height snapshots at the intended frames. The three steps that were part-way through at the switch kept exactly the snapshot count expected from resuming mid-step, not from starting the step again. All three points from the last review were answered: the state now says what the 204 steps run without snapshots can still get, it gives the save-cost margin correctly as a bound on the average, and the question about the way down from Gamma 7.0 was put to you. Nothing is wrong beyond one small gap in where two numbers are recorded.",
+  "findings": [
+    {
+      "title": "The rerun Gamma 4.6 cycles' own costs (about 20 and 10 CPU-hours) are worked out in the progress notes, not in an evidence file.",
+      "detail": "The summary and the state give the restarted cycles' own cost so far: about 20 CPU-hours at f* 0.44 and 0.50, and about 10 at f* 0.38. The check file records only each step's total CPU. That total still includes the lost first attempt (155.74, 151.84 and about 89.2 hours). The subtraction is written only in lines/L0015/progress.md. I redid it and got 19.97, 19.90 and about 10.1 hours, which match. But the 0.38 offset ('about 89.2', the 89.18 hours at the limit plus about 170 seconds for cycle 1) is in no evidence file at all. These numbers are what the rerun cycles will be judged by, so they should be in the evidence.",
+      "action": "In the next check file, record each restarted cycle's own CPU directly, with the offset it subtracts and the evidence file that offset comes from, as the E0288 progress file already does for 0.44 and 0.50."
+    }
+  ],
+  "checked": [
+    "The check file's numbers match the summary. All nine loops show CPU and saves inside a cycle counting on from their values at the cancel. For example, f* 0.44 went from 33 to 59 saves and from 166.8 to 175.7 CPU-hours. None has an open slow stretch.",
+    "The three steps that were part-way through at the switch prove the resume independently. f* 0.33 kept 16 snapshots (4 cycles × 4 frames, so it resumed at cycle 21 of 25). f* 0.57 kept 72 (18 cycles, resumed at 7). f* 0.74 kept 40 (10 cycles, resumed at 15). A restart from the step's beginning would have kept 100 or 101.",
+    "All 19 steps finished since the switch record frames 0, 8, 16 and 24. The 16 full steps kept 101 snapshots each.",
+    "All 23 counters files cited in the check match their recorded checksums. Four of the nine running steps' summary files have changed since. The mirror updated them after the check, as expected for running jobs. Where I compared them, the values had moved forward, never back.",
+    "Last review's points were answered. The state now says that about one step in ten can get a pattern type, from a stored checkpoint, read as a state held 25 more cycles, and that the rest can be marked only patterned or not. Both submit scripts keep checkpoints every 0.5 in Gamma, which is what that 'one in ten' rests on. The margin is now 'about 22% cheaper to 8% dearer' on average, with a single rerun cycle described as one draw (D0298). The switch time is given as a range.",
+    "The new question asks once whether the way down from Gamma 7.0 at f* 0.57 and 0.84 needs pattern types, with a clear default. `next` holds no questions.",
+    "The state has six statements. It replaced the old snapshot and margin text rather than adding to it. Its terms (band variance, frozen time, checkpoint inside a cycle) are in the terms list.",
+    "No Asked items (timer run, no instruction). No claims proposed or open for this line. No new experiment; the check belongs to E0291, on this line.",
+    "program check passes. Weekly CPU is about 2,533 of 10,000 hours (25 percent). The latest approval is from Dec 2.",
+    "Housekeeping is in order. sequel-data is 4.4 GB against a 15 GB ceiling, free disk is 49 GB against a 40 GB floor, and tmp/ is empty. The only recent files outside the allowed folders belong to the harness.",
+    "A small correction to my own last review: the cluster folders show the continuations were submitted from 19:56 to 20:30Z, not 20:03 to 20:34Z. The state copied my range. The difference is minutes and changes nothing."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run lasted from 05:07Z to about 05:16Z and used no local CPU. It only read the mirror and rewrote records, which is all a check like this needs. The machine limited nothing. Free disk and the size of sequel-data match what the run recorded. The host runs Linux, so sleep can't be checked with pmset. The line now waits for the f* 0.27 loop's limit, about Dec 8 19:50Z, and for the other loops' limits around Dec 14.",
+    "discrepancies": [
+      "The summary records the end as 05:12:48Z, but the run's commit is at 05:16:11Z, about three minutes later, the same gap as last run."
+    ]
+  }
+}
