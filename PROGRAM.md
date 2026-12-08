@@ -4327,6 +4327,12 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Nudge fast pass (L0015), from the Dec 8 20:04Z run:** the f\* 0.27 loop (E0204) ended at its
+  7-day limit mid-way through its sixth cycle at Gamma 4.55 (about 26 CPU-hours lost) and now runs
+  under E0291 with snapshots and saves inside a cycle; confirm its resume at the Dec 9 timer, keep
+  following the rerun Gamma 4.6 cycles, continue the loops at their limits (Dec 14 19:56 to 20:30Z,
+  f\* 0.27 Dec 15 20:07Z), relabel the steps run without snapshots and redraw the pinned diagram
+  (`lines/L0015/progress.md`).
 - **Nudge fast pass (L0015), from the Dec 8 08:51Z run:** at the f\* 0.27 loop's 7-day limit
   (about Dec 8 19:51Z; its end starts the line) continue it under E0291 with snapshots on and
   checkpoints inside a cycle, then relabel the steps run without snapshots and redraw the pinned

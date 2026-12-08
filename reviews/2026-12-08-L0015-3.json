@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-08",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this run's account. The f* 0.27 loop's week ran out in its sixth cycle at Gamma 4.55. It had saved only at whole cycles, so about 26 hours of that cycle are lost, as the run says. The continuation uses the same command plus height snapshots and saves inside a cycle, and it has picked up exactly where the last save left it. The one thing to fix is small: the line's state still gives the morning's costs for the rerun Gamma 4.6 cycles (14 to 24 CPU-hours). By the time it was written they stood at about 26 to 36.",
+  "findings": [
+    {
+      "title": "The line's state and plan were written before the run's own checks and are already out of date: the rerun Gamma 4.6 cycles are now at about 26 to 36 CPU-hours, not 14 to 24, and the f* 0.27 resume the plan says to confirm tomorrow was confirmed in this run.",
+      "detail": "The update was written at 20:12Z. It kept the state statement 'about 14 to 24 CPU-hours in so far, none slow' from the 08:56Z run. The mirror at 20:33 to 20:43Z gives the restarted cycles' own cost, after subtracting the lost first attempts as the line's cost tool does, as about 35.7 CPU-hours at f* 0.44, 35.6 at 0.50 and 25.6 at 0.38. None of them is slow, and all are far below the 300-hour mark. At 20:33Z the run confirmed that the f* 0.27 loop had resumed from the end of its fifth cycle, but `next` still lists that as a check for the Dec 9 timer. The progress notes' item 2 also has a broken sentence ('Confirm at the Dec 9 timer that step 070 (resume confirmed ...)'). None of this changes what the line does.",
+      "action": "At the Dec 9 timer run, rewrite the Gamma 4.6 statement in the state with the current own-cost figures from the cost tool. In `next`, replace 'confirm the f* 0.27 loop resumed' with checking that its sixth cycle at 4.55 finishes and that the step keeps snapshots. Fix the sentence in the progress notes."
+    }
+  ],
+  "checked": [
+    "The three summary files the evidence cites match their recorded checksums: the ended job's Gamma 4.5 and 4.55 steps, and the continuation's 4.55 step.",
+    "The numbers reproduce from those files. The Gamma 4.5 step took 44.85 CPU-hours for 25 cycles. At Gamma 4.55, five cycles took 64.92 CPU-hours, about 13 per cycle. After the resume, the counter reads 65.26, which is the old figure plus 20 CPU-minutes, with one save inside cycle six.",
+    "The 26-hour loss is the time from the last whole-cycle save (Dec 7 17:37Z) to Slurm's cancel (Dec 8 19:53Z). That is about twice the step's average cycle, as the summary says.",
+    "The continuation's command is the old one plus exactly two additions: saves every 20 CPU-minutes inside a cycle, and snapshots at frames 0, 8, 16 and 24. It uses the same engine commit, the same 60,000-sphere system, the same seed and the same 50-cycle first hold. Its Gamma list matches the ended job's list entry for entry.",
+    "The snapshot continuation experiment (E0291) registered this f* 0.27 continuation in advance, on Dec 7. Its falsifier for the resume (restarting the step from cycle 0, or losing more than 20 CPU-minutes beyond the last save) is not triggered. The ended job left no save inside the cycle, so the cycle-six loss was unavoidable once the job had been allowed to run to its limit.",
+    "Neither the ended step nor the resumed step shows an energy gain, an audit failure or a slow stretch.",
+    "Last review's finding is fixed: `next` now gives the other nine loops' limits as about Dec 14 19:56 to 20:30Z, the same as the state.",
+    "There were no Asked items (the service started this run for a job ending), no claims proposed or under challenge, and no new experiment. The work belongs to this line.",
+    "program check passes. Weekly CPU is 2,605 of 10,000 hours (26 percent). The latest approval is from Dec 2.",
+    "Housekeeping is in order. sequel-data is 4.4 GB against a 15 GB ceiling, free disk is 46 GB against a 40 GB floor, and tmp/ is empty. The only recent files outside the allowed folders belong to the harness and uv's cache."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run lasted from 20:05Z to about 20:39Z and used no local CPU. It read the mirror, submitted one cluster job and wrote records, which is all a job ending needs, and the machine limited nothing. Free disk and the size of sequel-data match what the run recorded. The host runs Linux, so sleep can't be checked with pmset. The line now waits for the rerun Gamma 4.6 cycles and for the loops' limits on Dec 14 and 15.",
+    "discrepancies": [
+      "The summary records the end as 20:33:28Z. The run's last commit is at 20:38:56Z, about five minutes later."
+    ]
+  }
+}
