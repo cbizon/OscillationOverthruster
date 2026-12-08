@@ -1,4 +1,4 @@
-"""Bounded price of the rest of the climb (L0029 loops, E0274) from the costly stretch to Gamma 7.0.
+"""Scenario prices (not bounds) of the rest of the climb (L0029 loops, E0274) from the costly stretch to Gamma 7.0.
 
 usage: python3 tools/l0029_climb_price.py PROGRESS.json OUT.json
 
@@ -11,10 +11,15 @@ pilot E0273: 4 cycles from a fresh layer), taking the anchors of the nearest
 measured frequency group.  Those runs started fresh, while the loops arrive
 from below (D0282), so the anchors are indicative.
 
-Between the loop's present hold and Gamma 5.0 the cost is not measured.  Three
-scenarios bound it:
+Between the loop's present hold and Gamma 5.0 the cost is not measured.  Five
+scenarios span it (they are scenarios, not bounds: the rise per step is capped
+at 2, and the return crossing on the way down is not priced):
   low:  the present hold is the peak; cost falls log-linearly to the Gamma 5.0
         anchor.
+  peak46: cost keeps rising by the loop's last hold-to-hold factor (capped at
+        2) until Gamma 4.6, then falls log-linearly to the 5.0 anchor (the
+        checker's Dec 7 case: the two leading loops rose until 4.6).
+  plateau46: as peak46 up to 4.6, then stays at that peak until Gamma 4.95.
   mid:  cost keeps rising by the loop's last measured hold-to-hold factor
         (capped at 2) until Gamma 4.7, then falls log-linearly to the 5.0
         anchor (the nudge loop at f* 0.84 peaked at 4.6; the completely
@@ -44,7 +49,9 @@ ABOVE = {
 }
 HOLD = 25
 STEP = 0.05
-PEAK_BY = 4.7
+# scenario: (Gamma the rise continues to, or None; keep the peak until 4.95?)
+SCEN = {"low": (None, False), "peak46": (4.6, False), "plateau46": (4.6, True),
+        "mid": (4.7, False), "high": (4.7, True)}
 CAP = 2.0
 
 
@@ -70,13 +77,14 @@ def gammas(g0):
 
 def scenario(kind, g_now, c_now, factor, above):
     ab = [(g, c) for g, c, _ in above]
+    peak_by, hold = SCEN[kind]
     g_peak, c_peak = g_now, c_now
-    if kind != "low":
-        while g_peak < PEAK_BY - 1e-9:
+    if peak_by is not None:
+        while g_peak < peak_by - 1e-9:
             g_peak = round(g_peak + STEP, 2)
             c_peak *= factor
     pts = [(g_now, c_now), (g_peak, c_peak)]
-    if kind == "high":
+    if hold:
         pts.append((4.95, c_peak))
     pts = [p for p in pts if p[0] < 5.0 - 1e-9] + ab
     # collapse duplicates keeping the last
@@ -104,7 +112,7 @@ def main(prog, out):
             g_now = running["gamma"] if running else round(g_now + STEP, 2)
         above = ABOVE[group(f)]
         out_s = {}
-        for kind in ("low", "mid", "high"):
+        for kind in SCEN:
             pts = scenario(kind, g_now, c_now, factor, above)
             secs, to5 = 0.0, 0.0
             for i, g in enumerate(gammas(g_now)):
@@ -121,7 +129,7 @@ def main(prog, out):
                     "cpu_s_per_cycle_now": c_now, "measured_on_hold": cur["gamma"],
                     "hold_to_hold_factor_last": round(cur["cpu_seconds_per_cycle"] / prev["cpu_seconds_per_cycle"], 2),
                     "factor_used": round(factor, 2), "scenarios": out_s})
-    tot = {k: round(sum(x["scenarios"][k]["cpu_hours_to_gamma_7"] for x in res)) for k in ("low", "mid", "high")}
+    tot = {k: round(sum(x["scenarios"][k]["cpu_hours_to_gamma_7"] for x in res)) for k in SCEN}
     json.dump({"source": prog, "method": __doc__.strip(), "anchors_above_5": ABOVE,
                "loops": res, "total_cpu_hours_rest_of_climb": tot,
                "longest_loop_days": {k: max(x["scenarios"][k]["days_to_gamma_7_one_core"] for x in res) for k in tot}},

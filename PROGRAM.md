@@ -298,6 +298,17 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), at one loop the cost levels off at Gamma 4.6 to 4.65 rather than falling; the others still rise (ran Dec 8 05:34Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-08-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
+
+- The ten loops (E0274) are at Gamma 4.5 to 4.65. At f* 0.74 a cycle at 4.65 costs about what it did at
+  4.6 (a flat top); f* 0.84 has one cycle at 4.65; the other eight are still rising, some faster than any
+  priced case (`evidence/E0274-cases-2026-12-08.json`).
+- The rest of the climb is priced in five scenarios, about 2,600 to 39,600 CPU hours, with the checker's
+  peak-at-4.6 cases added (`evidence/E0274-climb-price-2026-12-08.json`).
+- Loops continue with checkpoints inside a cycle at their Dec 10 limit (D0294).
+
 ### L0029 (fast pass, grapenuts), the loops are still getting dearer at Gamma 4.6; checkpoints inside a cycle are ready (ran Dec 7 05:11Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-07-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
