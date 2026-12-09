@@ -3,15 +3,20 @@
 usage: python3 tools/l0029_climb_price.py PROGRESS.json OUT.json
 
 PROGRESS.json is a `tools/l0029_mirror_report.py loops` report.  For each loop
-the starting cost is the CPU seconds per cycle of its running hold (or of the
-last finished hold, if the running one has fewer than 2 cycles).  Above Gamma
+the starting cost is the parity-balanced CPU seconds per cycle of its running
+hold (or of the last finished hold, if the running one has fewer than 2
+cycles; in the rising scenarios that hold's cost is then raised by the rise
+factor for the just-started hold).  Parity-balanced: cheap and costly cycles
+alternate, so a hold's cost is CPU seconds per collision-per-sphere times the
+mean of the even-cycle mean and the odd-cycle mean of collisions per sphere
+(equal weight to the two kinds, whatever the number of cycles done).  Above Gamma
 5.0 the cost per cycle comes from finished grapenuts runs of this line with the
 same box and setting (paper points E0272: 200 cycles each from a fresh layer;
 pilot E0273: 4 cycles from a fresh layer), taking the anchors of the nearest
 measured frequency group.  Those runs started fresh, while the loops arrive
 from below (D0282), so the anchors are indicative.
 
-Between the loop's present hold and Gamma 5.0 the cost is not measured.  Five
+Between the loop's present hold and Gamma 5.0 the cost is not measured.  Six
 scenarios span it (they are scenarios, not bounds: the rise per step is capped
 at 2, and the return crossing on the way down is not priced):
   low:  the present hold is the peak; cost falls log-linearly to the Gamma 5.0
@@ -20,6 +25,9 @@ at 2, and the return crossing on the way down is not priced):
         2) until Gamma 4.6, then falls log-linearly to the 5.0 anchor (the
         checker's Dec 7 case: the two leading loops rose until 4.6).
   plateau46: as peak46 up to 4.6, then stays at that peak until Gamma 4.95.
+  flat465: as peak46 up to 4.6, stays at that peak through 4.65 (one more
+        step), then falls log-linearly to the 5.0 anchor (what the f* 0.74
+        loop did; the checker's Dec 8 case).
   mid:  cost keeps rising by the loop's last measured hold-to-hold factor
         (capped at 2) until Gamma 4.7, then falls log-linearly to the 5.0
         anchor (the nudge loop at f* 0.84 peaked at 4.6; the completely
@@ -49,9 +57,9 @@ ABOVE = {
 }
 HOLD = 25
 STEP = 0.05
-# scenario: (Gamma the rise continues to, or None; keep the peak until 4.95?)
-SCEN = {"low": (None, False), "peak46": (4.6, False), "plateau46": (4.6, True),
-        "mid": (4.7, False), "high": (4.7, True)}
+# scenario: (Gamma the rise continues to, or None; Gamma the peak is kept to, or None)
+SCEN = {"low": (None, None), "peak46": (4.6, None), "flat465": (4.6, 4.65),
+        "plateau46": (4.6, 4.95), "mid": (4.7, None), "high": (4.7, 4.95)}
 CAP = 2.0
 
 
@@ -75,17 +83,29 @@ def gammas(g0):
     return [round(g0 + STEP * i, 2) for i in range(n + 1)]
 
 
-def scenario(kind, g_now, c_now, factor, above):
+def balanced(h):
+    """Parity-balanced CPU s per cycle of a hold (see the docstring)."""
+    ev = h.get("events_per_sphere_by_cycle") or []
+    if len(ev) < 2 or not h.get("cpu_seconds"):
+        return h["cpu_seconds_per_cycle"]
+    rate = h["cpu_seconds"] / sum(ev)
+    even, odd = ev[0::2], ev[1::2]
+    return rate * 0.5 * (sum(even) / len(even) + sum(odd) / len(odd))
+
+
+def scenario(kind, g_now, c_now, factor, above, just_started=False):
     ab = [(g, c) for g, c, _ in above]
     peak_by, hold = SCEN[kind]
+    if just_started and peak_by is not None and g_now <= peak_by + 1e-9:
+        c_now = c_now * factor  # the just-started hold rises too
     g_peak, c_peak = g_now, c_now
     if peak_by is not None:
         while g_peak < peak_by - 1e-9:
             g_peak = round(g_peak + STEP, 2)
             c_peak *= factor
     pts = [(g_now, c_now), (g_peak, c_peak)]
-    if hold:
-        pts.append((4.95, c_peak))
+    if hold is not None and hold > g_peak + 1e-9:
+        pts.append((hold, c_peak))
     pts = [p for p in pts if p[0] < 5.0 - 1e-9] + ab
     # collapse duplicates keeping the last
     d = {}
@@ -102,18 +122,21 @@ def main(prog, out):
         holds = [h for h in r["last_holds"] if h["cycles_completed"] >= 2]
         cur = holds[-1]
         prev = holds[-2]
-        factor = min(CAP, max(1.0, cur["cpu_seconds_per_cycle"] / prev["cpu_seconds_per_cycle"]))
+        c_cur, c_prev = balanced(cur), balanced(prev)
+        factor = min(CAP, max(1.0, c_cur / c_prev))
         running = r["running"]
-        g_now, c_now = cur["gamma"], cur["cpu_seconds_per_cycle"]
+        g_now, c_now = cur["gamma"], c_cur
+        just_started = False
         if running and running["gamma"] == g_now:
             cycles_left_now = HOLD - running["cycles_completed"]
         else:
-            cycles_left_now = HOLD  # running hold has <2 cycles: count it whole at the last finished hold's cost
+            just_started = True
+            cycles_left_now = HOLD  # running hold has <2 cycles: count it whole
             g_now = running["gamma"] if running else round(g_now + STEP, 2)
         above = ABOVE[group(f)]
         out_s = {}
         for kind in SCEN:
-            pts = scenario(kind, g_now, c_now, factor, above)
+            pts = scenario(kind, g_now, c_now, factor, above, just_started)
             secs, to5 = 0.0, 0.0
             for i, g in enumerate(gammas(g_now)):
                 n = cycles_left_now if i == 0 else HOLD
@@ -126,8 +149,11 @@ def main(prog, out):
                            "days_to_gamma_7_one_core": round(secs / 86400, 1),
                            "cost_points_used": [[g, round(c, 1)] for g, c in pts]}
         res.append({"f_star": f, "group": group(f), "gamma_now": g_now,
-                    "cpu_s_per_cycle_now": c_now, "measured_on_hold": cur["gamma"],
-                    "hold_to_hold_factor_last": round(cur["cpu_seconds_per_cycle"] / prev["cpu_seconds_per_cycle"], 2),
+                    "cpu_s_per_cycle_now": round(c_now, 1), "measured_on_hold": cur["gamma"],
+                    "cpu_s_per_cycle_unbalanced": cur["cpu_seconds_per_cycle"],
+                    "previous_hold": [prev["gamma"], round(c_prev, 1)],
+                    "just_started_hold_priced_with_rise": just_started,
+                    "hold_to_hold_factor_last": round(c_cur / c_prev, 2),
                     "factor_used": round(factor, 2), "scenarios": out_s})
     tot = {k: round(sum(x["scenarios"][k]["cpu_hours_to_gamma_7"] for x in res)) for k in SCEN}
     json.dump({"source": prog, "method": __doc__.strip(), "anchors_above_5": ABOVE,

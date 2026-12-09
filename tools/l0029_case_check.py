@@ -9,7 +9,10 @@ at least MIN_CYCLES cycles) at a Gamma above the old price's starting Gamma,
 it prints each scenario's predicted CPU s per cycle there and the measured
 value, and the ratio measured / predicted.  A running hold's first cycles
 alternate cheap and costly, so its mean over an odd number of cycles is
-biased; the costly-cycle and cheap-cycle events per sphere are given too.
+biased; the measured cost is also given parity-balanced (CPU s per
+collision-per-sphere times the mean of the even-cycle and odd-cycle means of
+collisions per sphere), and the ratios use the balanced value.  The
+costly-cycle and cheap-cycle events per sphere are given too.
 """
 import json
 import math
@@ -27,6 +30,15 @@ def loginterp(pts, g):
             w = (g - g0) / (g1 - g0)
             return math.exp((1 - w) * math.log(c0) + w * math.log(c1))
     return pts[-1][1]
+
+
+def balanced(h):
+    ev = h.get("events_per_sphere_by_cycle") or []
+    if len(ev) < 2 or not h.get("cpu_seconds"):
+        return h["cpu_seconds_per_cycle"]
+    rate = h["cpu_seconds"] / sum(ev)
+    even, odd = ev[0::2], ev[1::2]
+    return rate * 0.5 * (sum(even) / len(even) + sum(odd) / len(odd))
 
 
 def main(old, new, out):
@@ -51,6 +63,8 @@ def main(old, new, out):
                      "previous_hold_gamma": p["measured_on_hold"],
                      "previous_hold_cpu_s_per_cycle": p["cpu_s_per_cycle_now"]}
             if h["cycles_completed"] >= MIN_CYCLES:
+                bal = balanced(h)
+                entry["measured_cpu_s_per_cycle_balanced"] = round(bal, 1)
                 entry["costly_cycle_events_mean"] = round(sum(sorted(ev)[len(ev) // 2:]) / len(ev[len(ev) // 2:]), 1)
                 entry["cheap_cycle_events_mean"] = round(sum(sorted(ev)[:len(ev) // 2]) / (len(ev) // 2), 1)
                 entry["predicted_cpu_s_per_cycle"] = {}
@@ -58,7 +72,7 @@ def main(old, new, out):
                 for k, s in p["scenarios"].items():
                     pred = loginterp([tuple(x) for x in s["cost_points_used"]], h["gamma"])
                     entry["predicted_cpu_s_per_cycle"][k] = round(pred, 1)
-                    entry["measured_over_predicted"][k] = round(h["cpu_seconds_per_cycle"] / pred, 2)
+                    entry["measured_over_predicted"][k] = round(bal / pred, 2)
             else:
                 entry["note"] = f"fewer than {MIN_CYCLES} cycles: not compared"
             res.append(entry)
@@ -66,6 +80,7 @@ def main(old, new, out):
               open(out, "w"), indent=1)
     for e in res:
         print(e["f_star"], e["gamma"], e["cycles"], e["measured_cpu_s_per_cycle"],
+              e.get("measured_cpu_s_per_cycle_balanced"),
               e.get("measured_over_predicted", e.get("note")))
 
 
