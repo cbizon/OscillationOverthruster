@@ -2292,6 +2292,18 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): f\* 0.84 froze at Gamma 4.55 on the way down; continued from 4.6 to 4.5 (ran Dec 9 12:15Z)
+
+Started by the service: the f\* 0.84 loop's job ended FAILED because its
+Gamma 4.55 step on the way down from 7.0 froze (frozen time) in its sixteenth
+cycle, after 11.4 CPU-hours (`evidence/E0291/f084-frozen-20261209.json`). As
+for the f\* 0.27 freeze, the loop goes on from the finished 4.6 step straight
+to 4.5 (decision D0301, experiment E0292, Hatteras job 168804); its first
+cycle at 4.5 passed the energy check. Per the checker, going down f\* 0.84 is
+cheaper than going up from Gamma 5.1 to 4.65 but dearer at 4.6 (47.9 against
+37.5 CPU-hours; `evidence/E0291/f084-updown-20261209.json`). Summary:
+`sessions/2026-12-09-L0015-2.json`.
+
 ### L0015 (nudge fast pass): rerun Gamma 4.6 cycles 38 to 48 CPU-hours in, nothing slow; 172 steps with snapshots (ran Dec 9 09:07Z)
 
 Started by this line's 24-hour timer. All ten jobs are running and no loop
