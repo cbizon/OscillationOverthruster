@@ -89,7 +89,7 @@ written and the pace through the cycle cannot be read from the summary.
 | 0.57 | 168549 | A1038 | Dec 7 20:14Z | 4.85 down, cycle 8 |
 | 0.65 | 168550 | A1039 | Dec 7 20:18Z | 4.6 cycle 25 |
 | 0.74 | 168551 | A1040 | Dec 7 20:22Z | 4.8 cycle 16 |
-| 0.84 | 168552 | A1041 | Dec 7 20:25Z | 4.6 down, cycle 15 |
+| 0.84 | 168804 (E0292) | A1045 | Dec 9 12:20Z | 4.5 down, cycle 0 (from step 180 = 4.6 down; frozen 4.55 down skipped, D0301) |
 
 Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
@@ -102,8 +102,33 @@ continue from ITS OWN new artifact with
 min each; run it in the background with a long timeout, don't touch the tree
 while it runs). Report the age of the checkpoint it resumes from, and
 whether a slow stretch was open at the limit.
+f* 0.84 (E0292, limit ~Dec 16 12:20Z): `bash ~/Projects/experiments/sequel-data/logs/E0292-submit-084.sh AXXXX`
+(its own Gamma list logs/E0292-gammas-084.txt = E0185 full list minus index 181; NOT E0291-submit.sh,
+whose list would put 4.55 back at index 181).
 f* 0.27 (limit ~Dec 15 20:07Z): `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX`
 (its own Gamma list from logs/E0204-gammas-027.txt, --first-hold 50, inside-cycle saves, snapshots).
+
+## f* 0.84 froze at Gamma 4.55 down (Dec 9 12:15Z run, service, job 168552 FAILED)
+
+Step 181 (4.55 down) ended frozen_time in its 16th cycle (frozen_cycle 15, phase 0.879,
+15 whole cycles, 11.44 CPU-h, no slow episode, no audit failure); ramp.py had used its one
+turn (step 21, 1.95, old cpu_budget), so it exited 1. Evidence
+evidence/E0291/f084-frozen-20261209.json (A1045). D0301 (as D0183): continue from step 180
+(4.6 down) straight to 4.5; E0292 registered, job 168804 submitted 12:20Z. Acted: log says
+"removed failed step 181", new folder step-181-g4.5, cycle 1 audit passes (37 events/sphere;
+4.55 down also started with a cheap cycle: cost alternates cycle to cycle near 4.6).
+Still to check: 4.5 step completes and keeps snapshots. The frozen step's last whole-cycle
+checkpoint (after cycle 15) is in A1045 if ever wanted. Freeze should go on the diagram as stopped.
+Re-asked Chris (Dec 1 question, asked before Dec 2 so not shown): keep skipping frozen steps?
+Default: yes. Summary's events_per_particle_cycle carries the previous step's events at the
+start of a step (4.1M at 4.5 cycle 1 = 25 x 166k of step 180); use audit.json per cycle.
+
+Up vs down cost f* 0.84 (checker Dec 9): evidence/E0291/f084-updown-20261209.json
+(tools/l0015_updown_costs.py): down cheaper 5.1-4.65 (x0.39-0.72), dearer at 4.6 (47.89 vs
+37.54 CPU-h, x1.28; events/sphere x1.12); at 4.6 nearly all events are in every other cycle
+both ways; going down those expensive cycles grow 35k->82k over the step, going up 43k-77k,
+so the excess is in the later cycles, not one or two. 4.55: up 9.87 h (25 cycles), down
+11.44 h in 15 cycles before freezing.
 
 ## Relabelling (D0297 step 4, still to do)
 
@@ -176,5 +201,6 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 - `tools/l0015_step_costs.py OUT LOOP_DIR --from-step N`
 - `tools/l0015_snapshot_check.py OUT evidence/E0291/resume-check-20261207.json MIRROR/E0291`
 - `tools/l0015_rerun_cost.py OUT CHECK.json` (own CPU of restarted cycles)
+- `tools/l0015_updown_costs.py OUT RAMP GAMMAS LOOP_DIR G,G` (up vs down step cost, per-cycle events)
 - `tools/l0015_pattern_diagram.py` (the pinned file), `tools/l0013_phase_survey.py`
 - `tools/l0015_subcycle_test.py` (E0287), `tools/l0015_save_cost_test.py` (E0289)

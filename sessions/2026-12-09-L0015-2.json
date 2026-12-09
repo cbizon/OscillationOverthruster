@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-09",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the f* 0.84 nudge loop's cluster job ended as failed. Its Gamma 4.55 step on the way down from 7.0 froze (simulated time stopped advancing) in its sixteenth cycle. This is the second loop to freeze at one step. As was done for f* 0.27, the loop now goes on from the last finished step (Gamma 4.6) straight to 4.5. The new job has started and its first cycle passed the energy check. The run also corrected the line's state, as the checker asked: going down, f* 0.84 is cheaper than going up from Gamma 5.1 to 4.65 but dearer at 4.6 (47.9 against 37.5 CPU-hours).",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Why did the f* 0.84 loop's job end as failed?",
+   "what_was_done": "Read the job's log and the step summaries copied from the cluster.",
+   "result": "The Gamma 4.55 step on the way down froze during its sixteenth cycle, after fifteen whole cycles and 11.4 CPU-hours. It had no slow stretch, no energy gain and no audit failure before that. The loop had already used its one allowed turn early on, at the bottom of its first way down, so this stop ended the job. The step's last whole-cycle save is kept in the job's output.",
+   "takeaway": "The nudge loops' prediction that no step freezes had already failed at f* 0.27. It has now failed at a second frequency, and this time on a way down rather than a way up."
+  },
+  {
+   "experiment_id": "E0292",
+   "question": "Can the f* 0.84 loop's way down go on past the frozen step?",
+   "what_was_done": "Registered a continuation and submitted it to Hatteras. It starts from the finished Gamma 4.6 step and goes straight to 4.5, then on down to 1.7. Every other setting is unchanged, height snapshots included. The frozen step stays in the record.",
+   "result": "The job started on Hatteras. As intended, it removed the frozen step and started a new step at Gamma 4.5 from the 4.6 state. That step's first cycle passed the energy check. The step is not finished yet.",
+   "takeaway": "The way down at f* 0.84 continues, with a jump of 0.1 in Gamma at 4.55, the same as the earlier jump at f* 0.27."
+  },
+  {
+   "experiment_id": "E0291",
+   "question": "Checker's challenge: is f* 0.84 really cheaper going down at every step from Gamma 5.05?",
+   "what_was_done": "Built a table of each step's cost going up and going down from the loop's step records. For Gamma 4.6 and 4.55 it also gives the work done in each cycle (collisions per sphere) both ways.",
+   "result": "No. Going down cost about 0.4 to 0.7 times as much as going up at every step from 5.1 to 4.65. At 4.6 it was 1.28 times as dear (47.9 against 37.5 CPU-hours, and 1.12 times as many collisions). At 4.6, nearly all the collisions happen in every other cycle, in both directions. Going down, those expensive cycles grew from about 35 thousand to 82 thousand collisions per sphere over the step. Going up they ranged from 43 to 77 thousand. So the extra cost is spread over the later cycles, not concentrated in one or two.",
+   "takeaway": "The line's state now says that the cost peaks near Gamma 4.6 in both directions, and that going down is cheaper above 4.6 but not at it. This rests on one loop and one seed."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Two nudge loops have now frozen at a single step: f* 0.27 at Gamma 2.05 going up, and f* 0.84 at Gamma 4.55 going down from 7.0. Each time I continued from the last finished step and skipped the frozen one, which makes a jump of 0.1 in Gamma. Should loops keep doing this whenever a step freezes, or stop at the frozen step?",
+   "why_it_matters": "Skipping keeps the loops going toward the complete diagram you asked for, and the frozen steps are drawn as stopped points. But it leaves one 0.1-wide gap in Gamma on each loop that freezes. I first asked this on Dec 1 about f* 0.27 only, before the dashboard showed questions.",
+   "default_if_unanswered": "Keep skipping a frozen step and going on from the last finished one. Record each freeze as a decision, draw it as stopped on the diagram, and say in the line's state that the nudge froze there."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Mark the steps run without snapshots as patterned or not from the band variance, give a pattern type to those with a stored checkpoint, and redraw the pinned diagram. The redraw should include the ways down from Gamma 7.0, and draw the two frozen steps as stopped.",
+   "rationale": "This is the remaining work on the diagram Chris asked for on Nov 30."
+  },
+  {
+   "direction": "If the frozen steps matter, look at the frozen f* 0.84 step's last save (after fifteen cycles at Gamma 4.55) to see what freezes: which spheres, and what contacts they have.",
+   "rationale": "Two freezes, at different frequencies and in different directions, suggest the nudge can freeze wherever cycles are this expensive. Knowing the cause would say whether the costly Gamma 4.6 region is physics or the method. This is not asked; it goes here instead of taking the night."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 3766.78,
+   "limit": 10000,
+   "note": "CPU-hours of all program jobs that ended in the last 7 days, summed from their job records (all lines). Running jobs are not counted. Below 50%."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-09T12:15:48Z",
+  "actual_start": "2026-12-09T12:15:48Z",
+  "ended": "2026-12-09T12:29:52Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 2,
+  "cores_note": "The pod's CPU quota is 2 cores (cgroup 200000/100000). uptime is not installed; /proc/loadavg read 2.09 2.67 2.75 on the machine's 40 cores at 12:4xZ.",
+  "disk_free_gb": {
+   "start": 46,
+   "end": 46
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Nine nudge loops are on Hatteras with snapshots. Their 7-day limits fall about Dec 14 19:56 to 20:30Z, and about Dec 15 20:07Z for f* 0.27."
+   },
+   {
+    "experiment_id": "E0292",
+    "reason": "The f* 0.84 way down continues from Gamma 4.5 (job 168804). Its 7-day limit is about Dec 16 12:20Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
