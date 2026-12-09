@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-09",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this run's account of the facts. The f* 0.84 loop really did freeze at Gamma 4.55 on its way down. The continuation started from the finished 4.6 step as intended. Every cost in the new up-versus-down table comes out the same when I redo it from the cluster mirror. But the corrected statement that going down was 'dearer at 4.6' compares unlike runs. That step is the only one in the comparison that ran with saves inside a cycle, and the save-cost test (E0289) showed that such saves change the trajectory. The decision record's reason for not rerunning the frozen step, that the run would freeze again at the same moment, has the same weakness.",
+  "findings": [
+    {
+      "title": "The state says f* 0.84 was dearer going down at Gamma 4.6, but that step is the only one in the comparison run with saves inside a cycle, so its cost is a different kind of draw from the way-up cost it is compared with.",
+      "detail": "In the loop's step summaries, none of the 169 steps before step 180 records saves inside a cycle. That includes every way-up step and every way-down step from 6.95 to 4.65. The Gamma 4.6 step on the way down records 82 such saves, and the frozen 4.55 step records 28. The save-cost test (E0289) found that saves inside a cycle change the trajectory. With saves, the collisions per sphere differ from the unsaved run from the cycle of the first save onward. Only the runs with no save inside a cycle matched the unsaved run exactly. Single-seed cost ratios between the two arms ranged from about 0.55 to 1.36. The 1.28 ratio at 4.6 (47.9 against 37.5 CPU-hours) and the 1.12 ratio in collisions are inside that spread. The state already warns that one rerun cycle 'may differ from the lost attempt by a factor of two or more', but this statement doesn't apply that warning to itself. Going down being cheaper from 5.1 to 4.65 (about 0.4 to 0.7 times) is not affected: no step there had saves, and the direction holds across ten steps.",
+      "action": "Rewrite the f* 0.84 cost statement to say: going down was cheaper from 5.1 to 4.65; at 4.6 the two directions cost about the same within the scatter that saves inside a cycle cause (the way-down step ran with 82 saves, the way-up step with none); the cost peaks near 4.6 both ways. Add the save counts to the up-versus-down evidence file, so the table shows which steps ran with saves."
+    },
+    {
+      "title": "The decision not to rerun the frozen step rests on 'the engine is deterministic, so the same state would freeze at the same moment', which doesn't hold for a step run with saves inside a cycle.",
+      "detail": "The decision to continue past the freeze (D0301) gives this as the reason for not rerunning Gamma 4.55. But the frozen step made 28 saves inside its cycles. Saves come every 20 CPU-minutes, so where they fall depends on machine timing. The save-cost test (E0289) showed they change the trajectory. A rerun from the 4.6 state would almost certainly follow another trajectory, and it may or may not freeze. Skipping the step is still a defensible choice: it matches how the f* 0.27 freeze was handled, and the question to Chris is open. But the reason given is wrong, and the question to Chris presents the freeze as fixed. It also matters for reading the freeze. The f* 0.27 freeze happened with no saves, so saves are not needed for a freeze, but this freeze may still depend on the save timing.",
+      "action": "Record a short correcting decision: the frozen step was skipped for consistency with the f* 0.27 handling, not because a rerun would freeze again; with saves inside a cycle, a rerun from the 4.6 state is not a replay. If the diagram draws 4.55 down as 'stopped', note that a rerun might complete. Optionally add 'rerun 4.55 once from the 4.6 state' as an alternative under the open question to Chris."
+    },
+    {
+      "title": "The summary's weekly CPU figure (3,767 hours) differs from what program check reports (2,461 hours).",
+      "detail": "The summary sums the job records that ended in the last seven days, and I get the same 3,766.78 that way. program check reports 2,461.45 of 10,000 hours per week. That is presumably summed from the experiment outcomes' recorded cost, which leaves out jobs whose experiments have no outcome yet. The previous run of this line reported the program-check figure. Both are below half the budget, so nothing changes, but Chris now sees two different weekly totals.",
+      "action": "Report the figure program check gives, and give the job-record sum next to it in the note if it is useful."
+    }
+  ],
+  "checked": [
+    "The freeze is as described. The f* 0.84 job ended as failed, and its last log line says the Gamma 4.55 step (on the way down) ended on frozen time. That step finished fifteen cycles in 11.4 CPU-hours and froze in its sixteenth, with no slow stretch, no audit failure and no energy gain. Both step summaries match the checksums in the evidence file.",
+    "The energy audit passes for every cycle of both the way-down Gamma 4.6 step (25 cycles) and the frozen 4.55 step (15 cycles). Neither has an energy gain, and the worst relative residual is about 5 parts in 100 billion.",
+    "The up-versus-down table reproduces from the mirror for every step, way up and way down, to the nearest thousandth of a CPU-hour. Step numbers line up with the Gamma list, because the loop's early turn skipped list positions 22 to 32. The per-cycle collision counts at 4.6 and 4.55 match the audit files in both directions.",
+    "The summary's per-cycle reading holds. At 4.6 nearly all collisions fall in every other cycle, in both directions. Going down, the expensive cycles grow from about 35 to 82 thousand per sphere. Going up they range from 43 to 77 thousand, if the cheap first cycle (about 10 thousand) is left out, which the summary does without saying.",
+    "The continuation acted. Its log says it removed the failed step 181, and a new step-181 folder at Gamma 4.5 started from the 4.6 state. Its first cycle passed the energy audit with no gain. Its Gamma list is the full list minus the down-branch 4.55, and its checksum matches the one recorded.",
+    "The continuation (E0292) was registered on this line, with a host and the reason for it, before its job was submitted. The freeze evidence is filed under the experiment that ran it (E0291).",
+    "The last review's finding was answered. The state no longer says f* 0.84 is cheaper going down at every step from 5.05, and the up and down costs per step are now in an evidence file, made by a committed script.",
+    "The state has six statements, with old detail replaced rather than added to. `next` holds no questions and gives `closes_when`. The one question to Chris re-asks a question from before Dec 2, as the rules allow, now covering both freezes.",
+    "There were no Asked items (the service started the run when a job ended) and no claims were proposed or under challenge.",
+    "program check passes, and the latest approval is from Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling, free disk is 46 GB against a 40 GB floor, and tmp/ is empty. The recent files outside the allowed folders belong to the harness and uv's cache."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run lasted about a quarter of an hour, from 12:15Z, and used no local CPU. It read the failed job's outputs, filed a continuation and rewrote records, which is what a job-ended run needs, and the machine limited nothing. The line now waits for the Gamma 4.5 step of the f* 0.84 continuation, the rerun Gamma 4.6 cycles, the f* 0.27 sixth cycle, and the loops' 7-day limits from Dec 14. The host runs Linux, so sleep can't be checked with pmset.",
+    "discrepancies": [
+      "The recorded end is 12:29:52Z, but the run's last commit is at 12:33:11Z, about three minutes later.",
+      "The weekly CPU in the summary (3,767 hours, from job records) is not the 2,461 hours program check reports."
+    ]
+  }
+}
