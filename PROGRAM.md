@@ -298,6 +298,20 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), the cost tops out at f* 0.74 (level one step, then falling at Gamma 4.7); the other nine still rise (ran Dec 9 05:48Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-09-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
+
+- At f\* 0.74 a cycle cost 3,617, 3,602 and 2,899 CPU s at Gamma 4.6, 4.65 and 4.7 (cheap and costly
+  cycles weighted equally): flat for one step, then a fall of a fifth. f\* 0.84 still rises at 4.65
+  (1.19 times 4.6, after 1.66 and 3.4); the other eight rise 1.7 to 3.8 times a step
+  (`evidence/E0274-hold-trend-2026-12-09.json`).
+- Of the scenarios, only the falling ones fit f\* 0.74 at 4.7 (measured 1.04 of predicted; the flat-to-4.95
+  and rise-to-4.7 ones 0.81); a sixth, flat through 4.65 then falling, is added (D0300). Rest of the
+  climb: about 3,100 / 6,000 / 7,400 / 16,500 / 19,200 / 51,300 CPU hours over the six
+  (`evidence/E0274-climb-price-2026-12-09.json`).
+- Loops continue with checkpoints inside a cycle at their Dec 10 limit (D0294).
+
 ### L0029 (fast pass, grapenuts), at one loop the cost levels off at Gamma 4.6 to 4.65 rather than falling; the others still rise (ran Dec 8 05:34Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-08-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
@@ -4341,6 +4355,10 @@ These are findings, not edits; the referee is his.
   its 7-day limit about Dec 8 19:50Z with snapshots on, under E0291; continue the other nine at
   their limits about Dec 14 20:00Z; relabel the steps run without snapshots and redraw the pinned
   diagram (`lines/L0015/progress.md`).
+- **Fast pass, grapenuts (L0029), from the Dec 9 05:48Z run:** at the loops' 5-day limit (about
+  Dec 10 08:00Z; their ends start the line) continue each from its artifact with checkpoints inside a
+  cycle every 20 CPU minutes (D0294); keep checking the cost trend at f\* 0.84 and 0.74 past Gamma 4.7
+  (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 6 14:43Z run:** follow the ten loops (E0274); build
   and test checkpoints inside a cycle before their 5-day limit about Dec 10, then continue them from
   their artifacts (D0292); reprice the climb past Gamma 4.5 (`lines/L0029/progress.md`).

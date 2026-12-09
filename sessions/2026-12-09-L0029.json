@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-09",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "This run followed the ten grapenuts loops through Gamma 4.6 to 4.7, as the line's timer asked: does the cost have a flat top or a fall, and which of the climb price's scenarios do the loops follow? At f* 0.74 the cost was level for one step (Gamma 4.6 to 4.65) and then fell by a fifth at 4.7, which fits only the scenarios where the cost falls after its top; f* 0.84 is still rising, more slowly, and the other eight loops are still rising steeply. The rest of the climb now prices at about 3,100 to 51,300 CPU hours over six scenarios.",
+ "experiments": [
+  {
+   "experiment_id": "E0274",
+   "question": "Has the loops' cost per cycle a flat top or a fall near Gamma 4.65 to 4.7, and which of the five climb-price scenarios do the loops follow?",
+   "what_was_done": "Collected the ten loops' progress from the cluster mirror. Counted each step's cost with its cheap and costly cycles weighted equally (they alternate, so a plain average over an odd number of cycles is biased by up to half a costly cycle), and compared each step with the one before. Added a sixth scenario to the price, as the checker suggested: the cost stays at its top for one more step and then falls. Repriced yesterday's data with the updated tool and compared each newly measured step with what each scenario predicted, then repriced the rest of the climb from today's data.",
+   "result": "At f* 0.74 a cycle cost about 3,617 CPU seconds at Gamma 4.6, 3,602 at 4.65 and 2,899 at 4.7 (fifteen cycles so far): level for one step, then 0.80 of the step before. Against yesterday's price, the measured 4.7 cost is 1.04 of what the falling scenarios predicted and 0.81 of what the stay-high-to-4.95 and rise-to-4.7 scenarios predicted. At f* 0.84 the cost at Gamma 4.65 (seventeen cycles) is 1.19 times that of 4.6, after rises of 3.4 and 1.66 times on the two steps before. The eight lower frequencies, at Gamma 4.5 to 4.6, rose 1.7 to 3.8 times on their latest step; a cycle now costs about 8.4 CPU hours at f* 0.33 and 6.6 at f* 0.38. The loops have used about 905 CPU hours, against about 177 priced for the same cycles. The rest of the climb to Gamma 7.0 prices at about 3,100, 6,000, 7,400, 16,500, 19,200 or 51,300 CPU hours over the six scenarios, the slowest loop needing 25 to 484 days on one core. Energy audit: largest miss 3.8 percent in a cycle, all losses, no gains.",
+   "takeaway": "The answer to the timer's question at f* 0.74 is a short flat top and then a fall, the case the checker raised; a plateau held to Gamma 4.95 is ruled out for that loop. Whether f* 0.84 does the same, and whether the lower frequencies top out at a higher Gamma or higher cost, is not yet shown; their rise is above the price's cap of two a step, so for them even the highest scenario is not a ceiling. One loop is not the program: the cheap scenarios hold only if the other nine loops top out soon too."
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": {
+  "review": "reviews/2026-12-08-L0029.json",
+  "'favours the flat-top cases' overreached": "Agreed and corrected here: the Dec 8 data at f* 0.74 ruled out only a fall starting at 4.65. Today's 4.7 hold settles it for that loop: the cost fell by a fifth after one level step, so the flat-to-4.95 cases are out for f* 0.74. The price now has the checker's case, level one more step and then falling (scenario 'flat465', D0300; tools/l0029_climb_price.py).",
+  "'eight times a step' at f* 0.33": "The state no longer compares hold averages across the moment the costly cycles began. It now gives each loop's step-to-step ratio with cheap and costly cycles weighted equally (tools/l0029_hold_trend.py, evidence/E0274-hold-trend-2026-12-09.json); the f* 0.33 and 0.27 entries for Gamma 4.5 still show 52 and 162 times because the costly cycles began inside those holds, and the state does not quote them. The loops that now exceed the cap of two on a step between two fully costly holds are f* 0.38 (3.8), 0.33 (9.3 from 4.5 to 4.55, where 4.5 was only partly costly), 0.50 (3.5), 0.30 (2.1) and 0.44 (2.5). The just-started hold is now priced with the rise factor in the rising scenarios (D0300); on the Dec 8 data that and the equal weighting move the five old totals by 1 to 4 percent (evidence/E0274-climb-price-2026-12-08-six-cases.json)."
+ },
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Measure a timing split of a costly cycle (time in springs against hard collisions) on a small grapenuts system at Gamma 4.5, to settle whether the springs carry the cost.",
+   "rationale": "The state says 'plausibly'; a few CPU minutes would settle it, and it bears on whether a different spring setting could make the slow stretch cheap."
+  },
+  {
+   "direction": "Run one short loop on a smaller box (a quarter of the spheres) through Gamma 4.4 to 5.0 at f* 0.38, to see where the low-frequency cost tops out.",
+   "rationale": "The low-frequency loops are now at 7 to 8 CPU hours a cycle and still rising 2 to 4 times a step; a smaller box would show their top in days, and so which scenario the expensive part of the climb follows, while the full loops continue."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2551.2,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  }
+ },
+ "budget_note": "Weekly CPU at 26 percent (program check). The ten loops use about 240 CPU hours a day, so the week's spend stays below 50 percent unless more jobs are added.",
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-09T05:48:00Z",
+  "scheduled_start_note": "Started by this line's timer; the exact firing time is not recorded here, so the time noted at start is used.",
+  "actual_start": "2026-12-09T05:48:44Z",
+  "ended": "2026-12-09T05:55:01Z",
+  "interruptions": [],
+  "interruptions_note": "None seen. Sleep and wake could not be checked: pmset is not available in this container.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: the frozen engine tests (about 40 s) and seconds of report scripts. No Hatteras jobs were started or ended this run.",
+  "cores_available": 38,
+  "cores_note": "40 processors minus a load average of about 2.1 (/proc/loadavg; uptime is not installed).",
+  "disk_free_gb": {
+   "start": 46,
+   "end": 46
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0274",
+    "reason": "Ten loops on Hatteras at 30 to 34 of 213 holds, slowed near Gamma 4.5 to 4.7; continued at their 5-day limit about Dec 10 08:00Z"
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
