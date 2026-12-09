@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-09",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can mostly trust this run's account. It was a six-minute check, and every number it reports comes out the same when I redo it from the cluster mirror. All three fixes my last review asked for were made. One statement in the line's state is now wrong: it says f* 0.84 is cheaper going down 'at every step from 5.05 down'. But that loop's Gamma 4.6 step on the way down finished before this run checked, and it cost about 47.9 CPU-hours, against 37.5 on the way up. The run's own check file lists that step as finished.",
+  "findings": [
+    {
+      "title": "The state's claim that f* 0.84 is cheaper going down at every step from Gamma 5.05 is broken by its Gamma 4.6 step on the way down, which cost about 47.9 CPU-hours against 37.5 on the way up.",
+      "detail": "The fifth state statement reads: 'f* 0.84's step cost peaked at 4.6 on the way up (37.5 CPU-hours) ... and going down is cheaper at every step from 5.05 down'. From Gamma 5.05 down to 4.65 that holds: for example 18.95 CPU-hours going down at 4.65 against 26.22 going up, and 8.66 against 18.68 at 4.7. But the step at Gamma 4.6 on the way down finished in the snapshot continuation, and its summary gives 47.89 CPU-hours for 25 cycles. That is more than the 37.54 of the same Gamma on the way up, and more than any earlier step of this loop. The step was resumed twice: from the first loop to the save-cost test, and from there to the snapshot continuation. Each resume can count at most one 20-minute save interval twice, so the total could be inflated by under an hour, which doesn't change the comparison. The run's own check file lists this step as finished, so the data was in hand when the state was rewritten. The next step down, Gamma 4.55, is 8.65 CPU-hours in after 11 of 25 cycles, already near the 9.87 the whole step took on the way up. So 'the cost peaked at 4.6 on the way up' is now also in doubt for the loop as a whole.",
+      "action": "At the next run, rewrite this statement from the step summaries. Going down, f* 0.84 is cheaper from Gamma 5.05 to 4.65, but dearer at 4.6 (about 47.9 against 37.5 CPU-hours). Give the 4.55 step's result once it ends. Record the up and down costs per step in an evidence file, so that this statement rests on recorded numbers. If the way down at 4.6 is checked per cycle, say whether the extra cost sits in a few cycles or in all of them."
+    }
+  ],
+  "checked": [
+    "The restarted Gamma 4.6 cycles' own cost reproduces. Subtracting the step totals the restarts resumed from (155.74, 151.84 and 89.18 CPU-hours) from the current totals gives 47.82 hours at f* 0.44, 47.93 at 0.50 and 37.94 at 0.38. None has a slow stretch, and each is more than 250 hours short of the 300-hour mark.",
+    "The three offsets now come from summary files whose checksums match the evidence that first cited them. Each agrees with an independent cross-check to within about 0.05 hours. This answers the point two reviews back that the offsets were not in the evidence.",
+    "The f* 0.27 loop's rerun sixth cycle at Gamma 4.55 is 12.79 CPU-hours in (77.71 minus 64.92), with 38 saves inside the cycle. That is about one save per 20 CPU-minutes, as configured. The step's first five cycles averaged 12.98 hours each, and the lost attempt reached about 26. No energy gain has been recorded.",
+    "The count of 172 steps holds: 78 at f* 0.33, 89 at 0.74, 3 at 0.57, and one each at 0.65 and 0.84. Every full step kept 101 snapshots at frames 0, 8, 16 and 24. The steps that were part-way through at the switch kept the counts that fit resuming mid-step: 72 at 0.57, 41 at 0.84, and 1 at 0.65, whose Gamma 4.6 step had only its last cycle left.",
+    "Of the 181 mirror files cited in the check file, 175 match their recorded checksums, and so do all files cited in the cost and f* 0.27 files except the f* 0.44 summary. The ones that differ are summaries of steps still running, which the mirror rewrote after 09:09Z. Where I compared them, the values had moved forward: f* 0.44 went from 203.56 to 203.89 CPU-hours and f* 0.30 from 44.24 to 44.57.",
+    "The last review's finding is fixed. The Gamma 4.6 statement now gives the current own costs. `next` now checks that the f* 0.27 sixth cycle finishes and that its step keeps snapshots, instead of re-confirming the resume. The broken sentence in the progress notes is rewritten.",
+    "The state has six statements, and only the ones the run's findings touched were changed. `next` holds no questions. `closes_when` is given.",
+    "There were no Asked items (the run was started by the timer, with no instruction), no claims were proposed or under challenge for this line, and no new experiment was registered. The check belongs to the snapshot continuation experiment (E0291) on this line.",
+    "program check passes. Weekly CPU is 2,461 of 10,000 hours (25 percent). The latest approval is from Dec 2.",
+    "Housekeeping is in order. sequel-data is 4.4 GB against a 15 GB ceiling, free disk is 46 GB against a 40 GB floor, and tmp/ is empty. The only recent files outside the allowed folders belong to the harness and uv's cache."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run lasted from 09:07Z to 09:13Z and used no local CPU. It read the mirror and rewrote records, which is all a timer check needs, and the machine limited nothing. The recorded end matches the commit time this time. Free disk and the size of sequel-data match what the run recorded. The host runs Linux, so sleep can't be checked with pmset. The line now waits for the rerun Gamma 4.6 cycles, for the f* 0.27 sixth cycle, and for the loops' 7-day limits on Dec 14 and 15.",
+    "discrepancies": []
+  }
+}
