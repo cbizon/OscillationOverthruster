@@ -65,7 +65,7 @@ dearer; a single rerun cycle is one draw (can differ x2+ from path alone).
 ## Restarted Gamma 4.6 cycles (Dec 8 08:51Z run)
 
 evidence/E0291/rerun-cost-20261208.json (tools/l0015_rerun_cost.py OUT CHECK,
-CHECK from tools/l0015_snapshot_check.py, here evidence/E0291/check-20261208b.json):
+CHECK from tools/l0015_snapshot_check.py, here evidence/E0291/check-20261208b.json; latest Dec 9: check-20261209.json):
 own CPU = step CPU now minus the CPU in the summary the restart resumed from
 (long_contact.py carries cpu_seconds from summary.json on --resume). Offsets,
 read from those summaries, checksums matching their citing evidence:
@@ -125,12 +125,18 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 
 1. (done Dec 8) snapshots and resumes confirmed.
 2. (done Dec 8 20:07Z) f* 0.27 continued under E0291 as job 168682 from A1044
-   (evidence/E0204/limit-20261208.json). Confirm at the Dec 9 timer that step 070
-   (resume confirmed Dec 8 20:33Z: cycle 5, 65.26 h, 1 save inside cycle 6); confirm new 0.27 steps keep snapshots.
+   (evidence/E0204/limit-20261208.json); resume confirmed Dec 8 20:33Z (cycle 5,
+   65.26 h, 1 save inside cycle 6). Dec 9 09:1xZ: cycle 6 at 12.79 h own, 38 saves
+   (evidence/E0291/f027-20261209.json). Still to check: cycle 6 finishes and the
+   step's snapshots are kept.
 3. Relabel the steps without snapshots; redraw the pinned diagram.
 4. Follow 0.38/0.44/0.50 restarted Gamma 4.6 cycles: rerun
    tools/l0015_snapshot_check.py then tools/l0015_rerun_cost.py (timer set
-   for Dec 9 ~09:00Z).
+   for Dec 11 ~09:10Z). Dec 9 09:09Z (evidence/E0291/check-20261209.json,
+   rerun-cost-20261209.json): own CPU 0.38 37.94 h, 0.44 47.82 h, 0.50 47.93 h;
+   none finished, no slow stretch. 172 steps finished since the switch, all with
+   snapshots. 0.33 (5.05 down) and 0.74 (4.75 down) have been to 7.0 and back down;
+   0.57 at 4.7 down, 0.84 4.55 down, 0.65 4.65 up, 0.30 4.6 up cycle 3.
 5. Judge E0185 when loops finish (falsified on frozen time at f* 0.27 2.05
    up, A0781 step-021-g2.05; per-cycle costs from audit.json). E0288's
    outcome likewise (its loops now continue under E0291).

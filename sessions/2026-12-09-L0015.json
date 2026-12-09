@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-09",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's 24-hour timer to check the restarted Gamma 4.6 cycles and the height snapshots. All ten nudge loops are running on Hatteras and none was waiting to be continued. Every one of the 172 steps finished since the switch kept its snapshots. The restarted Gamma 4.6 cycles at f* 0.38, 0.44 and 0.50 are about 38, 48 and 48 CPU-hours in. None has finished and none has slowed. Nothing else needed doing, so the run stopped there.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Are the snapshot continuations still keeping height snapshots, and how far have the restarted Gamma 4.6 cycles and the f* 0.27 loop's rerun Gamma 4.55 cycle got?",
+   "what_was_done": "Ran the line's snapshot check and its tool for the restarted cycles' own cost over the cluster mirror. Read the f* 0.27 loop's step summary by hand.",
+   "result": "All 172 steps finished since the switch kept height snapshots four times a cycle. The f* 0.33 and 0.74 loops have been up to Gamma 7.0 and are on the way back down (at 5.05 and 4.75). The restarted second Gamma 4.6 cycles have used about 38 CPU-hours of their own at f* 0.38, 48 at 0.44 and 48 at 0.50. None is finished, no slow stretch has been recorded, and all are far below the 300 CPU-hour mark. The f* 0.27 loop's rerun sixth cycle at Gamma 4.55 is about 13 CPU-hours in, with 38 saves inside the cycle. The earlier attempt at that cycle reached about 26 hours before it was lost, and the step's first five cycles averaged 13 hours each.",
+   "takeaway": "No change to the physics or the plan. No f* 0.27 step has finished since its switch, so whether that loop keeps snapshots can't be checked yet."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Mark the steps run without snapshots patterned or not from the band variance, give a pattern type to those with a stored checkpoint, and redraw the pinned diagram, now including the ways down from Gamma 7.0 at f* 0.33 and 0.74, which have snapshots.",
+   "rationale": "This is the remaining work on the diagram Chris asked for (Nov 30). It follows the default of the still-open question about the way down from Gamma 7.0."
+  },
+  {
+   "direction": "Once a restarted Gamma 4.6 cycle finishes, compare its cost with the other cycles of its step as a group, never one rerun against one lost attempt.",
+   "rationale": "The save test bounds only the average effect of the saves; one cycle's cost varies by a factor of two or more from its path alone (D0298)."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 2461.45,
+   "limit": 10000
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-09T09:07:03Z",
+  "actual_start": "2026-12-09T09:07:03Z",
+  "ended": "2026-12-09T09:13:25Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cores_available": 2,
+  "disk_free_gb": {
+   "start": 46,
+   "end": 46
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Ten nudge loops on Hatteras keeping height snapshots. Their 7-day limits fall about Dec 14 19:56 to 20:30Z (nine loops) and Dec 15 20:07Z (f* 0.27), and the loops take weeks to finish."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

@@ -2292,6 +2292,19 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): rerun Gamma 4.6 cycles 38 to 48 CPU-hours in, nothing slow; 172 steps with snapshots (ran Dec 9 09:07Z)
+
+Started by this line's 24-hour timer. All ten jobs are running and no loop
+was waiting to be continued. The restarted Gamma 4.6 second cycles have cost,
+of their own, 47.8 CPU-hours (f\* 0.44), 47.9 (0.50) and 37.9 (0.38), with no
+slow stretch; none is finished, and each is far from the 300 CPU-hour mark
+(`evidence/E0291/rerun-cost-20261209.json`). All 172 steps finished since the
+switch kept height snapshots (`evidence/E0291/check-20261209.json`); f\* 0.33
+and 0.74 have been up to Gamma 7.0 and are coming back down. The f\* 0.27
+loop's rerun sixth cycle at Gamma 4.55 is 12.8 CPU-hours in, with 38 saves
+(`evidence/E0291/f027-20261209.json`). Next check by timer Dec 11 about 09:10Z.
+Summary: `sessions/2026-12-09-L0015.json`.
+
 ### L0015 (nudge fast pass): rerun Gamma 4.6 cycles 14 to 24 CPU-hours in, nothing slow; 37 steps with snapshots (ran Dec 8 08:51Z)
 
 Started by this line's 24-hour timer. All ten jobs are running and no loop
