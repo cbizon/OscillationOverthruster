@@ -1,0 +1,91 @@
+{
+ "experiment_id": "E0291",
+ "line_id": "L0015",
+ "written_at": "2026-12-09T12:19:00Z",
+ "what": "Why Hatteras job 168552 (f* 0.84 loop, E0291) ended FAILED: its step 181, Gamma 4.55 on the way down from 7.0, ended on frozen time; ramp.py had already used its one turn (the first-way-down stop at Gamma 1.95, step 21, old CPU cap), so the stop ended the ramp (exit 1).",
+ "job": {
+  "host": "hatteras",
+  "job_id": "168552",
+  "state": "FAILED",
+  "exit_code": "1:0",
+  "elapsed": "1-15:33:45",
+  "cpu_hours": 39.562,
+  "artifact": "A1045",
+  "record": "evidence/E0291/hatteras-168552.json"
+ },
+ "slurm_log_last_line": "step 181 (Gamma 4.55) ended as frozen_time",
+ "step_181_g4.55_down": {
+  "gamma": 4.55,
+  "f_star": 0.84,
+  "outcome": "frozen_time",
+  "frozen_cycle": 15,
+  "frozen_phase": 0.8791510625420221,
+  "cycles_completed": 15,
+  "slow_episodes": [],
+  "audit_failures": [],
+  "energy_gains": 0,
+  "worst_energy_residual": 5.407175322161442e-11,
+  "cpu_seconds": 41201.847489502004,
+  "wall_seconds": 41364.60391664505,
+  "checkpoints_inside_cycle": 28,
+  "events_per_particle_cycle": 288973.35616777773,
+  "cpu_hours": 11.445,
+  "audit_rows": 15,
+  "summary_sha256": "7abdf6d1ded46112cfd94690b5147b106dbff6d6a4267fb1a73da501c9192c5b",
+  "summary_bytes": 941,
+  "source": "A1045:out/loop/step-181-g4.55/summary.json"
+ },
+ "step_180_g4.6_down_last_completed": {
+  "gamma": 4.6,
+  "f_star": 0.84,
+  "outcome": "completed",
+  "frozen_cycle": null,
+  "frozen_phase": null,
+  "cycles_completed": 25,
+  "slow_episodes": [],
+  "audit_failures": [],
+  "energy_gains": 0,
+  "worst_energy_residual": 5.262858585008139e-11,
+  "cpu_seconds": 172417.54348298,
+  "wall_seconds": 173060.31830334663,
+  "checkpoints_inside_cycle": 82,
+  "events_per_particle_cycle": 165945.35865933332,
+  "cpu_hours": 47.894,
+  "summary_sha256": "cf930e43202db5ba5ee64bbe753fa9f4273cfa20ea74ac19784a3e0f88938bbb",
+  "summary_bytes": 878,
+  "checkpoint": "A1045:out/loop/step-180-g4.6/checkpoint.npz",
+  "checkpoint_sha256": "29e82e72828ed20b7c1a16fafaab1955e3dd6e90c1b22921f230ea9940d9b7d6",
+  "checkpoint_bytes": 6722774
+ },
+ "ramp_jsonl": {
+  "path": "A1045:out/loop/ramp.jsonl",
+  "sha256": "105127b0b38895c5438d389ea9daaca7725e046238ea6d7ff46750ea1485b8a1",
+  "bytes": 31879,
+  "rows": 172,
+  "not_completed_rows": [
+   {
+    "step": 21,
+    "gamma": 1.95,
+    "outcome": "cpu_budget"
+   },
+   {
+    "step": 81,
+    "gamma": 4.45,
+    "outcome": "cpu_budget"
+   },
+   {
+    "step": 181,
+    "gamma": 4.55,
+    "outcome": "frozen_time"
+   }
+  ]
+ },
+ "frozen_step_checkpoint": {
+  "path": "A1045:out/loop/step-181-g4.55/checkpoint.npz",
+  "sha256": "374409b0a267fe4c8d6e49685fe8f8f75dd86d93ee9df47133d310816b11f744",
+  "bytes": 6725062,
+  "note": "last whole-cycle save of the frozen step (after cycle 15), kept in A1045"
+ },
+ "second_freeze_in_program_loops": "The first was f* 0.27 at Gamma 2.05 up (A0781 step-021-g2.05, frozen in cycle 19), D0183.",
+ "consequence": "Continued under E0292 (D0301) from step 180 (Gamma 4.6 down) straight to 4.5 down, Gamma list logs/E0292-gammas-084.txt (E0185's full list minus index 181, sha256 883e570a52f291ff05d876d3b552912681ee36c11f5d273e73e4748e5be4c86d)."
+}
