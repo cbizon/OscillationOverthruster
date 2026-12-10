@@ -17,6 +17,10 @@ steps a grey dot, steps that did not complete a cross, steps without height snap
 an open circle. A transition is a step whose kind differs from the step before it in the
 same direction; a short black tick on the outer side of the column marks each one, so
 the pattern boundaries on the way up and the way down can be read off separately.
+
+--stopped F:AFTER_STEP:GAMMA:DIRECTION:OUTCOME (repeatable) adds a stopped step that is no
+longer in the loop folder (a frozen step removed before the loop was continued past it),
+drawn as a cross right after step AFTER_STEP, e.g. 0.84:180:4.55:down:frozen_time.
 """
 import json
 import sys
@@ -43,8 +47,12 @@ def load(paths, model):
     return loops
 
 
-def main(out, paths, date, model, source):
+def main(out, paths, date, model, source, stopped=()):
     loops = load(paths, model)
+    for spec in stopped:
+        f, after, g, d, why = spec.split(":")
+        loops[round(float(f), 2)]["steps"].append(dict(step=int(after) + 0.5, gamma=float(g), direction=d,
+                                                       outcome=why, shape=None))
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          'font-family="Helvetica, Arial, DejaVu Sans, sans-serif">',
          f'<rect width="{W}" height="{H}" fill="#fcfcfb"/>',
@@ -153,11 +161,15 @@ def main(out, paths, date, model, source):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    opt = {}
+    opt, stopped = {}, []
+    while "--stopped" in a:
+        i = a.index("--stopped")
+        stopped.append(a[i + 1])
+        del a[i:i + 2]
     for key in ("--date", "--model", "--source"):
         if key in a:
             i = a.index(key)
             opt[key] = a[i + 1]
             del a[i:i + 2]
     main(a[0], a[1:], opt.get("--date", "unknown"), opt.get("--model", "nudge"),
-         opt.get("--source", "survey files given on the command line"))
+         opt.get("--source", "survey files given on the command line"), stopped)

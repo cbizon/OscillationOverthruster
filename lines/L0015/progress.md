@@ -89,7 +89,6 @@ written and the pace through the cycle cannot be read from the summary.
 | 0.57 | 168549 | A1038 | Dec 7 20:14Z | 4.85 down, cycle 8 |
 | 0.65 | 168550 | A1039 | Dec 7 20:18Z | 4.6 cycle 25 |
 | 0.74 | 168551 | A1040 | Dec 7 20:22Z | 4.8 cycle 16 |
-| 0.84 | 168804 (E0292) | A1045 | Dec 9 12:20Z | 4.5 down, cycle 0 (from step 180 = 4.6 down; frozen 4.55 down skipped, D0301) |
 
 Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
@@ -102,9 +101,6 @@ continue from ITS OWN new artifact with
 min each; run it in the background with a long timeout, don't touch the tree
 while it runs). Report the age of the checkpoint it resumes from, and
 whether a slow stretch was open at the limit.
-f* 0.84 (E0292, limit ~Dec 16 12:20Z): `bash ~/Projects/experiments/sequel-data/logs/E0292-submit-084.sh AXXXX`
-(its own Gamma list logs/E0292-gammas-084.txt = E0185 full list minus index 181; NOT E0291-submit.sh,
-whose list would put 4.55 back at index 181).
 f* 0.27 (limit ~Dec 15 20:07Z): `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX`
 (its own Gamma list from logs/E0204-gammas-027.txt, --first-hold 50, inside-cycle saves, snapshots).
 
@@ -117,7 +113,7 @@ evidence/E0291/f084-frozen-20261209.json (A1045). D0301 (as D0183): continue fro
 (4.6 down) straight to 4.5; E0292 registered, job 168804 submitted 12:20Z. Acted: log says
 "removed failed step 181", new folder step-181-g4.5, cycle 1 audit passes (37 events/sphere;
 4.55 down also started with a cheap cycle: cost alternates cycle to cycle near 4.6).
-Still to check: 4.5 step completes and keeps snapshots. The frozen step's last whole-cycle
+Checked Dec 10: 4.5 completed with snapshots (see below). The frozen step's last whole-cycle
 checkpoint (after cycle 15) is in A1045 if ever wanted. Freeze should go on the diagram as stopped.
 Re-asked Chris (Dec 1 question, asked before Dec 2 so not shown): keep skipping frozen steps?
 Default: yes. Summary's events_per_particle_cycle carries the previous step's events at the
@@ -129,6 +125,35 @@ Up vs down cost f* 0.84 (checker Dec 9): evidence/E0291/f084-updown-20261209.jso
 both ways; going down those expensive cycles grow 35k->82k over the step, going up 43k-77k,
 so the excess is in the later cycles, not one or two. 4.55: up 9.87 h (25 cycles), down
 11.44 h in 15 cycles before freezing.
+
+## f* 0.84 loop COMPLETE (Dec 10 05:23Z run, service, job 168804 COMPLETED, A1046)
+
+E0292 supported (evidence/E0292/check-20261210.json, tools/l0015_e0292_check.py): steps
+181 (4.5 down) to 230 (2.05 down) all completed, 25 cycles, snapshots (101 fields, frames
+0,8,16,24), no energy gain or audit failure; 16.7 CPU-h. Ended at 2.05, not 1.7: ramp.py's
+floor (set by the old cpu_budget stop at step 21, Gamma 1.95) skips Gamma <= 2.0; the way up
+began at 2.05 too, so the loop is closed. Every other cycle much dearer from 4.5 down to ~3.7
+(ratio 18 at 4.5, ~1 from 3.65), and the dear parity swaps each step (25 cycles is odd): use
+step MEANS, not medians, of audit events per sphere.
+E0293 supported (job 168912, A1047, 23 s): survey of A1046:out/loop
+(mirror/E0293/hatteras-168912/out/E0293-survey-nudge-0.84.json); compare with
+tools/l0015_survey_compare.py -> evidence/E0293-labels.json: 72/72 earlier labels reproduced,
+51 new (4.6 down from its last 11 cycles, 4.5-2.05 down). Down: squares 4.6-4.5, flat
+4.45-4.0 (box-wide wavelength 100, band variance 0.05-0.15 vs up 0.29-0.74), mixed
+3.95-3.15, flat 3.1-2.05. Up onset 3.15 -> no gap at the lower edge for f* 0.84. 6.95-4.65
+down: no snapshots. Pinned diagram redrawn (all E0198 + E0290 survey files, then E0293's;
+`--stopped 0.84:180:4.55:down:frozen_time` draws the removed frozen step).
+Redraw command: `uv run python tools/l0015_pattern_diagram.py lines/L0015/pinned/phase-diagram.svg
+MIRROR/E0198/*/out/*.json MIRROR/E0290/*/out/*.json MIRROR/E0293/hatteras-168912/out/E0293-survey-nudge-0.84.json
+<later surveys> --stopped 0.84:180:4.55:down:frozen_time --date D --source "..."` (mirror files
+are not in git; their sha256 are in evidence/E0198-labels.json, E0290-labels.json, E0293-labels.json).
+Do the same survey for each loop as it completes (cheap: seconds).
+Checker's Dec 9 review answered this run: (1) the 4.6 down step alone ran with saves inside a
+cycle (82), so 'dearer at 4.6 going down' is within save scatter; table rebuilt as
+evidence/E0292/f084-updown-20261210.json (saves, events per sphere, engine path per step;
+way up <= 4.5 ran on the Mac, so compare collisions there, not CPU-h). (2) D0302 corrects
+D0301: skip is for consistency with f* 0.27; a rerun from 4.6 is not a replay and might
+complete. (3) weekly CPU: report program check's figure.
 
 ## Relabelling (D0297 step 4, still to do)
 
@@ -162,6 +187,7 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
    none finished, no slow stretch. 172 steps finished since the switch, all with
    snapshots. 0.33 (5.05 down) and 0.74 (4.75 down) have been to 7.0 and back down;
    0.57 at 4.7 down, 0.84 4.55 down, 0.65 4.65 up, 0.30 4.6 up cycle 3.
+6. (done Dec 10) f* 0.84 loop complete and labelled (E0292, E0293); diagram redrawn.
 5. Judge E0185 when loops finish (falsified on frozen time at f* 0.27 2.05
    up, A0781 step-021-g2.05; per-cycle costs from audit.json). E0288's
    outcome likewise (its loops now continue under E0291).

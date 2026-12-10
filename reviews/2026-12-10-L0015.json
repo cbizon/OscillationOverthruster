@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-10",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "You can trust this run's facts: the f* 0.84 loop finished its way down, all 1,250 new cycles pass the energy check, and every label, percentage and cost ratio reproduces from the cluster mirror. But the new state statement that at f* 0.84 'the pattern ends going down at the same step where it began going up, so there is no gap' depends on the cut-off. The height-variation measure falls smoothly through the cut-off in both directions, and moving the cut-off one notch either way puts the way-down edge a step above the way-up edge. The state also calls Gamma 4.45 to 4.0 going down 'a weak box-wide undulation in both directions', but the lowest three of those steps peak at 20 sphere diameters, not the box size.",
+  "findings": [
+    {
+      "title": "'No gap between the ways up and down at the lower edge' (f* 0.84) comes from where the 0.15 cut-off happens to fall, not from an edge in the data.",
+      "detail": "In the survey (E0293), the band variance (how much the layer's height varies at pattern wavelengths) changes smoothly on both branches. It has no jump anywhere between Gamma 2.05 and 3.95. Near the edge it reads 0.146 at Gamma 3.1 and 0.170 at 3.15 going up, and 0.141 and 0.156 going down. With the program's cut-off of 0.15, both branches' lowest patterned step is 3.15. With a cut-off of 0.16, the way down ends at 3.2 while the way up starts at 3.15. With 0.12, the way down ends at 3.1 while the way up starts at 3.05. Either way the gap is one step, and in the opposite direction to a pattern outliving its onset on the way down. What does hold, at every cut-off, is the run's own numbers: from 3.15 to 3.95 the way down has 7 to 30 percent less height variation than the way up (median 12). Below about 2.75 the two curves cross, and the way down has slightly more. The 0.15 cut-off predates these data, so nothing was tuned. But the state presents the 'no gap' result as a finding about this frequency. It doesn't carry the 'provisional' the summary gave it, and it rests on one seed and one contact method. DIRECTION.md's physical-result class needs at least three initial conditions and two contact methods or a test showing the result doesn't depend on the method.",
+      "action": "Rewrite that clause of the state as what the data show without a cut-off: 'At f* 0.84 the height variation rises and falls smoothly through the patterned cut-off in both directions, with no jump; from Gamma 3.15 to 3.95 it is 7 to 30 percent weaker going down, so the down branch shows no pattern outliving its onset (one seed, provisional).' Put the band variance of both branches against Gamma in the evidence file, or in a small plot. Drop 'no gap at the lower edge' unless a measure that doesn't depend on the cut-off supports it."
+    },
+    {
+      "title": "The state and the survey's outcome say Gamma 4.45 to 4.0 is 'a weak box-wide undulation in both directions', but going down, 4.1 to 4.0 peaks at 20 sphere diameters, and 4.45 to 4.15 is a strongly four-fold (square) box mode.",
+      "detail": "In the survey file, the way up from 4.0 to 4.45 has its strongest height variation at the box size (100 sphere diameters), labelled stripes or mixed, with weak four-fold order. Going down, 4.45 to 4.15 also peaks at the box size, but the survey labels it squares, with strong four-fold order (0.80 to 0.94 on its 0-to-1 scale, against 0.31 to 0.64 going up). From 4.1 to 4.0 going down, the strongest variation is at a wavelength of 20 diameters, the same as the patterned steps below 3.95. So the stretch the run calls its 'one up/down difference' is not one weaker version of the same box-wide state. It is a square box mode at its top, then a short-wavelength state that continues into the patterned range below. This bears on the second proposed direction, which asks exactly this, and on the pinned diagram's reading.",
+      "action": "Correct the clause in the state, and the next note, to say what the survey shows: going down, 4.45 to 4.15 is a square, box-sized undulation too weak to count as patterned, and 4.1 to 4.0 is a weak 20-diameter pattern that grows into the patterned range at 3.95. No new runs are needed."
+    },
+    {
+      "title": "The cost statement says the Gamma 4.6 way-down step is the only one in the up/down comparison with saves inside a cycle, but the 4.5 way-down step had one too.",
+      "detail": "The up/down cost table (evidence/E0292/f084-updown-20261210.json) itself records one save inside a cycle for the 4.5 way-down step. Its collision ratio, 1.60 times the way up, is next to the top of the '0.8 to 1.6 below 4.6' range. The range still stands, because 4.45 (1.64 times, no saves) sets the top. But the sentence 'only that step ran with them' is not what the table says.",
+      "action": "Say 'the 4.6 step (82 saves) and the 4.5 step (one save) going down' in the state and in the next summary, or leave out the 'only'."
+    }
+  ],
+  "checked": [
+    "The continuation (E0292) finished as described: all 50 new steps from Gamma 4.5 down to 2.05 completed 25 cycles each. All 1,250 cycles pass the energy audit with no energy gain. Every step kept its height snapshots, and the job took 16.7 CPU-hours.",
+    "The stop at 2.05 instead of the 1.7 the registration said is reported in the outcome and the summary, with its cause (the loop's floor rule at 2.0). The way up also began at 2.05.",
+    "The every-other-cycle cost pattern reproduces from the audit files: 18 times dearer at Gamma 4.5, 3.3 at 4.0, 1.2 at 3.7, about 1 from 3.65 down. The step means (2,434, 887, 268, 219 and 149 collisions per sphere per cycle from 4.5 to 4.3) also match.",
+    "The up/down collision ratios reproduce from the mirror: 0.41 to 0.77 from 5.1 to 4.65, 1.12 at 4.6, and 0.80 to 1.64 below 4.6 with a median of 0.99. The table now records the saves inside a cycle, and the machine, for every step.",
+    "The survey is reproducible: I compared the new survey with both earlier ones, and all 72 steps they share have the same label and band variance. 51 steps are new. The 7 to 30 percent (median 12) difference in band variance from 3.15 to 3.95 matches.",
+    "The survey (E0293) was registered and committed before its job was submitted, on this line with a host and reason. The 0.15 cut-off it relies on predates the data.",
+    "Both findings of the last review were answered. The state now says the two directions cost about the same at Gamma 4.6, within the scatter that saves cause. A new decision (D0302) corrects the reason for skipping the frozen step. The weekly CPU figure now comes from program check.",
+    "The pinned phase diagram was redrawn from a committed script, gives its data sources and date, and includes the new labels.",
+    "There were no Asked items (the service started the run when a job ended) and no claims were proposed or under challenge. The state has six statements, and `next` holds no questions and gives `closes_when`.",
+    "program check passes, and the latest approval is from Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling, free disk is 46 GB against a 40 GB floor, and tmp/ is empty. The recent files outside the allowed folders belong to the harness."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run lasted about twenty minutes from 05:23Z, started by the service when the job finished, and used a few CPU-seconds on Hatteras and none locally. It collected the job, labelled the loop, answered the last review and redrew the diagram, and the machine limited nothing. The line now waits for the rerun Gamma 4.6 cycles, the f* 0.27 sixth cycle at 4.55, and the loops' 7-day limits from Dec 14. The host runs Linux, so sleep can't be checked with pmset.",
+    "discrepancies": [
+      "The recorded end is 05:43:58Z, but the run's last commit is at 05:45:08Z, about a minute later."
+    ]
+  }
+}
