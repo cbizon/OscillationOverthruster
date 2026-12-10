@@ -200,6 +200,25 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
     fully costly; no engine tests run this run (no pytest scratch written; the
     old ~/.tmp/pytest-of-roborobo folders are outside my folders, left alone).
 
+- Dec 10 09:06Z run (started by the service: the pattern-survey jobs
+  168927-168935 ended, already recorded and used in the 08:02Z run; summary
+  sessions/2026-12-10-L0029-2.json): all ten E0294 jobs RUNNING. Resume
+  check evidence/E0294-resume-check-2026-12-10-0910Z.json (progress
+  evidence/E0294-progress-2026-12-10-0910Z.json): 8 of 10 saved inside a
+  cycle (CPU grew, cycles unchanged; 0.74 also finished 2 cycles). f* 0.27
+  and 0.33 had no save mirrored ~45 min after start: saves are tested only at
+  the 31 inner phase points of a cycle (PHASES=32 in
+  sequel_long_contact.py), so one 1/32 slice of a costly cycle can exceed 20
+  CPU min. A limit can lose 20 min + one slice, not just 20 min (term T0128
+  revised). One-time loss at the E0274 limit: 46.8 CPU h over ten loops
+  (0.7 at 0.74 to 10.2 at 0.57). f* 0.33 costly cycles 19.7 / 19.3 / 22.5 CPU h
+  at 4.55 (first 8.3, turning costly), cheap 0.8-2.0; 9.5 is the balanced mean.
+  Checker Dec 10 answered: state statement 2 rewritten (box-wide growing at
+  0.44, 0.74; 0.84 falling since 4.5; 0.33 box-wide 11-14; 0.27/0.33 collapses
+  from unfinished steps); range 1.7-2.9 only for 0.30-0.65; new term T0129
+  "Gamma step" -- use "step", not "hold", in state/notes (T0026 Clusterlifter
+  has alias "hold"); question to Chris about that alias.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 continuations (submitted 08:08-08:21Z Dec 10, 5-day limit, 8G, 1 CPU;
@@ -211,12 +230,17 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   4.55 c7, 0.33 4.55 c8, 0.30 4.5 c22, 0.27 4.5 c24.
 - At the limit: continue again the same way (input <its artifact>:out/loop,
   same command; the copy step refuses if $ROBOROBO_OUT/loop exists), under
-  E0294. From now on a limit loses at most ~20 CPU min.
+  E0294. From now on a limit loses at most ~20 CPU min plus one 1/32 slice
+  of a cycle (an hour or more in costly cycles at 0.27, 0.33).
 - Wake timer set for ~Dec 11 08:31Z.
 - E0274 (first 5-day jobs, 168196-168213) all ended TIMEOUT Dec 10.
 
 ## Next
 
+0. Confirm f* 0.27 and 0.33 have saved inside a cycle (summary.json engine
+   commit 6424052 and cpu_seconds above 356362 / 273401). When 0.27's 4.5
+   step and 0.33's 4.55 step finish, relabel them (collapse read from
+   unfinished steps). Say "step", not "hold", in anything Chris reads.
 1. `program jobs`; check each E0294 job resumed (step summary cpu_seconds grows
    with cycles unchanged = save inside a cycle). Report with
    `python3 tools/l0029_mirror_report.py loops evidence/E0274-progress-DATE.json`
@@ -234,7 +258,8 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    kink (term T0072) between regions landing on alternate cycles?
 4. At the next 5-day limit (~Dec 15 08:10Z) continue each loop again.
 5. Open questions to Chris: hold length in the slow stretch (Dec 7; default
-   keep 25). Don't re-ask.
+   keep 25); the "hold" alias on the clusterlifter term (Dec 10 09:06Z;
+   default: leave it, say "step" in this line). Don't re-ask.
 6. Proposed (not asked): timing split of a costly cycle; compare the
    flat-vs-box-wide split by Gamma 4.5 with the nudge and baseline passes.
 
