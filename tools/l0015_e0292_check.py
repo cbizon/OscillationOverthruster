@@ -43,6 +43,9 @@ for s in new:
         "fields_kept": fr.get("fields_kept"), "kept_frames": fr.get("kept_frames"),
         "events_per_sphere_per_cycle_median": statistics.median(epp) if epp else None,
         "events_per_sphere_per_cycle_max": max(epp) if epp else None,
+        "events_per_sphere_per_cycle_mean": statistics.mean(epp) if epp else None,
+        "events_per_sphere_odd_cycles_mean": statistics.mean(epp[0::2]) if epp else None,
+        "events_per_sphere_even_cycles_mean": statistics.mean(epp[1::2]) if len(epp) > 1 else None,
         "summary": ref(s / "summary.json"),
     })
 first_log = (loop / (new[0].name + ".log")) if new else None
