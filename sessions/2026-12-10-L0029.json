@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-10",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The ten grapenuts loops reached their 5-day job limit on the first climb (Gamma 4.5 to 4.8) and were continued in new jobs that save inside a cycle, so a job limit now costs at most about 20 CPU minutes; the first continuation was seen to resume correctly and save mid-cycle. The pinned hysteresis plots now show the first climb at all ten frequencies: by Gamma 4.5 four loops have gone nearly flat, three are losing their pattern fast and three carry a growing box-wide undulation. At f* 0.74 the cost per cycle has now fallen three holds in a row, to a third of its top; the other loops are level (0.84) or still rising.",
+ "experiments": [
+  {
+   "experiment_id": "E0274",
+   "question": "Do the ten grapenuts fast-pass loops survive their holds and show the patterned states of the earlier passes?",
+   "what_was_done": "Collected the ten loop jobs, which all ran to their five-day limit (120 CPU hours each), measured each loop's cost per hold, and labelled the pattern of every stored hold with the pattern survey, run next to the data on Hatteras.",
+   "result": "All ten are on the first climb, between Gamma 4.5 and 4.8 (30 to 36 of 213 holds done), with no stop and no energy gain; the energy audit misses by at most about five percent a cycle, always as a loss. Pattern strength grows from Gamma 3.0 at every frequency. By Gamma 4.5 the layer is nearly flat at f* 0.38, 0.50, 0.57 and 0.65 (pattern strength about 0.04 square sphere diameters, below the patterned threshold of 0.15). At 0.27 to 0.33 the pattern is fading fast. At 0.44, 0.74 and 0.84 the strongest wave is one box wide and still growing, to 23 square diameters at 0.44. At f* 0.74 a cycle cost about 3,600 CPU seconds at Gamma 4.6 and 4.65, then 2,750, 1,920 and 1,200 at 4.7, 4.75 and 4.8. At f* 0.84 the cost is level at about 5,500. The other eight rise 1.7 to 2.9 times a hold, and a cycle at f* 0.33 costs about nine and a half CPU hours.",
+   "takeaway": "The costly stretch near Gamma 4.5 has a top at the two highest frequencies, and at 0.74 the cost falls faster than any priced scenario assumed. The cost rise is not tied to one state: it sets in both where the layer has gone flat and where it carries the box-wide undulation. What that undulation is has not been checked in the height maps; one possibility is a kink between two regions that land on alternate cycles."
+  },
+  {
+   "experiment_id": "E0294",
+   "question": "Can the loops go on across job limits while losing at most about 20 CPU minutes each time?",
+   "what_was_done": "Registered the continuation and submitted ten new five-day jobs, one per loop. Each copies its loop from the ended job and runs the same command with grapenuts' saves inside a cycle every 20 CPU minutes.",
+   "result": "All ten are running. Each restarts its unfinished hold at the last whole cycle, so the old jobs lost only the cycle that was in progress at the limit. The f* 0.84 job was checked 22 minutes after it started: it had resumed its Gamma 4.7 hold at cycle 8 and saved 21 CPU minutes of new work without finishing a cycle, which only the new save path does.",
+   "takeaway": "The new saves acted in the one job checked. The other nine are checked at the next run, tomorrow morning."
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "The state's range '1.7 to 3.8 times a step' for the eight lower frequencies silently leaves out two of them.",
+   "answer": "The state now gives costly-cycle ratios only where both holds were fully costly: 1.7 to 2.9 at f* 0.30 to 0.65. It gives f* 0.33 separately (3.6, previous hold costly from part-way through) and says f* 0.27 has only one costly hold (evidence/E0274-hold-trend-2026-12-10.json)."
+  },
+  {
+   "finding": "The run's engine tests wrote pytest scratch folders outside the program's folders.",
+   "answer": "No tests were run this run, so nothing was written there. When tests run again they will use --basetemp inside ~/Projects/experiments/sequel-data/tmp/l0029 and -p no:cacheprovider. The old folders under ~/.tmp/pytest-of-roborobo are outside the program's folders, so I left them alone rather than write there."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Look at the height maps of the box-wide undulation at f* 0.44 and 0.74 (a pattern-shape job with images, next to the data) to see whether it is a kink between regions landing on alternate cycles, a tilt of the whole layer, or heaping.",
+   "rationale": "It carries most of the pattern strength in three loops and sets the shape of the pinned plots there. Calling it a pattern, or treating it as one, without looking would be a reading the data does not yet support."
+  },
+  {
+   "direction": "Compare where the layer goes flat or box-wide by Gamma 4.5 with the nudge and baseline fast passes (L0015, L0016) at the same frequencies.",
+   "rationale": "A flat-versus-undulating split that differs between contact methods would be a contact-method artefact, or evidence about the methods. DIRECTION.md asks for exactly that check before any physical reading."
+  },
+  {
+   "direction": "Measure the time split of one costly cycle between springs and hard collisions.",
+   "rationale": "It would say whether the cost near Gamma 4.5 is in the soft contacts, which is still only plausible, and whether a cheaper contact setting could shorten the slow stretch."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1724.18,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  }
+ },
+ "budget_note": "Weekly CPU is 17 percent of the budget, by program check. That counts the ten ended loop jobs (1,200 CPU hours) and the survey jobs (0.02). The ten continuations will add up to about 1,200 CPU hours over five days.",
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-10T08:02:00Z",
+  "scheduled_start_note": "Started by the service when the E0274 jobs ended; the exact firing time is not recorded here, so the time noted at start is used.",
+  "actual_start": "2026-12-10T08:02:30Z",
+  "ended": "2026-12-10T08:37:00Z",
+  "interruptions": [],
+  "interruptions_note": "None seen. Sleep and wake could not be checked: pmset is not available in this container.",
+  "cpu_hours": 0.02,
+  "cpu_hours_note": "Local: seconds of report scripts and plotting (ps is not installed). Hatteras: the ten survey jobs used 0.022 CPU hours in total, from their job records. The 1,200 CPU hours of the ended loop jobs were spent before this run.",
+  "cores_available": 38,
+  "cores_note": "40 processors minus a load average of about 2 at the start (/proc/loadavg; uptime is not installed); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 46,
+   "end": 46
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras at 30 to 36 of 213 holds. They are in the costly stretch near Gamma 4.5 to 4.8, and their 5-day limit is about Dec 15 08:10Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
