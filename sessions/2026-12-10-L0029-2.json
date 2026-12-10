@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-10",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run when the nine pattern-survey jobs ended; they had already been collected and used in this morning's run, so there was no new data to take in. The run checked the ten continued loops: all are running, and eight have already saved their state partway through a cycle. It also answered the checker: the box-wide wave is still growing only at f* 0.44 and 0.74, has been falling at 0.84 since Gamma 4.5, and is also present at 0.33.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Did each continued loop pick up where its first job stopped, and does it save its state partway through a cycle, so the next five-day limit loses little work?",
+   "what_was_done": "Read the copies of the running jobs' small output files, as they stood about 45 minutes after the jobs started, and compared each loop with where its first job stopped. Read the engine code to see when a save can happen.",
+   "result": "All ten are running at the Gamma step where they stopped, with no energy gain. Eight have saved partway through a cycle: their CPU count went up while the finished-cycle count did not, or, at f* 0.74, two more cycles finished. The two slowest loops, f* 0.27 and 0.33, had not saved yet. A save can happen only at 31 fixed points that split each cycle into 32 slices, and at those two loops one slice of a costly cycle takes longer than the 20-minute interval. A costly cycle at f* 0.33 now costs about 19 to 22 CPU hours on its own; the 9.5 CPU hours quoted before is the average of a cheap and a costly cycle. The first jobs lost about 47 CPU hours in all to cycles cut off at their limit. That loss happens once, because the new jobs save partway through a cycle.",
+   "takeaway": "Saving partway through a cycle works. A job stopped at its limit can lose 20 CPU minutes plus one slice of a cycle, not only 20 minutes; at the slowest loops that slice can take an hour or more. The next run checks that f* 0.27 and 0.33 have saved."
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "At f* 0.84 the box-wide pattern is fading, not growing, and f* 0.33 is left out of the box-wide group.",
+   "response": "Line state rewritten as asked: growing at f* 0.44 and 0.74; at 0.84 peaked at Gamma 4.5 (0.82) and falling; 0.33 carries a box-wide wave of band variance 11 to 14 to Gamma 4.5; the collapses at 0.27 and 0.33 are read from unfinished steps and will be confirmed when those steps finish (in the line's next)."
+  },
+  {
+   "finding": "The summary repeats the misquoted cost range that the state was corrected to avoid.",
+   "response": "This run's note and PROGRAM section quote 1.7 to 2.9 only for f* 0.30 to 0.65."
+  },
+  {
+   "finding": "The cycles lost at the five-day limit cost about forty-six CPU hours, not the 'one cycle' the summary implies, and 'a cycle costs 9.5 CPU hours at f* 0.33' is an average of cheap and costly cycles.",
+   "response": "Reproduced: 46.8 CPU hours (0.7 at f* 0.74 to 10.2 at 0.57), recorded in evidence/E0294-resume-check-2026-12-10-0910Z.json and progress notes. The state now says 9.5 is the mean of a cheap and a costly cycle, and that a costly cycle alone is about 19 to 22 CPU hours (same file). Also found that the 'at most 20 CPU minutes lost' wording was too strong; the checkpoint term (T0128) has a revised record."
+  },
+  {
+   "finding": "The word 'hold' in the line's state links on the dashboard to the definition of the clusterlifter contact method.",
+   "response": "New term 'Gamma step' (T0129, alias 'step'); the state, next and note now say 'step'. Asked Chris about the 'hold' alias on the clusterlifter term."
+  }
+ ],
+ "questions": [
+  {
+   "question": "The clusterlifter (held-contact) term lists 'hold' as another name, so wherever the phase-diagram lines say 'hold' (one Gamma value kept for 25 cycles), the dashboard links readers to the clusterlifter. Should 'hold' be removed from the clusterlifter term's other names?",
+   "why_it_matters": "That term record is yours, so I can't change it. Until it changes, a common word in the phase-diagram lines points to an unrelated method.",
+   "default_if_unanswered": "Leave the term alone. This line says 'Gamma step' (a new term) instead of 'hold'."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Look at the height maps of the box-wide undulation at f* 0.44 and 0.74 (a pattern-shape job with images, next to the data) to see whether it is a kink between regions landing on alternate cycles, a tilt of the whole layer, or heaping.",
+   "rationale": "It carries most of the pattern strength in three loops and sets the shape of the pinned plots there. Calling it a pattern, or treating it as one, without looking would be a reading the data does not yet support."
+  },
+  {
+   "direction": "Compare where the layer goes flat or box-wide by Gamma 4.5 with the nudge and baseline fast passes (L0015, L0016) at the same frequencies.",
+   "rationale": "A flat-versus-undulating split that differs between contact methods would be a contact-method artefact, or evidence about the methods. DIRECTION.md asks for exactly that check before any physical reading."
+  },
+  {
+   "direction": "Measure the time split of one costly cycle between springs and hard collisions.",
+   "rationale": "It would say whether the cost near Gamma 4.5 is in the soft contacts, which is still only plausible, and whether a cheaper contact setting could shorten the slow stretch."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1724.18,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  }
+ },
+ "budget_note": "Weekly CPU 17 percent; no budget passed 50 percent. The running loop jobs will add up to 1,200 CPU hours by Dec 15.",
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-10T09:06:00Z",
+  "scheduled_start_note": "Started by the service when the survey jobs' end was noticed; the firing time is not recorded here, so the time noted at start is used.",
+  "actual_start": "2026-12-10T09:06:08Z",
+  "ended": "2026-12-10T09:14:00Z",
+  "interruptions": [],
+  "interruptions_note": "None seen. pmset is not available in this container, so sleep and wake could not be checked. `program jobs` took about 2 to 8 minutes and was run twice: the first run's output was lost to a grep filter.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: seconds of report scripts. No new Hatteras jobs.",
+  "cores_available": 37,
+  "cores_note": "40 processors minus a load average of about 3 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 46,
+   "end": 46
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras at 30 to 36 of 213 Gamma steps, in the costly stretch near Gamma 4.5 to 4.8; 5-day limit about Dec 15 08:10-08:22Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

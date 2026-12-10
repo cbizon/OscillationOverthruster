@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), eight of ten continued loops already save inside a cycle; the box-wide wave's reading corrected (ran Dec 10 09:06Z, started by the pattern-survey jobs ending)
+
+Session summary: `sessions/2026-12-10-L0029-2.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged).
+
+- All ten continued loops (E0294) are running; eight have saved inside a cycle since resuming. f\* 0.27 and
+  0.33 had not after about 45 minutes: a save waits for one of 32 fixed points in a cycle, and in their
+  costly cycles one slice passes 20 CPU minutes (`evidence/E0294-resume-check-2026-12-10-0910Z.json`).
+- Corrected reading (checker): the box-wide wave grows at f\* 0.44 and 0.74 only; at 0.84 it peaked at
+  Gamma 4.5 and is falling; 0.33 carries one (band variance 11 to 14) to Gamma 4.5; the collapses at
+  0.27 and 0.33 are read from unfinished Gamma steps.
+- The first jobs lost about 47 CPU hours, once, in cycles cut off at their 5-day limit. At f\* 0.33 a
+  costly cycle alone costs 19 to 22 CPU hours (9.5 is the mean of a cheap and a costly one).
+
 ### L0029 (fast pass, grapenuts), first look at the climb's patterns; the loops continue with saves inside a cycle; f\* 0.74's cost falls three holds in a row (ran Dec 10 08:02Z, started by the loops' jobs ending at the 5-day limit)
 
 Session summary: `sessions/2026-12-10-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (now drawn with data: the first climb, Gamma 3.0 to 4.5-4.8, all ten frequencies).
