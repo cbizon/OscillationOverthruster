@@ -171,77 +171,72 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   flat465, plateau46, mid, high); slowest loop 25-484 days. Spent ~905 vs
   priced ~177 CPU-h. Checker Dec 8 review answered in the summary.
 
+- Dec 10 08:02Z run (started by the service: E0274's jobs ended TIMEOUT at the
+  5-day limit, 120 CPU h each, artifacts A1048-A1057; summary
+  sessions/2026-12-10-L0029.json): progress
+  evidence/E0274-progress-2026-12-10.json, hold trend
+  evidence/E0274-hold-trend-2026-12-10.json, price
+  evidence/E0274-climb-price-2026-12-10.json (3,144 / 5,967 / 7,472 / 16,989 /
+  19,890 / 53,741 CPU-h), cases vs Dec 9 price evidence/E0274-cases-2026-12-10.json.
+  f* 0.74 falling three holds (3,617 / 3,602 / 2,746 / 1,924 / 1,198 CPU s a
+  cycle at 4.6-4.8; at 4.8 0.69 x the falling scenarios); 0.84 level (5,621 /
+  5,476 at 4.65 / 4.7; 0.97 x plateau46); others costly-cycle ratio 1.7-2.9
+  (0.30-0.65), 3.6 (0.33), 0.27 one costly hold. Worst residual 5.2% (0.84, 4.7),
+  no gains.
+  - E0294 registered and ten continuations submitted (D0294; command in
+    ../sequel-data/tmp was a helper, the command is in each job record): copy
+    $ROBOROBO_IN/loop, same ramp.py command + --checkpoint-cpu-minutes 20,
+    grapenuts tree sequel-data/grapenuts:6424052. Resume points in
+    evidence/E0294-submitted-2026-12-10.json. 0.84 checked at 08:30Z: resumed
+    hold 4.7 at cycle 8, first save inside a cycle after 21 CPU min.
+  - Pattern survey of the E0274 artifacts run on Hatteras (ten jobs under
+    E0274, 168926-168935, A1058-A1067; nine recorded on main by the service,
+    merged). Combined: evidence/E0274-survey-2026-12-10.json; per-loop
+    summary evidence/E0274-climb-patterns-2026-12-10.json. Pinned plots drawn
+    with data (log y, rings for k_peak = 1, real hold order in the title).
+    By 4.5: flat (band var ~0.04) at 0.38 0.50 0.57 0.65; falling at
+    0.27-0.33; box-wide k=1 growing at 0.44 (23 D^2), 0.74 (3.6), 0.84 (0.7).
+  - Checker Dec 9: state now quotes costly-cycle ratios only where both holds
+    fully costly; no engine tests run this run (no pytest scratch written; the
+    old ~/.tmp/pytest-of-roborobo folders are outside my folders, left alone).
+
 ## Jobs in flight (Hatteras)
 
-- E0274 loops (submitted 07:53-08:01Z Dec 5, 5-day limit): f* 0.84 168196,
-  0.74 168197, 0.65 168198, 0.57 168199, 0.50 168200, 0.44 168201, 0.38
-  168210, 0.33 168211, 0.30 168212, 0.27 168213. Output
-  $ROBOROBO_OUT/loop (ramp.jsonl, step-KKK-gG/). When one hits the limit
-  (state TIMEOUT), resubmit with the same command plus
-  `--input A<its artifact>:loop` and a first line that copies
-  $ROBOROBO_IN/loop to $ROBOROBO_OUT/loop (ramp.py resumes from the last
-  checkpoint; check that the input path layout matches before submitting).
-- E0274 at 09:00Z Dec 5: holds done 4 (0.84, 0.74), 3 (0.65), 2 (0.57,
-  0.50), 1 (others) (mirror step-*/summary.json minus the one running).
-- E0274 at 12:45Z Dec 5: about 25 holds done at f* 0.84 (at Gamma 4.25),
-  22 (0.74), 18 (0.65), 16 (0.57), 15 (0.50), 13 (0.44), 10 (0.38),
-  6 (0.33), 7 (0.30), 5 (0.27) (mirror step summaries minus one).
-- E0274 at 05:15Z Dec 6: 31 holds done (0.84, 0.74, at Gamma 4.55), 30
-  (0.65 0.57 0.50 0.44 0.33 0.27, at 4.5), 28 (0.38, 0.30, at 4.4)
-  (count of step dirs minus the running one).
-- E0274 at 08:11Z Dec 6: 31 holds done (0.84, 0.74, running 4.55), 30
-  (0.65 0.57 0.50 0.44 0.33 0.27, running 4.5), 29 (0.38), 28 (0.30);
-  each loop about 20-24 CPU-h so far. Jobs end at the 5-day limit about
-  08:00Z Dec 10.
-- E0272 finished (all seven drawn; outcome written in the Dec 6 14:43Z run).
-- E0274 at 14:48Z Dec 6: 31 holds done (0.84, 0.74, 0.65, 0.44; running
-  4.55), 30 (0.57 0.50 0.33 0.27, running 4.5), 29 (0.38, 0.30, running
-  4.45). Each loop 25-31 CPU-h so far. Jobs end at the 5-day limit about
-  08:00Z Dec 10.
-- E0274 at 05:15Z Dec 7: holds done 32 (0.84, 0.74; running 4.6), 31
-  (0.65 0.57 0.44 0.33; running 4.55), 30 (0.50 0.38 0.27; running 4.5),
-  29 (0.30; running 4.45). Each loop 38-45 CPU-h so far. Jobs end at the
-  5-day limit about 08:00Z Dec 10.
-- E0274 at 05:36Z Dec 8: holds done 33 (0.84, 0.74; running 4.65), 32
-  (0.44; running 4.6), 31 (0.65 0.57 0.50 0.33; running 4.55), 30 (0.38
-  0.30 0.27; running 4.5). Each loop 64-69 CPU-h so far. Parity of the
-  costly cycle flips each hold (25 cycles), so a hold's cycle 0 may be the
-  cheap one.
-- E0274 at 05:50Z Dec 9: holds done 34 (0.74; running 4.7, 15 cycles),
-  33 (0.84; running 4.65, 17), 32 (0.65 0.57 0.44; running 4.6), 31 (0.50
-  0.38 0.33; running 4.55), 30 (0.30 0.27; running 4.5). Each loop 84-93
-  CPU-h so far. Costly cycles now up to ~8 CPU h (0.33, 0.38): at the limit
-  each loop loses its cycle in progress (whole-cycle saves).
-- No wake timer set: the ten jobs ending at the limit (~Dec 10 08:00Z) start
-  the line.
+- E0294 continuations (submitted 08:08-08:21Z Dec 10, 5-day limit, 8G, 1 CPU;
+  end ~Dec 15 08:08-08:22Z): f* 0.84 168924 (from A1048), 0.74 168936 (A1049),
+  0.65 168937 (A1050), 0.57 168938 (A1051), 0.50 168939 (A1052), 0.44 168940
+  (A1053), 0.38 168941 (A1054), 0.33 168942 (A1055), 0.30 168943 (A1056),
+  0.27 168944 (A1057). Output $ROBOROBO_OUT/loop. Resumed holds: 0.84 4.7 c8,
+  0.74 4.8 c18, 0.65 4.6 c8, 0.57 4.6 c4, 0.50 4.55 c21, 0.44 4.6 c13, 0.38
+  4.55 c7, 0.33 4.55 c8, 0.30 4.5 c22, 0.27 4.5 c24.
+- At the limit: continue again the same way (input <its artifact>:out/loop,
+  same command; the copy step refuses if $ROBOROBO_OUT/loop exists), under
+  E0294. From now on a limit loses at most ~20 CPU min.
+- Wake timer set for ~Dec 11 08:31Z.
+- E0274 (first 5-day jobs, 168196-168213) all ended TIMEOUT Dec 10.
 
 ## Next
 
-1. `program jobs`; report with
-   `python3 tools/l0029_mirror_report.py loops evidence/E0274-progress-DATE.json`;
-   then `python3 tools/l0029_climb_price.py <that file> evidence/E0274-climb-price-DATE.json`
-   and `python3 tools/l0029_case_check.py evidence/E0274-climb-price-2026-12-08.json <new progress> evidence/E0274-cases-DATE.json`;
-   and `python3 tools/l0029_hold_trend.py <progress> evidence/E0274-hold-trend-DATE.json`;
-   say which of the six scenarios the loops follow. 0.74 topped out (flat
-   one step, then fall at 4.7); key now: 0.84 past 4.65, and whether the
-   lower f* top out. Run case_check against the previous day's price made
-   by the current tool.
-2. At the 5-day limit (TIMEOUT, ~Dec 10 08:00Z) continue each loop (D0294):
-   same command as E0274 plus `--checkpoint-cpu-minutes 20`, grapenuts
-   from branch l0029-subcycle (6424052) instead of tune 8ae75b5 (check how
-   E0274's job record names the grapenuts tree and swap the revision),
-   `--input A<artifact>:loop`, first step copying $ROBOROBO_IN/loop to
-   $ROBOROBO_OUT/loop. Check the input layout before submitting. Register
-   the continuation (new experiment id or as E0274 continuation, per how
-   earlier lines did it) with host hatteras.
-3. If Chris answers the hold-length question, apply it at the continuation.
-4. Fields are only on Hatteras; label with tools/l0013_phase_survey.py and
-   draw with tools/l0029_phase_diagram.py once artifacts exist (at the limit).
-5. Open questions to Chris: below Gamma 2.3 (Dec 5; default: go, after the
-   patterned range) and hold length in the slow stretch (Dec 7; default:
+1. `program jobs`; check each E0294 job resumed (step summary cpu_seconds grows
+   with cycles unchanged = save inside a cycle). Report with
+   `python3 tools/l0029_mirror_report.py loops evidence/E0274-progress-DATE.json`
+   (reads mirror/E0274 and mirror/E0294, newest job per f*; the cycles since
+   the last save of a running hold are not in it). Then climb_price,
+   case_check (against the previous day's price), hold_trend.
+2. Pattern survey + pinned redraw at each collection: survey jobs next to
+   the data (`program submit --experiment E0294 --input A<artifact>:out/loop`
+   once E0294 artifacts exist; until then the E0274 survey stands), combine
+   as in evidence/E0274-survey-2026-12-10.json, draw with
+   tools/l0029_phase_diagram.py. The survey of a running loop needs its
+   artifact: only at job end, or fetch.
+3. Look at height maps of the box-wide undulation (f* 0.44, 0.74) with
+   tools/pattern_shape.py --png-dir as a job on an E0274 artifact; is it a
+   kink (term T0072) between regions landing on alternate cycles?
+4. At the next 5-day limit (~Dec 15 08:10Z) continue each loop again.
+5. Open questions to Chris: hold length in the slow stretch (Dec 7; default
    keep 25). Don't re-ask.
-6. Proposed (not asked): timing split of a costly cycle, springs against
-   hard collisions, small system.
+6. Proposed (not asked): timing split of a costly cycle; compare the
+   flat-vs-box-wide split by Gamma 4.5 with the nudge and baseline passes.
 
 ## Notes
 
