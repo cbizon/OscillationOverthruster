@@ -2292,6 +2292,20 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): f\* 0.84 loop complete and labelled; no up/down gap at its lower pattern edge (ran Dec 10 05:23Z)
+
+Started by the service: the f\* 0.84 continuation past its frozen step (E0292,
+job 168804) ended COMPLETED after 16.7 CPU-hours. All 50 steps from Gamma 4.5
+down to 2.05 finished with height snapshots and clean energy audits; the loop
+now runs 2.05 up to 7.0 and back to 2.05, with only 4.55 down missing (frozen)
+(`evidence/E0292/check-20261210.json`). Labelled at once (E0293,
+`evidence/E0293-labels.json`): coming down, the pattern ends at 3.15, the same
+step where it began going up; 4.45 to 4.0 is unpatterned going down but
+patterned going up (a weak box-wide undulation both ways). The pinned phase
+diagram is redrawn with these labels. Next: the other loops' 7-day limits
+(Dec 14 to 15), timer Dec 11 for the 4.6 reruns. Summary:
+`sessions/2026-12-10-L0015.json`.
+
 ### L0015 (nudge fast pass): f\* 0.84 froze at Gamma 4.55 on the way down; continued from 4.6 to 4.5 (ran Dec 9 12:15Z)
 
 Started by the service: the f\* 0.84 loop's job ended FAILED because its

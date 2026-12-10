@@ -1,0 +1,85 @@
+{
+ "date": "2026-12-10",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the f* 0.84 nudge loop's continuation past its frozen step finished on Hatteras. The loop is now complete: every step from Gamma 4.5 down to 2.05 finished with height snapshots and clean energy checks, so it runs from 2.05 up to 7.0 and back with only the frozen 4.55 step missing. Labelled at once, its pattern ends going down at the same Gamma where it began going up (3.15), so there is no up/down gap at that edge for this frequency; the pinned phase diagram is redrawn with the new labels.",
+ "experiments": [
+  {
+   "experiment_id": "E0292",
+   "question": "Does the f* 0.84 loop's way down finish once it skips the frozen Gamma 4.55 step, with no energy errors and with height snapshots at every step?",
+   "what_was_done": "Collected the finished cluster job and checked every new step's summary, energy check per cycle and snapshot count.",
+   "result": "Yes. All fifty new steps, from Gamma 4.5 down to 2.05, ran their twenty-five cycles, passed the energy check in every cycle, and kept snapshots four times a cycle. The job took 16.7 CPU-hours, far below the 400 estimated. It stopped at 2.05 rather than 1.7 as the registration said, because the loop's floor rule skips everything at or below 2.0 (set in November when the old step at 1.95 hit the CPU cap of the time); the way up also began at 2.05, so the loop is closed. From 4.5 down to about 3.7 every other cycle cost much more than the one between (eighteen times as much at 4.5, about the same from 3.65 down).",
+   "takeaway": "The f* 0.84 loop is the first nudge loop to run all the way up to 7.0 and back. Only the frozen 4.55 step on the way down is missing."
+  },
+  {
+   "experiment_id": "E0293",
+   "question": "What pattern does the f* 0.84 loop show on its way down, and does that differ from the way up?",
+   "what_was_done": "Ran the existing pattern survey script on the loop's snapshots on Hatteras (23 seconds) and compared its labels with the earlier surveys of the same steps; redrew the pinned phase diagram.",
+   "result": "All seventy-two steps labelled before got the same label again. Fifty-one steps got a label for the first time. Going down: squares at Gamma 4.6 and 4.5, unpatterned from 4.45 to 4.0, patterned (shape not clear) from 3.95 to 3.15, unpatterned from 3.1 to 2.05. Going up, the pattern first appeared at 3.15 and stayed to 4.5. So the lower edge is the same both ways. The one difference is 4.45 to 4.0: in both directions the height variation there is strongest at the size of the box, but going down it is weaker, below the cut-off for 'patterned'. From 3.95 to 3.15 the variation is 7 to 30 percent weaker going down than going up. The steps from 6.95 down to 4.65 were run without snapshots and stay unlabelled.",
+   "takeaway": "At f* 0.84 there is no sign of hysteresis at the lower edge of the patterned range at the 0.05 step of the ramp. This is one seed, twenty-five cycles a step, not settled, so it is provisional."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Label each remaining loop with the survey script as soon as its way down is complete, as done tonight for f* 0.84, and redraw the pinned diagram each time.",
+   "rationale": "It costs seconds on Hatteras and fills in the way down on the diagram Chris asked for on Nov 30, so the lower-edge comparison of up and down can be read at every frequency, not just one."
+  },
+  {
+   "direction": "Look at the f* 0.84 steps from Gamma 4.45 to 4.0, where the way down reads unpatterned but the way up patterned, with the height snapshots themselves: is it a weaker box-wide undulation or a different state?",
+   "rationale": "It is the only up/down difference found in the f* 0.84 loop. The label rests on a cut-off that the down-branch values cross gradually (0.15 at 4.45, 0.05 at 4.2), so it may be a matter of degree rather than a transition. Not asked; it goes here."
+  },
+  {
+   "direction": "If the frozen steps matter, look at the frozen f* 0.84 step's last save (after fifteen cycles at Gamma 4.55) to see what freezes.",
+   "rationale": "Carried from the last run; it would help say whether the costly region near Gamma 4.6 is physics or the method."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1904.66,
+   "limit": 10000,
+   "note": "From program check at 05:3xZ: CPU-hours of program jobs that ended in the last 7 days (all lines). Running jobs are not counted. Below 50%."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100,
+   "note": "Nothing heavy ran locally; the two cluster jobs collected or run this session used 16.688 and 0.006 CPU-hours on Hatteras."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-10T05:23:39Z",
+  "actual_start": "2026-12-10T05:23:39Z",
+  "ended": "2026-12-10T05:36:30Z",
+  "interruptions": [],
+  "cpu_hours": 0.006,
+  "cpu_hours_note": "Hatteras survey job 168912 (E0293). The collected job 168804 (E0292, 16.688 CPU-hours) ran before this session. Local work was only small scripts.",
+  "cores_available": 2,
+  "cores_note": "The pod's CPU quota is 2 cores (cgroup cpu.max 200000 100000); uptime is not installed; /proc/loadavg read 1.60 2.03 2.49 on the machine's 40 cores.",
+  "disk_free_gb": {
+   "start": 46,
+   "end": 46
+  },
+  "disk_note": "Home disk. The data volume (10 GB) had 1.7 GB free; sequel-data is 4.4 GB.",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Nine nudge loops are on Hatteras with snapshots. Their 7-day limits fall about Dec 14 19:56 to 20:30Z, and about Dec 15 20:07Z for f* 0.27."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
