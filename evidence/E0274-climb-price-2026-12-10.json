@@ -1,0 +1,1861 @@
+{
+ "source": "evidence/E0274-progress-2026-12-10.json",
+ "method": "Scenario prices (not bounds) of the rest of the climb (L0029 loops, E0274) from the costly stretch to Gamma 7.0.\n\nusage: python3 tools/l0029_climb_price.py PROGRESS.json OUT.json\n\nPROGRESS.json is a `tools/l0029_mirror_report.py loops` report.  For each loop\nthe starting cost is the parity-balanced CPU seconds per cycle of its running\nhold (or of the last finished hold, if the running one has fewer than 2\ncycles; in the rising scenarios that hold's cost is then raised by the rise\nfactor for the just-started hold).  Parity-balanced: cheap and costly cycles\nalternate, so a hold's cost is CPU seconds per collision-per-sphere times the\nmean of the even-cycle mean and the odd-cycle mean of collisions per sphere\n(equal weight to the two kinds, whatever the number of cycles done).  Above Gamma\n5.0 the cost per cycle comes from finished grapenuts runs of this line with the\nsame box and setting (paper points E0272: 200 cycles each from a fresh layer;\npilot E0273: 4 cycles from a fresh layer), taking the anchors of the nearest\nmeasured frequency group.  Those runs started fresh, while the loops arrive\nfrom below (D0282), so the anchors are indicative.\n\nBetween the loop's present hold and Gamma 5.0 the cost is not measured.  Six\nscenarios span it (they are scenarios, not bounds: the rise per step is capped\nat 2, and the return crossing on the way down is not priced):\n  low:  the present hold is the peak; cost falls log-linearly to the Gamma 5.0\n        anchor.\n  peak46: cost keeps rising by the loop's last hold-to-hold factor (capped at\n        2) until Gamma 4.6, then falls log-linearly to the 5.0 anchor (the\n        checker's Dec 7 case: the two leading loops rose until 4.6).\n  plateau46: as peak46 up to 4.6, then stays at that peak until Gamma 4.95.\n  flat465: as peak46 up to 4.6, stays at that peak through 4.65 (one more\n        step), then falls log-linearly to the 5.0 anchor (what the f* 0.74\n        loop did; the checker's Dec 8 case).\n  mid:  cost keeps rising by the loop's last measured hold-to-hold factor\n        (capped at 2) until Gamma 4.7, then falls log-linearly to the 5.0\n        anchor (the nudge loop at f* 0.84 peaked at 4.6; the completely\n        inelastic ball model puts the softest landings at 4.6).\n  high: as mid up to 4.7, then stays at that peak until Gamma 4.95; the 5.0\n        anchor from there.\nEach hold is 25 cycles; Gamma steps by 0.05.  One loop runs on one core, so\nCPU hours are wall hours.  Remaining holds of the present hold are counted\nfrom its cycles done.",
+ "anchors_above_5": {
+  "low f* (0.27-0.33)": [
+   [
+    5.0,
+    620.0,
+    "E0272 hatteras-168165, f* 0.44: 34.42 CPU-h / 200 cycles (no lower-f* run at 5.0)"
+   ],
+   [
+    5.5,
+    225.0,
+    "E0273 hatteras-168173, f* 0.27: last cycle 414 events per sphere x 0.54 s"
+   ],
+   [
+    7.0,
+    136.0,
+    "E0273 hatteras-168174, f* 0.27: last cycle 389 events per sphere x 0.35 s"
+   ]
+  ],
+  "middle f* (0.38-0.57)": [
+   [
+    5.0,
+    620.0,
+    "E0272 hatteras-168165, f* 0.44: 34.42 CPU-h / 200 cycles"
+   ],
+   [
+    5.79,
+    153.0,
+    "E0272 hatteras-168166, f* 0.47: 8.50 CPU-h / 200 cycles"
+   ],
+   [
+    7.0,
+    56.4,
+    "E0273 hatteras-168179, f* 0.44: four-cycle mean"
+   ]
+  ],
+  "high f* (0.65-0.84)": [
+   [
+    5.0,
+    620.0,
+    "E0272 hatteras-168165, f* 0.44: 34.42 CPU-h / 200 cycles (no higher-f* run at 5.0)"
+   ],
+   [
+    6.0,
+    43.0,
+    "E0272 hatteras-168167, f* 0.84: 2.38 CPU-h / 200 cycles"
+   ],
+   [
+    7.0,
+    33.0,
+    "E0272 hatteras-168168, f* 0.75: 1.82 CPU-h / 200 cycles"
+   ]
+  ]
+ },
+ "loops": [
+  {
+   "f_star": 0.84,
+   "group": "high f* (0.65-0.84)",
+   "gamma_now": 4.7,
+   "cpu_s_per_cycle_now": 5476.0,
+   "measured_on_hold": 4.7,
+   "cpu_s_per_cycle_unbalanced": 5476.0,
+   "previous_hold": [
+    4.65,
+    5620.6
+   ],
+   "just_started_hold_priced_with_rise": false,
+   "hold_to_hold_factor_last": 0.97,
+   "factor_used": 1.0,
+   "scenarios": {
+    "low": {
+     "cpu_hours_to_gamma_5": 98.6,
+     "cpu_hours_to_gamma_7": 136.2,
+     "days_to_gamma_7_one_core": 5.7,
+     "cost_points_used": [
+      [
+       4.7,
+       5476.0
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "peak46": {
+     "cpu_hours_to_gamma_5": 98.6,
+     "cpu_hours_to_gamma_7": 136.2,
+     "days_to_gamma_7_one_core": 5.7,
+     "cost_points_used": [
+      [
+       4.7,
+       5476.0
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "flat465": {
+     "cpu_hours_to_gamma_5": 98.6,
+     "cpu_hours_to_gamma_7": 136.2,
+     "days_to_gamma_7_one_core": 5.7,
+     "cost_points_used": [
+      [
+       4.7,
+       5476.0
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "plateau46": {
+     "cpu_hours_to_gamma_5": 216.0,
+     "cpu_hours_to_gamma_7": 253.6,
+     "days_to_gamma_7_one_core": 10.6,
+     "cost_points_used": [
+      [
+       4.7,
+       5476.0
+      ],
+      [
+       4.95,
+       5476.0
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "mid": {
+     "cpu_hours_to_gamma_5": 98.6,
+     "cpu_hours_to_gamma_7": 136.2,
+     "days_to_gamma_7_one_core": 5.7,
+     "cost_points_used": [
+      [
+       4.7,
+       5476.0
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "high": {
+     "cpu_hours_to_gamma_5": 216.0,
+     "cpu_hours_to_gamma_7": 253.6,
+     "days_to_gamma_7_one_core": 10.6,
+     "cost_points_used": [
+      [
+       4.7,
+       5476.0
+      ],
+      [
+       4.95,
+       5476.0
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "f_star": 0.74,
+   "group": "high f* (0.65-0.84)",
+   "gamma_now": 4.8,
+   "cpu_s_per_cycle_now": 1198.3,
+   "measured_on_hold": 4.8,
+   "cpu_s_per_cycle_unbalanced": 1198.3,
+   "previous_hold": [
+    4.75,
+    1924.3
+   ],
+   "just_started_hold_priced_with_rise": false,
+   "hold_to_hold_factor_last": 0.62,
+   "factor_used": 1.0,
+   "scenarios": {
+    "low": {
+     "cpu_hours_to_gamma_5": 20.4,
+     "cpu_hours_to_gamma_7": 58.0,
+     "days_to_gamma_7_one_core": 2.4,
+     "cost_points_used": [
+      [
+       4.8,
+       1198.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "peak46": {
+     "cpu_hours_to_gamma_5": 20.4,
+     "cpu_hours_to_gamma_7": 58.0,
+     "days_to_gamma_7_one_core": 2.4,
+     "cost_points_used": [
+      [
+       4.8,
+       1198.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "flat465": {
+     "cpu_hours_to_gamma_5": 20.4,
+     "cpu_hours_to_gamma_7": 58.0,
+     "days_to_gamma_7_one_core": 2.4,
+     "cost_points_used": [
+      [
+       4.8,
+       1198.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "plateau46": {
+     "cpu_hours_to_gamma_5": 27.3,
+     "cpu_hours_to_gamma_7": 64.9,
+     "days_to_gamma_7_one_core": 2.7,
+     "cost_points_used": [
+      [
+       4.8,
+       1198.3
+      ],
+      [
+       4.95,
+       1198.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "mid": {
+     "cpu_hours_to_gamma_5": 20.4,
+     "cpu_hours_to_gamma_7": 58.0,
+     "days_to_gamma_7_one_core": 2.4,
+     "cost_points_used": [
+      [
+       4.8,
+       1198.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "high": {
+     "cpu_hours_to_gamma_5": 27.3,
+     "cpu_hours_to_gamma_7": 64.9,
+     "days_to_gamma_7_one_core": 2.7,
+     "cost_points_used": [
+      [
+       4.8,
+       1198.3
+      ],
+      [
+       4.95,
+       1198.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "f_star": 0.65,
+   "group": "high f* (0.65-0.84)",
+   "gamma_now": 4.6,
+   "cpu_s_per_cycle_now": 16208.4,
+   "measured_on_hold": 4.6,
+   "cpu_s_per_cycle_unbalanced": 16208.4,
+   "previous_hold": [
+    4.55,
+    7122.5
+   ],
+   "just_started_hold_priced_with_rise": false,
+   "hold_to_hold_factor_last": 2.28,
+   "factor_used": 2.0,
+   "scenarios": {
+    "low": {
+     "cpu_hours_to_gamma_5": 287.1,
+     "cpu_hours_to_gamma_7": 324.7,
+     "days_to_gamma_7_one_core": 13.5,
+     "cost_points_used": [
+      [
+       4.6,
+       16208.4
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "peak46": {
+     "cpu_hours_to_gamma_5": 287.1,
+     "cpu_hours_to_gamma_7": 324.7,
+     "days_to_gamma_7_one_core": 13.5,
+     "cost_points_used": [
+      [
+       4.6,
+       16208.4
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "flat465": {
+     "cpu_hours_to_gamma_5": 367.0,
+     "cpu_hours_to_gamma_7": 404.6,
+     "days_to_gamma_7_one_core": 16.9,
+     "cost_points_used": [
+      [
+       4.6,
+       16208.4
+      ],
+      [
+       4.65,
+       16208.4
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "plateau46": {
+     "cpu_hours_to_gamma_5": 864.5,
+     "cpu_hours_to_gamma_7": 902.0,
+     "days_to_gamma_7_one_core": 37.6,
+     "cost_points_used": [
+      [
+       4.6,
+       16208.4
+      ],
+      [
+       4.95,
+       16208.4
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "mid": {
+     "cpu_hours_to_gamma_5": 1128.5,
+     "cpu_hours_to_gamma_7": 1166.1,
+     "days_to_gamma_7_one_core": 48.6,
+     "cost_points_used": [
+      [
+       4.6,
+       16208.4
+      ],
+      [
+       4.7,
+       64833.8
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    },
+    "high": {
+     "cpu_hours_to_gamma_5": 3003.1,
+     "cpu_hours_to_gamma_7": 3040.7,
+     "days_to_gamma_7_one_core": 126.7,
+     "cost_points_used": [
+      [
+       4.6,
+       16208.4
+      ],
+      [
+       4.7,
+       64833.8
+      ],
+      [
+       4.95,
+       64833.8
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       6.0,
+       43.0
+      ],
+      [
+       7.0,
+       33.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "f_star": 0.57,
+   "group": "middle f* (0.38-0.57)",
+   "gamma_now": 4.6,
+   "cpu_s_per_cycle_now": 15721.2,
+   "measured_on_hold": 4.6,
+   "cpu_s_per_cycle_unbalanced": 15721.2,
+   "previous_hold": [
+    4.55,
+    8639.7
+   ],
+   "just_started_hold_priced_with_rise": false,
+   "hold_to_hold_factor_last": 1.82,
+   "factor_used": 1.82,
+   "scenarios": {
+    "low": {
+     "cpu_hours_to_gamma_5": 298.0,
+     "cpu_hours_to_gamma_7": 353.2,
+     "days_to_gamma_7_one_core": 14.7,
+     "cost_points_used": [
+      [
+       4.6,
+       15721.2
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "peak46": {
+     "cpu_hours_to_gamma_5": 298.0,
+     "cpu_hours_to_gamma_7": 353.2,
+     "days_to_gamma_7_one_core": 14.7,
+     "cost_points_used": [
+      [
+       4.6,
+       15721.2
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "flat465": {
+     "cpu_hours_to_gamma_5": 375.2,
+     "cpu_hours_to_gamma_7": 430.5,
+     "days_to_gamma_7_one_core": 17.9,
+     "cost_points_used": [
+      [
+       4.6,
+       15721.2
+      ],
+      [
+       4.65,
+       15721.2
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "plateau46": {
+     "cpu_hours_to_gamma_5": 855.9,
+     "cpu_hours_to_gamma_7": 911.2,
+     "days_to_gamma_7_one_core": 38.0,
+     "cost_points_used": [
+      [
+       4.6,
+       15721.2
+      ],
+      [
+       4.95,
+       15721.2
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "mid": {
+     "cpu_hours_to_gamma_5": 974.5,
+     "cpu_hours_to_gamma_7": 1029.7,
+     "days_to_gamma_7_one_core": 42.9,
+     "cost_points_used": [
+      [
+       4.6,
+       15721.2
+      ],
+      [
+       4.7,
+       52054.6
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "high": {
+     "cpu_hours_to_gamma_5": 2459.3,
+     "cpu_hours_to_gamma_7": 2514.6,
+     "days_to_gamma_7_one_core": 104.8,
+     "cost_points_used": [
+      [
+       4.6,
+       15721.2
+      ],
+      [
+       4.7,
+       52054.6
+      ],
+      [
+       4.95,
+       52054.6
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "f_star": 0.5,
+   "group": "middle f* (0.38-0.57)",
+   "gamma_now": 4.55,
+   "cpu_s_per_cycle_now": 12283.3,
+   "measured_on_hold": 4.55,
+   "cpu_s_per_cycle_unbalanced": 11782.1,
+   "previous_hold": [
+    4.5,
+    3574.1
+   ],
+   "just_started_hold_priced_with_rise": false,
+   "hold_to_hold_factor_last": 3.44,
+   "factor_used": 2.0,
+   "scenarios": {
+    "low": {
+     "cpu_hours_to_gamma_5": 215.2,
+     "cpu_hours_to_gamma_7": 270.4,
+     "days_to_gamma_7_one_core": 11.3,
+     "cost_points_used": [
+      [
+       4.55,
+       12283.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "peak46": {
+     "cpu_hours_to_gamma_5": 464.7,
+     "cpu_hours_to_gamma_7": 520.0,
+     "days_to_gamma_7_one_core": 21.7,
+     "cost_points_used": [
+      [
+       4.55,
+       12283.3
+      ],
+      [
+       4.6,
+       24566.6
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "flat465": {
+     "cpu_hours_to_gamma_5": 591.0,
+     "cpu_hours_to_gamma_7": 646.3,
+     "days_to_gamma_7_one_core": 26.9,
+     "cost_points_used": [
+      [
+       4.55,
+       12283.3
+      ],
+      [
+       4.6,
+       24566.6
+      ],
+      [
+       4.65,
+       24566.6
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "plateau46": {
+     "cpu_hours_to_gamma_5": 1378.5,
+     "cpu_hours_to_gamma_7": 1433.7,
+     "days_to_gamma_7_one_core": 59.7,
+     "cost_points_used": [
+      [
+       4.55,
+       12283.3
+      ],
+      [
+       4.6,
+       24566.6
+      ],
+      [
+       4.95,
+       24566.6
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "mid": {
+     "cpu_hours_to_gamma_5": 1714.8,
+     "cpu_hours_to_gamma_7": 1770.1,
+     "days_to_gamma_7_one_core": 73.8,
+     "cost_points_used": [
+      [
+       4.55,
+       12283.3
+      ],
+      [
+       4.7,
+       98266.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "high": {
+     "cpu_hours_to_gamma_5": 4619.9,
+     "cpu_hours_to_gamma_7": 4675.1,
+     "days_to_gamma_7_one_core": 194.8,
+     "cost_points_used": [
+      [
+       4.55,
+       12283.3
+      ],
+      [
+       4.7,
+       98266.3
+      ],
+      [
+       4.95,
+       98266.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "f_star": 0.44,
+   "group": "middle f* (0.38-0.57)",
+   "gamma_now": 4.6,
+   "cpu_s_per_cycle_now": 13722.7,
+   "measured_on_hold": 4.6,
+   "cpu_s_per_cycle_unbalanced": 13395.2,
+   "previous_hold": [
+    4.55,
+    5219.2
+   ],
+   "just_started_hold_priced_with_rise": false,
+   "hold_to_hold_factor_last": 2.63,
+   "factor_used": 2.0,
+   "scenarios": {
+    "low": {
+     "cpu_hours_to_gamma_5": 233.9,
+     "cpu_hours_to_gamma_7": 289.2,
+     "days_to_gamma_7_one_core": 12.0,
+     "cost_points_used": [
+      [
+       4.6,
+       13722.7
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "peak46": {
+     "cpu_hours_to_gamma_5": 233.9,
+     "cpu_hours_to_gamma_7": 289.2,
+     "days_to_gamma_7_one_core": 12.0,
+     "cost_points_used": [
+      [
+       4.6,
+       13722.7
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "flat465": {
+     "cpu_hours_to_gamma_5": 300.2,
+     "cpu_hours_to_gamma_7": 355.5,
+     "days_to_gamma_7_one_core": 14.8,
+     "cost_points_used": [
+      [
+       4.6,
+       13722.7
+      ],
+      [
+       4.65,
+       13722.7
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "plateau46": {
+     "cpu_hours_to_gamma_5": 712.8,
+     "cpu_hours_to_gamma_7": 768.1,
+     "days_to_gamma_7_one_core": 32.0,
+     "cost_points_used": [
+      [
+       4.6,
+       13722.7
+      ],
+      [
+       4.95,
+       13722.7
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "mid": {
+     "cpu_hours_to_gamma_5": 952.4,
+     "cpu_hours_to_gamma_7": 1007.7,
+     "days_to_gamma_7_one_core": 42.0,
+     "cost_points_used": [
+      [
+       4.6,
+       13722.7
+      ],
+      [
+       4.7,
+       54890.7
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "high": {
+     "cpu_hours_to_gamma_5": 2523.4,
+     "cpu_hours_to_gamma_7": 2578.7,
+     "days_to_gamma_7_one_core": 107.4,
+     "cost_points_used": [
+      [
+       4.6,
+       13722.7
+      ],
+      [
+       4.7,
+       54890.7
+      ],
+      [
+       4.95,
+       54890.7
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "f_star": 0.38,
+   "group": "middle f* (0.38-0.57)",
+   "gamma_now": 4.55,
+   "cpu_s_per_cycle_now": 22308.5,
+   "measured_on_hold": 4.55,
+   "cpu_s_per_cycle_unbalanced": 19517.2,
+   "previous_hold": [
+    4.5,
+    6234.2
+   ],
+   "just_started_hold_priced_with_rise": false,
+   "hold_to_hold_factor_last": 3.58,
+   "factor_used": 2.0,
+   "scenarios": {
+    "low": {
+     "cpu_hours_to_gamma_5": 415.2,
+     "cpu_hours_to_gamma_7": 470.5,
+     "days_to_gamma_7_one_core": 19.6,
+     "cost_points_used": [
+      [
+       4.55,
+       22308.5
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "peak46": {
+     "cpu_hours_to_gamma_5": 849.5,
+     "cpu_hours_to_gamma_7": 904.7,
+     "days_to_gamma_7_one_core": 37.7,
+     "cost_points_used": [
+      [
+       4.55,
+       22308.5
+      ],
+      [
+       4.6,
+       44617.1
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "flat465": {
+     "cpu_hours_to_gamma_5": 1089.8,
+     "cpu_hours_to_gamma_7": 1145.0,
+     "days_to_gamma_7_one_core": 47.7,
+     "cost_points_used": [
+      [
+       4.55,
+       22308.5
+      ],
+      [
+       4.6,
+       44617.1
+      ],
+      [
+       4.65,
+       44617.1
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "plateau46": {
+     "cpu_hours_to_gamma_5": 2590.3,
+     "cpu_hours_to_gamma_7": 2645.5,
+     "days_to_gamma_7_one_core": 110.2,
+     "cost_points_used": [
+      [
+       4.55,
+       22308.5
+      ],
+      [
+       4.6,
+       44617.1
+      ],
+      [
+       4.95,
+       44617.1
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "mid": {
+     "cpu_hours_to_gamma_5": 3063.0,
+     "cpu_hours_to_gamma_7": 3118.3,
+     "days_to_gamma_7_one_core": 129.9,
+     "cost_points_used": [
+      [
+       4.55,
+       22308.5
+      ],
+      [
+       4.7,
+       178468.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    },
+    "high": {
+     "cpu_hours_to_gamma_5": 8477.2,
+     "cpu_hours_to_gamma_7": 8532.5,
+     "days_to_gamma_7_one_core": 355.5,
+     "cost_points_used": [
+      [
+       4.55,
+       22308.5
+      ],
+      [
+       4.7,
+       178468.3
+      ],
+      [
+       4.95,
+       178468.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.79,
+       153.0
+      ],
+      [
+       7.0,
+       56.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "f_star": 0.33,
+   "group": "low f* (0.27-0.33)",
+   "gamma_now": 4.55,
+   "cpu_s_per_cycle_now": 34175.2,
+   "measured_on_hold": 4.55,
+   "cpu_s_per_cycle_unbalanced": 34175.2,
+   "previous_hold": [
+    4.5,
+    3281.2
+   ],
+   "just_started_hold_priced_with_rise": false,
+   "hold_to_hold_factor_last": 10.42,
+   "factor_used": 2.0,
+   "scenarios": {
+    "low": {
+     "cpu_hours_to_gamma_5": 572.2,
+     "cpu_hours_to_gamma_7": 638.8,
+     "days_to_gamma_7_one_core": 26.6,
+     "cost_points_used": [
+      [
+       4.55,
+       34175.2
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "peak46": {
+     "cpu_hours_to_gamma_5": 1219.6,
+     "cpu_hours_to_gamma_7": 1286.1,
+     "days_to_gamma_7_one_core": 53.6,
+     "cost_points_used": [
+      [
+       4.55,
+       34175.2
+      ],
+      [
+       4.6,
+       68350.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "flat465": {
+     "cpu_hours_to_gamma_5": 1597.5,
+     "cpu_hours_to_gamma_7": 1664.0,
+     "days_to_gamma_7_one_core": 69.3,
+     "cost_points_used": [
+      [
+       4.55,
+       34175.2
+      ],
+      [
+       4.6,
+       68350.3
+      ],
+      [
+       4.65,
+       68350.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "plateau46": {
+     "cpu_hours_to_gamma_5": 3958.6,
+     "cpu_hours_to_gamma_7": 4025.2,
+     "days_to_gamma_7_one_core": 167.7,
+     "cost_points_used": [
+      [
+       4.55,
+       34175.2
+      ],
+      [
+       4.6,
+       68350.3
+      ],
+      [
+       4.95,
+       68350.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "mid": {
+     "cpu_hours_to_gamma_5": 4556.7,
+     "cpu_hours_to_gamma_7": 4623.2,
+     "days_to_gamma_7_one_core": 192.6,
+     "cost_points_used": [
+      [
+       4.55,
+       34175.2
+      ],
+      [
+       4.7,
+       273401.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "high": {
+     "cpu_hours_to_gamma_5": 12977.1,
+     "cpu_hours_to_gamma_7": 13043.6,
+     "days_to_gamma_7_one_core": 543.5,
+     "cost_points_used": [
+      [
+       4.55,
+       34175.2
+      ],
+      [
+       4.7,
+       273401.3
+      ],
+      [
+       4.95,
+       273401.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "f_star": 0.3,
+   "group": "low f* (0.27-0.33)",
+   "gamma_now": 4.5,
+   "cpu_s_per_cycle_now": 9883.3,
+   "measured_on_hold": 4.5,
+   "cpu_s_per_cycle_unbalanced": 9883.3,
+   "previous_hold": [
+    4.45,
+    4502.3
+   ],
+   "just_started_hold_priced_with_rise": false,
+   "hold_to_hold_factor_last": 2.2,
+   "factor_used": 2.0,
+   "scenarios": {
+    "low": {
+     "cpu_hours_to_gamma_5": 205.6,
+     "cpu_hours_to_gamma_7": 272.1,
+     "days_to_gamma_7_one_core": 11.3,
+     "cost_points_used": [
+      [
+       4.5,
+       9883.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "peak46": {
+     "cpu_hours_to_gamma_5": 812.5,
+     "cpu_hours_to_gamma_7": 879.1,
+     "days_to_gamma_7_one_core": 36.6,
+     "cost_points_used": [
+      [
+       4.5,
+       9883.3
+      ],
+      [
+       4.6,
+       39533.1
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "flat465": {
+     "cpu_hours_to_gamma_5": 1023.7,
+     "cpu_hours_to_gamma_7": 1090.2,
+     "days_to_gamma_7_one_core": 45.4,
+     "cost_points_used": [
+      [
+       4.5,
+       9883.3
+      ],
+      [
+       4.6,
+       39533.1
+      ],
+      [
+       4.65,
+       39533.1
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "plateau46": {
+     "cpu_hours_to_gamma_5": 2341.8,
+     "cpu_hours_to_gamma_7": 2408.3,
+     "days_to_gamma_7_one_core": 100.3,
+     "cost_points_used": [
+      [
+       4.5,
+       9883.3
+      ],
+      [
+       4.6,
+       39533.1
+      ],
+      [
+       4.95,
+       39533.1
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "mid": {
+     "cpu_hours_to_gamma_5": 2783.4,
+     "cpu_hours_to_gamma_7": 2849.9,
+     "days_to_gamma_7_one_core": 118.7,
+     "cost_points_used": [
+      [
+       4.5,
+       9883.3
+      ],
+      [
+       4.7,
+       158132.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "high": {
+     "cpu_hours_to_gamma_5": 7558.0,
+     "cpu_hours_to_gamma_7": 7624.5,
+     "days_to_gamma_7_one_core": 317.7,
+     "cost_points_used": [
+      [
+       4.5,
+       9883.3
+      ],
+      [
+       4.7,
+       158132.3
+      ],
+      [
+       4.95,
+       158132.3
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "f_star": 0.27,
+   "group": "low f* (0.27-0.33)",
+   "gamma_now": 4.5,
+   "cpu_s_per_cycle_now": 14848.4,
+   "measured_on_hold": 4.5,
+   "cpu_s_per_cycle_unbalanced": 14848.4,
+   "previous_hold": [
+    4.45,
+    82.4
+   ],
+   "just_started_hold_priced_with_rise": false,
+   "hold_to_hold_factor_last": 180.21,
+   "factor_used": 2.0,
+   "scenarios": {
+    "low": {
+     "cpu_hours_to_gamma_5": 264.1,
+     "cpu_hours_to_gamma_7": 330.7,
+     "days_to_gamma_7_one_core": 13.8,
+     "cost_points_used": [
+      [
+       4.5,
+       14848.4
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "peak46": {
+     "cpu_hours_to_gamma_5": 1149.4,
+     "cpu_hours_to_gamma_7": 1216.0,
+     "days_to_gamma_7_one_core": 50.7,
+     "cost_points_used": [
+      [
+       4.5,
+       14848.4
+      ],
+      [
+       4.6,
+       59393.7
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "flat465": {
+     "cpu_hours_to_gamma_5": 1475.1,
+     "cpu_hours_to_gamma_7": 1541.7,
+     "days_to_gamma_7_one_core": 64.2,
+     "cost_points_used": [
+      [
+       4.5,
+       14848.4
+      ],
+      [
+       4.6,
+       59393.7
+      ],
+      [
+       4.65,
+       59393.7
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "plateau46": {
+     "cpu_hours_to_gamma_5": 3510.0,
+     "cpu_hours_to_gamma_7": 3576.5,
+     "days_to_gamma_7_one_core": 149.0,
+     "cost_points_used": [
+      [
+       4.5,
+       14848.4
+      ],
+      [
+       4.6,
+       59393.7
+      ],
+      [
+       4.95,
+       59393.7
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "mid": {
+     "cpu_hours_to_gamma_5": 4064.0,
+     "cpu_hours_to_gamma_7": 4130.6,
+     "days_to_gamma_7_one_core": 172.1,
+     "cost_points_used": [
+      [
+       4.5,
+       14848.4
+      ],
+      [
+       4.7,
+       237574.8
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    },
+    "high": {
+     "cpu_hours_to_gamma_5": 11346.7,
+     "cpu_hours_to_gamma_7": 11413.2,
+     "days_to_gamma_7_one_core": 475.6,
+     "cost_points_used": [
+      [
+       4.5,
+       14848.4
+      ],
+      [
+       4.7,
+       237574.8
+      ],
+      [
+       4.95,
+       237574.8
+      ],
+      [
+       5.0,
+       620.0
+      ],
+      [
+       5.5,
+       225.0
+      ],
+      [
+       7.0,
+       136.0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "total_cpu_hours_rest_of_climb": {
+  "low": 3144,
+  "peak46": 5967,
+  "flat465": 7472,
+  "plateau46": 16989,
+  "mid": 19890,
+  "high": 53741
+ },
+ "longest_loop_days": {
+  "low": 26.6,
+  "peak46": 53.6,
+  "flat465": 69.3,
+  "plateau46": 167.7,
+  "mid": 192.6,
+  "high": 543.5
+ }
+}
