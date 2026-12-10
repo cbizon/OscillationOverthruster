@@ -5,7 +5,10 @@ usage: l0015_updown_costs.py OUT RAMP_JSONL GAMMA_LIST_FILE LOOP_DIR G[,G...] [-
 
 RAMP_JSONL: the loop's ramp.jsonl (last row per step counts). GAMMA_LIST_FILE: the
 comma-separated Gamma list the loop ran (index = step). LOOP_DIR holds
-step-KKK-gG/audit.json for the Gamma values named (up and down step each).
+step-KKK-gG/audit.json for the Gamma values named (up and down step each), and
+step-KKK-gG/summary.json for every step: its count of saves inside a cycle
+(checkpoints_inside_cycle) is given for both directions, because saves inside a cycle
+change the trajectory (E0289), so a step run with them is a different draw.
 The up branch is the steps from the floor turn to the list's maximum, the way down after it.
 """
 import argparse
@@ -54,6 +57,20 @@ for k in range(top + 1, len(g)):
                  up_cpu_hours=round(u["cpu_seconds"] / 3600, 3))
         if d["outcome"] == "completed" and u["outcome"] == "completed":
             e["down_over_up"] = round(d["cpu_seconds"] / u["cpu_seconds"], 3)
+    for side, kk in (("down", k), ("up", up.get(g[k]))):
+        if kk is None:
+            continue
+        sp = Path(a.loop_dir) / ("step-%03d-g%s" % (kk, g[kk])) / "summary.json"
+        if sp.exists():
+            sj = json.loads(sp.read_text())
+            e[side + "_saves_inside_cycle"] = sj.get("checkpoints_inside_cycle", 0)
+            # where it ran: CPU-hours are comparable only between steps run on the same kind of machine
+            e[side + "_engine_path"] = (sj.get("engine") or {}).get("path")
+        ap_ = sp.parent / "audit.json"
+        if ap_.exists():     # machine-independent cost: events per sphere summed over the step's cycles
+            e[side + "_events_per_sphere"] = round(sum(r["events_per_particle"] for r in json.loads(ap_.read_text())), 1)
+    if e.get("up_events_per_sphere") and e.get("down_events_per_sphere") and d["outcome"] == "completed":
+        e["down_over_up_events"] = round(e["down_events_per_sphere"] / e["up_events_per_sphere"], 3)
     table.append(e)
 
 per_cycle = {}

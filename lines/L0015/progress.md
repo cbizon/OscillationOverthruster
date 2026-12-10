@@ -148,6 +148,12 @@ MIRROR/E0198/*/out/*.json MIRROR/E0290/*/out/*.json MIRROR/E0293/hatteras-168912
 <later surveys> --stopped 0.84:180:4.55:down:frozen_time --date D --source "..."` (mirror files
 are not in git; their sha256 are in evidence/E0198-labels.json, E0290-labels.json, E0293-labels.json).
 Do the same survey for each loop as it completes (cheap: seconds).
+Checker's Dec 9 review answered this run: (1) the 4.6 down step alone ran with saves inside a
+cycle (82), so 'dearer at 4.6 going down' is within save scatter; table rebuilt as
+evidence/E0292/f084-updown-20261210.json (saves, events per sphere, engine path per step;
+way up <= 4.5 ran on the Mac, so compare collisions there, not CPU-h). (2) D0302 corrects
+D0301: skip is for consistency with f* 0.27; a rerun from 4.6 is not a replay and might
+complete. (3) weekly CPU: report program check's figure.
 
 ## Relabelling (D0297 step 4, still to do)
 

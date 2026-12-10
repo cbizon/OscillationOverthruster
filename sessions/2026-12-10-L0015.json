@@ -3,7 +3,7 @@
  "line_id": "L0015",
  "instruction": "none: started by the service for job",
  "answers": [],
- "headline": "The service started this run because the f* 0.84 nudge loop's continuation past its frozen step finished on Hatteras. The loop is now complete: every step from Gamma 4.5 down to 2.05 finished with height snapshots and clean energy checks, so it runs from 2.05 up to 7.0 and back with only the frozen 4.55 step missing. Labelled at once, its pattern ends going down at the same Gamma where it began going up (3.15), so there is no up/down gap at that edge for this frequency; the pinned phase diagram is redrawn with the new labels.",
+ "headline": "The service started this run because the f* 0.84 nudge loop's continuation past its frozen step finished on Hatteras. The loop is now complete: every step from Gamma 4.5 down to 2.05 finished with height snapshots and clean energy checks, so it runs from 2.05 up to 7.0 and back with only the frozen 4.55 step missing. Labelled at once, its pattern ends going down at the same Gamma where it began going up (3.15), so there is no up/down gap at that edge for this frequency; the pinned phase diagram is redrawn with the new labels. The run also answered the checker's review of the last run: at Gamma 4.6 the two directions cost about the same within the scatter that saves inside a cycle cause, and the frozen step was skipped for consistency, not because a rerun would freeze again (corrected in a new decision).",
  "experiments": [
   {
    "experiment_id": "E0292",
@@ -18,6 +18,13 @@
    "what_was_done": "Ran the existing pattern survey script on the loop's snapshots on Hatteras (23 seconds) and compared its labels with the earlier surveys of the same steps; redrew the pinned phase diagram.",
    "result": "All seventy-two steps labelled before got the same label again. Fifty-one steps got a label for the first time. Going down: squares at Gamma 4.6 and 4.5, unpatterned from 4.45 to 4.0, patterned (shape not clear) from 3.95 to 3.15, unpatterned from 3.1 to 2.05. Going up, the pattern first appeared at 3.15 and stayed to 4.5. So the lower edge is the same both ways. The one difference is 4.45 to 4.0: in both directions the height variation there is strongest at the size of the box, but going down it is weaker, below the cut-off for 'patterned'. From 3.95 to 3.15 the variation is 7 to 30 percent weaker going down than going up. The steps from 6.95 down to 4.65 were run without snapshots and stay unlabelled.",
    "takeaway": "At f* 0.84 there is no sign of hysteresis at the lower edge of the patterned range at the 0.05 step of the ramp. This is one seed, twenty-five cycles a step, not settled, so it is provisional."
+  },
+  {
+   "experiment_id": "E0292",
+   "question": "Checker's review of the Dec 9 run: is f* 0.84 really dearer going down at Gamma 4.6, and does the reason for not rerunning the frozen step hold?",
+   "what_was_done": "Rebuilt the up-versus-down cost table from the completed loop, now with each step's count of saves inside a cycle, its collisions per sphere (which do not depend on the machine) and where it ran. Recorded a decision correcting the reason given for skipping the frozen step.",
+   "result": "The Gamma 4.6 step going down is the only step in the comparison that ran with saves inside a cycle (82 of them), so its 1.28 times higher CPU cost, 1.12 times in collisions, is within the scatter such saves cause; the state now says the two directions cost about the same there. Going down took 0.4 to 0.8 times the collisions of going up from 5.1 to 4.65, and 0.8 to 1.6 times below 4.6 (median 0.99). Below 4.6, CPU-hours cannot be compared: the way up there ran on the Mac in November, the way down on Hatteras. On the frozen step: the reviewer is right that saves inside a cycle make a rerun a different trajectory, so it might complete; the step was skipped to match the f* 0.27 handling.",
+   "takeaway": "The cost peak near Gamma 4.6 is there in both directions at f* 0.84, with no clear difference between them at the peak. A frozen step marked on the diagram means it stopped in that run, not that the state cannot be run."
   }
  ],
  "claims_changed": [],
@@ -63,7 +70,7 @@
  "run_conditions": {
   "scheduled_start": "2026-12-10T05:23:39Z",
   "actual_start": "2026-12-10T05:23:39Z",
-  "ended": "2026-12-10T05:36:30Z",
+  "ended": "2026-12-10T05:43:58Z",
   "interruptions": [],
   "cpu_hours": 0.006,
   "cpu_hours_note": "Hatteras survey job 168912 (E0293). The collected job 168804 (E0292, 16.688 CPU-hours) ran before this session. Local work was only small scripts.",
