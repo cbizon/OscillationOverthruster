@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-10",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run can be trusted. Its resume check, the 47 CPU hours lost once at the five-day limit, and the cost of a costly cycle at f* 0.33 all reproduce. All four points from the last review were answered as asked. The one thing to fix is in the shared list of terms, which every line's text links to: the run rewrote 'Checkpoint inside a cycle' to describe only the grapenuts engine's save rule, but line L0015's nudge loops also use the term and save by a different rule. It also gave 'Gamma step' the bare aliases 'step' and 'steps', which will tie algorithm steps in other lines' pinned files to it. The two slow loops the run could not yet confirm, f* 0.27 and 0.33, had both saved inside a cycle by 09:18Z.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "The revised definition of 'Checkpoint inside a cycle' now describes only grapenuts, and is wrong for line L0015, which shares the term.",
+   "detail": "The run appended a new record for the term (T0128). It says a save 'can happen only at 31 fixed points that split each cycle into 32 equal slices'. That is true of grapenuts' loop script, where the save test sits inside the loop over the 32 phase points. Line L0015 created the term on Dec 7 for its nudge loops. Their script (tools/lc_subcycle.py) tests for a save after every chunk of events, at any point in the cycle, and never during a slow episode. L0015's state says its f* 0.84 step 'ran with saves inside a cycle'. On the dashboard that phrase now links to a rule it does not use. The new aliases 'save inside a cycle' and 'saves inside a cycle' make that link in L0015's text too.",
+   "action": "Append a new record for the term that defines it generally: a saved state taken partway through a drive cycle, at the first chance once 20 CPU minutes have passed since the last save, so a stop loses that time plus the wait for the next chance. Say there that grapenuts' chances are the 31 inner points of its 32 slices, and the nudge loops' are any chunk of events outside a slow episode. Tell line L0015 in the progress notes, or in a question, since the term is shared."
+  },
+  {
+   "title": "The new term 'Gamma step' takes the bare words 'step' and 'steps' as aliases, so it links ordinary uses of 'step' in other lines.",
+   "detail": "The dashboard links every alias wherever it appears. Pinned algorithm files of other lines use 'step' for numbered algorithm steps and engine steps. Examples: 'a touch like any other (step 2)', 'the step is the largest that' (a nudge step), and 'An event-driven engine cannot step through a collapse'. Each would now point readers to 'one value of Gamma in a hysteresis loop'. Most uses in the line states do mean a Gamma step, so the harm sits mainly in the pinned files and in non-hysteresis lines. The definition also fixes the increment at 0.05 and the length at 25 cycles. L0015 has run double steps of 0.1.",
+   "action": "Append a new record for the term with aliases limited to 'Gamma step' and 'Gamma steps' (keep 'hold of a loop'). In this line, write 'Gamma step' at first use in the state and 'step' after it. Word the definition as 'usually 0.05 and 25 cycles in the phase-diagram passes'."
+  },
+  {
+   "title": "The state's first statement is already out of date and carries job-level detail.",
+   "detail": "It says f* 0.27 and 0.33 had not saved inside a cycle. By 09:16 and 09:18Z the mirror shows both had. f* 0.27's CPU count went from 356,362 to 359,586 s, and 0.33's from 273,401 to 276,814 s, with no new finished cycles. That is about 54 and 57 CPU minutes after resuming, which fits the run's explanation that one slice of a costly cycle runs past the 20-minute interval. Whether each job has saved yet is a progress-note fact, not a top-level finding.",
+   "action": "At the next run, confirm the two saves from the mirror and drop that clause from the state. Keep it in the progress notes."
+  }
+ ],
+ "checked": [
+  "No Asked items: the service started this run when the nine pattern-survey jobs ended. Those jobs were already recorded and used in the 08:02Z run (job records in evidence for E0274), and the summary rightly leaves 'answers' empty.",
+  "The save rule in the resume check matches grapenuts' loop script on its subcycle branch. A save is tested only at phase points 1 to 31 of 32, once 20 CPU minutes have passed since the last save.",
+  "Eight of ten continuations show CPU growth with the finished-cycle count unchanged (f* 0.74 also finished two cycles), as the resume check says. Only a save inside a cycle can write that.",
+  "The one-time loss at the limit sums to 46.8 CPU hours over the ten loops (0.7 at f* 0.74 to 10.2 at 0.57). It matches last review's estimate.",
+  "The f* 0.33 split reproduces: its eight cycles' collisions per sphere spread the 273,401 CPU s as 22.5 CPU hours for the costliest cycle. The cheap-and-costly mean of 9.5 is (17.4 + 1.5) / 2. The split assumes equal CPU per collision, and the state's 'about' allows for that.",
+  "The state's box-wide statement now matches the pattern survey. It grows at f* 0.44 (23.2 at the last finished step) and 0.74 (3.6). At 0.84 it peaked at 0.82 at Gamma 4.5 and fell at each step after. The 0.27 and 0.33 collapses come from unfinished steps, as stated.",
+  "The cost range of 1.7 to 2.9 is now quoted only for f* 0.30 to 0.65, in the note and the PROGRAM section.",
+  "The state has six statements, and 'hold' no longer appears in the state, next, note or pinned plot. The question to Chris about the 'hold' alias on the clusterlifter term is new and needed, since that term record is Chris's.",
+  "The current mirror for f* 0.27 and 0.33 shows no energy gains and no positive residual in any cycle. The worst referee residual is 3.0 and 2.8 percent.",
+  "program check passes. The latest approval is Dec 2, and weekly CPU is 17 percent of 10,000 hours.",
+  "The data folder is 4.4 GB (limit 15), 46 GB is free (floor 40), its tmp is empty, and nothing new was written outside the program folders except this review session's own scratch."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "Started by the service at 09:06Z when the survey jobs ended, it committed at 09:16Z, far inside its limit. It used seconds of local CPU to read the mirror and check the continued loops. Nothing was left waiting except the ten Hatteras loops, which run to about Dec 15. The machine did not limit the science.",
+  "discrepancies": [
+   "Sleep and wake could not be checked: pmset is not available in this container, as the run said.",
+   "The run reported 'program jobs' taking about 2 to 8 minutes, run twice, inside a ten-minute run. That is possible only near the low end. It is immaterial."
+  ]
+ }
+}
