@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-10",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run can mostly be trusted. Its cost figures, energy audit, hold counts and the check that the first continued job resumed and saved inside a cycle all match the records. One reading of the patterns is wrong, and it appears in the headline, the line's state and its note. At f* 0.84 the box-wide pattern is not 'still growing': its strength peaked at Gamma 4.5 and has fallen at every hold since. And f* 0.33, which also has a box-wide strongest wave, is grouped instead with the loops losing their pattern.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "At f* 0.84 the box-wide pattern is fading, not growing, and f* 0.33 is left out of the box-wide group.",
+   "detail": "In the run's pattern survey, band variance at f* 0.84 rises to 0.82 square sphere diameters at Gamma 4.5. It then falls at every hold: 0.78, 0.72, 0.68, and 0.65 in the unfinished 4.7 hold. The run's own peak table agrees (peak 0.82 at 4.5, last finished 0.68 at 4.65). Yet the headline, the line's note and the state's second statement say that at 0.44, 0.74 and 0.84 the box-wide undulation 'keeps growing'. Only 0.44 (to 24) and 0.74 (to 3.7) are still growing. At f* 0.33 the strongest wave is also box-wide at Gamma 4.35, 4.4 and 4.5, with band variance 11 to 14, far above 0.74's and 0.84's. Still, it is grouped with 0.27 and 0.30 as 'losing its pattern fast'. For 0.33 and 0.27 that fall shows only in the unfinished hold the job was running at its limit (0.33: 10.6 at 4.5, then 0.69 after 8 cycles at 4.55; 0.27: 13.9 at 4.45, then 2.1 at 4.5). The pinned plot does not draw those unfinished holds.",
+   "action": "Rewrite state statement two: the box-wide wave keeps growing at 0.44 and 0.74; at 0.84 it peaked at Gamma 4.5 and is falling; 0.33 carries a box-wide wave of band variance 11 to 14 to Gamma 4.5. Say that the collapses at 0.27 and 0.33 are read from holds not yet finished, and confirm them when the continued jobs finish those holds."
+  },
+  {
+   "title": "The summary repeats the misquoted cost range that the state was corrected to avoid.",
+   "detail": "The experiment result says 'the other eight rise 1.7 to 2.9 times a hold'. The note says 'about 2 to 3 times a hold'. The hold-trend file gives a costly-cycle rise of 1.7 to 2.9 only for the six loops from f* 0.30 to 0.65. The rise is 3.6 at f* 0.33 and 33 at f* 0.27, where only one hold is costly. The state words this correctly, which was the fix asked for last review. The summary and note bring the old wording back.",
+   "action": "In the next note, quote the range only for f* 0.30 to 0.65, as the state does."
+  },
+  {
+   "title": "The cycles lost at the five-day limit cost about forty-six CPU hours, not the 'one cycle' the summary implies, and 'a cycle costs 9.5 CPU hours at f* 0.33' is an average of cheap and costly cycles.",
+   "detail": "Each ended job's CPU at its last whole cycle, in the progress file, falls short of its 120-hour limit by between 0.7 hours (f* 0.74) and 10.2 hours (f* 0.57). That is about 46 CPU hours in all. At f* 0.57 the archived artifact matches the mirror: four cycles of Gamma 4.6, the last written Dec 9 22:11, then ten hours without finishing another cycle. 'Lost only the cycle in progress' is true, but that cycle is now up to about 10 to 22 CPU hours. Likewise, the 9.5 CPU hours a cycle at f* 0.33 is the parity-balanced figure. Scaling by collisions, one of its costly cycles is about 22 CPU hours. The new saves inside a cycle make this a one-time loss, and they were the right response.",
+   "action": "State the one-time loss (about 46 CPU hours) in the progress notes. In the state, say that 9.5 CPU hours is the average of a cheap and a costly cycle."
+  },
+  {
+   "title": "The word 'hold' in the line's state links on the dashboard to the definition of the clusterlifter contact method.",
+   "detail": "terms.jsonl gives 'hold' as an alias of 'Held contact' / 'Clusterlifter'. Both records carry one id (T0026), and the second was named by Chris. This line uses 'hold' for a Gamma value held for 25 cycles. So every 'hold' in its state, note and headline points readers to an unrelated contact method. This predates the run, but the run's state uses the word throughout.",
+   "action": "Say 'step' (as the pinned plot does) in the state and notes, or add a term for 'hold (a Gamma step held for 25 cycles)'. Ask Chris whether the 'hold' alias on the clusterlifter term should go, since that term record is Chris's."
+  }
+ ],
+ "checked": [
+  "No Asked items: the service started this run when the jobs ended, and the summary rightly leaves 'answers' empty.",
+  "All ten first jobs ended at the five-day limit, using 120.0 CPU hours each. They had finished 30 to 36 holds, as stated.",
+  "The f* 0.74 costs match the hold-trend file. It gives 3,617, 3,602, 2,746, 1,924 and 1,198 CPU s a cycle at Gamma 4.6 to 4.8, a third of the top. The last value comes from 18 of 25 cycles.",
+  "f* 0.84 is level at 5,621 then 5,476 CPU s a cycle (the latter from 8 cycles). At f* 0.30 to 0.65 the costly-cycle rises run 1.68 to 2.87, and at f* 0.33 it is 3.64.",
+  "The climb prices in the state (about 3,100 to 53,700 CPU hours) match the price file's 3,144 and 53,741.",
+  "Energy audit over each loop's last eight holds and its running hold: the worst miss is 5.2 percent (f* 0.84, Gamma 4.7). There is no positive residual in any cycle, and no energy gain.",
+  "The four loops called nearly flat by Gamma 4.5 (f* 0.38, 0.50, 0.57, 0.65) have band variance 0.039 to 0.042 there, below the 0.15 patterned threshold.",
+  "The continuation was registered at 08:07:30Z, before the jobs were submitted at 08:08Z. It names a falsifying outcome for the f* 0.74 cost in advance.",
+  "The f* 0.84 continuation's mirror shows the Gamma 4.7 hold still at 8 cycles with 1,276 more CPU seconds (21 minutes) than the old job left. Only a save inside a cycle can write that.",
+  "The ended f* 0.57 job's archived audit file (A1051) matches the mirror's checksum. So the progress file shows that job's final state.",
+  "Both points of last review were answered. The state now quotes cost ratios only where both holds were fully costly. No tests ran, and no new pytest folders appeared outside the program folders (the newest is still Dec 9).",
+  "The pinned plot is drawn by a committed script from the recorded survey. It has labelled axes, the threshold, the hold order and its source in the title.",
+  "program check passes. The latest approval is Dec 2. Weekly CPU is 17 percent of 10,000 hours.",
+  "The data folder is 4.4 GB (limit 15), 46 GB is free (floor 40), and the data folder's tmp is empty."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The service started this run when the loop jobs ended. It ran 08:02 to 08:37Z and committed at 08:37Z, well inside its limit. Its work was collection, a pattern survey run next to the data, plotting and resubmission, with seconds of local CPU. The machine did not limit the science. The ten continued loops run on Hatteras until about Dec 15 08:10Z.",
+  "discrepancies": [
+   "Sleep and wake could not be checked: pmset is not available in this container, as the run noted.",
+   "The load average is now about 4, against the 2 recorded at the start. Other lines' runs may account for it; it is immaterial."
+  ]
+ }
+}

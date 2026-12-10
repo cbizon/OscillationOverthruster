@@ -10,8 +10,12 @@ wavelengths from the box size down to one eighth of it, last 25 cycles of a
 step, in sphere diameters squared) is plotted against Gamma: the way up as a
 solid line with filled dots, the way down as a dashed line with open dots.
 The dotted horizontal line is the threshold above which a step is called
-patterned (0.15 D^2, decision D0131).  Steps that did not complete are drawn
-as red crosses at the bottom of the panel.
+patterned (0.15 D^2, decision D0131).  The vertical axis is logarithmic
+(band variance spans 0.02 to about 30 D^2).  A step whose strongest wave
+spans the whole box (k_peak = 1: one wavelength across the box, a box-wide
+undulation rather than a cellular pattern) gets a black ring around its dot.
+Steps that did not complete (the one each loop was running when its job
+ended, or a failed step) are drawn as red crosses at the bottom of the panel.
 """
 import argparse
 import json
@@ -38,13 +42,15 @@ if a.survey:
         if lp["model"] == "grapenuts":
             loops[round(lp["f_star"], 2)] = lp["steps"]
 
-ymax = max([r.get("band_variance") or 0 for st in loops.values() for r in st] + [1.0]) * 1.08
+ymax = max([r.get("band_variance") or 0 for st in loops.values() for r in st] + [1.0]) * 1.5
+ymin = 0.01
 fig, axes = plt.subplots(2, 5, figsize=(17, 7.2), sharex=True, sharey=True)
 for ax, f in zip(axes.ravel(), FSTARS):
     ax.set_title("f* = %.2f" % f, fontsize=11)
     ax.axhline(PATTERNED, color="0.6", lw=0.8, ls=":")
     ax.set_xlim(1.6, 7.1)
-    ax.set_ylim(0, ymax)
+    ax.set_yscale("log")
+    ax.set_ylim(ymin, ymax)
     ax.grid(alpha=0.25, lw=0.5)
     steps = loops.get(f)
     if not steps:
@@ -59,16 +65,24 @@ for ax, f in zip(axes.ravel(), FSTARS):
             g, v = zip(*pts)
             ax.plot(g, v, ls=ls, color=colour, lw=1.0, marker="o", ms=3.5, mfc=face, mec=colour,
                     label="way up" if direction == "up" else "way down")
+        box = [(r["gamma"], r["band_variance"]) for r in steps
+               if (r["direction"] == direction or (direction == "up" and r["direction"] == "start"))
+               and r.get("outcome") == "completed" and r.get("k_peak") == 1
+               and r.get("band_variance") is not None]
+        if box:
+            g, v = zip(*box)
+            ax.plot(g, v, "o", ms=7, mfc="none", mec="black", mew=0.8,
+                    label="strongest wave spans the box (k = 1)")
     bad = [r["gamma"] for r in steps if r.get("outcome") not in ("completed", None)]
     if bad:
-        ax.plot(bad, [0.02 * ymax] * len(bad), "x", color="#b00020", ms=6, label="step not completed")
+        ax.plot(bad, [ymin * 1.5] * len(bad), "x", color="#b00020", ms=6, label="step not completed (running at job end)")
     done = sum(1 for r in steps if r.get("outcome") == "completed")
     ax.text(0.98, 0.95, "%d of 213 steps" % done, transform=ax.transAxes, ha="right", va="top",
             fontsize=8, color="0.3")
 for ax in axes[1]:
     ax.set_xlabel("Gamma (peak plate acceleration / g)")
 for ax in axes[:, 0]:
-    ax.set_ylabel("band variance (D$^2$)")
+    ax.set_ylabel("band variance (D$^2$, log scale)")
 handles, labels = [], []
 for ax in axes.ravel():
     for h, l in zip(*ax.get_legend_handles_labels()):
@@ -79,9 +93,10 @@ if handles:
     fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False)
 fig.suptitle("Fast pass with grapenuts (spring stiffness 1e10, 20 kicks per contact time): pattern strength "
              "against Gamma, way up and way down\n60,000 spheres, box 100 sphere diameters, depth 5.42, "
-             "seed 1, Gamma 1.7 to 7.0 and back in steps of 0.05, 25 cycles a step. "
+             "seed 1, steps of 0.05 in Gamma, 25 cycles a step, in the order 3.0 up to 7.0, down to 1.7, up to 3.0\n"
+             "(the first climb starts from a fresh, unpatterned layer at Gamma 3.0). "
              "Dotted line: patterned threshold 0.15 D$^2$. Drawn %s from %s."
              % (a.date, Path(a.survey).name if a.survey else "no data (no loop has run yet)"),
              fontsize=10.5)
-fig.tight_layout(rect=(0, 0.04, 1, 0.92))
+fig.tight_layout(rect=(0, 0.04, 1, 0.90))
 fig.savefig(a.out)

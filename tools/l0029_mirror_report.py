@@ -3,7 +3,7 @@
 usage: python3 tools/l0029_mirror_report.py loops OUT.json
        python3 tools/l0029_mirror_report.py pilot OUT.json
 
-loops: for each E0274 loop, holds finished, the hold now running, and per hold
+loops: for each loop (E0274, continued as E0294; newest job per f*), holds finished, the hold now running, and per hold
        (last eight) Gamma, cycles done, CPU seconds per cycle and what the
        price (tools/l0029_price.py) assumed for it, events per
        sphere per cycle, soft spring contacts made and hard pair collisions
@@ -18,6 +18,7 @@ import os
 import sys
 
 MIRROR = os.path.expanduser("~/Projects/experiments/sequel-data/mirror")
+LOOP_EXPERIMENTS = ("E0274", "E0294")   # first jobs, then continuations
 
 
 def load(p):
@@ -61,7 +62,18 @@ def priced(f_star, gamma):
 
 def loops():
     out = []
-    for d in sorted(glob.glob(os.path.join(MIRROR, "E0274", "hatteras-*"))):
+    # E0274 holds the first 5-day jobs, E0294 their continuations (each a full copy of
+    # the loop plus new holds); per f* the newest job wins.  Folders without a loop
+    # (the pattern-survey jobs filed under E0274) are skipped.
+    latest = {}
+    for exp in LOOP_EXPERIMENTS:
+        for d in sorted(glob.glob(os.path.join(MIRROR, exp, "hatteras-*")),
+                        key=lambda p: int(p.rsplit("-", 1)[1])):
+            steps = [s for s in sorted(glob.glob(os.path.join(d, "out", "loop", "step-*")))
+                     if os.path.isdir(s)]
+            if steps:
+                latest[load(os.path.join(steps[0], "summary.json"))["f_star"]] = d
+    for d in sorted(latest.values(), key=lambda p: os.path.basename(p)):
         steps = sorted(glob.glob(os.path.join(d, "out", "loop", "step-*")))
         steps = [s for s in steps if os.path.isdir(s)]
         rows = [hold_row(s) for s in steps]
@@ -70,7 +82,7 @@ def loops():
             r["priced_cpu_seconds_per_cycle"] = priced(f_star, r["gamma"])
         done = [r for r in rows if r["outcome"] != "running"]
         out.append({
-            "job": os.path.basename(d),
+            "job": os.path.basename(os.path.dirname(d)) + "/" + os.path.basename(d),
             "f_star": f_star,
             "holds_finished": len(done),
             "running": rows[-1] if rows and rows[-1]["outcome"] == "running" else None,
@@ -89,7 +101,7 @@ def pilot():
         s = load(os.path.join(run, "summary.json"))
         a = load(os.path.join(run, "audit.json"))
         out.append({
-            "job": os.path.basename(d),
+            "job": os.path.basename(os.path.dirname(d)) + "/" + os.path.basename(d),
             "gamma": s["gamma"],
             "f_star": s["f_star"],
             "outcome": s["outcome"],

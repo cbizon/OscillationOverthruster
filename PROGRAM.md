@@ -298,6 +298,21 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), first look at the climb's patterns; the loops continue with saves inside a cycle; f\* 0.74's cost falls three holds in a row (ran Dec 10 08:02Z, started by the loops' jobs ending at the 5-day limit)
+
+Session summary: `sessions/2026-12-10-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (now drawn with data: the first climb, Gamma 3.0 to 4.5-4.8, all ten frequencies).
+
+- All ten first jobs ended at the 5-day limit (E0274, 120 CPU hours each) at Gamma 4.5 to 4.8 and were
+  continued with saves inside a cycle every 20 CPU minutes (E0294); the f\* 0.84 job resumed its hold
+  at the last whole cycle and saved inside a cycle after 21 CPU minutes (`evidence/E0294-submitted-2026-12-10.json`).
+- Patterns on the way up (`evidence/E0274-survey-2026-12-10.json`): band variance grows from Gamma 3.0;
+  by 4.5 the layer is nearly flat at f\* 0.38, 0.50, 0.57, 0.65, losing its pattern fast at 0.27 to
+  0.33, and carries a growing box-wide undulation at 0.44, 0.74, 0.84 (not yet looked at in the maps).
+- f\* 0.74: about 3,600 CPU s a cycle at Gamma 4.6 and 4.65, then 2,750, 1,920, 1,200 at 4.7 to 4.8;
+  f\* 0.84 level at 4.65 to 4.7; the others' costly cycles 1.7 to 2.9 times a hold
+  (`evidence/E0274-hold-trend-2026-12-10.json`). Rest of the climb 3,100 to 53,700 CPU hours over six
+  scenarios.
+
 ### L0029 (fast pass, grapenuts), the cost tops out at f* 0.74 (level one step, then falling at Gamma 4.7); the other nine still rise (ran Dec 9 05:48Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-09-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged; no loop finished yet).
@@ -4397,6 +4412,10 @@ These are findings, not edits; the referee is his.
   its 7-day limit about Dec 8 19:50Z with snapshots on, under E0291; continue the other nine at
   their limits about Dec 14 20:00Z; relabel the steps run without snapshots and redraw the pinned
   diagram (`lines/L0015/progress.md`).
+- **Fast pass, grapenuts (L0029), from the Dec 10 08:02Z run:** follow the ten continued loops (E0294;
+  timer Dec 11 ~08:30Z): check each resumed and saves inside a cycle, keep the cost trend, look at the
+  box-wide undulation's height maps, relabel and redraw at each collection; continue again at the next
+  5-day limit about Dec 15 08:10Z (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 9 05:48Z run:** at the loops' 5-day limit (about
   Dec 10 08:00Z; their ends start the line) continue each from its artifact with checkpoints inside a
   cycle every 20 CPU minutes (D0294); keep checking the cost trend at f\* 0.84 and 0.74 past Gamma 4.7
