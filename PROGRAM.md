@@ -2334,6 +2334,24 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): Gamma 4.6 reruns still unfinished, now crawling at phase 0.80 to 0.83; f\* 0.27 sixth cycle at 4.55 done (ran Dec 11 09:21Z)
+
+Started by this line's 48-hour timer. The restarted Gamma 4.6 cycles at f\* 0.38,
+0.44 and 0.50 were 85.8, 96.1 and 95.9 CPU-hours in, none finished
+(`evidence/E0291/rerun-cost-20261211.json`). At 0.38 and 0.44 they now crawl in
+slow stretches at phase 0.805 and 0.832, when the plate is below its middle and
+accelerating upward (`evidence/E0291/rerun-phase-20261211.json`). The third 4.6
+cycle at f\* 0.30 has run 84 hours. The f\* 0.27 loop's rerun sixth cycle at
+4.55 finished, with 560 thousand collisions per sphere, close to the earlier
+costly cycles. Cycle 7 was cheap, and the step goes on
+(`evidence/E0291/f027-20261211.json`). All 179 steps finished since snapshots
+were turned on kept them. No loop has reached its 7-day limit yet (Dec 14 to 15).
+Answering the checker: the f\* 0.84 "no gap at the lower edge" depended on the
+cut-off. It is now stated as what the band variance shows at any cut-off: the
+way down is 7 to 30 percent weaker from 3.15 to 3.95, with no jump
+(`evidence/E0293/f084-band-variance-20261211.json`). The 4.45 to 4.0 way-down
+description is corrected. Timer Dec 13. Summary: `sessions/2026-12-11-L0015.json`.
+
 ### L0015 (nudge fast pass): f\* 0.84 loop complete and labelled; no up/down gap at its lower pattern edge (ran Dec 10 05:23Z)
 
 Started by the service: the f\* 0.84 continuation past its frozen step (E0292,
@@ -4425,6 +4443,10 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Nudge fast pass (L0015), from the Dec 11 09:21Z run:** follow the restarted Gamma 4.6 cycles
+  (f\* 0.30, 0.38, 0.44, 0.50; timer Dec 13 about 09:30Z); continue every loop from its own artifact
+  at its 7-day limit (Dec 14 19:56 to 20:30Z, f\* 0.27 Dec 15 20:07Z); label each loop when complete,
+  relabel the steps run without snapshots and redraw the pinned diagram (`lines/L0015/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 11 08:45Z run:** follow the ten loops (E0294) daily
   (timer Dec 12 ~09:15Z): f\* 0.74 descends from Gamma 7.0 toward the costly stretch; at the 5-day
   limit about Dec 15 08:10Z run the pattern survey on the outputs, relabel, redraw the pinned plots,
