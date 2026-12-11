@@ -219,48 +219,77 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   "Gamma step" -- use "step", not "hold", in state/notes (T0026 Clusterlifter
   has alias "hold"); question to Chris about that alias.
 
+- Dec 11 08:45Z run (started by this line's timer; summary
+  sessions/2026-12-11-L0029.json): all ten E0294 jobs RUNNING (~1 day in).
+  New tools/l0029_save_snapshot.py (newest step summary per loop: cycles,
+  CPU s, file time, engine commit; snapshots 08:47Z and 09:13Z) and
+  tools/l0029_save_excess.py (newest save's CPU vs its completed cycles'
+  cost at the previous step's rate), both in
+  evidence/E0294-save-check-2026-12-11.json. All ten run grapenuts 6424052.
+  Saved inside a cycle between snapshots: 0.65, 0.84. Newest save far past
+  its completed cycles: 0.27 (44 x), 0.30 (87 x). 0.33-0.57 excess 0.26-0.86 x
+  (not proof alone; they had saved inside a cycle on Dec 10). 0.74 now in
+  ~40 s cycles, saves at cycle ends. 0.27's newest save was 06:18Z, ~3 h old.
+  f* 0.74 ran from Gamma 4.8 up to 6.35 in a day: mean CPU s a cycle
+  1,211 (4.8), 564 (4.85), 211 (5.0), 62 (5.5), 44 (6.0), 41 (6.25); above
+  5.9 within 0.85-1.04 x every price scenario. f* 0.84 at 4.7: 0.97 x 4.65
+  (level two steps). 0.44, 0.57, 0.65 at 4.6: 2.5-3.0 x 4.55 (balanced);
+  0.38 at 4.55 3.5 x; 0.33 at 4.55 11 x (4.5 only partly costly); 0.50 at
+  4.6 1.5 x from 2 cycles; 0.27 and 0.30 entered 4.55 (1 cycle each).
+  Progress evidence/E0294-progress-2026-12-11.json, trend
+  evidence/E0294-hold-trend-2026-12-11.json, price
+  evidence/E0294-climb-price-2026-12-11.json (3,442 / 5,996 / 7,590 /
+  17,653 / 20,391 / 55,548 CPU-h), cases vs Dec 10 price
+  evidence/E0294-cases-2026-12-11.json. Worst residual 5.2% (0.84), no gains.
+  Relabel/redraw not possible: the finished 4.5 steps at 0.27/0.30 live in
+  running E0294 jobs, whose fields can't be fetched until the jobs end (no
+  artifact yet); pinned plot unchanged. Checker Dec 10 09:06Z answered:
+  T0128 re-defined generally (grapenuts: 31 inner points of 32 slices;
+  nudge loops: any chunk of events outside a slow episode; nudge resumes
+  are a different valid path, not bitwise), T0129 aliases now only
+  "Gamma steps", "hold of a loop"; state's save clause dropped.
+  Note for L0015: T0128 (shared with L0015) was rewritten generally on
+  Dec 11; its L0015 wording should still fit.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 continuations (submitted 08:08-08:21Z Dec 10, 5-day limit, 8G, 1 CPU;
   end ~Dec 15 08:08-08:22Z): f* 0.84 168924 (from A1048), 0.74 168936 (A1049),
   0.65 168937 (A1050), 0.57 168938 (A1051), 0.50 168939 (A1052), 0.44 168940
   (A1053), 0.38 168941 (A1054), 0.33 168942 (A1055), 0.30 168943 (A1056),
-  0.27 168944 (A1057). Output $ROBOROBO_OUT/loop. Resumed holds: 0.84 4.7 c8,
-  0.74 4.8 c18, 0.65 4.6 c8, 0.57 4.6 c4, 0.50 4.55 c21, 0.44 4.6 c13, 0.38
-  4.55 c7, 0.33 4.55 c8, 0.30 4.5 c22, 0.27 4.5 c24.
+  0.27 168944 (A1057). Output $ROBOROBO_OUT/loop. At 09:13Z Dec 11: 0.84 at
+  4.7 c24; 0.74 at 6.35 c12 (reaches 7.0 in ~4 h, then descends); 0.65,
+  0.57, 0.50, 0.44 at 4.6; 0.38, 0.33, 0.30, 0.27 at 4.55.
 - At the limit: continue again the same way (input <its artifact>:out/loop,
   same command; the copy step refuses if $ROBOROBO_OUT/loop exists), under
-  E0294. From now on a limit loses at most ~20 CPU min plus one 1/32 slice
-  of a cycle (an hour or more in costly cycles at 0.27, 0.33).
-- Wake timer set for ~Dec 11 08:31Z.
+  E0294. A limit loses at most ~20 CPU min plus one 1/32 slice of a cycle
+  (hours in costly cycles at 0.27, 0.33).
+- Wake timer set for ~Dec 12 09:15Z (follow cost trend; 0.74 descending).
 - E0274 (first 5-day jobs, 168196-168213) all ended TIMEOUT Dec 10.
 
 ## Next
 
-0. Confirm f* 0.27 and 0.33 have saved inside a cycle (summary.json engine
-   commit 6424052 and cpu_seconds above 356362 / 273401). When 0.27's 4.5
-   step and 0.33's 4.55 step finish, relabel them (collapse read from
-   unfinished steps). Say "step", not "hold", in anything Chris reads.
-1. `program jobs`; check each E0294 job resumed (step summary cpu_seconds grows
-   with cycles unchanged = save inside a cycle). Report with
-   `python3 tools/l0029_mirror_report.py loops evidence/E0274-progress-DATE.json`
-   (reads mirror/E0274 and mirror/E0294, newest job per f*; the cycles since
-   the last save of a running hold are not in it). Then climb_price,
-   case_check (against the previous day's price), hold_trend.
-2. Pattern survey + pinned redraw at each collection: survey jobs next to
-   the data (`program submit --experiment E0294 --input A<artifact>:out/loop`
-   once E0294 artifacts exist; until then the E0274 survey stands), combine
-   as in evidence/E0274-survey-2026-12-10.json, draw with
-   tools/l0029_phase_diagram.py. The survey of a running loop needs its
-   artifact: only at job end, or fetch.
-3. Look at height maps of the box-wide undulation (f* 0.44, 0.74) with
-   tools/pattern_shape.py --png-dir as a job on an E0274 artifact; is it a
-   kink (term T0072) between regions landing on alternate cycles?
-4. At the next 5-day limit (~Dec 15 08:10Z) continue each loop again.
-5. Open questions to Chris: hold length in the slow stretch (Dec 7; default
-   keep 25); the "hold" alias on the clusterlifter term (Dec 10 09:06Z;
-   default: leave it, say "step" in this line). Don't re-ask.
-6. Proposed (not asked): timing split of a costly cycle; compare the
+0. Relabel 0.27's and 0.30's finished Gamma 4.5 steps and 0.33's 4.55 step
+   (collapse read from unfinished steps) and redraw the pinned plots: needs
+   the E0294 artifacts, so at the Dec 15 job end (or earlier if a job ends).
+   Survey jobs next to the data (`program submit --experiment E0294 --input
+   A<artifact>:out/loop`), combine as in evidence/E0274-survey-2026-12-10.json,
+   draw with tools/l0029_phase_diagram.py. The redraw then also shows 0.74's
+   climb to 7.0 and start of descent.
+1. `program jobs`; report with `python3 tools/l0029_mirror_report.py loops
+   evidence/E0294-progress-DATE.json`, then hold_trend, climb_price,
+   case_check (against the previous price), save_snapshot / save_excess.
+   Watch: 0.74 going down through Gamma 5.0-4.5 (does the costly
+   stretch come back, at the same Gamma?); 0.84 after two level steps;
+   where 0.27-0.65 top out.
+2. Height maps of the box-wide wave (f* 0.44, 0.74) with
+   tools/pattern_shape.py --png-dir as a job on an E0274 artifact: a kink
+   (term T0072) between regions landing on alternate cycles?
+3. At the 5-day limit (~Dec 15 08:10Z) continue each loop again.
+4. Open questions to Chris: step length in the slow stretch (Dec 7; default
+   keep 25); the "hold" alias on the clusterlifter term (Dec 10; default:
+   leave it, say "Gamma step"/"step" in this line). Don't re-ask.
+5. Proposed (not asked): timing split of a costly cycle; compare the
    flat-vs-box-wide split by Gamma 4.5 with the nudge and baseline passes.
 
 ## Notes

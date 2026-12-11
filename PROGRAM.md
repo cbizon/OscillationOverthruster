@@ -298,6 +298,20 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), f\* 0.74 is through the costly stretch and climbs fast; all ten loops save inside a cycle; the rest still slow (ran Dec 11 08:45Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-11-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged: the
+height fields of the running jobs can't be fetched until they end, about Dec 15).
+
+- All ten continued loops (E0294) are running and have saved inside a cycle since resuming
+  (`evidence/E0294-save-check-2026-12-11.json`).
+- f\* 0.74 went from Gamma 4.8 to 6.35 in a day; a cycle's cost fell from about 1,200 CPU s (4.8) to 210 (5.0)
+  and 41 (6.3), within 15 percent of every price scenario above 5.9. f\* 0.84 is level for two steps (4.65, 4.7).
+- f\* 0.38, 0.44, 0.57, 0.65 still cost 2.5 to 3.5 times more per cycle each step; the rest of the climb prices at
+  3,400 to 55,500 CPU hours over six scenarios (`evidence/E0294-climb-price-2026-12-11.json`).
+- Checker: "Checkpoint inside a cycle" (shared with L0015) re-defined for both save rules; "Gamma step" no longer
+  takes the bare word "step" as another name.
+
 ### L0029 (fast pass, grapenuts), eight of ten continued loops already save inside a cycle; the box-wide wave's reading corrected (ran Dec 10 09:06Z, started by the pattern-survey jobs ending)
 
 Session summary: `sessions/2026-12-10-L0029-2.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged).
@@ -4433,6 +4447,10 @@ These are findings, not edits; the referee is his.
   (f\* 0.30, 0.38, 0.44, 0.50; timer Dec 13 about 09:30Z); continue every loop from its own artifact
   at its 7-day limit (Dec 14 19:56 to 20:30Z, f\* 0.27 Dec 15 20:07Z); label each loop when complete,
   relabel the steps run without snapshots and redraw the pinned diagram (`lines/L0015/progress.md`).
+- **Fast pass, grapenuts (L0029), from the Dec 11 08:45Z run:** follow the ten loops (E0294) daily
+  (timer Dec 12 ~09:15Z): f\* 0.74 descends from Gamma 7.0 toward the costly stretch; at the 5-day
+  limit about Dec 15 08:10Z run the pattern survey on the outputs, relabel, redraw the pinned plots,
+  and continue each loop again (`lines/L0029/progress.md`).
 - **Nudge fast pass (L0015), from the Dec 8 20:04Z run:** the f\* 0.27 loop (E0204) ended at its
   7-day limit mid-way through its sixth cycle at Gamma 4.55 (about 26 CPU-hours lost) and now runs
   under E0291 with snapshots and saves inside a cycle; confirm its resume at the Dec 9 timer, keep
