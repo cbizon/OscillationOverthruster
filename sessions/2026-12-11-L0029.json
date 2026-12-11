@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-11",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to check the ten continued loops, follow their cost, and relabel and redraw. All ten are running and have saved their state inside a cycle since resuming; the loop at f* 0.74 is through the costly stretch and climbed from Gamma 4.8 to 6.35 in a day, its cycle cost falling from about 1,200 to 41 CPU seconds, while 0.84 is level and four of the others still get 2.5 to 3.5 times dearer each step. Relabelling and redrawing could not be done: the running jobs' height fields can't be fetched until the jobs end, about Dec 15.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Do the ten continued loops run and save their state partway through a cycle, and how is their cost per cycle moving?",
+   "what_was_done": "Read the copies of the loops' small output files twice, about twenty-five minutes apart, and compared the saved CPU time and finished cycles; for each loop's newest save, compared its CPU time with what its finished cycles should cost; reran the step-to-step cost trend, the price of the rest of the climb, and the comparison with yesterday's price.",
+   "result": "Two loops (f* 0.65 and 0.84) saved again between the two looks with no new cycle finished. At f* 0.27 and 0.30 the newest save carries forty to ninety times the CPU time of their one finished cycle, so it was taken partway into the next. The other five slow loops had shown such saves yesterday; today's comparison is consistent but not proof by itself. The loop at f* 0.74 climbed thirty steps in a day, its cost per cycle falling from about twelve hundred CPU seconds at Gamma 4.8 to forty-one at 6.3, close to what the price assumed above Gamma 5.9. At f* 0.84 the cost has been level for two steps. At f* 0.38, 0.44, 0.57 and 0.65 a cycle costs two and a half to three and a half times the previous step's. The rest of the climb now prices at about 3,400 to 55,500 CPU hours across six scenarios. No cycle gained energy; the worst audit miss is still 5.2 percent.",
+   "takeaway": "The loops are safe against the next time limit except for at most one slice of a cycle. One frequency has shown that the costly stretch near Gamma 4.5 ends; whether the lower frequencies top out soon decides whether the climb takes weeks or many months. Evidence: evidence/E0294-save-check-2026-12-11.json, evidence/E0294-progress-2026-12-11.json, evidence/E0294-hold-trend-2026-12-11.json, evidence/E0294-climb-price-2026-12-11.json, evidence/E0294-cases-2026-12-11.json."
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "The revised definition of 'Checkpoint inside a cycle' now describes only grapenuts, and is wrong for line L0015, which shares the term.",
+   "response": "New record for the term: a save partway through a cycle at the first chance once a set CPU time (20 minutes so far) has passed; chances are the 31 inner points of 32 slices in grapenuts, any chunk of events outside a slow episode in the nudge loops; a grapenuts resume reproduces the run exactly, a nudge resume follows a different valid path (as lc_subcycle.py says). L0015 told in this line's progress notes and in proposed_directions; the new wording should fit its text."
+  },
+  {
+   "finding": "The new term 'Gamma step' takes the bare words 'step' and 'steps' as aliases, so it links ordinary uses of 'step' in other lines.",
+   "response": "New record with aliases 'Gamma steps' and 'hold of a loop' only; definition says 'usually by 0.05 and for 25 cycles in the phase-diagram passes'. The state writes 'Gamma step' at first use and 'step' after."
+  },
+  {
+   "finding": "The state's first statement is already out of date and carries job-level detail.",
+   "response": "The clause about f* 0.27 and 0.33 not yet saving is dropped; the state says only that all ten save inside a cycle. The checks are in progress notes and evidence/E0294-save-check-2026-12-11.json."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When f* 0.74 comes back down through Gamma 5.0 to 4.5, compare where its costly cycles start with where they started on the way up.",
+   "rationale": "If the costly two-cycle landing appears at a different Gamma going down, that is a hysteresis of the layer's motion itself, and it tells the slower loops what their descent will cost."
+  },
+  {
+   "direction": "Line L0015 should check that the new general wording of 'Checkpoint inside a cycle' fits its nudge loops.",
+   "rationale": "The term is shared; this line rewrote it at the checker's request and cannot change L0015's text."
+  },
+  {
+   "direction": "Measure how a costly cycle's CPU time splits between soft spring contacts and hard collisions.",
+   "rationale": "The state says most of the cost is plausibly in springs, from counts only; a timing split would say whether a cheaper spring treatment could shorten the slow stretch."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1185.1,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  }
+ },
+ "budget_note": "Weekly CPU 12 percent (program check). No new jobs this run; the ten Hatteras loops use about 240 CPU hours a day between them.",
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-11T08:45:00Z",
+  "scheduled_start_note": "The timer was set for about 08:31Z; the firing time is not recorded here, so the time noted at start is used.",
+  "actual_start": "2026-12-11T08:45:15Z",
+  "ended": "2026-12-11T09:15:03Z",
+  "interruptions": [],
+  "interruptions_note": "None seen. pmset is not available in this container. About 20 minutes were spent waiting on purpose between the two mirror snapshots.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: seconds of report scripts. No new Hatteras jobs.",
+  "cores_available": 36,
+  "cores_note": "40 processors minus a load average of about 4 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 46,
+   "end": 46
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras: nine at Gamma 4.55 to 4.7 of the first climb, f* 0.74 at 6.35; 5-day limit about Dec 15 08:10-08:22Z."
+   }
+  ],
+  "limits_hit": "Relabelling and redrawing the pinned plots wait for the jobs to end: the height fields of running jobs can't be fetched."
+ }
+}
