@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-11",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's numbers can be trusted: the save checks, the f* 0.74 cost fall, the step-to-step rises, the six climb prices and the audit figures all reproduce from the mirror and the evidence files, and all three points from the last review were answered as asked. Two things need fixing. First, the state says f* 0.33 has 'only just entered' its new Gamma step. It is in fact nine cycles into Gamma 4.55, at about ten CPU hours a cycle, eleven times its previous step: the dearest loop and the steepest rise, left out of the state. Second, at that rate f* 0.33's step cannot finish before the jobs end about Dec 15, and very likely neither can 0.27's or 0.30's. So the plan to confirm the collapse 'when the jobs end' will again have only unfinished steps for 0.33.",
+ "answers": [],
+ "findings": [
+  {
+   "title": "The state wrongly says f* 0.33 has only just entered its new Gamma step, and drops the steepest cost rise in the line.",
+   "detail": "The fifth statement of the state says '0.27, 0.30 and 0.33 have each only just entered one'. The run's own cost-trend file (evidence/E0294-hold-trend-2026-12-11.json) shows otherwise. f* 0.33 is 9 of 25 cycles into Gamma 4.55, at about 36,400 CPU s a cycle with cheap and costly cycles counted equally, which is 11 times its Gamma 4.5 step. The progress notes have this ('0.33 at 4.55 11 x'), but the state does not. The step has run since before the Dec 10 continuation: 273,401 CPU s and 8 cycles on Dec 10, 358,424 CPU s and 9 cycles on Dec 11. That is about one cycle a day. Only 0.27 and 0.30 have 'just entered' (one cycle each).",
+   "action": "In the next state, say that f* 0.33 is the dearest loop: about ten CPU hours a cycle at Gamma 4.55, roughly eleven times its previous step (with the note that its Gamma 4.5 step was only partly costly). Say that only 0.27 and 0.30 have just entered a new step."
+  },
+  {
+   "title": "The plan to relabel the collapse 'when the jobs end' will again meet unfinished steps at f* 0.33, and probably at 0.27 and 0.30.",
+   "detail": "`next` and progress item 0 plan to relabel 0.33's Gamma 4.55 step at the Dec 15 job end. That step has 16 cycles left at about 10 CPU hours each, roughly 160 CPU hours on one core, and about 95 hours remain before the 5-day limit (about Dec 15 08:20Z). At f* 0.27 and 0.30, Gamma 4.55 has one cheap cycle done. The second (costly) cycle of 0.27 had run at least 27,500 CPU s by its 06:18Z save and was still running with no further save at 09:25Z. So its costly cycles already exceed the costliest Gamma 4.5 cycle (about 35,000 CPU s), and 24 cycles cannot finish in four days. The relabel at job end will confirm 0.27's collapse at Gamma 4.5, and 0.30's step if that is what was read. For 0.33 it will again rest on an unfinished step.",
+   "action": "In `next`, say which relabels the Dec 15 job end can settle (finished Gamma 4.5 steps at 0.27 and 0.30) and which cannot (0.33's Gamma 4.55). For 0.33, either relabel the cycles done so far and say that is still a partial step, or wait for a later job."
+  },
+  {
+   "title": "A save inside a cycle now protects the slowest loops much less than 'at most one slice' suggests: f* 0.27 went more than three hours without a save.",
+   "detail": "In the mirror synced after 09:22Z, f* 0.27's newest save is from 06:18Z, and f* 0.30's is from 07:30Z, with CPU unchanged. Saves come at the first of the 31 inner points of a cycle once 20 CPU minutes have passed, so at 0.27 one 1/32 slice of the costly cycle has taken more than 2.8 hours. That fits the costly landing being packed into a few slices rather than spread evenly over the cycle. The run's takeaway ('safe ... except for at most one slice') and the term's 'an hour or more' are literally true, but understate it. A cut at the limit can lose several hours in each of the three slowest loops. The run's progress notes already mention 'hours in costly cycles'.",
+   "action": "At the next run, record each loop's longest gap between saves seen in the mirror. Put the possible loss per limit in the progress notes as a number (hours) rather than 'one slice'. This is not urgent, because the loss happens once per 5-day job."
+  },
+  {
+   "title": "The state's second statement says the box-wide wave is 'still growing' at f* 0.74, but that reading stops near Gamma 4.8 and the loop is now at Gamma 6.4.",
+   "detail": "The growth to 3.6 square sphere diameters comes from the Dec 10 pattern survey of the first jobs, which ended near Gamma 4.8 for f* 0.74. Since then that loop has climbed thirty steps through the end of the costly stretch, and nothing has measured its pattern there. A reader of the state would take 'still growing' as current.",
+   "action": "Write 'was still growing up to Gamma 4.8' for f* 0.74 until the next survey covers the higher steps."
+  }
+ ],
+ "checked": [
+  "No Asked items: this line's timer started the run, and the summary rightly leaves 'answers' empty. Almost all of it went to the planned follow-up of the running loops and to the checker's three points.",
+  "All three findings from the last review were answered as asked. 'Checkpoint inside a cycle' now has a general definition that covers both grapenuts and the nudge loops. 'Gamma step' no longer takes bare 'step' or 'steps' as aliases. The state's out-of-date save clause is gone.",
+  "Rerunning the two save tools on the current mirror reproduces the run's rows. Since the run, f* 0.44 has saved again with its cycle count unchanged at 17, a further save inside a cycle.",
+  "The f* 0.74 cost per cycle (about 3,660 CPU s at Gamma 4.6, 1,210 at 4.8, 211 at 5.0, about 41 at 6.2 to 6.3) is in the save-check evidence. The loop is now at Gamma 6.4, so 'turns at 7.0 within hours' holds (about 13 steps at about 41 CPU s a cycle is about 3.5 hours).",
+  "The rises of 2.5 to 3.5 times a step at f* 0.38, 0.44, 0.57 and 0.65 (2.53 to 3.53), and the level step at 0.84 (0.97), match the cost-trend file.",
+  "The six climb prices, 3,442 to 55,548 CPU hours, match the price file.",
+  "No energy gain and no positive referee residual in any cycle of any loop in the current mirror. The worst miss is 5.2 percent (f* 0.84), as stated.",
+  "The session made and changed no claims, so there was nothing for the referee to judge.",
+  "program check passes. The latest approval is Dec 2 (none in the last day). Weekly CPU is 12 percent of 10,000 hours.",
+  "The data folder is 4.4 GB (limit 15), and 46 GB is free (floor 40). The only thing in the data folder's tmp is an empty 'pytest' folder made at 09:23Z, after this run ended at 09:18Z, so it is not this run's. Nothing was written outside the program folders except the session tools' own caches."
+ ],
+ "reviews": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "Started by the timer at 08:45Z, it committed at 09:18Z, well inside its limit, and used seconds of local CPU. The only work left waiting is the ten Hatteras loops and the relabel and redraw, which need the jobs to end. The machine did not limit the science.",
+  "discrepancies": [
+    "Sleep and wake could not be checked: pmset is not available in this container, as the run said.",
+    "The summary gives 'ended' as 09:15:03Z, but the commit is at 09:18:26Z. The difference is immaterial."
+  ]
+ }
+}
