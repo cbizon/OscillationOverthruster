@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-11",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Every cost, cycle count and collision figure reproduces from the cluster mirror, and the f* 0.84 rewrite answers the last review correctly. One reading goes further than the data: the headline and state say the restarted Gamma 4.6 cycles at f* 0.38 and 0.44 'now crawl at phase 0.80 to 0.83'. The slow stretches at those phases used less than one percent of the roughly 48 CPU-hours each cycle spent since Dec 9. They show only that the cycle had reached that phase, not where its time goes. Almost all of the tiny collisions in them are between spheres, not with the plate, so they do not yet point to plate contact as the cause.",
+  "findings": [
+    {
+      "title": "'The restarted Gamma 4.6 cycles now crawl at phase 0.80 to 0.83' locates where the cycles have got to, not where their cost goes.",
+      "detail": "At f* 0.44 the slow stretches (stretches where simulated time barely moves) took 0.33 CPU-hours, and at f* 0.38 they took 0.39. Over the same two days, since the Dec 9 check found no stretches, each restarted cycle used about 48 CPU-hours. So more than 99 percent of the time went to ordinary chunks, which are slow but above the engine's 'slow' threshold. The f* 0.44 cycle averages about 2.6 million collisions per sphere, roughly five times the f* 0.27 loop's costly cycles, so the slowness is spread through the cycle rather than confined to the stretches. The summary itself says the stretches cost a third of an hour, but the headline, the state and the takeaway read as if the crawl sits at 0.80 to 0.83. The stretches mark the latest phase known: at least 0.832 at f* 0.44 and 0.805 at f* 0.38. Where each cycle is now is not recorded in the mirror. In the stretches, the tiny collisions are almost all between spheres: about 580 thousand pair collisions against 690 with the plate at f* 0.44, and 819 thousand against about 1,300 at f* 0.38. The takeaway's 'plate pushing the layer upward at several g, the long-lasting-contact situation the program is about' is therefore a guess. The run's own second proposed direction (stacks or plate?) is the right test of it.",
+      "action": "Reword the state's clause and the next note: 'the restarted cycles have reached at least phase 0.83 (f* 0.44) and 0.80 (f* 0.38), where they hit short stretches of near-frozen time, almost all sphere-sphere collisions; the stretches cost under one percent of the cycle's CPU, so most of the cost is spread elsewhere in the cycle.' If the in-cycle saves record simulated time, read the latest save's time (a small job next to the data, or program fetch of one save) to give each cycle's current phase, including f* 0.50, which has no stretches."
+    },
+    {
+      "title": "The band-variance table puts an earlier pass's Gamma 2.0 step in the 'way down' column.",
+      "detail": "In evidence/E0293/f084-band-variance-20261211.json, the Gamma 2.0 'down' entry is step 20. That step comes from the loop's opening descent, before the way up began at 2.05, not from the way down that ended at 2.05 (steps 181 to 230). It changes none of the numbers the run reports, since the edges and the 3.15-to-3.95 ratio don't use it. But a reader of the table would take it as the way down's last step.",
+      "action": "When the script next runs (for the next completed loop), take the down column only from the steps after the top of the loop, or mark the Gamma 2.0 row as from the opening descent."
+    }
+  ],
+  "checked": [
+    "Both findings of the Dec 10 review were answered as asked. The state now gives what the f* 0.84 band variance shows at any cut-off. The table of edges by cut-off reproduces: the edges match only at 0.14 and 0.15, and with other cut-offs the way down ends one to three steps above where the way up starts. From 3.15 to 3.95 going down has 70 to 93 percent of the way up's variation (median 88).",
+    "The corrected way-down description holds in the survey. From 4.45 to 4.15 the strongest variation is at the box size, labelled squares, with four-fold order from 0.80 to 0.94. From 4.1 to 4.0 it peaks at 20 sphere diameters, and 3.95 is patterned. The 'only that step' wording now names the 4.5 step's one save.",
+    "The restarted cycles' own CPU reproduces from the mirror summaries and the cited offsets, whose checksums match: about 96 hours at f* 0.44 and 0.50, and 86 at f* 0.38. That leaves 204 to 214 hours before the 300-hour mark, so the test falls after the 7-day limits, as the run says.",
+    "The slow stretches are new since the Dec 9 check, which recorded none. Their phases (0.8311 to 0.8323 at f* 0.44, 0.8048 to 0.8050 at f* 0.38) and their collision counts match the engine's summaries. With the engine's plate law (plate height = A sin of the phase), these phases are just past the plate's lowest point, where it accelerates upward at about four g.",
+    "The f* 0.27 loop's sixth cycle at Gamma 4.55 finished. The audit file gives 560,498 collisions per sphere for it, 497,986 and 485,648 for cycles two and four, and 31,819 for cycle seven. Every cycle passes the energy audit with no gains, and the step CPU is 125.85 hours.",
+    "The snapshot check covers 179 steps finished since snapshots were turned on, and every one kept snapshots.",
+    "Every running job's summary shows no audit failures and no energy gains.",
+    "No claims were proposed, changed or under challenge. There was no instruction, since the line's timer started the run, so there were no Asked items.",
+    "program check passes, the latest approval is from Dec 2, and weekly CPU is 12 percent of budget. sequel-data is 4.4 GB against a 15 GB ceiling, and free disk is 46 GB against a 40 GB floor. tmp/ is empty, and the recent files outside the allowed folders belong to the harness and uv."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The line's 48-hour timer started the run at 09:21Z, and it lasted about ten minutes, using a few CPU-seconds locally and none on the cluster. It checked all nine running loops and answered the last review, and the machine limited nothing. The line now waits for the restarted Gamma 4.6 cycles and for the 7-day limits on Dec 14 and 15. The host runs Linux, so sleep can't be checked with pmset.",
+    "discrepancies": [
+      "The recorded end is 09:30:19Z, but the run's commit is at 09:31:43Z, about a minute and a half later. The Dec 10 review noted the same gap."
+    ]
+  }
+}
