@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-11",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "This line's 48-hour timer started the run, to check the crawling Gamma 4.6 cycles and the f* 0.27 loop's rerun sixth cycle at 4.55. None of the restarted 4.6 cycles at f* 0.38, 0.44 and 0.50 has finished after 86 to 96 CPU-hours. At 0.38 and 0.44 they now crawl at phase 0.80 to 0.83 of the cycle, when the plate is below its middle and accelerating upward. The f* 0.27 sixth cycle finished, and its loop goes on. No loop has reached its 7-day limit yet, so none needed continuing. The run also answered the checker's review: the claim that the f* 0.84 loop has 'no gap at the lower edge' depended on the cut-off, so it is replaced by what holds at any cut-off.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Are the rerun Gamma 4.6 cycles at f* 0.38, 0.44 and 0.50 finished, what have they cost, and do the loops still keep height snapshots?",
+   "what_was_done": "Read every loop's latest summary from the cluster mirror with the snapshot-check and rerun-cost scripts. Took the position in the cycle from the slow stretches the engine records.",
+   "result": "None finished. Counting only the restarted attempt, f* 0.38 has used about eighty-six CPU-hours, and 0.44 and 0.50 about ninety-six each. That leaves roughly two hundred hours before the three-hundred-hour mark that would falsify the earlier prediction for a loop. For the first time, two of them show slow stretches. At f* 0.44 there are thirteen, at phase 0.831 to 0.832 of the second cycle; at f* 0.38 there are ten, at phase 0.805. The stretches themselves took only a third of an hour of CPU. At f* 0.50 there is none, so its position in the cycle is unknown. The third cycle at f* 0.30, also at 4.6 going up, has run for more than eighty-four hours. All one hundred and seventy-nine steps that finished since snapshots were turned on kept them.",
+   "takeaway": "The crawl near Gamma 4.6 sits late in the cycle, in the quarter when the plate is below its middle position and pushing the layer upward at several g. That is the long-lasting-contact situation the program is about. Whether this cost is physics or comes from the nudge contact method is still untested. The three-hundred-hour test will fall after the 7-day limit, so these cycles will need continuing from their saves on Dec 14."
+  },
+  {
+   "experiment_id": "E0291",
+   "question": "Did the f* 0.27 loop's rerun sixth cycle at Gamma 4.55 going up finish?",
+   "what_was_done": "Read the step's summary and per-cycle energy checks from the mirror.",
+   "result": "Yes. Cycle six needed about five hundred and sixty thousand collisions per sphere, close to the earlier costly cycles two and four (about five hundred thousand each). Cycle seven was cheap (about thirty-two thousand), so the cost still alternates cycle to cycle. The step has seven of its twenty-five cycles done. Cycles six and seven, plus part of eight, took sixty-one CPU-hours together; the summary has no per-cycle CPU, so cycle six's own cost can't be separated. Every cycle passes the energy check.",
+   "takeaway": "The step that lost its first attempt at cycle six to the 7-day limit has now passed it. Whether the step keeps its snapshots can only be checked when it completes."
+  },
+  {
+   "experiment_id": "E0293",
+   "question": "Checker's challenge: does the f* 0.84 'no gap between the ways up and down at the lower pattern edge' hold apart from the patterned cut-off?",
+   "what_was_done": "Tabulated the band variance of both directions at every Gamma from 2.0 to 4.5, from the survey already made. Found where the lowest patterned step falls on each branch for cut-offs from 0.10 to 0.20. Nothing new was run.",
+   "result": "It does not hold apart from the cut-off. The variance changes smoothly in both directions with no jump, and the edges match only at 0.14 and 0.15. With other cut-offs, the way down ends one to three steps above where the way up starts. What holds at every cut-off: from Gamma 3.15 to 3.95, the way down has 70 to 93 percent of the way up's height variation (median 88). Going down, 4.45 to 4.15 is a square undulation the size of the box, too weak to count as patterned. From 4.1 to 4.0 it is a weak pattern twenty sphere diameters across, which grows into the patterned range at 3.95.",
+   "takeaway": "At f* 0.84 the way down shows no pattern outliving its onset; if anything it is slightly weaker. This is one seed and one contact method, so it stays provisional. The line's state now says this, without 'no gap'."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When the loops are continued at their 7-day limits (Dec 14 to 15), record for each crawling Gamma 4.6 cycle the phase it had reached, from its slow stretches, so the next attempt's position can be compared.",
+   "rationale": "The crawl now has a measured place in the cycle at two frequencies. Watching whether it moves, and how fast, is the cheapest way to estimate when these cycles finish."
+  },
+  {
+   "direction": "Look at the saved state of the f* 0.44 Gamma 4.6 cycle during its crawl at phase 0.83: which spheres take part in the tiny collisions, and are they resting on the plate or in a stack?",
+   "rationale": "It would show whether the crawl is the plate-contact case the nudge targets or particle stacks, which bears on whether the cost is physics or the method. It is not asked, so it goes here."
+  },
+  {
+   "direction": "Label each remaining loop with the survey script as soon as its way down is complete, and redraw the pinned diagram each time.",
+   "rationale": "Carried from the last run: it costs seconds and fills in the way down on the diagram Chris asked for."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1185.1,
+   "limit": 10000,
+   "note": "From program check at 09:22Z: CPU-hours of program jobs that ended in the last 7 days (all lines). Running jobs are not counted. Below 50%."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100,
+   "note": "Nothing heavy ran locally: the frozen tests (38 s) and small scripts. No cluster job was submitted or collected."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-11T09:21:00Z",
+  "actual_start": "2026-12-11T09:21:10Z",
+  "ended": "2026-12-11T09:30:19Z",
+  "interruptions": [],
+  "cpu_hours": 0.02,
+  "cpu_hours_note": "Local only: the frozen engine tests (74 passed in 38 s) and reading scripts, from their run times. No cluster job ran for this session.",
+  "cores_available": 2,
+  "cores_note": "The pod's CPU quota is 2 cores (B0022); uptime is not installed; /proc/loadavg read 3.34 2.91 2.55 on the machine's 40 cores.",
+  "disk_free_gb": {
+   "start": 46,
+   "end": 46
+  },
+  "disk_note": "Home disk 46 GB free (floor 40); sequel-data 4.4 GB (ceiling 15). The host is Linux, so pmset sleep logs can't be read.",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Nine nudge loops are running on Hatteras with snapshots. Their 7-day limits fall about Dec 14 19:56 to 20:30Z, and about Dec 15 20:07Z for f* 0.27."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

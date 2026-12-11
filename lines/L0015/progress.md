@@ -81,7 +81,7 @@ written and the pace through the cycle cannot be read from the summary.
 | f* | job | input | started | where it starts |
 |---|---|---|---|---|
 | 0.27 | 168682 | A1044 | Dec 8 20:07Z | 4.55 up, cycle 6 (rerun from end-of-cycle-5 save; E0204 job 167224 ended TIMEOUT Dec 8 19:53Z, lost ~26.3 h of cycle 6) |
-| 0.30 | 168553 | A1042 | Dec 7 20:30Z | 4.6 cycle 3 |
+| 0.30 | 168553 | A1042 | Dec 7 20:30Z | 4.6 cycle 3 (still in it Dec 11, ~84 h) |
 | 0.33 | 168546 | A1036 | Dec 7 20:05Z | 5.05 cycle 22 |
 | 0.38 | 168548 | A1037 | Dec 7 20:10Z | 4.6 cycle 2 (restarted attempt) |
 | 0.44 | 168544 | A1034 | Dec 7 19:56Z | 4.6 cycle 2 (restarted), 166.8 CPU-h on counter |
@@ -155,6 +155,26 @@ way up <= 4.5 ran on the Mac, so compare collisions there, not CPU-h). (2) D0302
 D0301: skip is for consistency with f* 0.27; a rerun from 4.6 is not a replay and might
 complete. (3) weekly CPU: report program check's figure.
 
+## 48-hour check (Dec 11 09:21Z run, timer)
+
+evidence/E0291/check-20261211.json, rerun-cost-20261211.json, rerun-phase-20261211.json,
+f027-20261211.json. Restarted 4.6 cycles, own CPU (none finished): 0.38 85.78 h (250 saves),
+0.44 96.06 h (282), 0.50 95.89 h (280); headroom to 300 h 204-214 h, so the 300 h test falls after
+the 7-day limit. NEW: slow stretches now recorded at 0.44 (13, phase 0.8311-0.8323 of the second
+cycle) and 0.38 (10, phase 0.8048-0.8050): the crawl is in the last quarter, plate below middle
+and accelerating upward (z_p = A sin(omega t)). 0.50 none, position unknown. f* 0.30 third 4.6
+cycle: step CPU 92.34 h vs 8.09 at cancel (~84 h on that cycle), no slow stretch.
+f* 0.27 4.55 up: cycle 6 FINISHED (560,498 collisions/sphere vs 497,986 and 485,648 for cycles
+2 and 4), cycle 7 cheap (31,819); 7 cycles done, step 125.85 h, 60.93 h since end of cycle 5
+(cycle 6 alone not separable: no per-cycle CPU); audit clean. Its snapshots become checkable
+when the step completes (18 cycles to go). 179 steps finished since the switch, all with snapshots.
+Checker Dec 10 review answered: tools/l0015_branch_variance.py ->
+evidence/E0293/f084-band-variance-20261211.json (both branches' band variance, edges at cut-offs
+0.10-0.20: edge moves 3.0-3.35 down vs 2.95-3.3 up; down/up 0.70-0.93, median 0.88, 3.15-3.95).
+State no longer says 'no gap'. Down 4.45-4.15 = squares box mode (psi4 0.80-0.94), 4.1-4.0 =
+wavelength 20. 'only that step' fixed (4.5 down had one save). T0128's latest definition (L0029,
+Dec 10) is grapenuts-only; L0029's review asks L0029 to fix it; this line wrote around it.
+
 ## Relabelling (D0297 step 4, still to do)
 
 Asked Chris Dec 8 (question, default if unanswered): does the way down from
@@ -176,13 +196,13 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 1. (done Dec 8) snapshots and resumes confirmed.
 2. (done Dec 8 20:07Z) f* 0.27 continued under E0291 as job 168682 from A1044
    (evidence/E0204/limit-20261208.json); resume confirmed Dec 8 20:33Z (cycle 5,
-   65.26 h, 1 save inside cycle 6). Dec 9 09:1xZ: cycle 6 at 12.79 h own, 38 saves
-   (evidence/E0291/f027-20261209.json). Still to check: cycle 6 finishes and the
-   step's snapshots are kept.
+   65.26 h, 1 save inside cycle 6). Cycle 6 finished by Dec 11 (see above). Still to
+   check: the step's snapshots are kept when it completes.
 3. Relabel the steps without snapshots; redraw the pinned diagram.
 4. Follow 0.38/0.44/0.50 restarted Gamma 4.6 cycles: rerun
-   tools/l0015_snapshot_check.py then tools/l0015_rerun_cost.py (timer set
-   for Dec 11 ~09:10Z). Dec 9 09:09Z (evidence/E0291/check-20261209.json,
+   tools/l0015_snapshot_check.py then tools/l0015_rerun_cost.py, and the slow-stretch
+   phase (as evidence/E0291/rerun-phase-20261211.json); also f* 0.30's third 4.6 cycle.
+   Timer set for Dec 13 ~09:26Z. Dec 11 figures in the section above. Dec 9 09:09Z (evidence/E0291/check-20261209.json,
    rerun-cost-20261209.json): own CPU 0.38 37.94 h, 0.44 47.82 h, 0.50 47.93 h;
    none finished, no slow stretch. 172 steps finished since the switch, all with
    snapshots. 0.33 (5.05 down) and 0.74 (4.75 down) have been to 7.0 and back down;
@@ -228,5 +248,6 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 - `tools/l0015_snapshot_check.py OUT evidence/E0291/resume-check-20261207.json MIRROR/E0291`
 - `tools/l0015_rerun_cost.py OUT CHECK.json` (own CPU of restarted cycles)
 - `tools/l0015_updown_costs.py OUT RAMP GAMMAS LOOP_DIR G,G` (up vs down step cost, per-cycle events)
+- `tools/l0015_branch_variance.py OUT SURVEY [GMIN GMAX]` (band variance up vs down, edges by cut-off)
 - `tools/l0015_pattern_diagram.py` (the pinned file), `tools/l0013_phase_survey.py`
 - `tools/l0015_subcycle_test.py` (E0287), `tools/l0015_save_cost_test.py` (E0289)
