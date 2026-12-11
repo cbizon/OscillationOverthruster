@@ -1,0 +1,531 @@
+{
+ "what": "Dec 11 check that each E0294 continuation runs and saves inside a cycle, and f* 0.74's cost per Gamma step on its way up.",
+ "sources": [
+  "mirror/E0294 synced by `program jobs` at about 08:45Z and 09:12Z Dec 11",
+  "tools/l0029_save_snapshot.py (two snapshots)",
+  "tools/l0029_save_excess.py (newest save vs the cost of completed cycles)"
+ ],
+ "first_snapshot_utc": "2026-12-11T08:47:49Z",
+ "second_snapshot_utc": "2026-12-11T09:12:28Z",
+ "reading": "A save inside a cycle shows as CPU rising with completed cycles unchanged between snapshots (summary.json is rewritten only at a save), or as a newest save whose CPU far exceeds what its completed cycles cost. Between snapshots: f* 0.65 and 0.84. Newest save far past its completed cycles: f* 0.27 (44 x) and 0.30 (87 x), both one cheap cycle into Gamma 4.55. For 0.33-0.57 the excess (0.26-0.86 x) is within what a rising per-collision rate could give, so it is not proof by itself; those five had saved inside a cycle on Dec 10 (0.38-0.57 at 09:10Z in evidence/E0294-resume-check-2026-12-10-0910Z.json, 0.33 seen by the checker at 09:18Z). f* 0.74 is now in cheap cycles (about 40 CPU s), so its saves come at cycle ends and no save inside a cycle is needed.",
+ "rows": [
+  {
+   "f_star": 0.27,
+   "gamma": 4.55,
+   "first": {
+    "step": "step-031-g4.55",
+    "cycles_completed": 1,
+    "cpu_seconds": 28152.8,
+    "summary_mtime_utc": "2026-12-11T06:18:21Z"
+   },
+   "second": {
+    "step": "step-031-g4.55",
+    "cycles_completed": 1,
+    "cpu_seconds": 28152.8,
+    "summary_mtime_utc": "2026-12-11T06:18:21Z"
+   },
+   "saved_inside_a_cycle_between_snapshots": false,
+   "newest_save_excess": {
+    "cpu_seconds_at_save": 28152.8,
+    "estimated_cpu_s_of_completed_cycles": 626.2,
+    "excess_cpu_s": 27526.6,
+    "excess_over_estimate": 43.96,
+    "rate_from_step_gamma": 4.5
+   },
+   "engine_commit": "6424052",
+   "worst_referee_residual": 0.003,
+   "energy_gains": 0
+  },
+  {
+   "f_star": 0.3,
+   "gamma": 4.55,
+   "first": {
+    "step": "step-031-g4.55",
+    "cycles_completed": 1,
+    "cpu_seconds": 35619.9,
+    "summary_mtime_utc": "2026-12-11T07:30:08Z"
+   },
+   "second": {
+    "step": "step-031-g4.55",
+    "cycles_completed": 1,
+    "cpu_seconds": 35619.9,
+    "summary_mtime_utc": "2026-12-11T07:30:08Z"
+   },
+   "saved_inside_a_cycle_between_snapshots": false,
+   "newest_save_excess": {
+    "cpu_seconds_at_save": 35619.9,
+    "estimated_cpu_s_of_completed_cycles": 405.4,
+    "excess_cpu_s": 35214.5,
+    "excess_over_estimate": 86.87,
+    "rate_from_step_gamma": 4.5
+   },
+   "engine_commit": "6424052",
+   "worst_referee_residual": 0.0023,
+   "energy_gains": 0
+  },
+  {
+   "f_star": 0.33,
+   "gamma": 4.55,
+   "first": {
+    "step": "step-031-g4.55",
+    "cycles_completed": 9,
+    "cpu_seconds": 358424.0,
+    "summary_mtime_utc": "2026-12-11T08:04:22Z"
+   },
+   "second": {
+    "step": "step-031-g4.55",
+    "cycles_completed": 9,
+    "cpu_seconds": 358424.0,
+    "summary_mtime_utc": "2026-12-11T08:04:22Z"
+   },
+   "saved_inside_a_cycle_between_snapshots": false,
+   "newest_save_excess": {
+    "cpu_seconds_at_save": 358424.0,
+    "estimated_cpu_s_of_completed_cycles": 261863.3,
+    "excess_cpu_s": 96560.7,
+    "excess_over_estimate": 0.37,
+    "rate_from_step_gamma": 4.5
+   },
+   "engine_commit": "6424052",
+   "worst_referee_residual": 0.0288,
+   "energy_gains": 0
+  },
+  {
+   "f_star": 0.38,
+   "gamma": 4.55,
+   "first": {
+    "step": "step-031-g4.55",
+    "cycles_completed": 11,
+    "cpu_seconds": 223161.2,
+    "summary_mtime_utc": "2026-12-11T08:29:05Z"
+   },
+   "second": {
+    "step": "step-031-g4.55",
+    "cycles_completed": 11,
+    "cpu_seconds": 223161.2,
+    "summary_mtime_utc": "2026-12-11T08:29:05Z"
+   },
+   "saved_inside_a_cycle_between_snapshots": false,
+   "newest_save_excess": {
+    "cpu_seconds_at_save": 223161.2,
+    "estimated_cpu_s_of_completed_cycles": 177788.4,
+    "excess_cpu_s": 45372.8,
+    "excess_over_estimate": 0.26,
+    "rate_from_step_gamma": 4.5
+   },
+   "engine_commit": "6424052",
+   "worst_referee_residual": 0.031,
+   "energy_gains": 0
+  },
+  {
+   "f_star": 0.44,
+   "gamma": 4.6,
+   "first": {
+    "step": "step-032-g4.6",
+    "cycles_completed": 17,
+    "cpu_seconds": 260788.6,
+    "summary_mtime_utc": "2026-12-11T08:29:36Z"
+   },
+   "second": {
+    "step": "step-032-g4.6",
+    "cycles_completed": 17,
+    "cpu_seconds": 260788.6,
+    "summary_mtime_utc": "2026-12-11T08:29:36Z"
+   },
+   "saved_inside_a_cycle_between_snapshots": false,
+   "newest_save_excess": {
+    "cpu_seconds_at_save": 260788.6,
+    "estimated_cpu_s_of_completed_cycles": 206628.1,
+    "excess_cpu_s": 54160.5,
+    "excess_over_estimate": 0.26,
+    "rate_from_step_gamma": 4.55
+   },
+   "engine_commit": "6424052",
+   "worst_referee_residual": 0.0096,
+   "energy_gains": 0
+  },
+  {
+   "f_star": 0.5,
+   "gamma": 4.6,
+   "first": {
+    "step": "step-032-g4.6",
+    "cycles_completed": 2,
+    "cpu_seconds": 37042.7,
+    "summary_mtime_utc": "2026-12-11T08:04:03Z"
+   },
+   "second": {
+    "step": "step-032-g4.6",
+    "cycles_completed": 2,
+    "cpu_seconds": 37042.7,
+    "summary_mtime_utc": "2026-12-11T08:04:03Z"
+   },
+   "saved_inside_a_cycle_between_snapshots": false,
+   "newest_save_excess": {
+    "cpu_seconds_at_save": 37042.7,
+    "estimated_cpu_s_of_completed_cycles": 19953.1,
+    "excess_cpu_s": 17089.6,
+    "excess_over_estimate": 0.86,
+    "rate_from_step_gamma": 4.55
+   },
+   "engine_commit": "6424052",
+   "worst_referee_residual": 0.0279,
+   "energy_gains": 0
+  },
+  {
+   "f_star": 0.57,
+   "gamma": 4.6,
+   "first": {
+    "step": "step-032-g4.6",
+    "cycles_completed": 6,
+    "cpu_seconds": 148000.2,
+    "summary_mtime_utc": "2026-12-11T08:03:12Z"
+   },
+   "second": {
+    "step": "step-032-g4.6",
+    "cycles_completed": 6,
+    "cpu_seconds": 148000.2,
+    "summary_mtime_utc": "2026-12-11T08:03:12Z"
+   },
+   "saved_inside_a_cycle_between_snapshots": false,
+   "newest_save_excess": {
+    "cpu_seconds_at_save": 148000.2,
+    "estimated_cpu_s_of_completed_cycles": 107190.2,
+    "excess_cpu_s": 40810.0,
+    "excess_over_estimate": 0.38,
+    "rate_from_step_gamma": 4.55
+   },
+   "engine_commit": "6424052",
+   "worst_referee_residual": 0.0284,
+   "energy_gains": 0
+  },
+  {
+   "f_star": 0.65,
+   "gamma": 4.6,
+   "first": {
+    "step": "step-032-g4.6",
+    "cycles_completed": 12,
+    "cpu_seconds": 216425.9,
+    "summary_mtime_utc": "2026-12-11T08:29:53Z"
+   },
+   "second": {
+    "step": "step-032-g4.6",
+    "cycles_completed": 12,
+    "cpu_seconds": 218038.8,
+    "summary_mtime_utc": "2026-12-11T08:56:53Z"
+   },
+   "saved_inside_a_cycle_between_snapshots": true,
+   "newest_save_excess": {
+    "cpu_seconds_at_save": 218038.8,
+    "estimated_cpu_s_of_completed_cycles": 183242.2,
+    "excess_cpu_s": 34796.5,
+    "excess_over_estimate": 0.19,
+    "rate_from_step_gamma": 4.55
+   },
+   "engine_commit": "6424052",
+   "worst_referee_residual": 0.0294,
+   "energy_gains": 0
+  },
+  {
+   "f_star": 0.74,
+   "gamma": 6.35,
+   "first": {
+    "step": "step-065-g6.25",
+    "cycles_completed": 24,
+    "cpu_seconds": 981.8,
+    "summary_mtime_utc": "2026-12-11T08:46:19Z"
+   },
+   "second": {
+    "step": "step-067-g6.35",
+    "cycles_completed": 12,
+    "cpu_seconds": 483.4,
+    "summary_mtime_utc": "2026-12-11T09:12:12Z"
+   },
+   "saved_inside_a_cycle_between_snapshots": false,
+   "newest_save_excess": {
+    "cpu_seconds_at_save": 483.4,
+    "estimated_cpu_s_of_completed_cycles": 481.1,
+    "excess_cpu_s": 2.3,
+    "excess_over_estimate": 0.0,
+    "rate_from_step_gamma": 6.3
+   },
+   "engine_commit": "6424052",
+   "worst_referee_residual": 0.0167,
+   "energy_gains": 0
+  },
+  {
+   "f_star": 0.84,
+   "gamma": 4.7,
+   "first": {
+    "step": "step-034-g4.7",
+    "cycles_completed": 24,
+    "cpu_seconds": 131518.2,
+    "summary_mtime_utc": "2026-12-11T08:37:01Z"
+   },
+   "second": {
+    "step": "step-034-g4.7",
+    "cycles_completed": 24,
+    "cpu_seconds": 132983.3,
+    "summary_mtime_utc": "2026-12-11T09:01:31Z"
+   },
+   "saved_inside_a_cycle_between_snapshots": true,
+   "newest_save_excess": {
+    "cpu_seconds_at_save": 132983.3,
+    "estimated_cpu_s_of_completed_cycles": 125990.7,
+    "excess_cpu_s": 6992.7,
+    "excess_over_estimate": 0.06,
+    "rate_from_step_gamma": 4.65
+   },
+   "engine_commit": "6424052",
+   "worst_referee_residual": 0.0516,
+   "energy_gains": 0
+  }
+ ],
+ "f_star_0.74_steps_from_4.6": [
+  {
+   "gamma": 4.6,
+   "cycles": 25,
+   "cpu_s_per_cycle": 3662,
+   "worst_referee_residual": 0.018,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 4.65,
+   "cycles": 25,
+   "cpu_s_per_cycle": 3544,
+   "worst_referee_residual": 0.022,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 4.7,
+   "cycles": 25,
+   "cpu_s_per_cycle": 2787,
+   "worst_referee_residual": 0.031,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 4.75,
+   "cycles": 25,
+   "cpu_s_per_cycle": 1895,
+   "worst_referee_residual": 0.038,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 4.8,
+   "cycles": 25,
+   "cpu_s_per_cycle": 1211,
+   "worst_referee_residual": 0.043,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 4.85,
+   "cycles": 25,
+   "cpu_s_per_cycle": 564,
+   "worst_referee_residual": 0.047,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 4.9,
+   "cycles": 25,
+   "cpu_s_per_cycle": 339,
+   "worst_referee_residual": 0.046,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 4.95,
+   "cycles": 25,
+   "cpu_s_per_cycle": 236,
+   "worst_referee_residual": 0.046,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.0,
+   "cycles": 25,
+   "cpu_s_per_cycle": 211,
+   "worst_referee_residual": 0.045,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.05,
+   "cycles": 25,
+   "cpu_s_per_cycle": 178,
+   "worst_referee_residual": 0.047,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.1,
+   "cycles": 25,
+   "cpu_s_per_cycle": 173,
+   "worst_referee_residual": 0.042,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.15,
+   "cycles": 25,
+   "cpu_s_per_cycle": 143,
+   "worst_referee_residual": 0.038,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.2,
+   "cycles": 25,
+   "cpu_s_per_cycle": 133,
+   "worst_referee_residual": 0.04,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.25,
+   "cycles": 25,
+   "cpu_s_per_cycle": 115,
+   "worst_referee_residual": 0.036,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.3,
+   "cycles": 25,
+   "cpu_s_per_cycle": 91,
+   "worst_referee_residual": 0.032,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.35,
+   "cycles": 25,
+   "cpu_s_per_cycle": 72,
+   "worst_referee_residual": 0.025,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.4,
+   "cycles": 25,
+   "cpu_s_per_cycle": 70,
+   "worst_referee_residual": 0.023,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.45,
+   "cycles": 25,
+   "cpu_s_per_cycle": 62,
+   "worst_referee_residual": 0.019,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.5,
+   "cycles": 25,
+   "cpu_s_per_cycle": 62,
+   "worst_referee_residual": 0.019,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.55,
+   "cycles": 25,
+   "cpu_s_per_cycle": 57,
+   "worst_referee_residual": 0.019,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.6,
+   "cycles": 25,
+   "cpu_s_per_cycle": 55,
+   "worst_referee_residual": 0.018,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.65,
+   "cycles": 25,
+   "cpu_s_per_cycle": 53,
+   "worst_referee_residual": 0.018,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.7,
+   "cycles": 25,
+   "cpu_s_per_cycle": 51,
+   "worst_referee_residual": 0.018,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.75,
+   "cycles": 25,
+   "cpu_s_per_cycle": 49,
+   "worst_referee_residual": 0.017,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.8,
+   "cycles": 25,
+   "cpu_s_per_cycle": 49,
+   "worst_referee_residual": 0.017,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.85,
+   "cycles": 25,
+   "cpu_s_per_cycle": 48,
+   "worst_referee_residual": 0.017,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.9,
+   "cycles": 25,
+   "cpu_s_per_cycle": 48,
+   "worst_referee_residual": 0.017,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 5.95,
+   "cycles": 25,
+   "cpu_s_per_cycle": 45,
+   "worst_referee_residual": 0.017,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 6.0,
+   "cycles": 25,
+   "cpu_s_per_cycle": 44,
+   "worst_referee_residual": 0.017,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 6.05,
+   "cycles": 25,
+   "cpu_s_per_cycle": 43,
+   "worst_referee_residual": 0.016,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 6.1,
+   "cycles": 25,
+   "cpu_s_per_cycle": 43,
+   "worst_referee_residual": 0.016,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 6.15,
+   "cycles": 25,
+   "cpu_s_per_cycle": 43,
+   "worst_referee_residual": 0.016,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 6.2,
+   "cycles": 25,
+   "cpu_s_per_cycle": 41,
+   "worst_referee_residual": 0.016,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 6.25,
+   "cycles": 25,
+   "cpu_s_per_cycle": 41,
+   "worst_referee_residual": 0.017,
+   "energy_gains": 0
+  },
+  {
+   "gamma": 6.3,
+   "cycles": 25,
+   "cpu_s_per_cycle": 41,
+   "worst_referee_residual": 0.017,
+   "energy_gains": 0
+  }
+ ],
+ "excess_method": "Was each loop's newest saved state taken inside a cycle?  (E0294 save check)\n\nFor the newest step summary of each E0294 loop: CPU s at the save minus the CPU s its\ncompleted cycles would cost at the previous finished step's rate (CPU s per collision-\nper-sphere times the collisions per sphere of the completed cycles, from audit.json).\nA large positive excess means the save was written partway into the next cycle, since\nsummary.json is rewritten only at a save.  Rate differences between steps make this an\nestimate; read only excesses that are large compared with the completed cycles' cost.\nusage: python3 tools/l0029_save_excess.py OUT.json [MIRROR_DIR]\n"
+}
