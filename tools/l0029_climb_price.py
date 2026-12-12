@@ -114,11 +114,19 @@ def scenario(kind, g_now, c_now, factor, above, just_started=False):
     return sorted(d.items())
 
 
+TOP_STEPS = 81   # steps 3.0, 3.05, ..., 7.0 (D0280 order): a loop with this many finished has turned
+
+
 def main(prog, out):
     rows = json.load(open(prog))["rows"]
     res = []
+    past_top = []
     for r in rows:
         f = r["f_star"]
+        if r["holds_finished"] >= TOP_STEPS:
+            # this loop has already climbed to 7.0 and turned down: no climb left to price
+            past_top.append(f)
+            continue
         holds = [h for h in r["last_holds"] if h["cycles_completed"] >= 2]
         cur = holds[-1]
         prev = holds[-2]
@@ -157,7 +165,7 @@ def main(prog, out):
                     "factor_used": round(factor, 2), "scenarios": out_s})
     tot = {k: round(sum(x["scenarios"][k]["cpu_hours_to_gamma_7"] for x in res)) for k in SCEN}
     json.dump({"source": prog, "method": __doc__.strip(), "anchors_above_5": ABOVE,
-               "loops": res, "total_cpu_hours_rest_of_climb": tot,
+               "loops": res, "loops_past_top_not_priced": past_top, "total_cpu_hours_rest_of_climb": tot,
                "longest_loop_days": {k: max(x["scenarios"][k]["days_to_gamma_7_one_core"] for x in res) for k in tot}},
               open(out, "w"), indent=1)
     print("wrote", out, tot)

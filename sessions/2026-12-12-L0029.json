@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-12",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to follow the cost of the ten running loops. Coming down from Gamma 7.0, f* 0.74 costs what it cost at the same Gamma going up (within 7 percent at almost every step), so its costly stretch looks to be returning where it was; f* 0.84 got cheaper at Gamma 4.75 after two level steps. The three slowest loops (f* 0.27, 0.30, 0.33) now cost about 12 to 17 CPU hours a cycle and, with 0.50 and 0.57, won't finish their current step before the jobs' Dec 15 limit.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "How is the cost per cycle of the ten continued loops moving, and does f* 0.74's cost on the way down from Gamma 7.0 match the way up?",
+   "what_was_done": "Collected the small copied files of the ten running jobs, reran the step-to-step cost trend, the price of the rest of the climb and its comparison with yesterday's price, and wrote a new tool that sets each step on the way down beside the same Gamma on the way up. Took two looks at each loop's newest save to measure how long the slowest loops go between saves.",
+   "result": "At f* 0.74 the descent from Gamma 6.95 to 4.9 cost between 0.97 and 1.06 times the climb at the same Gamma, except at Gamma 5.1 to 5.3, where going down was cheaper (0.6 to 0.8 times); at 4.9 both ways cost about 335 CPU seconds a cycle. f* 0.84's step at 4.75 costs 0.78 times its 4.7 step. The other loops still rise 2.5 to 3.5 times a step (f* 0.38 to 0.65); f* 0.33 costs about 44,000 CPU seconds a cycle at Gamma 4.55, thirteen times its previous step, and 0.27 and 0.30 price at about 57,000 to 61,000 from their first three cycles there. The rest of the climb now prices at about 5,000 to 88,000 CPU hours over six scenarios, about half as much again as yesterday. The longest time since a save seen was 3.3 hours (f* 0.33). The worst energy-audit miss rose to 6.1 percent (f* 0.84, all losses, no gains).",
+   "takeaway": "So far the slow stretch near Gamma 4.5 has no hysteresis in cost at f* 0.74: whatever makes a cycle dear is set by Gamma, not by which way the loop is going; the next day's steps (4.85 to 4.6) test that where the cost was highest. The low frequencies are slower than ever and their current steps will cut across the Dec 15 limit, so the collapse reading at f* 0.33 will still rest on an unfinished step then. A cut at the limit can lose three or more hours in each of the slowest loops, once per five-day job."
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "The state wrongly says f* 0.33 has only just entered its new Gamma step, and drops the steepest cost rise in the line.",
+   "response": "State rewritten: f* 0.33 is named the dearest loop, about 44,000 CPU s (12 CPU hours) a cycle at Gamma 4.55, 13 times its partly costly Gamma 4.5 step; only 0.27 and 0.30 are described as early in the step (three cycles)."
+  },
+  {
+   "finding": "The plan to relabel the collapse 'when the jobs end' will again meet unfinished steps at f* 0.33, and probably at 0.27 and 0.30.",
+   "response": "`next` now says the Dec 15 end settles the finished Gamma 4.5 steps at f* 0.27 and 0.30, and that 0.33's Gamma 4.55 step will be relabelled as a partial step (about 182 CPU hours of it left against 71 hours to the limit; evidence/E0294-save-check-2026-12-12.json)."
+  },
+  {
+   "finding": "A save inside a cycle now protects the slowest loops much less than 'at most one slice' suggests: f* 0.27 went more than three hours without a save.",
+   "response": "Time since the newest save measured per loop at 09:31Z (lower bounds on the gap, the mirror shows only the newest save): 3.3 h at f* 0.33, 2.1 h at 0.57, 1.75 h at 0.27, 1.65 h at 0.50, under 1 h elsewhere; with Dec 11's 3.1 h at 0.27. Progress notes now give the possible loss per limit as three or more hours in each slowest loop."
+  },
+  {
+   "finding": "The state's second statement says the box-wide wave is 'still growing' at f* 0.74, but that reading stops near Gamma 4.8 and the loop is now at Gamma 6.4.",
+   "response": "State now says it was still growing up to Gamma 4.8 at f* 0.74 and nothing has measured it higher."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Pattern survey of f* 0.74's top and descent when its job ends: compare band variance on the way down with the way up at Gamma 4.5 to 5.3.",
+   "rationale": "Cost going down matches cost going up except at 5.1 to 5.3; the pattern there is where hysteresis would show, and it is the one loop that will have both directions by Dec 15."
+  },
+  {
+   "direction": "Write each save's time and CPU into a small log the mirror copies, in the next continuation.",
+   "rationale": "Only the newest save is visible now, so the gap between saves (and the loss a limit can cause, three hours or more at the slowest loops) can only be bounded from snapshots."
+  },
+  {
+   "direction": "Timing split of one costly cycle (springs versus hard collisions).",
+   "rationale": "The state's 'most of the cost is plausibly in springs' is still unmeasured; slowest loops now cost 12 to 17 CPU hours a costly cycle."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 631.4,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  }
+ },
+ "budget_note": "Weekly CPU 6 percent (program check). No new jobs this run; the ten Hatteras loops use about 240 CPU hours a day between them.",
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-12T09:25:50Z",
+  "scheduled_start_note": "The timer was set for about Dec 12 09:15Z; the firing time is not recorded here, so the time noted at start is used.",
+  "actual_start": "2026-12-12T09:25:50Z",
+  "ended": "2026-12-12T09:32:10Z",
+  "interruptions": [],
+  "interruptions_note": "None seen. pmset is not available in this container.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: seconds of report scripts. No new Hatteras jobs.",
+  "cores_available": 36,
+  "cores_note": "40 processors minus a load average of about 3.4 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 46,
+   "end": 46
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras: nine at Gamma 4.55 to 4.75 of the first climb, f* 0.74 at 4.85 coming down; 5-day limit about Dec 15 08:10-08:22Z."
+   }
+  ],
+  "limits_hit": "Relabelling and redrawing the pinned plots wait for the jobs to end: the height fields of running jobs can't be fetched."
+ }
+}

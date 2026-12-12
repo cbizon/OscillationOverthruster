@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-12",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's main new result can be trusted: coming down from Gamma 7.0, a cycle at f* 0.74 costs what it cost at the same Gamma going up. I rebuilt it from the mirror and every ratio matches. Two things need correcting. First, the per-cycle prices for the slowest loops count the CPU of an unfinished cycle as if it belonged to the finished ones, so they are too high. The worst case is f* 0.30's 61,000 CPU seconds a cycle, which is built from three finished cycles and is perhaps twice the true figure. Second, the reading that cost 'is set by Gamma, not by which way the loop is going' goes further than the data: on the way down, the costly cycles have more collisions and the cheap cycles fewer at almost every Gamma, even where the CPU cost agrees.",
+ "findings": [
+  {
+   "title": "The per-cycle prices of steps that have only just started are too high, most of all f* 0.30's 61,000 CPU seconds a cycle.",
+   "detail": "The parity-balanced price divides the step's CPU, taken at its newest save, by the collisions of its finished cycles only. The loops now save partway through a cycle, so the CPU of the unfinished cycle is counted against too few collisions. That shows up as CPU seconds per collision-per-sphere. On finished costly steps it is 1.6 to 2.5 at every frequency. On the running steps it is 4.77 at f* 0.30 (three cycles), 3.69 at 0.33, 3.52 at 0.50, 3.40 at 0.57 and 2.98 at 0.27 (evidence/E0294-progress-2026-12-12.json). The line's own save check gives f* 0.30's save an excess of 1.4 times its finished cycles' estimated cost (evidence/E0294-save-check-2026-12-12.json). At a rate of 2.5, f* 0.30's step would price at about 32,000 CPU seconds a cycle, not 61,000, and 0.33's at about 30,000, not 44,000. So the 13-fold rise at f* 0.33, the '12 to 17 CPU hours a cycle', and the climb price's rise to 5,000 to 88,000 CPU hours (half as much again as yesterday) are all upper bounds. The verdict that five loops won't finish their current step by Dec 15 still holds even at the lower rate. For example, 0.50 needs about 127 CPU hours and 0.57 about 100, against about 71 hours left.",
+   "action": "Price running steps either from the finished cycles' collisions at the last finished step's CPU-per-collision rate, or from the CPU between two saves that both fall on cycle ends. Mark prices built on fewer than about six cycles as upper bounds in the state and the climb price."
+  },
+  {
+   "title": "'Whatever makes a cycle dear is set by Gamma, not by which way the loop is going' overreads the up-and-down match at f* 0.74.",
+   "detail": "Rerunning tools/l0029_up_down.py reproduces the CPU ratios: 0.97 to 1.06 everywhere except Gamma 5.1 to 5.3. The same file also shows collision counts. There are 37 finished descending steps outside 5.1 to 5.3. At 31 of them the costly cycle has at least 5 percent more collisions per sphere going down (up to 16 percent more at 4.9 and 5.0). At 35 of them the cheap cycle has fewer. The layer's two-cycle contrast is therefore stronger on the way down, and the CPU cost matches only because the CPU per collision differs. That is a difference by direction in the state itself, which is the thing this line exists to find.",
+   "action": "Say 'the CPU cost per cycle matches the way up' and add that the two-cycle contrast in collisions is larger going down. Then check the band variance at the same steps when the job ends, as the first proposed direction already plans."
+  },
+  {
+   "title": "The note calls about 12 CPU hours 'a costly cycle' when it is the average over the two kinds of cycle.",
+   "detail": "The 44,000 CPU seconds (12 hours) for f* 0.33 averages a costly and a cheap cycle. At the recorded CPU per collision, a costly cycle there runs about 27,000 collisions per sphere, so it costs well over 12 hours. The line note and the third proposed direction say 'a costly cycle'. The headline correctly says 'a cycle'.",
+   "action": "Say 'a cycle, averaged over costly and cheap' in the next note."
+  },
+  {
+   "title": "The state has grown to about 500 words and carries progress-note detail.",
+   "detail": "The six statements total 507 words, up from 445 on Dec 11. They include step counts ('31 to 35 of 213'), the spring and collision rise factors, per-step ratios, and a list of the audit's Gamma values. These belong in lines/L0029/progress.md. The state is meant to be a short synthesis.",
+   "action": "Cut each statement to its finding: the loops and their limit; the pattern collapse; the costly stretch and its cause; cost matching by direction at f* 0.74; the slowest loops and the price; and the audit."
+  }
+ ],
+ "checked": [
+  "The four findings from the Dec 11 review were each answered: the f* 0.33 statement, the partial-step plan, the gaps between saves, and the wave reading stopping at Gamma 4.8.",
+  "Rerunning tools/l0029_up_down.py on the mirror reproduces every f* 0.74 down-over-up ratio in the summary, including 335 CPU seconds both ways at Gamma 4.9.",
+  "f* 0.84's costly cycles fell from about 4,100 to about 3,000 collisions per sphere at Gamma 4.75, so its cheaper step is real and not an artefact of how it is priced.",
+  "The worst energy-audit miss is 6.1 percent (f* 0.84, Gamma 4.75), with no energy gains in any loop, as stated.",
+  "The times since the newest save (3.3 hours at f* 0.33, 2.1 at 0.57, 1.75 at 0.27, 1.65 at 0.50) match the save-check snapshots.",
+  "The change to the climb price, which skips loops that have turned at Gamma 7.0, is correct: f* 0.74 has finished 81 steps.",
+  "No claims were proposed or changed, no experiment was registered, and the line has no open claims.",
+  "program check passes, with no approval since Dec 2.",
+  "sequel-data is 4.4 GB against a 15 GB ceiling, 46 GB of disk is free against a 40 GB floor, and tmp/ is empty.",
+  "Nothing was written outside the program's folders beyond the harness's own files.",
+  "All ten loop jobs are still running on Hatteras, about 49 hours into their 5-day limit. I ran program jobs once, which refreshed the mirror and touched no job."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started this short monitoring run at about 09:26Z, and it was committed by 09:36Z, well inside its limit. It ran only report scripts locally and started no jobs. The only limit on the science was the real one it names: the height fields of running jobs can't be fetched, so the pinned plots wait for the jobs to end on Dec 15.",
+  "discrepancies": [
+   "'ended' is recorded as 09:32:10Z, but the run's commit is at 09:35:36Z.",
+   "pmset is not available in this container, so sleep and wake could not be checked by either the run or the checker. The load average (about 3 to 4 on 40 processors) matches the recorded cores."
+  ]
+ }
+}

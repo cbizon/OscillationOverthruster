@@ -251,6 +251,30 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   Note for L0015: T0128 (shared with L0015) was rewritten generally on
   Dec 11; its L0015 wording should still fit.
 
+- Dec 12 09:26Z run (started by this line's timer; summary
+  sessions/2026-12-12-L0029.json): all ten E0294 jobs RUNNING (2 days in).
+  New tools/l0029_up_down.py (same Gamma up vs down, balanced CPU s, costly
+  ev/sphere, springs) -> evidence/E0294-up-down-2026-12-12.json: f* 0.74
+  down/up 0.97-1.06 from 6.95 to 5.35 and 5.05-4.9 (4.9: 334.9 up, 334.6
+  down), 0.59-0.82 at 5.1-5.3. 0.84 at 4.75 0.78 x 4.7 (21 cycles). Others:
+  0.65 2.66, 0.57 3.35, 0.50 2.5 (4 cycles), 0.44 2.95 at 4.6; 0.38 3.51 at
+  4.55; 0.33 43,769 CPU s a cycle at 4.55 (13.3 x 4.5); 0.27 57,059 and 0.30
+  61,360 from 3 cycles. Progress evidence/E0294-progress-2026-12-12.json,
+  trend evidence/E0294-hold-trend-2026-12-12.json, price
+  evidence/E0294-climb-price-2026-12-12.json (4,982 / 8,400 / 10,953 /
+  26,970 / 30,945 / 87,936 CPU-h; climb_price now skips loops with >= 81
+  steps finished, i.e. turned at 7.0), cases vs Dec 11 price
+  evidence/E0294-cases-2026-12-12.json. Worst residual now 6.1% (0.84, 4.75,
+  costly cycles), no gains, no positive residual. save_snapshot and
+  save_excess now cope with a just-started step's stub summary.
+  Checker Dec 11 answered: state now has 0.33 as dearest; `next` says which
+  relabels the Dec 15 end settles (0.27, 0.30 finished 4.5 steps) and which
+  not (0.33's 4.55: ~182 CPU h left, 71 h to the limit); save gaps in
+  evidence/E0294-save-check-2026-12-12.json: at 09:31Z newest save 3.3 h
+  old at 0.33, 2.1 h at 0.57, 1.75 h at 0.27, 1.65 h at 0.50 (lower bounds
+  on the gap; Dec 11 0.27 >= 3.1 h). So a limit can lose 3+ hours in each
+  of the slowest loops; once per 5-day job. 0.74 now "was growing up to 4.8".
+
 ## Jobs in flight (Hatteras)
 
 - E0294 continuations (submitted 08:08-08:21Z Dec 10, 5-day limit, 8G, 1 CPU;
@@ -264,20 +288,25 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   same command; the copy step refuses if $ROBOROBO_OUT/loop exists), under
   E0294. A limit loses at most ~20 CPU min plus one 1/32 slice of a cycle
   (hours in costly cycles at 0.27, 0.33).
-- Wake timer set for ~Dec 12 09:15Z (follow cost trend; 0.74 descending).
+- At 09:31Z Dec 12: 0.84 at 4.75 c21; 0.74 coming down at 4.85 c1; 0.65,
+  0.57, 0.50, 0.44 at 4.6; 0.38, 0.33, 0.30, 0.27 at 4.55. Steps finishing
+  before the limit: 0.84, 0.44, 0.65, 0.38 yes; 0.27, 0.30, 0.33, 0.50, 0.57 no.
+- Wake timer set for ~Dec 13 09:11Z (follow cost trend; 0.74 descending
+  through 4.85-4.6; 0.84 falling).
 - E0274 (first 5-day jobs, 168196-168213) all ended TIMEOUT Dec 10.
 
 ## Next
 
-0. Relabel 0.27's and 0.30's finished Gamma 4.5 steps and 0.33's 4.55 step
-   (collapse read from unfinished steps) and redraw the pinned plots: needs
+0. Relabel 0.27's and 0.30's finished Gamma 4.5 steps (settles their
+   collapse reading) and 0.33's 4.55 step as a partial step (~10-16 of 25
+   cycles at Dec 15; still unsettled) and redraw the pinned plots: needs
    the E0294 artifacts, so at the Dec 15 job end (or earlier if a job ends).
    Survey jobs next to the data (`program submit --experiment E0294 --input
    A<artifact>:out/loop`), combine as in evidence/E0274-survey-2026-12-10.json,
    draw with tools/l0029_phase_diagram.py. The redraw then also shows 0.74's
    climb to 7.0 and start of descent.
 1. `program jobs`; report with `python3 tools/l0029_mirror_report.py loops
-   evidence/E0294-progress-DATE.json`, then hold_trend, climb_price,
+   evidence/E0294-progress-DATE.json`, then hold_trend, up_down, climb_price,
    case_check (against the previous price), save_snapshot / save_excess.
    Watch: 0.74 going down through Gamma 5.0-4.5 (does the costly
    stretch come back, at the same Gamma?); 0.84 after two level steps;

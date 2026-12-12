@@ -14,6 +14,12 @@ for job in sorted(glob.glob(mirror + "/hatteras-*")):
         continue
     p = steps[-1]
     s = json.load(open(p))
+    if "cycles_completed" not in s:
+        # a step that has just started: ramp.py writes a stub summary (no cycles yet)
+        prev = json.load(open(steps[-2]))
+        s = {"f_star": prev["f_star"], "gamma": s["ramp"]["gamma"], "outcome": "just started",
+             "cycles_completed": 0, "cpu_seconds": s.get("cpu_seconds", 0.0), "engine": prev["engine"],
+             "worst_referee_residual": 0.0, "energy_gains": 0}
     rows.append({"job": "E0294/" + os.path.basename(job), "f_star": s["f_star"], "gamma": s["gamma"],
                  "step": os.path.basename(os.path.dirname(p)), "outcome": s["outcome"],
                  "cycles_completed": s["cycles_completed"], "cpu_seconds": round(s["cpu_seconds"], 1),
