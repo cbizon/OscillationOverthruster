@@ -298,6 +298,21 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), coming down at f\* 0.74 the cost per cycle matches the way up at the same Gamma; 0.84 gets cheaper; the slowest loops cost 12 CPU hours a costly cycle (ran Dec 12 09:26Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-12-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged:
+the running jobs' height fields can't be fetched until they end, about Dec 15 08:10Z).
+
+- f\* 0.74 turned at Gamma 7.0 and is at 4.85 coming down. Each step down cost within 7 percent of the same Gamma
+  on the way up (6.95 to 5.35, 5.05 to 4.9), cheaper only at 5.1 to 5.3 (0.6 to 0.8 times):
+  `evidence/E0294-up-down-2026-12-12.json` (new tool `tools/l0029_up_down.py`).
+- f\* 0.84 fell at Gamma 4.75 (0.78 times 4.7) after two level steps. Worst energy-audit miss now 6.1 percent
+  (0.84, Gamma 4.75, costly cycles), all losses.
+- f\* 0.27, 0.30, 0.33 cost about 44,000 to 61,000 CPU s a cycle at Gamma 4.55; they, 0.50 and 0.57 won't finish
+  their current step before Dec 15. Climb price 5,000 to 88,000 CPU hours (`evidence/E0294-climb-price-2026-12-12.json`;
+  the price no longer counts loops that have turned at 7.0).
+- Next: timer Dec 13 ~09:10Z; at the Dec 15 job end survey, relabel (0.27 and 0.30 settled, 0.33 partial), redraw, continue.
+
 ### L0029 (fast pass, grapenuts), f\* 0.74 is through the costly stretch and climbs fast; all ten loops save inside a cycle; the rest still slow (ran Dec 11 08:45Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-11-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged: the

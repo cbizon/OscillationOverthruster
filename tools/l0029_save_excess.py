@@ -20,6 +20,8 @@ for job in sorted(glob.glob(mirror + "/hatteras-*")):
         s = json.load(open(p)); a = json.load(open(os.path.join(os.path.dirname(p), "audit.json")))
         return s, [r["events_per_particle"] for r in a]
     s, ev = load(steps[-1])
+    if "cycles_completed" not in s:
+        continue  # a step that has just started (stub summary): nothing saved inside it yet
     rate = None
     for p in reversed(steps[:-1]):
         sp, evp = load(p)
