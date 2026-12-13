@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-13",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted on its numbers: every CPU figure, phase, stretch share and collision count reproduces from the cluster mirror, and both findings of the Dec 11 review were answered. One conclusion is wrong, and my last review led it there. The headline and the line's state say most of the cost of the restarted Gamma 4.6 cycles is 'spread through the cycle'. The run's own phase readings show the opposite: over the last two days the f* 0.38 cycle used 48 CPU-hours to move at most three hundredths of a cycle, just past phase 0.80, at least seventeen times slower than its first 0.80. The cost is concentrated in that window, mostly in chunks just above the engine's 'slow' threshold. At that pace the cycle would pass the 300-CPU-hour mark that falsifies the line's prediction, unless it speeds up.",
+  "findings": [
+    {
+      "title": "The state and headline say the Gamma 4.6 cost is 'spread through the cycle', but the run's own readings put it in a narrow window just past phase 0.80.",
+      "detail": "At f* 0.38 the restarted cycle had reached at least phase 0.805 on Dec 11, after about 86 CPU-hours of its own. On Dec 13, after 134 hours, a slow stretch was still open at phase 0.832, so that is where the cycle stood. So 48 CPU-hours moved it at most 0.027 of a cycle. Before that it averaged at least 0.0094 of a cycle per hour, against at most 0.00056 now, at least seventeen times slower. At f* 0.44 the cycle went from at least 0.832 to at least 0.860 in the same 48 hours. Its 179 new stretches are spread evenly across that window, which is what a cycle crawling through the window looks like. The slow stretches (chunks where simulated time moves less than a millionth of a cycle) took 10 to 14 percent of that CPU. The rest went to chunks in the same window that are slow but just above the threshold, not to other parts of the cycle. The run's 'so' in the headline ('almost all between spheres, so most of the cost is still spread through the cycle') doesn't follow either: what collides says nothing about where in the cycle the time goes. The Dec 11 review suggested the 'spread elsewhere in the cycle' wording and made the same mistake: it took 'outside the stretches' to mean 'elsewhere in the cycle'. That review is wrong on this point, not the agent's arithmetic. The state's fifth statement also carries detail (exact CPU-hours, percentages per loop, evidence paths) that belongs in the progress notes.",
+      "action": "Rewrite the state's fifth statement along these lines: 'Near Gamma 4.6 single cycles take days, and the time goes into a narrow part of the cycle: from about phase 0.80 (plate below its middle, rising) the restarted cycles crawl, about three hundredths of a cycle in 48 CPU-hours at f* 0.38 and 0.44, at least seventeen times slower than before; stretches where time all but stops are a tenth of that, nearly all sphere-sphere collisions. Whether this is physics or the nudge is untested.' Correct the headline's 'so' the same way in the next note. If the saves inside the cycle record simulated time, read their phases against CPU (a small job next to the data) to show where in the cycle each loop's CPU went, f* 0.50 included."
+    },
+    {
+      "title": "The run had the numbers to say the Gamma 4.6 prediction is heading for failure, and didn't.",
+      "detail": "The takeaway says only that each cycle is more than 150 CPU-hours short of the 300-hour mark that falsifies the earlier prediction (each restarted cycle finishes in under 300 CPU-hours; E0288), so the test falls after the 7-day limits. But at f* 0.38's measured pace (0.027 of a cycle in 48 CPU-hours), the remaining 0.17 of the cycle would take about 300 more hours, roughly 430 in all. At f* 0.44 it would take about 250 more, roughly 390 in all. That holds only if the crawl lasts to the end of the cycle. It may stop once the plate passes some phase, and the f* 0.44 position is only a lower bound. Still, Chris should know that on current evidence the prediction is more likely to fail than pass.",
+      "action": "In the next state or note, give the measured pace and what it implies for the 300-hour mark, with the caveat that the crawl may end before the cycle does. Don't judge the prediction until a cycle finishes or passes 300 hours."
+    },
+    {
+      "title": "The evidence cites cluster summaries by checksum, but those files are rewritten within minutes, so the checksums can't be checked.",
+      "detail": "All four Gamma 4.6 summaries and the f* 0.27 summary in the mirror had changed by the time I read them, a few minutes after the run (for example f* 0.30's was rewritten at 09:50Z). None of their checksums matches the evidence any more. Rerunning the new phase script on the current files gives the same picture with small drift: stretch shares of 12.8, 13.7, 10.5 and 0.1 percent against the run's 12.7, 13.7, 10.4 and 0.1, and the same furthest phases to three decimals. The f* 0.27 audit file still matches its checksum. Nothing reported is wrong, but a later reader can't verify these figures from the files the evidence points to.",
+      "action": "When reading a running job's summary, copy the fields used (or the file itself, which is under 100 KB) into the evidence folder, so the cited bytes stay checkable."
+    }
+  ],
+  "checked": [
+    "Both Dec 11 findings were answered. The state no longer says the cycles 'crawl at phase 0.80 to 0.83' as if that were where the cost sits (but see the first finding). The way-down band-variance table now drops the opening-descent Gamma 2.0 row and is otherwise identical to the Dec 11 table.",
+    "The restarted cycles' own CPU reproduces: 134.2, 143.9 and 143.9 hours at f* 0.38, 0.44 and 0.50. The offsets come from cited summaries whose checksums match, and they agree with an independent cross-check to within a tenth of an hour. That leaves 156 to 166 hours before the 300-hour mark.",
+    "The new phase script reads the engine's slow-stretch records correctly. Its furthest phases (at least 0.832, 0.860, 0.927 and 0.854) and its stretch CPU reproduce. f* 0.38's latest stretch was still open at reading, so its phase is current rather than a lower bound.",
+    "Sphere-sphere collisions make up at least 997 of every thousand tiny collisions in the stretches at every loop, f* 0.50 being the lowest. Phases 0.83 to 0.93 are the plate below its middle and rising, as stated.",
+    "The f* 0.27 Gamma 4.55 step has 11 of 25 cycles done. The four new cycles cost 617,301, 30,354, 460,929 and 38,641 collisions per sphere. All eleven pass the energy audit with no gains, and the step has used 173.7 CPU-hours. The projection of about 167 more hours, past the Dec 15 limit, follows from the pace.",
+    "181 steps have finished since snapshots were switched on, every one with snapshots kept. The two new ones since Dec 11 are at f* 0.57 and 0.74.",
+    "No claims were proposed, changed or under challenge. The line's timer started the run without an instruction, so there were no Asked items, and no work went to anything off the line.",
+    "program check passes. The latest approval is from Dec 2, and weekly CPU is 2 percent of budget. sequel-data is 4.4 GB against a 15 GB ceiling, and free disk is 45 GB against a 40 GB floor. tmp/ is empty, and the recent files outside the allowed folders belong to the harness."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The line's 48-hour timer started the run at 09:38Z. It lasted about twelve minutes, used a few CPU-seconds locally and none on the cluster, and the machine limited nothing. The line now waits for the restarted Gamma 4.6 cycles and for the 7-day job limits on Dec 14 and 15. The host runs Linux, so sleep can't be checked with pmset.",
+    "discrepancies": []
+  }
+}
