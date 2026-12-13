@@ -47,6 +47,8 @@ def main(old, new, out):
     res = []
     for r in rows:
         f = r["f_star"]
+        if f not in price:
+            continue  # loop not priced (it had turned at Gamma 7.0): no case to check
         p = price[f]
         holds = list(r["last_holds"])
         if r["running"] and r["running"]["cycles_completed"] >= 1 \

@@ -275,6 +275,25 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   on the gap; Dec 11 0.27 >= 3.1 h). So a limit can lose 3+ hours in each
   of the slowest loops; once per 5-day job. 0.74 now "was growing up to 4.8".
 
+- Dec 13 09:24Z run (started by this line's timer; summary
+  sessions/2026-12-13-L0029.json): all ten E0294 jobs RUNNING (3 days in).
+  Checker Dec 12: running steps now priced two ways in hold_trend, up_down,
+  climb_price: newest save (high; `upper_bound`, `few_cycles` < 6) and finished
+  cycles' collisions at the previous finished step's CPU per collision-per-sphere
+  (`..._prev_rate`; low while that rate rises, 1.2-1.6 x a step in rising loops;
+  high in a falling loop like 0.84). up_down writes `contrast` counts. case_check
+  skips loops absent from the old price (0.74 turned). f* 0.74 down/up: 4.85
+  0.82, 4.8 0.79, 4.75 0.86, 4.7 (3 cycles) 0.79-1.31; contrast over 45 finished
+  down steps: cheap fewer at 43, costly >=5% more at 29; springs down/up
+  0.73-0.86 at 4.75-4.85. 0.84 4.85 0.51-0.65 x 4.8. 0.44 into 4.65 at 1.07-1.53
+  x (2 cycles). Brackets (CPU s a cycle): 0.65 16,400-19,600 (4.6, 20 cyc); 0.57
+  21,400-32,200; 0.50 27,600-35,000; 0.44 16,800-24,000; 0.38 17,500-21,700; 0.33
+  27,900-44,400; 0.30 24,600-34,900; 0.27 38,900-96,700. Climb price
+  3,710-54,787 (prev rate) / 5,236-93,318 CPU-h (newest save); Dec 12 data with
+  prev rate 3,646-54,159. Evidence: E0294-progress/hold-trend/up-down/
+  climb-price/cases/save-snapshot-2026-12-13.json. Newest save 0.27 06:54Z
+  (2.5 h old at 09:27Z). Wake timer set for Dec 14 ~09:30Z.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 continuations (submitted 08:08-08:21Z Dec 10, 5-day limit, 8G, 1 CPU;
@@ -291,8 +310,12 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 - At 09:31Z Dec 12: 0.84 at 4.75 c21; 0.74 coming down at 4.85 c1; 0.65,
   0.57, 0.50, 0.44 at 4.6; 0.38, 0.33, 0.30, 0.27 at 4.55. Steps finishing
   before the limit: 0.84, 0.44, 0.65, 0.38 yes; 0.27, 0.30, 0.33, 0.50, 0.57 no.
-- Wake timer set for ~Dec 13 09:11Z (follow cost trend; 0.74 descending
-  through 4.85-4.6; 0.84 falling).
+- At 09:27Z Dec 13: 0.84 at 4.85 c17; 0.74 coming down at 4.7 c3; 0.65,
+  0.57, 0.50 at 4.6; 0.44 at 4.65 c2; 0.38, 0.33, 0.30, 0.27 at 4.55. With
+  ~47 h left, steps finishing before the limit: 0.84, 0.74 (4.7), 0.65,
+  0.38 yes; 0.27, 0.30, 0.33, 0.44, 0.50, 0.57 no.
+- Wake timer set for ~Dec 14 09:30Z (0.74 down through 4.7-4.6; 0.44 at
+  4.65; 0.84 falling).
 - E0274 (first 5-day jobs, 168196-168213) all ended TIMEOUT Dec 10.
 
 ## Next
@@ -308,9 +331,11 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 1. `program jobs`; report with `python3 tools/l0029_mirror_report.py loops
    evidence/E0294-progress-DATE.json`, then hold_trend, up_down, climb_price,
    case_check (against the previous price), save_snapshot / save_excess.
-   Watch: 0.74 going down through Gamma 5.0-4.5 (does the costly
-   stretch come back, at the same Gamma?); 0.84 after two level steps;
-   where 0.27-0.65 top out.
+   Quote running steps as the bracket (prev_rate low .. newest save high).
+   Watch: 0.74 going down through Gamma 4.7-4.5 (costly stretch came back
+   at 4.85-4.75 at 0.79-0.86 x the way up); 0.44 levelling at 4.65?; 0.84
+   falling; where 0.27-0.65 top out. At the job end: band variance going
+   down vs up at 0.74 (cost matches, collision contrast doesn't).
 2. Height maps of the box-wide wave (f* 0.44, 0.74) with
    tools/pattern_shape.py --png-dir as a job on an E0274 artifact: a kink
    (term T0072) between regions landing on alternate cycles?

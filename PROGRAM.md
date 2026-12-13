@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), coming down at f\* 0.74 the costly stretch returns at the same Gamma, nearly as dear; running steps now priced as a range (ran Dec 13 09:24Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-13-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged:
+the running jobs' height fields can't be fetched until they end, about Dec 15 08:10Z).
+
+- f\* 0.74 coming down: Gamma 4.85, 4.8, 4.75 cost 0.82, 0.79, 0.86 times the way up; now at 4.7. The cheap cycles
+  have fewer collisions going down at 43 of 45 steps, so the layer's state differs by direction even where the cost
+  matches (`evidence/E0294-up-down-2026-12-13.json`).
+- A running step's cost is now a range: newest save (high) to the previous step's CPU per collision (low).
+  f\* 0.33 28,000 to 44,000 CPU s a cycle at Gamma 4.55; climb price 3,700 to 93,000 CPU hours
+  (`evidence/E0294-climb-price-2026-12-13.json`). f\* 0.84 halved its cost at 4.85; six loops won't finish their step by Dec 15.
+- Next: timer Dec 14 ~09:30Z; at the Dec 15 job end survey (band variance down vs up at 0.74), relabel, redraw, continue.
+
 ### L0029 (fast pass, grapenuts), coming down at f\* 0.74 the cost per cycle matches the way up at the same Gamma; 0.84 gets cheaper; the slowest loops cost 12 CPU hours a costly cycle (ran Dec 12 09:26Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-12-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged:
