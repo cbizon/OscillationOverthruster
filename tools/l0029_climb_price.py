@@ -2,6 +2,13 @@
 
 usage: python3 tools/l0029_climb_price.py PROGRESS.json OUT.json
 
+Two starting costs are priced for a loop whose running step has 2+ cycles:
+`scenarios` from the step's CPU at its newest save (which falls partway
+through a cycle, so it is high, an upper bound when few cycles are done) and
+`scenarios_prev_rate` from its finished cycles' collisions at the previous
+finished step's CPU per collision-per-sphere (low while that rate rises step
+to step).  `total_cpu_hours_rest_of_climb` and `..._prev_rate` give both.
+
 PROGRESS.json is a `tools/l0029_mirror_report.py loops` report.  For each loop
 the starting cost is the parity-balanced CPU seconds per cycle of its running
 hold (or of the last finished hold, if the running one has fewer than 2
@@ -93,6 +100,17 @@ def balanced(h):
     return rate * 0.5 * (sum(even) / len(even) + sum(odd) / len(odd))
 
 
+def rate(h):
+    ev = h.get("events_per_sphere_by_cycle") or []
+    return h["cpu_seconds"] / sum(ev) if ev and h.get("cpu_seconds") else None
+
+
+def balanced_at(h, r):
+    ev = h["events_per_sphere_by_cycle"]
+    even, odd = ev[0::2], ev[1::2]
+    return r * 0.5 * (sum(even) / len(even) + sum(odd) / len(odd))
+
+
 def scenario(kind, g_now, c_now, factor, above, just_started=False):
     ab = [(g, c) for g, c, _ in above]
     peak_by, hold = SCEN[kind]
@@ -142,33 +160,48 @@ def main(prog, out):
             cycles_left_now = HOLD  # running hold has <2 cycles: count it whole
             g_now = running["gamma"] if running else round(g_now + STEP, 2)
         above = ABOVE[group(f)]
-        out_s = {}
-        for kind in SCEN:
-            pts = scenario(kind, g_now, c_now, factor, above, just_started)
-            secs, to5 = 0.0, 0.0
-            for i, g in enumerate(gammas(g_now)):
-                n = cycles_left_now if i == 0 else HOLD
-                c = loginterp(pts, g) * n
-                secs += c
-                if g < 5.0 - 1e-9:
-                    to5 += c
-            out_s[kind] = {"cpu_hours_to_gamma_5": round(to5 / 3600, 1),
-                           "cpu_hours_to_gamma_7": round(secs / 3600, 1),
-                           "days_to_gamma_7_one_core": round(secs / 86400, 1),
-                           "cost_points_used": [[g, round(c, 1)] for g, c in pts]}
+        c_low = c_now
+        if cur.get("outcome") == "running" and prev.get("outcome") != "running" and rate(prev):
+            c_low = balanced_at(cur, rate(prev))
+        out_low = price_all(g_now, c_low, min(CAP, max(1.0, c_low / c_prev)), above, just_started, cycles_left_now)
+        out_s = price_all(g_now, c_now, factor, above, just_started, cycles_left_now)
         res.append({"f_star": f, "group": group(f), "gamma_now": g_now,
                     "cpu_s_per_cycle_now": round(c_now, 1), "measured_on_hold": cur["gamma"],
+                    "cycles_on_measured_hold": cur["cycles_completed"],
+                    "cpu_s_per_cycle_now_prev_rate": round(c_low, 1),
                     "cpu_s_per_cycle_unbalanced": cur["cpu_seconds_per_cycle"],
                     "previous_hold": [prev["gamma"], round(c_prev, 1)],
                     "just_started_hold_priced_with_rise": just_started,
                     "hold_to_hold_factor_last": round(c_cur / c_prev, 2),
-                    "factor_used": round(factor, 2), "scenarios": out_s})
+                    "factor_used": round(factor, 2), "scenarios": out_s, "scenarios_prev_rate": out_low})
     tot = {k: round(sum(x["scenarios"][k]["cpu_hours_to_gamma_7"] for x in res)) for k in SCEN}
+    tot_low = {k: round(sum(x["scenarios_prev_rate"][k]["cpu_hours_to_gamma_7"] for x in res)) for k in SCEN}
     json.dump({"source": prog, "method": __doc__.strip(), "anchors_above_5": ABOVE,
                "loops": res, "loops_past_top_not_priced": past_top, "total_cpu_hours_rest_of_climb": tot,
-               "longest_loop_days": {k: max(x["scenarios"][k]["days_to_gamma_7_one_core"] for x in res) for k in tot}},
+               "total_cpu_hours_rest_of_climb_prev_rate": tot_low,
+               "longest_loop_days": {k: max(x["scenarios"][k]["days_to_gamma_7_one_core"] for x in res) for k in tot},
+               "longest_loop_days_prev_rate": {k: max(x["scenarios_prev_rate"][k]["days_to_gamma_7_one_core"]
+                                                     for x in res) for k in tot}},
               open(out, "w"), indent=1)
-    print("wrote", out, tot)
+    print("wrote", out, tot, tot_low)
+
+
+def price_all(g_now, c_now, factor, above, just_started, cycles_left_now):
+    out_s = {}
+    for kind in SCEN:
+        pts = scenario(kind, g_now, c_now, factor, above, just_started)
+        secs, to5 = 0.0, 0.0
+        for i, g in enumerate(gammas(g_now)):
+            n = cycles_left_now if i == 0 else HOLD
+            c = loginterp(pts, g) * n
+            secs += c
+            if g < 5.0 - 1e-9:
+                to5 += c
+        out_s[kind] = {"cpu_hours_to_gamma_5": round(to5 / 3600, 1),
+                       "cpu_hours_to_gamma_7": round(secs / 3600, 1),
+                       "days_to_gamma_7_one_core": round(secs / 86400, 1),
+                       "cost_points_used": [[g, round(c, 1)] for g, c in pts]}
+    return out_s
 
 
 if __name__ == "__main__":

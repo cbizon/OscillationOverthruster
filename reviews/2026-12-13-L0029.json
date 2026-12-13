@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-13",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's main result can be trusted. At f* 0.74, the costly stretch comes back on the way down at the same Gamma, at 0.79 to 0.86 times the cost of the way up. I reran the tools on the mirror and every number in the summary reproduces. One statement is wrong and needs correcting: the summary and the line's state say the worst energy-audit miss is 'unchanged at 6.1 percent', but the run's own progress file shows 7.3 percent (f* 0.84, Gamma 4.8, a finished step) and 7.1 percent in its running step at 4.85. The new two-way pricing of running steps is a real improvement, but the cheaper figure is a floor only while the cost per collision is rising, and at f* 0.84 it is not.",
+ "findings": [
+  {
+   "title": "The worst energy-audit miss is 7.3 percent, not 'unchanged at 6.1 percent' as the summary and the state say.",
+   "detail": "In evidence/E0294-progress-2026-12-13.json, f* 0.84's finished Gamma 4.8 step has a worst referee residual (the largest share of a cycle's energy that the audit can't account for) of 7.3 percent. Its running 4.85 step already has 7.1 percent. The save snapshot from the same run also shows the 7.1. Both steps are new since Dec 12, when the worst was 6.1 percent at 4.75. There are still no energy gains, so all the misses are losses. The miss at f* 0.84 has risen from 5.2 percent at 4.7 to 6.1 at 4.75 and 7.3 at 4.8, even though that loop is getting cheaper there. The state's last statement ('from Gamma 4 up 0 to 6.1 percent') and the experiment text ('Worst energy-audit miss unchanged at 6.1 percent') are therefore wrong. Energy accounting is the program's guard against a contact method that quietly injects or loses energy (DIRECTION.md), so a miss that grows step by step should be reported, not stated as unchanged.",
+   "action": "Correct the state to 'from Gamma 4 up 0 to 7.3 percent (f* 0.84, Gamma 4.8), all losses, rising step to step at f* 0.84 from 4.7'. Have the daily report take the worst residual from the progress file each run instead of carrying it forward."
+  },
+  {
+   "title": "The cheaper price for a running step is a floor only while the cost per collision is rising, and at f* 0.84 the two figures are the wrong way round.",
+   "detail": "For f* 0.84 at Gamma 4.85, the newest-save figure is 1,146 CPU seconds a cycle. The tool marks this as the upper bound, and it is, because the save comes partway through a cycle. The figure at the previous step's CPU per collision is higher, at 1,446, because that loop's CPU per collision is falling. The true cost is therefore at most about 0.51 times the Gamma 4.8 step. The quoted range 'halved its cost (0.51 to 0.65 times 4.8)' extends above a bound the data already sets. A newer save in the mirror after the run gives 0.55 with the same 17 cycles, which is still below 0.65. The method text in the tools says the two figures bracket the cost 'while that rate is rising'. The tools don't check that condition before calling the pair a range. The same caveat applies to the low end of the climb price, but it changes little there: the falling loop is small.",
+   "action": "Where a loop's CPU per collision fell at its last finished step, report the newest-save figure alone as an upper bound. Have tools/l0029_hold_trend.py flag such steps so the range isn't quoted."
+  },
+  {
+   "title": "The state's 'about 2.3 to 3.7 times a step at f* 0.27 to 0.65' covers loops that are far outside that range.",
+   "detail": "In evidence/E0294-hold-trend-2026-12-13.json, five loops sit inside the range: f* 0.30, 0.38, 0.50, 0.57 and 0.65 (2.3 to 3.7 times). The others do not. f* 0.33 rose 8.5 to 13.5 times, because its previous step was only partly costly. f* 0.27 rose 2.5 to 6.1 times, from three cycles. f* 0.44 rose only 1.07 to 1.53 times, from two cycles. The summary treats 0.44 and 0.33 separately, but the state's sentence covers them.",
+   "action": "Say 'at f* 0.30 to 0.65 except 0.44' or name the exceptions."
+  },
+  {
+   "title": "The state says fewer springs form going down 'near 4.7 to 4.85', but 4.7 rests on three cycles that aren't balanced between costly and cheap.",
+   "detail": "The spring ratios down over up are 0.83 at 4.85, 0.73 at 4.8 and 0.86 at 4.75, all from finished steps. The 4.7 figure (0.65) comes from a running step with three cycles. Springs are averaged over all of those cycles, so it mixes two of one kind with one of the other. The summary itself says 4.75 to 4.85.",
+   "action": "Say 4.75 to 4.85 until the 4.7 step finishes."
+  }
+ ],
+ "checked": [
+  "All five findings from the Dec 12 review were answered. Running steps are now priced two ways, the state says the CPU cost matches but the layer is in a different state, 'a cycle, averaged over costly and cheap' is used, the state is shorter (about 400 words), and 'ended' is taken just before the commit.",
+  "Rerunning tools/l0029_up_down.py on the mirror gives the run's file exactly. The down-over-up ratios are 0.82, 0.79 and 0.86 at Gamma 4.85, 4.8 and 4.75, and 4.7 brackets 0.79 to 1.31.",
+  "Cheap cycles have fewer collisions going down at 43 of the 45 finished descending steps; the two exceptions are 5.35 and 5.4. Spring ratios at 4.75 to 4.85 are 0.73 to 0.86, as stated.",
+  "Rerunning the mirror report, tools/l0029_hold_trend.py and tools/l0029_climb_price.py reproduces the run's files. The only difference is one f* 0.84 save written to the mirror after the run, with more CPU for the same 17 cycles, which is the partway-through-a-cycle effect the new upper-bound label describes.",
+  "The rest-of-climb price is 3,710 to 93,318 CPU hours across both pricings and six scenarios. Rerun on Dec 12's data, the cheaper pricing gives 3,646 to 54,159 against 4,982 to 87,936 stated then, as the summary says.",
+  "Six loops won't finish their current step by Dec 15: f* 0.27, 0.30, 0.33, 0.44, 0.50 and 0.57. Even at the cheaper price, each needs more than the roughly 47 CPU hours left at about one core per job. f* 0.38 and 0.65 need about 29 to 36 and 23 to 27 hours, so they should finish.",
+  "No claims were proposed or changed and no experiment was registered. The line has no open claims, and the work stayed within its one experiment, the ten running loops (E0294).",
+  "program check passes, and no approval has been made since Dec 2.",
+  "sequel-data is 4.4 GB against a 15 GB ceiling and 45 GB of disk is free against a 40 GB floor. tmp/ is empty, and nothing was written outside the program's folders except the harness's and uv's own caches."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started this short monitoring run at 09:24Z, and it committed at 09:33Z, well inside its limit. It ran only report scripts locally and started no jobs. The only limit on the science is the one it names: the height fields of running jobs can't be fetched, so band variance going down waits for the jobs to end on Dec 15.",
+  "discrepancies": [
+   "pmset is not available in this container, so neither the run nor the checker could check sleep and wake. The load average (about 3 to 4 on 40 processors) is consistent with the recorded cores.",
+   "'ended' (09:31:30Z) is about two minutes before the commit (09:33:39Z), which fits building the map and committing."
+  ]
+ }
+}

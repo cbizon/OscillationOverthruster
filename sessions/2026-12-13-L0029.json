@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-13",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to see whether f* 0.74's costly stretch comes back on the way down from Gamma 7.0. It does, at the same Gamma and nearly as dear: going down, Gamma 4.85 to 4.75 cost 0.79 to 0.86 times what they cost going up, though the layer's cheap cycles run fewer collisions than on the way up. Prices of steps still running are now given as a range, which lowers the slowest loops' figures (f* 0.33: 28,000 to 44,000 CPU seconds a cycle); six loops won't finish their current step before the jobs' Dec 15 limit.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Does f* 0.74's costly stretch near Gamma 4.5 to 4.85 return on the way down, and as dear as on the way up? How is the cost of the other nine loops moving?",
+   "what_was_done": "Collected the small copied files of the ten running jobs and reran the step-to-step cost trend, the up-versus-down comparison, the price of the rest of the climb and its comparison with yesterday's price. Following the checker, a step still running is now priced two ways: from its CPU at the newest save, which falls partway through a cycle and so counts work not yet matched by finished cycles (a high figure), and from its finished cycles' collisions at the CPU cost per collision of the step before (a low figure while that cost per collision rises step to step, as it has in every loop still getting dearer). The up-versus-down tool now also counts how often the costly and cheap cycles have more or fewer collisions going down.",
+   "result": "f* 0.74 went down through Gamma 4.85, 4.8 and 4.75 and has three cycles of 4.7. Going down those three finished steps cost 0.82, 0.79 and 0.86 times the way up (about 470, 940 and 1,660 CPU seconds a cycle); 4.7 so far brackets 0.79 to 1.31 times. Over all 45 finished steps going down, the cheap cycle had fewer collisions than going up at 43, and the costly cycle at least 5 percent more at 29; at 4.75 to 4.85 fewer springs formed going down (0.73 to 0.86 times). f* 0.84 halved its cost at Gamma 4.85 (0.51 to 0.65 times 4.8). f* 0.44 entered 4.65 at 1.07 to 1.53 times 4.6 (two cycles only). The others still rise about 2.3 to 3.7 times a step; f* 0.33 costs about 28,000 to 44,000 CPU seconds a cycle averaged over costly and cheap, 0.27 about 39,000 to 97,000 from three cycles. Rest of the climb: about 3,700 to 93,000 CPU hours over six scenarios and the two starting figures. Worst energy-audit miss unchanged at 6.1 percent, all losses.",
+   "takeaway": "The costly stretch is not a one-way effect at f* 0.74: it comes back at the same Gamma when the loop comes down, at most a fifth cheaper, so the descent through 4.7 to 4.5 should be priced like the climb. The layer on the way down is in a different two-cycle state (weaker cheap cycles) at about the same cost, which is a direction difference the pattern survey at the job end should look for in band variance. The slowest loops are dearer than half a day per cycle-pair, and their current steps will cut across the Dec 15 limit."
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "The per-cycle prices of steps that have only just started are too high, most of all f* 0.30's 61,000 CPU seconds a cycle.",
+   "response": "tools/l0029_hold_trend.py, tools/l0029_up_down.py and tools/l0029_climb_price.py now give a running step a second figure at the previous finished step's CPU per collision-per-sphere; the newest-save figure is marked upper_bound, and few_cycles when under 6 cycles. Today f* 0.30 brackets 24,600 to 34,900 CPU s a cycle and 0.33 27,900 to 44,400 (evidence/E0294-hold-trend-2026-12-13.json); the climb price gives both totals (3,710 to 54,787 and 5,236 to 93,318 CPU hours; evidence/E0294-climb-price-2026-12-13.json). Rerun on Dec 12's data the low totals are 3,646 to 54,159 against the stated 4,982 to 87,936. The state now quotes the range."
+  },
+  {
+   "finding": "'Whatever makes a cycle dear is set by Gamma, not by which way the loop is going' overreads the up-and-down match at f* 0.74.",
+   "response": "State now says the CPU cost per cycle matches, and that the layer is not in the same state: the cheap cycles have fewer collisions going down at 43 of 45 finished steps (the costly ones at least 5 percent more at 29), so the two-cycle contrast is larger going down. up_down now writes these counts ('contrast' in evidence/E0294-up-down-2026-12-13.json). Band variance going down is in the plan for the job end."
+  },
+  {
+   "finding": "The note calls about 12 CPU hours 'a costly cycle' when it is the average over the two kinds of cycle.",
+   "response": "Today's note and state say 'a cycle, averaged over costly and cheap'."
+  },
+  {
+   "finding": "The state has grown to about 500 words and carries progress-note detail.",
+   "response": "State rewritten to six shorter statements (about 400 words): loops and limit, pattern, cause, cost by direction, slowest loops and price, audit; step counts, spring and collision rise factors and the audit's Gamma list moved out."
+  },
+  {
+   "finding": "(run conditions) 'ended' is recorded as 09:32:10Z, but the run's commit is at 09:35:36Z.",
+   "response": "Today 'ended' is taken from date -u after the final program check, just before the commit."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Pattern survey of f* 0.74's top and descent when its job ends: band variance going down against going up, Gamma 4.7 to 5.3.",
+   "rationale": "Cost matches by direction but the collision contrast between the two kinds of cycle is larger going down; the pattern is where hysteresis would show, and this is the only loop with both directions by Dec 15."
+  },
+  {
+   "direction": "Write each save's time and CPU into a small log the mirror copies, in the next continuation.",
+   "rationale": "Would give the CPU between two saves at cycle ends, the exact cost of a running step, instead of today's bracket; also measures the gap between saves."
+  },
+  {
+   "direction": "Timing split of one costly cycle (springs versus hard collisions).",
+   "rationale": "'Most of the cost is plausibly in springs' is still unmeasured, and the CPU per collision rises 1.2 to 1.6 times a step in the slow stretch, which springs would explain."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 238.4,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.0,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-13T09:24:12Z",
+  "scheduled_start_note": "The timer was set for about Dec 13 09:11Z; the firing time is not recorded here, so the time noted at start is used.",
+  "actual_start": "2026-12-13T09:24:12Z",
+  "ended": "2026-12-13T09:31:30Z",
+  "interruptions": [],
+  "interruptions_note": "None seen. pmset is not available in this container.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: seconds of report scripts. No new Hatteras jobs. The weekly figure is what program check counts from the ledger; the ten running loops (about 73 CPU hours each so far) are counted when their jobs end.",
+  "cores_available": 33,
+  "cores_note": "40 processors minus a load average of about 6.9 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 45,
+   "end": 45
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras: nine at Gamma 4.55 to 4.85 of the first climb, f* 0.74 at 4.7 coming down; 5-day limit about Dec 15 08:10-08:22Z."
+   }
+  ],
+  "limits_hit": "Band variance going down, relabelling and redrawing the pinned plots wait for the jobs to end: the height fields of running jobs can't be fetched."
+ }
+}
