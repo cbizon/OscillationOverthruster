@@ -1,0 +1,896 @@
+{
+ "source": "evidence/E0294-progress-2026-12-13.json",
+ "method": "Hold-to-hold cost of the L0029 loops (E0274): has the cost peaked?\n\nusage: python3 tools/l0029_hold_trend.py PROGRESS.json OUT.json\n\nPROGRESS.json is a `tools/l0029_mirror_report.py loops` report.  For each loop\nand each hold in it (finished, or running with at least 2 cycles), gives the\nparity-balanced CPU s per cycle (CPU s per collision-per-sphere times the mean\nof the even-cycle and odd-cycle means of collisions per sphere; cheap and\ncostly cycles alternate, so this gives the two kinds equal weight), the costly-\nand cheap-cycle collisions per sphere (means of the larger and smaller of each\nconsecutive pair, over the hold's last 10 cycles or all if fewer), and the\nratio of each to the previous hold.  A loop's reading is 'falling' if its\nlatest hold's balanced cost is below 0.9 of the hold before, 'flat' if within\n0.9-1.1, 'rising' above 1.1.\n\nA running step's CPU is taken at its newest save, which now falls partway\nthrough a cycle, while its collisions count only finished cycles: its balanced\ncost is then too high (most of all with few cycles).  So a running step also\ngets `cpu_s_per_cycle_balanced_prev_rate`: its finished cycles' parity-balanced\ncollisions per sphere times the CPU s per collision-per-sphere of the step\nbefore it (finished).  In the slow stretch that rate has risen 1.2-1.6 x a step\nin every rising loop, so there the two values bracket the step's cost (the\nprevious-rate value low, the newest-save value high); `upper_bound` marks a\nrunning step's newest-save value, `few_cycles` one built on fewer than 6.",
+ "loops": [
+  {
+   "f_star": 0.84,
+   "holds": [
+    {
+     "gamma": 4.5,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 840.5,
+     "costly_cycle_events_per_sphere": 1145.0,
+     "cheap_cycle_events_per_sphere": 156.8
+    },
+    {
+     "gamma": 4.55,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 2853.9,
+     "costly_cycle_events_per_sphere": 2673.3,
+     "cheap_cycle_events_per_sphere": 221.3,
+     "balanced_over_previous": 3.4,
+     "costly_over_previous": 2.33
+    },
+    {
+     "gamma": 4.6,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 4740.1,
+     "costly_cycle_events_per_sphere": 4015.2,
+     "cheap_cycle_events_per_sphere": 251.4,
+     "balanced_over_previous": 1.66,
+     "costly_over_previous": 1.5
+    },
+    {
+     "gamma": 4.65,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 5620.6,
+     "costly_cycle_events_per_sphere": 4332.0,
+     "cheap_cycle_events_per_sphere": 245.5,
+     "balanced_over_previous": 1.19,
+     "costly_over_previous": 1.08
+    },
+    {
+     "gamma": 4.7,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 5278.2,
+     "costly_cycle_events_per_sphere": 3910.6,
+     "cheap_cycle_events_per_sphere": 208.0,
+     "balanced_over_previous": 0.94,
+     "costly_over_previous": 0.9
+    },
+    {
+     "gamma": 4.75,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 3825.0,
+     "costly_cycle_events_per_sphere": 2922.6,
+     "cheap_cycle_events_per_sphere": 170.4,
+     "balanced_over_previous": 0.72,
+     "costly_over_previous": 0.75
+    },
+    {
+     "gamma": 4.8,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 2240.7,
+     "costly_cycle_events_per_sphere": 1818.5,
+     "cheap_cycle_events_per_sphere": 118.0,
+     "balanced_over_previous": 0.59,
+     "costly_over_previous": 0.62
+    },
+    {
+     "gamma": 4.85,
+     "outcome": "running",
+     "cycles": 17,
+     "cpu_s_per_cycle_balanced": 1146.2,
+     "costly_cycle_events_per_sphere": 1256.5,
+     "cheap_cycle_events_per_sphere": 94.0,
+     "upper_bound": true,
+     "few_cycles": false,
+     "cpu_s_per_cycle_balanced_prev_rate": 1446.2,
+     "prev_rate_over_previous": 0.65,
+     "cpu_s_per_collision_per_sphere": 1.64,
+     "balanced_over_previous": 0.51,
+     "costly_over_previous": 0.69
+    }
+   ],
+   "latest_reading": "falling"
+  },
+  {
+   "f_star": 0.74,
+   "holds": [
+    {
+     "gamma": 5.05,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 188.3,
+     "costly_cycle_events_per_sphere": 321.5,
+     "cheap_cycle_events_per_sphere": 178.3
+    },
+    {
+     "gamma": 5.0,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 213.1,
+     "costly_cycle_events_per_sphere": 366.1,
+     "cheap_cycle_events_per_sphere": 188.0,
+     "balanced_over_previous": 1.13,
+     "costly_over_previous": 1.14
+    },
+    {
+     "gamma": 4.95,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 245.3,
+     "costly_cycle_events_per_sphere": 394.3,
+     "cheap_cycle_events_per_sphere": 212.0,
+     "balanced_over_previous": 1.15,
+     "costly_over_previous": 1.08
+    },
+    {
+     "gamma": 4.9,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 334.6,
+     "costly_cycle_events_per_sphere": 501.6,
+     "cheap_cycle_events_per_sphere": 227.7,
+     "balanced_over_previous": 1.36,
+     "costly_over_previous": 1.27
+    },
+    {
+     "gamma": 4.85,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 467.6,
+     "costly_cycle_events_per_sphere": 658.6,
+     "cheap_cycle_events_per_sphere": 285.2,
+     "balanced_over_previous": 1.4,
+     "costly_over_previous": 1.31
+    },
+    {
+     "gamma": 4.8,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 942.8,
+     "costly_cycle_events_per_sphere": 1074.9,
+     "cheap_cycle_events_per_sphere": 376.5,
+     "balanced_over_previous": 2.02,
+     "costly_over_previous": 1.63
+    },
+    {
+     "gamma": 4.75,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 1662.1,
+     "costly_cycle_events_per_sphere": 1628.8,
+     "cheap_cycle_events_per_sphere": 511.3,
+     "balanced_over_previous": 1.76,
+     "costly_over_previous": 1.52
+    },
+    {
+     "gamma": 4.7,
+     "outcome": "running",
+     "cycles": 3,
+     "cpu_s_per_cycle_balanced": 3606.3,
+     "costly_cycle_events_per_sphere": 1944.7,
+     "cheap_cycle_events_per_sphere": 643.1,
+     "upper_bound": true,
+     "few_cycles": true,
+     "cpu_s_per_cycle_balanced_prev_rate": 2182.2,
+     "prev_rate_over_previous": 1.31,
+     "cpu_s_per_collision_per_sphere": 2.83,
+     "balanced_over_previous": 2.17,
+     "costly_over_previous": 1.19
+    }
+   ],
+   "latest_reading": "rising"
+  },
+  {
+   "f_star": 0.65,
+   "holds": [
+    {
+     "gamma": 4.25,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 57.6,
+     "costly_cycle_events_per_sphere": 257.5,
+     "cheap_cycle_events_per_sphere": 49.7
+    },
+    {
+     "gamma": 4.3,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 70.3,
+     "costly_cycle_events_per_sphere": 300.1,
+     "cheap_cycle_events_per_sphere": 53.7,
+     "balanced_over_previous": 1.22,
+     "costly_over_previous": 1.17
+    },
+    {
+     "gamma": 4.35,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 105.3,
+     "costly_cycle_events_per_sphere": 381.9,
+     "cheap_cycle_events_per_sphere": 59.0,
+     "balanced_over_previous": 1.5,
+     "costly_over_previous": 1.27
+    },
+    {
+     "gamma": 4.4,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 202.5,
+     "costly_cycle_events_per_sphere": 558.1,
+     "cheap_cycle_events_per_sphere": 69.1,
+     "balanced_over_previous": 1.92,
+     "costly_over_previous": 1.46
+    },
+    {
+     "gamma": 4.45,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 649.3,
+     "costly_cycle_events_per_sphere": 1073.3,
+     "cheap_cycle_events_per_sphere": 102.0,
+     "balanced_over_previous": 3.21,
+     "costly_over_previous": 1.92
+    },
+    {
+     "gamma": 4.5,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 2131.8,
+     "costly_cycle_events_per_sphere": 2302.2,
+     "cheap_cycle_events_per_sphere": 178.1,
+     "balanced_over_previous": 3.28,
+     "costly_over_previous": 2.14
+    },
+    {
+     "gamma": 4.55,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 7122.5,
+     "costly_cycle_events_per_sphere": 5626.4,
+     "cheap_cycle_events_per_sphere": 393.3,
+     "balanced_over_previous": 3.34,
+     "costly_over_previous": 2.44
+    },
+    {
+     "gamma": 4.6,
+     "outcome": "running",
+     "cycles": 20,
+     "cpu_s_per_cycle_balanced": 19588.8,
+     "costly_cycle_events_per_sphere": 14306.2,
+     "cheap_cycle_events_per_sphere": 841.1,
+     "upper_bound": true,
+     "few_cycles": false,
+     "cpu_s_per_cycle_balanced_prev_rate": 16398.2,
+     "prev_rate_over_previous": 2.3,
+     "cpu_s_per_collision_per_sphere": 2.84,
+     "balanced_over_previous": 2.75,
+     "costly_over_previous": 2.54
+    }
+   ],
+   "latest_reading": "rising"
+  },
+  {
+   "f_star": 0.57,
+   "holds": [
+    {
+     "gamma": 4.25,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 64.1,
+     "costly_cycle_events_per_sphere": 282.7,
+     "cheap_cycle_events_per_sphere": 50.1
+    },
+    {
+     "gamma": 4.3,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 73.6,
+     "costly_cycle_events_per_sphere": 321.2,
+     "cheap_cycle_events_per_sphere": 53.3,
+     "balanced_over_previous": 1.15,
+     "costly_over_previous": 1.14
+    },
+    {
+     "gamma": 4.35,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 104.3,
+     "costly_cycle_events_per_sphere": 384.6,
+     "cheap_cycle_events_per_sphere": 56.6,
+     "balanced_over_previous": 1.42,
+     "costly_over_previous": 1.2
+    },
+    {
+     "gamma": 4.4,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 185.5,
+     "costly_cycle_events_per_sphere": 551.5,
+     "cheap_cycle_events_per_sphere": 67.9,
+     "balanced_over_previous": 1.78,
+     "costly_over_previous": 1.43
+    },
+    {
+     "gamma": 4.45,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 751.5,
+     "costly_cycle_events_per_sphere": 1210.7,
+     "cheap_cycle_events_per_sphere": 115.0,
+     "balanced_over_previous": 4.05,
+     "costly_over_previous": 2.2
+    },
+    {
+     "gamma": 4.5,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 2564.0,
+     "costly_cycle_events_per_sphere": 2713.3,
+     "cheap_cycle_events_per_sphere": 210.0,
+     "balanced_over_previous": 3.41,
+     "costly_over_previous": 2.24
+    },
+    {
+     "gamma": 4.55,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 8639.7,
+     "costly_cycle_events_per_sphere": 6809.4,
+     "cheap_cycle_events_per_sphere": 539.9,
+     "balanced_over_previous": 3.37,
+     "costly_over_previous": 2.51
+    },
+    {
+     "gamma": 4.6,
+     "outcome": "running",
+     "cycles": 10,
+     "cpu_s_per_cycle_balanced": 32177.8,
+     "costly_cycle_events_per_sphere": 17039.7,
+     "cheap_cycle_events_per_sphere": 1180.5,
+     "upper_bound": true,
+     "few_cycles": false,
+     "cpu_s_per_cycle_balanced_prev_rate": 21372.3,
+     "prev_rate_over_previous": 2.47,
+     "cpu_s_per_collision_per_sphere": 3.53,
+     "balanced_over_previous": 3.72,
+     "costly_over_previous": 2.5
+    }
+   ],
+   "latest_reading": "rising"
+  },
+  {
+   "f_star": 0.5,
+   "holds": [
+    {
+     "gamma": 4.25,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 102.2,
+     "costly_cycle_events_per_sphere": 369.7,
+     "cheap_cycle_events_per_sphere": 56.6
+    },
+    {
+     "gamma": 4.3,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 107.4,
+     "costly_cycle_events_per_sphere": 402.2,
+     "cheap_cycle_events_per_sphere": 60.2,
+     "balanced_over_previous": 1.05,
+     "costly_over_previous": 1.09
+    },
+    {
+     "gamma": 4.35,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 135.7,
+     "costly_cycle_events_per_sphere": 468.2,
+     "cheap_cycle_events_per_sphere": 64.6,
+     "balanced_over_previous": 1.26,
+     "costly_over_previous": 1.16
+    },
+    {
+     "gamma": 4.4,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 254.2,
+     "costly_cycle_events_per_sphere": 687.2,
+     "cheap_cycle_events_per_sphere": 82.8,
+     "balanced_over_previous": 1.87,
+     "costly_over_previous": 1.47
+    },
+    {
+     "gamma": 4.45,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 1029.9,
+     "costly_cycle_events_per_sphere": 1460.0,
+     "cheap_cycle_events_per_sphere": 141.4,
+     "balanced_over_previous": 4.05,
+     "costly_over_previous": 2.12
+    },
+    {
+     "gamma": 4.5,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 3574.1,
+     "costly_cycle_events_per_sphere": 3580.5,
+     "cheap_cycle_events_per_sphere": 277.5,
+     "balanced_over_previous": 3.47,
+     "costly_over_previous": 2.45
+    },
+    {
+     "gamma": 4.55,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 12238.8,
+     "costly_cycle_events_per_sphere": 8604.0,
+     "cheap_cycle_events_per_sphere": 720.6,
+     "balanced_over_previous": 3.42,
+     "costly_over_previous": 2.4
+    },
+    {
+     "gamma": 4.6,
+     "outcome": "running",
+     "cycles": 6,
+     "cpu_s_per_cycle_balanced": 34962.5,
+     "costly_cycle_events_per_sphere": 20255.0,
+     "cheap_cycle_events_per_sphere": 1504.4,
+     "upper_bound": true,
+     "few_cycles": false,
+     "cpu_s_per_cycle_balanced_prev_rate": 27615.4,
+     "prev_rate_over_previous": 2.26,
+     "cpu_s_per_collision_per_sphere": 3.21,
+     "balanced_over_previous": 2.86,
+     "costly_over_previous": 2.35
+    }
+   ],
+   "latest_reading": "rising"
+  },
+  {
+   "f_star": 0.44,
+   "holds": [
+    {
+     "gamma": 4.3,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 116.9,
+     "costly_cycle_events_per_sphere": 284.3,
+     "cheap_cycle_events_per_sphere": 226.1
+    },
+    {
+     "gamma": 4.35,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 148.1,
+     "costly_cycle_events_per_sphere": 336.4,
+     "cheap_cycle_events_per_sphere": 257.0,
+     "balanced_over_previous": 1.27,
+     "costly_over_previous": 1.18
+    },
+    {
+     "gamma": 4.4,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 238.6,
+     "costly_cycle_events_per_sphere": 427.5,
+     "cheap_cycle_events_per_sphere": 332.1,
+     "balanced_over_previous": 1.61,
+     "costly_over_previous": 1.27
+    },
+    {
+     "gamma": 4.45,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 567.6,
+     "costly_cycle_events_per_sphere": 702.2,
+     "cheap_cycle_events_per_sphere": 544.9,
+     "balanced_over_previous": 2.38,
+     "costly_over_previous": 1.64
+    },
+    {
+     "gamma": 4.5,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 1674.5,
+     "costly_cycle_events_per_sphere": 1316.0,
+     "cheap_cycle_events_per_sphere": 1021.0,
+     "balanced_over_previous": 2.95,
+     "costly_over_previous": 1.87
+    },
+    {
+     "gamma": 4.55,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 5219.2,
+     "costly_cycle_events_per_sphere": 3168.5,
+     "cheap_cycle_events_per_sphere": 2228.5,
+     "balanced_over_previous": 3.12,
+     "costly_over_previous": 2.41
+    },
+    {
+     "gamma": 4.6,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 15672.6,
+     "costly_cycle_events_per_sphere": 8511.4,
+     "cheap_cycle_events_per_sphere": 5573.3,
+     "balanced_over_previous": 3.0,
+     "costly_over_previous": 2.69
+    },
+    {
+     "gamma": 4.65,
+     "outcome": "running",
+     "cycles": 2,
+     "cpu_s_per_cycle_balanced": 24041.3,
+     "costly_cycle_events_per_sphere": 7878.4,
+     "cheap_cycle_events_per_sphere": 5840.6,
+     "upper_bound": true,
+     "few_cycles": true,
+     "cpu_s_per_cycle_balanced_prev_rate": 16792.1,
+     "prev_rate_over_previous": 1.07,
+     "cpu_s_per_collision_per_sphere": 3.5,
+     "balanced_over_previous": 1.53,
+     "costly_over_previous": 0.93
+    }
+   ],
+   "latest_reading": "rising"
+  },
+  {
+   "f_star": 0.38,
+   "holds": [
+    {
+     "gamma": 4.2,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 149.4,
+     "costly_cycle_events_per_sphere": 488.2,
+     "cheap_cycle_events_per_sphere": 79.9
+    },
+    {
+     "gamma": 4.25,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 185.8,
+     "costly_cycle_events_per_sphere": 565.2,
+     "cheap_cycle_events_per_sphere": 86.0,
+     "balanced_over_previous": 1.24,
+     "costly_over_previous": 1.16
+    },
+    {
+     "gamma": 4.3,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 234.9,
+     "costly_cycle_events_per_sphere": 634.0,
+     "cheap_cycle_events_per_sphere": 90.9,
+     "balanced_over_previous": 1.26,
+     "costly_over_previous": 1.12
+    },
+    {
+     "gamma": 4.35,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 316.8,
+     "costly_cycle_events_per_sphere": 738.2,
+     "cheap_cycle_events_per_sphere": 97.0,
+     "balanced_over_previous": 1.35,
+     "costly_over_previous": 1.16
+    },
+    {
+     "gamma": 4.4,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 650.0,
+     "costly_cycle_events_per_sphere": 1126.8,
+     "cheap_cycle_events_per_sphere": 136.4,
+     "balanced_over_previous": 2.05,
+     "costly_over_previous": 1.53
+    },
+    {
+     "gamma": 4.45,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 1939.6,
+     "costly_cycle_events_per_sphere": 2059.1,
+     "cheap_cycle_events_per_sphere": 196.4,
+     "balanced_over_previous": 2.98,
+     "costly_over_previous": 1.83
+    },
+    {
+     "gamma": 4.5,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 6234.2,
+     "costly_cycle_events_per_sphere": 5131.6,
+     "cheap_cycle_events_per_sphere": 463.6,
+     "balanced_over_previous": 3.21,
+     "costly_over_previous": 2.49
+    },
+    {
+     "gamma": 4.55,
+     "outcome": "running",
+     "cycles": 19,
+     "cpu_s_per_cycle_balanced": 21737.9,
+     "costly_cycle_events_per_sphere": 13865.0,
+     "cheap_cycle_events_per_sphere": 1384.5,
+     "upper_bound": true,
+     "few_cycles": false,
+     "cpu_s_per_cycle_balanced_prev_rate": 17470.3,
+     "prev_rate_over_previous": 2.8,
+     "cpu_s_per_collision_per_sphere": 2.82,
+     "balanced_over_previous": 3.49,
+     "costly_over_previous": 2.7
+    }
+   ],
+   "latest_reading": "rising"
+  },
+  {
+   "f_star": 0.33,
+   "holds": [
+    {
+     "gamma": 4.2,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 57.1,
+     "costly_cycle_events_per_sphere": 187.6,
+     "cheap_cycle_events_per_sphere": 154.6
+    },
+    {
+     "gamma": 4.25,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 54.0,
+     "costly_cycle_events_per_sphere": 186.9,
+     "cheap_cycle_events_per_sphere": 155.6,
+     "balanced_over_previous": 0.94,
+     "costly_over_previous": 1.0
+    },
+    {
+     "gamma": 4.3,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 54.0,
+     "costly_cycle_events_per_sphere": 209.4,
+     "cheap_cycle_events_per_sphere": 144.2,
+     "balanced_over_previous": 1.0,
+     "costly_over_previous": 1.12
+    },
+    {
+     "gamma": 4.35,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 85.9,
+     "costly_cycle_events_per_sphere": 316.2,
+     "cheap_cycle_events_per_sphere": 140.8,
+     "balanced_over_previous": 1.59,
+     "costly_over_previous": 1.51
+    },
+    {
+     "gamma": 4.4,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 93.2,
+     "costly_cycle_events_per_sphere": 252.3,
+     "cheap_cycle_events_per_sphere": 141.3,
+     "balanced_over_previous": 1.08,
+     "costly_over_previous": 0.8
+    },
+    {
+     "gamma": 4.45,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 62.4,
+     "costly_cycle_events_per_sphere": 241.9,
+     "cheap_cycle_events_per_sphere": 123.7,
+     "balanced_over_previous": 0.67,
+     "costly_over_previous": 0.96
+    },
+    {
+     "gamma": 4.5,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 3281.2,
+     "costly_cycle_events_per_sphere": 5591.3,
+     "cheap_cycle_events_per_sphere": 467.4,
+     "balanced_over_previous": 52.62,
+     "costly_over_previous": 23.11
+    },
+    {
+     "gamma": 4.55,
+     "outcome": "running",
+     "cycles": 12,
+     "cpu_s_per_cycle_balanced": 44378.7,
+     "costly_cycle_events_per_sphere": 25350.3,
+     "cheap_cycle_events_per_sphere": 2271.4,
+     "upper_bound": true,
+     "few_cycles": false,
+     "cpu_s_per_cycle_balanced_prev_rate": 27947.4,
+     "prev_rate_over_previous": 8.52,
+     "cpu_s_per_collision_per_sphere": 3.58,
+     "balanced_over_previous": 13.52,
+     "costly_over_previous": 4.53
+    }
+   ],
+   "latest_reading": "rising"
+  },
+  {
+   "f_star": 0.3,
+   "holds": [
+    {
+     "gamma": 4.2,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 40.6,
+     "costly_cycle_events_per_sphere": 185.2,
+     "cheap_cycle_events_per_sphere": 174.5
+    },
+    {
+     "gamma": 4.25,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 38.5,
+     "costly_cycle_events_per_sphere": 182.9,
+     "cheap_cycle_events_per_sphere": 168.3,
+     "balanced_over_previous": 0.95,
+     "costly_over_previous": 0.99
+    },
+    {
+     "gamma": 4.3,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 37.2,
+     "costly_cycle_events_per_sphere": 176.5,
+     "cheap_cycle_events_per_sphere": 171.9,
+     "balanced_over_previous": 0.97,
+     "costly_over_previous": 0.97
+    },
+    {
+     "gamma": 4.35,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 257.3,
+     "costly_cycle_events_per_sphere": 1283.4,
+     "cheap_cycle_events_per_sphere": 181.1,
+     "balanced_over_previous": 6.92,
+     "costly_over_previous": 7.27
+    },
+    {
+     "gamma": 4.4,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 1792.7,
+     "costly_cycle_events_per_sphere": 2684.8,
+     "cheap_cycle_events_per_sphere": 349.2,
+     "balanced_over_previous": 6.97,
+     "costly_over_previous": 2.09
+    },
+    {
+     "gamma": 4.45,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 4502.3,
+     "costly_cycle_events_per_sphere": 4821.8,
+     "cheap_cycle_events_per_sphere": 519.2,
+     "balanced_over_previous": 2.51,
+     "costly_over_previous": 1.8
+    },
+    {
+     "gamma": 4.5,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 10251.1,
+     "costly_cycle_events_per_sphere": 9508.1,
+     "cheap_cycle_events_per_sphere": 859.6,
+     "balanced_over_previous": 2.28,
+     "costly_over_previous": 1.97
+    },
+    {
+     "gamma": 4.55,
+     "outcome": "running",
+     "cycles": 7,
+     "cpu_s_per_cycle_balanced": 34922.1,
+     "costly_cycle_events_per_sphere": 23481.9,
+     "cheap_cycle_events_per_sphere": 2077.0,
+     "upper_bound": true,
+     "few_cycles": false,
+     "cpu_s_per_cycle_balanced_prev_rate": 24599.1,
+     "prev_rate_over_previous": 2.4,
+     "cpu_s_per_collision_per_sphere": 2.78,
+     "balanced_over_previous": 3.41,
+     "costly_over_previous": 2.47
+    }
+   ],
+   "latest_reading": "rising"
+  },
+  {
+   "f_star": 0.27,
+   "holds": [
+    {
+     "gamma": 4.2,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 50.5,
+     "costly_cycle_events_per_sphere": 298.8,
+     "cheap_cycle_events_per_sphere": 154.2
+    },
+    {
+     "gamma": 4.25,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 51.4,
+     "costly_cycle_events_per_sphere": 304.5,
+     "cheap_cycle_events_per_sphere": 145.3,
+     "balanced_over_previous": 1.02,
+     "costly_over_previous": 1.02
+    },
+    {
+     "gamma": 4.3,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 54.7,
+     "costly_cycle_events_per_sphere": 335.1,
+     "cheap_cycle_events_per_sphere": 136.1,
+     "balanced_over_previous": 1.06,
+     "costly_over_previous": 1.1
+    },
+    {
+     "gamma": 4.35,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 62.9,
+     "costly_cycle_events_per_sphere": 367.1,
+     "cheap_cycle_events_per_sphere": 126.0,
+     "balanced_over_previous": 1.15,
+     "costly_over_previous": 1.1
+    },
+    {
+     "gamma": 4.4,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 68.8,
+     "costly_cycle_events_per_sphere": 381.4,
+     "cheap_cycle_events_per_sphere": 120.1,
+     "balanced_over_previous": 1.09,
+     "costly_over_previous": 1.04
+    },
+    {
+     "gamma": 4.45,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 82.4,
+     "costly_cycle_events_per_sphere": 505.2,
+     "cheap_cycle_events_per_sphere": 115.3,
+     "balanced_over_previous": 1.2,
+     "costly_over_previous": 1.32
+    },
+    {
+     "gamma": 4.5,
+     "outcome": "completed",
+     "cycles": 25,
+     "cpu_s_per_cycle_balanced": 15753.8,
+     "costly_cycle_events_per_sphere": 16873.1,
+     "cheap_cycle_events_per_sphere": 1666.6,
+     "balanced_over_previous": 191.2,
+     "costly_over_previous": 33.4
+    },
+    {
+     "gamma": 4.55,
+     "outcome": "running",
+     "cycles": 3,
+     "cpu_s_per_cycle_balanced": 96684.2,
+     "costly_cycle_events_per_sphere": 36550.9,
+     "cheap_cycle_events_per_sphere": 3293.0,
+     "upper_bound": true,
+     "few_cycles": true,
+     "cpu_s_per_cycle_balanced_prev_rate": 38934.5,
+     "prev_rate_over_previous": 2.47,
+     "cpu_s_per_collision_per_sphere": 5.04,
+     "balanced_over_previous": 6.14,
+     "costly_over_previous": 2.17
+    }
+   ],
+   "latest_reading": "rising"
+  }
+ ]
+}

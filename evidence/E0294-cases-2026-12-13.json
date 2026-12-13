@@ -1,0 +1,141 @@
+{
+ "old_price": "evidence/E0294-climb-price-2026-12-12.json",
+ "new_progress": "evidence/E0294-progress-2026-12-13.json",
+ "method": "Which climb-price scenario do the loops follow?  (L0029, E0274)\n\nusage: python3 tools/l0029_case_check.py OLD_PRICE.json NEW_PROGRESS.json OUT.json\n\nOLD_PRICE.json is a `tools/l0029_climb_price.py` output made from an earlier\nprogress report; NEW_PROGRESS.json a later `tools/l0029_mirror_report.py loops`\nreport.  For every hold measured in the new report (finished, or running with\nat least MIN_CYCLES cycles) at a Gamma above the old price's starting Gamma,\nit prints each scenario's predicted CPU s per cycle there and the measured\nvalue, and the ratio measured / predicted.  A running hold's first cycles\nalternate cheap and costly, so its mean over an odd number of cycles is\nbiased; the measured cost is also given parity-balanced (CPU s per\ncollision-per-sphere times the mean of the even-cycle and odd-cycle means of\ncollisions per sphere), and the ratios use the balanced value.  The\ncostly-cycle and cheap-cycle events per sphere are given too.",
+ "holds": [
+  {
+   "f_star": 0.84,
+   "gamma": 4.8,
+   "outcome": "completed",
+   "cycles": 25,
+   "measured_cpu_s_per_cycle": 2319.5,
+   "events_per_sphere_by_cycle": [
+    2833.1,
+    163.5,
+    2344.1,
+    149.5,
+    2232.1,
+    160.7,
+    2135.9,
+    132.2,
+    2030.4,
+    116.0,
+    1880.8,
+    124.9,
+    1912.1,
+    127.3,
+    1945.7,
+    122.1,
+    1895.3,
+    123.5,
+    1848.1,
+    117.4,
+    1759.6,
+    113.6,
+    1807.9,
+    113.5,
+    1781.8
+   ],
+   "previous_hold_gamma": 4.75,
+   "previous_hold_cpu_s_per_cycle": 4110.0,
+   "measured_cpu_s_per_cycle_balanced": 2240.7,
+   "costly_cycle_events_mean": 2031.3,
+   "cheap_cycle_events_mean": 130.3,
+   "predicted_cpu_s_per_cycle": {
+    "low": 2815.5,
+    "peak46": 2815.5,
+    "flat465": 2815.5,
+    "plateau46": 4110.0,
+    "mid": 2815.5,
+    "high": 4110.0
+   },
+   "measured_over_predicted": {
+    "low": 0.8,
+    "peak46": 0.8,
+    "flat465": 0.8,
+    "plateau46": 0.55,
+    "mid": 0.8,
+    "high": 0.55
+   }
+  },
+  {
+   "f_star": 0.84,
+   "gamma": 4.85,
+   "outcome": "running",
+   "cycles": 17,
+   "measured_cpu_s_per_cycle": 1088.1,
+   "events_per_sphere_by_cycle": [
+    120.2,
+    1438.6,
+    91.6,
+    1363.7,
+    99.2,
+    1299.3,
+    93.5,
+    1272.1,
+    104.8,
+    1266.0,
+    93.9,
+    1267.3,
+    91.4,
+    1249.8,
+    84.9,
+    1227.5,
+    95.1
+   ],
+   "previous_hold_gamma": 4.75,
+   "previous_hold_cpu_s_per_cycle": 4110.0,
+   "measured_cpu_s_per_cycle_balanced": 1146.2,
+   "costly_cycle_events_mean": 1167.2,
+   "cheap_cycle_events_mean": 94.3,
+   "predicted_cpu_s_per_cycle": {
+    "low": 1928.7,
+    "peak46": 1928.7,
+    "flat465": 1928.7,
+    "plateau46": 4110.0,
+    "mid": 1928.7,
+    "high": 4110.0
+   },
+   "measured_over_predicted": {
+    "low": 0.59,
+    "peak46": 0.59,
+    "flat465": 0.59,
+    "plateau46": 0.28,
+    "mid": 0.59,
+    "high": 0.28
+   }
+  },
+  {
+   "f_star": 0.44,
+   "gamma": 4.65,
+   "outcome": "running",
+   "cycles": 2,
+   "measured_cpu_s_per_cycle": 24041.3,
+   "events_per_sphere_by_cycle": [
+    7878.4,
+    5840.6
+   ],
+   "previous_hold_gamma": 4.6,
+   "previous_hold_cpu_s_per_cycle": 15397.8,
+   "measured_cpu_s_per_cycle_balanced": 24041.3,
+   "costly_cycle_events_mean": 7878.4,
+   "cheap_cycle_events_mean": 5840.6,
+   "predicted_cpu_s_per_cycle": {
+    "low": 10305.6,
+    "peak46": 10305.6,
+    "flat465": 15397.8,
+    "plateau46": 15397.8,
+    "mid": 30795.6,
+    "high": 30795.6
+   },
+   "measured_over_predicted": {
+    "low": 2.33,
+    "peak46": 2.33,
+    "flat465": 1.56,
+    "plateau46": 1.56,
+    "mid": 0.78,
+    "high": 0.78
+   }
+  }
+ ]
+}
