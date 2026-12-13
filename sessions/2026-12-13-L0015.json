@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-13",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "This 48-hour check of the nudge loops found the restarted Gamma 4.6 cycles at f* 0.38, 0.44 and 0.50 still unfinished. They are 134 to 144 CPU-hours in and have reached at least 0.83, 0.86 and 0.93 of the way through the cycle. Slow stretches took a tenth of the CPU over the last two days at f* 0.30, 0.38 and 0.44, up from under one percent before. Their tiny collisions are almost all between spheres, so most of the cost is still spread through the cycle.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Are the restarted Gamma 4.6 cycles at f* 0.38, 0.44 and 0.50, and the third Gamma 4.6 cycle at f* 0.30, finished? Where in the cycle are they, and where does their time go?",
+   "did": "Read each running loop's summary from the cluster mirror. Checked that every step finished since snapshots were switched on kept them, and computed each restarted cycle's own CPU. A new script reads the engine's slow-stretch records: the furthest point in the cycle any stretch reached, and the share of CPU since the last check that went into new stretches.",
+   "happened": "None of the cycles finished. Each restarted cycle has used about 134 to 144 CPU-hours of its own. f* 0.30's third cycle has used about 132. The furthest points reached are at least 0.83 of the cycle (f* 0.38), 0.86 (0.44), 0.93 (0.50) and 0.85 (0.30's third cycle). Over the last two days, slow stretches took about 13, 14 and 10 percent of the CPU at f* 0.38, 0.44 and 0.30, and a tenth of a percent at 0.50. In those stretches, at least 997 of every thousand tiny collisions are between spheres, not with the plate. All 181 steps finished since the switch kept their snapshots, but only two new steps finished in these two days.",
+   "means": "The cycles move forward slowly, about three hundredths of a cycle in two days at f* 0.38 and 0.44. Each is still more than 150 CPU-hours short of the 300-hour mark that would falsify the earlier prediction, so that test falls after the 7-day limits. The slow stretches are now a real but minor share of the cost. They show sphere-sphere contacts, not the plate, so plate contact as the cause is still a guess."
+  },
+  {
+   "experiment_id": "E0291",
+   "question": "How far has the f* 0.27 loop's Gamma 4.55 step on the way up got, and will it finish before its job's limit?",
+   "did": "Read the step's summary and its per-cycle energy audit from the mirror.",
+   "happened": "Eleven of twenty-five cycles are done, and the step has used about 174 CPU-hours. The four cycles since Dec 11 took 48 hours together: two costly ones (617 and 461 thousand collisions per sphere) and two cheap ones (30 and 39 thousand). Every cycle passes the energy audit.",
+   "means": "Costly and cheap cycles still alternate. At this pace the fourteen remaining cycles need about 167 hours, so the step won't finish before the job's 7-day limit on Dec 15. It will continue from a save made inside the cycle."
+  }
+ ],
+ "claims_changed": [],
+ "challenges_answered": [
+  {
+   "review": "reviews/2026-12-11-L0015.json",
+   "finding": "'The restarted Gamma 4.6 cycles now crawl at phase 0.80 to 0.83' locates where the cycles have got to, not where their cost goes.",
+   "response": "The state is reworded. The stretches show how far each cycle has got. Most of the cost is spread elsewhere in the cycle, and the tiny collisions are almost all between spheres. As asked, each cycle's current position is now read with tools/l0015_rerun_phase.py, f* 0.50 included. The share of CPU in stretches has since risen to 10 to 14 percent at three of the loops, and the state now says so (evidence/E0291/rerun-phase-20261213.json)."
+  },
+  {
+   "review": "reviews/2026-12-11-L0015.json",
+   "finding": "The band-variance table puts an earlier pass's Gamma 2.0 step in the 'way down' column.",
+   "response": "tools/l0015_branch_variance.py now takes the way down only from steps after the loop's top. The rerun table (evidence/E0293/f084-band-variance-20261213.json) differs from the Dec 11 one only in that the Gamma 2.0 row has no way-down entry. The edges and ratios are unchanged."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Look at the saved state of the f* 0.44 Gamma 4.6 cycle during one of its slow stretches: which spheres take part in the tiny collisions, and are they resting on the plate or in a stack?",
+   "rationale": "The stretches now take a tenth of the cycle's time and are almost all sphere-sphere collisions. That bears on whether the cost is physics or the method. Nobody asked for it, so it goes here."
+  },
+  {
+   "direction": "Label each remaining loop with the survey script as soon as its way down is complete, and redraw the pinned diagram each time.",
+   "rationale": "Carried from the last run. It costs seconds and fills in the way down on the diagram Chris asked for."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 238.382,
+   "limit": 10000,
+   "note": "From program check at 09:39Z: CPU-hours of program jobs that ended in the last 7 days, all lines. Running jobs are not counted. Below 50%."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100,
+   "note": "Only small reading scripts ran locally. No cluster job was submitted or collected."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-13T09:38:00Z",
+  "actual_start": "2026-12-13T09:38:46Z",
+  "ended": "2026-12-13T09:44:35Z",
+  "interruptions": [],
+  "cpu_hours": 0.0,
+  "cpu_hours_note": "Local only: reading scripts of a few seconds each, from their run times (ps isn't installed in the pod). No cluster job ran for this session.",
+  "cores_available": 2,
+  "cores_note": "The pod's CPU quota is 2 cores (B0022). uptime isn't installed, and /proc/loadavg read 2.76 3.90 4.15 on the machine's 40 cores.",
+  "disk_free_gb": {
+   "start": 45,
+   "end": 45
+  },
+  "disk_note": "Home disk had 45 GB free (floor 40), and sequel-data was 4.4 GB (ceiling 15). The host runs Linux, so pmset sleep logs can't be read, and memory_pressure isn't installed. MemAvailable showed about 728 GB free on the node.",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Nine nudge loops are running on Hatteras with snapshots. They reach their 7-day limits about Dec 14 19:56 to 20:30Z, and about Dec 15 20:07Z for f* 0.27. Each job's end starts the line, so no timer is set."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

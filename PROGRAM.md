@@ -2349,6 +2349,27 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): Gamma 4.6 reruns still unfinished at 134 to 144 CPU-hours, past phase 0.83 to 0.93; slow stretches now a tenth of their time (ran Dec 13 09:38Z)
+
+Started by this line's 48-hour timer. The restarted Gamma 4.6 cycles at f\* 0.38,
+0.44 and 0.50 were 134.2, 143.9 and 143.9 CPU-hours in, none finished
+(`evidence/E0291/rerun-cost-20261213.json`). They had reached at least phase 0.83,
+0.86 and 0.93 of the cycle. The third 4.6 cycle at f\* 0.30 was about 132 hours in,
+at least at phase 0.85. Over the two days, slow stretches took 10 to 14 percent of
+the CPU at f\* 0.30, 0.38 and 0.44, against under 1 percent before. At 0.50 they
+still took 0.1 percent. Their tiny collisions are at least 99.7 percent between
+spheres (`evidence/E0291/rerun-phase-20261213.json`, new
+`tools/l0015_rerun_phase.py`). The f\* 0.27 Gamma 4.55 step has 11 of 25 cycles
+done, and its costly cycles keep alternating with cheap ones
+(`evidence/E0291/f027-20261213.json`). It won't finish before its job limit on
+Dec 15. All 181 steps finished since snapshots were turned on kept them. Only two
+steps finished in these two days. The checker's two Dec 11 findings are answered.
+The state's slow-stretch wording is corrected, and the way-down band-variance
+table drops the opening-descent Gamma 2.0 row
+(`evidence/E0293/f084-band-variance-20261213.json`; edges unchanged). No timer is
+set: the 7-day limits on Dec 14 and 15 start the line. Summary:
+`sessions/2026-12-13-L0015.json`.
+
 ### L0015 (nudge fast pass): Gamma 4.6 reruns still unfinished, now crawling at phase 0.80 to 0.83; f\* 0.27 sixth cycle at 4.55 done (ran Dec 11 09:21Z)
 
 Started by this line's 48-hour timer. The restarted Gamma 4.6 cycles at f\* 0.38,

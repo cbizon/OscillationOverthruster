@@ -155,25 +155,32 @@ way up <= 4.5 ran on the Mac, so compare collisions there, not CPU-h). (2) D0302
 D0301: skip is for consistency with f* 0.27; a rerun from 4.6 is not a replay and might
 complete. (3) weekly CPU: report program check's figure.
 
-## 48-hour check (Dec 11 09:21Z run, timer)
+## 48-hour check (Dec 13 09:38Z run, timer; Dec 11 figures in its evidence files)
 
-evidence/E0291/check-20261211.json, rerun-cost-20261211.json, rerun-phase-20261211.json,
-f027-20261211.json. Restarted 4.6 cycles, own CPU (none finished): 0.38 85.78 h (250 saves),
-0.44 96.06 h (282), 0.50 95.89 h (280); headroom to 300 h 204-214 h, so the 300 h test falls after
-the 7-day limit. NEW: slow stretches now recorded at 0.44 (13, phase 0.8311-0.8323 of the second
-cycle) and 0.38 (10, phase 0.8048-0.8050): the crawl is in the last quarter, plate below middle
-and accelerating upward (z_p = A sin(omega t)). 0.50 none, position unknown. f* 0.30 third 4.6
-cycle: step CPU 92.34 h vs 8.09 at cancel (~84 h on that cycle), no slow stretch.
-f* 0.27 4.55 up: cycle 6 FINISHED (560,498 collisions/sphere vs 497,986 and 485,648 for cycles
-2 and 4), cycle 7 cheap (31,819); 7 cycles done, step 125.85 h, 60.93 h since end of cycle 5
-(cycle 6 alone not separable: no per-cycle CPU); audit clean. Its snapshots become checkable
-when the step completes (18 cycles to go). 179 steps finished since the switch, all with snapshots.
-Checker Dec 10 review answered: tools/l0015_branch_variance.py ->
-evidence/E0293/f084-band-variance-20261211.json (both branches' band variance, edges at cut-offs
-0.10-0.20: edge moves 3.0-3.35 down vs 2.95-3.3 up; down/up 0.70-0.93, median 0.88, 3.15-3.95).
-State no longer says 'no gap'. Down 4.45-4.15 = squares box mode (psi4 0.80-0.94), 4.1-4.0 =
-wavelength 20. 'only that step' fixed (4.5 down had one save). T0128's latest definition (L0029,
-Dec 10) is grapenuts-only; L0029's review asks L0029 to fix it; this line wrote around it.
+evidence/E0291/check-20261213.json, rerun-cost-20261213.json, rerun-phase-20261213.json
+(NEW committed tool tools/l0015_rerun_phase.py OUT MIRROR/E0291 PREV.json; PREV = the last
+rerun-phase file, gives the share of CPU in slow stretches since then), f027-20261213.json.
+Restarted 4.6 cycles, own CPU (none finished): 0.38 134.18 h, 0.44 143.92 h, 0.50 143.86 h;
+headroom to 300 h 156-166 h, so still after the 7-day limit. Furthest phase reached (lower
+bound; the summary has no current-phase field; open stretches have no end_phase, use
+reached_phase): 0.38 >= 0.8319, 0.44 >= 0.8598, 0.50 >= 0.9274 (2 stretches), 0.30 third
+cycle (index 2) >= 0.8536. Pace since Dec 11 about 0.03 of a cycle per 48 h at 0.38/0.44.
+Stretches since Dec 11: 0.38 118 new, 6.13 h of 48.4 (12.7%); 0.44 179, 6.58 of 47.9 (13.7%);
+0.30 81, 5.00 of 47.9 (10.4%); 0.50 2, 0.04 h (0.1%). Tiny collisions in stretches >= 99.7%
+sphere-sphere (0.44: 18,316 plate vs 13.8M pair). 0.30 third 4.6 cycle: step CPU 140.27 h
+vs 8.09 at cancel (~132 h on that cycle).
+f* 0.27 4.55 up: 11 of 25 cycles, step 173.71 h, +47.85 h for cycles 8-11 (dear 617,301 and
+460,929 collisions/sphere; cheap 30,354 and 38,641); audit clean; will NOT finish before its
+limit (~167 h more at this pace); resumes from an in-cycle save then.
+181 steps finished since the switch, all with snapshots; only 2 new since Dec 11
+(0.57 and 0.74 each 4.65 -> 4.6 down). 0.33 at 4.9 down cycle 9, 0.65 4.65 up cycle 15.
+Checker Dec 11 review answered: (1) state reworded (stretches mark where the cycle has got
+to; most cost is elsewhere; collisions sphere-sphere), current phases read as asked; note
+the stretch share has since risen to 10-14%. (2) tools/l0015_branch_variance.py now takes the
+way down only from steps after the loop's top; f* 0.84 table rerun as
+evidence/E0293/f084-band-variance-20261213.json: only change is the Gamma 2.0 'down' row
+(step 20, opening descent) gone; edges and ratios unchanged.
+No timer set: the job ends at the 7-day limits (Dec 14-15) start the line.
 
 ## Relabelling (D0297 step 4, still to do)
 
@@ -202,7 +209,7 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 4. Follow 0.38/0.44/0.50 restarted Gamma 4.6 cycles: rerun
    tools/l0015_snapshot_check.py then tools/l0015_rerun_cost.py, and the slow-stretch
    phase (as evidence/E0291/rerun-phase-20261211.json); also f* 0.30's third 4.6 cycle.
-   Timer set for Dec 13 ~09:26Z. Dec 11 figures in the section above. Dec 9 09:09Z (evidence/E0291/check-20261209.json,
+   Dec 13 figures in the section above (no timer: the limits start the line). Dec 9 09:09Z (evidence/E0291/check-20261209.json,
    rerun-cost-20261209.json): own CPU 0.38 37.94 h, 0.44 47.82 h, 0.50 47.93 h;
    none finished, no slow stretch. 172 steps finished since the switch, all with
    snapshots. 0.33 (5.05 down) and 0.74 (4.75 down) have been to 7.0 and back down;
@@ -249,5 +256,6 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 - `tools/l0015_rerun_cost.py OUT CHECK.json` (own CPU of restarted cycles)
 - `tools/l0015_updown_costs.py OUT RAMP GAMMAS LOOP_DIR G,G` (up vs down step cost, per-cycle events)
 - `tools/l0015_branch_variance.py OUT SURVEY [GMIN GMAX]` (band variance up vs down, edges by cut-off)
+- `tools/l0015_rerun_phase.py OUT MIRROR/E0291 [PREV.json]` (slow stretches, furthest phase, stretch CPU share)
 - `tools/l0015_pattern_diagram.py` (the pinned file), `tools/l0013_phase_survey.py`
 - `tools/l0015_subcycle_test.py` (E0287), `tools/l0015_save_cost_test.py` (E0289)

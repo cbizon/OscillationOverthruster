@@ -18,9 +18,19 @@ def main():
     raw = open(survey, "rb").read()
     loop = json.loads(raw)["loops"][0]
     branch = {"up": {}, "down": {}}
+
+    def index(s):
+        st = s["step"]
+        return st if isinstance(st, int) else int(str(st).split("-")[1])
+
+    # The way down is only the steps after the top of the loop; the opening
+    # descent from the start Gamma (before the way up) is also labelled "down".
+    top = max(loop["steps"], key=lambda s: (s["gamma"], -index(s)))
     for s in loop["steps"]:
         d = s.get("direction")
         if d not in branch or s.get("band_variance") is None:
+            continue
+        if d == "down" and index(s) < index(top):
             continue
         g = round(s["gamma"], 2)
         if not gmin - 1e-9 <= g <= gmax + 1e-9:
