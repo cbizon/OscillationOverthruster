@@ -8,16 +8,16 @@
   {
    "experiment_id": "E0291",
    "question": "Are the restarted Gamma 4.6 cycles at f* 0.38, 0.44 and 0.50, and the third Gamma 4.6 cycle at f* 0.30, finished? Where in the cycle are they, and where does their time go?",
-   "did": "Read each running loop's summary from the cluster mirror. Checked that every step finished since snapshots were switched on kept them, and computed each restarted cycle's own CPU. A new script reads the engine's slow-stretch records: the furthest point in the cycle any stretch reached, and the share of CPU since the last check that went into new stretches.",
-   "happened": "None of the cycles finished. Each restarted cycle has used about 134 to 144 CPU-hours of its own. f* 0.30's third cycle has used about 132. The furthest points reached are at least 0.83 of the cycle (f* 0.38), 0.86 (0.44), 0.93 (0.50) and 0.85 (0.30's third cycle). Over the last two days, slow stretches took about 13, 14 and 10 percent of the CPU at f* 0.38, 0.44 and 0.30, and a tenth of a percent at 0.50. In those stretches, at least 997 of every thousand tiny collisions are between spheres, not with the plate. All 181 steps finished since the switch kept their snapshots, but only two new steps finished in these two days.",
-   "means": "The cycles move forward slowly, about three hundredths of a cycle in two days at f* 0.38 and 0.44. Each is still more than 150 CPU-hours short of the 300-hour mark that would falsify the earlier prediction, so that test falls after the 7-day limits. The slow stretches are now a real but minor share of the cost. They show sphere-sphere contacts, not the plate, so plate contact as the cause is still a guess."
+   "what_was_done": "Read each running loop's summary from the cluster mirror. Checked that every step finished since snapshots were switched on kept them, and computed each restarted cycle's own CPU. A new script reads the engine's slow-stretch records: the furthest point in the cycle any stretch reached, and the share of CPU since the last check that went into new stretches.",
+   "result": "None of the cycles finished. Each restarted cycle has used about 134 to 144 CPU-hours of its own. f* 0.30's third cycle has used about 132. The furthest points reached are at least 0.83 of the cycle (f* 0.38), 0.86 (0.44), 0.93 (0.50) and 0.85 (0.30's third cycle). Over the last two days, slow stretches took about 13, 14 and 10 percent of the CPU at f* 0.38, 0.44 and 0.30, and a tenth of a percent at 0.50. In those stretches, at least 997 of every thousand tiny collisions are between spheres, not with the plate. All 181 steps finished since the switch kept their snapshots, but only two new steps finished in these two days.",
+   "takeaway": "The cycles move forward slowly, about three hundredths of a cycle in two days at f* 0.38 and 0.44. Each is still more than 150 CPU-hours short of the 300-hour mark that would falsify the earlier prediction, so that test falls after the 7-day limits. The slow stretches are now a real but minor share of the cost. They show sphere-sphere contacts, not the plate, so plate contact as the cause is still a guess."
   },
   {
    "experiment_id": "E0291",
    "question": "How far has the f* 0.27 loop's Gamma 4.55 step on the way up got, and will it finish before its job's limit?",
-   "did": "Read the step's summary and its per-cycle energy audit from the mirror.",
-   "happened": "Eleven of twenty-five cycles are done, and the step has used about 174 CPU-hours. The four cycles since Dec 11 took 48 hours together: two costly ones (617 and 461 thousand collisions per sphere) and two cheap ones (30 and 39 thousand). Every cycle passes the energy audit.",
-   "means": "Costly and cheap cycles still alternate. At this pace the fourteen remaining cycles need about 167 hours, so the step won't finish before the job's 7-day limit on Dec 15. It will continue from a save made inside the cycle."
+   "what_was_done": "Read the step's summary and its per-cycle energy audit from the mirror.",
+   "result": "Eleven of twenty-five cycles are done, and the step has used about 174 CPU-hours. The four cycles since Dec 11 took 48 hours together: two costly ones (617 and 461 thousand collisions per sphere) and two cheap ones (30 and 39 thousand). Every cycle passes the energy audit.",
+   "takeaway": "Costly and cheap cycles still alternate. At this pace the fourteen remaining cycles need about 167 hours, so the step won't finish before the job's 7-day limit on Dec 15. It will continue from a save made inside the cycle."
   }
  ],
  "claims_changed": [],
@@ -71,7 +71,7 @@
  "run_conditions": {
   "scheduled_start": "2026-12-13T09:38:00Z",
   "actual_start": "2026-12-13T09:38:46Z",
-  "ended": "2026-12-13T09:44:35Z",
+  "ended": "2026-12-13T09:50:21Z",
   "interruptions": [],
   "cpu_hours": 0.0,
   "cpu_hours_note": "Local only: reading scripts of a few seconds each, from their run times (ps isn't installed in the pod). No cluster job ran for this session.",
