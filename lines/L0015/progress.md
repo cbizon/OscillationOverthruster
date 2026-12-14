@@ -85,7 +85,7 @@ written and the pace through the cycle cannot be read from the summary.
 | 0.33 | 168546 | A1036 | Dec 7 20:05Z | 5.05 cycle 22 |
 | 0.38 | 168548 | A1037 | Dec 7 20:10Z | 4.6 cycle 2 (restarted attempt) |
 | 0.44 | 168544 | A1034 | Dec 7 19:56Z | 4.6 cycle 2 (restarted), 166.8 CPU-h on counter |
-| 0.50 | 168545 | A1035 | Dec 7 20:03Z | 4.6 cycle 2 (restarted), 162.9 CPU-h on counter |
+| 0.50 | **175397 (E0295)** | A1068 | Dec 14 07:34Z | 4.65 up (frozen 4.6 up skipped); limit ~Dec 21 07:35Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
 | 0.57 | 168549 | A1038 | Dec 7 20:14Z | 4.85 down, cycle 8 |
 | 0.65 | 168550 | A1039 | Dec 7 20:18Z | 4.6 cycle 25 |
 | 0.74 | 168551 | A1040 | Dec 7 20:22Z | 4.8 cycle 16 |
@@ -94,7 +94,7 @@ Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (~Dec 14 19:56Z-20:30Z, 0.27 ~Dec 15 20:07Z; each end starts the line):**
+**At each 7-day limit (~Dec 14 19:56Z-20:30Z for the seven E0291 jobs left, 0.27 ~Dec 15 20:07Z, 0.50 (E0295) ~Dec 21 07:35Z; each end starts the line):**
 continue from ITS OWN new artifact with
 `bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
 (NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
@@ -142,7 +142,8 @@ tools/l0015_survey_compare.py -> evidence/E0293-labels.json: 72/72 earlier label
 4.45-4.0 (box-wide wavelength 100, band variance 0.05-0.15 vs up 0.29-0.74), mixed
 3.95-3.15, flat 3.1-2.05. Up onset 3.15 -> no gap at the lower edge for f* 0.84. 6.95-4.65
 down: no snapshots. Pinned diagram redrawn (all E0198 + E0290 survey files, then E0293's;
-`--stopped 0.84:180:4.55:down:frozen_time` draws the removed frozen step).
+`--stopped 0.84:180:4.55:down:frozen_time` draws the removed frozen step; since Dec 14 also
+`--stopped 0.50:83:4.6:up:frozen_time`).
 Redraw command: `uv run python tools/l0015_pattern_diagram.py lines/L0015/pinned/phase-diagram.svg
 MIRROR/E0198/*/out/*.json MIRROR/E0290/*/out/*.json MIRROR/E0293/hatteras-168912/out/E0293-survey-nudge-0.84.json
 <later surveys> --stopped 0.84:180:4.55:down:frozen_time --date D --source "..."` (mirror files
@@ -181,6 +182,28 @@ way down only from steps after the loop's top; f* 0.84 table rerun as
 evidence/E0293/f084-band-variance-20261213.json: only change is the Gamma 2.0 'down' row
 (step 20, opening descent) gone; edges and ratios unchanged.
 No timer set: the job ends at the 7-day limits (Dec 14-15) start the line.
+
+## f* 0.50 froze at Gamma 4.6 up (Dec 14 07:28Z run, service, job 168545 FAILED, A1068)
+
+Step 84 (4.6 up) ended frozen_time in its restarted second cycle (frozen_cycle 1) at phase
+0.9518, step CPU 317.48 h = 165.64 h own (offset 151.835); 480 saves inside the cycle, 2 slow
+stretches (both ~0.9274, 0.04 h), no audit failure or energy gain, fields_kept 0 (fields only
+written when a step completes). Dec 13 it was at >= 0.9274 with 143.86 h own: +0.024 of a
+cycle in 21.8 h, then froze. Evidence (files COPIED, per checker Dec 13 finding 3):
+evidence/E0291/f050-step084-20261214/ (result.json, summary, audit, counters, log, ramp.jsonl).
+D0303 (as D0183/D0301/D0302, open-question default): continue from step 83 (4.55 up) straight
+to 4.65: E0295, logs/E0295-gammas-050.txt (E0291 0.50 list minus index 84),
+logs/E0295-submit-050.sh, job 175397 submitted 07:34Z. ACTED (evidence/E0295/start-check-20261214.json):
+log "removed failed step 84", 66 folders (65 completed + step-084-g4.65), 4.65 cycle 1 done in
+54 CPU-s (188 events/sphere, audit passes). The frozen step's in-cycle saves stay in A1068.
+Pinned diagram: `--stopped 0.50:83:4.6:up:frozen_time` added (redraw command below needs it too).
+
+Dec 14 readings (evidence/E0291/check-20261214.json, rerun-cost-20261214.json,
+rerun-phase-20261214.json; summaries read COPIED to evidence/E0291/summaries-20261214/):
+own CPU 0.38 155.70 h, 0.44 165.86 h. Furthest phase 0.38 0.8334 (+0.0015 in 21.5 h),
+0.44 0.8686 (+0.009 in 21.9 h), 0.30 third cycle 0.8585 (+0.005). Stretch share since Dec 13:
+14.4% (0.38), 6.1% (0.44), 4.3% (0.30). At these paces neither 0.38 nor 0.44 finishes under
+300 h own unless the crawl ends before the cycle does (checker Dec 13 finding 2; state says so).
 
 ## Relabelling (D0297 step 4, still to do)
 
