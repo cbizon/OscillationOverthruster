@@ -89,9 +89,31 @@ def loops():
             "cpu_hours_so_far": round(sum(r["cpu_seconds"] for r in rows) / 3600, 1),
             "priced_cpu_hours_for_same_cycles": round(sum(r["priced_cpu_seconds_per_cycle"] * r["cycles_completed"]
                                                           for r in rows) / 3600, 1),
+            # Worst audit miss over every step of the loop (not only the last 8), so
+            # the daily report reads it fresh each run instead of carrying it forward.
+            "worst_referee_residual_all_steps": worst_row(rows),
+            "energy_gains_all_steps": sum(r["energy_gains"] or 0 for r in rows),
+            "positive_residual_cycles_all_steps": sum(1 for r in rows for x in r["referee_residual_by_cycle"]
+                                                      if x is not None and x > 0),
             "last_holds": rows[-8:],
         })
+    allw = [dict(f_star=o["f_star"], **o["worst_referee_residual_all_steps"]) for o in out]
+    print("worst residual by loop:", [(w["f_star"], w["gamma"], w["direction"], round(100 * w["worst"], 2), w["outcome"][:3])
+                                      for w in allw])
     return out
+
+
+def worst_row(rows):
+    """The step with the largest worst referee residual, with its Gamma and direction."""
+    best, prev_g, direction = None, None, "up"
+    for r in rows:
+        if prev_g is not None and r["gamma"] < prev_g:
+            direction = "down"
+        prev_g = r["gamma"]
+        w = r["worst_referee_residual"]
+        if w is not None and (best is None or w > best["worst"]):
+            best = {"worst": w, "gamma": r["gamma"], "direction": direction, "outcome": r["outcome"]}
+    return best
 
 
 def pilot():

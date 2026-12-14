@@ -298,6 +298,20 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), coming down at f\* 0.74 Gamma 4.7 is now dearer than the way up; f\* 0.44 levels at 4.65; worst energy-audit miss 7.4 percent (ran Dec 14 09:37Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-14-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged:
+the running jobs' height fields can't be fetched until they end, about Dec 15 08:10Z).
+
+- f\* 0.74 coming down: Gamma 4.7 cost 1.21 times the way up (costly cycles 43 percent more collisions, 18 percent
+  more springs); 4.65 has begun at 1.1 to 1.9 times (`evidence/E0294-up-down-2026-12-14.json`).
+- f\* 0.44 levelled at Gamma 4.65 (1.06 to 1.07 times 4.6); f\* 0.84 is at 5.25, cheaper every step from 4.95. Others
+  2.3 to 3.6 times a step; only 0.38, 0.65 and 0.84 finish their step by Dec 15 (`evidence/E0294-limit-outlook-2026-12-14.json`).
+- Worst energy-audit miss 7.4 percent (f\* 0.84, Gamma 4.9), all losses, now read over every step by
+  `tools/l0029_mirror_report.py`; `tools/l0029_hold_trend.py` quotes a running step as "at most" where the CPU per
+  collision fell. Frozen engine tests: 74 passed.
+- Next: at the Dec 15 job end continue, survey (band variance down vs up at 0.74), relabel, redraw.
+
 ### L0029 (fast pass, grapenuts), coming down at f\* 0.74 the costly stretch returns at the same Gamma, nearly as dear; running steps now priced as a range (ran Dec 13 09:24Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-13-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged:
@@ -4514,6 +4528,10 @@ These are findings, not edits; the referee is his.
   7-day limits (Dec 14 19:56 to 20:30Z) and f\* 0.27 (Dec 15 20:07Z), each from its own artifact; follow
   the f\* 0.50 continuation (E0295, Gamma 4.65 up) and the restarted 4.6 cycles against the 300
   CPU-hour mark (`lines/L0015/progress.md`).
+- **Fast pass, grapenuts (L0029), from the Dec 14 09:37Z run:** at the ten loops' 5-day limit (about
+  Dec 15 08:10-08:25Z; a job ending starts the line) continue each from its artifact under E0294, then
+  survey the outputs next to the data (band variance down vs up at f\* 0.74, Gamma 4.65 to 5.3), relabel
+  0.27/0.30 at Gamma 4.5 and 0.33 at 4.55 (partial), redraw the pinned plots (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 11 08:45Z run:** follow the ten loops (E0294) daily
   (timer Dec 12 ~09:15Z): f\* 0.74 descends from Gamma 7.0 toward the costly stretch; at the 5-day
   limit about Dec 15 08:10Z run the pattern survey on the outputs, relabel, redraw the pinned plots,
