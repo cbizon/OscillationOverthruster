@@ -41,6 +41,8 @@ def main(out, copy_dir, mirror):
         rows.append({
             "experiment": exp, "job": job.replace("hatteras-", ""), "step": step,
             "gamma": s.get("gamma"), "f_star": s.get("f_star"),
+            "engine_branch": s.get("engine", {}).get("branch"),
+            "engine_commit": s.get("engine", {}).get("commit"),
             "frozen_cycle": fc, "frozen_phase": round(fp, 4) if fp is not None else None,
             "cycles_completed": s.get("cycles_completed"),
             "step_cpu_h": round(s.get("cpu_seconds", 0) / 3600, 2),
@@ -62,6 +64,9 @@ def main(out, copy_dir, mirror):
            "gamma_range": [min(gm), max(gm)] if gm else None,
            "with_no_slow_stretch": sum(r["slow_stretches"] == 0 for r in rows),
            "with_stretch_within_0.05_before_freeze": sum(r["stretches_within_0.05_before_freeze"] > 0 for r in rows),
+           "distinct_freezes": len({(r["gamma"], r["f_star"], r["frozen_cycle"], r["frozen_phase"]) for r in rows}),
+           "distinct_freezes_by_engine_branch": {b: len({(r["gamma"], r["f_star"], r["frozen_cycle"], r["frozen_phase"]) for r in rows if r["engine_branch"] == b}) for b in {r["engine_branch"] for r in rows}},
+           "note": "pairs with the same Gamma, f*, frozen cycle and phase are the down and up loops of one start, which share their first step, so they are one freeze run twice",
            "rows": rows}
     Path(out).write_text(json.dumps(res, indent=1) + "\n")
     for r in rows:

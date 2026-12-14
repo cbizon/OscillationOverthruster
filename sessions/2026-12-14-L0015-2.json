@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-14",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Seven nudge loops reached the cluster's 7-day limit this evening and all seven were continued from their own last save, with height snapshots on; nothing was lost beyond the 1 to 19 minutes since each save. Answering the checker, all ten frozen steps on record stopped abruptly late in the cycle, and seven of them were in the unchanged engine, so freezes are not specific to the nudge and are separate from the slow Gamma 4.6 cycles.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Where did each loop stand when its week on the cluster ran out, and does each go on from where it stopped?",
+   "what_was_done": "Read each ended job's step summary and cluster log, worked out how old its last save was when the job was cut off and whether a slow stretch was open, then submitted a continuation of each loop from its own saved output with the same settings and height snapshots on. Checked the first continuation's output after twenty minutes.",
+   "result": "All seven were continued (f* 0.30, 0.33, 0.38, 0.44, 0.57, 0.65, 0.74). Their last saves were between half a minute and nineteen minutes old, no slow stretch was open, and no step had an energy gain or failed audit. f* 0.65 has finished Gamma 4.6 going up and is at 4.65; f* 0.57 and 0.74 are at 4.6 coming down from 7.0 (eleven and nine of twenty-five cycles done); f* 0.33 is at 4.9 coming down. The restarted second cycles at Gamma 4.6 have used 168 CPU-hours of their own at f* 0.38 (furthest phase reached 0.847) and 178 at f* 0.44 (0.872); f* 0.30's third cycle is past phase 0.869. Over the last thirteen CPU-hours f* 0.44 advanced only 0.004 of a cycle, f* 0.38 advanced 0.014. The f* 0.44 continuation was seen resuming inside its cycle: its CPU and save counts carried on from the limit values.",
+   "meaning": "The loops go on without loss. f* 0.44 is unlikely to finish its restarted cycle under the 300 CPU-hour mark that would falsify the prediction for that loop; f* 0.38 might, at its recent pace. The other six continuations still need to be seen resuming.",
+   "evidence": [
+    "evidence/E0291/limit-20261214.json",
+    "evidence/E0291/rerun-phase-20261214b.json"
+   ],
+   "takeaway": "All seven loops that hit the week limit go on from saves at most nineteen minutes old; f* 0.44's restarted Gamma 4.6 cycle is crawling and unlikely to finish under 300 CPU-hours."
+  },
+  {
+   "experiment_id": "E0291",
+   "question": "Checker's challenge: are the freezes part of the Gamma 4.6 slowdown, and does the nudge cause them?",
+   "what_was_done": "Found every step summary on the cluster mirror that ended with frozen time, copied all fourteen into the evidence folder, and listed for each the Gamma, frequency, engine, where in the cycle it froze and the slow stretches before it.",
+   "result": "The fourteen files are ten distinct freezes (four pairs are the way down and the way up of one start, which share their first step and froze identically). All froze between phase 0.88 and 0.98 of a cycle, at Gamma 2.05 to 6.0. Eleven of the fourteen had no slow stretch at all before freezing. Seven of the ten freezes were in the unchanged engine of the baseline line L0016, three in the nudge.",
+   "meaning": "Freezes are abrupt and late in the cycle, unlike the long crawl at Gamma 4.6, and the engine without the nudge freezes the same way, so the nudge is not their cause. Whether they are a property of the engine or of the layer is not settled; which collision repeats in a frozen chunk was not looked at.",
+   "evidence": [
+    "evidence/L0015-frozen-steps-20261214.json"
+   ],
+   "takeaway": "Freezes are abrupt, late in the cycle, and happen in the unchanged engine too, so they are not caused by the nudge."
+  }
+ ],
+ "claims_changed": [],
+ "challenges_answered": [
+  {
+   "review": "reviews/2026-12-14-L0015.json",
+   "finding": "The run presents the f* 0.50 freeze as part of the costly Gamma 4.6 crawl, but it came suddenly, with no slow stretch in the 22 CPU-hours before it, as every other frozen step did.",
+   "response": "Done: the state now says freezes come abruptly late in the cycle (phase 0.88 to 0.98) at Gamma 2.05 to 6.0, separate from the crawl, backed by evidence/L0015-frozen-steps-20261214.json (fourteen files, ten distinct freezes, copies kept). Added: seven of the ten are in the unchanged engine, so the nudge is not their cause. Which collision repeats in the frozen chunk was not done: it needs a diagnostic in the engine; proposed below."
+  },
+  {
+   "review": "reviews/2026-12-14-L0015.json",
+   "finding": "'Its energy audit was clean' covers only the frozen step's completed first cycle; the frozen second cycle was never audited.",
+   "response": "Agreed and said in the state, the line note's evidence and progress: a frozen cycle is never audited; only the energy-gain counter (zero) covers it. The optional partial-cycle energy balance was not computed."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Add a diagnostic that, at a freeze, writes out the events at the head of the queue (which spheres or the plate, how often each repeats) from the last save, and run it on one stored frozen state from the unchanged engine and one from the nudge.",
+   "rationale": "Freezes happen in both engines; knowing the repeating collision tells whether they are a numerical lock (fixable) or a real collapse, and whether 'stopped' steps on the diagram mean anything physical."
+  },
+  {
+   "direction": "Compare the cost of the Gamma 4.6 cycle in the plain engine and the nudge from the same state (line L0018's question).",
+   "rationale": "The restarted cycles at f* 0.38 and 0.44 are near 170 to 180 CPU-hours and still crawling; whether this is physics or the method remains the line's main open point."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 174.768,
+   "limit": 10000,
+   "note": "From program check at 20:43Z. The seven jobs that ended this evening used 1,176 CPU-hours between them by their job records; if they are counted the week is about 13%. Below 50% either way."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100,
+   "note": "Only reading scripts of seconds each ran locally. Seven cluster jobs submitted (E0291 continuations)."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-14T20:14:00Z",
+  "actual_start": "2026-12-14T20:14:43Z",
+  "ended": "2026-12-14T20:52:00Z",
+  "interruptions": [
+   {
+    "start": "2026-12-14T20:19:00Z",
+    "end": "2026-12-14T20:36:00Z",
+    "cause": "Waited for the last four jobs to reach their limits before submitting their continuations (not a machine stall)."
+   }
+  ],
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: reading scripts of seconds each. The seven ended Hatteras jobs used 1,176 CPU-hours over the week (job records).",
+  "cores_available": 2,
+  "cores_note": "Pod quota 2 cores (B0022); /proc/loadavg 0.91 1.94 2.14 at 20:45Z.",
+  "disk_free_gb": {
+   "start": 42,
+   "end": 42
+  },
+  "disk_note": "Home disk 42 GB free (floor 40, close); sequel-data 4.4 GB (ceiling 15).",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Eight nudge loops run on Hatteras: seven continued this evening (limits about Dec 21 20:16 to 20:41Z), f* 0.27 reaches its limit about Dec 15 20:07Z."
+   },
+   {
+    "experiment_id": "E0295",
+    "reason": "The f* 0.50 continuation (job 175397); limit about Dec 21 07:35Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

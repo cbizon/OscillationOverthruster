@@ -78,23 +78,30 @@ written and the pace through the cycle cannot be read from the summary.
 
 ## Jobs in flight (Hatteras, 7-day limit, 1 CPU, 4G; all E0291 unless said)
 
+Seven continued Dec 14 20:16-20:41Z from their 7-day-limit artifacts (where each stood:
+evidence/E0291/limit-20261214.json, tools/l0015_limit_check.py). Limits ~Dec 21 20:16-20:41Z.
+
 | f* | job | input | started | where it starts |
 |---|---|---|---|---|
-| 0.27 | 168682 | A1044 | Dec 8 20:07Z | 4.55 up, cycle 6 (rerun from end-of-cycle-5 save; E0204 job 167224 ended TIMEOUT Dec 8 19:53Z, lost ~26.3 h of cycle 6) |
-| 0.30 | 168553 | A1042 | Dec 7 20:30Z | 4.6 cycle 3 (still in it Dec 11, ~84 h) |
-| 0.33 | 168546 | A1036 | Dec 7 20:05Z | 5.05 cycle 22 |
-| 0.38 | 168548 | A1037 | Dec 7 20:10Z | 4.6 cycle 2 (restarted attempt) |
-| 0.44 | 168544 | A1034 | Dec 7 19:56Z | 4.6 cycle 2 (restarted), 166.8 CPU-h on counter |
+| 0.27 | 168682 | A1044 | Dec 8 20:07Z | 4.55 up, in-cycle (limit ~Dec 15 20:07Z) |
+| 0.30 | 176510 | A1075 | Dec 14 20:41Z | 4.6 up, third cycle (174.96 h step CPU, phase >= 0.869) |
+| 0.33 | 176505 | A1070 | Dec 14 20:16Z | 4.9 down, cycle 14 (13 done) |
+| 0.38 | 176506 | A1071 | Dec 14 20:18Z | 4.6 up restarted cycle 2, 168.49 h own, phase >= 0.847 |
+| 0.44 | 176504 | A1069 | Dec 14 20:16Z | 4.6 up restarted cycle 2, 178.42 h own, phase >= 0.872 (resume seen: CPU/saves counted on) |
 | 0.50 | **175397 (E0295)** | A1068 | Dec 14 07:34Z | 4.65 up (frozen 4.6 up skipped); limit ~Dec 21 07:35Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
-| 0.57 | 168549 | A1038 | Dec 7 20:14Z | 4.85 down, cycle 8 |
-| 0.65 | 168550 | A1039 | Dec 7 20:18Z | 4.6 cycle 25 |
-| 0.74 | 168551 | A1040 | Dec 7 20:22Z | 4.8 cycle 16 |
+| 0.57 | 176507 | A1072 | Dec 14 20:36Z | 4.6 down, cycle 12 (11 done) |
+| 0.65 | 176508 | A1073 | Dec 14 20:37Z | 4.65 up, cycle 22 (4.6 up FINISHED) |
+| 0.74 | 176509 | A1074 | Dec 14 20:39Z | 4.6 down, cycle 10 (9 done) |
+
+At the limit: saves 0.6-19.1 min old, no slow stretch open in any loop, no energy gain or
+audit failure. Still to check next run: 176505-176510 resumed from their saves (summary CPU
+and saves count on from the limit values).
 
 Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (~Dec 14 19:56Z-20:30Z for the seven E0291 jobs left, 0.27 ~Dec 15 20:07Z, 0.50 (E0295) ~Dec 21 07:35Z; each end starts the line):**
+**At each 7-day limit (0.27 ~Dec 15 20:07Z; the seven above ~Dec 21 20:16-20:41Z; 0.50 (E0295) ~Dec 21 07:35Z; each end starts the line):**
 continue from ITS OWN new artifact with
 `bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
 (NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
@@ -205,6 +212,18 @@ own CPU 0.38 155.70 h, 0.44 165.86 h. Furthest phase 0.38 0.8334 (+0.0015 in 21.
 14.4% (0.38), 6.1% (0.44), 4.3% (0.30). At these paces neither 0.38 nor 0.44 finishes under
 300 h own unless the crawl ends before the cycle does (checker Dec 13 finding 2; state says so).
 
+## Frozen steps are abrupt and not specific to the nudge (Dec 14 20:14Z run, checker Dec 14)
+
+evidence/L0015-frozen-steps-20261214.json (tools/l0015_frozen_steps.py OUT COPYDIR MIRROR; the
+14 frozen summaries copied to evidence/L0015-frozen-steps-20261214/): 14 files = 10 distinct
+freezes (E0206/E0214 pairs are down and up loops sharing their first step at 6.0, identical
+freeze). 7 of 10 in L0016's unchanged engine, 3 in method/nudge. Phases 0.879-0.978, Gamma
+2.05-6.0; 11 of 14 files had no slow stretch at all; 0.30 E0214 one 14-s stretch at the
+freeze phase; 0.50 two at 0.927 then 22 h clean. Checker finding 2: the frozen cycle has no
+audit (audits only at cycle end); only the energy-gain counter (0) covers it. Partial-cycle
+energy balance from the counters NOT done. Which collision repeats in the frozen chunk NOT
+done (needs an engine diagnostic; propose with the L0018 plain-engine comparison).
+
 ## Relabelling (D0297 step 4, still to do)
 
 Asked Chris Dec 8 (question, default if unanswered): does the way down from
@@ -222,6 +241,9 @@ file per f* wins). 0.27's 2.05-up drawn as stopped, 2.1 follows a double step.
 E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 
 ## What's next
+
+0. Timer ~Dec 15 02:45Z: confirm 176505-176510 resumed; rerun cost/phase reads
+   (rerun-phase PREV = evidence/E0291/rerun-phase-20261214b.json).
 
 1. (done Dec 8) snapshots and resumes confirmed.
 2. (done Dec 8 20:07Z) f* 0.27 continued under E0291 as job 168682 from A1044
