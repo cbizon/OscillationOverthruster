@@ -2362,6 +2362,20 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): f\* 0.50 froze at Gamma 4.6 going up; loop continued from 4.55 to 4.65 (ran Dec 14 07:28Z)
+
+Started by the service when the f\* 0.50 job ended FAILED. Its Gamma 4.6 step on the
+way up froze (frozen time) in the restarted second cycle, at phase 0.95, after 166
+CPU-hours of its own; no energy gain or audit failure
+(`evidence/E0291/f050-step084-20261214/result.json`, files copied there). As for the
+two earlier freezes, it went on from 4.55 straight to 4.65 (D0303, E0295, Hatteras
+job 175397); the first new step started and its first cycle passed the audit
+(`evidence/E0295/start-check-20261214.json`). The pinned diagram marks the freeze.
+The restarted 4.6 cycles at f\* 0.38 and 0.44 moved about 0.002 and 0.009 of a
+cycle in the last 22 CPU-hours (now 156 and 166 hours in); at that pace neither
+finishes under 300 CPU-hours unless the slow part ends first
+(`evidence/E0291/rerun-phase-20261214.json`). Summary: `sessions/2026-12-14-L0015.json`.
+
 ### L0015 (nudge fast pass): Gamma 4.6 reruns still unfinished at 134 to 144 CPU-hours, past phase 0.83 to 0.93; slow stretches now a tenth of their time (ran Dec 13 09:38Z)
 
 Started by this line's 48-hour timer. The restarted Gamma 4.6 cycles at f\* 0.38,
@@ -4496,6 +4510,10 @@ These are findings, not edits; the referee is his.
   (f\* 0.30, 0.38, 0.44, 0.50; timer Dec 13 about 09:30Z); continue every loop from its own artifact
   at its 7-day limit (Dec 14 19:56 to 20:30Z, f\* 0.27 Dec 15 20:07Z); label each loop when complete,
   relabel the steps run without snapshots and redraw the pinned diagram (`lines/L0015/progress.md`).
+- **Nudge fast pass (L0015), from the Dec 14 07:28Z run:** continue the seven E0291 loops at their
+  7-day limits (Dec 14 19:56 to 20:30Z) and f\* 0.27 (Dec 15 20:07Z), each from its own artifact; follow
+  the f\* 0.50 continuation (E0295, Gamma 4.65 up) and the restarted 4.6 cycles against the 300
+  CPU-hour mark (`lines/L0015/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 11 08:45Z run:** follow the ten loops (E0294) daily
   (timer Dec 12 ~09:15Z): f\* 0.74 descends from Gamma 7.0 toward the costly stretch; at the 5-day
   limit about Dec 15 08:10Z run the pattern survey on the outputs, relabel, redraw the pinned plots,

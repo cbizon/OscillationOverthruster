@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-14",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted: every phase, CPU figure and stretch share it reports reproduces from the files it copied into evidence, those copies match their checksums, and all three findings of the Dec 13 review were answered. The f* 0.50 continuation was handled like the two earlier freezes and demonstrably started from Gamma 4.55 at 4.65. Chris should know one thing the run didn't say: the freeze came without warning. In the 22 CPU-hours before it the cycle had no slow stretch at all, and every frozen step in the program's cluster records looks the same, with time stopping abruptly late in the cycle (phase 0.88 to 0.98) at Gamma from 2.05 to 6.0. So the freezes look like a separate failure from the Gamma 4.6 crawl, not a result of it.",
+  "findings": [
+    {
+      "title": "The run presents the f* 0.50 freeze as part of the costly Gamma 4.6 crawl, but it came suddenly, with no slow stretch in the 22 CPU-hours before it, as every other frozen step did.",
+      "detail": "The engine ends a step as 'frozen' when one chunk of a hundred collisions per sphere moves time by exactly zero. It logs a 'slow stretch' for every chunk that moves time by less than a millionth of a cycle. The frozen f* 0.50 step logged only two stretches, both at phase 0.927 and two CPU-minutes in total. After them the cycle ran about 22 CPU-hours to phase 0.952 without a single slow chunk, and then one chunk advanced by exactly zero. I read every frozen step summary in the cluster mirror: fourteen files from this line and its neighbours, at Gamma 2.05 to 6.0 and f* 0.27 to 0.84. Twelve logged no slow stretch at all before freezing. One logged a single twelve-second stretch at the freeze phase itself. All froze between phase 0.88 and 0.98 of a cycle. That includes the f* 0.27 freeze at Gamma 2.05, a cheap step. The headline's 'and this time at the cost peak itself' and the state's grouping of the three freezes beside the crawl invite the reader to link the two. The records point to an abrupt lock late in the cycle, which may be a property of the engine or the nudge rather than of the layer. Nothing reported is wrong, but this pattern bears directly on the proposed rerun from the last save and on whether 'stopped' steps mean anything physical.",
+      "action": "Add one statement to the state (it can replace detail in the fifth statement): freezes come abruptly, without a preceding slow stretch, late in the cycle (phase about 0.88 to 0.98), at Gamma 2.05 to 6.0, so they are separate from the Gamma 4.6 crawl. Back it with a small evidence file listing each frozen step's Gamma, f*, frozen phase and slow stretches. If the engine can say which collision repeated in the frozen chunk (for example the pair or plate event at the head of the queue at the freeze, from the last save), that would show whether the cause is the nudge."
+    },
+    {
+      "title": "'Its energy audit was clean' covers only the frozen step's completed first cycle; the frozen second cycle was never audited.",
+      "detail": "The engine audits energy and momentum only at the end of a cycle. The frozen step's audit has one row, its first cycle (456 collisions per sphere, residual 2.4e-11), and the summary's 'worst residual' is that row. The 166 CPU-hours of the second cycle, where the freeze happened, have no energy balance. The per-collision energy-gain counter stayed at zero, so 'no energy gains' does hold for the whole step. 'No energy or audit fault' in the headline is true as worded but reads as covering the cycle that froze.",
+      "action": "In the next note or progress entry, say that the frozen cycle has no audit and only the energy-gain counter covers it. Optionally, compute a partial-cycle energy balance from the frozen step's counters (its cumulative energy terms are in the copied counters file) against the layer energy at the last save."
+    }
+  ],
+  "checked": [
+    "All three Dec 13 findings were answered. The state now says the time goes into a narrow part of the cycle from about phase 0.80, gives the measured paces and what they mean for the 300 CPU-hour mark with the caveat, and the run copied the summaries it read into evidence.",
+    "The copied summaries for f* 0.30, 0.38 and 0.44, the frozen f* 0.50 step's files and the continuation's first-step files all match the checksums recorded for them.",
+    "The phase movements reproduce from the Dec 13 and Dec 14 phase files: f* 0.38 from 0.832 to 0.833, f* 0.44 from 0.860 to 0.869, f* 0.30 from 0.854 to 0.859, and f* 0.50 from at least 0.927 to the freeze at 0.952.",
+    "The restarted cycles' own CPU reproduces from the step totals minus their cited, checksum-matching resume points: about 156, 166 and 166 hours at f* 0.38, 0.44 and 0.50. The slow-stretch shares since the last reading are 14, 6 and 4 percent at f* 0.38, 0.44 and 0.30. The state's '6 to 14 percent' is about the first two and the summary's '4 to 14' includes f* 0.30, so the two agree.",
+    "The frozen step's summary gives frozen time at the second cycle, phase 0.952, 480 saves inside the cycle, zero energy gains and no audit failures, as reported.",
+    "The continuation acted: its log says it removed the frozen step, and the first new folder is Gamma 4.65. That step finished its first cycle in 54 CPU-seconds at 188 collisions per sphere, with the audit passing. The registration was committed before the job started.",
+    "Continuing from Gamma 4.55 straight to 4.65 is recorded as a decision applying the default of the still-open question about frozen steps, the same rule as for the f* 0.27 and 0.84 freezes.",
+    "No claims were proposed, changed or under challenge. The service started the run because a job ended, with no instruction, so there were no Asked items. No work went outside the line.",
+    "program check passes. The latest approval is from Dec 2 and weekly CPU is 2 percent of budget. sequel-data is 4.4 GB against a 15 GB ceiling, free disk is 42 GB against a 40 GB floor (close), tmp/ is empty, and the recent files outside the allowed folders belong to the harness."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The job record of the ended f* 0.50 job was committed at 07:20Z. The run started at 07:28Z and finished in about a quarter of an hour, using seconds of local CPU and one new cluster job, and the machine limited nothing. The line now waits on the seven loops reaching their 7-day limits on Dec 14 and 15 and on the new Gamma 4.65 step. The host runs Linux, so sleep can't be checked with pmset.",
+    "discrepancies": [
+      "The recorded end, 07:42:27Z, precedes the run's last commit at 07:45:53Z by about three minutes."
+    ]
+  }
+}
