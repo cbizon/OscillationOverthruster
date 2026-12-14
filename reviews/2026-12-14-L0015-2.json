@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-14",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account of the seven loops that reached the cluster's 7-day limit can be trusted. Every save age, CPU figure and phase it reports matches the files it cites, and three of the continuations can already be seen carrying on from their saves. The survey of frozen steps that answers my last review is incomplete. Its file search skipped two frozen 3D steps that are in the mirror, and one of them breaks the stated range: the unchanged engine froze at phase 0.04, just after the cycle began, not between 0.88 and 0.98. The main conclusion survives, and the full record supports it better than the session's argument does: the unchanged engine freezes too, at a per-step rate similar to the nudge's. The numbers in the line's state need correcting.",
+  "findings": [
+    {
+      "title": "The frozen-step survey missed two of the twelve 3D freezes in the mirror, so 'ten freezes, phase 0.88 to 0.98, seven in the unchanged engine' is wrong as stated.",
+      "detail": "The survey script (tools/l0015_frozen_steps.py) only looks in step folders under a 'loop' subfolder. Two 3D steps that ended in frozen time sit one level up in the mirror. The first is the nudge's width-200 fast pass (E0075), at Gamma 4.4 and f* 0.38, frozen at phase 0.977 of cycle 24. The second is the unchanged engine's width-200 fast pass (E0076, engine on main), at Gamma 3.85 and f* 0.57, frozen at phase 0.041 of cycle 10. So the 3D record has twelve distinct freezes, not ten: eight in the unchanged engine and four in the nudge. They happened at Gamma 2.05 to 6.0 and from phase 0.88 to 0.98 or just after the cycle's start. None had a slow stretch before it except the two the session listed. Counting every finished 3D step summary in the mirror, the nudge froze in 4 of about 5,250 steps. The unchanged engine with friction froze in 1 of about 785 baseline steps (on main), and in 11 of 124 high-Gamma steps on the baseline line L0016, all of those within the first 60 cycles after a jump to Gamma 5.5 to 6.0. Both of those counts include the down and up copies of shared first steps. My previous review gave the same 'phase 0.88 to 0.98' range from the same incomplete search, so the error started there. The 2D runs of other lines (47 frozen summaries in all) froze at phases 0.84 to 0.99 and 0.004 to 0.014, which fits 'around the turn of the cycle', not 'late in the cycle'.",
+      "action": "Change the search to cover every summary.json under the mirror and runs/ whose outcome is frozen_time, with a 3D/2D column, and rerun it. In the state, rewrite the freeze statement with the corrected counts (twelve 3D freezes, eight in the unchanged engine) and 'near the turn of the cycle (phase 0.88 to 0.98 or just after 0)'. Replace 'not their cause' with what the record shows: the unchanged engine freezes too, at a per-step rate of the same order as the nudge's (about one in a thousand steps away from the high-Gamma starts). Add the two copies to the evidence folder."
+    },
+    {
+      "title": "The weekly CPU budget shown by program check (2%) leaves out the 1,176 CPU-hours the seven ended jobs used, because the budget counts only experiments that have an outcome.",
+      "detail": "program check adds up cost_actual from outcome records. The 7-day-limit experiment (E0291) is still running and has no outcome, so the seven job records totalling 1,176 CPU-hours (168 each, all ended by the time limit) don't count. The session said this honestly in its budget note: about 13% of the week if they are counted. The machinery problem is that a long experiment's spending stays invisible until it is judged, which could be weeks.",
+      "action": "Keep reporting the CPU from job records next to the check's figure in each summary's budget note until an outcome exists. This is for the program's tooling, not the line, to fix."
+    },
+    {
+      "title": "The line's state has grown dense: the Gamma 4.6 statement and the freeze statement carry run-level detail that belongs in the progress notes.",
+      "detail": "The fifth statement gives CPU-hours to the unit, phases to three decimals, the 13-CPU-hour window and the paces. The sixth lists three freezes with their Gammas, the double-step rule, the evidence path and the audit caveat. The fourth statement, about which old steps can get a pattern type, is an account of how the work went rather than a finding. Each statement is a paragraph, not a short line.",
+      "action": "At the next update, cut each statement to one or two sentences. Keep the findings: the Gamma 4.6 cycles crawl from about phase 0.80, f* 0.44 is unlikely to finish under 300 CPU-hours, and freezes occur in both engines near the turn of the cycle. Move the numbers to progress.md."
+    }
+  ],
+  "checked": [
+    "Both Dec 14 morning findings were answered. The state now separates freezes from the crawl with a backing evidence file, and says a frozen cycle is never audited, only covered by its energy-gain counter.",
+    "The ten distinct freezes the session counted, its 'eleven of fourteen with no slow stretch', and the seven-to-three split by engine all reproduce from its fourteen copied summaries, and every copy matches its recorded checksum.",
+    "The line L0016 engine is the unchanged engine: the registrations of its three high-Gamma experiments say the engine is this repository's granular code, unchanged.",
+    "All seven limit summaries and cluster logs cited in the limit file match their checksums. The save ages (0.6 to 19.1 minutes), the steps and cycles done, the absence of an open slow stretch, and zero energy gains and audit failures are as reported.",
+    "The restarted cycles' own CPU reproduces as step CPU minus the cited resume offsets: 178.4 hours at f* 0.44 and 168.5 at 0.38. The paces since the last reading reproduce too: f* 0.44 from phase 0.869 to 0.872 and 0.38 from 0.833 to 0.847, each over about 12.6 to 12.8 CPU-hours.",
+    "At its recent pace f* 0.44 would need roughly 400 more CPU-hours to finish, well past its 122 hours of headroom. f* 0.38 would need about 140 hours against 132 of headroom, so 'close to the mark' is fair. Both are lower bounds, since phase is read only from slow stretches.",
+    "The continuations acted. By 21:00Z, f* 0.44, 0.33 and 0.38 had step CPU above their limit values (334.7, 87.8 and 258.0 hours against 334.2, 87.5 and 257.7). The other four had not yet written a new summary, as the run said it would check next time.",
+    "All seven ended jobs carry the height-snapshot setting in their command, and the continuations used the same submit script. The 'under an hour old' resume rule carried over from the earlier continuation experiment (E0288) holds for every loop.",
+    "No claims were proposed, changed or under challenge. The service started the run because jobs ended, with no instruction and no Asked items, and no work went outside the line.",
+    "program check passes. The latest approval is from Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling, free disk is 42 GB against a 40 GB floor (close), and tmp/ is empty. The recent files outside the allowed folders belong to the harness and uv's cache."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The service started the run at 20:14Z as the first loops reached their limits, and it ended at 20:52Z, inside its limit. It used seconds of local CPU and spent 17 minutes waiting for the last four jobs to hit their limits so it could continue them in the same run, which was a sensible use of the time. The machine limited nothing. The line now waits on the seven continuations, the f* 0.27 limit on Dec 15, and the f* 0.50 continuation. The host runs Linux, so sleep can't be checked with pmset.",
+    "discrepancies": []
+  }
+}
