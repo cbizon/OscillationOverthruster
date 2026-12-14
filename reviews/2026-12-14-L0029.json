@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-14",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's numbers can be trusted: I reran its report tools on the mirror and every figure for a finished step reproduces. The new result also holds. Coming down at f* 0.74, Gamma 4.7 costs 1.21 times what it did going up, and the cause is in the layer, not the hardware. Two readings are wrong. The summary says the energy-audit miss 'tracks the costly stretch' at f* 0.84, but in fact it peaks about 0.2 in Gamma above the costliest steps, and it does the same at f* 0.74 in both directions. Also, the state says f* 0.65 will finish its step before the limit, which is uncertain: two of its three remaining cycles are costly ones.",
+ "findings": [
+  {
+   "title": "The energy-audit miss does not track the costly stretch: at both f* 0.84 and 0.74 it peaks about 0.2 in Gamma above the costliest steps.",
+   "detail": "The summary's takeaway says the miss is 'largest where it is slow, shrinking as it leaves'. Read over every step from the mirror, that is not so. At f* 0.84, the costliest steps are Gamma 4.6 to 4.7, at about 4,900 to 5,500 CPU seconds a cycle. Their worst misses are 3.0, 3.7 and 5.2 percent. The miss peaks at 4.8 to 5.0 (7.2 to 7.4 percent), where a cycle already costs only a fifth to a tenth as much (480 to 2,300 CPU seconds). At f* 0.74 going up, the costliest steps are 4.6 to 4.65, with misses of 1.8 and 2.2 percent. The miss peaks at 4.85 (4.7 percent), where a cycle costs 560 CPU seconds. Going down it again peaks at 4.85 (4.7 percent), while the dearest finished step, 4.7, has 3.1 percent. So at both frequencies, and in both directions at 0.74, the miss goes with Gamma, not with how slow the cycle is. This matters for the energy guard in DIRECTION.md: a loss that grows with driving strength on its own points to the spring contacts dissipating more at harder impacts, not to the slow stretch. Two smaller points: the rise is not strictly 'step by step' (4.85 is 7.2 percent, below 4.8's 7.3), and neither is the fall (5.0 is 7.2, above 4.95's 7.0). There are still no gains and no cycle with a positive residual, as stated.",
+  "action": "Drop 'tracks the costly stretch' from the line's reading. In the state, say the worst miss peaks at Gamma 4.8 to 5.0 at f* 0.84 and at 4.85 at f* 0.74, in both directions, above the costliest steps. Add a column to the progress report giving each step's worst miss next to its CPU cost, so the relation is read rather than assumed."
+ },
+ {
+   "title": "The limit outlook marks f* 0.65 as finishing its step before the limit, but two of its three remaining cycles are costly, which makes the outcome uncertain.",
+   "detail": "The outlook multiplies the cycles left by the cost of a cycle averaged over costly and cheap cycles. That works for f* 0.38, which has one costly and one cheap cycle left. f* 0.65 at Gamma 4.6 has 22 cycles done, and its costly cycles are the even-numbered ones (about 14,000 events per sphere, against about 850 for the cheap ones). Cycles 23 to 25 are therefore costly, cheap and costly. Priced by events, they need about 19 hours at the previous step's CPU per event and about 25 hours at the newest save's, against about 22.7 hours left when the run checked. By the file's own rule (low below the hours left, high above them), the row should read 'uncertain', not 'yes'. The state and summary both say 'only f* 0.38, 0.65 and 0.84 will finish their current step'. The file also has no committed script, so it can't be rerun. I checked its arithmetic by hand, and it is right as far as it goes.",
+   "action": "Write the outlook with a committed script that prices each remaining cycle by its kind (costly or cheap, from the alternation in events per sphere), and mark f* 0.65 'uncertain' in the state. The Dec 15 job end will settle it either way. Say which it was."
+  },
+  {
+   "title": "'Dearer from 4.7' and 'shifted toward lower Gamma' rest on one finished step and two cycles.",
+   "detail": "Coming down at f* 0.74, only Gamma 4.7 has finished in the dearer range (1.21 times the way up). Gamma 4.65 has two cycles, and its bracket has already moved: the newest save in the mirror after the run gives 2.1 times the way up, against the 1.9 quoted, with the same two cycles. That fits the upper figure including part of a cycle. The state words it carefully ('at 4.7 it is dearer'; '4.65 has begun'). The summary's takeaway, 'is dearer from 4.7, so the costly stretch on the way down is shifted toward lower Gamma or stronger', reads more into it than one step supports.",
+   "action": "Hold the 'shifted' reading until 4.65 and 4.6 finish coming down, and say it is from one step until then."
+  },
+  {
+   "title": "The line's state has grown again, to about 490 words, with run-level detail in it.",
+   "detail": "After the Dec 13 review the state came down to about 400 words; now it is 489. Statements four to six run 95 to 104 words each and carry counts that belong in the progress notes: '43 of the 45 finished steps', '5 cycles', '8 cycles', and the step-by-step miss sequence.",
+   "action": "Keep each statement to its finding, and move the counts and sequences to lines/L0029/progress.md."
+  }
+ ],
+ "checked": [
+  "All four findings from the Dec 13 review were answered. The worst miss is now read over every step by the progress report and is 7.4 percent, which I reproduced. Running steps are quoted 'at most' where the cost per collision fell (f* 0.84 only). The state names f* 0.44, 0.33 and 0.27 apart from the 2.3 to 3.6 times range. The springs statement was replaced once 4.7 finished.",
+  "I reran the progress report on the mirror. For every finished step of all ten loops it matches the committed file: Gamma, cycles and CPU are the same, and so is each loop's worst miss. Only the running steps have moved on since the run.",
+  "Rerunning tools/l0029_up_down.py gives the committed down-over-up figures exactly: 1.02, 1.03 and 1.00 at Gamma 5.0 to 4.9; 0.82, 0.79 and 0.86 at 4.85 to 4.75; and 1.21 at 4.7. At 4.7, costly cycles have 1.43 times the events and 1.18 times the springs. Cheap cycles have fewer events going down at 43 of 46 finished descending steps, and 4.7 is one of the exceptions.",
+  "The 4.7 down-over-up cost difference is not a hardware effect. The up step ran in the first job and the down step in its continuation, but the CPU per event agrees within about 4 percent across the two at Gamma 5.5 to 6.95. At 4.7 the CPU per event differs by 6 percent and the event count by much more.",
+  "f* 0.44 has levelled. Its 4.65 cycles cost about the same as the last third of its 4.6 step, not only its average. Its costly-to-cheap contrast is weak (about 1.4 to 1) next to the other loops (about 15 to 1).",
+  "The cost-trend figures in the summary are in the committed file. f* 0.84 got cheaper at every step from 4.95 to 5.25. The five rising loops are at 2.3 to 3.6 times a step. f* 0.27 is at 39,000 to 72,000 CPU seconds a cycle and f* 0.33 at 29,000 to 44,000. The new floor flag in tools/l0029_hold_trend.py does what it says.",
+  "The rest-of-climb price, 3,600 to 84,000 CPU hours, is in evidence/E0294-climb-price-2026-12-14.json under its two pricings.",
+  "No claims were proposed or changed and no experiment was registered. The work stayed within the line's one experiment, the ten running loops (E0294). The run followed no instruction, because the timer started it, so there are no Asked items to judge.",
+  "program check passes, and no approval has been made since Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling, and 42 GB of disk is free against a 40 GB floor. tmp/ is empty, and nothing was written outside the program's folders except the harness's own files."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started this short monitoring run at 09:37Z, and it committed at 09:46Z, well inside its limit. It ran only report scripts and the engine tests locally and started no jobs. The only limit on the science is the one it names: the pattern data going down waits for the jobs to end on Dec 15.",
+  "discrepancies": [
+   "pmset is not available in this container, so neither the run nor the checker could check sleep and wake. The load average (about 3 to 4 on 40 processors) is consistent with the recorded cores.",
+   "The hours left to the limit (22.5 to 22.7) agree with the job times program jobs shows: about 4 days 1.6 hours elapsed at about 09:55Z on a 5-day limit."
+  ]
+ }
+}
