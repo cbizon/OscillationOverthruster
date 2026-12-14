@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-14",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer to follow f* 0.74 coming down through the slow stretch, f* 0.44 at Gamma 4.65 and f* 0.84's fall. Coming down, Gamma 4.7 is now dearer than it was going up (1.21 times), with 43 percent more collisions in its costly cycles, so the descent's costly stretch does not simply retrace the climb; f* 0.44 has levelled at 4.65 and f* 0.84 has come through to 5.25. The worst energy-audit miss is 7.4 percent (f* 0.84, Gamma 4.9), all losses, now falling there.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "How does f* 0.74's cost compare with the way up as it comes down through Gamma 4.7 to 4.6; is f* 0.44 levelling at 4.65; is f* 0.84 still falling; which loops will finish their current step before the jobs' limit tomorrow?",
+   "what_was_done": "Collected the small copied files of the ten running jobs and reran the step-to-step cost trend, the up-versus-down comparison, the price of the rest of the climb and its comparison with yesterday's price, and the save snapshot. Following the checker, the progress report now finds the worst energy-audit miss over every step of each loop instead of the last eight, and the cost-trend tool now quotes a running step as 'at most' the newest-save figure where the cost per collision fell at the step before. A new small file sets the hours each loop still needs for its current step against the hours left before the limit. Also ran the frozen engine tests: all 74 pass.",
+   "result": "f* 0.74 finished Gamma 4.7 going down at about 3,300 CPU seconds a cycle (averaged over costly and cheap cycles), 1.21 times the way up; its costly cycles had 43 percent more collisions and 18 percent more springs formed. It has two cycles of 4.65, at 1.1 to 1.9 times the way up. Above 4.7 the cheap cycles still had fewer collisions going down at 43 of 45 steps. f* 0.44 costs about the same at 4.65 as at 4.6 (1.06 to 1.07 times, eight cycles). f* 0.84 got cheaper at every step from 4.95 to 5.25 (0.64 to 0.94 times the step before), where it now is. f* 0.30, 0.38, 0.50, 0.57 and 0.65 still get dearer, 2.3 to 3.6 times a step; f* 0.27 costs 39,000 to 72,000 and 0.33 29,000 to 44,000 CPU seconds a cycle at 4.55. Only f* 0.38, 0.65 and 0.84 will finish their current step before the limit. The rest of the climb prices at about 3,600 to 84,000 CPU hours. The worst audit miss over all steps is 7.4 percent at f* 0.84, Gamma 4.9, having risen step by step from 5.2 percent at 4.7 and fallen back to 5.3 by 5.25; at every other frequency it is at most 4.8 percent; no cycle gains energy.",
+   "takeaway": "Coming down, f* 0.74 was cheaper than going up just above 4.7 and is dearer from 4.7, so the costly stretch on the way down is shifted toward lower Gamma or stronger, not a copy of the climb: a direction difference in the layer that the pattern survey at the job end should look for. f* 0.44 is the first rising loop to level. The audit miss tracks the costly stretch at f* 0.84 (largest where it is slow, shrinking as it leaves), all losses, so no energy is injected."
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "The worst energy-audit miss is 7.3 percent, not 'unchanged at 6.1 percent' as the summary and the state say.",
+   "response": "tools/l0029_mirror_report.py now writes, for each loop, the worst referee residual over every step (with its Gamma and direction), energy gains and cycles with a positive residual, and prints them; the state takes it from there each run. Today: 7.4 percent at f* 0.84, Gamma 4.9 up (5.2 at 4.7, 6.1 at 4.75, 7.3 at 4.8, 7.4 at 4.9, falling to 5.3 by 5.25); no gains, no positive residual (evidence/E0294-progress-2026-12-14.json). State's last statement rewritten."
+  },
+  {
+   "finding": "The cheaper price for a running step is a floor only while the cost per collision is rising, and at f* 0.84 the two figures are the wrong way round.",
+   "response": "tools/l0029_hold_trend.py now writes last_rate_change, prev_rate_is_floor and quote for each running step: a range only where the cost per collision rose at the last finished step, else ['at most', newest save]. Today f* 0.84 at 5.25 is quoted 'at most 225 CPU s a cycle'; every other loop's rate rose (evidence/E0294-hold-trend-2026-12-14.json). The climb price's low total still uses the previous rate at 0.84, which changes it little (that step costs about 0.06 CPU hours a cycle)."
+  },
+  {
+   "finding": "The state's 'about 2.3 to 3.7 times a step at f* 0.27 to 0.65' covers loops that are far outside that range.",
+   "response": "State now says 2.3 to 3.6 times a step at f* 0.30, 0.38, 0.50, 0.57 and 0.65, and names 0.44 (levelled), 0.27 and 0.33 separately."
+  },
+  {
+   "finding": "The state says fewer springs form going down 'near 4.7 to 4.85', but 4.7 rests on three cycles that aren't balanced between costly and cheap.",
+   "response": "The 4.7 step has since finished (25 cycles) and has more springs going down (1.18 times); the state no longer claims fewer springs and reports 4.7 as the step where the descent turned dearer."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Pattern survey of f* 0.74's descent when its job ends: band variance going down against going up, Gamma 4.65 to 5.3.",
+   "rationale": "The cost and collision counts now part by direction on both sides of 4.7 (cheaper and weaker cheap cycles above, dearer and stronger costly cycles from 4.7); the pattern is where hysteresis would show, and this is the only loop with both directions."
+  },
+  {
+   "direction": "Write each save's time and CPU into a small log the mirror copies, in the next continuation.",
+   "rationale": "Would give the exact cost of a running step between saves at cycle ends, instead of a bracket, and the gap between saves."
+  },
+  {
+   "direction": "Timing split of one costly cycle (springs versus hard collisions).",
+   "rationale": "Still unmeasured; the descent at 4.7 has both more springs and more collisions, and a split would say which one drives the cost."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 175.3,
+   "limit": 10000
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.03,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-14T09:37:29Z",
+  "scheduled_start_note": "The timer was set for about Dec 14 09:30Z; the firing time is not recorded here, so the time noted at start is used.",
+  "actual_start": "2026-12-14T09:37:29Z",
+  "ended": "2026-12-14T09:46:19Z",
+  "interruptions": [],
+  "interruptions_note": "None seen. pmset is not available in this container.",
+  "cpu_hours": 0.03,
+  "cpu_hours_note": "Local: report scripts and the frozen engine tests (38 s). No new Hatteras jobs. The weekly figure is what program check counts from the ledger; the ten running loops (about 97 CPU hours each so far in these jobs) are counted when their jobs end.",
+  "cores_available": 37,
+  "cores_note": "40 processors minus a load average of about 2.7 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 42,
+   "end": 42
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras: eight at Gamma 4.55 to 4.65 of the first climb, f* 0.84 at 5.25, f* 0.74 at 4.65 coming down; 5-day limit about Dec 15 08:10-08:25Z."
+   }
+  ],
+  "limits_hit": "Band variance going down, relabelling and redrawing the pinned plots wait for the jobs to end: the height fields of running jobs can't be fetched."
+ }
+}
