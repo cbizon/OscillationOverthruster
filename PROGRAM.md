@@ -2400,6 +2400,19 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): fallback timer, nothing to continue; f\* 0.27 pace and Gamma 4.6 phase read (ran Dec 15 21:28Z)
+
+Started by this line's fallback timer for f\* 0.27's 7-day limit; the limit had already started
+the line and the loop was continued then (job 176872, running). For the checker, f\* 0.27's
+pace is now in evidence (`evidence/E0291/f027-pace-20261215.json`, new
+`tools/l0015_f027_pace.py`): 17.84 CPU-hours a cycle on average over its 13 Gamma 4.55 cycles,
+about 213 more CPU-hours for the 12 left, so at that pace it ends about Dec 24, after the job's
+Dec 22 20:22Z limit; a rough estimate, more likely low than high. Gamma 4.6 restarted cycles
+(`evidence/E0291/pace-20261215b.json`): f\* 0.38 193.4 CPU-hours own, phase at least 0.858;
+f\* 0.44 203.5 h, at least 0.879; at their last 18 CPU-hours' pace both need more than the
+96-107 h left before the 300 CPU-hour mark. f\* 0.30's third 4.6 cycle at least 0.879.
+Summary: `sessions/2026-12-15-L0015-2.json`.
+
 ### L0015 (nudge fast pass): f\* 0.27 continued past its 7-day limit at Gamma 4.55 up; freeze rates counted per distinct step (ran Dec 15 20:20Z)
 
 Started by the service when the f\* 0.27 job hit its 7-day limit. It stood in its Gamma 4.55

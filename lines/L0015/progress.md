@@ -265,7 +265,15 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
    cycles, 231.96 h step CPU, save 18.2 min old, no slow stretch, audit clean
    (evidence/E0291/limit-20261215-027.json, summary copied to evidence/E0291/f027-limit-20261215/).
    Continued as job 176872 (E0291-submit-027.sh A1096). Resumed from its save (evidence/E0291/resume-check-20261215-027.json, 493 saves, 232.29 h at 20:43Z).
-   The Dec 15 20:40Z fallback timer may start a run: nothing to do then.
+   (done Dec 15 21:28Z run, fallback timer: nothing to continue) f* 0.27 pace written
+   (checker Dec 15): evidence/E0291/f027-pace-20261215.json (tools/l0015_f027_pace.py OUT
+   LIMIT.json SUMMARY AUDIT JOB_START): 17.84 h/cycle, ~213 h left, at that pace ends ~Dec 24
+   18:28Z, after the Dec 22 20:22Z limit (rough estimate, likely low). Gamma 4.6 restarted
+   cycles (rerun-phase-20261215b.json, pace-20261215b.json): 0.38 193.40 h own, phase >= 0.8584,
+   301 h to phase 1 at pace vs 106.6 h headroom; 0.44 203.48 h, >= 0.8788, 555 h vs 96.5 h;
+   0.30 third cycle >= 0.8788. Stretch share 1.4% (0.38), 26% (0.44), 20% (0.30).
+   NEXT PREV for tools/l0015_rerun_phase.py = evidence/E0291/rerun-phase-20261215b.json.
+   No timer set: the job ends (Dec 21-22) start the line.
 1. (done Dec 8) snapshots and resumes confirmed.
 2. (done Dec 8 20:07Z) f* 0.27 continued under E0291 as job 168682 from A1044
    (evidence/E0204/limit-20261208.json); resume confirmed Dec 8 20:33Z (cycle 5,
