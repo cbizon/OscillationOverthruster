@@ -95,11 +95,27 @@ def loops():
             "energy_gains_all_steps": sum(r["energy_gains"] or 0 for r in rows),
             "positive_residual_cycles_all_steps": sum(1 for r in rows for x in r["referee_residual_by_cycle"]
                                                       if x is not None and x > 0),
+            # Every step's CPU cost next to its worst audit miss, so how the two relate
+            # is read, not assumed: [Gamma, direction, cycles, CPU s a cycle, worst miss %].
+            "cost_vs_miss_columns": ["gamma", "direction", "cycles", "cpu_s_per_cycle", "worst_miss_pct"],
+            "cost_vs_miss": cost_vs_miss(rows),
             "last_holds": rows[-8:],
         })
     allw = [dict(f_star=o["f_star"], **o["worst_referee_residual_all_steps"]) for o in out]
     print("worst residual by loop:", [(w["f_star"], w["gamma"], w["direction"], round(100 * w["worst"], 2), w["outcome"][:3])
                                       for w in allw])
+    return out
+
+
+def cost_vs_miss(rows):
+    out, prev_g, direction = [], None, "up"
+    for r in rows:
+        if prev_g is not None and r["gamma"] < prev_g:
+            direction = "down"
+        prev_g = r["gamma"]
+        w = r["worst_referee_residual"]
+        out.append([r["gamma"], direction, r["cycles_completed"], r["cpu_seconds_per_cycle"],
+                    None if w is None else round(100 * w, 2)])
     return out
 
 
