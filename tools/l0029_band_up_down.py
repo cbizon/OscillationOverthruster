@@ -11,6 +11,8 @@ completed (the running step) are marked.
 import json
 import sys
 
+CUT = 0.15  # band variance (D^2) at or above which this line calls a step patterned (D0131)
+
 
 def main(survey, out_path):
     loops = json.load(open(survey))["loops"]
@@ -30,10 +32,23 @@ def main(survey, out_path):
                          "down_completed": s.get("outcome") == "completed"})
         if rows:
             done = [r["down_over_up"] for r in rows if r["down_completed"] and r["down_over_up"] is not None]
+            kdiff = [r["gamma"] for r in rows if r["k_peak_up"] is not None and r["k_peak_down"] is not None
+                     and r["k_peak_down"] != r["k_peak_up"]]
+            above = lambda b: b is not None and b >= CUT
             out.append({"f_star": L["f_star"], "steps": rows,
-                        "ratio_range_completed": [min(done), max(done)] if done else None})
+                        "ratio_range_completed": [min(done), max(done)] if done else None,
+                        "gammas_k_peak_differs": kdiff,
+                        "gammas_patterned_down_not_up": [r["gamma"] for r in rows
+                                                         if above(r["band_variance_down"]) and not above(r["band_variance_up"])],
+                        "gammas_patterned_up_not_down": [r["gamma"] for r in rows
+                                                         if above(r["band_variance_up"]) and not above(r["band_variance_down"])]})
             print(L["f_star"], len(rows), "completed down steps ratio range", out[-1]["ratio_range_completed"])
-    json.dump({"source": survey, "loops": out}, open(out_path, "w"), indent=1)
+            print("  gamma  bv_up    bv_down  down/up  k_up k_down done")
+            for r in rows:
+                print("  %.2f  %-8.4g %-8.4g %-7s  %-4s %-4s %s" % (r["gamma"], r["band_variance_up"] or 0,
+                      r["band_variance_down"] or 0, r["down_over_up"], r["k_peak_up"], r["k_peak_down"],
+                      "yes" if r["down_completed"] else "no"))
+    json.dump({"source": survey, "patterned_cut_D2": CUT, "loops": out}, open(out_path, "w"), indent=1)
     print("wrote", out_path)
 
 

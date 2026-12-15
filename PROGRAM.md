@@ -298,6 +298,17 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), coming down at f\* 0.84 the weak pattern is stronger than going up and keeps its higher-Gamma wavelength; Gamma 4.5 layers are weak squares, not flat (ran Dec 15 09:27Z, started by the service for two jobs already collected)
+
+Session summary: `sessions/2026-12-15-L0029-2.json`. No new data: both jobs that started the run were collected at 08:22Z.
+
+- At f\* 0.84 band variance going down is 1.10 to 1.48 times the way up from Gamma 5.75 to 5.35, and the strongest wave
+  is one box wavelength shorter at 5.35 to 5.7 (`evidence/E0294-band-up-down-2026-12-15-wavelength.json`); all below
+  the pattern cut-off (0.15 square sphere diameters, new term T0131). One seed: followed through 5.3 to 5.05.
+- After the turn at 7.0, f\* 0.74 and 0.84 are weaker going down by up to a fifth for about 0.65 in Gamma (likely lag).
+- The weekly CPU figure of `program check` sums only experiment outcomes; E0274 and E0294 have none yet. Their
+  20 loop jobs used 2,400 CPU hours, all ended Dec 10 or Dec 15 (24 percent of a week's 10,000).
+
 ### L0029 (fast pass, grapenuts), all ten loops continued for five more days; at f\* 0.27 and 0.30 the pattern collapsed by Gamma 4.5; coming down at f\* 0.74 the pattern matches the way up (ran Dec 15 08:22Z, started by the service: the loops' 5-day jobs ended)
 
 Session summary: `sessions/2026-12-15-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (redrawn
@@ -4569,6 +4580,9 @@ These are findings, not edits; the referee is his.
   7-day limits (Dec 14 19:56 to 20:30Z) and f\* 0.27 (Dec 15 20:07Z), each from its own artifact; follow
   the f\* 0.50 continuation (E0295, Gamma 4.65 up) and the restarted 4.6 cycles against the 300
   CPU-hour mark (`lines/L0015/progress.md`).
+- **Fast pass, grapenuts (L0029), from the Dec 15 09:27Z run:** timer Dec 16 ~08:55Z checks the ten resumes; at the
+  Dec 20 limit continue, survey, and report whether f\* 0.84 coming down stays above the pattern cut-off at Gamma 5.3
+  to 5.05 (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 14 09:37Z run:** at the ten loops' 5-day limit (about
   Dec 15 08:10-08:25Z; a job ending starts the line) continue each from its artifact under E0294, then
   survey the outputs next to the data (band variance down vs up at f\* 0.74, Gamma 4.65 to 5.3), relabel

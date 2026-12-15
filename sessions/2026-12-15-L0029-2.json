@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-15",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run for two jobs that the previous run, an hour earlier, had already collected and used, so there were no new data. The run answered the checker's review of that run: coming down at f* 0.84 the weak pattern is stronger than on the way up at every step from Gamma 5.75 to 5.35, up to 1.48 times, and keeps the shorter wavelength it had at higher Gamma, a first sign of the way down carrying over a state from above (one seed, all below the line's pattern cut-off). The layers at Gamma 4.5 are now described as unpatterned with weak squares, not flat.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Does the pattern coming down differ from the pattern going up at the same Gamma, in strength and in wavelength? (the checker's review of the morning run)",
+   "what_was_done": "Extended the existing comparison script to print, step by step, the pattern strength and the strongest wave going up and going down, and to list where the strongest wave differs and where only one direction is above the line's pattern cut-off; reran it on the morning's survey of all ten loops. No new simulation.",
+   "result": "At f* 0.84 the ratio of pattern strength down to up is about one from Gamma 6.4 to 5.8, then rises step by step to about one and a half at 5.35. Going down, the strongest wave fits five times across the box from 5.5 to 5.7, where going up it fitted four times, and four times at 5.35 to 5.45, where going up it fitted three times. At f* 0.74 strength is 0.95 to 1.02 times the way up from 6.25 down to 4.65, with the same box-wide wave both ways. Just after the turn at 7.0, both loops are weaker coming down by up to a fifth over about 0.65 in Gamma. No step is above the pattern cut-off in one direction only.",
+   "takeaway": "At f* 0.84 the way down holds on to the shorter wavelength of higher Gamma as Gamma falls, which is how hysteresis would first show itself; it rests on one seed and on weak patterns, so it is a reading to follow through Gamma 5.3 to 5.05, where the way up was nearly unpatterned. The weaker pattern just after the turn is most likely the layer lagging the turn of the ramp.",
+   "evidence": [
+    "evidence/E0294-band-up-down-2026-12-15-wavelength.json"
+   ]
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "Coming down at f* 0.84, the pattern does not match the way up: it is stronger and keeps the wavelength it had at higher Gamma.",
+   "response": "Agreed. The state's statement is rewritten: at f* 0.84 the way down is stronger from 5.75 to 5.35 (1.10 to 1.48 times) and its strongest wave fits one more time across the box at 5.35 to 5.7; at f* 0.74 strength matches within 0.95 to 1.02 from 6.25 down. tools/l0029_band_up_down.py now prints every step with both strongest waves and writes gammas_k_peak_differs and the steps patterned in one direction only (evidence/E0294-band-up-down-2026-12-15-wavelength.json; the morning's file is left as it was). The crossing of 5.3 to 5.05 against the cut-off is in next."
+  },
+  {
+   "finding": "'Weaker near 7.0' understates it: at f* 0.74 the pattern is weaker going down for about thirteen steps after the turn, and f* 0.84 shows the same.",
+   "response": "Agreed. The state now says both loops are weaker going down by up to a fifth over about 0.65 in Gamma after the turn, most likely lag; 'near 7.0' is dropped. Values: f* 0.74 0.815 to 0.93 from 6.95 to 6.3; f* 0.84 0.80 to 0.94 from 6.95 to 6.65."
+  },
+  {
+   "finding": "'Collapse to a flat layer' at Gamma 4.5 contradicts the program's own definition of flat; the layers there have weak square patterns.",
+   "response": "Agreed. The state now says unpatterned with weak squares (0.04 to 0.05 square sphere diameters, above flat). New term T0131 'Pattern cut-off' (aliases '0.15 cut-off', 'unpatterned') defines the 0.15 cut-off this line uses and keeps 'flat' for below 0.002, so the dashboard shows the cut-off the statements are made against. The band variance term itself is shared with other lines and is left alone."
+  },
+  {
+   "finding": "The line's state is still about 460 words, and its first statement is job logistics.",
+   "response": "Done: the job logistics moved to next; cost factors folded into one statement; the f* 0.84 direction difference added. The state is now 378 words."
+  },
+  {
+   "finding": "The weekly CPU figure the check reports (175 hours, 2 percent) leaves out the 1,200 CPU hours of the ten loop jobs that ended today.",
+   "response": "Looked into: program check sums the cost of experiment outcome records dated in the last seven days, so jobs of an experiment without an outcome count in no week; E0274 and E0294 have none yet (they get one when the loops finish). This line's loop jobs that ended in the last seven days used 2,400 CPU hours (E0274's ten on Dec 10, E0294's ten today), 24 percent of the 10,000-hour week (evidence/E0294-cpu-week-2026-12-15.json). Running continuously, the ten loops use about 1,680 CPU hours a week."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Height maps of f* 0.84's way down against its way up at Gamma 5.35 to 5.7 (tools/pattern_shape.py --png-dir as a job next to the data).",
+   "rationale": "The strongest wave differs by one box wavelength there; pictures would show whether the way down carries the higher-Gamma pattern or a mixture of the two."
+  },
+  {
+   "direction": "Height maps of the box-wide wave at f* 0.44 and 0.74.",
+   "rationale": "Its shape (a kink between regions landing on alternate cycles?) would tell a real pattern from a slosh of the whole box."
+  },
+  {
+   "direction": "Compare the unpatterned stretch near Gamma 4.5 with the nudge and baseline passes (L0015, L0016).",
+   "rationale": "Whether the weak squares at 0.04 to 0.05 square sphere diameters are the floor of a disordered layer of this size or grapenuts' own."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 174.768,
+   "limit": 10000,
+   "note": "As program check counts it (2 percent): it sums only experiment outcomes of the last seven days, and E0274 and E0294 have none yet. This line's loop jobs that ended in the last seven days used 2,400 CPU hours, 24 percent of the week's 10,000 (evidence/E0294-cpu-week-2026-12-15.json). Below 50 percent either way."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 42,
+   "limit": 40,
+   "note": "Floor of 40 GB free; 42 GB free, close to the floor (the disk is shared with other work on the machine)."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-15T09:27:12Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-15T09:27:12Z",
+  "ended": "2026-12-15T09:35:15Z",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset is not available in this container.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: one analysis script run twice, a few seconds. No jobs started.",
+  "cores_available": 37,
+  "cores_note": "40 processors minus a load average of 3.1 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 42,
+   "end": 42
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras until about Dec 20 08:25-08:35Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
