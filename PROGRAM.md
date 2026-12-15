@@ -2400,6 +2400,19 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): f\* 0.27 continued past its 7-day limit at Gamma 4.55 up; freeze rates counted per distinct step (ran Dec 15 20:20Z)
+
+Started by the service when the f\* 0.27 job hit its 7-day limit. It stood in its Gamma 4.55
+step on the way up, 13 of 25 cycles done and 232 CPU-hours on that step, with no slow stretch
+open and no energy gain or audit failure; its last save was 18 minutes old
+(`evidence/E0291/limit-20261215-027.json`, summary copied beside it). Continued from that save
+on Hatteras (job 176872, limit about Dec 22 20:22Z). For the checker: the freeze survey now
+counts each finished step once, since every continuation's folder carries all earlier steps;
+the nudge froze in 4 of 1,629 distinct steps (about 2.5 per thousand), the unmodified engine
+with friction on main in 1 of 785 (about 1.3, one freeze), and the engine with friction off
+in none of about 1,790 (`evidence/L0015-frozen-steps-20261215b.json`). Summary:
+`sessions/2026-12-15-L0015.json`.
+
 ### L0015 (nudge fast pass): all seven continuations resumed from their saves; Gamma 4.6 restarted cycles still crawling; freeze count corrected to twelve (ran Dec 15 02:55Z)
 
 Started by this line's timer. All seven loops continued on Dec 14 resumed from their own
@@ -4580,6 +4593,10 @@ These are findings, not edits; the referee is his.
   7-day limits (Dec 14 19:56 to 20:30Z) and f\* 0.27 (Dec 15 20:07Z), each from its own artifact; follow
   the f\* 0.50 continuation (E0295, Gamma 4.65 up) and the restarted 4.6 cycles against the 300
   CPU-hour mark (`lines/L0015/progress.md`).
+- **Nudge fast pass (L0015), from the Dec 15 20:20Z run:** f\* 0.27 continues at Gamma 4.55 up
+  (job 176872, limit about Dec 22 20:22Z); continue the seven E0291 loops and f\* 0.50 (E0295) at their
+  limits about Dec 21, each from its own artifact; label loops as they complete and redraw the
+  pinned diagram (`lines/L0015/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 15 09:27Z run:** timer Dec 16 ~08:55Z checks the ten resumes; at the
   Dec 20 limit continue, survey, and report whether f\* 0.84 coming down stays above the pattern cut-off at Gamma 5.3
   to 5.05 (`lines/L0029/progress.md`).
