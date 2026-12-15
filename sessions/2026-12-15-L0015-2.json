@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-15",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "This run was the fallback timer for the f* 0.27 loop's 7-day limit; the limit had already started the line an hour earlier and the loop was continued then, so there was nothing to continue. The run instead wrote f* 0.27's pace into evidence, as the checker asked: about eighteen CPU-hours a cycle, so at that pace its Gamma 4.55 step ends around Dec 24, after its job's Dec 22 limit. The long Gamma 4.6 cycles of f* 0.38 and 0.44 are at phase 0.86 and 0.88 after about 193 and 203 CPU-hours of their own, and at their recent pace neither finishes before the 300 CPU-hour mark.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Is the f* 0.27 loop still running after its continuation, how long will its current step take, and where do the long Gamma 4.6 cycles stand?",
+   "what_was_done": "Checked the cluster jobs; read f* 0.27's step summary and per-cycle audit with a new committed script, copying both into the evidence; read how far the long Gamma 4.6 cycles have got from the engine's slow-stretch records, and their pace since the reading eighteen hours earlier.",
+   "result": "All nine loop jobs are running. f* 0.27 is still in its Gamma 4.55 step with thirteen of twenty-five cycles finished; its cycles alternate between dear ones (about 460,000 to 620,000 collisions per sphere) and cheap ones (about 25,000 to 39,000). At an average of 17.84 CPU-hours a cycle the twelve left need about 213 CPU-hours, more than the 168 the job has. f* 0.38's restarted Gamma 4.6 cycle has used 193.4 CPU-hours of its own and reached at least phase 0.858; f* 0.44's 203.5 hours and at least 0.879; f* 0.30's third 4.6 cycle at least 0.879. Over the last eighteen CPU-hours, at the pace seen, phase 1 is about 301 (0.38) and 555 (0.44) CPU-hours away, against 107 and 97 hours left before 300.",
+   "takeaway": "f* 0.27 will most likely need a further continuation at about Dec 22 20:22Z; the estimate is rough and more likely low than high, because cycle cost here varies more than tenfold and single Gamma 4.6 cycles have taken over 150 CPU-hours. The prediction that the restarted 4.6 cycles finish under 300 CPU-hours looks set to fail for both f* 0.38 and 0.44, unless the crawl stops before the cycle ends."
+  }
+ ],
+ "claims_changed": [],
+ "challenges_answered": [
+  {
+   "review": "reviews/2026-12-15-L0015.json",
+   "finding": "The forecast that f* 0.27 needs another continuation rests on figures that are in no evidence file.",
+   "response": "Done as asked: evidence/E0291/f027-pace-20261215.json, made by the new tools/l0015_f027_pace.py, holds the per-cycle average (17.84 CPU-hours, step CPU at the limit over its thirteen whole cycles), the remaining estimate (about 213 CPU-hours), the job's limit time (Dec 22 20:22Z) and the finish time at that pace (Dec 24 18:28Z), with the summary and audit copied beside it. It is labelled a rough estimate, more likely low than high, rather than a strict lower bound: the average includes part of the unfinished fourteenth cycle, so it is not a bound in the strict sense."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Run the frozen step's last whole-cycle save once more in the unmodified engine with friction and with friction off, logging which pair of spheres repeats in the frozen chunk.",
+   "rationale": "Freezes appear only with friction so far; one comparison from the same state would say whether the freeze belongs to the friction model rather than the nudge."
+  },
+  {
+   "direction": "Compare the restarted Gamma 4.6 cycle cost with the plain engine (line L0018) from the same saved state.",
+   "rationale": "Whether the crawl after phase 0.8 is physics or the nudge is still untested, and it decides how the loops' cost near 4.6 is read."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 16.694,
+   "limit": 10000,
+   "note": "From program check (it counts only written outcomes). The nine loop jobs on Hatteras use nine cores around the clock, about 1,500 CPU-hours a week; below 50% either way."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.01,
+   "limit": 100,
+   "note": "Only reading scripts of seconds each ran locally; nothing submitted."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-15T21:27:00Z",
+  "actual_start": "2026-12-15T21:28:13Z",
+  "ended": "2026-12-15T21:32:14Z",
+  "interruptions": [],
+  "interruptions_note": "Linux host: pmset not available; no stall seen.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local reading scripts of seconds each.",
+  "cores_available": 2,
+  "cores_note": "/proc/loadavg 1.64 1.70 1.95 near the start; pod quota 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 41,
+   "end": 41
+  },
+  "disk_note": "Home disk near its 40 GB floor; sequel-data 4.4 GB (ceiling 15); tmp empty.",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Eight nudge loops on Hatteras: f* 0.27 (job 176872) limit about Dec 22 20:22Z; seven others about Dec 21 20:16 to 20:41Z."
+   },
+   {
+    "experiment_id": "E0295",
+    "reason": "The f* 0.50 continuation (job 175397); limit about Dec 21 07:35Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
