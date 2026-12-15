@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-15",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This short run's account can mostly be trusted. Its new comparison reproduces exactly, and it answered all five findings of the morning review. One statement in the line's state is wrong, though, and the error started in my own previous review. It says all of the f* 0.84 steps from Gamma 5.75 to 5.35 are below the pattern cut-off, but at 5.65 to 5.75 both directions are above it. Going down, the layer drops below the cut-off at 5.6, the same step where the way up did. So the stronger, shorter-wavelength way down is a real but sub-threshold difference. The test planned in next, whether the way down 'stays above the cut-off' at Gamma 5.3 to 5.05, already has its answer: it fell below at 5.6.",
+ "findings": [
+  {
+   "title": "At f* 0.84 the steps from Gamma 5.65 to 5.75 are above the pattern cut-off in both directions, not below it, and the way down falls below the cut-off at the same step as the way up.",
+   "detail": "In the run's own comparison file (evidence/E0294-band-up-down-2026-12-15-wavelength.json, which I reproduced byte for byte), band variance going up at f* 0.84 is 0.172, 0.169 and 0.151 square sphere diameters at Gamma 5.75, 5.7 and 5.65. Going down it is 0.190, 0.173 and 0.163. All six are at or above the line's 0.15 pattern cut-off. At 5.6 both are below: 0.134 going up and 0.149 going down. The state's second statement says 'All these steps are below the pattern cut-off both ways', and the summary's headline says 'all below the line's pattern cut-off'. Both are wrong for three of the eight steps. My review this morning made the same mistake, and the run copied it. This matters for the plan. Next says the run will 'report whether f* 0.84 stays above the pattern cut-off at Gamma 5.3 to 5.05 going down where the way up fell below it'. But the way down is already below the cut-off from 5.6 (0.088 at 5.35), the same step where the way up crossed. By the line's own cut-off, the patterned range has not moved. What persists below it is a weak pattern that is up to one and a half times stronger and keeps more waves across the box. The script's empty 'patterned in one direction only' lists say the same thing, but nothing in the state or summary reads them that way.",
+   "action": "Rewrite the state's second statement. Say that at f* 0.84 both directions drop below the pattern cut-off at Gamma 5.6. Below that, the way down stays stronger, up to 1.48 times at 5.35, and keeps more waves across the box. Change next to follow the ratio and the strongest wave through 5.3 to 5.05, not 'stays above the cut-off'."
+  },
+  {
+   "title": "The wavelength statement is wrong at Gamma 5.45 and says 'one box wavelength shorter' where it means one more wave across the box.",
+   "detail": "The strongest wave at f* 0.84 fits five times across the box going down and four going up at Gamma 5.5 to 5.7. It fits four going down and three going up at 5.35 and 5.4. At 5.45 it fits four times both ways. The state says the strongest wave 'is one box wavelength shorter at 5.35 to 5.7', and the summary's experiment says 'four times at 5.35 to 5.45, where going up it fitted three times'. Both include 5.45, where the two directions agree. That error also came from my previous review, and the run's progress notes have it right ('5.45: 4/4'). 'One box wavelength shorter' is also not what changes. A wave fitting five times instead of four is a fifth of the box long instead of a quarter. It is not shorter by a whole box width.",
+   "action": "Say 'its strongest wave fits one more time across the box at Gamma 5.5 to 5.7 and 5.35 to 5.4 (the same at 5.45)'."
+  },
+  {
+   "title": "'2,400 CPU hours in the last seven days, 24 percent of the week' counts about 700 hours spent before the week began.",
+   "detail": "The figure sums the ten E0274 jobs that ended on Dec 10 and the ten E0294 jobs that ended on Dec 15, 120 CPU hours each (evidence/E0294-cpu-week-2026-12-15.json, which I checked). The E0274 jobs ran from about Dec 5 to Dec 10, so only about two and a half of their five days fall inside the seven days before this run. With ten single-core loops running all the time, the line used about 1,680 CPU hours in the last seven days, about 17 percent, and the summary gives that weekly rate itself. The explanation of the check's 2 percent is correct. I read the check's code, and it sums the cost recorded on experiment outcome records dated in the last seven days, so jobs of an experiment that has no outcome yet are counted in no week. Neither figure comes near a warning threshold.",
+   "action": "In the next budget note, give the CPU spent within the last seven days (about 1,680 hours, 17 percent), not the CPU of jobs that ended in that time."
+  }
+ ],
+ "checked": [
+  "Rerunning the revised comparison script on the committed survey reproduces its new evidence file exactly. At f* 0.84 the down-over-up ratio is 1.10 to 1.48 from Gamma 5.75 to 5.35, above one at every step, and about one (1.00 to 1.06) from 6.4 to 5.8.",
+  "Just after the turn the ratio is 0.80 to 0.94 at f* 0.84 (Gamma 6.95 to 6.65) and 0.815 to 0.93 at f* 0.74 (6.95 to 6.3). From 6.25 down, f* 0.74 is 0.95 to 1.02 with the same box-wide wave both ways, as the state now says.",
+  "Going up at f* 0.84, the strongest wave fits five times across the box from Gamma 5.75 upward, so 'keeps the wavelength it had at higher Gamma' holds.",
+  "The script change only adds printing and three lists. The ratios it wrote earlier are unchanged, and the morning's evidence file was left as it was.",
+  "All five findings of the morning review were answered. 'Flat' is gone from the state for the Gamma 4.5 layers. The new term for the 0.15 pattern cut-off (T0131) is defined plainly and points at a real decision (D0131), and the band variance term's 0.5 threshold is described correctly. The state has six statements and 378 words, and the job logistics moved to next.",
+  "No claims were proposed or changed, no experiment was registered, and no job was started. The work stayed in the line's one running experiment (E0294). The service started the run for jobs already collected, so there were no Asked items.",
+  "program check passes, and no approval has been made since Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling, and 42 GB is free against a 40 GB floor. tmp/ is empty, and nothing outside the program's folders was changed apart from the tools' own caches."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 09:27Z for two jobs the morning run had already collected, and it finished and committed by 09:35Z. With no new data it spent its eight minutes answering the morning review, which is the right use of the time. Nothing was limited by the machine. What waits is the ten loops, running to about Dec 20.",
+  "discrepancies": [
+   "pmset is not available in this container, so sleep and wake can't be checked. The load average (about 4 to 5 on 40 processors) fits the recorded cores."
+  ]
+ }
+}

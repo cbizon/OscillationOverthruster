@@ -348,6 +348,21 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
     0.33 3.9 h, 0.50 2.7, 0.57 1.4, 0.65 1.1, 0.30 1.0, rest < 0.6.
   - Wake timer set for Dec 16 ~08:55Z.
 
+- Dec 15 09:27Z run (started by the service for 168944 and 176638, both
+  already collected at 08:22Z; summary sessions/2026-12-15-L0029-2.json): no
+  new data. Checker Dec 15 08:22Z answered. tools/l0029_band_up_down.py now
+  prints each step (bv up/down, ratio, k_peak up/down) and writes
+  gammas_k_peak_differs and patterned-one-way lists (cut 0.15) ->
+  evidence/E0294-band-up-down-2026-12-15-wavelength.json. 0.84 down/up 1.10-1.48
+  at 5.75-5.35; k down 5 vs up 4 at 5.5-5.7, 4 vs 3 at 5.35-5.4 (5.45: 4/4);
+  ~1.0 at 6.4-5.8. After the turn: 0.74 0.815-0.93 at 6.95-6.3, 0.84 0.80-0.94
+  at 6.95-6.65 (likely lag). No step patterned in one direction only. New term
+  T0131 "Pattern cut-off" (0.15; 'unpatterned'; 'flat' only < 0.002): Gamma 4.5
+  layers are "unpatterned, weak squares", never "flat". Budget: program check's
+  week sums only outcome records (none yet for E0274/E0294); loop jobs ended in
+  the last 7 days 2,400 CPU h (evidence/E0294-cpu-week-2026-12-15.json). State
+  rewritten, 378 words, job logistics moved to next.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 third round (submitted 08:25-08:34Z Dec 15, 5-day limit, 8G, 1 CPU;
@@ -378,21 +393,26 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    (vs the Dec 15 price), limit_outlook (hours left to Dec 20). Quote
    running steps with hold_trend's `quote`; worst miss from cost_vs_miss /
    worst_referee_residual_all_steps, never carried forward.
-2. Watch: 0.74 down through 4.6-4.45 (is the dear stretch lower going
+2. At f* 0.84 coming down through Gamma 5.3-5.05 (way up nearly unpatterned
+   there, 0.03-0.05): does the way down stay above the 0.15 cut-off, and does
+   k_peak stay above the way up's? Rerun tools/l0029_band_up_down.py on each
+   survey. Use "unpatterned"/"weak squares" (T0131), never "flat", above 0.002.
+3. Watch: 0.74 down through 4.6-4.45 (is the dear stretch lower going
    down? held as a one-step reading until 4.65 and 4.6 finish); 0.84 down
    through 5.25-4.6 against its climb; 0.38 (4.6 began 0.85-1.34 x 4.55,
    2 cycles) and 0.44 levelling.
-3. At the Dec 20 limit: continue, survey, tools/l0029_band_up_down.py,
+4. At the Dec 20 limit: continue, survey, tools/l0029_band_up_down.py,
    relabel 0.33's 4.55 step, redraw the pinned plot.
-4. Height maps of the box-wide wave (f* 0.44, 0.74) with
+5. Height maps of the box-wide wave (f* 0.44, 0.74) with
    tools/pattern_shape.py --png-dir as a job on an artifact: a kink (term
    T0072) between regions landing on alternate cycles?
-5. Open questions to Chris: step length in the slow stretch (Dec 7; default
+6. Open questions to Chris: step length in the slow stretch (Dec 7; default
    keep 25); the "hold" alias on the clusterlifter term (Dec 10; default:
    leave it, say "Gamma step"/"step" in this line). Don't re-ask.
-6. Proposed (not asked): timing split of a costly cycle; compare the
+7. Proposed (not asked): timing split of a costly cycle; compare the
    flat-vs-box-wide split by Gamma 4.5 with the nudge and baseline passes.
-7. Keep the state short (checker: ~460 words on Dec 15; aim below 400).
+8. Keep the state short (378 words on Dec 15 09:27Z; keep below 400). Budget note:
+   quote the check's figure and the line's own job CPU (outcomes only count).
 
 ## Notes
 
