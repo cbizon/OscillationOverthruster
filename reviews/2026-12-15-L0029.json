@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-15",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's numbers can be trusted. I reran its new comparison of pattern strength going down against going up and got the committed file exactly, and every figure in the summary is in an evidence file. One sentence in the line's state is wrong, though. It says that coming down, 'the pattern strength so far matches the way up'. At f* 0.84 it does not: going down, the pattern is stronger at every step from Gamma 5.75 to 5.35, by up to one and a half times, and it keeps the shorter wavelength it had at higher Gamma. That is the first sign of the way down carrying a state over from above, the thing the loops exist to find, and the state and summary both pass over it. Separately, 'collapsed to a flat layer' at Gamma 4.5 is not 'flat' in the program's own defined sense.",
+ "findings": [
+  {
+   "title": "Coming down at f* 0.84, the pattern does not match the way up: it is stronger and keeps the wavelength it had at higher Gamma.",
+   "detail": "The run's own file (evidence/E0294-band-up-down-2026-12-15.json, which I reproduced) gives the down-over-up ratio of band variance at f* 0.84. It is about 1.0 from Gamma 6.4 to 5.8. Below that it rises almost step by step: 1.10 at 5.75, 1.11 at 5.6, 1.21 at 5.5, 1.35 at 5.45, 1.38 at 5.4 and 1.48 at 5.35. Over the same steps the strongest wave going down is five box wavelengths at 5.5 to 5.7, where going up it was four. At 5.35 to 5.45 it is four, where going up it was three. So the way down holds on to the pattern of higher Gamma as Gamma falls, which is how hysteresis would first show itself. All of these values are below the line's 0.15 square-diameter cut-off for 'patterned', which the summary notes. But the trend is steady over eight steps, not scatter. The state's third statement opens 'Coming down, the pattern strength so far matches the way up', and its own f* 0.84 clause contradicts that. The takeaway, 'nothing shows hysteresis in pattern strength', is limited to f* 0.74 and leaves this out. The real test is still to come. On the way up, f* 0.84 was nearly flat from Gamma 5.05 to 5.3 and patterned again below 5.0, and the way down is now entering that gap at 5.3. One seed, so this is a reading to follow, not a result.",
+   "action": "Rewrite the state's third statement to say that at f* 0.84 the way down is stronger from 5.75 to 5.35 and holds the higher-Gamma wavelength, while at 0.74 the strength matches from 6.25 down. Add the strongest wavelength going up and going down to what tools/l0029_band_up_down.py prints, and state it in the summary. As f* 0.84 crosses Gamma 5.3 to 5.05, report whether the way down stays above the 0.15 cut-off where the way up fell below it."
+  },
+  {
+   "title": "'Weaker near 7.0' understates it: at f* 0.74 the pattern is weaker going down for about thirteen steps after the turn, and f* 0.84 shows the same.",
+   "detail": "At f* 0.74 the down-over-up ratio is 0.82 to 0.93 at every step from Gamma 6.95 down to 6.3, lowest at 6.7. It only reaches 0.95 to 0.99 from 6.25 down. The summary says '0.8 to 0.93 times near 7.0' and the progress notes say '0.87 to 0.93 at 6.85 to 6.95', but the stretch is 0.65 in Gamma wide, not a step or two. f* 0.84 is the same: 0.80 to 0.94 from 6.95 to 6.65. On the way up, in both loops the 7.0 step is already weaker than 6.95 (5.04 against 5.16 square diameters at f* 0.74, 0.57 against 0.65 at 0.84). So the most likely reading is the layer lagging the turn of the ramp, the 'unequilibrated results' risk in DIRECTION.md, and not a property of the way down. Either way, it is a difference between the two directions that the takeaway's 'nothing shows hysteresis' passes over.",
+   "action": "Say in the state or the progress notes that the way down is weaker by up to a fifth for about 0.65 in Gamma after the turn at both f* 0.84 and 0.74, likely lag after the 7.0 step, and drop 'near 7.0'."
+  },
+  {
+   "title": "'Collapse to a flat layer' at Gamma 4.5 contradicts the program's own definition of flat; the layers there have weak square patterns.",
+   "detail": "The defined term for band variance (T0065) calls a step flat below 0.002 square diameters and gives it a weak pattern between 0.002 and 0.5. At Gamma 4.5, f* 0.30, 0.38, 0.50, 0.57 and 0.65 have 0.04 to 0.05, twenty to twenty-five times the flat limit, and the classifier labels every one of them 'squares'. The f* 0.84 loop sits at the same level (0.03) at Gamma 5.1 to 5.25, so this may be the floor for a disordered layer of this size, but no run has shown that. The collapse itself is real and not an artifact of averaging over the two-cycle state. I read the classifier, and it averages the power spectrum of each snapshot, so a pattern that flips every cycle does not cancel out. The summary's 'nearly flat' is defensible, but its takeaway's 'collapse to a flat layer' is not. A second problem makes it worse: the term's definition says 'patterned' starts at 0.5, while the line's plot and comparisons use 0.15 (decision D0131). The dashboard shows a reader the 0.5 definition next to statements made against 0.15.",
+   "action": "Say 'unpatterned (band variance below the 0.15 cut-off; weak squares)' rather than 'flat'. Add a line term, or ask, so that the dashboard's definition gives the 0.15 cut-off this line uses."
+  },
+  {
+   "title": "The line's state is still about 460 words, and its first statement is job logistics.",
+   "detail": "The state has six statements of 55 to 101 words (463 words in all). The first gives job end times and the Gamma each loop is at, which belongs in the progress notes. The fifth carries outlook verdicts per loop and per-step cost factors. The run acknowledged this from the last review and set itself a target of under 400 words for the next run.",
+   "action": "Next update: drop the job logistics from the state (keep them in next and progress), fold the cost-factor detail into one statement, and add the f* 0.84 direction difference."
+  },
+  {
+   "title": "The weekly CPU figure the check reports (175 hours, 2 percent) leaves out the 1,200 CPU hours of the ten loop jobs that ended today.",
+   "detail": "Each of the ten job records gives 120 CPU hours. The summary says plainly that they are not in the weekly figure and that it did not look into why. That is honest, but Chris reads a 2 percent spend when the line used 1,200 hours in the last five days. Even with them, the line is at about 14 percent of the 10,000-hour week, so no warning threshold is near.",
+   "action": "Find out which week program check assigns a job's CPU to, presumably the week it was submitted, and give the line's own five-day spending in the budget note."
+  }
+ ],
+ "checked": [
+  "All four findings from the Dec 14 review were answered. The progress report now gives each step's cost next to its worst audit miss, and I checked the values: 7.2 to 7.4 percent at Gamma 4.8 to 5.0 at f* 0.84, against 3.7 and 5.2 percent at its costliest steps. At f* 0.74 it is 4.75 percent up and 4.73 percent down at 4.85, and 3.13 and 3.14 at 4.7. The new outlook script marks f* 0.65 'uncertain' on Dec 14 data. The 'lower in Gamma' reading is held as resting on one step.",
+  "Rerunning tools/l0029_band_up_down.py on the committed survey reproduces its evidence file exactly. At f* 0.74 the ratio is 0.97 to 1.02 over the finished steps from 5.5 to 4.7, and 1.01 on the unfinished 4.65.",
+  "The survey figures in the summary are in the survey file: f* 0.27 at 13.9, 1.54 and 0.10 square diameters at 4.45, 4.5 and 4.55; f* 0.30 at 0.054 at 4.5; f* 0.33 at 10.6 at 4.5 and 0.37 in its unfinished 4.55; f* 0.44 at 25.4.",
+  "The cost factors hold. f* 0.27, 0.30, 0.50, 0.57 and 0.65 are at 2.4 to 3.9 times a step, and f* 0.74 coming down at 4.65 is 1.21 to 1.36 times the way up from 19 cycles. The work lost at the limit sums to 11.2 CPU hours, 3.9 of them at f* 0.33. f* 0.65 did resume at Gamma 4.65 cycle 1, so it finished 4.6.",
+  "At f* 0.27 and 0.33 the costliest step is the one where the pattern collapses: cost per cycle jumps 191 times and 13 times at those steps. That fits the summary's reading.",
+  "No claims were proposed or changed, no experiment was registered, and the work stayed in the line's one running experiment (E0294). The service started the run when its jobs ended, so there are no Asked items to judge.",
+  "program check passes, and no approval has been made since Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling, and 42 GB of disk is free against a 40 GB floor. tmp/ is empty, and no files were written outside the program's folders."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The service started the run at 08:22Z, minutes after the jobs hit their limit, and it finished in under half an hour. It collected all ten jobs, continued them, and surveyed their outputs with small jobs next to the data. Nothing was limited by the machine. What waits is the next five days of the loops, to about Dec 20.",
+  "discrepancies": [
+   "The summary gives 08:48:39Z as the end, but a correction to the summary was committed at 08:50:55Z.",
+   "pmset is not available in this container, so sleep and wake can't be checked. The load average (about 2.9 on 40 processors) fits the recorded cores."
+  ]
+ }
+}
