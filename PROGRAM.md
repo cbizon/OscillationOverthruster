@@ -2376,6 +2376,22 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): all seven continuations resumed from their saves; Gamma 4.6 restarted cycles still crawling; freeze count corrected to twelve (ran Dec 15 02:55Z)
+
+Started by this line's timer. All seven loops continued on Dec 14 resumed from their own
+saves: each is in the same step with CPU, saves and finished cycles counting on from the
+limit values (`evidence/E0291/resume-check-20261215.json`). The restarted Gamma 4.6 cycles
+now stand at 175 CPU-hours of their own (f\* 0.38, phase at least 0.850) and 185
+(f\* 0.44, at least 0.875); over the last six and a half CPU-hours each moved about 0.002
+of a cycle, a pace that would need 350 to 410 more CPU-hours against 115 to 125 of headroom
+before the 300-hour mark (`evidence/E0291/pace-20261215.json`; the pace has varied about
+threefold between readings). For the checker: the frozen-step search now covers every
+summary in the mirror and local runs; the 3D record has twelve distinct freezes, eight in
+the unmodified engine and four in the nudge, near the turn of the cycle (phase 0.88 to
+0.98, and one at 0.04) (`evidence/L0015-frozen-steps-20261215.json`). Next: f\* 0.27 at
+its limit about Dec 15 20:07Z (fallback timer 20:40Z). Summary:
+`sessions/2026-12-14-L0015-3.json`.
+
 ### L0015 (nudge fast pass): seven loops continued past the cluster's 7-day limit; freezes are not specific to the nudge (ran Dec 14 20:14Z)
 
 Started by the service when the f\* 0.44 job reached Hatteras's 7-day limit. All seven

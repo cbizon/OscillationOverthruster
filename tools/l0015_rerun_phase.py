@@ -18,8 +18,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-LOOPS = {0.38: ("168548", "step-084-g4.6"), 0.44: ("168544", "step-084-g4.6"),
-         0.5: ("168545", "step-084-g4.6"), 0.3: ("168553", "step-084-g4.6")}
+# Continuations from Dec 14 20:16-20:41Z (7-day limit). f* 0.50's 4.6 up froze and was
+# skipped (E0295), so it is no longer read here.
+LOOPS = {0.38: ("176506", "step-084-g4.6"), 0.44: ("176504", "step-084-g4.6"),
+         0.3: ("176510", "step-084-g4.6")}
 
 
 def fileref(p):

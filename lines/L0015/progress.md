@@ -94,8 +94,8 @@ evidence/E0291/limit-20261214.json, tools/l0015_limit_check.py). Limits ~Dec 21 
 | 0.74 | 176509 | A1074 | Dec 14 20:39Z | 4.6 down, cycle 10 (9 done) |
 
 At the limit: saves 0.6-19.1 min old, no slow stretch open in any loop, no energy gain or
-audit failure. Still to check next run: 176505-176510 resumed from their saves (summary CPU
-and saves count on from the limit values).
+audit failure. Dec 15 02:55Z: all seven seen resuming from their saves (same step, CPU,
+saves and cycles count on; evidence/E0291/resume-check-20261215.json).
 
 Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
@@ -242,9 +242,16 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 
 ## What's next
 
-0. Timer ~Dec 15 02:45Z: confirm 176505-176510 resumed; rerun cost/phase reads
-   (rerun-phase PREV = evidence/E0291/rerun-phase-20261214b.json).
-
+0. (done Dec 15 02:55Z) all seven continuations resumed from their saves
+   (evidence/E0291/resume-check-20261215.json, tools/l0015_resume_check.py OUT LIMIT.json
+   MIRROR/E0291 OLDJOB=NEWJOB...). Gamma 4.6 restarted cycles: 0.38 175.09 h own, phase
+   >= 0.8498; 0.44 184.92 h, >= 0.8747; 0.30 third cycle >= 0.8736 (step 180.86 h)
+   (rerun-phase-20261215.json; LOOPS in tools/l0015_rerun_phase.py now point at
+   176504/176506/176510; next PREV = evidence/E0291/rerun-phase-20261215.json). Pace over
+   ~6.5 CPU-h: 0.00036 phase/h for both, i.e. 348 h (0.44) / 411 h (0.38) to phase 1
+   vs headroom 115 / 125 h (pace-20261215.json; varied ~3x between readings).
+   NEXT: f* 0.27 limit ~Dec 15 20:07Z (job end starts the line; fallback timer 20:40Z):
+   limit check + continue with logs/E0291-submit-027.sh; rerun resume/phase reads.
 1. (done Dec 8) snapshots and resumes confirmed.
 2. (done Dec 8 20:07Z) f* 0.27 continued under E0291 as job 168682 from A1044
    (evidence/E0204/limit-20261208.json); resume confirmed Dec 8 20:33Z (cycle 5,
@@ -302,5 +309,9 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 - `tools/l0015_updown_costs.py OUT RAMP GAMMAS LOOP_DIR G,G` (up vs down step cost, per-cycle events)
 - `tools/l0015_branch_variance.py OUT SURVEY [GMIN GMAX]` (band variance up vs down, edges by cut-off)
 - `tools/l0015_rerun_phase.py OUT MIRROR/E0291 [PREV.json]` (slow stretches, furthest phase, stretch CPU share)
+- `tools/l0015_resume_check.py OUT LIMIT.json MIRROR/E0291 OLDJOB=NEWJOB ...` (continuation resumed from save?)
+- `tools/l0015_frozen_steps.py OUT COPY_DIR ROOT...` (every frozen summary under mirror and runs/, with
+  per dim/engine denominators; Dec 15: 12 distinct 3D freezes, 8 unmodified engine (1 main of 785
+  summaries, 7 L0016 of 124 high-Gamma starts), 4 nudge of 5,326; evidence/L0015-frozen-steps-20261215.json)
 - `tools/l0015_pattern_diagram.py` (the pinned file), `tools/l0013_phase_survey.py`
 - `tools/l0015_subcycle_test.py` (E0287), `tools/l0015_save_cost_test.py` (E0289)

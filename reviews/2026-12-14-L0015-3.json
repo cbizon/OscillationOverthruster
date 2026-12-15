@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-14",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. All seven loops continued at the 7-day limit carried on from their own saves, and every CPU, phase and pace figure reproduces from its files. My last review's three findings were answered, and the twelve 3D freezes, eight of them in the unmodified engine, are now correct. One number in the new freeze statement is off: the survey counts each nudge step up to six times, because every continuation's folder carries all earlier steps. The nudge actually froze in 4 of about 1,600 distinct steps, roughly two and a half per thousand, not 'about one in a thousand'. That is still the same order as the unmodified engine with friction (1 in 785), so the conclusion stands, but the figure in the line's state needs correcting.",
+  "findings": [
+    {
+      "title": "The freeze survey's step counts count each nudge step up to six times, so the nudge's freeze rate is about two and a half per thousand steps, not 'about one in a thousand'.",
+      "detail": "The survey script (tools/l0015_frozen_steps.py) counts every summary.json in the mirror. Each continuation job's output folder carries the whole loop's earlier steps, so the same step appears once per job in the chain. For example, the f* 0.33 first step at Gamma 3.0 appears six times, from E0089 to the current continuation. If I collapse identical summaries (same Gamma, f*, cycles and CPU seconds), the 5,326 nudge summaries are 1,649 distinct steps, 1,614 of them finished, so 4 freezes is about 2.5 per thousand. The unmodified engine on main has no duplicates (785 distinct, one freeze, about 1.3 per thousand). Its high-Gamma starts on line L0016 are 124 distinct steps with seven distinct freezes. The script also counts summaries that are still running, although its docstring says 'finished'. The line's last state statement says the unmodified engine freezes 'at a per-step rate of the same order as the nudge's away from high-Gamma starts (about one in a thousand steps)'. 'Same order' holds, but it rests on a single freeze in the unmodified engine. The 'one in a thousand' understates the nudge's rate. My previous review gave the same inflated denominator ('about 5,250'), so the error started there too. The survey also shows that the unmodified engine without friction (the zero-friction branch and line L0017's zero-friction runs, about 1,800 distinct 3D steps) never froze. So 'the unmodified engine freezes too' holds for the model with friction only.",
+      "action": "Dedupe the denominators in the survey: collapse summaries with the same Gamma, f*, cycles completed and CPU seconds, and count finished outcomes only. Rerun it and add per-engine distinct counts and rates to the evidence. In the state, replace '(about one in a thousand steps)' with the corrected rates, about 2.5 per thousand for the nudge and about 1 per thousand for the unmodified engine with friction, the latter from a single freeze. Add that the unmodified engine without friction has not frozen in about 1,800 steps."
+    },
+    {
+      "title": "The resume-check and pace evidence cite live mirror files by checksum, and five of the seven no longer match.",
+      "detail": "evidence/E0291/resume-check-20261215.json and rerun-phase-20261215.json record a SHA-256 for each running continuation's summary in the mirror. The mirror rewrites these files every few minutes. Within ten minutes of the run, only f* 0.38's still matched. The later files continue the recorded values consistently (CPU, saves and cycles only grew, with no energy gains or audit failures), so nothing is wrong with the numbers. But a reader can't check them from the cited files any more. The freeze survey avoids this by keeping copies.",
+      "action": "When citing a running job's summary, copy it into the evidence folder (as the freeze survey does) and record the copy's checksum alongside the source path."
+    }
+  ],
+  "checked": [
+    "All three findings from my Dec 14 evening review were answered. The freeze search now covers every summary at any depth and finds the two missing 3D freezes, the CPU from job records is reported next to program check's figure, and the state is cut to six short statements with run detail moved to the progress notes.",
+    "The 47 frozen-summary copies all match their recorded checksums. The twelve distinct 3D freezes, eight in the unmodified engine and four in the nudge, and the 3D phase range of 0.04 to 0.98 all reproduce.",
+    "All seven continuations are in the step where they were cut off, with step CPU, saves inside the cycle and finished cycles at or above their limit values. The 6.1 to 6.6 CPU-hours each gained since resuming matches the roughly six and a half hours of wall time since the continuations started, so none lost work or restarted from scratch.",
+    "The restarted Gamma 4.6 cycles' own CPU reproduces as step CPU minus the earlier offsets: 175 hours at f* 0.38 and 185 at f* 0.44. The paces reproduce too: about 0.0024 and 0.0023 of a cycle over about 6.5 CPU-hours. Those paces give the stated 411 and 348 more CPU-hours to finish, against 125 and 115 of headroom.",
+    "The run treats these paces with fair caution. The phase is read only from slow stretches, so it is a lower bound, f* 0.38 had only three new stretches and none open at the reading, and the pace has varied about threefold between readings. The summary says the 300 CPU-hour test is not yet decided, and the state says only 'unlikely' for f* 0.44 and 'at its latest pace' for f* 0.38.",
+    "By 03:08Z every continuation's summary had moved on again, with no energy gain or audit failure in any of them.",
+    "No claims were proposed, changed or under challenge. The service started the run on its timer, with no instruction and no Asked items, and all its work was on the line's own loops and the checker's findings.",
+    "The line's state is six statements, no longer a history. 'next' holds no questions, and the line waits on nothing from Chris that isn't already asked.",
+    "program check passes, and the latest approval is from Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling, free disk is 42 GB against a 40 GB floor (still close), and tmp/ is empty. The only recent files outside the allowed folders belong to the harness."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The timer started the run at 02:55Z and it ended at 03:01Z, well inside its limit. It used seconds of local CPU, and the machine limited nothing. The line now waits on the seven continuations (limits about Dec 21), f* 0.27's 7-day limit about Dec 15 20:07Z, and f* 0.50's continuation. The host runs Linux, so sleep can't be checked with pmset.",
+    "discrepancies": []
+  }
+}
