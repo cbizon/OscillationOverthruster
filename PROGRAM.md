@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), all ten loops continued for five more days; at f\* 0.27 and 0.30 the pattern collapsed by Gamma 4.5; coming down at f\* 0.74 the pattern matches the way up (ran Dec 15 08:22Z, started by the service: the loops' 5-day jobs ended)
+
+Session summary: `sessions/2026-12-15-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (redrawn
+from `evidence/E0294-survey-2026-12-15.json`; now shows the way down at f\* 0.84 and 0.74).
+
+- Ten continuations run to about Dec 20 08:30Z (`evidence/E0294-submitted-2026-12-15.json`); the limit cost 11.2 CPU
+  hours of repeated work over the ten (`evidence/E0294-limit-loss-2026-12-15.json`).
+- Band variance going down at f\* 0.74 is 0.97 to 1.02 times the way up from Gamma 5.5 to 4.65
+  (`evidence/E0294-band-up-down-2026-12-15.json`); f\* 0.27 fell to 1.5 and 0.30 to 0.05 square sphere diameters at 4.5.
+- The energy-audit miss goes with Gamma, not cost (new cost_vs_miss in `tools/l0029_mirror_report.py`); new
+  `tools/l0029_limit_outlook.py` prices remaining cycles by kind.
+- Next: timer Dec 16 ~08:55Z checks the resumes; continue at the Dec 20 limit.
+
 ### L0029 (fast pass, grapenuts), coming down at f\* 0.74 Gamma 4.7 is now dearer than the way up; f\* 0.44 levels at 4.65; worst energy-audit miss 7.4 percent (ran Dec 14 09:37Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-14-L0029.json`. Pinned: `lines/L0029/pinned/the-current-phase-diagram.svg` (unchanged:
