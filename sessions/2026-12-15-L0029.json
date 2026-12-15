@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-15",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the ten fast-pass loops reached their 5-day job limit. All ten were continued for another five days, and their stored height fields were surveyed and the pinned plot redrawn. At f* 0.27 and 0.30 the pattern on the first climb collapsed to a nearly flat layer by Gamma 4.5. Coming down at f* 0.74, the pattern strength matches the way up within 3 percent from Gamma 5.5 to 4.65, even though each cycle costs more there going down.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Continue the ten loops past their limit. What do their stored patterns show now that the fields can be read, and does f* 0.74's pattern differ going down from going up?",
+   "what_was_done": "Collected the ten ended jobs and continued each loop from its output with the same command for another five days. Ran the pattern survey next to the data for each output, combined the ten surveys, and redrew the pinned phase diagram. Compared band variance going down with going up at every Gamma visited both ways, using a new small script. Reran the daily cost reports on the final copies. Following the checker, the progress report now lists every step's cost next to its worst energy-audit miss, and a new script forecasts whether a running step will finish by pricing each remaining cycle as costly or cheap. A second new script measures the work lost at the limit.",
+   "result": "At f* 0.27 the band variance fell from about fourteen square sphere diameters at Gamma 4.45 to one and a half at 4.5, and to about a tenth in the first seven cycles of 4.55. At f* 0.30 it was already a twentieth of a square diameter at 4.5. At f* 0.33 it was still about ten and a half at 4.5 and is about a third in the unfinished 4.55 step. The wave one box wide at f* 0.44 is still growing, to about twenty-five. Coming down at f* 0.74, band variance is between 0.97 and 1.02 times the way up from Gamma 5.5 to 4.65, and between 0.8 and 0.93 times near 7.0. At f* 0.84 the weak patterns below 5.6 are 1.1 to 1.5 times stronger going down, all below the patterned threshold. At f* 0.74, Gamma 4.65 coming down runs at 1.2 to 1.4 times the way up's cost, from 19 cycles. f* 0.65 did finish its Gamma 4.6 step before the limit. The checker had judged that uncertain, and the new outlook script, run on yesterday's data, also says uncertain. The limit cost 11.2 CPU hours of repeated work in total, 3.9 of them at f* 0.33.",
+   "takeaway": "On the first climb, the low frequencies (f* 0.27 to 0.30) collapse to a flat layer at Gamma 4.5, as the frequencies from 0.38 to 0.65 did one or two steps earlier. f* 0.33 is following them. So far nothing shows hysteresis in pattern strength at f* 0.74: the layer's state differs going down in cost and collision counts, not in the strength of its pattern. Whether the dear stretch sits lower in Gamma going down still rests on one finished step."
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "The energy-audit miss does not track the costly stretch: at both f* 0.84 and 0.74 it peaks about 0.2 in Gamma above the costliest steps.",
+   "response": "Agreed and reworded. tools/l0029_mirror_report.py now writes cost_vs_miss for every step: Gamma, direction, cycles, CPU s a cycle, worst miss in percent (evidence/E0294-progress-2026-12-15.json). At f* 0.84 the worst miss is 7.2 to 7.4 percent at 4.8 to 5.0, while the costliest steps, 4.65 to 4.7, have 3.7 and 5.2 percent. At 0.74 the miss is worst at 4.85 both ways (4.75 up, 4.73 down), and at 4.7 it is 3.13 up and 3.14 down even though the cost differs by 1.21 times. The state now says the miss goes with Gamma, not with cost."
+  },
+  {
+   "finding": "The limit outlook marks f* 0.65 as finishing its step before the limit, but two of its three remaining cycles are costly, which makes the outcome uncertain.",
+   "response": "New tools/l0029_limit_outlook.py prices each remaining cycle by its kind (even/odd collision means). On Dec 14's data it gives 0.65 as uncertain, 17.9 to 23.3 h against 22.7 h left (evidence/E0294-limit-outlook-2026-12-14-by-kind.json), as the checker said. In fact 0.65 finished Gamma 4.6 and one cycle of 4.65 before the limit. 0.38 and 0.84 finished as forecast. The Dec 20 outlook is in evidence/E0294-limit-outlook-2026-12-15.json."
+  },
+  {
+   "finding": "'Dearer from 4.7' and 'shifted toward lower Gamma' rest on one finished step and two cycles.",
+   "response": "Held. 4.65 now has 19 cycles at 1.2 to 1.4 times the way up but is still unfinished. The state says the dear stretch 'may sit lower in Gamma going down, a reading from one finished step'."
+  },
+  {
+   "finding": "The line's state has grown again, to about 490 words, with run-level detail in it.",
+   "response": "Rewritten with the counts and sequences moved to lines/L0029/progress.md. It is still about 460 words, because the new pattern findings were added; the next run aims below 400."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Height maps of the box-wide wave at f* 0.44 and 0.74 (tools/pattern_shape.py --png-dir as a job next to the data).",
+   "rationale": "Both directions at 0.74 carry the same box-wide wave at the same strength; its shape (a kink between regions landing on alternate cycles?) is what would tell a real pattern from a slosh of the whole box."
+  },
+  {
+   "direction": "Write each save's time and CPU into a small log that the mirror copies, in the next continuation.",
+   "rationale": "Would give a running step's exact cost and the gap between saves (the limit cost 3.9 h at f* 0.33) instead of a bracket."
+  },
+  {
+   "direction": "Timing split of one costly cycle (springs against hard collisions against field output).",
+   "rationale": "The slow stretch still sets the price of the whole pass (3,700 to 76,000 CPU hours for the rest of the climb); knowing where the time goes says whether a setting can cut it."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 174.768,
+   "limit": 10000,
+   "note": "As program check counts it at the end of this run (2 percent). The 1,200 CPU hours of the ten loop jobs that ended today are in their job records (evidence/E0294/hatteras-*.json) but not in this weekly figure, which seems to count by start date; counted against the week they would still leave it near 14 percent with other lines."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-15T08:21:56Z",
+  "scheduled_start_note": "The service started the run after job hatteras-168924 ended; the start time is not given to the run, so the time noted at start is used.",
+  "actual_start": "2026-12-15T08:21:56Z",
+  "ended": "2026-12-15T08:48:39Z",
+  "interruptions": [],
+  "interruptions_note": "None seen. pmset is not available in this container. Each program submit took about 30 to 100 s; program jobs about 2 minutes.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: report scripts only, a few seconds. Hatteras: the ten survey jobs took 0.02 CPU hours together. The ten ended loop jobs used 120 CPU hours each (1,200 in all) over Dec 10-15, recorded now.",
+  "cores_available": 36,
+  "cores_note": "40 processors minus a load average of about 4 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 42,
+   "end": 42
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras until about Dec 20 08:25-08:35Z: eight on the first climb at Gamma 4.55 to 4.65, f* 0.84 coming down at 5.3, f* 0.74 coming down at 4.65."
+   }
+  ],
+  "limits_hit": "none; the loops' 5-day job limit costs 11.2 CPU hours of repeated work per round (evidence/E0294-limit-loss-2026-12-15.json)."
+ }
+}

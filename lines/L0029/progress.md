@@ -316,61 +316,83 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   CPU per collision fell: 0.84 now). State: "2.3-3.6 at 0.30-0.65" (0.44,
   0.33, 0.27 named apart); springs claim kept to 4.75-4.85 above 4.7.
 
+- Dec 15 08:22Z run (started by the service: E0294's ten jobs ended TIMEOUT at
+  the 5-day limit, artifacts A1076-A1085; summary sessions/2026-12-15-L0029.json):
+  - Third round of continuations submitted (same command, input
+    <artifact>:out/loop, code c74e87a): evidence/E0294-submitted-2026-12-15.json.
+    0.84's new job had already done 9 cycles of Gamma 5.3 at 08:42Z.
+  - Survey jobs next to the data (176638-176647, A1086-A1095) combined into
+    evidence/E0294-survey-2026-12-15.json; pinned plot redrawn. 0.27: 4.45 13.9,
+    4.5 1.54, 4.55 (7 cyc) 0.10 D^2; 0.30: 4.45 0.23, 4.5 0.054; 0.33: 4.5 10.6,
+    4.55 (16 cyc) 0.37; 0.44: 4.6 24.1, 4.65 (12 cyc) 25.4; 0.38/0.50/0.57/0.65
+    0.04-0.10.
+  - New tools/l0029_band_up_down.py -> evidence/E0294-band-up-down-2026-12-15.json:
+    0.74 down/up 0.815-1.019 over 47 finished down steps (0.97-1.02 at 5.5-4.65;
+    0.87-0.93 at 6.85-6.95); 0.84 0.80-1.48 (>1.1 from 5.6 to 5.35, all below
+    the 0.15 threshold).
+  - Reports: progress / hold-trend / up-down / climb-price / cases (vs Dec 14
+    price; 0.84 rows compare descent steps to climb prices) / save-snapshot
+    2026-12-15. 0.74 down 4.7 3,311 vs up 2,746 (1.21); 4.65 (19 cyc)
+    4,349-4,904 vs up 3,602 (1.21-1.36). 0.84 down 6.95-5.4 0.93-1.04 x up, 5.35
+    0.79. Climb price 3,706-51,136 (prev rate) / 4,746-75,781 (newest save) CPU-h.
+  - Checker Dec 14 answered: mirror_report writes cost_vs_miss (every step:
+    Gamma, direction, cycles, CPU s a cycle, worst miss %): at 0.84 worst
+    7.2-7.4% at 4.8-5.0 vs costliest 4.65-4.7 (3.7, 5.2%); 0.74 up 4.85 4.75%,
+    down 4.85 4.73%, 4.7 3.13 up / 3.14 down though cost differs. New
+    tools/l0029_limit_outlook.py (remaining cycles priced by kind): on Dec 14
+    data gives 0.65 "uncertain" (17.9-23.3 h vs 22.7) as the checker said; in
+    fact 0.65 finished 4.6 and 1 cycle of 4.65. 0.38 and 0.84 finished as
+    forecast. Outlook to Dec 20 (120 h): yes 0.74, 0.57, 0.44, 0.33; uncertain
+    0.38, 0.30; no 0.50, 0.27; 0.65 and 0.84 not priced (<2 cycles).
+  - Loss at this limit (tools/l0029_limit_loss.py): 11.2 CPU h over ten loops;
+    0.33 3.9 h, 0.50 2.7, 0.57 1.4, 0.65 1.1, 0.30 1.0, rest < 0.6.
+  - Wake timer set for Dec 16 ~08:55Z.
+
 ## Jobs in flight (Hatteras)
 
-- E0294 continuations (submitted 08:08-08:21Z Dec 10, 5-day limit, 8G, 1 CPU;
-  end ~Dec 15 08:08-08:22Z): f* 0.84 168924 (from A1048), 0.74 168936 (A1049),
-  0.65 168937 (A1050), 0.57 168938 (A1051), 0.50 168939 (A1052), 0.44 168940
-  (A1053), 0.38 168941 (A1054), 0.33 168942 (A1055), 0.30 168943 (A1056),
-  0.27 168944 (A1057). Output $ROBOROBO_OUT/loop. At 09:13Z Dec 11: 0.84 at
-  4.7 c24; 0.74 at 6.35 c12 (reaches 7.0 in ~4 h, then descends); 0.65,
-  0.57, 0.50, 0.44 at 4.6; 0.38, 0.33, 0.30, 0.27 at 4.55.
+- E0294 third round (submitted 08:25-08:34Z Dec 15, 5-day limit, 8G, 1 CPU;
+  end ~Dec 20 08:25-08:34Z): f* 0.84 176625 (from A1076), 0.74 176626 (A1077),
+  0.65 176627 (A1078), 0.57 176628 (A1079), 0.50 176629 (A1080), 0.44 176630
+  (A1081), 0.38 176631 (A1082), 0.33 176632 (A1083), 0.30 176635 (A1084),
+  0.27 176637 (A1085). Output $ROBOROBO_OUT/loop. Resumed at: 0.84 5.3 down
+  c0; 0.74 4.65 down c19; 0.65 4.65 c1; 0.57 4.6 c15; 0.50 4.6 c8; 0.44 4.65
+  c12; 0.38 4.6 c2; 0.33 4.55 c16; 0.30 4.55 c11; 0.27 4.55 c7.
 - At the limit: continue again the same way (input <its artifact>:out/loop,
   same command; the copy step refuses if $ROBOROBO_OUT/loop exists), under
-  E0294. A limit loses at most ~20 CPU min plus one 1/32 slice of a cycle
-  (hours in costly cycles at 0.27, 0.33).
-- At 09:31Z Dec 12: 0.84 at 4.75 c21; 0.74 coming down at 4.85 c1; 0.65,
-  0.57, 0.50, 0.44 at 4.6; 0.38, 0.33, 0.30, 0.27 at 4.55. Steps finishing
-  before the limit: 0.84, 0.44, 0.65, 0.38 yes; 0.27, 0.30, 0.33, 0.50, 0.57 no.
-- At 09:27Z Dec 13: 0.84 at 4.85 c17; 0.74 coming down at 4.7 c3; 0.65,
-  0.57, 0.50 at 4.6; 0.44 at 4.65 c2; 0.38, 0.33, 0.30, 0.27 at 4.55. With
-  ~47 h left, steps finishing before the limit: 0.84, 0.74 (4.7), 0.65,
-  0.38 yes; 0.27, 0.30, 0.33, 0.44, 0.50, 0.57 no.
-- At 09:40Z Dec 14: 0.84 at 5.25 c9; 0.74 coming down at 4.65 c2; 0.65,
-  0.57, 0.50 at 4.6; 0.44 at 4.65 c8; 0.38, 0.33, 0.30, 0.27 at 4.55. ~22.6 h
-  left: steps finishing before the limit 0.38, 0.65, 0.84 (0.84 several).
-  No wake timer set: the jobs ending at the limit start the line.
-- E0274 (first 5-day jobs, 168196-168213) all ended TIMEOUT Dec 10.
+  E0294; submit script pattern in the Dec 15 run (read each job record's
+  command[2], swap the input). Then survey jobs: `program submit --host
+  hatteras --experiment E0294 --time 4:00:00 --mem 4G --cpus 1 --input
+  A<art>:out/loop -- bash -c 'uv run python tools/l0013_phase_survey.py
+  $ROBOROBO_OUT/E0294-survey-grapenuts-F.json grapenuts:F=$ROBOROBO_IN/loop'`
+  (~10 s each); combine as evidence/E0294-survey-2026-12-15.json.
+- The service records ended jobs on main while the run works: merge main
+  into line/L0029 after committing your own job records.
+- Earlier rounds: E0274 168196-168213 ended Dec 10; E0294 168924,
+  168936-168944 ended Dec 15 (A1076-A1085).
 
 ## Next
 
-0. Relabel 0.27's and 0.30's finished Gamma 4.5 steps (settles their
-   collapse reading) and 0.33's 4.55 step as a partial step (~10-16 of 25
-   cycles at Dec 15; still unsettled) and redraw the pinned plots: needs
-   the E0294 artifacts, so at the Dec 15 job end (or earlier if a job ends).
-   Survey jobs next to the data (`program submit --experiment E0294 --input
-   A<artifact>:out/loop`), combine as in evidence/E0274-survey-2026-12-10.json,
-   draw with tools/l0029_phase_diagram.py. The redraw then also shows 0.74's
-   climb to 7.0 and start of descent.
-1. `program jobs`; report with `python3 tools/l0029_mirror_report.py loops
-   evidence/E0294-progress-DATE.json`, then hold_trend, up_down, climb_price,
-   case_check (against the previous price), save_snapshot / save_excess.
-   Quote running steps as the bracket (prev_rate low .. newest save high).
-   Watch: 0.74 going down through Gamma 4.65-4.45 (dearer than the way up
-   from 4.7: is it the descent's own peak, further down than the climb's?);
-   0.44 through 4.7 after levelling; where 0.27-0.65 top out. Quote running
-   steps with hold_trend's `quote`; worst residual from the progress file's
-   worst_referee_residual_all_steps, never carried forward. At the job end: band variance going
-   down vs up at 0.74 (cost matches, collision contrast doesn't).
-2. Height maps of the box-wide wave (f* 0.44, 0.74) with
-   tools/pattern_shape.py --png-dir as a job on an E0274 artifact: a kink
-   (term T0072) between regions landing on alternate cycles?
-3. At the 5-day limit (~Dec 15 08:10Z) continue each loop again.
-4. Open questions to Chris: step length in the slow stretch (Dec 7; default
+1. Dec 16 run: `program jobs`; check every continuation resumed and saved
+   (tools/l0029_save_snapshot.py: running step's CPU above the resume value).
+   Then mirror_report loops -> hold_trend, up_down, climb_price, case_check
+   (vs the Dec 15 price), limit_outlook (hours left to Dec 20). Quote
+   running steps with hold_trend's `quote`; worst miss from cost_vs_miss /
+   worst_referee_residual_all_steps, never carried forward.
+2. Watch: 0.74 down through 4.6-4.45 (is the dear stretch lower going
+   down? held as a one-step reading until 4.65 and 4.6 finish); 0.84 down
+   through 5.25-4.6 against its climb; 0.38 (4.6 began 0.85-1.34 x 4.55,
+   2 cycles) and 0.44 levelling.
+3. At the Dec 20 limit: continue, survey, tools/l0029_band_up_down.py,
+   relabel 0.33's 4.55 step, redraw the pinned plot.
+4. Height maps of the box-wide wave (f* 0.44, 0.74) with
+   tools/pattern_shape.py --png-dir as a job on an artifact: a kink (term
+   T0072) between regions landing on alternate cycles?
+5. Open questions to Chris: step length in the slow stretch (Dec 7; default
    keep 25); the "hold" alias on the clusterlifter term (Dec 10; default:
    leave it, say "Gamma step"/"step" in this line). Don't re-ask.
-5. Proposed (not asked): timing split of a costly cycle; compare the
+6. Proposed (not asked): timing split of a costly cycle; compare the
    flat-vs-box-wide split by Gamma 4.5 with the nudge and baseline passes.
+7. Keep the state short (checker: ~460 words on Dec 15; aim below 400).
 
 ## Notes
 
