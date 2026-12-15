@@ -264,8 +264,8 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
    (done Dec 15 20:20Z run) f* 0.27 hit its limit (job 168682, A1096) at 4.55 up, 13 of 25
    cycles, 231.96 h step CPU, save 18.2 min old, no slow stretch, audit clean
    (evidence/E0291/limit-20261215-027.json, summary copied to evidence/E0291/f027-limit-20261215/).
-   Continued as job 176872 (E0291-submit-027.sh A1096). Resume check: see 'Dec 15 20:20Z run' below.
-   The Dec 15 20:40Z fallback timer will start a run: confirm 0.27 resumed if not done, then stop.
+   Continued as job 176872 (E0291-submit-027.sh A1096). Resumed from its save (evidence/E0291/resume-check-20261215-027.json, 493 saves, 232.29 h at 20:43Z).
+   The Dec 15 20:40Z fallback timer may start a run: nothing to do then.
 1. (done Dec 8) snapshots and resumes confirmed.
 2. (done Dec 8 20:07Z) f* 0.27 continued under E0291 as job 168682 from A1044
    (evidence/E0204/limit-20261208.json); resume confirmed Dec 8 20:33Z (cycle 5,

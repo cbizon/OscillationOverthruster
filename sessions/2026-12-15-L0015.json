@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-15",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the f* 0.27 nudge loop hit the cluster's 7-day limit. It was in its Gamma 4.55 step on the way up, 13 of 25 cycles done after about 232 CPU-hours on that one step, and it has been continued from a save 18 minutes old. The continuation was seen resuming from that save: same step, CPU and saves counting on, no energy gain or failed check. For the checker, the freeze survey now counts each step once: the nudge froze in about 2.5 of every thousand steps, the unmodified engine with friction about 1.3 (a single freeze), and the engine with friction off in none of about 1,800.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Can the f* 0.27 loop carry on past the cluster's 7-day limit without losing work?",
+   "what_was_done": "Read where the loop stood when the cluster stopped the job, copied its step summary into the evidence, and submitted a continuation from its own saved state with the same settings (height snapshots on, saves every 20 CPU-minutes inside a cycle).",
+   "result": "The loop stood in its Gamma 4.55 step on the way up, with thirteen of twenty-five cycles finished and about two hundred and thirty-two CPU-hours spent on that step. Its last save was eighteen minutes old, no slow stretch was open, and there was no energy gain or failed conservation check. The continuation picked up from that save: twenty minutes after it started, its step summary showed the same step with thirteen cycles done, the CPU count carried on from two hundred and thirty-two hours, and one more save, with no energy gain or failed check.",
+   "takeaway": "The f* 0.27 loop goes on; at its average of about eighteen CPU-hours a cycle on this step, the remaining twelve cycles need about two hundred and fifteen CPU-hours, more than the new 7-day window's one hundred and sixty-eight, so it will most likely be continued again at about Dec 22 20:22Z."
+  }
+ ],
+ "claims_changed": [],
+ "challenges_answered": [
+  {
+   "review": "reviews/2026-12-14-L0015-3.json",
+   "finding": "The freeze survey's step counts count each nudge step up to six times, so the nudge's freeze rate is about two and a half per thousand steps, not 'about one in a thousand'.",
+   "response": "Done as asked: tools/l0015_frozen_steps.py now reports distinct finished steps and freeze rates per engine branch (evidence/L0015-frozen-steps-20261215b.json): nudge 4 of 1,629 (2.46 per thousand), main 1 of 785 (1.27), friction off 0 of about 1,790. The state's last statement now gives these rates and says the engine with friction off has not frozen. The high-Gamma starts of line L0016 froze 7 times in 124 steps. In three dimensions, freezes have so far appeared only with friction on."
+  },
+  {
+   "review": "reviews/2026-12-14-L0015-3.json",
+   "finding": "The resume-check and pace evidence cite live mirror files by checksum, and five of the seven no longer match.",
+   "response": "From now on a running job's summary that evidence cites is copied into the evidence folder with its checksum and source path. Done this run for f* 0.27's summary at the limit (evidence/E0291/f027-limit-20261215/summary.json) and for its summary after resuming (evidence/E0291/f027-resume-20261215/summary.json, check in evidence/E0291/resume-check-20261215-027.json). The Dec 15 files are not rewritten: their values are continued consistently by later readings, as the review found."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Run the frozen step's last whole-cycle save once more in the unmodified engine with friction and with friction off, logging which pair of spheres repeats in the frozen chunk.",
+   "rationale": "Freezes appear only with friction so far, in both engines; one direct comparison from the same state would say whether the freeze is a property of the friction model rather than of the nudge."
+  },
+  {
+   "direction": "Compare the restarted Gamma 4.6 cycle cost with the plain engine (line L0018) from the same saved state.",
+   "rationale": "Whether the crawl near phase 0.8 is physics or the nudge is still untested, and it decides how the loops' cost near 4.6 is read."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 16.694,
+   "limit": 10000,
+   "note": "From program check at the start (it counts only written outcomes). The f* 0.27 job that ended used 168.0 CPU-hours by its job record (evidence/E0291/hatteras-168682.json); the eight loop jobs running use eight cores around the clock, about 1,350 CPU-hours a week. Below 50% either way."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.01,
+   "limit": 100,
+   "note": "Only reading scripts of seconds each ran locally; one job submitted to Hatteras."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-15T20:19:00Z",
+  "actual_start": "2026-12-15T20:19:57Z",
+  "ended": "2026-12-15T20:44:33Z",
+  "interruptions": [],
+  "interruptions_note": "Linux host: pmset not available; no stall seen. About 18 minutes were spent waiting for the resumed job's first save.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local reading scripts of seconds each.",
+  "cores_available": 2,
+  "cores_note": "/proc/loadavg 4.69 2.98 2.16 at start; pod quota 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 41,
+   "end": 41
+  },
+  "disk_note": "Home disk near its 40 GB floor; sequel-data 4.4 GB (ceiling 15); tmp empty.",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Eight nudge loops on Hatteras: f* 0.27 (job 176872) limit about Dec 22 20:22Z; seven others about Dec 21 20:16 to 20:41Z."
+   },
+   {
+    "experiment_id": "E0295",
+    "reason": "The f* 0.50 continuation (job 175397); limit about Dec 21 07:35Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
