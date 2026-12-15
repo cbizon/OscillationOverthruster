@@ -10,7 +10,9 @@ when the mirror changes), and lists: experiment, job, step, Gamma, f*, frozen cy
 phase, cycles completed, step CPU, number of slow stretches (chunks that moved time by
 less than 1e-6 of a cycle) and their CPU, the phases they started at, and whether any
 stretch is in the frozen cycle within 0.05 of a cycle before the freeze. Also counts
-every finished summary (any outcome) by dimension and engine branch, as denominators.
+every summary by dimension and engine branch, and, as denominators, the DISTINCT finished
+steps (outcome not 'running', duplicates carried by continuation folders collapsed) by
+dimension, engine branch and friction, with freeze rates per thousand.
 """
 import hashlib
 import json
@@ -29,6 +31,7 @@ def main(out, copy_dir, roots):
     copy_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     totals = {}
+    distinct = {}
     for root in roots:
         root = Path(root)
         for sp in sorted(root.rglob("summary.json")):
@@ -42,6 +45,14 @@ def main(out, copy_dir, roots):
             key = f"{s.get('dim')}D|{eng.get('branch')}"
             t = totals.setdefault(key, {"summaries": 0, "frozen": 0})
             t["summaries"] += 1
+            if s.get("outcome") != "running":
+                # finished outcomes only, and each step once: a continuation's folder
+                # carries all the loop's earlier steps, so the same step recurs per job
+                fric = "|mu=" + str(s.get("mu", s.get("friction", "?")))
+                dk = (round(float(s.get("gamma") or 0), 4), s.get("f_star"),
+                      s.get("cycles_completed"), round(float(s.get("cpu_seconds") or 0), 3),
+                      s.get("outcome"), s.get("frozen_phase"))
+                distinct.setdefault(key + fric, set()).add(dk)
             if s.get("outcome") != "frozen_time":
                 continue
             t["frozen"] += 1
@@ -79,6 +90,11 @@ def main(out, copy_dir, roots):
            "summaries_by_dim_and_engine_branch": totals,
            "made_by": "tools/l0015_frozen_steps.py",
            "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "distinct_finished_steps_by_dim_engine_branch_friction": {
+               k: {"finished_steps": len(v), "frozen": (nf := sum(1 for d in v if d[4] == "frozen_time")),
+                   "frozen_per_thousand": round(1000 * nf / len(v), 2) if v else None}
+               for k, v in sorted(distinct.items())},
+           "distinct_note": "finished outcomes only (not 'running'); a step is one (Gamma, f*, cycles completed, CPU seconds, outcome, frozen phase) per dim, engine branch and friction value, so the copies every continuation carries count once",
            "count": len(rows),
            "frozen_phase_range": [min(ph), max(ph)] if ph else None,
            "gamma_range": [min(gm), max(gm)] if gm else None,

@@ -83,7 +83,7 @@ evidence/E0291/limit-20261214.json, tools/l0015_limit_check.py). Limits ~Dec 21 
 
 | f* | job | input | started | where it starts |
 |---|---|---|---|---|
-| 0.27 | 168682 | A1044 | Dec 8 20:07Z | 4.55 up, in-cycle (limit ~Dec 15 20:07Z) |
+| 0.27 | **176872** | A1096 | Dec 15 20:22Z | 4.55 up, cycle 14 (13 done, 231.96 h step CPU, 492 saves); limit ~Dec 22 20:22Z |
 | 0.30 | 176510 | A1075 | Dec 14 20:41Z | 4.6 up, third cycle (174.96 h step CPU, phase >= 0.869) |
 | 0.33 | 176505 | A1070 | Dec 14 20:16Z | 4.9 down, cycle 14 (13 done) |
 | 0.38 | 176506 | A1071 | Dec 14 20:18Z | 4.6 up restarted cycle 2, 168.49 h own, phase >= 0.847 |
@@ -101,7 +101,7 @@ Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (0.27 ~Dec 15 20:07Z; the seven above ~Dec 21 20:16-20:41Z; 0.50 (E0295) ~Dec 21 07:35Z; each end starts the line):**
+**At each 7-day limit (0.27 ~Dec 22 20:22Z; the seven above ~Dec 21 20:16-20:41Z; 0.50 (E0295) ~Dec 21 07:35Z; each end starts the line):**
 continue from ITS OWN new artifact with
 `bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
 (NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
@@ -224,6 +224,17 @@ audit (audits only at cycle end); only the energy-gain counter (0) covers it. Pa
 energy balance from the counters NOT done. Which collision repeats in the frozen chunk NOT
 done (needs an engine diagnostic; propose with the L0018 plain-engine comparison).
 
+## Dec 15 20:20Z run (service, job 168682 TIMEOUT)
+
+Checker Dec 14 (third) review answered: (1) tools/l0015_frozen_steps.py now adds
+distinct_finished_steps_by_dim_engine_branch_friction (finished outcomes only; a step = one
+(Gamma, f*, cycles, CPU s, outcome, frozen phase), so copies in continuation folders count once).
+evidence/L0015-frozen-steps-20261215b.json: nudge 4/1,629 (2.46 per 1000), main 1/785 (1.27),
+friction off (method/mu0-unmodified 0/1,662 + L0017 0/129), L0016 high-Gamma starts 124 steps,
+7 distinct freezes (its 11 'frozen' rows are re-runs of shared first steps with different CPU).
+Summaries carry no friction field (mu=? in the keys): friction is told by branch. (2) Running
+summaries cited from now on are COPIED into evidence with their checksum (done for 0.27's).
+
 ## Relabelling (D0297 step 4, still to do)
 
 Asked Chris Dec 8 (question, default if unanswered): does the way down from
@@ -250,8 +261,11 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
    176504/176506/176510; next PREV = evidence/E0291/rerun-phase-20261215.json). Pace over
    ~6.5 CPU-h: 0.00036 phase/h for both, i.e. 348 h (0.44) / 411 h (0.38) to phase 1
    vs headroom 115 / 125 h (pace-20261215.json; varied ~3x between readings).
-   NEXT: f* 0.27 limit ~Dec 15 20:07Z (job end starts the line; fallback timer 20:40Z):
-   limit check + continue with logs/E0291-submit-027.sh; rerun resume/phase reads.
+   (done Dec 15 20:20Z run) f* 0.27 hit its limit (job 168682, A1096) at 4.55 up, 13 of 25
+   cycles, 231.96 h step CPU, save 18.2 min old, no slow stretch, audit clean
+   (evidence/E0291/limit-20261215-027.json, summary copied to evidence/E0291/f027-limit-20261215/).
+   Continued as job 176872 (E0291-submit-027.sh A1096). Resumed from its save (evidence/E0291/resume-check-20261215-027.json, 493 saves, 232.29 h at 20:43Z).
+   The Dec 15 20:40Z fallback timer may start a run: nothing to do then.
 1. (done Dec 8) snapshots and resumes confirmed.
 2. (done Dec 8 20:07Z) f* 0.27 continued under E0291 as job 168682 from A1044
    (evidence/E0204/limit-20261208.json); resume confirmed Dec 8 20:33Z (cycle 5,
