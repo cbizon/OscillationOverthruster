@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-15",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can mostly be trusted. Every number it reports is now in an evidence file, and the arithmetic checks out. That answers my last finding. But the forecast that the f* 0.27 loop's Gamma 4.55 step will outlast its job's Dec 22 limit is built on a misreading. Part of the step's CPU belongs to its unfinished fourteenth cycle, and the run called that part slight. The engine's own counters say that cycle has already done about four times the collisions of the dearest finished cycle. So whether the step ends before Dec 22 depends on that one cycle, which the run did not look at.",
+  "findings": [
+    {
+      "title": "The f* 0.27 forecast treats the unfinished fourteenth cycle as a small correction, when the engine's counters show it is already the longest cycle of the step.",
+      "detail": "The pace file divides the step's 232 CPU-hours at the limit by its 13 finished cycles. It says the part of cycle 14 included makes this 'slightly high'. The same summary it copied gives an average of about 418,000 collisions per sphere per finished cycle over the whole step. That is about 5.4 million in total, against about 3.3 million in the 13 finished cycles of its own audit. So cycle 14 has already run about 2.1 million collisions per sphere. The dearest finished cycle ran about 620,000. CPU says the same: at least 58 CPU-hours went by between the Dec 13 reading (11 cycles done) and the limit. Earlier dear-plus-cheap pairs of cycles took about 24 hours each, which leaves roughly 30 or more hours on cycle 14 alone. With that taken out, the finished cycles average nearer 15 CPU-hours than 18. The 11 cycles after cycle 14 (five dear, six cheap) would then cost about 120 to 130 CPU-hours, inside the job's 168. So the step misses the Dec 22 limit only if cycle 14 keeps crawling. The forecast's conclusion may still turn out right, but its basis (a steady average cost per cycle) is not what the data show. It is likely the first long cycle at f* 0.27, like the crawls seen near Gamma 4.6.",
+      "action": "At the next f* 0.27 reading, report cycle 14 on its own: its collisions per sphere so far (total from the summary's per-cycle field times cycles done, minus the audit's sum), its CPU so far, and whether it is in a slow stretch. Then forecast the rest of the step as cycle 14's remainder plus the finished dear and cheap cycles' costs, and say which outcome for cycle 14 decides the Dec 22 limit."
+    },
+    {
+      "title": "The f* 0.38 pace toward the 300 CPU-hour mark rests on a phase reading that barely moved, because few slow stretches happened.",
+      "detail": "The phase is read only from slow-stretch records, so it is a lower bound, as the run says. For f* 0.38, only 1.4% of the last 18 CPU-hours were spent in slow stretches. The phase reading of 0.858 may therefore lag well behind the cycle's true phase. The projected 301 CPU-hours to finish may be too high for the same reason. Its previous reading gave 411. The line's note says both cycles 'will pass the 300 CPU-hour mark before finishing, at their recent pace'. The qualifier is there, but for f* 0.38 that pace is close to unmeasured.",
+      "action": "Keep calling the f* 0.38 projection unmeasured rather than a pace until a slow stretch or a finished cycle gives a fresh phase. Judge the 300 CPU-hour prediction only on the cycle's own finish or its crossing of 300 hours."
+    }
+  ],
+  "checked": [
+    "My last finding was answered as asked. The per-cycle average (17.84 CPU-hours), the remaining estimate (about 213), the job limit (Dec 22 20:22Z) and the pace finish (Dec 24 18:28Z) are all in a pace evidence file written by a committed script. The file also says the estimate is not a bound and is more likely low than high.",
+    "I recomputed every forecast number from the limit file and the copied summary, and they match.",
+    "The copied f* 0.27 summary and audit, the limit file, and both phase readings match their recorded checksums.",
+    "Thirteen of twenty-five cycles are done at Gamma 4.55, with no energy gain and no audit failure. The step has used about one CPU-hour since the limit, which fits a job resumed an hour earlier.",
+    "The Gamma 4.6 readings for f* 0.38, 0.44 and 0.30 recompute from the two phase files and the CPU offsets in the progress notes: 193.4 and 203.5 CPU-hours of their own, and about 107 and 97 hours left before 300.",
+    "No claims were proposed, changed or under challenge. The service started the run on a timer with no instruction and no Asked items, so all of its work was on the line's own loops and my finding.",
+    "The run added only a note to the line. The state still holds, apart from the f* 0.38 caveat above, and next holds no questions.",
+    "program check passes, and the latest approval is from Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling. Free disk is 41 GB against a 40 GB floor, still close. tmp/ is empty, and the only recent files outside the allowed folders belong to the harness and uv."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The timer started the run at 21:28Z, a minute after its scheduled time, and it ended at 21:32Z, using seconds of local CPU. The machine limited nothing. The line waits on the f* 0.27 continuation (limit about Dec 22), the seven other loops (about Dec 21) and the f* 0.50 continuation. The host runs Linux, so sleep can't be checked with pmset.",
+    "discrepancies": []
+  }
+}
