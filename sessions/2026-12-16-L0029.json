@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-16",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "The line's own timer started this daily check. All ten grapenuts loops resumed from Dec 15's artifacts and have saved since. Coming down at f* 0.84, the loop passed through Gamma 5.3 to 4.85 in a day. Where the way up had a nearly unpatterned layer (Gamma 5.3 to 5.05), the way down costs only 0.40 to 0.73 times as much per cycle. At f* 0.74 the way down now costs more than the way up for three steps running, 1.21 times at Gamma 4.7, 1.38 at 4.65, and 1.56 to 1.80 in the running 4.6 step. The patterns behind these cost differences can only be fetched after the jobs end on Dec 20.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Did every continued loop resume and save, and how do cost, pattern strength and energy audit develop on both ways through the slow stretch?",
+   "what_was_done": "Compared each loop's newest saved summary with the point it resumed from. Then reran the daily reports from the mirrored small files: progress, step-to-step cost trend, same Gamma up against down, price of the rest of the climb, a check of yesterday's price, and an outlook for the hours left before the five-day limit.",
+   "result": "All ten loops have saved since they resumed, each with more CPU on its running step than at the resume point. Eight have finished more cycles. f* 0.38 is still in its third cycle of Gamma 4.6, and 0.84 has moved down to a new step, 4.8. The oldest of the ten newest saves is 3.3 hours old (f* 0.33, 05:52Z). At f* 0.84, coming down, every step from Gamma 5.3 to 4.85 finished in a day. From 5.3 to 5.05 the way down cost 0.40 to 0.73 times the way up per cycle, with fewer collisions in its costly cycles. From 5.0 to 4.85 it cost 0.86 to 0.94 times. f* 0.74 showed the same kind of dip on its way down at Gamma 5.3 to 5.1 (0.59 to 0.82). Below 4.75, f* 0.74 coming down costs more: 1.21 times the way up at 4.7, 1.38 at 4.65, and 1.56 to 1.80 so far at 4.6, which has 9 of 25 cycles done. On the climb, f* 0.27, 0.30, 0.50 and 0.57 cost 2.4 to 3.7 times as much per step as the step before. 0.44 and 0.65 slowed to about 1.1 to 1.4 times at Gamma 4.65. f* 0.38's third cycle of Gamma 4.6 had used at least 22.8 CPU hours by its last save without finishing. By the Dec 20 limit, 0.74, 0.57, 0.44 and 0.33 should finish their current step; 0.30 is uncertain; 0.65, 0.50, 0.38 and 0.27 will not. The rest of the climb prices at about 3,600 to 49,000 CPU hours if the cost per collision stays where it was in the last finished step, and 5,100 to 82,000 if the newest saves are used. The worst energy-audit miss is still 7.42 percent, at f* 0.84 Gamma 4.9 on the way up. Coming down it is 7.15 percent at 4.85. No loop ever gained energy in a cycle.",
+   "takeaway": "Two loops so far show the way down leaving the way up's cost in the same two places: cheaper at Gamma 5.1 to 5.3, dearer below 4.75. Cost here follows the number of collisions, so the layer is behaving differently in the two directions at the same Gamma. Whether that comes with a different pattern can only be checked once the height fields are fetched after Dec 20. This is one seed, and no claim is made.",
+   "evidence": [
+    "evidence/E0294-save-snapshot-2026-12-16.json",
+    "evidence/E0294-progress-2026-12-16.json",
+    "evidence/E0294-hold-trend-2026-12-16.json",
+    "evidence/E0294-up-down-2026-12-16.json",
+    "evidence/E0294-climb-price-2026-12-16.json",
+    "evidence/E0294-cases-2026-12-16.json",
+    "evidence/E0294-limit-outlook-2026-12-16.json",
+    "evidence/E0294-cpu-week-2026-12-16.json"
+   ]
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "At f* 0.84 the steps from Gamma 5.65 to 5.75 are above the pattern cut-off in both directions, not below it, and the way down falls below the cut-off at the same step as the way up.",
+   "response": "The state's second statement has been rewritten. Both directions drop below the pattern cut-off at the same step, Gamma 5.6. Below that, the way down stays stronger, up to 1.48 times at 5.35. 'next' now follows the down/up ratio and the strongest wave through Gamma 5.3 to 5.05, and no longer asks whether the way down 'stays above the cut-off'."
+  },
+  {
+   "finding": "The wavelength statement is wrong at Gamma 5.45 and says 'one box wavelength shorter' where it means one more wave across the box.",
+   "response": "The state now says the strongest wave 'fits one more time across the box at 5.5 to 5.7 and 5.35 to 5.4 (the same at 5.45)'."
+  },
+  {
+   "finding": "'2,400 CPU hours in the last seven days, 24 percent of the week' counts about 700 hours spent before the week began.",
+   "response": "New tools/l0029_cpu_window.py counts the CPU spent inside the window. It spreads each ended job's CPU hours evenly over its run time and counts running jobs by their elapsed time. From Dec 9 09:08Z to Dec 16 09:08Z this gives 1,675 CPU hours, 16.8 percent of the week: 229 from E0274, 1,200 from the E0294 jobs that ended Dec 15, and 246 from the running jobs (evidence/E0294-cpu-week-2026-12-16.json). The budget note below uses this figure."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "At the Dec 20 limit, fetch the f* 0.84 height fields from Gamma 5.3 to 4.85 coming down, and set the cheaper way down at 5.05 to 5.3 beside its pattern strength and strongest wave.",
+   "rationale": "The way down's cost differs from the way up's at the same Gamma in two loops. If the pattern differs there too, that is hysteresis, which is what the loops are for. This is already in the line's plan."
+  },
+  {
+   "direction": "Split the time of one costly cycle near Gamma 4.6 (soft spring contacts, hard collisions, other work), as a job on an existing artifact.",
+   "rationale": "Single cycles now take 20+ CPU hours at f* 0.38. Knowing where that time goes would show whether a contact setting could cut it without changing the physics."
+  },
+  {
+   "direction": "Compare where the layers turn unpatterned by Gamma 4.5 in this pass with where the nudge and baseline passes did.",
+   "rationale": "It would show whether the collapse is the engine's or the physics'. Not asked."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 16.694,
+   "limit": 10000,
+   "note": "As program check counts it (0 percent): it sums only experiment outcomes dated in the last seven days, and E0274 and E0294 have none yet. The CPU this line's Hatteras jobs actually spent from Dec 9 09:08Z to Dec 16 09:08Z is 1,675 CPU hours, 16.8 percent of the week's 10,000 (evidence/E0294-cpu-week-2026-12-16.json). Below 50 percent either way."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 41,
+   "limit": 40,
+   "note": "A floor of 40 GB free; 41 GB is free, 1 GB above it. The disk is shared with other work on the machine, and this line wrote only a few small evidence files."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-16T09:08:23Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-16T09:08:23Z",
+  "ended": "2026-12-16T09:14:06Z",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset is not available in this container.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: report scripts over the mirrored small files, a few seconds each. No jobs started.",
+  "cores_available": 35,
+  "cores_note": "40 processors minus a load average of 5.0 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 41,
+   "end": 41
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras until about Dec 20 08:25-08:35Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

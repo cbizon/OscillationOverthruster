@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-16",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This daily check's numbers can be trusted: the up-against-down cost comparison reproduces exactly from the mirror, the new seven-day CPU count is right, and all three findings of the last review were answered. Two of its readings go further than the data, though. The run says cost 'follows the number of collisions', but the way down's lower cost tracks the soft spring contacts it makes, not its collisions. At f* 0.84, Gamma 5.25, the way down has about three quarters of the way up's collisions, costs 0.40 times as much, and makes 0.30 times as many springs. The line's state also says the way down leaves the way up's cost 'in two places', but f* 0.74 has a third, cheaper stretch at Gamma 4.75 to 4.85, and so far only f* 0.74 has reached the dearer stretch below 4.75.",
+ "findings": [
+  {
+   "title": "The way down's lower cost follows the soft spring contacts it makes, not its number of collisions as the summary says.",
+   "detail": "The summary's takeaway says 'Cost here follows the number of collisions, so the layer is behaving differently in the two directions at the same Gamma.' Its own comparison file (evidence/E0294-up-down-2026-12-16.json) shows something different. At f* 0.84 from Gamma 5.3 to 5.15, the way down's cost is 0.40 to 0.56 times the way up's. Its collisions per sphere, averaged over the costly and cheap cycles, are only 0.71 to 0.90 times the way up's. The springs made per cycle are 0.30 to 0.43 times, and they track the cost closely (at 5.25: cost 0.40, collisions 0.74, springs 0.30). About half of the drop comes from cheaper collisions, not fewer of them. At f* 0.74, Gamma 4.85, the way down has more collisions (1.05 times) but costs 0.82 times as much, with 0.83 times the springs. The springs are grapenuts' soft spring contacts, the long-lasting contacts this program is about, so the reading matters. The conclusion that the layer behaves differently in the two directions still holds; the mechanism named is wrong.",
+  "action": "In the next summary and state, say the way down's cost at these steps follows the springs made per cycle, with collisions changing less. Add the springs ratio to the up-down comparison script's output so it is quoted from evidence."
+ },
+ {
+  "title": "The state says cost departs between the two directions 'in two places', but f* 0.74 has a third, cheaper stretch, and only f* 0.74 has reached the dearer one.",
+  "detail": "The state's fourth statement says 'Coming down, cost departs from the way up in two places: at Gamma 5.05 to 5.3 ... while at f* 0.74 it costs more below 4.75.' The takeaway says 'Two loops so far show the way down leaving the way up's cost in the same two places: cheaper at Gamma 5.1 to 5.3, dearer below 4.75.' At f* 0.74 the way down also costs 0.82, 0.79 and 0.86 times the way up at Gamma 4.85, 4.8 and 4.75. That is well outside the 0.97 to 1.06 spread of all 32 steps above Gamma 5.4, and as large as the 0.59 to 0.82 dip at 5.1 to 5.3. Between the two cheaper stretches, at 4.9 to 5.05, the two directions agree (1.00 to 1.05). So f* 0.74 coming down goes cheaper, equal, cheaper, then dearer. The f* 0.84 loop is only at Gamma 4.8 going down, so it has not reached below 4.75, and 'two loops ... the same two places' rests on one loop for the second place. f* 0.84 also has 0.86 at 4.9, outside its own 0.93 to 1.04 spread above 5.4.",
+  "action": "Rewrite the statement so it gives the cheaper stretches at both frequencies (f* 0.84 at 5.05 to 5.3; f* 0.74 at 5.1 to 5.3 and 4.75 to 4.85) and the dearer stretch below 4.75 at f* 0.74 only. Say whether f* 0.84 shows the dearer stretch once it passes 4.7."
+ },
+ {
+  "title": "The line's state has grown to about 410 words and still holds detail that belongs in the progress notes.",
+  "detail": "The progress notes say the state is now 411 words, over the line's own 400-word target. The fifth statement lists per-frequency climb ratios, cycle costs in CPU seconds and a price range for the rest of the climb, and the fourth lists five separate cost ratios. These are run-by-run figures; the top-level point is that the climb keeps getting dearer and that the way down's cost departs from the way up's.",
+  "action": "At the next update, shorten the fourth and fifth statements to their findings and move the per-step ratios to the progress notes."
+ }
+ ],
+ "checked": [
+  "Rerunning the up-against-down cost script on the mirror reproduces its evidence file exactly, including every ratio the summary quotes for f* 0.84 (0.40 to 0.73 at Gamma 5.05 to 5.3, 0.86 to 0.94 at 5.0 to 4.85) and f* 0.74 (0.59 to 0.82 at 5.1 to 5.3, 1.21 at 4.7, 1.38 at 4.65, 1.56 to 1.80 at the running 4.6).",
+  "The way down at f* 0.84, Gamma 5.05 to 5.3, does have fewer collisions in its costly cycles (0.71 to 0.93 times the way up), as the summary says.",
+  "The new seven-day CPU count adds up: about 229 CPU hours from the earlier loops that ended Dec 10, 1,200 from the ten jobs that ended Dec 15, and 246 from the ten running jobs, 1,675 in all, 16.8 percent of the week's 10,000. It answers the last review's finding.",
+  "The other two findings of the last review were answered: the state now says both directions at f* 0.84 drop below the pattern cut-off at Gamma 5.6, and gives the wavelength as one more wave across the box at 5.5 to 5.7 and 5.35 to 5.4.",
+  "The outlook for the Dec 20 limit matches its evidence: f* 0.74, 0.57, 0.44 and 0.33 finish their step within the 95 hours left (0.33 by the narrowest margin, 66 to 93 hours), 0.30 is uncertain, and 0.65, 0.50, 0.38 and 0.27 do not.",
+  "The worst energy-audit miss is 7.42 percent across all steps, and no step of any loop gained energy, as the progress evidence records.",
+  "No claims were proposed or changed, no experiment was registered and no job was started. All the work stayed in the line's one running experiment (E0294). The timer started the run, so there were no Asked items.",
+  "program check passes, and the latest approval is from Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling, 41 GB is free against a 40 GB floor, tmp/ is empty, and nothing outside the program's folders changed apart from the tools' own caches."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started the run at 09:08Z and it committed by 09:16Z, well inside its limit. With all ten loops running and no job ending, a short reporting run was the right size. The machine limited nothing. What waits is the ten loops, which end about Dec 20 08:30Z, and the pattern fields behind the cost differences, which can only be fetched then.",
+  "discrepancies": [
+   "pmset is not available in this container, so sleep and wake can't be checked. The free disk (41 GB) and the load fit what was recorded."
+  ]
+ }
+}

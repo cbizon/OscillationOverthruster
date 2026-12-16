@@ -363,6 +363,25 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   the last 7 days 2,400 CPU h (evidence/E0294-cpu-week-2026-12-15.json). State
   rewritten, 378 words, job logistics moved to next.
 
+- Dec 16 09:08Z run (started by this line's timer; summary
+  sessions/2026-12-16-L0029.json): all ten E0294 third-round jobs RUNNING
+  (~1 day in), all saved past their resume point (oldest newest save 0.33
+  05:52Z). Evidence: E0294-save-snapshot/progress/hold-trend/up-down/
+  climb-price/cases/limit-outlook/cpu-week-2026-12-16.json. f* 0.84 down ran
+  5.3 -> 4.85 in a day: down/up balanced CPU 0.56 (5.3), 0.40, 0.45, 0.46,
+  0.58, 0.73 (5.05), then 0.90-0.94 (5.0-4.85, 4.9 0.86); costly ev/sphere also
+  lower at 5.05-5.3. 0.74 down: 4.65 finished 1.38 x up (4,985 vs 3,602), 4.6
+  (9 cyc) 1.56-1.80; contrast 47 finished down steps, costly >=5% more at 31.
+  Climb: 0.27/0.30/0.50/0.57 2.4-3.7 x a step; 0.44 4.65 1.08-1.13 x, 0.65 4.65
+  1.18-1.38 x 4.6; 0.38's 3rd cycle at 4.6 >= 82,082 CPU s unfinished. Price
+  3,649-49,373 (prev rate) / 5,129-82,055 (newest save) CPU-h. Outlook (95 h
+  left): yes 0.74 0.57 0.44 0.33; uncertain 0.30; no 0.65 0.50 0.38 0.27.
+  Worst miss 7.42% (0.84 4.9 up); 0.84 down 7.15% at 4.85; no gains.
+  Checker Dec 15 09:27Z answered: state stmt 2 (both drop below cut-off at
+  5.6; wave fits one more time at 5.5-5.7, 5.35-5.4, same at 5.45); new
+  tools/l0029_cpu_window.py: CPU inside the last 7 days 1,675 h (16.8%).
+  State now 411 words (over the 400 target; trim next update).
+
 ## Jobs in flight (Hatteras)
 
 - E0294 third round (submitted 08:25-08:34Z Dec 15, 5-day limit, 8G, 1 CPU;
@@ -387,16 +406,17 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Dec 16 run: `program jobs`; check every continuation resumed and saved
+1. Dec 17 run (timer ~09:15Z) and daily to Dec 19: `program jobs`; check every continuation resumed and saved
    (tools/l0029_save_snapshot.py: running step's CPU above the resume value).
    Then mirror_report loops -> hold_trend, up_down, climb_price, case_check
-   (vs the Dec 15 price), limit_outlook (hours left to Dec 20). Quote
+   (vs the previous day's price), limit_outlook (hours left to Dec 20),
+   tools/l0029_cpu_window.py OUT NOW 7 job:elapsed:1 ... for the budget note. Quote
    running steps with hold_trend's `quote`; worst miss from cost_vs_miss /
    worst_referee_residual_all_steps, never carried forward.
-2. At f* 0.84 coming down through Gamma 5.3-5.05 (way up nearly unpatterned
-   there, 0.03-0.05): does the way down stay above the 0.15 cut-off, and does
-   k_peak stay above the way up's? Rerun tools/l0029_band_up_down.py on each
-   survey. Use "unpatterned"/"weak squares" (T0131), never "flat", above 0.002.
+2. At f* 0.84 coming down through Gamma 5.3-4.85 (way up nearly unpatterned
+   at 5.05-5.3, 0.03-0.05; both ways already below the 0.15 cut-off from 5.6):
+   follow the down/up band-variance ratio and k_peak, beside the way down's
+   0.40-0.73 x cost there. Rerun tools/l0029_band_up_down.py on each survey. Use "unpatterned"/"weak squares" (T0131), never "flat", above 0.002.
 3. Watch: 0.74 down through 4.6-4.45 (is the dear stretch lower going
    down? held as a one-step reading until 4.65 and 4.6 finish); 0.84 down
    through 5.25-4.6 against its climb; 0.38 (4.6 began 0.85-1.34 x 4.55,
