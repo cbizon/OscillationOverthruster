@@ -298,6 +298,18 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), coming down the cost per cycle leaves the way up's in two places: cheaper at Gamma 5.05 to 5.3 (f\* 0.84, 0.74), dearer below 4.75 (f\* 0.74) (ran Dec 16 09:08Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-16-L0029.json`. All ten loops resumed and have saved since; they run to about Dec 20 08:30Z.
+
+- f\* 0.84 coming down ran Gamma 5.3 to 4.85 in a day, at 0.40 to 0.73 times the way up's cost per cycle from 5.3 to 5.05
+  and 0.86 to 0.94 from 5.0 to 4.85 (`evidence/E0294-up-down-2026-12-16.json`). Its patterns there wait for the Dec 20 limit.
+- f\* 0.74 coming down: 1.21 times the way up at 4.7, 1.38 at 4.65, 1.56 to 1.80 in the running 4.6 step.
+- Corrections to the Dec 15 09:27Z section below: both directions at f\* 0.84 drop below the pattern cut-off at the same step,
+  5.6, and the strongest wave fits one more time across the box at 5.5 to 5.7 and 5.35 to 5.4 (the same at 5.45),
+  not "one box wavelength shorter". CPU actually spent in the last seven days is 1,675 hours, 16.8 percent of the week
+  (`evidence/E0294-cpu-week-2026-12-16.json`), not 2,400.
+
 ### L0029 (fast pass, grapenuts), coming down at f\* 0.84 the weak pattern is stronger than going up and keeps its higher-Gamma wavelength; Gamma 4.5 layers are weak squares, not flat (ran Dec 15 09:27Z, started by the service for two jobs already collected)
 
 Session summary: `sessions/2026-12-15-L0029-2.json`. No new data: both jobs that started the run were collected at 08:22Z.
