@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), coming down the cost per cycle follows the soft spring contacts made; f\* 0.84 not yet dearer at Gamma 4.75 (ran Dec 17 09:20Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-17-L0029.json`. All ten loops running and saving; no loop finished a step since Dec 16 except f\* 0.84 (down to 4.75). They run to about Dec 20 08:30Z.
+
+- f\* 0.84 coming down: 0.86 at 4.8, 0.72 to 0.96 times the way up so far at 4.75 (11 of 25 cycles). f\* 0.74 coming down: 1.74 to 1.80
+  times the way up at 4.6 (22 cycles). Springs made per cycle track the cost ratio closely, collisions less (at f\* 0.84 Gamma 5.25:
+  cost 0.40, springs 0.30, collisions 0.69; at f\* 0.74 Gamma 4.6: cost 1.74 to 1.80, springs 1.73, collisions 1.54)
+  (`evidence/E0294-up-down-2026-12-17.json`, which now carries both ratios).
+- Correction to the Dec 16 section below: f\* 0.74 has a second cheaper stretch coming down, Gamma 4.75 to 4.85 (0.79 to 0.86), and
+  only f\* 0.74 has reached the dearer stretch below 4.75; cost there follows springs made, not collisions.
+- By the Dec 20 limit: yes 0.84, 0.74, 0.57, 0.44, 0.33; uncertain 0.30; no 0.65, 0.50, 0.38, 0.27
+  (`evidence/E0294-limit-outlook-2026-12-17.json`). CPU in the last seven days 1,678 hours, 16.8 percent of the week.
+
 ### L0029 (fast pass, grapenuts), coming down the cost per cycle leaves the way up's in two places: cheaper at Gamma 5.05 to 5.3 (f\* 0.84, 0.74), dearer below 4.75 (f\* 0.74) (ran Dec 16 09:08Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-16-L0029.json`. All ten loops resumed and have saved since; they run to about Dec 20 08:30Z.

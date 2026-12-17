@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-17",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "The line's own timer started this daily check. All ten grapenuts loops are running and saving; since yesterday only f* 0.84 finished a step, coming down to Gamma 4.75, where it costs 0.72 to 0.96 times the way up so far, not more as f* 0.74 did below 4.75. Following the checker, the comparison now carries the springs made per cycle: where the way down's cost departs from the way up's, it follows the soft spring contacts made, while the number of collisions changes less.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Did every continued loop keep saving, and how do cost and the energy audit develop on both ways through the slow stretch?",
+   "what_was_done": "Compared each loop's newest saved summary with the point it resumed from on Dec 15, then reran the daily reports from the mirrored small files: progress, step-to-step cost trend, the same Gamma going up against going down (now also giving the ratio of springs made and of collisions), the price of the rest of the climb, a check of yesterday's price, an outlook for the 71 hours left before the five-day limit, and the CPU spent in the last seven days.",
+   "result": "All ten loops have more CPU on their running step than at the resume point; the oldest of the newest saves is from 06:15Z (f* 0.38). Only f* 0.84 finished a step since yesterday: coming down it did Gamma 4.8 at 0.86 times the way up's cost per cycle and is at 4.75 with 11 of 25 cycles, at 0.72 to 0.96 times. f* 0.74 coming down is at 4.6 with 22 cycles, at 1.74 to 1.80 times the way up. Springs made per cycle follow the cost: at f* 0.84 Gamma 5.25 coming down the cost is 0.40 times the way up, the springs 0.30 and the collisions 0.69 times; at f* 0.74 Gamma 4.6 the cost is 1.74 to 1.80, springs 1.73, collisions 1.54. f* 0.74 has two cheaper stretches coming down, Gamma 5.1 to 5.3 and 4.75 to 4.85 (0.79 to 0.86), with the two ways equal between them. No climbing loop finished a step, so yesterday's price had nothing new to check. The slowest climbing loops take about 9 to 19 CPU hours a cycle; the rest of the climb prices at about 3,800 to 55,000 CPU hours at the last finished step's cost per collision, 4,900 to 83,000 at the newest saves. By the limit, f* 0.84, 0.74, 0.57, 0.44 and 0.33 should finish their running step, 0.30 may, and 0.65, 0.50, 0.38 and 0.27 will not. The worst energy-audit miss is still 7.42 percent (f* 0.84, Gamma 4.9 up); no loop ever gained energy in a cycle.",
+   "takeaway": "The way down departs from the way up in cost at the same Gamma, and the departure is in the long-lasting soft contacts the layer forms more than in how often spheres collide. Whether f* 0.84 also turns dearer below 4.75 will show over the next two days. Whether the patterns differ where the cost does waits for the height fields after Dec 20. One seed; no claim.",
+   "evidence": [
+    "evidence/E0294-save-snapshot-2026-12-17.json",
+    "evidence/E0294-progress-2026-12-17.json",
+    "evidence/E0294-hold-trend-2026-12-17.json",
+    "evidence/E0294-up-down-2026-12-17.json",
+    "evidence/E0294-climb-price-2026-12-17.json",
+    "evidence/E0294-cases-2026-12-17.json",
+    "evidence/E0294-limit-outlook-2026-12-17.json",
+    "evidence/E0294-cpu-week-2026-12-17.json"
+   ]
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "The way down's lower cost follows the soft spring contacts it makes, not its number of collisions as the summary says.",
+   "response": "Agreed. tools/l0029_up_down.py now writes down_over_up_springs and down_over_up_events_balanced (collisions per sphere, balanced over even and odd cycles) for every step (evidence/E0294-up-down-2026-12-17.json); the checker's figures reproduce (f* 0.84 Gamma 5.25: cost 0.40, springs 0.30, collisions 0.69). The state now says the cost follows springs made, with collisions changing less."
+  },
+  {
+   "finding": "The state says cost departs between the two directions 'in two places', but f* 0.74 has a third, cheaper stretch, and only f* 0.74 has reached the dearer one.",
+   "response": "State rewritten: cheaper at Gamma 5.05 to 5.3 (both f* 0.84 and 0.74) and at 4.75 to 4.85 (f* 0.74), dearer below 4.75 at f* 0.74 only; f* 0.84 has not got there yet. At 4.75 it is so far 0.72 to 0.96 times the way up, not dearer. PROGRAM.md's new section corrects the Dec 16 one."
+  },
+  {
+   "finding": "The line's state has grown to about 410 words and still holds detail that belongs in the progress notes.",
+   "response": "State rewritten to 337 words; the per-step ratios in the cost and climb statements were moved to lines/L0029/progress.md."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "At the Dec 20 limit, fetch the f* 0.84 height fields coming down from Gamma 5.3 to 4.75 and the f* 0.74 ones from 4.85 to 4.6, and set pattern strength and strongest wave beside the cost and springs ratios.",
+   "rationale": "Cost differs between the two ways at the same Gamma in both loops; if the pattern differs there too, that is the hysteresis the loops are for. Already in the line's plan."
+  },
+  {
+   "direction": "Split the time of one costly cycle near Gamma 4.6 (soft spring contacts, hard collisions, other work), as a job on an existing artifact.",
+   "rationale": "Single cycles take 9 to 19 CPU hours at the slowest frequencies; knowing where the time goes shows whether a contact setting could cut it without changing the physics."
+  },
+  {
+   "direction": "Compare where the layers turn unpatterned by Gamma 4.5 in this pass with where the nudge and baseline passes did.",
+   "rationale": "Would show whether the collapse is the engine's or the physics'. Not asked."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 16.694,
+   "limit": 10000,
+   "note": "program check reports 0 percent: it sums only experiment outcomes dated in the last seven days, and E0274 and E0294 have none yet. This line's Hatteras jobs actually spent 1,678 CPU hours from Dec 10 09:22Z to Dec 17 09:22Z, 16.8 percent of the week (evidence/E0294-cpu-week-2026-12-17.json). Below 50 percent either way."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 41,
+   "limit": 40,
+   "note": "A floor of 40 GB free; 41 GB is free. The disk is shared; this line wrote only small evidence files."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-17T09:20:04Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-17T09:20:04Z",
+  "ended": "2026-12-17T09:24:41Z",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset is not available in this container.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: report scripts over the mirrored small files, seconds each. No jobs started.",
+  "cores_available": 36,
+  "cores_note": "40 processors minus a load average of 3.5 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 41,
+   "end": 41
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras until about Dec 20 08:25-08:35Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

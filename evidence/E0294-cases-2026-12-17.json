@@ -1,0 +1,6 @@
+{
+ "old_price": "evidence/E0294-climb-price-2026-12-16.json",
+ "new_progress": "evidence/E0294-progress-2026-12-17.json",
+ "method": "Which climb-price scenario do the loops follow?  (L0029, E0274)\n\nusage: python3 tools/l0029_case_check.py OLD_PRICE.json NEW_PROGRESS.json OUT.json\n\nOLD_PRICE.json is a `tools/l0029_climb_price.py` output made from an earlier\nprogress report; NEW_PROGRESS.json a later `tools/l0029_mirror_report.py loops`\nreport.  For every hold measured in the new report (finished, or running with\nat least MIN_CYCLES cycles) at a Gamma above the old price's starting Gamma,\nit prints each scenario's predicted CPU s per cycle there and the measured\nvalue, and the ratio measured / predicted.  A running hold's first cycles\nalternate cheap and costly, so its mean over an odd number of cycles is\nbiased; the measured cost is also given parity-balanced (CPU s per\ncollision-per-sphere times the mean of the even-cycle and odd-cycle means of\ncollisions per sphere), and the ratios use the balanced value.  The\ncostly-cycle and cheap-cycle events per sphere are given too.",
+ "holds": []
+}
