@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-17",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This daily check can be trusted: every finished step's comparison of the way up against the way down reproduces exactly from the mirror, and all three findings of the last review were answered. Two sentences in the line's rewritten state go a little past the data. The state says the cheaper stretch coming down runs from Gamma 5.05 to 5.3 at f* 0.74 as well as at 0.84, but at f* 0.74, Gamma 5.05, the way down costs 1.05 times the way up, so its stretch is 5.1 to 5.3. The state also says the cost 'follows the springs made per cycle, with collisions changing less' everywhere the two directions part. That holds clearly from Gamma 5.05 to 5.35, but at f* 0.74 from Gamma 4.7 to 4.85 collisions change about as much as springs.",
+ "findings": [
+  {
+   "title": "The state puts f* 0.74's cheaper stretch coming down at Gamma 5.05 to 5.3, but at 5.05 that loop's way down is not cheaper.",
+   "detail": "The state's fourth statement says the way down is 'cheaper at Gamma 5.05 to 5.3 (both f* 0.84 and 0.74)'. In the up-against-down comparison (evidence/E0294-up-down-2026-12-17.json), f* 0.74 coming down costs 0.75 times the way up at Gamma 5.1 but 1.05 times at 5.05, inside the 0.97 to 1.06 spread of the steps where the two directions agree. Its cheaper stretch is 5.1 to 5.3, as the summary's own result text and the last review both say. Only f* 0.84 is cheaper at 5.05 (0.73 times).",
+  "action": "At the next state update, write 'cheaper at Gamma 5.05 to 5.3 at f* 0.84 and 5.1 to 5.3 at f* 0.74'."
+  },
+  {
+   "title": "The state's 'cost follows the springs made, with collisions changing less' holds for the stretch above Gamma 5.05 but not for f* 0.74 between 4.7 and 4.85.",
+   "detail": "From Gamma 5.1 to 5.3 the springs ratio does follow the cost while collisions change much less: f* 0.84 at 5.25 costs 0.40 times the way up, with springs 0.30 and collisions 0.69; f* 0.74 at 5.2 costs 0.59, springs 0.51, collisions 0.85. Lower down, at f* 0.74, the two counts move together. At Gamma 4.75 the cost ratio is 0.86, collisions 0.87 and springs 0.86. At 4.8 it is 0.79, collisions 0.85, springs 0.73. At 4.7, on the dearer side, it is 1.21, collisions 1.13 and springs 1.18. Only at the running 4.6 step do springs (1.73) clearly lead collisions (1.54). The state makes one statement for every place the directions part, which this stretch does not support. Nothing here changes the conclusion that the way down's cost departs from the way up's. What is wrong is the claim that it is the soft contacts and not the collisions that differ at every such place.",
+  "action": "Limit 'collisions changing less' to the stretch from Gamma 5.05 to 5.35. Say that from 4.7 to 4.85 at f* 0.74, springs and collisions change together. Check again once f* 0.84 coming down passes 4.75."
+  }
+ ],
+ "checked": [
+  "Rerunning the up-against-down cost script on today's mirror gives every finished step's numbers exactly as committed, including the new springs and collisions ratios. Only the two running steps moved, because the mirror gained two cycles since the run.",
+  "The figures the summary quotes appear in the evidence: f* 0.84 at Gamma 5.25 costs 0.40 times the way up, with springs 0.30 and collisions 0.69. At 4.8 it costs 0.86, and the running 4.75 step was 0.72 to 0.96 at the run's time. f* 0.74 at 4.6 is 1.74 to 1.80, with springs 1.73 and collisions 1.54.",
+  "With two more cycles, f* 0.84 at Gamma 4.75 now brackets at 0.74 to 0.81 times the way up, so the summary's 'not dearer so far' still holds.",
+  "The changed script only adds two output ratios: collisions per sphere balanced over even and odd cycles, and springs made per cycle. Every earlier column is unchanged.",
+  "The outlook for the Dec 20 limit matches its evidence. With 71 hours left, f* 0.84, 0.74, 0.57, 0.44 and 0.33 finish their running step and 0.30 is uncertain. f* 0.65, 0.50, 0.38 and 0.27 do not finish. f* 0.33 has the narrowest margin, needing 50 to 69 of the 71 hours.",
+  "At their newest saves, seven of the eight climbing loops take 9.2 to 18.7 CPU hours a cycle. The rest of the climb prices at about 3,800 to 55,000 CPU hours at the previous step's rate, or 4,900 to 83,000 at the newest saves, as stated. Every climbing loop's step-to-step cost factor is above one.",
+  "The worst energy-audit miss is 7.42 percent, and no step of any loop gained energy.",
+  "The state has six statements, about 340 words. The per-step ratios were moved out to the progress notes as the last review asked. `next` holds no questions.",
+  "No claims were proposed or changed, no experiment was registered and no job was started. All the work stayed in the line's one running experiment (E0294). The timer started the run, so there were no Asked items.",
+  "program check passes, and the latest approval is from Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling and 41 GB is free against a 40 GB floor. tmp/ is empty, and nothing outside the program's folders changed apart from the tools' own caches and locks."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started the run at 09:20Z and it committed by 09:27Z, well inside its limit. With all ten loops running and only one step finished since yesterday, a short reporting run was the right size, and the machine limited nothing. What waits is the ten loops, which end about Dec 20 08:30Z, and the patterns behind the cost differences, which can only be fetched then.",
+  "discrepancies": [
+   "pmset is not available in this container, so sleep and wake can't be checked. The free disk (41 GB) and the load average (about 3) fit what was recorded."
+  ]
+ }
+}

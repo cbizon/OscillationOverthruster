@@ -11,7 +11,9 @@ parity-balanced CPU s per cycle (tools/l0029_hold_trend.py `balanced`: CPU s
 per collision-per-sphere times the mean of the even- and odd-cycle means of
 collisions per sphere), the costly- and cheap-cycle collisions per sphere
 (`kinds`: means over the step's last 10 cycles), the springs made per cycle
-(mean over all cycles), and the ratio down / up.
+(mean over all cycles), and the ratios down / up of the balanced cost, the
+costly-cycle collisions, the parity-balanced collisions per sphere (mean of the
+even- and odd-cycle means) and the springs made per cycle.
 
 A running descending step's CPU is read at its newest save, partway through a
 cycle, so its balanced cost is high; it also gets the value at the CPU rate
@@ -51,7 +53,15 @@ def describe(h):
             "cpu_s_per_cycle_balanced": round(balanced(h), 1),
             "costly_cycle_events_per_sphere": round(hi, 1),
             "cheap_cycle_events_per_sphere": round(lo, 1),
+            "events_per_sphere_balanced": round(bal_events(ev), 1),
             "springs_made_per_cycle": round(sum(sp) / len(sp))}
+
+
+def bal_events(ev):
+    even, odd = ev[0::2], ev[1::2]
+    if not odd:
+        return sum(even) / len(even)
+    return 0.5 * (sum(even) / len(even) + sum(odd) / len(odd))
 
 
 def main(out):
@@ -77,7 +87,11 @@ def main(out):
                               "down_over_up_balanced": round(down["cpu_s_per_cycle_balanced"]
                                                              / up["cpu_s_per_cycle_balanced"], 2),
                               "down_over_up_costly_events": round(down["costly_cycle_events_per_sphere"]
-                                                                  / up["costly_cycle_events_per_sphere"], 2)})
+                                                                  / up["costly_cycle_events_per_sphere"], 2),
+                              "down_over_up_events_balanced": round(down["events_per_sphere_balanced"]
+                                                                    / up["events_per_sphere_balanced"], 2),
+                              "down_over_up_springs": round(down["springs_made_per_cycle"]
+                                                            / up["springs_made_per_cycle"], 2)})
             elif len(h["events_per_sphere_by_cycle"]) >= 2:
                 seen[g] = h
         for p in pairs:
@@ -97,7 +111,8 @@ def main(out):
                 print(f_star, p["gamma"], p["up"]["cpu_s_per_cycle_balanced"], p["down"]["cpu_s_per_cycle_balanced"],
                       p["down_over_up_balanced"], p["up"]["costly_cycle_events_per_sphere"],
                       p["down"]["costly_cycle_events_per_sphere"], p["down"]["outcome"], p["down"]["cycles"],
-                      p.get("down_over_up_balanced_prev_rate", ""))
+                      p.get("down_over_up_balanced_prev_rate", ""),
+                      "ev", p["down_over_up_events_balanced"], "springs", p["down_over_up_springs"])
     with open(out, "w") as f:
         json.dump({"source": "mirror of hatteras jobs " + ", ".join(mr.LOOP_EXPERIMENTS),
                    "method": __doc__, "loops": res}, f, indent=1)

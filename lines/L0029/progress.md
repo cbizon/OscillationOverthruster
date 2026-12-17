@@ -382,6 +382,30 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   tools/l0029_cpu_window.py: CPU inside the last 7 days 1,675 h (16.8%).
   State now 411 words (over the 400 target; trim next update).
 
+- Dec 17 09:20Z run (started by this line's timer; summary
+  sessions/2026-12-17-L0029.json): all ten E0294 jobs RUNNING (~2 days in),
+  all saved past their resume point (oldest newest save 0.38 06:15Z).
+  Evidence: E0294-save-snapshot/progress/hold-trend/up-down/climb-price/
+  cases/limit-outlook/cpu-week-2026-12-17.json. Only 0.84 finished a step
+  (down 4.8: 0.86 x up); 0.84 down 4.75 (11 cyc) 0.72-0.96 x up, not yet
+  dearer. 0.74 down 4.6 (22 cyc) 1.74-1.80 x up. Checker Dec 16: up_down now
+  writes down_over_up_springs and down_over_up_events_balanced; cost follows
+  springs (0.84 5.25: cost 0.40, springs 0.30, collisions 0.69; 0.74 4.6: 1.74-1.80,
+  1.73, 1.54). 0.74 coming down: cheaper 5.1-5.3 (0.59-0.82) and 4.75-4.85
+  (0.79-0.86), equal 4.9-5.05 (1.00-1.05), dearer 4.7 1.21, 4.65 1.38, 4.6.
+  Climb ratios a step (hold_trend quote): 0.65 4.65 1.18-1.63 (7 cyc), 0.57
+  4.6 2.88-3.83, 0.50 4.6 2.78-3.67, 0.44 4.65 1.10-1.14, 0.38 4.6 1.82-2.62
+  (4 cyc), 0.33 4.55 9.3-13.0 (4.5 only partly costly), 0.30 4.55 2.36-3.37,
+  0.27 4.55 2.48-4.26. CPU s a cycle: 0.27 39,061-67,185; 0.33 30,617-42,736;
+  0.38 38,382-55,125; 0.50 34,057-44,890. case_check vs Dec 16 price: no
+  climbing step new since, empty. Price 3,843-54,881 (prev rate) /
+  4,938-82,928 (newest save) CPU-h. Outlook (71 h left): yes 0.84 0.74 0.57
+  0.44 0.33; uncertain 0.30; no 0.65 0.50 0.38 0.27. Worst miss 7.42% (0.84
+  4.9 up), no gains. CPU last 7 days 1,678 h (16.8%). State rewritten to 337
+  words (Dec 16 per-step ratios moved here). Fixed before commit: the first
+  draft of the state called 0.27 unpatterned at 4.5 (it was 1.54, above the
+  cut-off; 0.10 in its running 4.55 step).
+
 ## Jobs in flight (Hatteras)
 
 - E0294 third round (submitted 08:25-08:34Z Dec 15, 5-day limit, 8G, 1 CPU;
@@ -406,7 +430,7 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Dec 17 run (timer ~09:15Z) and daily to Dec 19: `program jobs`; check every continuation resumed and saved
+1. Dec 18 run (timer ~09:15Z) and Dec 19: `program jobs`; check every continuation resumed and saved
    (tools/l0029_save_snapshot.py: running step's CPU above the resume value).
    Then mirror_report loops -> hold_trend, up_down, climb_price, case_check
    (vs the previous day's price), limit_outlook (hours left to Dec 20),
@@ -417,9 +441,9 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    at 5.05-5.3, 0.03-0.05; both ways already below the 0.15 cut-off from 5.6):
    follow the down/up band-variance ratio and k_peak, beside the way down's
    0.40-0.73 x cost there. Rerun tools/l0029_band_up_down.py on each survey. Use "unpatterned"/"weak squares" (T0131), never "flat", above 0.002.
-3. Watch: 0.74 down through 4.6-4.45 (is the dear stretch lower going
-   down? held as a one-step reading until 4.65 and 4.6 finish); 0.84 down
-   through 5.25-4.6 against its climb; 0.38 (4.6 began 0.85-1.34 x 4.55,
+3. Watch: 0.74 down through 4.6-4.45; 0.84 down through 4.75-4.6 (does
+   it turn dearer than the way up below 4.75 as 0.74 did? quote the
+   springs ratio beside the cost ratio); 0.38 (4.6 began 0.85-1.34 x 4.55,
    2 cycles) and 0.44 levelling.
 4. At the Dec 20 limit: continue, survey, tools/l0029_band_up_down.py,
    relabel 0.33's 4.55 step, redraw the pinned plot.
@@ -431,7 +455,7 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    leave it, say "Gamma step"/"step" in this line). Don't re-ask.
 7. Proposed (not asked): timing split of a costly cycle; compare the
    flat-vs-box-wide split by Gamma 4.5 with the nudge and baseline passes.
-8. Keep the state short (378 words on Dec 15 09:27Z; keep below 400). Budget note:
+8. Keep the state short (337 words on Dec 17; keep below 400; per-step ratios go here, not in state). Budget note:
    quote the check's figure and the line's own job CPU (outcomes only count).
 
 ## Notes
