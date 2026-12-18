@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-18",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This daily check can be trusted. Rerun on the same mirror, every comparison of the way up against the way down and the new springs-against-collisions table come out exactly as committed. Both findings from the last review were answered with a check that can be repeated. What matters: f* 0.84 coming down is still not dearer than the way up at Gamma 4.7, but that rests on eight of 25 cycles, with a bracket of 0.79 to 1.00 times whose top end touches 'equal'. Tomorrow's report settles it. The only problems are small: one cost figure in the summary is contradicted by its own evidence, and the line's state is growing again.",
+ "findings": [
+  {
+   "title": "The summary says single cycles at the slowest frequencies take 9 to 19 CPU hours, but its own evidence shows one cycle at f* 0.38 already past 27.",
+   "detail": "The second proposed direction says 'single cycles take 9 to 19 CPU hours at the slowest frequencies'. The newest saves (evidence/E0294-save-snapshot-2026-12-17.json and -2026-12-18.json) show f* 0.38 at Gamma 4.6 still on four finished cycles. Its CPU went from about 220,500 to 317,200 seconds between the two saves, so its fifth (costly) cycle has used more than 26.9 CPU hours, as the experiment text says. The line's state gives the average per cycle as '9 to 22 CPU hours a cycle', which is correct for the average. One costly cycle at f* 0.38 is longer than either range, though. The 26.9 figure also appears only as a difference between two evidence files, not as a number in either.",
+   "action": "When proposing the cost-splitting job, quote the costly-cycle time separately from the average, and write f* 0.38's running-cycle CPU into an evidence file."
+  },
+  {
+   "title": "The line's state has grown by about 35 words, and its fourth statement is now 118 words of per-step detail.",
+   "detail": "The state went from 343 to 378 words. All of the growth is in the statement about cost coming down, which now lists stretches of Gamma for each of the two frequencies plus the springs-against-collisions result. Each part is correct (checked against evidence/E0294-up-down-2026-12-18.json and evidence/E0294-spring-gap-2026-12-18.json). It is more than someone reading only the state needs, and the step lists belong in the progress notes.",
+   "action": "At the next update, cut this statement to the finding: coming down is cheaper from about Gamma 5.4 to 4.75 at both frequencies, dearer below 4.75 at f* 0.74, and where the cost departs most the soft spring contacts depart more than the collisions. Move the stretch-by-stretch lists to the progress notes."
+  },
+  {
+   "title": "The recorded end time comes before the run's own commit and its ledger records.",
+   "detail": "run_conditions says the run ended at 09:33:54Z. Its commit is at 09:36:03Z, and the two records it added to ledger/lines.jsonl are stamped 09:45:00Z, after the commit. Nothing hangs on this, but the record times should be ones the run actually saw.",
+   "action": "Take 'ended' from the clock after the last commit, and stamp ledger records with the time they are written."
+  }
+ ],
+ "checked": [
+  "Rerunning the up-against-down cost script on the current mirror gives all 95 compared steps with the same cost, springs and collisions ratios as committed. The new springs-gap script on that output gives the same three stretch summaries.",
+  "The new springs-gap script (tools/l0029_spring_gap.py) only reads the existing comparison file and takes differences, with no new weighting or choices of its own.",
+  "The answer to the last review holds. Springs and collisions ratios lie within 0.12 of each other from Gamma 5.0 to 4.7. At every step above 5.05 and below 4.7 where the cost departs from one, the springs ratio is the one further from one. The only step where collisions lie further from one is where the cost ratio is about one.",
+  "f* 0.74's cheaper stretch is now given as 5.1 to 5.3 (plus 4.75 to 4.85), matching the evidence. At 5.05 it costs 1.05 times the way up.",
+  "f* 0.84 coming down finished Gamma 4.75 at 0.87 times the way up, with springs 0.84 and collisions 0.88. At 4.7 after eight cycles it is 0.79 times at the previous step's rate and 1.00 at the newest save, with springs 0.77 and collisions 0.84, as stated.",
+  "f* 0.74 coming down finished 4.6 at 1.79 times the way up. At 4.55 it brackets at 1.61 to 1.76 times after 20 cycles. f* 0.44 finished 4.65 at 1.15 times its 4.6 cost, and its first cycle at 4.7 took 6.4 CPU hours.",
+  "The Dec 20 outlook matches its evidence: with 47 hours left, f* 0.84, 0.74, 0.57 and 0.33 finish their running step, 0.30 is uncertain, and the rest do not. f* 0.33 has the narrowest margin, needing 33 to 46 of the 47 hours.",
+  "The rest of the climb prices at 3,829 to 55,166 CPU hours at the previous step's rate and 5,064 to 85,234 at the newest saves. The line's CPU over the last seven days is 1,678 hours, 16.8 percent of the weekly budget.",
+  "Every loop's newest save is newer than its Dec 15 resume point. No loop gained energy in any cycle, and the worst energy-audit miss is still 7.42 percent.",
+  "No claims were proposed or changed, no experiment was registered and no job was started. All the work belongs to the line's one running experiment (E0294). The timer started the run, so there were no Asked items.",
+  "`next` holds no questions, and the state has six statements.",
+  "program check passes, and the latest approval is from Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling, and 41 GB is free against a 40 GB floor. tmp/ is empty. Outside the program's folders, only the tools' own caches and locks changed."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started the run at 09:28Z and it committed at 09:36Z, well inside its limit. That is the right size for a reporting day on which three steps finished, and the machine limited nothing. What waits is the ten loops, which end about Dec 20 08:30Z, and the patterns behind the cost differences, which can only be fetched then.",
+  "discrepancies": [
+   "The recorded end (09:33:54Z) is before the run's commit (09:36Z) and its ledger records (stamped 09:45Z).",
+   "pmset is not available in this container, so sleep and wake can't be checked. The free disk (41 GB) and the load average (about 3 to 4) fit what was recorded."
+  ]
+ }
+}
