@@ -298,6 +298,18 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), f\* 0.84 coming down is still not dearer than the way up at Gamma 4.75 and 4.7 (ran Dec 18 09:28Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-18-L0029.json`. All ten loops running and saving; they run to about Dec 20 08:30Z.
+
+- f\* 0.84 coming down finished Gamma 4.75 at 0.87 times the way up's cost per cycle; at 4.7 (8 of 25 cycles) it is 0.79 to 1.00
+  times, with 0.77 times the springs and 0.84 times the collisions. f\* 0.74 coming down finished 4.6 at 1.79 times and is at 4.55,
+  1.61 to 1.76 times (`evidence/E0294-up-down-2026-12-18.json`).
+- Correction to the Dec 17 section below (checker): f\* 0.74's first cheaper stretch is 5.1 to 5.3, and springs lead collisions only
+  above Gamma 5.05 and below 4.7; from 5.0 to 4.7 the two ratios stay within 0.12 of each other (`evidence/E0294-spring-gap-2026-12-18.json`).
+- By the Dec 20 limit: yes 0.84, 0.74, 0.57, 0.33; uncertain 0.30; no 0.65, 0.50, 0.44 (just began 4.7), 0.38, 0.27
+  (`evidence/E0294-limit-outlook-2026-12-18.json`). CPU in the last seven days 1,678 hours, 16.8 percent of the week.
+
 ### L0029 (fast pass, grapenuts), coming down the cost per cycle follows the soft spring contacts made; f\* 0.84 not yet dearer at Gamma 4.75 (ran Dec 17 09:20Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-17-L0029.json`. All ten loops running and saving; no loop finished a step since Dec 16 except f\* 0.84 (down to 4.75). They run to about Dec 20 08:30Z.
@@ -4623,6 +4635,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 18 09:28Z run:** timer Dec 19 09:15Z for the last daily report (is f\* 0.84
+  coming down dearer than the way up at Gamma 4.7?); at the Dec 20 limit continue, survey, and set pattern strength beside the
+  cost, springs and collisions ratios coming down (`lines/L0029/progress.md`).
 - **Nudge fast pass (L0015), from the Dec 11 09:21Z run:** follow the restarted Gamma 4.6 cycles
   (f\* 0.30, 0.38, 0.44, 0.50; timer Dec 13 about 09:30Z); continue every loop from its own artifact
   at its 7-day limit (Dec 14 19:56 to 20:30Z, f\* 0.27 Dec 15 20:07Z); label each loop when complete,

@@ -406,6 +406,30 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   draft of the state called 0.27 unpatterned at 4.5 (it was 1.54, above the
   cut-off; 0.10 in its running 4.55 step).
 
+- Dec 18 09:28Z run (started by this line's timer; summary
+  sessions/2026-12-18-L0029.json): all ten E0294 jobs RUNNING (~3 days in),
+  all saved past their resume point (oldest newest save 0.27 06:48Z).
+  Evidence: E0294-save-snapshot/progress/hold-trend/up-down/spring-gap/
+  climb-price/cases/limit-outlook/cpu-week-2026-12-18.json. Finished since
+  Dec 17: 0.84 down 4.75 (0.87 x up; springs 0.84, collisions 0.88), 0.74
+  down 4.6 (1.79; springs 1.72, coll 1.55), 0.44 up 4.65 (18,050 s/cycle,
+  1.15 x 4.6). Running: 0.84 down 4.7 (8 cyc) cost 0.79-1.00 x up, springs
+  0.77, coll 0.84 -> not dearer so far (newest-save cost inflated by the
+  mid-cycle save; counts are not). 0.74 down 4.55 (20 cyc) 1.61-1.76 x up
+  (springs 1.59, coll 1.35); 0.74 down 4.55 is 0.55 x its 4.6 (way up also
+  fell 4.6 -> 4.55: 3,617 -> 2,198). 0.38 still 4 cycles at 4.6, CPU
+  220,498 -> 317,184 s (its 5th, costly cycle > 26.9 CPU h so far).
+  New tools/l0029_spring_gap.py (checker Dec 17): |springs - collisions|
+  ratio gap 0.02-0.39 at 5.05-5.5, 0.00-0.12 at 4.7-5.0, 0.16-0.24 at
+  4.55-4.65 -> state says springs lead above 5.05 and below 4.7, move
+  together 5.0-4.7. State stmt 4 fixed (0.74 cheaper 5.1-5.3, not 5.05).
+  Climb price 3,829-55,166 (prev rate) / 5,064-85,234 (newest save) CPU-h.
+  Outlook (47 h left): yes 0.84 0.74 0.57 0.33; uncertain 0.30; no 0.65
+  0.50 0.38 0.27; 0.44 not priced (1 cycle of 4.7, 23,001 s; 24 more would
+  not fit). case_check: nothing to compare (0.44's 4.7 has 1 cycle). Worst
+  miss 7.42% (0.84 4.9 up), no gains. CPU last 7 days 1,678 h (16.8%).
+  State 378 words. Timer set Dec 19 09:15Z.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 third round (submitted 08:25-08:34Z Dec 15, 5-day limit, 8G, 1 CPU;
@@ -430,7 +454,7 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Dec 18 run (timer ~09:15Z) and Dec 19: `program jobs`; check every continuation resumed and saved
+1. Dec 19 run (timer 09:15Z, set Dec 18): `program jobs`; check every continuation resumed and saved
    (tools/l0029_save_snapshot.py: running step's CPU above the resume value).
    Then mirror_report loops -> hold_trend, up_down, climb_price, case_check
    (vs the previous day's price), limit_outlook (hours left to Dec 20),
@@ -441,10 +465,10 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    at 5.05-5.3, 0.03-0.05; both ways already below the 0.15 cut-off from 5.6):
    follow the down/up band-variance ratio and k_peak, beside the way down's
    0.40-0.73 x cost there. Rerun tools/l0029_band_up_down.py on each survey. Use "unpatterned"/"weak squares" (T0131), never "flat", above 0.002.
-3. Watch: 0.74 down through 4.6-4.45; 0.84 down through 4.75-4.6 (does
-   it turn dearer than the way up below 4.75 as 0.74 did? quote the
-   springs ratio beside the cost ratio); 0.38 (4.6 began 0.85-1.34 x 4.55,
-   2 cycles) and 0.44 levelling.
+3. Watch: 0.74 down through 4.55-4.45; 0.84 down through 4.7-4.6 (does
+   it turn dearer than the way up as 0.74 did at 4.7? quote springs and
+   collisions ratios beside the cost ratio; rerun tools/l0029_spring_gap.py
+   on the up_down output); 0.38's 5th cycle at 4.6; 0.44 at 4.7.
 4. At the Dec 20 limit: continue, survey, tools/l0029_band_up_down.py,
    relabel 0.33's 4.55 step, redraw the pinned plot.
 5. Height maps of the box-wide wave (f* 0.44, 0.74) with
@@ -455,7 +479,7 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    leave it, say "Gamma step"/"step" in this line). Don't re-ask.
 7. Proposed (not asked): timing split of a costly cycle; compare the
    flat-vs-box-wide split by Gamma 4.5 with the nudge and baseline passes.
-8. Keep the state short (337 words on Dec 17; keep below 400; per-step ratios go here, not in state). Budget note:
+8. Keep the state short (378 words on Dec 18; keep below 400; per-step ratios go here, not in state). Budget note:
    quote the check's figure and the line's own job CPU (outcomes only count).
 
 ## Notes
