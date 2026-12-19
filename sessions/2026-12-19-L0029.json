@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-19",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "The line's own timer started this last daily check before the Dec 20 time limit on the ten grapenuts loops; all are running and saving. The timer's question, whether f* 0.84 coming down turns dearer than the way up at Gamma 4.7 as f* 0.74 did, is answered no: after 24 of 25 cycles it costs 0.90 to 1.02 times the way up, with 0.91 times the soft spring contacts and 0.96 times the collisions, where f* 0.74 cost 1.21 times. f* 0.74 finished its dearer stretch and ran quickly down to Gamma 2.5.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Did every continued loop keep saving, how do cost and the energy audit develop on both ways through the slow stretch, and is f* 0.84 coming down dearer than the way up at Gamma 4.7?",
+   "what_was_done": "Compared each loop's newest saved summary with its resume point, then reran the daily reports from the mirrored small files: progress, step-to-step cost trend, the same Gamma going up against going down, springs against collisions, the price of the rest of the climb, a check of yesterday's price, an outlook for the 23 hours left before the five-day limit, and the CPU spent in the last seven days. A new small script bounds the CPU of single cycles from the daily save snapshots, to answer the checker's point that one costly cycle should be quoted apart from the average.",
+   "result": "All ten loops have saved past their resume point; the oldest newest save is from 07:30Z (f* 0.38). f* 0.84 coming down is at Gamma 4.7 with 24 of 25 cycles done: 0.90 times the way up's cost per cycle at the previous step's rate of cost per collision and 1.02 times at the newest save, with 0.91 times the springs and 0.96 times the collisions. f* 0.74 coming down finished Gamma 4.55 at 1.58 times the way up, was cheaper again at 4.5 to 4.4 (0.75 to 0.87 times), cost one to 1.18 times the way up on the cheap steps from 4.35 to 3.0, and went on below 3.0, where the climb has no matching step, reaching Gamma 2.5 with cycles costing 51 to 140 CPU seconds and rising as Gamma falls. The eight climbing loops sit at Gamma 4.55 to 4.7; each step still costs more than the one before (1.16 to 13 times), except f* 0.44, level at 4.7 (0.90 to 1.01 times). Their average cycle takes about 4.5 to 18 CPU hours; one costly cycle, f* 0.38's fifth at Gamma 4.6, took between 27 and 72 CPU hours. The rest of the climb prices at about 3,800 to 58,000 CPU hours at the previous step's cost per collision and 4,700 to 83,000 at the newest saves. By the limit, f* 0.84, 0.57 and 0.33 should finish their running step and the others will not. The worst energy-audit miss is still 7.42 percent (f* 0.84, Gamma 4.9 up); no loop gained energy in a cycle.",
+   "takeaway": "Below Gamma 4.75 the way down is dearer than the way up at f* 0.74 but not at f* 0.84, which costs about the same; at both, where the cost departs most the springs depart more than the collisions. Whether the patterns differ where the cost does waits for the height fields after the Dec 20 limit. One seed; no claim.",
+   "evidence": [
+    "evidence/E0294-save-snapshot-2026-12-19.json",
+    "evidence/E0294-progress-2026-12-19.json",
+    "evidence/E0294-hold-trend-2026-12-19.json",
+    "evidence/E0294-up-down-2026-12-19.json",
+    "evidence/E0294-spring-gap-2026-12-19.json",
+    "evidence/E0294-climb-price-2026-12-19.json",
+    "evidence/E0294-cases-2026-12-19.json",
+    "evidence/E0294-limit-outlook-2026-12-19.json",
+    "evidence/E0294-cpu-week-2026-12-19.json",
+    "evidence/E0294-cycle-cpu-038-2026-12-19.json"
+   ]
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "The summary says single cycles at the slowest frequencies take 9 to 19 CPU hours, but its own evidence shows one cycle at f* 0.38 already past 27.",
+   "response": "Agreed. New tools/l0029_cycle_share.py bounds single cycles from the daily save snapshots (lower: two saves inside the same cycle; upper: a save before the cycle began to one after it ended). f* 0.38's fifth cycle at Gamma 4.6 took 26.9 to 71.8 CPU hours (evidence/E0294-cycle-cpu-038-2026-12-19.json). The state now gives the average per cycle (4.5 to 18 CPU hours) and this single costly cycle apart."
+  },
+  {
+   "finding": "The line's state has grown by about 35 words, and its fourth statement is now 118 words of per-step detail.",
+   "response": "Statement four is cut to the finding: cheaper coming down from Gamma 5.4 to 4.75 at f* 0.84 and at 5.1 to 5.3 and 4.75 to 4.85 at f* 0.74, dearer below 4.75 at f* 0.74 only, springs departing more than collisions where cost departs most. The stretch lists are in lines/L0029/progress.md. The state is 399 words because f* 0.74's run down to 2.5 was added; the next update trims it."
+  },
+  {
+   "finding": "The recorded end time comes before the run's own commit and its ledger records.",
+   "response": "Ledger records are stamped with the time they were written (09:33:39Z); 'ended' below is taken from the clock after the last commit."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "At the Dec 20 limit, survey the height fields and set pattern strength and strongest wave beside the cost, springs and collisions ratios at f* 0.84 coming down from Gamma 5.3 to 4.7 and at f* 0.74 from 4.85 to 2.5.",
+   "rationale": "Cost differs between the two ways at the same Gamma, dearer coming down at f* 0.74 but not at f* 0.84 below 4.75; if the pattern differs in the same places, that is the hysteresis the loops are for. Already in the line's plan."
+  },
+  {
+   "direction": "Split the time of one costly cycle near Gamma 4.6 (soft spring contacts, hard collisions, other work), as a job on an existing artifact.",
+   "rationale": "A single costly cycle at f* 0.38 took 27 to 72 CPU hours; knowing where the time goes shows whether a contact setting could cut it without changing the physics."
+  },
+  {
+   "direction": "Compare where the layers turn unpatterned by Gamma 4.5 in this pass with where the nudge and baseline passes did.",
+   "rationale": "Would show whether the collapse is the engine's or the physics'. Not asked."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1678.6,
+   "limit": 10000,
+   "note": "program check reports 0 percent: it sums only experiment outcomes dated in the last seven days, and E0274 and E0294 have none yet. This line's Hatteras jobs spent 1,679 CPU hours from Dec 12 09:29Z to Dec 19 09:29Z, 16.8 percent of the week (evidence/E0294-cpu-week-2026-12-19.json). Below 50 percent either way."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.4,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 40.0,
+   "limit": 40,
+   "note": "A floor of 40 GB free: 40.0 GiB (42.9 decimal GB) is free, at the floor in GiB. The disk is shared and its free space fell from 41 GiB on Dec 18; this line wrote only small evidence files (sequel-data 4.4 GB, unchanged)."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-19T09:28:58Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-19T09:28:58Z",
+  "ended": "2026-12-19T09:37:12Z",
+  "ended_note": "Clock read just before the run's commit; only the map check followed.",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container. The first program jobs/check call took over two minutes and finished in the background; nothing waited on it.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local: report scripts over the mirrored small files, seconds each. No jobs started.",
+  "cores_available": 37,
+  "cores_note": "40 processors minus a load average of about 3 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 40.0,
+   "end": 40.0
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras until about Dec 20 08:25-08:35Z; their end starts the next run (fallback timer Dec 20 about 10:34Z)."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

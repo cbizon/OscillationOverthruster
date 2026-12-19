@@ -1,0 +1,43 @@
+{
+ "old_price": "evidence/E0294-climb-price-2026-12-18.json",
+ "new_progress": "evidence/E0294-progress-2026-12-19.json",
+ "method": "Which climb-price scenario do the loops follow?  (L0029, E0274)\n\nusage: python3 tools/l0029_case_check.py OLD_PRICE.json NEW_PROGRESS.json OUT.json\n\nOLD_PRICE.json is a `tools/l0029_climb_price.py` output made from an earlier\nprogress report; NEW_PROGRESS.json a later `tools/l0029_mirror_report.py loops`\nreport.  For every hold measured in the new report (finished, or running with\nat least MIN_CYCLES cycles) at a Gamma above the old price's starting Gamma,\nit prints each scenario's predicted CPU s per cycle there and the measured\nvalue, and the ratio measured / predicted.  A running hold's first cycles\nalternate cheap and costly, so its mean over an odd number of cycles is\nbiased; the measured cost is also given parity-balanced (CPU s per\ncollision-per-sphere times the mean of the even-cycle and odd-cycle means of\ncollisions per sphere), and the ratios use the balanced value.  The\ncostly-cycle and cheap-cycle events per sphere are given too.",
+ "holds": [
+  {
+   "f_star": 0.44,
+   "gamma": 4.7,
+   "outcome": "running",
+   "cycles": 6,
+   "measured_cpu_s_per_cycle": 18250.8,
+   "events_per_sphere_by_cycle": [
+    6202.5,
+    7463.3,
+    5428.1,
+    6934.5,
+    5438.6,
+    7087.2
+   ],
+   "previous_hold_gamma": 4.65,
+   "previous_hold_cpu_s_per_cycle": 18050.0,
+   "measured_cpu_s_per_cycle_balanced": 18250.8,
+   "costly_cycle_events_mean": 7161.7,
+   "cheap_cycle_events_mean": 5689.7,
+   "predicted_cpu_s_per_cycle": {
+    "low": 18050.0,
+    "peak46": 18050.0,
+    "flat465": 18050.0,
+    "plateau46": 18050.0,
+    "mid": 20788.0,
+    "high": 20788.0
+   },
+   "measured_over_predicted": {
+    "low": 1.01,
+    "peak46": 1.01,
+    "flat465": 1.01,
+    "plateau46": 1.01,
+    "mid": 0.88,
+    "high": 0.88
+   }
+  }
+ ]
+}
