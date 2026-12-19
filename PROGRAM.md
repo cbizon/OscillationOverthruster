@@ -2447,6 +2447,23 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): f\* 0.44's Gamma 4.6 cycle ended on an overlap after 291 CPU-hours; loop continued from 4.55 to 4.65 (ran Dec 19 13:51Z)
+
+Started by the end of job 176504. The f\* 0.44 loop's long restarted Gamma 4.6 cycle (going up)
+stopped at phase 0.900 on a non-physical state: the nudge engine found a sphere pair
+overlapping by more than its tolerance, during a slow stretch. That is the first such stop in
+the nudge loops; the energy audit was clean to the last finished cycle. The cycle had used
+291.3 CPU-hours of its own, so it neither finished nor passed the 300 CPU-hour mark
+(`evidence/E0291/f044-step084-20261219.json`). As for the three freezes (D0304), the loop goes
+on from 4.55 straight to 4.65 (E0296, job 179296; acted, first cycle audit passes,
+`evidence/E0296/start-check-20261219.json`); the last save before the stop is kept (A1097) for
+a replay. Pinned diagram marks the step as stopped. f\* 0.38's restarted cycle is at 281.3
+CPU-hours own, phase at least 0.875. For the checker: f\* 0.27's 14th Gamma 4.55 cycle finished
+at about 495,000 collisions per sphere, an ordinary dear cycle; the summary's per-cycle event
+figure carries earlier steps' events, which made it look four times larger
+(`evidence/E0291/f027-cycles-20261219.json`). 19 of 25 cycles are done; whether the step ends
+before the Dec 22 limit is close. Summary: `sessions/2026-12-19-L0015.json`.
+
 ### L0015 (nudge fast pass): fallback timer, nothing to continue; f\* 0.27 pace and Gamma 4.6 phase read (ran Dec 15 21:28Z)
 
 Started by this line's fallback timer for f\* 0.27's 7-day limit; the limit had already started

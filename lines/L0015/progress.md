@@ -87,7 +87,7 @@ evidence/E0291/limit-20261214.json, tools/l0015_limit_check.py). Limits ~Dec 21 
 | 0.30 | 176510 | A1075 | Dec 14 20:41Z | 4.6 up, third cycle (174.96 h step CPU, phase >= 0.869) |
 | 0.33 | 176505 | A1070 | Dec 14 20:16Z | 4.9 down, cycle 14 (13 done) |
 | 0.38 | 176506 | A1071 | Dec 14 20:18Z | 4.6 up restarted cycle 2, 168.49 h own, phase >= 0.847 |
-| 0.44 | 176504 | A1069 | Dec 14 20:16Z | 4.6 up restarted cycle 2, 178.42 h own, phase >= 0.872 (resume seen: CPU/saves counted on) |
+| 0.44 | **179296 (E0296)** | A1097 | Dec 19 13:57Z | 4.65 up (non-physical 4.6 up skipped, D0304); limit ~Dec 26 13:57Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0296-submit-044.sh AXXXX` |
 | 0.50 | **175397 (E0295)** | A1068 | Dec 14 07:34Z | 4.65 up (frozen 4.6 up skipped); limit ~Dec 21 07:35Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
 | 0.57 | 176507 | A1072 | Dec 14 20:36Z | 4.6 down, cycle 12 (11 done) |
 | 0.65 | 176508 | A1073 | Dec 14 20:37Z | 4.65 up, cycle 22 (4.6 up FINISHED) |
@@ -101,7 +101,7 @@ Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (0.27 ~Dec 22 20:22Z; the seven above ~Dec 21 20:16-20:41Z; 0.50 (E0295) ~Dec 21 07:35Z; each end starts the line):**
+**At each 7-day limit (0.27 ~Dec 22 20:22Z; the six E0291 above ~Dec 21 20:16-20:41Z; 0.50 (E0295) ~Dec 21 07:35Z; 0.44 (E0296, own script) ~Dec 26 13:57Z; each end starts the line):**
 continue from ITS OWN new artifact with
 `bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
 (NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
@@ -211,6 +211,42 @@ own CPU 0.38 155.70 h, 0.44 165.86 h. Furthest phase 0.38 0.8334 (+0.0015 in 21.
 0.44 0.8686 (+0.009 in 21.9 h), 0.30 third cycle 0.8585 (+0.005). Stretch share since Dec 13:
 14.4% (0.38), 6.1% (0.44), 4.3% (0.30). At these paces neither 0.38 nor 0.44 finishes under
 300 h own unless the crawl ends before the cycle does (checker Dec 13 finding 2; state says so).
+
+## f* 0.44 Gamma 4.6 up ended NON-PHYSICAL (Dec 19 13:51Z run, service, job 176504 FAILED, A1097)
+
+First non-physical stop in the nudge loops. Step 84 (4.6 up), restarted second cycle (index 1),
+phase 0.90035, error 'sphere pair overlaps' (ValueError from method/nudge granular/edmd.py
+pair prediction: squared gap below -2*sig*PAIR_PENETRATION_TOL, tol 2e-8, i.e. a real overlap,
+far beyond round-off), raised inside an OPEN slow stretch (694 stretches in the cycle, the last
+from phase 0.9003464, 12M events, 42 CPU s). Step CPU 447.07 h, own 291.33 h (offset 155.744):
+did NOT pass 300 h, did not finish, so E0288 (i) is neither confirmed nor falsified for 0.44.
+Since Dec 15b: +0.0216 phase in 87.84 CPU-h, 317 new stretches, 39% of CPU in stretches.
+No audit failure, no energy gain (energy residual 1.3e-11 at cycle 1; the running cycle has no
+audit), 762 saves inside the cycle; fields_kept 0. Evidence evidence/E0291/f044-step084-20261219.json
+(tools/l0015_failed_step.py OUT COPYDIR STEPDIR OFFSET_H [PREV_PHASE F]); files COPIED to
+evidence/E0291/f044-step084-20261219/. The last save inside the cycle (step-084-g4.6/checkpoint.npz,
+sha256 3a4c146f...) is in A1097: a replay to find the pair is possible (L0025 did such replays for
+the sticker: node type matters, compute-13-1 vs compute-6-1; this job ran on compute-13-1).
+D0304 (as D0303): continue from step 83 (4.55 up) straight to 4.65: E0296, logs/E0296-gammas-044.txt
+(238 values), logs/E0296-submit-044.sh, job 179296 submitted 13:57Z. ACTED
+(evidence/E0296/start-check-20261219.json): log "removed failed step 84 (Gamma 4.6, outcome
+physical_failure)", step-084-g4.65 from step 83's checkpoint, cycle 1 done in 60 CPU s, 214
+events/sphere, audit passes. Pinned diagram: `--stopped 0.44:83:4.6:up:physical_failure` added.
+
+Other readings this run (evidence/E0291/rerun-phase-20261219.json, own-cpu-20261219.json,
+tools/l0015_own_cpu.py OUT PHASE.json F=OFFSET...): 0.38 own 281.33 h, phase >= 0.8747
+(+0.016 since Dec 15b), 46% of CPU since then in stretches (so the phase reading is fresher
+than at Dec 15, checker finding 2), 18.67 h to 300 h, i.e. ~Dec 20 08:30Z if it doesn't finish:
+its job end (limit ~Dec 21 20:18Z) will show. 0.30 third 4.6 cycle: step 287.36 h, >= 0.9019.
+f* 0.27 (checker Dec 15 finding 1): evidence/E0291/f027-cycles-20261219.json
+(tools/l0015_f027_cycles.py). The summary's events_per_particle_cycle x cycles is CUMULATIVE
+over the loop's earlier steps (carry check: step 69 total - own audit = step 68 total, exact),
+so the checker's '2.1M collisions in cycle 14' was mostly earlier steps. Cycle 14 finished at
+495,087 /sphere, an ordinary dear cycle (9 dear: 395,892-617,301). 19 of 25 done, running
+cycle (index 19, dear parity) at 408,150 so far; 89.1 CPU-h since the limit for ~6 cycles
+(<= 14.85 h/cycle); <= 89.1 h left vs 78.4 h to the Dec 22 20:22Z limit: close; may miss by
+a cycle or two. Next PREV for tools/l0015_rerun_phase.py = evidence/E0291/rerun-phase-20261219.json
+(its LOOPS still include 176504; 0.44 now runs a different step, drop it next time).
 
 ## Frozen steps are abrupt and not specific to the nudge (Dec 14 20:14Z run, checker Dec 14)
 
@@ -335,5 +371,6 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 - `tools/l0015_frozen_steps.py OUT COPY_DIR ROOT...` (every frozen summary under mirror and runs/, with
   per dim/engine denominators; Dec 15: 12 distinct 3D freezes, 8 unmodified engine (1 main of 785
   summaries, 7 L0016 of 124 high-Gamma starts), 4 nudge of 5,326; evidence/L0015-frozen-steps-20261215.json)
+- `tools/l0015_failed_step.py`, `tools/l0015_own_cpu.py`, `tools/l0015_f027_cycles.py` (Dec 19: failed step record, own CPU of restarted cycles, f* 0.27 per-cycle with carry check)
 - `tools/l0015_pattern_diagram.py` (the pinned file), `tools/l0013_phase_survey.py`
 - `tools/l0015_subcycle_test.py` (E0287), `tools/l0015_save_cost_test.py` (E0289)
