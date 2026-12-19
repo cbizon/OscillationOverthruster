@@ -298,6 +298,16 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), f\* 0.84 coming down is not dearer than the way up at Gamma 4.7, unlike f\* 0.74 (ran Dec 19 09:29Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-19-L0029.json`. All ten loops running and saving; they run to about Dec 20 08:30Z.
+
+- f\* 0.84 coming down, 24 of 25 cycles into Gamma 4.7: 0.90 to 1.02 times the way up's cost per cycle, 0.91 times the springs and
+  0.96 times the collisions; at f\* 0.74 the same step cost 1.21 times (`evidence/E0294-up-down-2026-12-19.json`).
+- f\* 0.74 coming down finished 4.55 at 1.58 times the way up, was cheaper again at 4.4 to 4.5 (0.75 to 0.87) and ran down to Gamma 2.5.
+- f\* 0.38's fifth cycle at Gamma 4.6 alone took 27 to 72 CPU hours (`evidence/E0294-cycle-cpu-038-2026-12-19.json`). By the limit:
+  yes 0.84, 0.57, 0.33; no for the rest (`evidence/E0294-limit-outlook-2026-12-19.json`). CPU in the last seven days 1,679 hours, 16.8 percent.
+
 ### L0029 (fast pass, grapenuts), f\* 0.84 coming down is still not dearer than the way up at Gamma 4.75 and 4.7 (ran Dec 18 09:28Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-18-L0029.json`. All ten loops running and saving; they run to about Dec 20 08:30Z.
@@ -4635,6 +4645,9 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 19 09:29Z run:** at the Dec 20 limit (the jobs' end starts the run) continue each
+  loop, survey next to the data, and set pattern strength beside the cost, springs and collisions ratios coming down at f\* 0.84
+  (Gamma 5.3 to 4.7) and f\* 0.74 (4.85 to 2.5) (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 18 09:28Z run:** timer Dec 19 09:15Z for the last daily report (is f\* 0.84
   coming down dearer than the way up at Gamma 4.7?); at the Dec 20 limit continue, survey, and set pattern strength beside the
   cost, springs and collisions ratios coming down (`lines/L0029/progress.md`).

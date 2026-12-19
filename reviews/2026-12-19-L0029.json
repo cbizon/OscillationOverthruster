@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-19",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This daily check can be trusted. Rerun on the same mirror, all 126 comparisons of the way up against the way down come out exactly as committed. The new single-cycle CPU bounds also reproduce. What matters: f* 0.84 coming down has now run 24 of its 25 cycles at Gamma 4.7 and is not dearer than the way up (0.90 to 1.02 times), unlike f* 0.74 (1.21 times), so the two frequencies really do differ there. The problems are small: the line's state grew again instead of being cut as promised, one of its sentences ('under 150 CPU seconds a cycle') fails at two steps, and the energy-audit miss is climbing fast at low Gamma without the state saying so.",
+ "findings": [
+  {
+   "title": "The line's state grew again, to 399 words, although the last review asked for it to be cut and the run said it had cut it.",
+   "detail": "The run answered the last review by cutting the fourth statement 'to the finding'. It went from 118 to 103 words and still lists stretches of Gamma for each frequency. The fifth statement nearly doubled, from 47 to 83 words: it now holds f* 0.74's run down to Gamma 2.5, the average CPU a cycle, the single costly cycle and the price of the rest of the climb. The whole state went from 378 to 399 words. The summary admits this and says 'the next update trims it'. So the last review's finding was only partly answered.",
+   "action": "At the next update, keep each statement to its finding. The fourth: coming down is cheaper from about Gamma 5.4 to 4.75, dearer below 4.75 at f* 0.74 only, and the soft spring contacts depart more than the collisions. The fifth: where the climbing loops stand and what the rest costs. The stretch lists and the single-cycle bounds go in the progress notes."
+  },
+  {
+   "title": "The state says f* 0.74 coming down is 'under 150 CPU seconds a cycle' below Gamma 4.5, but it was not at 4.45 or at 2.5.",
+   "detail": "In the progress evidence (evidence/E0294-progress-2026-12-19.json), f* 0.74 coming down cost 234 CPU seconds a cycle at Gamma 4.45, 114 at 4.4, and under 60 from 4.3 to 2.9. Below that it rises again, as Gamma falls, to 141 at 2.55 and 154 in the first cycle at 2.5. The summary's own wording ('51 to 140 CPU seconds and rising as Gamma falls') is right. The state's bound fails at both ends of the stretch it describes.",
+   "action": "Say 'from Gamma 4.4 down, under 150 CPU seconds a cycle, rising again below 3.0', or drop the number."
+  },
+  {
+   "title": "The energy-audit miss is rising quickly at low Gamma coming down at f* 0.74, and the state does not say so.",
+   "detail": "The worst miss per step at f* 0.74 coming down falls to about 0.8 percent near Gamma 3.6. It then rises steadily: 1.2 percent at 3.0, 1.6 at 2.85, 2.9 at 2.7 and 4.0 at 2.55 (same progress evidence). All of these are losses; no cycle gained energy, so this is not energy injection. The state's audit statement covers only 'from Gamma 4 up' (0 to 7.4 percent). It says nothing about the miss growing as the layer goes towards the flat-layer steps below Gamma 2.3, which are most of the remaining price.",
+   "action": "Next run, add the low-Gamma trend of the worst miss to the energy-audit statement. Watch it in the next round as f* 0.74 goes below 2.3, and record a blocker if it starts to grow faster than the cost does."
+  },
+  {
+   "title": "Free disk is at the 40 GB floor and, read in binary units, a hair under it.",
+   "detail": "At review time df shows 39.99 GiB (42.9 decimal GB) free. The summary reported 40.0 GiB at start and end and said honestly that this is at the floor. The disk is shared, and this line wrote only small evidence files (sequel-data is unchanged at 4.4 GB). It is not the line's doing. But the next run is the one that surveys height fields.",
+   "action": "At the next start, if free space is under the floor, record a blocker before fetching anything. Run the height-field survey as a job next to the data, as the plan already says, rather than fetching the fields here."
+  }
+ ],
+ "checked": [
+  "Rerunning the up-against-down script on the current mirror gives all 126 compared steps of the two descending loops with the same ratios as committed.",
+  "f* 0.84 coming down at Gamma 4.7, after 24 of 25 cycles, costs 0.90 times the way up at the previous step's rate and 1.02 times at the newest save, with springs 0.91 and collisions 0.96, as stated.",
+  "f* 0.74 coming down cost 1.21 times the way up at 4.7 and 1.58 times at 4.55. It was cheaper again at 4.5 to 4.4 (0.75 to 0.87 times) and cost 1.00 to 1.18 times from 4.35 to 3.0, all as stated.",
+  "Where cost departs most from the way up (f* 0.74 at 4.6, 4.55 and 4.45), the springs ratio is further from one than the collisions ratio, as the state says.",
+  "The new single-cycle script (tools/l0029_cycle_share.py) pairs only saves of the same job and step. Its bounds are correct by construction, and rerunning it reproduces f* 0.38's fifth cycle at Gamma 4.6 as 26.9 to 71.8 CPU hours. The upper bound is loose because it spans parts of neighbouring cycles; the summary quotes it as a bound.",
+  "The climbing loops' average cycle runs from 4.5 CPU hours (f* 0.44, previous-step rate) to 18 (f* 0.38, newest save), as stated.",
+  "The outlook matches its evidence: with 23 hours left, f* 0.84 needs about 3 hours, 0.57 needs 13 to 18 and 0.33 needs 16 to 22, so all three should finish their step. The other five climbing loops will not.",
+  "The worst energy-audit miss over all loops is 7.42 percent (f* 0.84, Gamma 4.9 up), and no loop gained energy in any cycle.",
+  "The last review's other two findings were answered. The single costly cycle is now quoted apart from the average and written to an evidence file. The recorded end (09:37:12Z) is now just before the commit, with the ledger records stamped before both.",
+  "No claims were proposed or changed, no experiment was registered and no job was started. All the work belongs to the line's one running experiment (E0294). The timer started the run, so there were no Asked items.",
+  "`next` holds no questions, and the state has six statements.",
+  "program check passes, and the latest approval is from Dec 2. sequel-data is 4.4 GB against a 15 GB ceiling. tmp/ is empty. Outside the program's folders, only the tools' own caches and locks changed."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started the run at 09:29Z and it committed at 09:37Z, well inside its limit, which is the right size for a reporting day. The machine limited nothing; the loops run on Hatteras. What waits is the ten loops, which end about Dec 20 08:30Z, and the patterns behind the cost differences, which can be surveyed only then.",
+  "discrepancies": [
+   "pmset is not available in this container, so sleep and wake can't be checked. The recorded free disk (40.0 GiB) fits what df shows (39.99 GiB at review time)."
+  ]
+ }
+}

@@ -430,6 +430,34 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   miss 7.42% (0.84 4.9 up), no gains. CPU last 7 days 1,678 h (16.8%).
   State 378 words. Timer set Dec 19 09:15Z.
 
+- Dec 19 09:29Z run (started by this line's timer; summary
+  sessions/2026-12-19-L0029.json): all ten E0294 jobs RUNNING (~4 days in),
+  all saved past their resume point (oldest newest save 0.38 07:30Z).
+  Evidence: E0294-save-snapshot/progress/hold-trend/up-down/spring-gap/
+  climb-price/cases/limit-outlook/cpu-week-2026-12-19.json and
+  E0294-cycle-cpu-038-2026-12-19.json. 0.84 down 4.7 (24 cyc): cost 0.90-1.02
+  x up (prev rate / newest save), springs 0.91, coll 0.96 balanced (costly-cycle
+  ev/sphere 1.08) -> not dearer, unlike 0.74 (1.21 at 4.7). 0.74 down finished
+  4.55 at 1.58 (springs 1.58, coll 1.33), then 4.5 0.80, 4.45 0.75, 4.4 0.87,
+  4.35-3.8 1.0-1.18 (cheap steps, 26-40 CPU s a cycle), 3.75-3.0 1.00-1.08;
+  below 3.0 no way-up partner; reached step-170 Gamma 2.5 (cost rising as
+  Gamma falls: 51 s at 2.85 -> 140 s at 2.55). Contrast 0.74: 80 finished down
+  steps, costly >=5% more at 44, cheap fewer at 57. Spring gap: 5.05-5.5
+  0.02-0.39, 4.7-5.0 0.00-0.12, 4.4-4.65 0.10-0.25. Climb quote (x a step):
+  0.65 4.65 1.16-1.31, 0.57 4.6 2.96-4.0, 0.50 4.6 2.89-4.2, 0.44 4.7
+  0.90-1.01, 0.38 4.6 2.29-3.15, 0.33 4.55 9.5-13.1, 0.30 4.55 2.37-3.5, 0.27
+  4.55 2.47-3.73. Newest-save CPU s a cycle 18,251 (0.44) to 66,179 (0.38).
+  New tools/l0029_cycle_share.py (checker Dec 18: costly cycle apart from the
+  mean): bounds on single cycles from the daily save snapshots: 0.38 cycle 5
+  at 4.6 took 26.9-71.8 CPU h. Price 3,780-57,924 (prev rate) / 4,720-82,599
+  (newest save) CPU-h. Outlook (23 h left): yes 0.84 0.57 0.33; no 0.65 0.50
+  0.44 0.38 0.30 0.27; 0.74 not priced (1 cycle of 2.5). case_check vs Dec 18
+  price: 0.44 4.7 1.01 x low/peak46/flat465/plateau46, 0.88 x mid/high. Worst
+  miss 7.42% (0.84 4.9 up), no gains, no positive residuals. CPU last 7 days
+  1,679 h (16.8%). Disk free 40.0 GiB (42.9 GB) at the 40 floor (shared disk).
+  State 399 words. No daily timer: the jobs' end starts the next run;
+  fallback timer Dec 20 ~10:30Z.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 third round (submitted 08:25-08:34Z Dec 15, 5-day limit, 8G, 1 CPU;
@@ -454,33 +482,33 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Dec 19 run (timer 09:15Z, set Dec 18): `program jobs`; check every continuation resumed and saved
-   (tools/l0029_save_snapshot.py: running step's CPU above the resume value).
-   Then mirror_report loops -> hold_trend, up_down, climb_price, case_check
-   (vs the previous day's price), limit_outlook (hours left to Dec 20),
-   tools/l0029_cpu_window.py OUT NOW 7 job:elapsed:1 ... for the budget note. Quote
-   running steps with hold_trend's `quote`; worst miss from cost_vs_miss /
-   worst_referee_residual_all_steps, never carried forward.
-2. At f* 0.84 coming down through Gamma 5.3-4.85 (way up nearly unpatterned
-   at 5.05-5.3, 0.03-0.05; both ways already below the 0.15 cut-off from 5.6):
-   follow the down/up band-variance ratio and k_peak, beside the way down's
-   0.40-0.73 x cost there. Rerun tools/l0029_band_up_down.py on each survey. Use "unpatterned"/"weak squares" (T0131), never "flat", above 0.002.
-3. Watch: 0.74 down through 4.55-4.45; 0.84 down through 4.7-4.6 (does
-   it turn dearer than the way up as 0.74 did at 4.7? quote springs and
-   collisions ratios beside the cost ratio; rerun tools/l0029_spring_gap.py
-   on the up_down output); 0.38's 5th cycle at 4.6; 0.44 at 4.7.
-4. At the Dec 20 limit: continue, survey, tools/l0029_band_up_down.py,
-   relabel 0.33's 4.55 step, redraw the pinned plot.
+1. Dec 20 run (started by the E0294 jobs ending ~08:25-08:35Z; fallback timer
+   ~10:30Z): `program jobs` records the ten artifacts. Continue each loop
+   again (input <artifact>:out/loop, same command as each job record's
+   command[2]) under E0294; survey jobs next to the data; combine as
+   evidence/E0294-survey-2026-12-20.json; rerun the reports once on the
+   final state (mirror_report, up_down, spring_gap, hold_trend, limit loss).
+2. With the surveys: tools/l0029_band_up_down.py; set the band-variance ratio
+   and k_peak beside cost / springs / collisions ratios at f* 0.84 (Gamma 5.3
+   to 4.7) and f* 0.74 (4.85 to 2.5). Does the pattern differ where cost
+   differs (0.74 dearer 4.55-4.7, 0.84 equal at 4.7)? Use "unpatterned"/
+   "weak squares" (T0131), never "flat", above 0.002.
+3. Relabel 0.33's 4.55 step, redraw the pinned plot (tools/l0029_phase_diagram.py).
+4. f* 0.74 enters Gamma 2.3 and below (flat-layer steps, priced dearest) in
+   the next round: watch its cost per cycle and save gaps; D0289/D0294 give
+   the sub-cycle checkpoints already in use.
 5. Height maps of the box-wide wave (f* 0.44, 0.74) with
    tools/pattern_shape.py --png-dir as a job on an artifact: a kink (term
    T0072) between regions landing on alternate cycles?
 6. Open questions to Chris: step length in the slow stretch (Dec 7; default
    keep 25); the "hold" alias on the clusterlifter term (Dec 10; default:
    leave it, say "Gamma step"/"step" in this line). Don't re-ask.
-7. Proposed (not asked): timing split of a costly cycle; compare the
-   flat-vs-box-wide split by Gamma 4.5 with the nudge and baseline passes.
-8. Keep the state short (378 words on Dec 18; keep below 400; per-step ratios go here, not in state). Budget note:
-   quote the check's figure and the line's own job CPU (outcomes only count).
+7. Proposed (not asked): timing split of a costly cycle (quote single costly
+   cycles from tools/l0029_cycle_share.py, not the mean); compare the
+   unpatterned-by-4.5 split with the nudge and baseline passes.
+8. State is 399 words: trim at next update (drop the 7.0-turn lag sentence
+   or the paper-points clause if space is needed). Budget note: quote the
+   check's figure and the line's own job CPU (outcomes only count).
 
 ## Notes
 
