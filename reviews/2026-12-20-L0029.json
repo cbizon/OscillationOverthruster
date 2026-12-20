@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-20",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's numbers can be trusted: the pattern comparisons, the kink check, the audit split and the cost ratios all reproduce from its evidence, and all four findings of the last review were answered. Two things Chris must know. First, at f* 0.84 the 'pattern' the way up had between Gamma 5.0 and 4.7, and lost coming down, is a box-wide wave (strongest wave one box long), the same kind as the kink, not a finite-wavelength pattern; and the line's state wrongly says the way up loses its pattern near Gamma 4.5 at every frequency but f* 0.44. Second, the energy audit is not clean even with the springs counted: the leftover of up to 2.5 in ten thousand is about 25,000 times the referee's tolerance of one in a hundred million, which the state doesn't say.",
+ "findings": [
+  {
+   "title": "At f* 0.84 the way-up 'pattern' that the way down lacks between Gamma 5.0 and 4.7 is a box-wide wave, and the state doesn't say so.",
+   "detail": "In the pattern survey (evidence/E0294-band-up-down-2026-12-20.json), every step of f* 0.84 from Gamma 5.2 down to 4.65 has its strongest wave at one box length, both going up and coming down. So the difference the run reports (band variance 0.15 to 0.63 going up, 0.02 to 0.12 coming down) is the strength of a box-wide wave, the structure the run itself found to be a kink at f* 0.44 and 0.74. The kink check was not run at f* 0.84. Also, at Gamma 5.0 the way up is only just over the 'patterned' cut-off (0.1545 against 0.15), and at 5.05 neither way is patterned, so the stretch where the two ways differ is 5.0 to 4.7, not 'from 5.05'. The run's caution that this may be slow regrowth rather than a second state is right, and growth from step to step can't settle it, because the way up also grows over the same steps.",
+   "action": "Run the kink check (tools/l0029_kink_check.py) on f* 0.84 at Gamma 4.7 up and down, and say in the state that the structure the way down lacks is box-wide (a kink if the check says so). Compare growth within each 25-cycle step coming down, as already planned, rather than from step to step."
+  },
+  {
+   "title": "The state's first statement is wrong: the way up does not lose its pattern near Gamma 4.5 at every frequency but f* 0.44.",
+   "detail": "The state reads: 'the pattern strength ... falls below the pattern cut-off near Gamma 4.5 at every frequency except f* 0.44'. In the survey (evidence/E0294-survey-2026-12-20.json) the way up at Gamma 4.5 has band variance 3.08 at f* 0.74 and 0.82 at f* 0.84, both far above the 0.15 cut-off and both box-wide. At f* 0.65, 0.57 and 0.50 it falls below the cut-off already near 4.0 to 4.25, not 4.5; f* 0.38 at about 4.25. The sentence holds only for f* 0.33, 0.30 and 0.27, which drop sharply between Gamma 4.35 and 4.55. The third statement has a similar slip: it calls f* 0.74's structure 'the box-wide kink' down to Gamma 3.2, but below 3.7 the strongest wave coming down is five to six to the box, not box-wide, and the kink was checked only at Gamma 4.65.",
+   "action": "Rewrite the first statement by frequency group: three low frequencies lose a strong pattern between Gamma 4.35 and 4.55; three middle ones lose a weak one near 4.0 to 4.25; f* 0.44, 0.74 and 0.84 carry a box-wide wave through 4.5. In the third statement, call the structure 'box-wide' only down to 3.7, and 'kink' only where the kink check was run."
+  },
+  {
+   "title": "The energy audit misses the referee's tolerance by about 25,000 times even with the springs counted, and the state reads as if counting them closes it.",
+   "detail": "The new split (evidence/E0294-residual-split-2026-12-20.json) reproduces: the referee-style miss follows the springs' share of dissipation within 1.34 percentage points, the leftover with springs counted is at most 2.46 in ten thousand of the throughput, and no cycle gained energy. But the same file gives the tolerance as one in a hundred million (the referee's AUDIT_REL_TOL in referee/long_contact.py), and the line's own term for this residual names that tolerance. A leftover of one in a hundred thousand to 2.5 in ten thousand fails it in every step. Also, the split compares the worst miss and the largest spring share of each step, which may come from different cycles, so 'within 1.4 points' is a loose match. All of this is losses, so it is not energy injection, and the line makes no contact-method claim; but any later claim for grapenuts needs a clean audit (DIRECTION.md), and this is not one.",
+   "action": "In the state's audit statement, add that with the springs counted the leftover is still 1e-5 to 2.5e-4 against a tolerance of 1e-8, all losses. Either find what that leftover is (one cycle's flows, term by term, as a short job), or record it as a known limit of the method before any claim is proposed."
+  },
+  {
+   "title": "The state calls f* 0.84 dearer coming down from Gamma 4.65 on a step with nine of its 25 cycles done.",
+   "detail": "In evidence/E0294-up-down-2026-12-20.json, f* 0.84 at Gamma 4.65 coming down is still running, with nine cycles; its cost is 1.26 times the way up at the previous step's rate and 1.67 times at the newest save. The summary says 'first nine cycles'; the state does not. At 4.7, with all 25 cycles, the two ways cost the same (0.99 times), even though the way down has a fifth of the way up's box-wide wave there.",
+   "action": "Say 'in its first nine cycles' in the state until the step finishes, and note that the cost at 4.7 is the same both ways despite the different wave strength."
+  }
+ ],
+ "checked": [
+  "The last review's four findings were answered: the state is six statements and 336 words (was 399), the 'under 150 CPU seconds' sentence is gone, the low-Gamma audit trend is in the state, and the disk floor was recorded as a blocker (B0023) before anything was fetched.",
+  "At f* 0.84 coming down, band variance is 0.021 to 0.116 from Gamma 5.0 to 4.7 against 0.15 to 0.63 going up, a tenth to a fifth of it, as stated.",
+  "At f* 0.74, coming down is 0.95 to 1.06 times the way up from Gamma 6.25 to 4.0, up to 1.5 times from 3.95 to 3.2, and patterned at 3.0 to 3.15 only coming down, as stated.",
+  "The kink check reproduces: at its strongest phase, the box-wide wave flips sign in all 24 of 24 pairs of cycles in each of the four height fields, with the jump across one cell about the size of the whole step. A smooth one-box sine would give a jump of about a tenth, so the edge is sharp.",
+  "The worst referee-style miss at f* 0.74 coming down grows from 1.2 percent at Gamma 3.0 to 9.2 percent at 2.2, while the cost per cycle at 3.0 is 40 CPU seconds, as stated.",
+  "Cost ratios coming down at f* 0.84 (0.99 times at 4.7; 1.26 to 1.67 times at 4.65) and at f* 0.74 (1.21 at 4.7, 1.38 at 4.65) match the evidence.",
+  "Work lost at the limit totals 6.5 CPU hours over ten jobs; this line's Hatteras CPU in the last seven days is 1,674 hours, 17 percent of the week's budget. The summary explains honestly why program check shows 0 percent.",
+  "The survey files in the mirror match the checksums the evidence records, and a stored height field's checksum matches its artifact manifest.",
+  "No claims were proposed or changed and no experiment was registered; all work belongs to the line's one running experiment (E0294), and the run had no Asked items, as the service started it.",
+  "program check passes; the latest approval is from Dec 2. sequel-data is 4.5 GB against a 15 GB ceiling, tmp/ is empty, and outside the program's folders only tool caches changed. Free disk shows 40G, the floor, as blocker B0023 says."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The service started the run at 08:34Z as the loops hit their limit, and it committed at 09:01Z, well inside its limit, with all ten loops continued and surveyed. The machine limited nothing: the loops and the surveys run on Hatteras. What waits is the fourth round, ending about Dec 25.",
+  "discrepancies": [
+   "pmset is not available in this container, so sleep and wake can't be checked; the recorded free disk (42.4 GB, 39.5 GiB) fits df at review time (40G)."
+  ]
+ }
+}
