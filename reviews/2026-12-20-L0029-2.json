@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-20",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "The run's account can mostly be trusted: its numbers reproduce, and it answered all four findings of the last review. At f* 0.84 the way up's box-long wave does swap sides every cycle, and the way down has about a tenth of that swapping at Gamma 4.7 and a sixth at 4.9. Two statements go further than the data. The claim that coming down the swapping 'grows about a tenth within each 25-cycle step' holds only at Gamma 4.7: at 4.9 it shrinks, as it also does on the way up. And the 'tilt of 0.2 to 0.3 diameters in its place' is 0.12 to 0.17 at 4.9, smaller than the way up's own tilt there. So the within-step data neither show regrowth nor rule it out, and the line's state should say that.",
+ "findings": [
+  {
+   "title": "The state says the way down's swapping wave at f* 0.84 grows by about a tenth within each step, but at Gamma 4.9 it shrinks.",
+   "detail": "In the new split of the box-long wave (evidence/E0294-kink-split-084-2026-12-20.json, which I reproduced exactly with tools/l0029_kink_split.py), the swapping part coming down rises from the first ten cycles to the last ten at Gamma 4.7: 0.056 to 0.062 and 0.039 to 0.043 particle diameters at its two strongest phases, about a tenth. At Gamma 4.9 it falls: 0.037 to 0.032 and 0.051 to 0.048. Both changes are larger than their cycle-to-cycle scatter (standard errors of about 0.001). The way up at 4.9 falls by about the same fraction (0.293 to 0.273), so at 4.9 the change follows the step, not regrowth. The summary's takeaway ('the way down regrows it very slowly inside each step') and the state's 'within each 25-cycle step it grows by only about a tenth' rest on 4.7 alone. What is solid is the weaker statement the summary also makes: there is no quick catch-up within a step.",
+   "action": "Rewrite that sentence of the state: within a step the way down's swapping part grows by about a tenth at Gamma 4.7 and shrinks slightly at 4.9 (as the way up does), so within-step change does not show regrowth. Keep 'no quick catch-up'."
+  },
+  {
+   "title": "The 'tilt in its place' is only half true: at Gamma 4.9 the way up has a larger tilt than the way down.",
+   "detail": "The split's non-swapping part (a tilt that keeps one side high) coming down is 0.22 to 0.28 diameters at Gamma 4.7 but 0.12 to 0.17 at 4.9. The state gives '0.2 to 0.3' for both. Going up, the tilt is 0.0 to 0.1 at 4.7 but 0.14 to 0.25 at 4.9, at least as large as the way down's. So at 4.9 the way down does not swap a kink for a tilt. Both ways have the tilt, and only the way up adds the swapping wave on top. At 4.7 the summary's picture does hold. Also, at both Gamma the way down's tilt grows within the step (0.235 to 0.252 at 4.7, 0.112 to 0.130 at 4.9), which the summary doesn't mention and which is the only part that grows at both.",
+   "action": "Give the tilt as 0.12 to 0.28 diameters coming down and say the way up has one of similar size at 4.9; mention that the tilt, not the swapping, is what grows within the step at both Gamma."
+  },
+  {
+   "title": "The summary calls the f* 0.84 wave 'the same kind as the kink', but its sharp boundary, which made the others a kink, could not be shown.",
+   "detail": "At f* 0.44 and 0.74 the kink was named for two things: the box-long wave flipping sign every cycle, and a jump across one cell about the size of the whole step. At f* 0.84 the first holds: the way up flips in 24 of 24 cycle pairs at its strongest phase at both Gamma, with lag-one correlation -0.999 (evidence/E0294-kink-check-084-2026-12-20.json). The run says honestly that the sharpness measure can't be trusted at these amplitudes. The state words this carefully ('also swaps every cycle, but weakly'). The summary's takeaway does not.",
+   "action": "In notes and later summaries, call f* 0.84's way-up wave 'a box-long wave that swaps sides every cycle', not a kink, until a boundary measure that works at a third of a diameter shows a sharp edge."
+  },
+  {
+   "title": "The line's state grew by a third, to 448 words, and holds detail that belongs in the progress notes.",
+   "detail": "Last review it was 336 words in six statements; now it is 448, still six. Much of the growth is from answering last review's findings, and the new frequency grouping is correct against the survey (evidence/E0294-survey-2026-12-20.json). But per-phase amplitudes, the cost 'in its first eleven cycles', the price range of the rest of the climb, and the 1998-paper comparison in the audit statement are detail, not top-level findings.",
+   "action": "At the next update, cut the state back towards the length it had: move the climb pricing and the per-step cost ratios to progress.md, and keep one sentence each for the audit limit and the 1998 comparison."
+  },
+  {
+   "title": "The line's note and update are stamped 10:25Z, after the run's commit at 10:13Z.",
+   "detail": "The session ended at 10:12Z by its own account, and the commit is at 10:13:38Z, but the note and the update it appended to ledger/lines.jsonl carry 'at' 2026-12-20T10:25:00Z. Twelve minutes in the future is harmless here, but the map orders records by these stamps, and a run on another line could interleave.",
+   "action": "Take 'at' stamps from the clock when the record is written."
+  }
+ ],
+ "checked": [
+  "All four findings of the last review were answered. The state now says the f* 0.84 structure is box-long and gives the way up's loss of pattern by frequency group. The audit leftover of 1e-5 to 2.5e-4 against the 1e-8 tolerance is stated and recorded as a known limit with no claim for grapenuts (D0307). The cost at 4.7 is given as the same both ways (0.99 times).",
+  "The frequency groups in the state's first statement match the survey: f* 0.27, 0.30 and 0.33 fall below the 0.15 cut-off at Gamma 4.5 to 4.55, after dropping sharply from 4.35. f* 0.50, 0.57 and 0.65 fall below it at 3.95 to 4.1, and f* 0.38 by 4.25. f* 0.44, 0.74 and 0.84 keep a box-long wave through 4.5 (band variance 22, 3.1 and 0.82).",
+  "The split tool reproduces its evidence file exactly from the kink-check output. Going up at f* 0.84, the swapping part is 0.42 diameters at Gamma 4.7 and 0.28 at 4.9. That is about a sixth of f* 0.74's (2.4) and a fifteenth of f* 0.44's (6.3 to 6.6) by the same measure, as stated.",
+  "Coming down at f* 0.84, the box-long wave never changes sign at any phase in either step. It does alternate about a steady offset (lag-one correlation -0.86 to -0.97 at the two strongest phases), so 'a tilt plus a small swapping part' is a fair description.",
+  "The cost coming down at f* 0.84, Gamma 4.65, after 11 of 25 cycles is 1.29 times the way up at the previous step's CPU rate and 1.43 times at the newest save. That matches '1.3 to 1.4'. At f* 0.74 the finished step is 1.38 times.",
+  "The save snapshot shows f* 0.84 (11 cycles), 0.74 (24 cycles at Gamma 2.1) and 0.44 (12 cycles at 4.7) saved after their 08:40Z resumes, as stated.",
+  "No claims were proposed or changed and no experiment was registered. All work belongs to the line's running experiment (E0294). The run had no Asked items because the service started it, and the only new work answered the last review.",
+  "program check passes, and the latest approval is from Dec 2. sequel-data is 4.5 GB against a 15 GB ceiling and tmp/ is empty. Outside the program's folders only tool caches changed. Free disk is at the 40 GB floor, as blocker B0023 already records."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The service started the run at 10:04Z for jobs the previous run had already collected, and it committed at 10:13Z, well inside its limit. It used seconds of local CPU, and nothing was limited by the machine. The ten fourth-round loops run on Hatteras until about Dec 25, and what waits is f* 0.84's steps below Gamma 4.65.",
+  "discrepancies": [
+   "pmset is not available in this container, so sleep and wake can't be checked. The recorded free disk (42.4 GB, 39.5 GiB) fits df at review time (40G).",
+   "The line's note and update are stamped 10:25Z, twelve minutes after the run's own end and commit."
+  ]
+ }
+}
