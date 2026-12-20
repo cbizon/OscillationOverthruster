@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-20",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can mostly be trusted: the finished f* 0.57 loop and its pattern labels reproduce exactly from the cluster files, and the line's main new statement holds. The nudge stops far less often than the unmodified engine at Gamma 4.5 and above, even after removing double counts and first steps after a sudden start. One sentence in the summary is wrong, though. The 'unmodified engine on main' it quotes, with 'none above Gamma 4.5', is half friction-off runs, and all 185 of its steps above 4.5 are friction-off. So the unmodified engine with friction has no slow-ramp data above Gamma 4.5 to compare with at all. The 'no hysteresis at the lower edge' result is a crossing of a fixed threshold on a smooth curve that is the same both ways. Where the pattern grows steeply (Gamma 3.6 to 3.75), the way down sits about one step above the way up.",
+  "findings": [
+    {
+      "title": "The summary's figures for 'the unmodified engine on main' mix in friction-off runs, and its 'none above Gamma 4.5' is entirely friction-off.",
+      "detail": "The counting script groups steps by the engine's code branch and assumes the branch tells the friction. But the width-200 friction-off loops that were resumed on main (E0149, line L0018) ran main's code with friction set to zero. I recounted the 'main' group from the mirror. Below Gamma 4.5, its 600 steps are 288 from the unmodified baseline loops with friction (E0076) and 312 friction-off steps. Above 4.5, all 185 steps are friction-off. So the baseline with friction stopped on 16 of its 288 steps: nine overlaps, one freeze and six CPU-cap stops. That is about one step in eighteen, not nine in 600. It never ran above Gamma 4.5 at this size. The line's state does not repeat the error, and the nudge comparison at its own size is unaffected. But the summary's and the evidence file's 'none above' tells Chris the unmodified engine ran cleanly where it never ran.",
+      "action": "Split the main group by the friction actually used (the friction-off loops' counters record it), correct the sentence in the next summary, and say plainly that no ramped run of the unmodified engine with friction exists above Gamma 4.5."
+    },
+    {
+      "title": "'No hysteresis at the lower edge' rests on where a smooth curve crosses the 0.15 threshold, and the up-down difference near the stripes onset goes unreported.",
+      "detail": "The classifier itself labels every step from Gamma 2.25 to 2.8 'mixed'. They are drawn 'not patterned' only because the diagram calls a step patterned at a band variance of 0.15 square diameters or more. The band variance grows smoothly with Gamma, and up and down agree within about 0.01 below Gamma 3.3 (2.8: 0.132 up, 0.138 down; 2.85: 0.159 both ways). So the edge is a threshold crossing, not an onset. The agreement of the whole curve is good evidence of no hysteresis there, better than the matching label. The steep part of the curve is where they differ. From Gamma 3.6 to 3.75 the way down is higher at every step: 0.40 against 0.27 at 3.65, and 0.55 against 0.37 at 3.7. At the 0.5 threshold that the program's own decision (D0131) says to report as a check, the way down keeps its pattern one step lower (3.7) than the way up gains it (3.75). The 'stripes again at 3.45 and 3.4' going down have the same band variance as going up (about 0.20 both ways). Only the shape label flips on a weak pattern there, so 'stripes last up to seven steps lower going down' overstates it. One seed and 25 cycles a step, so any of this could be lag behind the ramp, as the line says.",
+      "action": "In the line's labels, report the 0.5 threshold next to 0.15, and compare band variance up and down step by step for f* 0.57 and 0.84. Restate the result as: no difference where the pattern is weak, and about one step of lag where it grows steeply. Drop the seven-step stripes extension."
+    },
+    {
+      "title": "The unmodified engine's overlap count still carries its double counts in the line's state.",
+      "detail": "The state says 'up to 29 in 124'. Of the 18 overlap rows for the Gamma 6 starts, 12 are six pairs from down and up loops that share their first step. So there are 12 distinct overlaps, six of them on the first step after the sudden start. Even leaving those six out, the other six in about 110 later steps are a far higher rate than the nudge's one in 418, so the conclusion holds. 'Up to' is honest, but it doubles the overlap count.",
+      "action": "Give the distinct count (about 23 stops: 12 overlaps and the distinct freezes) in the state the next time it is rewritten."
+    }
+  ],
+  "checked": [
+    "The finished f* 0.57 loop recomputes from its copied summaries: all 48 new steps completed 25 cycles, with no energy gain and no audit failure. The Gamma 4.6 step used 158 CPU-hours and the other 47 used 25 together. The copied summary's checksum matches the mirror.",
+    "Expensive cycles at Gamma 4.6 going down alternate: about 183,000 collisions per sphere in odd cycles against 12,000 in even ones, with no slow stretch recorded.",
+    "The new survey file matches its recorded checksum. All 64 earlier labels and band variances agree exactly, and 53 steps are new (27 stripes, 14 mixed, 12 not patterned), as the summary says.",
+    "The pattern runs by direction in the summary match the comparison file, including the edge at 2.85 both ways and on the loop's opening descent.",
+    "Answering my last review, overlaps are now counted next to freezes, per distinct step and condition: the nudge has one overlap and two freezes in 418 steps at Gamma 4.5 and above.",
+    "Every three-dimensional overlap came at phase 0.87 to 1 or just after 0. Only two had any slow stretch, the nudge's one among them, as the summary says.",
+    "The Gamma 6 starts ran an engine branch whose engine code is identical to main's, so they are fairly called the unmodified engine.",
+    "The 243 'no branch' steps at 60,000 spheres and Gamma 4.5 and above, with no stops, are soft-sphere runs from another program. They are rightly left out of the comparison.",
+    "The state's fourth statement was shortened and its garbled clause fixed, as my last review asked. The disk question was asked once, with a default.",
+    "The state has six statements, and next holds no questions.",
+    "The f* 0.38 reading (297.9 CPU-hours of its own, 2.1 short of 300) matches its evidence. The 09:35Z follow-up is a service wake, not a process left running.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge. The run was started by the service for a finished job, with no instruction and no Asked items.",
+    "program check passes, with the latest approval from Dec 2. tmp/ is empty, the data folder is 4.4 GB of 15, and nothing was written outside the allowed folders except the harness's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The service started the run five minutes after the job was recorded, and it ended in 17 minutes. Its end time matches its last commit. It used seconds of local CPU, and the machine limited nothing; the line now waits on its loops' job limits, from Dec 21 to Dec 26.",
+    "discrepancies": [
+      "None in times. Free disk is 40,452 MiB now (39.5 in df's binary units), as recorded, below the 40 GB floor in those units; the run asked Chris about it."
+    ]
+  }
+}
