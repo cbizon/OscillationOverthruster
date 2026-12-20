@@ -520,6 +520,23 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   (evidence/E0294-up-down-2026-12-20-2.json). State 448 words (over the 340
   aim: cut at next run).
 
+- Dec 20 11:11Z run (service, fallback timer for the Dec 20 limit, already
+  collected at 08:34Z; summary sessions/2026-12-20-L0029-3.json): all ten
+  RUNNING. evidence/E0294-save-snapshot-2026-12-20-3.json and
+  E0294-save-check-2026-12-20-3.json (vs round-3 final rows = resume points):
+  saved past resume 0.84 (11 cyc, 10:49Z), 0.74 (now step-179 Gamma 2.05, 4
+  cycles, 926 CPU s a cycle vs 647 at 2.1), 0.65 (10:12Z), 0.57 (11:01Z), 0.44
+  (12 cyc), 0.27 (09:50Z, CPU up inside cycle 16). Not yet: 0.30 (35,004 CPU s
+  a cycle), 0.33 (25,538), 0.38 (80,767), 0.50 (49,884), about 2.5 h in:
+  none expected yet. Checker Dec 20-2 answered in the state: 0.84 down
+  swapping part grows within a step at 4.7 (0.056->0.062, 0.039->0.043) but
+  shrinks at 4.9 (0.037->0.032, 0.051->0.048) as up does (0.293->0.273): no
+  regrowth shown; tilt down 0.22-0.28 (4.7), 0.12-0.17 (4.9), up 0.14-0.25 at
+  4.9; only the tilt grows within a step at both. Wording rule: call f* 0.84's
+  way-up wave "a box-long wave that swaps sides every cycle", not a kink,
+  until a boundary measure that works at a third of a diameter shows a sharp
+  edge. Line records stamped from the clock (11:15:05Z). State 394 words.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 fourth round (submitted 08:36-08:46Z Dec 20, 5-day limit, 8G, 1 CPU;
@@ -547,13 +564,11 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-0. If the Dec 19 fallback timer (~10:34Z Dec 20, may be pushed to >=11:04Z)
-   starts a run: only rerun save_snapshot for the seven not yet past resume
-   (0.65 0.57 0.50 0.38 0.33 0.30 0.27), summary sessions/2026-12-20-L0029-3.json, stop.
 1. Dec 21 ~09:00Z timer: daily report from the mirror (progress, up_down,
    spring_gap, hold_trend, residual_split, save_snapshot, limit_outlook,
-   cpu_window). Check every loop saved past its resume point (0.84, 0.74,
-   0.44 confirmed Dec 20 10:04Z). Cut the state back to ~340 words.
+   cpu_window). Check 0.30, 0.33, 0.38, 0.50 saved past their resume point
+   (the other six confirmed Dec 20 11:14Z). Cut the state to ~340 words
+   (statement 1 is the longest). Stamp line records from the clock.
 2. f* 0.84 coming down below 4.65: does band variance reach the way up's
    (0.68 at 4.65, rising below) or stay below it? Lag vs second state: run
    kink_check + kink_split on each finished down step (fetch fields from the

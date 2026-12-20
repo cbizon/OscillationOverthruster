@@ -298,6 +298,12 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), six of ten loops saved past their restart; at f\* 0.84 coming down the swapping wave does not regrow within a step (ran Dec 20 11:11Z, started by the service: fallback timer)
+
+Session summary: `sessions/2026-12-20-L0029-3.json`. Nothing to collect: the Dec 20 limit had been collected at 08:34Z. All ten loops running; f\* 0.84, 0.74, 0.65, 0.57, 0.44 and 0.27 have saved past where they resumed, and the other four are inside their usual 7 to 22 CPU-hour cycle (`evidence/E0294-save-check-2026-12-20-3.json`).
+
+- State corrected for the checker: at f\* 0.84 the way down's swapping part grows within a step at Gamma 4.7 but shrinks at 4.9, as the way up does, so no regrowth shows; a tilt of 0.12 to 0.28 diameters is there both ways (`evidence/E0294-kink-split-084-2026-12-20.json`).
+
 ### L0029 (fast pass, grapenuts), at f\* 0.84 the way up's wave between Gamma 5.0 and 4.7 is a weak kink, and coming down only a tilt and a tenth of it remain (ran Dec 20 10:04Z, started by the service for jobs already collected)
 
 Session summary: `sessions/2026-12-20-L0029-2.json`. All ten fourth-round loops running; f\* 0.84, 0.74 and 0.44 already saved past where they resumed.
@@ -4701,6 +4707,7 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 20 11:11Z run:** daily mirror report on the timer (Dec 21 about 09:00Z), checking that f\* 0.30, 0.33, 0.38 and 0.50 have saved; then as from the Dec 20 10:04Z run (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 20 10:04Z run:** daily mirror report on the timer (Dec 21 about 09:00Z); at f\* 0.84 below Gamma 4.65 compare the swapping and tilt parts of the box-long wave with the way up's, within each step and step to step (`lines/L0029/progress.md`).
 - **Nudge fast pass (L0015), from the Dec 20 09:43Z run:** no timer; the loops' 7-day limits (Dec 21 07:35Z for f\* 0.50, Dec 21
   20:16-20:41Z for five, Dec 22 for f\* 0.27, Dec 26 for f\* 0.44) start the line, which continues each loop, labels finished ones and
