@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-20",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This was a short timer run with nothing to collect, and its account can mostly be trusted. Its numbers reproduce, and it answered all five findings of the last review. The line's state now says the f* 0.84 data show no regrowth within a step, and that both ways have a tilt. One explanation is wrong. The run says the four loops that have not saved since their restart (f* 0.30, 0.33, 0.38 and 0.50) were not yet due because a cycle takes 7 to 22 CPU hours. But the engine also saves inside a cycle, about every 20 CPU minutes. Those four had been silent for about two and a half hours of full CPU by 11:22Z, so each must be stuck in a single thirty-second of its cycle that costs at least four to twelve times the average. The jobs are running, but that silence is unexplained, and the loops lose that much work if they are stopped.",
+ "findings": [
+  {
+   "title": "The run says the four silent loops were not due to save because a cycle takes 7 to 22 CPU hours, but the engine saves inside a cycle every 20 CPU minutes, so their silence is unexplained.",
+   "detail": "The engine on the line's code branch (scripts/sequel_long_contact.py) is run with --checkpoint-cpu-minutes 20. It saves its state and rewrites summary.json at the next of the 32 recorded phases of a cycle once 20 CPU minutes have passed. During a slow stretch it rewrites summary.json every 5 minutes. Other loops show this cadence: f* 0.84 saved at 10:49Z and again at 11:19Z, with 30 CPU minutes between, and f* 0.27 and 0.65 saved inside a cycle. The average 1/32 of a cycle takes 13 minutes at f* 0.33, 18 at 0.30, 26 at 0.50 and 42 at 0.38 (from the CPU per cycle in evidence/E0294-save-check-2026-12-20-3.json). Yet none of the four has rewritten its summary since it started, at 08:42 to 08:46Z. That was still true at the service's 11:22Z sync, when the job records show each job RUNNING with about 2.6 CPU hours used in 2.6 hours. So the loops are computing, but each is spending at least 2.6 CPU hours inside one 1/32 of a cycle, outside a slow stretch. Cost bunched in one part of the cycle may explain it, and it has not been shown. Stopping a loop now would lose more than two hours, against the program's rule of under about 30 minutes. The summary's takeaway ('No sign that any loop failed to resume') and the note's 'within their usual cycle time' rest on the wrong reason.",
+  "action": "In the Dec 21 report, say for each of the four whether summary.json has moved. If any is still silent, fetch its checkpoint or field file, or read the phase it reached, and record which part of the cycle takes so long. If one frame regularly costs hours, record that sub-cycle saves don't bound lost work there. Propose a save by CPU time that doesn't wait for a frame boundary. Correct the reason given in the note."
+ },
+  {
+   "title": "The state is shorter but still longer than the last review asked for.",
+   "detail": "The state went from 448 to 394 words, still in six statements, and the climb price and the per-step cost ratios have moved out as asked. The last review asked to cut it back towards its earlier length, which was 336 words. The run says so itself and plans to trim the first statement next.",
+   "action": "Cut the first statement at the next update, as planned."
+  }
+ ],
+ "checked": [
+  "All five findings of the last review were answered in the state, the progress notes and the summary. Within a step at f* 0.84 coming down, the swapping part now 'grows a tenth at Gamma 4.7 and shrinks slightly at 4.9, as going up'. The tilt is given as 0.12 to 0.28 diameters coming down and as large going up at 4.9. The f* 0.84 wave is no longer called a kink. The line records are stamped 11:15:05Z, inside the run.",
+  "The tilt and swapping numbers in the state match the split of the box-long wave (evidence/E0294-kink-split-084-2026-12-20.json). Coming down at Gamma 4.7 the tilt is 0.22 to 0.28 diameters, and going up it is 0.0 to 0.1, so 'as large going up' rightly names 4.9 only.",
+  "The save comparison is right against the snapshot. Six loops (f* 0.84, 0.74, 0.65, 0.57, 0.44 and 0.27) show more CPU or more cycles than at their resume points. f* 0.74 is at Gamma 2.05 at 926 CPU seconds a cycle, about fifteen minutes, as stated. The other four take 7.1 to 22.4 CPU hours a cycle.",
+  "All ten jobs were RUNNING at the service's 11:22Z sync, each using about one full core since its start. Newer saves from f* 0.84 (11:19Z) and 0.44 (11:18Z) have arrived since the run's snapshot.",
+  "The cost sentence in the state ('1.2 to 1.8 times as much at f* 0.84 at 4.65 and at f* 0.74 below 4.75') covers the 1.29 to 1.43 times measured at f* 0.84 at Gamma 4.65 in the previous run.",
+  "No claims were proposed or changed and no experiment was registered. The only work was the running experiment's save check (E0294) and answering the review. The service started the run on a timer, with no Asked items.",
+  "program check passes, and the latest approval is from Dec 2. sequel-data is 4.5 GB against a 15 GB ceiling, and tmp/ is empty. Nothing was written outside the program's folders except tool caches. Free disk is 40 GB, at the floor, as blocker B0023 already records."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The fallback timer started the run at 11:11Z for a limit the 08:34Z run had already collected. It finished in about ten minutes, used seconds of local CPU, and the machine limited nothing. What waits is the ten Hatteras loops, which run until about Dec 25, with the four silent ones to be checked on Dec 21.",
+  "discrepancies": [
+   "The summary gives 'ended' as 11:18Z, but a second commit fixing the summary's field names came at 11:21Z, and the worker log was written then.",
+   "pmset is not available in this container, so sleep and wake can't be checked. The recorded free disk (42.4 GB, 39.5 GiB) fits df at review time (40G)."
+  ]
+ }
+}
