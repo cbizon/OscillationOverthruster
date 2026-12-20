@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-20",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "A timer this line set read f* 0.38's restarted Gamma 4.6 cycle. It stood at 301 CPU-hours of its own and still unfinished, so for this loop the expectation that such a cycle finishes within 300 CPU-hours has failed. The run also answered the checker's three points. The unmodified engine with friction was never ramped slowly above Gamma 4.5. Comparing pattern strength step by step shows no up-down difference at the lower edge of patterns, but higher up the ways differ: about one step of lag for f* 0.57, and a much weaker pattern on the way down for f* 0.84 between Gamma 4.0 and 4.45.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Has f* 0.38's restarted second cycle at Gamma 4.6 gone past 300 CPU-hours of its own without finishing (the test this line carried over from the first expectation of E0288)?",
+   "what_was_done": "Read the step's summary as the cluster wrote it at 09:32 UTC, using the same scripts as at 06:30. A copy of the summary is kept in the evidence.",
+   "result": "The step has used 390.3 CPU-hours in all. That is 301.1 of its own, after taking off the 89.2 hours already spent before the restart. It has still finished only one of its 25 cycles. It is at least 0.878 of the way through the cycle, a bound that has not moved since 06:30 because no new slow stretch has been recorded since. No energy gains, no audit failures.",
+   "takeaway": "For f* 0.38, the expectation that a restarted cycle at Gamma 4.6 finishes within 300 CPU-hours has failed. As registered, that expectation named only f* 0.44 and 0.50, and neither settled it: one ended on an overlap and the other froze. So the registered prediction stays undecided, and the failure applies to the line's extension of it to 0.38. The job runs on to its 7-day limit on Dec 21 around 20:18 UTC."
+  },
+  {
+   "experiment_id": "E0291",
+   "question": "Checker, finding 1: does the count of how often the unmodified engine 'on main' stops mix friction-off runs into the comparison?",
+   "what_was_done": "Split every three-dimensional step whose summary names the main branch by the experiment that ran it. The friction each experiment used is taken from its registration.",
+   "result": "Yes, it does. The baseline with friction has 288 steps, all below Gamma 4.5 and none above 4.05. Sixteen of them stopped: nine on overlaps, one freeze, six on the old CPU cap. The friction-off loops make up the other 312 steps below 4.5 and all 185 above, with no stops.",
+   "takeaway": "The earlier summary's 'nine overlaps in 600 steps, none above Gamma 4.5' was wrong. With friction, the unmodified engine stopped on about one step in eighteen, and it was never ramped slowly above Gamma 4.5. The only data above 4.5 are its sudden starts at Gamma 6. The comparison with the nudge at its own size is unchanged."
+  },
+  {
+   "experiment_id": "E0297",
+   "question": "Checker, finding 2: is the 'no hysteresis at the lower edge' result just a fixed threshold crossing, and where do the way up and the way down differ?",
+   "what_was_done": "For the two complete loops (f* 0.57 and 0.84), compared the band variance (pattern strength) going up and coming down at each Gamma reached both ways. Listed where each way stays at or above the 0.15 and 0.5 cut-offs.",
+   "result": "Below Gamma 3.3 the two ways agree within 0.016 square diameters for f* 0.57 and within 0.025 for 0.84. For f* 0.57, where the pattern grows steeply, the way down is stronger: 0.40 against 0.27 at Gamma 3.65, and 0.55 against 0.37 at 3.7. At the 0.5 cut-off the way down keeps the pattern to 3.7, while the way up gains it at 3.75. From 3.8 to 4.5 the way down is about ten percent weaker. The 'stripes again at 3.45 and 3.4 going down' has the same strength both ways (0.20); only the shape label flips. For f* 0.84 the way down is weaker everywhere from 2.8 up. Between Gamma 4.0 and 4.45 it is much weaker: 0.05 to 0.15 against 0.29 to 0.74 going up, and its shape reads as squares. It never reaches the 0.5 cut-off, which the way up reaches from 4.15 to 4.5.",
+   "takeaway": "The lower edge really is the same both ways: the whole curve matches, not just the label. There is about one step of lag for f* 0.57 where the pattern grows steeply. f* 0.84 coming down from Gamma 7 settles into a different, much weaker state between 4.0 and 4.45. That is the clearest up-down difference in the line so far. It rests on one seed at 25 cycles a step, so it may still be lag or a different state rather than true hysteresis. The earlier 'stripes last up to seven steps lower going down' is dropped."
+  }
+ ],
+ "claims_changed": [],
+ "checker_findings_answered": [
+  {
+   "finding": "The summary's figures for 'the unmodified engine on main' mix in friction-off runs, and its 'none above Gamma 4.5' is entirely friction-off.",
+   "response": "Confirmed and corrected. With friction: 288 steps, Gamma 2.2 to 4.05, of which 16 stopped (9 overlaps, 1 freeze, 6 CPU-cap stops). Friction-off: 497 steps with no stops. No slowly ramped run of the unmodified engine with friction exists above Gamma 4.5 at any size. The state now says so (tools/l0015_main_split.py, evidence/L0015-main-split-20261220.json, D0306)."
+  },
+  {
+   "finding": "'No hysteresis at the lower edge' rests on where a smooth curve crosses the 0.15 threshold, and the up-down difference near the stripes onset goes unreported.",
+   "response": "Done, step by step for f* 0.57 and 0.84, with the 0.5 cut-off next to 0.15 (tools/l0015_updown_variance.py, evidence/L0015-updown-variance-057-20261220.json and -084-20261220.json). The result is restated as the checker asked, with one addition: for f* 0.84 the way down is much weaker between Gamma 4.0 and 4.45. The seven-step stripes extension is dropped."
+  },
+  {
+   "finding": "The unmodified engine's overlap count still carries its double counts in the line's state.",
+   "response": "The state now gives distinct counts: 19 stops (12 overlaps, 7 freezes) in at most 124 steps, against 3 in 418 for the nudge. These come from the overlap rows of evidence/L0015-stop-kinds-20261220.json and the distinct freezes of evidence/L0015-frozen-steps-20261215b.json. The checker's 'about 23' counted the 11 freeze rows, which hold 7 distinct freezes."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Run f* 0.84 again from a saved state on the way down near Gamma 4.2, for many more cycles at fixed Gamma, and from the way up's state at the same Gamma, to see whether the weak squares and the strong mixed pattern both persist.",
+   "rationale": "This is the largest up-down difference the line has found. Holding Gamma fixed separates a lag behind the ramp from two different states at the same drive, which is what hysteresis needs. It is a test for the hysteresis line rather than for this fast pass."
+  },
+  {
+   "direction": "Replay the f* 0.44 overlap from its kept save on the node type that ran it, recording how deep the overlap is, how many tiny collisions the pair had just before, and whether the nudge moved either sphere.",
+   "rationale": "The count shows overlaps are common in the unmodified engine near the turn of the cycle, but the nudge's one came after a long crawl; the replay would tell whether that is the same failure or a different one. It is work on the method, for the line that develops the nudge."
+  },
+  {
+   "direction": "Up versus down cost table for f* 0.57, as made for f* 0.84.",
+   "rationale": "Its Gamma 4.6 down step cost 158 CPU-hours in every other cycle; comparing with the way up shows whether the expensive cycles are tied to the drive or to the direction."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 0,
+   "limit": 10000,
+   "note": "From program check (counts only written outcomes). Eight loop jobs on Hatteras use eight cores around the clock, about 1,350 CPU-hours a week: below 50%."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.01,
+   "limit": 100,
+   "note": "Only reading and counting scripts of seconds ran locally."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-20T09:35:00Z",
+  "actual_start": "2026-12-20T09:43:45Z",
+  "ended": "2026-12-20T09:52:56Z",
+  "interruptions": [],
+  "interruptions_note": "Linux host: pmset not available; no stall seen.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local scripts only (seconds each); ps is not available in the pod, so this comes from the scripts' run times.",
+  "cores_available": 2,
+  "cores_note": "/proc/loadavg 1.81 1.82 1.64 at the start; pod quota 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 39.5,
+   "end": 39.5
+  },
+  "disk_note": "Home disk 40,439 MiB free = 39.5 GiB, against the 40 GB floor (question asked Dec 20, still open; its default is applied: carry on, only small files locally). sequel-data 4.5 GB (ceiling 15). This run added only evidence copies in git (0.25 MB). tmp empty.",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Six nudge loops on Hatteras: f* 0.27 (job 176872) limit about Dec 22 20:22Z; 0.30, 0.33, 0.38, 0.65, 0.74 about Dec 21 20:16 to 20:41Z."
+   },
+   {
+    "experiment_id": "E0295",
+    "reason": "The f* 0.50 continuation (job 175397); limit about Dec 21 07:35Z."
+   },
+   {
+    "experiment_id": "E0296",
+    "reason": "The f* 0.44 continuation (job 179296); limit about Dec 26 13:57Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

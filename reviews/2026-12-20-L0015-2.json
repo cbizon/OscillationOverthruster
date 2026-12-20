@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-20",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Every number reproduces from checksummed files, and all three points from my last review were answered as asked. f* 0.38's restarted Gamma 4.6 cycle has used 301 CPU-hours of its own and is still unfinished. Up and down agree at the lower edge of patterns, and f* 0.57 lags by about one step where the pattern grows steeply. One thing Chris should know: f* 0.84's weak way down between Gamma 4.0 and 4.45, which the run calls the line's clearest up-down difference, sits right after that loop's frozen step at 4.55 was skipped. The way up has no readable step above 4.5, so where the difference starts cannot be seen.",
+  "findings": [
+    {
+      "title": "f* 0.84's weak way down sits right after the loop's frozen step at Gamma 4.55 was skipped, and neither the summary nor the state says so.",
+      "detail": "On the way down, the f* 0.84 loop froze at Gamma 4.55. A new job continued it from the end of the Gamma 4.6 step straight to 4.5, a double step in Gamma (decision D0301, experiment E0292). The weak stretch (band variance 0.05 to 0.15 from Gamma 4.0 to 4.45 coming down, against 0.29 to 0.74 going up) is the first part of that continuation. The skip did not create the weak state. The last step before the freeze (Gamma 4.6 down) already reads 0.22, labelled squares. Going down, the band variance then falls to 0.05 at Gamma 4.2 and climbs back to 0.18 by 3.95. But every step above 4.6 on the way down has no height snapshots, and so does every step above 4.5 on the way up. So the comparison covers only Gamma 4.5 and below, and the data cannot say where the two ways part. One small wording slip: the summary says the shape 'reads as squares' from Gamma 4.0 to 4.45, but the classifier labels 4.0 to 4.1 'mixed' and squares only from 4.15.",
+      "action": "In the line's state and in the proposed fixed-Gamma test, say that the weak way down follows the skipped frozen step and a restart at Gamma 4.6. Say also that neither way has readable steps above 4.6 (4.5 going up), so the difference is known only below 4.5. Start the proposed fixed-Gamma test from the saved Gamma 4.6 down state as well as from 4.2, so it covers the stretch the skip jumped over."
+    },
+    {
+      "title": "The state's 'no slowly ramped run of the unmodified engine with friction reaches Gamma 4.5' is true but leaves out the most comparable baseline: at the nudge's own size, all ten such loops stopped short of 4.5.",
+      "detail": "The run's split covered only the 240,000-sphere steps in the cluster mirror, where the baseline with friction (E0076) reaches Gamma 4.05. The ten baseline loops with friction at 60,000 spheres and width 100 (E0073), the nudge's own conditions, are not in the mirror. Their recorded outcome says all ten stopped on the way up between Gamma 4.0 and 4.4, on a physical failure, frozen time or the CPU cap. So the statement holds at every size, which I checked against every registration of a ramped loop. But the reason it holds is itself a result about stops at the nudge's own size, and the state's stop comparison uses only the sudden Gamma 6 starts.",
+      "action": "When the state is next rewritten, add to its last statement that the unmodified engine with friction, ramped slowly at the nudge's own size, stopped in all ten loops between Gamma 4.0 and 4.4 (E0073)."
+    }
+  ],
+  "checked": [
+    "f* 0.38's Gamma 4.6 cycle: the copied summary matches its recorded checksum and reads 390.3 CPU-hours, running, one of 25 cycles. With the 89.2-hour offset used since Dec 8 that is 301.1 hours of its own.",
+    "The f* 0.38 cycle's audit for its finished cycle passes with no energy gains. The cluster's newer summary (390.7 hours, still running) agrees.",
+    "The 300-hour reading is worded correctly. As registered, the expectation named only f* 0.44 and 0.50, and neither settled it. The failure is for the line's extension of it to f* 0.38.",
+    "The friction split reproduces from the mirror. With friction there are 288 steps, from Gamma 2.2 to 4.05, of which 16 stopped (9 overlaps, 1 freeze, 6 CPU-cap stops). Without friction there are 312 steps below Gamma 4.5 and 185 above, none stopped.",
+    "Every three-dimensional mirror step at Gamma 4.5 or above that is not from the nudge or the friction-off loops is a fixed-Gamma run, a soft-sphere run from another program, or a sudden Gamma 6 start. None is a slow ramp of the unmodified engine with friction.",
+    "All six surveys behind the up-down comparison match their checksums. Every band variance the summary quotes for f* 0.57 and 0.84 is in the evidence files. The up-down differences stay within 0.016 for f* 0.57 and 0.025 for f* 0.84 below Gamma 3.3.",
+    "For f* 0.57 the way down is higher from Gamma 3.55 to 3.75. It holds the 0.5 cut-off down to 3.7, while the way up reaches it at 3.75. From 3.8 to 4.5 the way down is 4 to 14 percent weaker, fairly called 'about ten percent'.",
+    "The 'stripes again going down' at Gamma 3.4 and 3.45 have the same band variance both ways (about 0.20). Dropping the seven-step extension was right.",
+    "The distinct stop count for the unmodified engine's sudden Gamma 6 starts reproduces: 11 freeze rows hold 7 distinct freezes, which with 12 distinct overlaps makes 19. My last review's 'about 23' was wrong, as the run says.",
+    "All three findings of my last review were answered as asked, and the new decision (D0306) records how.",
+    "The state was rewritten as a whole. It has six statements, drops the replaced 'up to 29' and 'same step' wording, and its next holds no questions.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge. It was a timer run with no instruction and no Asked items, and all its work went to the timer reading and the checker's points.",
+    "program check passes, with the latest approval from Dec 2. tmp/ is empty, the data folder is 4.5 GB of 15, and nothing was written outside the allowed folders except the harness's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The service started the run nine minutes after its 09:35 timer, and it ended in about eleven minutes, with its commit two minutes after the recorded end. It used seconds of local CPU, and the machine limited nothing. The line now waits on its loops' job limits, from Dec 21 to Dec 26.",
+    "discrepancies": [
+      "None in substance. The commit time is 09:55:06, two minutes after the recorded end of 09:52:56. Free disk is still 40,441 MiB (39.5 in df's binary units), below the 40 GB floor. The question about it to Chris is still open."
+    ]
+  }
+}

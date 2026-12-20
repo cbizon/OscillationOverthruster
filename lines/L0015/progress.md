@@ -86,7 +86,7 @@ evidence/E0291/limit-20261214.json, tools/l0015_limit_check.py). Limits ~Dec 21 
 | 0.27 | **176872** | A1096 | Dec 15 20:22Z | 4.55 up, cycle 14 (13 done, 231.96 h step CPU, 492 saves); limit ~Dec 22 20:22Z |
 | 0.30 | 176510 | A1075 | Dec 14 20:41Z | 4.6 up, third cycle (174.96 h step CPU, phase >= 0.869) |
 | 0.33 | 176505 | A1070 | Dec 14 20:16Z | 4.9 down, cycle 14 (13 done) |
-| 0.38 | 176506 | A1071 | Dec 14 20:18Z | 4.6 up restarted cycle 2, 168.49 h own, phase >= 0.847 |
+| 0.38 | 176506 | A1071 | Dec 14 20:18Z | 4.6 up restarted cycle 2, 168.49 h own, phase >= 0.847 (Dec 20 09:32Z: 301.12 h own, still cycle 2, PASSED 300 h) |
 | 0.44 | **179296 (E0296)** | A1097 | Dec 19 13:57Z | 4.65 up (non-physical 4.6 up skipped, D0304); limit ~Dec 26 13:57Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0296-submit-044.sh AXXXX` |
 | 0.50 | **175397 (E0295)** | A1068 | Dec 14 07:34Z | 4.65 up (frozen 4.6 up skipped); limit ~Dec 21 07:35Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
 | 0.57 | (176507 COMPLETED Dec 20 06:19Z, A1098) | A1072 | Dec 14 20:36Z | LOOP COMPLETE, labelled (E0297); nothing to continue |
@@ -278,10 +278,33 @@ not a bound: say so in its next reading. (3) state's 4th statement shortened, cl
 
 f* 0.38 restarted 4.6 cycle (evidence/E0291/rerun-phase-20261220.json, own-cpu-20261220.json):
 297.94 h own (step 387.12 - 89.18), phase >= 0.8781, 2.06 h to 300; 28% of CPU since Dec 19 in
-stretches. TIMER set for 09:35Z Dec 20 to read whether it passed 300 h unfinished (E0288 (i)
-falsified for 0.38 if so). 0.30 third 4.6 cycle: step 304.22 h, phase >= 0.9054, 42% in stretches.
+stretches. Timer read Dec 20 09:43Z run: PASSED (see section below). 0.30 third 4.6 cycle: step 304.22 h, phase >= 0.9054, 42% in stretches.
 tools/l0015_rerun_phase.py LOOPS now 0.38 (176506) and 0.30 (176510) only; NEXT PREV =
 evidence/E0291/rerun-phase-20261220.json.
+
+## f* 0.38 passed 300 h; checker Dec 20 answered (Dec 20 09:43Z run, timer)
+
+f* 0.38 restarted 4.6 cycle: summary written 09:31:58Z, step 390.302 h - 89.18 = 301.122 h own, cycles_completed 1
+(of 25), outcome running, phase >= 0.878055 (no new stretch since 06:30Z, so bound unchanged), no energy gain/audit
+failure. evidence/E0291/f038-300h-20261220b.json (+ summary/audit copies f038-step084-*-20261220b.json, readings
+rerun-phase-20261220b.json, own-cpu-20261220b.json). E0288 (i) AS CARRIED TO 0.38: failed. As REGISTERED (0.44, 0.50
+only) it stays undecided (0.44 overlap, 0.50 froze). Write this into E0288/E0291 outcomes when the loops finish.
+NEXT PREV for tools/l0015_rerun_phase.py = evidence/E0291/rerun-phase-20261220b.json (0.30 stretch share since 06:30Z 79%).
+
+Checker Dec 20 review (reviews/2026-12-20-L0015.json) answered, D0306:
+(1) tools/l0015_main_split.py OUT MIRROR -> evidence/L0015-main-split-20261220.json. 'main' 3D = E0076 (friction on)
+288 steps Gamma 2.2-4.05: 272 completed, 9 overlap, 1 frozen, 6 cpu_budget; E0149 (friction off) 312 < 4.5 + 185 >= 4.5,
+0 stops. No slow-ramp unmodified-with-friction run above 4.5 at any size. Previous summary's 'main 9 in 600, none above'
+was wrong (corrected in this run's summary).
+(2) tools/l0015_updown_variance.py OUT SURVEY... [-- T...] -> evidence/L0015-updown-variance-057-20261220.json (surveys
+E0198 166993, E0290 168538, E0297 180417) and -084- (E0198 166996, E0290 168541, E0293 168912). Below 3.3: |down-up| <=
+0.016 (0.57), 0.025 (0.84). 0.57: down higher 3.55-3.75 (3.65 0.403 vs 0.269, 3.7 0.548 vs 0.369), 0.5 runs up
+[3.75,4.5] down [3.7,4.85]; down LOWER 3.8-4.5 by up to 0.76 (~10%); 3.4/3.45 stripes-down = same variance (label flip).
+0.84: down lower from 2.8 up; 4.0-4.45 down 0.05-0.15 (squares) vs up 0.29-0.74 (mixed); 0.5: up [4.15,4.5], down none.
+Seven-step stripes extension dropped. Use this tool for each loop as it completes.
+(3) State's stop statement now distinct: L0016 Gamma 6 starts 12 distinct overlaps (18 rows) + 7 distinct freezes
+(11 rows) = 19 in at most 124 steps; nudge 3 in 418.
+No timer set: next job end (0.50 E0295, ~Dec 21 07:35Z) starts the line.
 
 ## Frozen steps are abrupt and not specific to the nudge (Dec 14 20:14Z run, checker Dec 14)
 
