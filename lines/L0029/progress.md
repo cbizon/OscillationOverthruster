@@ -499,6 +499,27 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
     42.4 GB = 39.5 GiB, under the floor if GiB is meant; this line uses no
     space there. Timer Dec 21 ~09:00Z.
 
+- Dec 20 10:04Z run (service, for jobs already collected by the 08:34Z run;
+  summary sessions/2026-12-20-L0029-2.json): save snapshot
+  evidence/E0294-save-snapshot-2026-12-20-2.json: 0.84 (4.65 down c9->11),
+  0.74 (2.1 c18->24), 0.44 (4.7 c11->12) saved past their resume point; the
+  other seven not yet (cycles 5-22 CPU h; logs show clean start, RUNNING).
+  Checker Dec 20 answered: (1) kink check on 0.84 fields 4.7/4.9 up/down
+  (A1100, fetched) -> evidence/E0294-kink-check-084-2026-12-20.json; new
+  tools/l0029_kink_split.py (static = mean, alternating = mean |s_i-s_i+1|/2,
+  first/last 10 cycles) -> evidence/E0294-kink-split-084-2026-12-20.json.
+  Up: swaps 24/24, alt 0.42 D (4.7) / 0.28 D (4.9), static ~0.0-0.25. Down:
+  alt 0.04-0.06 D, static tilt 0.22-0.29 D; alt grows ~10% first10->last10.
+  Jump/halves unreliable at these amplitudes (0.86-1.96 either way).
+  Reference: 0.74 alt 2.41 D, 0.44 6.35-6.57 D. (2) state stmt 1 rewritten by
+  frequency group (low three lose 4.35-4.55; 0.50/0.57/0.65 weak near
+  3.95-4.1; 0.38 by 4.25; 0.44/0.74/0.84 box-long through 4.5); stmt 3:
+  0.74 down box-long to 3.7, k 5-6 below. (3) D0307: audit leftover 1e-5 to
+  2.5e-4 vs 1e-8 tolerance = known limit, no grapenuts claim. (4) 0.84 4.65
+  down 11 cycles: 1.29 (prev rate) - 1.43 (newest save) x up
+  (evidence/E0294-up-down-2026-12-20-2.json). State 448 words (over the 340
+  aim: cut at next run).
+
 ## Jobs in flight (Hatteras)
 
 - E0294 fourth round (submitted 08:36-08:46Z Dec 20, 5-day limit, 8G, 1 CPU;
@@ -526,17 +547,18 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-0. Dec 20 ~10:34Z (the Dec 19 fallback timer, can't be cancelled): only
-   check that all ten fourth-round jobs saved past their resume point
-   (save_snapshot); write a short summary sessions/2026-12-20-L0029-2.json; stop.
+0. If the Dec 19 fallback timer (~10:34Z Dec 20, may be pushed to >=11:04Z)
+   starts a run: only rerun save_snapshot for the seven not yet past resume
+   (0.65 0.57 0.50 0.38 0.33 0.30 0.27), summary sessions/2026-12-20-L0029-3.json, stop.
 1. Dec 21 ~09:00Z timer: daily report from the mirror (progress, up_down,
    spring_gap, hold_trend, residual_split, save_snapshot, limit_outlook,
-   cpu_window). Check every loop saved past its resume point (only 0.74
-   confirmed at end of the Dec 20 run).
+   cpu_window). Check every loop saved past its resume point (0.84, 0.74,
+   0.44 confirmed Dec 20 10:04Z). Cut the state back to ~340 words.
 2. f* 0.84 coming down below 4.65: does band variance reach the way up's
-   (0.68 at 4.65, rising below) or stay below it? Lag vs second state: compare
-   the growth per step coming down with the way up's growth near 5.0; a
-   layer still growing at the end of each 25-cycle step means lag.
+   (0.68 at 4.65, rising below) or stay below it? Lag vs second state: run
+   kink_check + kink_split on each finished down step (fetch fields from the
+   artifact at the limit, or as a job) and compare the alternating part
+   within the step (first10 vs last10) and with the way up's at the same Gamma.
 3. f* 0.74 below Gamma 2.1 (flat-layer steps, priced dearest): cost per
    cycle and audit miss (residual_split); blocker only if springs-counted
    residual grows faster than the cost or any gain appears.
