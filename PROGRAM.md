@@ -298,6 +298,18 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0015 (nudge fast pass): f\* 0.38's restarted Gamma 4.6 cycle passed 300 CPU-hours unfinished; up and down compared step by step (ran Dec 20 09:43Z, started by this line's timer)
+
+Session summary: `sessions/2026-12-20-L0015-2.json`.
+
+- f\* 0.38's restarted second cycle at Gamma 4.6 had 301.1 CPU-hours of its own at 09:32Z and was still unfinished (phase at least
+  0.878), so the 300-hour expectation (E0288's first, carried to 0.38) failed for it (`evidence/E0291/f038-300h-20261220b.json`).
+- Checker: the unmodified engine with friction ran 288 slow-ramp steps, all below Gamma 4.1, 16 of which stopped; the 185 steps 'on main'
+  above 4.5 are all friction-off (`evidence/L0015-main-split-20261220.json`).
+- Band variance up against down (`evidence/L0015-updown-variance-057-20261220.json`, `-084-`): same within 0.025 below Gamma 3.3 for
+  f\* 0.57 and 0.84; f\* 0.57 keeps a strong pattern going down one step lower (3.7 against 3.75); f\* 0.84 coming down is much weaker
+  from 4.0 to 4.45 (0.05-0.15 against 0.29-0.74 going up).
+
 ### L0029 (fast pass, grapenuts), f\* 0.84 coming down is not dearer than the way up at Gamma 4.7, unlike f\* 0.74 (ran Dec 19 09:29Z, started by this line's timer)
 
 Session summary: `sessions/2026-12-19-L0029.json`. All ten loops running and saving; they run to about Dec 20 08:30Z.
@@ -4674,6 +4686,10 @@ These are findings, not edits; the referee is his.
   settled layers instead of 5% (E0027).
 
 ## Next
+
+- **Nudge fast pass (L0015), from the Dec 20 09:43Z run:** no timer; the loops' 7-day limits (Dec 21 07:35Z for f\* 0.50, Dec 21
+  20:16-20:41Z for five, Dec 22 for f\* 0.27, Dec 26 for f\* 0.44) start the line, which continues each loop, labels finished ones and
+  compares band variance up and down as for f\* 0.57 and 0.84 (`lines/L0015/progress.md`).
 
 - **Fast pass, grapenuts (L0029), from the Dec 19 09:29Z run:** at the Dec 20 limit (the jobs' end starts the run) continue each
   loop, survey next to the data, and set pattern strength beside the cost, springs and collisions ratios coming down at f\* 0.84
