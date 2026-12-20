@@ -78,7 +78,7 @@ written and the pace through the cycle cannot be read from the summary.
 
 ## Jobs in flight (Hatteras, 7-day limit, 1 CPU, 4G; all E0291 unless said)
 
-Seven continued Dec 14 20:16-20:41Z from their 7-day-limit artifacts (where each stood:
+Seven continued Dec 14 20:16-20:41Z (0.57 has since completed) from their 7-day-limit artifacts (where each stood:
 evidence/E0291/limit-20261214.json, tools/l0015_limit_check.py). Limits ~Dec 21 20:16-20:41Z.
 
 | f* | job | input | started | where it starts |
@@ -89,7 +89,7 @@ evidence/E0291/limit-20261214.json, tools/l0015_limit_check.py). Limits ~Dec 21 
 | 0.38 | 176506 | A1071 | Dec 14 20:18Z | 4.6 up restarted cycle 2, 168.49 h own, phase >= 0.847 |
 | 0.44 | **179296 (E0296)** | A1097 | Dec 19 13:57Z | 4.65 up (non-physical 4.6 up skipped, D0304); limit ~Dec 26 13:57Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0296-submit-044.sh AXXXX` |
 | 0.50 | **175397 (E0295)** | A1068 | Dec 14 07:34Z | 4.65 up (frozen 4.6 up skipped); limit ~Dec 21 07:35Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
-| 0.57 | 176507 | A1072 | Dec 14 20:36Z | 4.6 down, cycle 12 (11 done) |
+| 0.57 | (176507 COMPLETED Dec 20 06:19Z, A1098) | A1072 | Dec 14 20:36Z | LOOP COMPLETE, labelled (E0297); nothing to continue |
 | 0.65 | 176508 | A1073 | Dec 14 20:37Z | 4.65 up, cycle 22 (4.6 up FINISHED) |
 | 0.74 | 176509 | A1074 | Dec 14 20:39Z | 4.6 down, cycle 10 (9 done) |
 
@@ -248,6 +248,41 @@ cycle (index 19, dear parity) at 408,150 so far; 89.1 CPU-h since the limit for 
 a cycle or two. Next PREV for tools/l0015_rerun_phase.py = evidence/E0291/rerun-phase-20261219.json
 (its LOOPS still include 176504; 0.44 now runs a different step, drop it next time).
 
+## f* 0.57 loop COMPLETE (Dec 20 06:25Z run, service, job 176507 COMPLETED, A1098)
+
+evidence/E0291/f057-complete-20261220.json (tools/l0015_e0292_check.py, reused; experiment_id field
+corrected to E0291): steps 180 (4.6 down, 158.1 CPU-h, every other cycle dear: odd mean 182,795 vs
+even 12,227 events/sphere) to 227 (2.25 down) all completed 25 cycles, snapshots (101 fields, frames
+0,8,16,24), no energy gain or audit failure; 183.0 CPU-h for the 48. Ends at 2.25: the opening descent
+stopped at 2.15 (old cpu_budget, step 17), floor 2.2, way up began at 2.25 -> loop closed.
+E0297 supported (job 180417, A1099, 35 s; survey mirror/E0297/hatteras-180417/out/E0297-survey-nudge-0.57.json;
+compare evidence/E0297-labels.json vs E0198 166993 and E0290 168538 0.57 surveys): 64/64 earlier labels
+reproduced, 53 new (27 stripes, 14 mixed, 12 flat). Up: flat 2.25-2.8, mixed 2.85-3.7, stripes 3.75-4.5,
+no snapshots 4.55-7.0. Down: no snapshots 6.95-4.9, stripes 4.85-3.65, mixed 3.6-3.5, stripes 3.45-3.4,
+mixed 3.35-2.85, flat 2.8-2.25. Lower edge same both ways (2.85). Pinned diagram redrawn with
+`... MIRROR/E0293/hatteras-168912/out/E0293-survey-nudge-0.84.json MIRROR/E0297/hatteras-180417/out/E0297-survey-nudge-0.57.json
+--stopped 0.84:180:4.55:down:frozen_time --stopped 0.50:83:4.6:up:frozen_time --stopped 0.44:83:4.6:up:physical_failure`.
+Not yet done for 0.57: up-vs-down cost table (tools/l0015_updown_costs.py), as for 0.84.
+
+Checker Dec 19 review answered: (1) overlap stops counted next to freezes: NEW tool
+tools/l0015_stop_kinds.py OUT COPYDIR ROOT... -> evidence/L0015-stop-kinds-20261220.json (summaries
+copied to evidence/L0015-stop-kinds-20261220/), D0305. 3D, N 60000, W 100, Gamma >= 4.5: nudge 418
+steps, 2 frozen, 1 overlap; L0016 (unmodified, Gamma 6 starts) 124 steps, 11 frozen, 18 overlap (E0206
+up/down pairs share step 0 -> counted twice, ~12 distinct); L0020 7 steps, 1 overlap; main (N 240000,
+W 200) 9 overlaps + 1 freeze in 600 steps below 4.5, 0 in 185 above; mu0-unmodified 0 in 1,662. All 3D
+overlaps at phase 0.87-1.0 or just after 0; only 2 of 32 3D overlap rows had any slow stretch (the
+nudge's 694, L0020 E0179 one). 606 3D N60000 summaries have no engine field ('None'): 0 stops.
+Replay of the 0.44 overlap NOT done (proposed). (2) f* 0.27 '89 h' is an estimate from recent cycles,
+not a bound: say so in its next reading. (3) state's 4th statement shortened, clause fixed.
+(4) disk: 40,447 MiB free = 39.5 GiB (42.4 GB) vs floor 40; question asked once (Dec 20 summary).
+
+f* 0.38 restarted 4.6 cycle (evidence/E0291/rerun-phase-20261220.json, own-cpu-20261220.json):
+297.94 h own (step 387.12 - 89.18), phase >= 0.8781, 2.06 h to 300; 28% of CPU since Dec 19 in
+stretches. TIMER set for 09:35Z Dec 20 to read whether it passed 300 h unfinished (E0288 (i)
+falsified for 0.38 if so). 0.30 third 4.6 cycle: step 304.22 h, phase >= 0.9054, 42% in stretches.
+tools/l0015_rerun_phase.py LOOPS now 0.38 (176506) and 0.30 (176510) only; NEXT PREV =
+evidence/E0291/rerun-phase-20261220.json.
+
 ## Frozen steps are abrupt and not specific to the nudge (Dec 14 20:14Z run, checker Dec 14)
 
 evidence/L0015-frozen-steps-20261214.json (tools/l0015_frozen_steps.py OUT COPYDIR MIRROR; the
@@ -371,6 +406,7 @@ E0290 survey (evidence/E0290-labels.json): 457/458 old steps agree with E0198.
 - `tools/l0015_frozen_steps.py OUT COPY_DIR ROOT...` (every frozen summary under mirror and runs/, with
   per dim/engine denominators; Dec 15: 12 distinct 3D freezes, 8 unmodified engine (1 main of 785
   summaries, 7 L0016 of 124 high-Gamma starts), 4 nudge of 5,326; evidence/L0015-frozen-steps-20261215.json)
+- `tools/l0015_stop_kinds.py OUT COPYDIR ROOT...` (freezes AND overlap stops per distinct step by branch, size, Gamma band)
 - `tools/l0015_failed_step.py`, `tools/l0015_own_cpu.py`, `tools/l0015_f027_cycles.py` (Dec 19: failed step record, own CPU of restarted cycles, f* 0.27 per-cycle with carry check)
 - `tools/l0015_pattern_diagram.py` (the pinned file), `tools/l0013_phase_survey.py`
 - `tools/l0015_subcycle_test.py` (E0287), `tools/l0015_save_cost_test.py` (E0289)

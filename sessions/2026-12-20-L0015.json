@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-20",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the f* 0.57 nudge loop finished: it went down from Gamma 3.0 to 2.2, up to 7.0 and back down to 2.25 with every step completed, clean energy audits, and height snapshots kept on the way down. Labelling its patterns reproduced all 64 earlier labels and added 53 new ones: the way down loses its pattern at the same step (2.85) where the way up gained it, as for f* 0.84, though stripes go on a few steps lower going down (one seed, provisional). Answering the checker, overlap stops are now counted next to freezes: at the nudge's own conditions the nudge has one overlap in 418 finished steps, the unmodified engine's sudden Gamma 6 starts have up to 18 in 124.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Did the f* 0.57 loop finish cleanly once its long Gamma 4.6 step on the way down was done?",
+   "what_was_done": "Read every step the last job ran, from Gamma 4.6 down to the loop's end, from the job's copied summaries and per-cycle energy audits.",
+   "result": "All 48 steps from Gamma 4.6 down to 2.25 down completed 25 cycles each, with no energy gain, no failed audit, and height snapshots at four phases of every kept cycle. The Gamma 4.6 step took 158 CPU-hours, nearly all of it in every other cycle; everything below took 25 CPU-hours together. The loop ends at 2.25 because its way down at the start stopped at 2.15 on the old CPU cap, so the way up began at 2.25: the loop is closed.",
+   "takeaway": "Two of the nine nudge loops (f* 0.57 and 0.84) are now complete from the bottom to Gamma 7.0 and back."
+  },
+  {
+   "experiment_id": "E0297",
+   "question": "What pattern does each step of the finished f* 0.57 loop show, and does the way down keep its pattern lower than the way up gained it?",
+   "what_was_done": "Ran the pattern survey script on the cluster on the loop's height snapshots (35 seconds) and compared its labels with the two earlier surveys of the same loop; redrew the pinned phase diagram.",
+   "result": "All 64 steps labelled before got the same label and band variance. Fifty-three steps were newly labelled, exactly those expected, from Gamma 4.85 down to 2.25 down: 27 stripes, 14 mixed, 12 not patterned; the 42 steps from 6.95 down to 4.9 have no snapshots and stay unlabelled. Way up: not patterned to 2.8, mixed from 2.85 to 3.7, stripes from 3.75 to 4.5. Way down: stripes from 4.85 to 3.65, mixed 3.6 to 3.5, stripes again at 3.45 and 3.4, mixed 3.35 to 2.85, not patterned from 2.8 down.",
+   "takeaway": "The pattern disappears going down at the same step where it appeared going up (2.85), so there is no sign of hysteresis at the lower edge for f* 0.57, as for f* 0.84. The only up-down difference is that stripes last a little lower going down (two to seven steps of 0.05). One seed and 25 cycles a step, so this is provisional."
+  },
+  {
+   "experiment_id": "E0291",
+   "question": "Checker's review: how often does the unmodified engine stop on two spheres overlapping, compared with the nudge, at comparable conditions?",
+   "what_was_done": "Wrote a counting script that reads every step summary in the cluster mirror and local runs, counts each finished step once, and splits the stops into freezes and overlaps by engine branch, sphere count, box width and Gamma band.",
+   "result": "In three dimensions with 60,000 spheres in a box 100 wide at Gamma 4.5 and above, the nudge had one overlap and two freezes in 418 finished steps; the unmodified engine's sudden starts at Gamma 6 (line L0016) had 18 overlaps and 11 freezes in 124 steps (overlaps counted up to six times twice, where the down and up loops of one start share a first step), and line L0020's runs one in seven. The unmodified engine on main (240,000 spheres, width 200) had nine overlaps and one freeze in 600 steps below Gamma 4.5, none above; the engine with friction off had neither in 1,662 steps. Every overlap in three dimensions came at the same part of the cycle as the freezes (phase 0.87 to 1, or just after 0). All but two came with no slow stretch; the nudge's came at the end of a 291 CPU-hour crawl.",
+   "takeaway": "The nudge does not stop on overlaps more often than the unmodified engine; at its own conditions it does so far less, though the unmodified engine's runs there started suddenly at Gamma 6 rather than ramping, so the histories differ. The nudge's overlap is unusual in coming after a long crawl, which a replay from the kept save could explain."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "Free disk on this machine's home disk is at the program's 40 GB floor (40,447 MB free by df, which is 39.5 in the binary units df uses, 42.4 in decimal ones), while this program's data folder holds only 4.4 GB of its 15 GB. Should runs carry on as long as this program's own data stays small, or stop adding data until the shared disk has more room?",
+   "why_it_matters": "The floor is reached by others' use of the shared disk, not this program's data; read strictly in binary units, every run now starts below it.",
+   "default_if_unanswered": "Carry on, add only small files locally (all bulk data stays on the cluster), and report free disk in both units at each run."
+  }
+ ],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Replay the f* 0.44 overlap from its kept save on the node type that ran it, recording how deep the overlap is, how many tiny collisions the pair had just before, and whether the nudge moved either sphere.",
+   "rationale": "The count shows overlaps are common in the unmodified engine near the turn of the cycle, but the nudge's one came after a long crawl; the replay would tell whether that is the same failure or a different one. It is work on the method, for the line that develops the nudge."
+  },
+  {
+   "direction": "Up versus down cost table for f* 0.57, as made for f* 0.84.",
+   "rationale": "Its Gamma 4.6 down step cost 158 CPU-hours in every other cycle; comparing with the way up shows whether the expensive cycles are tied to the drive or to the direction."
+  },
+  {
+   "direction": "Give the loop runner's step summary a per-step event total that is not carried across steps.",
+   "rationale": "The carried counter misled the checker once; every reading still subtracts earlier steps by hand."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 0,
+   "limit": 10000,
+   "note": "From program check (counts only written outcomes). Eight loop jobs on Hatteras use eight cores around the clock, about 1,350 CPU-hours a week: below 50%. The finished f* 0.57 job used 129.6 CPU-hours; the survey 0.01."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.02,
+   "limit": 100,
+   "note": "Only reading and counting scripts of seconds to a few minutes ran locally."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-20T06:25:00Z",
+  "actual_start": "2026-12-20T06:25:33Z",
+  "ended": "2026-12-20T06:42:07Z",
+  "interruptions": [],
+  "interruptions_note": "Linux host: pmset not available; no stall seen.",
+  "cpu_hours": 0.02,
+  "cpu_hours_note": "Local scripts only (the overlap count scanned the mirror in about two minutes); ps is not available in the pod, so this is from the scripts' run times.",
+  "cores_available": 2,
+  "cores_note": "/proc/loadavg 3.92 3.58 3.31; pod quota 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 39.5,
+   "end": 39.5
+  },
+  "disk_note": "Home disk 40,447 MiB free = 39.5 GiB (42.4 GB decimal) against a 40 GB floor; sequel-data 4.4 GB (ceiling 15); this run added under 1 MB locally (evidence copies 0.6 MB in git); tmp left empty.",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Six nudge loops on Hatteras: f* 0.27 (job 176872) limit about Dec 22 20:22Z; 0.30, 0.33, 0.38, 0.65, 0.74 about Dec 21 20:16 to 20:41Z."
+   },
+   {
+    "experiment_id": "E0295",
+    "reason": "The f* 0.50 continuation (job 175397); limit about Dec 21 07:35Z."
+   },
+   {
+    "experiment_id": "E0296",
+    "reason": "The f* 0.44 continuation (job 179296); limit about Dec 26 13:57Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

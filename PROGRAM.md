@@ -2447,6 +2447,19 @@ Started by Chris. Summary: `sessions/2026-11-29-L0017.json`.
 - Next: collect the loops. The friction line Chris described opens once they show no
   hysteresis at the square-pattern frequencies.
 
+### L0015 (nudge fast pass): f\* 0.57 loop complete and labelled; overlap stops counted next to freezes (ran Dec 20 06:25Z)
+
+Started by the end of job 176507. The f\* 0.57 nudge loop finished: down from Gamma 3.0 to 2.2, up
+to 7.0, back down to 2.25, every step completed with a clean energy audit
+(`evidence/E0291/f057-complete-20261220.json`). Its pattern survey (E0297) reproduced all 64
+earlier labels and added 53 on the way down: the pattern goes at 2.85 going down, the step where
+it came going up, as for f\* 0.84; stripes last a few steps lower going down (one seed,
+provisional; `evidence/E0297-labels.json`). Pinned diagram redrawn. For the checker, overlap stops
+are counted next to freezes (`evidence/L0015-stop-kinds-20261220.json`): at 60,000 spheres and
+Gamma 4.5 and above the nudge stopped 3 times in 418 steps, the unmodified engine's sudden Gamma
+6 starts up to 29 times in 124. f\* 0.38's long Gamma 4.6 cycle is at 297.9 CPU-hours of its own;
+a timer reads at 09:35Z whether it passed 300 unfinished. Summary: `sessions/2026-12-20-L0015.json`.
+
 ### L0015 (nudge fast pass): f\* 0.44's Gamma 4.6 cycle ended on an overlap after 291 CPU-hours; loop continued from 4.55 to 4.65 (ran Dec 19 13:51Z)
 
 Started by the end of job 176504. The f\* 0.44 loop's long restarted Gamma 4.6 cycle (going up)
