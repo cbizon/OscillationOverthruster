@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-20",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run for twelve finished jobs, but the previous run (Dec 20 08:34Z) had already collected and used all of them: the two last third-round loops were continued and the ten pattern surveys combined, so they needed nothing more. All ten fourth-round loops are running, and three (f* 0.84, 0.74 and 0.44) have already saved past where they resumed. The run answered the checker's new review. At f* 0.84, the way up's wave one box long between Gamma 5.0 and 4.7 swaps sides every cycle like a kink, but weakly. Coming down, only a tilt and a tenth of that swapping remain, and they barely grow within a 25-cycle step. The state now gives the way up's loss of pattern by frequency group, and the energy audit's leftover is recorded as a known limit.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Checker's question: at f* 0.84 between Gamma 5.0 and 4.7, the way up has a box-long wave and the way down nearly none. Is the way-up wave a kink like the ones at f* 0.44 and 0.74? And does the way down grow back towards it within each 25-cycle step?",
+   "what_was_done": "Took the stored height fields of f* 0.84 at Gamma 4.9 and 4.7, going up and coming down (four files, from the artifact of the third round). Ran the existing kink check, which follows the box-long wave cycle by cycle at four phases of the cycle. A new small script splits that wave at each phase into a part that keeps the same side high (a tilt) and a part that swaps sides every cycle, over the first and the last ten cycles of the step.",
+   "result": "Going up, the box-long wave swaps sides in every one of the 24 pairs of neighbouring cycles at its strongest phase, by about 0.4 particle diameters at Gamma 4.7 and 0.3 at 4.9. That is a sixth of f* 0.74's swapping wave and a fifteenth of f* 0.44's. Coming down at the same two Gamma, the swapping part is only 0.04 to 0.06 diameters, and a tilt of 0.2 to 0.3 diameters sits in its place. From the first ten cycles to the last ten, the swapping part coming down grows by about a tenth; going up it stays the same. The boundary sharpness measure is not reliable at amplitudes this small: it gave similar values for the swapping and the non-swapping fields.",
+   "takeaway": "At f* 0.84 the structure the way down lacks is the same kind as the kink at the other two frequencies, only weak. The way down regrows it very slowly inside each step, so after 25 cycles it is far from the way up. With one seed and 25-cycle steps, this still can't tell slow regrowth from a second state, but it tells against a quick catch-up. The next steps below Gamma 4.65 will show whether the gap closes."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Write one cycle's energy flows term by term in grapenuts, as a short job at one step, to find the leftover of 1e-5 to 2.5e-4 that remains in the audit with the spring contacts counted.",
+   "rationale": "Any later claim for grapenuts needs a clean audit (DIRECTION.md). The leftover is all losses, so it should be a missing or double-counted loss term that one cycle would show."
+  },
+  {
+   "direction": "Compare the f* 0.84 kink and tilt with the nudge pass (L0015) and baseline pass (L0016) at the same f* and Gamma.",
+   "rationale": "This would tell whether the weak swapping wave and the down-going tilt come from grapenuts' contact method or from the layer's physics."
+  },
+  {
+   "direction": "Run a second seed of the f* 0.84 loop through Gamma 5.2 to 4.4 only.",
+   "rationale": "One seed can't tell a second state from slow regrowth. A second seed through just this stretch costs a few days of one core at the cost seen there."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1674.3,
+   "limit": 10000,
+   "note": "program check reports 0 percent, because it sums only experiment outcomes and E0294 has none yet. This line's own Hatteras use over the last seven days was 1,674 CPU hours at the Dec 20 08:57Z count (evidence/E0294-cpu-week-2026-12-20.json): 16.7 percent, below 50. Not recounted in this short run."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.5,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 42.4,
+   "limit": 40,
+   "note": "42.4 decimal GB (39.5 GiB) free at start and end. That is under the floor if GiB is meant (blocker B0023). Shared disk; this run wrote only small files in git there, and 2.7 MB of fetched fields went to sequel-data and were removed."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022",
+  "B0023"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-20T10:04:38Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-20T10:04:38Z",
+  "ended": "2026-12-20T10:12:00Z",
+  "ended_note": "Clock read just before the commit; only the merge and the map check followed.",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local only: the kink check and its split on four small field files, plus report scripts over the mirror, seconds each. Nothing was submitted.",
+  "cores_available": 36,
+  "cores_note": "40 processors minus a load average of about 3.5 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 42.4,
+   "end": 42.4
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras until about Dec 25 08:36-08:46Z. The Dec 19 fallback timer (about 10:34Z today) may start one more short run, and the daily timer on Dec 21 at about 09:00Z reports on the loops."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

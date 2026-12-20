@@ -298,6 +298,13 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), at f\* 0.84 the way up's wave between Gamma 5.0 and 4.7 is a weak kink, and coming down only a tilt and a tenth of it remain (ran Dec 20 10:04Z, started by the service for jobs already collected)
+
+Session summary: `sessions/2026-12-20-L0029-2.json`. All ten fourth-round loops running; f\* 0.84, 0.74 and 0.44 already saved past where they resumed.
+
+- f\* 0.84 at Gamma 4.9 and 4.7: going up the box-long wave swaps sides every cycle (0.3 to 0.4 particle diameters); coming down the swapping part is 0.04 to 0.06, with a 0.2 to 0.3 tilt instead, growing about a tenth within a 25-cycle step (`evidence/E0294-kink-split-084-2026-12-20.json`).
+- The line's state now gives the way up's loss of pattern by frequency group (checker Dec 20), and the audit's leftover with springs counted (1e-5 to 2.5e-4 against a tolerance of 1e-8) is recorded as a known limit: no claim for grapenuts (D0307).
+
 ### L0029 (fast pass, grapenuts), coming down at f\* 0.84 the layer stays unpatterned from Gamma 5.05 to 4.7 where the way up was patterned; the box-wide wave is a kink (ran Dec 20 08:34Z, started by the service: the loops' 5-day limit)
 
 Session summary: `sessions/2026-12-20-L0029.json`. All ten loops continued for a fourth 5-day round (to about Dec 25 08:40Z); every stored step surveyed next to the data.
@@ -4682,6 +4689,8 @@ These are findings, not edits; the referee is his.
   settled layers instead of 5% (E0027).
 
 ## Next
+
+- **Fast pass, grapenuts (L0029), from the Dec 20 10:04Z run:** daily mirror report on the timer (Dec 21 about 09:00Z); at f\* 0.84 below Gamma 4.65 compare the swapping and tilt parts of the box-long wave with the way up's, within each step and step to step (`lines/L0029/progress.md`).
 
 - **Fast pass, grapenuts (L0029), from the Dec 20 08:34Z run:** daily mirror report on the timer (Dec 21 about 09:00Z): f\* 0.84's
   regrowth below Gamma 4.7 against the way up, f\* 0.74's cost and audit miss below 2.1. At the Dec 25 limit continue each loop,
