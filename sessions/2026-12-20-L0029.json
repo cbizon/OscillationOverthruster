@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-20",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The ten fast-pass loops with grapenuts reached their second 5-day limit; all ten were continued for a fourth round and every stored step was surveyed for pattern next to the data. Coming down at f* 0.84 the layer stays unpatterned from Gamma 5.05 to 4.7, where the way up was patterned, with its pattern growing back slowly; whether that is lag or a second state is not settled yet. The box-wide wave at f* 0.44 and 0.74 is a kink, and the energy-audit miss that grows at low Gamma is the springs' own dissipation, which the referee's sum leaves out.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Collect the loops at their 5-day limit and continue them; where the way down departs from the way up in cost, does the pattern depart too; what is the box-wide wave; and why is the energy-audit miss rising at low Gamma?",
+   "what_was_done": "Recorded the ten ended loop jobs and submitted each again from its saved state with the same command and code, for another five days. Ran the pattern survey on each saved loop as a short job next to the data and combined the ten results. Reran the line's reports on the final state of the round (pattern and cost going up against going down, springs against collisions, step-to-step cost, the price of the rest of the climb, an outlook to the next limit, work lost at the limit, CPU in the last seven days). Two new small scripts: one splits each step's audit miss into the springs' share and what is left; one fetches four height-field files (about 2.6 megabytes) and checks whether the box-wide wave changes sign from one cycle to the next. Redrew the pinned hysteresis plot.",
+   "result": "All ten loops ended at the limit and now continue; little work was lost at the limit (six and a half CPU hours over all ten). f* 0.84 coming down ran from Gamma 5.3 to 4.65: below 5.05 the pattern strength stays under the cut-off for 'patterned' (0.02 to 0.12 square sphere diameters from 5.05 to 4.7) where the way up had 0.15 to 0.63, about a tenth to a fifth of it, and it grows a little at each step down. f* 0.74 coming down ran to Gamma 2.1: its pattern matches the way up within five percent from 6.25 down to 4.0 (0.95 to 1.06 times), is stronger coming down from 3.95 to 3.2 (up to one and a half times), and fades below the cut-off from 2.95, to under 0.01 by 2.15. At 3.0 to 3.15 it is patterned coming down and not going up, but the way up started there from rest, so that is not a fair comparison. The climbing loops are at Gamma 4.55 to 4.7: all unpatterned except f* 0.44, which carries a strong box-wide wave, and f* 0.33, just above the cut-off at 4.55. The box-wide wave at f* 0.44 (Gamma 4.6 and 4.65 up) and f* 0.74 (4.65 up and down) changes sign every cycle in all 24 of 24 pairs of cycles, with the step between the two halves about one cell (2.5 sphere diameters) wide: two halves of the layer landing on alternate cycles. The audit miss follows the share of the cycle's energy that the soft spring contacts dissipate (within 1.4 percentage points everywhere); with that dissipation counted the residual is between about one in a hundred thousand and 2.5 in ten thousand of the throughput, and no cycle gained energy. At f* 0.74 from Gamma 3.0 to 2.1 the miss grew tenfold (1.2 to 12 percent) while the cost per cycle grew sixteenfold (40 to 650 CPU seconds). Coming down at f* 0.84, Gamma 4.7 cost the same as the way up (0.99 times) and 4.65 is dearer in its first nine cycles (1.3 to 1.7 times). The rest of the climb prices at about 4,200 to 84,000 CPU hours.",
+   "takeaway": "At f* 0.84 the way down and the way up now differ in pattern between Gamma 5.05 and 4.7, which is what the loops are for; but the way down is still growing step by step, so with one seed and 25-cycle steps this may be a lag. The next steps down show which. The box-wide structure is a kink, not a heap. The growing audit miss is not energy injection and grows no faster than the cost, so no blocker."
+  }
+ ],
+ "claims_changed": [],
+ "checker_review_answered": [
+  {
+   "finding": "The line's state grew again, to 399 words, although the last review asked for it to be cut and the run said it had cut it.",
+   "response": "Rewritten as a whole to 336 words: the cost statement keeps only the finding (cheaper coming down at f* 0.84 from 5.4 to 4.75, dearer below 4.75), stretch lists and single-cycle bounds moved to the progress notes."
+  },
+  {
+   "finding": "The state says f* 0.74 coming down is 'under 150 CPU seconds a cycle' below Gamma 4.5, but it was not at 4.45 or at 2.5.",
+   "response": "The sentence is gone from the state; the progress notes give the cost by step (under 60 CPU seconds from 4.3 to 2.8, 650 at 2.1)."
+  },
+  {
+   "finding": "The energy-audit miss is rising quickly at low Gamma coming down at f* 0.74, and the state does not say so.",
+   "response": "New tools/l0029_residual_split.py: the miss is the soft spring contacts' share of the cycle's dissipation, which the referee's sum leaves out (within 1.4 points everywhere); with it counted the residual is at most 2.5e-4. From Gamma 3.0 to 2.1 at f* 0.74 the miss grew tenfold and the cost sixteenfold, so it is not growing faster than the cost; no blocker. The state's audit statement now says so (evidence/E0294-residual-split-2026-12-20.json)."
+  },
+  {
+   "finding": "Free disk is at the 40 GB floor and, read in binary units, a hair under it.",
+   "response": "At the start free disk was 42.4 decimal GB, 39.5 GiB: under the floor if GiB is meant. Recorded as blocker B0023 before fetching anything. The only fetch was four height fields (2.6 MB) to sequel-data, which is on a separate volume (B0021); the loop data and surveys stay on Hatteras."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "When f* 0.84 coming down passes Gamma 4.5, compare its pattern strength with the way up step by step, and look at how much it grows within each 25-cycle step.",
+   "rationale": "If the way down is still growing at the end of each step, the gap between the two ways at Gamma 5.05 to 4.7 is a lag and not hysteresis; if it levels off below the way up, the layer sits in a second state. Already in the line's plan; needs no new jobs."
+  },
+  {
+   "direction": "Look for the same kink in the nudge and baseline passes (L0015, L0016) at f* 0.44 and 0.74 near Gamma 4.6, with tools/l0029_kink_check.py on their stored height fields.",
+   "rationale": "If the other engines show the same two halves landing on alternate cycles, the kink belongs to the layer and not to grapenuts' soft spring contacts. Cheap: a few small field files. Work for those lines, not this one."
+  },
+  {
+   "direction": "Split the time of one costly cycle near Gamma 4.6 (soft spring contacts, hard collisions, other work), as a job on an existing artifact.",
+   "rationale": "Climbing cycles take 4 to 22 CPU hours on average and the rest of the climb prices at up to 84,000 CPU hours; knowing where the time goes shows whether a contact setting could cut it."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1674.3,
+   "limit": 10000,
+   "note": "program check reports 0 percent: it sums only experiment outcomes dated in the last seven days, and E0274 and E0294 have none yet. This line's Hatteras jobs spent 1,674 CPU hours from Dec 13 08:57Z to Dec 20 08:57Z, 16.7 percent of the week (evidence/E0294-cpu-week-2026-12-20.json). Below 50 percent either way. The ten ended loop jobs used 120 CPU hours each over five days."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.02,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.5,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 42.4,
+   "limit": 40,
+   "note": "A floor of 40 GB free: 42.4 decimal GB, 39.5 GiB at start and end. Under the floor if GiB is meant (blocker B0023). Shared disk; this line wrote only small files in git there."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022",
+  "B0023"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-20T08:33:51Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-20T08:33:51Z",
+  "ended": "2026-12-20T09:01:46Z",
+  "ended_note": "Clock read just before the run's commit; only the map check followed.",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container.",
+  "cpu_hours": 0.02,
+  "cpu_hours_note": "Local: report scripts over the mirrored small files and the kink check on four small field files, seconds each. On Hatteras this run started ten loop jobs (one core each) and ran ten survey jobs of about ten seconds each.",
+  "cores_available": 37,
+  "cores_note": "40 processors minus a load average of about 3 (/proc/loadavg 2.88); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 42.4,
+   "end": 42.4
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras until about Dec 25 08:36-08:46Z; a daily timer (Dec 21 about 09:00Z) reports on them, and the earlier fallback timer (Dec 20 about 10:34Z) checks that all ten have saved past their resume point."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

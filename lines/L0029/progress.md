@@ -458,57 +458,96 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   State 399 words. No daily timer: the jobs' end starts the next run;
   fallback timer Dec 20 ~10:30Z.
 
+- Dec 20 08:34Z run (started by the service: E0294's third-round jobs ended
+  TIMEOUT at the 5-day limit, artifacts A1100-A1109; summary
+  sessions/2026-12-20-L0029.json):
+  - Fourth round submitted 08:36-08:46Z (same command, input <artifact>:out/loop,
+    --tree grapenuts=sequel-data/grapenuts:6424052; tools/ramp.py and
+    gn_field_recorder.py unchanged since c74e87a): evidence/E0294-submitted-2026-12-20.json.
+    Helper: tmp/l0029/resub.sh JOB (reads the job record's command[2] and
+    artifact). 0.74 had finished one more cycle of 2.1 by 08:54Z.
+  - Surveys 180611-180631 (A1110-A1119) -> evidence/E0294-survey-2026-12-20.json;
+    band up/down evidence/E0294-band-up-down-2026-12-20.json; pinned plot redrawn.
+    0.84 down 5.05-4.7 below cut (0.022-0.116; 4.65 running 0.135) where up was
+    0.155-0.635 (5.0-4.7): ratio 0.10-0.18; growing back each step. 0.84
+    k down 4-5 vs up 3-4 at 5.15-5.7 (k_peak differs list). 0.74 down/up
+    0.948-1.059 at 6.25-4.0; 1.08-1.50 at 3.95-3.2; 3.0-3.15 "patterned down not
+    up" but up 3.0 was the run's first step from rest (not fair). 0.74 down
+    falls below cut at 2.95 (0.140), 0.0079 at 2.15, 0.0065 at 2.1 (running).
+    Climbing (last finished / running): 0.65 4.6 0.049 / 4.65 0.069; 0.57 4.6
+    0.054 / 4.65; 0.50 4.55 0.050 / 4.6 0.060; 0.44 4.65 25.5 / 4.7 26.6 (k 1);
+    0.38 4.55 0.058 / 4.6 0.100; 0.33 4.55 0.160 (just above cut) / 4.6 0.201;
+    0.30 4.5 0.054 / 4.55; 0.27 4.5 1.54 / 4.55 0.099.
+  - New tools/l0029_kink_check.py on fetched fields (0.44 up 4.6, 4.65; 0.74 up
+    and down 4.65): box-wide mode flips sign every cycle at phases 0, 2, 3
+    (24/24 pairs, lag-1 correlation -1.0), amplitude 6.3-6.6 D (0.44), 2.2-2.6 D
+    (0.74); boundary jump ~1 cell (2.5 D) = whole half-to-half difference ->
+    kink (T0072). evidence/E0294-kink-check-2026-12-20.json. PNGs not kept.
+  - New tools/l0029_residual_split.py (checker Dec 19 finding 3):
+    referee miss = springs' dissipation share to within 1.4 points (the two use different denominators); with
+    springs counted 1e-5 (Gamma 3-4) to 2.5e-4 (0.74, 2.1). 0.74 from 3.0 to
+    2.1: miss x10 (1.19 -> 12.16%), springs-counted x16, cost per cycle x16
+    (40.5 -> 647 s): not faster than the cost, so no blocker.
+    evidence/E0294-residual-split-2026-12-20.json.
+  - Reports: progress / up-down / spring-gap / hold-trend / save-snapshot /
+    limit-loss (6.5 CPU h over ten loops; tool now skips running jobs and takes
+    an end date) / climb-price (4,248-63,669 prev rate, 5,126-84,210 newest
+    save) / limit-outlook (119 h: yes 0.84 0.74 0.65 0.44 0.30; uncertain 0.50
+    0.27; no 0.38; 0.57 0.33 not priced) / cpu-week (1,674 h, 16.7%), all
+    2026-12-20. 0.84 down 4.7 finished 0.99 x up; 4.65 (9 cyc) 1.26-1.67.
+  - State cut to 336 words (checker Dec 19 findings 1-3). B0023: home disk
+    42.4 GB = 39.5 GiB, under the floor if GiB is meant; this line uses no
+    space there. Timer Dec 21 ~09:00Z.
+
 ## Jobs in flight (Hatteras)
 
-- E0294 third round (submitted 08:25-08:34Z Dec 15, 5-day limit, 8G, 1 CPU;
-  end ~Dec 20 08:25-08:34Z): f* 0.84 176625 (from A1076), 0.74 176626 (A1077),
-  0.65 176627 (A1078), 0.57 176628 (A1079), 0.50 176629 (A1080), 0.44 176630
-  (A1081), 0.38 176631 (A1082), 0.33 176632 (A1083), 0.30 176635 (A1084),
-  0.27 176637 (A1085). Output $ROBOROBO_OUT/loop. Resumed at: 0.84 5.3 down
-  c0; 0.74 4.65 down c19; 0.65 4.65 c1; 0.57 4.6 c15; 0.50 4.6 c8; 0.44 4.65
-  c12; 0.38 4.6 c2; 0.33 4.55 c16; 0.30 4.55 c11; 0.27 4.55 c7.
-- At the limit: continue again the same way (input <its artifact>:out/loop,
-  same command; the copy step refuses if $ROBOROBO_OUT/loop exists), under
-  E0294; submit script pattern in the Dec 15 run (read each job record's
-  command[2], swap the input). Then survey jobs: `program submit --host
-  hatteras --experiment E0294 --time 4:00:00 --mem 4G --cpus 1 --input
-  A<art>:out/loop -- bash -c 'uv run python tools/l0013_phase_survey.py
-  $ROBOROBO_OUT/E0294-survey-grapenuts-F.json grapenuts:F=$ROBOROBO_IN/loop'`
-  (~10 s each); combine as evidence/E0294-survey-2026-12-15.json.
+- E0294 fourth round (submitted 08:36-08:46Z Dec 20, 5-day limit, 8G, 1 CPU;
+  end ~Dec 25 08:36-08:46Z): f* 0.84 180596 (from A1100), 0.74 180598 (A1101),
+  0.65 180600 (A1102), 0.57 180601 (A1103), 0.50 180602 (A1104), 0.44 180603
+  (A1105), 0.38 180604 (A1106), 0.33 180606 (A1107), 0.30 180609 (A1108),
+  0.27 180610 (A1109). Output $ROBOROBO_OUT/loop. Resumed at: 0.84 4.65 down c9;
+  0.74 2.1 down c18; 0.65 4.65 c17; 0.57 4.65 c1; 0.50 4.6 c16; 0.44 4.7 c11;
+  0.38 4.6 c6; 0.33 4.6 c1; 0.30 4.55 c23; 0.27 4.55 c15.
+- At the limit: continue again the same way: for each ended job,
+  `program submit --host hatteras --experiment E0294 --time 5-00:00:00 --mem 8G
+  --cpus 1 --input <artifact>:out/loop --tree
+  grapenuts=/Users/bizon/Projects/experiments/sequel-data/grapenuts:6424052 -- bash -c "<record command[2]>"`
+  (the copy step refuses if $ROBOROBO_OUT/loop exists). Then survey jobs:
+  `program submit --host hatteras --experiment E0294 --time 4:00:00 --mem 4G
+  --cpus 1 --input A<art>:out/loop -- bash -c 'uv run python
+  tools/l0013_phase_survey.py $ROBOROBO_OUT/E0294-survey-grapenuts-F.json
+  grapenuts:F=$ROBOROBO_IN/loop'` (~10 s each); combine as
+  evidence/E0294-survey-<date>.json (sources with sha256, as Dec 20).
 - The service records ended jobs on main while the run works: merge main
   into line/L0029 after committing your own job records.
 - Earlier rounds: E0274 168196-168213 ended Dec 10; E0294 168924,
-  168936-168944 ended Dec 15 (A1076-A1085).
+  168936-168944 ended Dec 15 (A1076-A1085); 176625-176637 ended Dec 20
+  (A1100-A1109).
 
 ## Next
 
-1. Dec 20 run (started by the E0294 jobs ending ~08:25-08:35Z; fallback timer
-   ~10:30Z): `program jobs` records the ten artifacts. Continue each loop
-   again (input <artifact>:out/loop, same command as each job record's
-   command[2]) under E0294; survey jobs next to the data; combine as
-   evidence/E0294-survey-2026-12-20.json; rerun the reports once on the
-   final state (mirror_report, up_down, spring_gap, hold_trend, limit loss).
-2. With the surveys: tools/l0029_band_up_down.py; set the band-variance ratio
-   and k_peak beside cost / springs / collisions ratios at f* 0.84 (Gamma 5.3
-   to 4.7) and f* 0.74 (4.85 to 2.5). Does the pattern differ where cost
-   differs (0.74 dearer 4.55-4.7, 0.84 equal at 4.7)? Use "unpatterned"/
-   "weak squares" (T0131), never "flat", above 0.002.
-3. Relabel 0.33's 4.55 step, redraw the pinned plot (tools/l0029_phase_diagram.py).
-4. f* 0.74 enters Gamma 2.3 and below (flat-layer steps, priced dearest) in
-   the next round: watch its cost per cycle and save gaps; D0289/D0294 give
-   the sub-cycle checkpoints already in use.
-5. Height maps of the box-wide wave (f* 0.44, 0.74) with
-   tools/pattern_shape.py --png-dir as a job on an artifact: a kink (term
-   T0072) between regions landing on alternate cycles?
+0. Dec 20 ~10:34Z (the Dec 19 fallback timer, can't be cancelled): only
+   check that all ten fourth-round jobs saved past their resume point
+   (save_snapshot); write a short summary sessions/2026-12-20-L0029-2.json; stop.
+1. Dec 21 ~09:00Z timer: daily report from the mirror (progress, up_down,
+   spring_gap, hold_trend, residual_split, save_snapshot, limit_outlook,
+   cpu_window). Check every loop saved past its resume point (only 0.74
+   confirmed at end of the Dec 20 run).
+2. f* 0.84 coming down below 4.65: does band variance reach the way up's
+   (0.68 at 4.65, rising below) or stay below it? Lag vs second state: compare
+   the growth per step coming down with the way up's growth near 5.0; a
+   layer still growing at the end of each 25-cycle step means lag.
+3. f* 0.74 below Gamma 2.1 (flat-layer steps, priced dearest): cost per
+   cycle and audit miss (residual_split); blocker only if springs-counted
+   residual grows faster than the cost or any gain appears.
+4. At the Dec 25 limit: continue, survey, redraw pinned plot.
+5. Kink: compare with the nudge and baseline passes (L0015, L0016) at the
+   same f*/Gamma (proposed, not asked).
 6. Open questions to Chris: step length in the slow stretch (Dec 7; default
    keep 25); the "hold" alias on the clusterlifter term (Dec 10; default:
    leave it, say "Gamma step"/"step" in this line). Don't re-ask.
-7. Proposed (not asked): timing split of a costly cycle (quote single costly
-   cycles from tools/l0029_cycle_share.py, not the mean); compare the
-   unpatterned-by-4.5 split with the nudge and baseline passes.
-8. State is 399 words: trim at next update (drop the 7.0-turn lag sentence
-   or the paper-points clause if space is needed). Budget note: quote the
-   check's figure and the line's own job CPU (outcomes only count).
+7. Budget: quote the check's figure and the line's own job CPU (outcomes
+   only count). Keep the state near 340 words.
 
 ## Notes
 
