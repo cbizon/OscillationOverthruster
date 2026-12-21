@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-21",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Every number I checked reproduces from files that match their recorded checksums, and all five loops really did resume from their saves. The run was right to correct my last review: the engine's collision counter carries over from one step to the next. So the f* 0.50 cycle running at Gamma 4.65 had about 450,000 collisions per sphere at the limit, not the 1.28 million I reported, and it is below both finished expensive cycles. One thing Chris should know: at f* 0.33 (Gamma 4.85 coming down), the expensive cycles are getting more expensive (about 262,000, then 442,000, then at least 487,000 collisions per sphere for the unfinished fifth cycle), and neither the summary nor the state says so.",
+  "findings": [
+    {
+      "title": "At f* 0.33 the expensive cycles are growing, and the run does not say so.",
+      "detail": "The f* 0.33 loop at Gamma 4.85 coming down alternates expensive and cheap cycles, as f* 0.50 does at 4.65. Its two finished expensive cycles had about 262,000 and 442,000 collisions per sphere. The unfinished fifth cycle had about 487,000 at the limit, using the run's own corrected rule (the running total minus the finished cycles minus the total carried from the previous step). So each expensive cycle has cost more than the one before. The summary lists these numbers, but it calls the fifth cycle only \"a dear one\". The run made a point of checking for this growth at f* 0.50, where it is absent. The state's sentence on expensive cycles mentions only f* 0.50. As at f* 0.50, the expensive cycles at f* 0.33 are the ones where the layer loses energy: in the audit, its energy falls by about 40,000 to 59,000 units and collisions between spheres lose about 830,000 to 1,000,000. This holds in each one.",
+      "action": "At the next reading of f* 0.33, record what the fifth cycle ends at. If it ends above 442,000, say in the state that the expensive cycles grow at f* 0.33 but not, so far, at f* 0.50, and make the estimate of jobs this step needs allow for that growth."
+    }
+  ],
+  "checked": [
+    "The carry rule holds: in all 84 step summaries of the f* 0.50 loop in the mirror, the collision total only ever rises from step to step, while CPU time restarts at each step. On the four finished steps the run checked, the running total equals the previous step's total plus the step's own audit, exactly.",
+    "My last review's 1.28 million for f* 0.50's running sixth cycle left out the 826,000 carried from the Gamma 4.55 step. The run's figures are right: about 452,000 at the limit and about 631,000 twelve and a half CPU-hours later, below the finished expensive cycles (about 968,000 and 1,013,000).",
+    "The job estimate for f* 0.50 reproduces. Finished cycles hold about 82% of the step's own collisions, so about 137 CPU-hours, or 27 a cycle. The 20 cycles left then need about 550 CPU-hours, a little over three 7-day jobs. The run calls this an estimate and says it rests on CPU following collisions.",
+    "The state now says the expensive cycles are the ones where the layer gives back the energy gained in the cycle before, as my last review asked. The f* 0.50 audit bears this out: about minus 17,000 to minus 18,000 in expensive cycles against plus 18,000 in cheap ones.",
+    "The plan now says eight loops, and this run's ledger records are stamped 21:09Z, before its recorded end.",
+    "The five step summaries and job logs copied at the limits match their recorded checksums. The save ages (2.6 to 19.6 minutes) agree with the summaries' last write times and the jobs' cancel times.",
+    "Each of the five continuations is on the same step with the same number of finished cycles, one more save, about 20 CPU-minutes past the old total, and no energy gains or audit failures.",
+    "The five ended jobs' records each give about 168 CPU-hours and a time-limit stop, with an artifact recorded for each.",
+    "The Gamma 4.6 crawl figures match the progress notes. f* 0.38 went from phase at least 0.878 to at least 0.889, and f* 0.30 from 0.905 to 0.913, both under a hundredth of a cycle a day. f* 0.38 has 336 CPU-hours of its own (425 for the step minus the 89 it resumed with). The running cycles had about 5.5 million collisions per sphere (f* 0.38) and 5.3 million (f* 0.30).",
+    "No claims were proposed or changed, and none of this line's claims is under challenge. The service started the run for job ends, with no instruction and no items asked. All its work went to those jobs and to my last review.",
+    "The state still has six statements, rewritten as a whole, and its plan holds no questions.",
+    "program check passes, and the latest approval is from Dec 2. tmp/ is empty, and the data folder holds 4.5 GB of its 15 GB limit. Nothing was written outside the allowed folders except the harness's own files and the uv cache."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started within a minute of its scheduled time and ended after about 38 minutes, most of it spent usefully waiting for the later jobs to end and for the continuations' first saves. It used seconds of local CPU, and the machine limited nothing.",
+    "discrepancies": [
+      "The last commit is at 21:12:32Z, two minutes after the recorded end of 21:10:28Z.",
+      "Free disk is 36 GB (df), under the 40 GB floor, as the run reported and recorded in its disk blocker (B0023). The space is used outside the program."
+    ]
+  }
+}
