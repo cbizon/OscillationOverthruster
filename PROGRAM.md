@@ -298,6 +298,17 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0015 (nudge fast pass): f\* 0.50 continued past its 7-day limit at Gamma 4.65, where every other cycle costs about a million collisions per sphere (ran Dec 21 07:49Z, started by the service: job end)
+
+- The f\* 0.50 loop (continued past its frozen 4.6 step, E0295) hit the cluster's 7-day limit at Gamma 4.65 going up:
+  5 of 25 cycles in 167 CPU-hours, every other cycle about a million collisions per sphere, the others under 50,000;
+  save 1.9 minutes old, no slow stretch, no energy gain or audit failure (`evidence/E0295/limit-20261221.json`).
+  Continued from its own artifact as a new 7-day job.
+- Checker's Dec 20 points written into the line's state: f\* 0.84's weak way down (Gamma 4.0 to 4.45) follows the skipped
+  frozen 4.55 step and nothing above 4.5 has snapshots; with friction at the nudge's own size the unmodified engine stopped
+  in all ten slow loops (nine between Gamma 4.0 and 4.4, one on its first step, E0073).
+- Summary: `sessions/2026-12-21-L0015.json`.
+
 ### L0029 (fast pass, grapenuts), six of ten loops saved past their restart; at f\* 0.84 coming down the swapping wave does not regrow within a step (ran Dec 20 11:11Z, started by the service: fallback timer)
 
 Session summary: `sessions/2026-12-20-L0029-3.json`. Nothing to collect: the Dec 20 limit had been collected at 08:34Z. All ten loops running; f\* 0.84, 0.74, 0.65, 0.57, 0.44 and 0.27 have saved past where they resumed, and the other four are inside their usual 7 to 22 CPU-hour cycle (`evidence/E0294-save-check-2026-12-20-3.json`).

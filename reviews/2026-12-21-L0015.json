@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-21",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Every number it reports reproduces from files that match their recorded checksums, the f* 0.50 loop really did resume from a save two minutes old, and both points from my last review were answered as asked. One thing Chris should know: the 167 CPU-hours at Gamma 4.65 include an unfinished sixth cycle that already has about 1.28 million collisions per sphere, more than either finished expensive cycle (about 0.97 and 1.01 million). So the cost there may still be growing, and the run's \"about 33 CPU-hours a cycle, about four more 7-day jobs\" mixes finished and unfinished work.",
+  "findings": [
+    {
+      "title": "The sixth cycle at Gamma 4.65, which was still running at the limit, already has more collisions than any finished cycle, and the summary and state do not say so.",
+      "detail": "The step's summary keeps a running total of collisions per sphere divided by the number of finished cycles. At the limit it read about 667,000 times five cycles, which is about 3.33 million. The five finished cycles in the audit add up to about 2.05 million, so the unfinished sixth cycle already had about 1.28 million collisions per sphere. That is about a quarter more than either finished expensive cycle (about 968,000 and 1,013,000). After the restart it added only about 4,800 more in 20 CPU-minutes. The run's \"5 of 25 cycles in 167 CPU-hours\" (in the state too) and its \"about 33 CPU-hours a cycle, so about four more 7-day jobs\" divide CPU time that includes this unfinished cycle by the finished cycles. If CPU time follows collisions, the five finished cycles took roughly 100 CPU-hours and the sixth roughly 65 so far. That is my estimate: no CPU time per cycle is recorded. The summary's \"the cycle now running is an expensive one\" is right, and the cycle is in fact the longest yet.",
+      "action": "At the next reading of this loop, split the step's CPU and collisions into finished cycles and the running one: collisions from the running total minus the audit's sum, and CPU from the change in step CPU between readings. Say in the state whether the expensive cycles are growing, and redo the estimate of how many jobs the step needs from the finished cycles only."
+    },
+    {
+      "title": "The audit the run copied already shows what the alternating cost goes with, and the state still calls it wholly untested.",
+      "detail": "In the energy audit for Gamma 4.65, the cheap cycles (1, 3, 5) each raise the layer's energy by about 18,000 units and the expensive ones (2, 4) lower it by about the same amount. The plate does about six times more work in an expensive cycle (about 122,000 against 20,000), and collisions between spheres lose about seventy times more energy (about 113,000 against 1,600). So the layer itself alternates from cycle to cycle, gaining energy in one and giving it back in a hard landing in the next. The dense landings are where the million collisions per sphere go. The state's \"Whether that cost is physics or the nudge is untested\" still holds for the size of the cost. But the alternation itself is in the layer's motion, not only in the bookkeeping.",
+      "action": "When the state is next rewritten, say that the expensive cycles are the ones where the layer loses its energy (the audit's energy change and the collisions' energy loss), and keep \"untested\" for whether a million collisions per sphere in such a cycle is physical."
+    },
+    {
+      "title": "The line's plan says \"Seven loops run on\" but then lists eight.",
+      "detail": "The new next lists five loops of the main nudge job, f* 0.27, f* 0.44 and f* 0.50. That makes eight, which agrees with the progress table and with the summary's \"eight loop jobs on Hatteras\". Also, the line's new note and update are stamped 08:30Z, after the run's recorded end (08:18:54Z) and after its commit (08:21Z).",
+      "action": "Say eight in the next rewrite of next. Stamp ledger records with the time they were written."
+    }
+  ],
+  "checked": [
+    "The copied step summary and job log match the checksums recorded in the evidence and the files in the cluster mirror.",
+    "The five per-cycle collision counts (188, about 968,000, about 25,000, about 1,013,000, about 49,000) are exactly the audit's values. All five cycles pass the energy audit with no energy gains, and the worst residual is about five parts in a hundred billion.",
+    "\"Save 1.9 minutes old\" holds: the summary was last written at 07:33:55Z, it is written with each 20-CPU-minute save, and the job was cancelled at 07:35:47Z.",
+    "The continuation resumed and did not restart: the new job's mirror shows the same step with five cycles, one more save (495), CPU 20.3 minutes past the old total, and no audit failures.",
+    "The ended job's record gives 168.0 CPU-hours, a time-limit stop after 7 days, and the artifact the continuation used as input.",
+    "The new wording on the baseline with friction is right, and better than my last review's. The unmodified engine's outcome (E0073) records that f* 0.27 failed on its first step at Gamma 3.0, so only nine of the ten loops stopped between Gamma 4.0 and 4.4. My \"all ten\" repeated that outcome's own loose sentence.",
+    "The state now says that f* 0.84's weak way down follows the skipped frozen step and the restart from Gamma 4.6, and that nothing above 4.6 (4.5 going up) has snapshots, as asked. The proposed fixed-Gamma test now starts from the Gamma 4.6 down state too.",
+    "The job limit times listed for the other loops match the progress table (f* 0.33, 0.38, 0.65, 0.74 and 0.30 from 20:16 to 20:41Z on Dec 21, f* 0.27 on Dec 22, f* 0.44 on Dec 26, f* 0.50 on Dec 28).",
+    "The state still has six statements, was rewritten as a whole, and its next holds no questions.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge. The service started the run for a job end, with no instruction and no Asked items. All of its work went to that job and to my last review's points.",
+    "program check passes, and the latest approval is from Dec 2. tmp/ is empty, and the data folder holds 4.5 GB of its 15 GB limit. Nothing was written outside the allowed folders apart from the harness's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The service started the run eight minutes after the job's end was recorded, and it ended in about half an hour. About 20 of those minutes went to waiting, usefully, for the new job's first save. It used seconds of local CPU, and the machine limited nothing; the line now waits on its loops' job limits.",
+    "discrepancies": [
+      "The commit is at 08:21Z and the ledger records are stamped 08:30Z, both after the recorded end of 08:18:54Z.",
+      "Free disk is 39,323 MiB (38.4 in df's binary units), below the 40 GB floor, as the run reported. The question about it to Chris is still open."
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+ "date": "2026-12-21",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because the f* 0.50 loop's cluster job hit its 7-day limit. The loop stood at Gamma 4.65 going up, five of its 25 cycles done in 167 CPU-hours. Every other cycle there costs about a million collisions per sphere, and the cycles between cost under 50,000. It was continued from a save two minutes old and has been seen resuming. The checker's two points from Dec 20 went into the line's state as wording.",
+ "experiments": [
+  {
+   "experiment_id": "E0295",
+   "question": "Where did the f* 0.50 loop stand when its cluster job hit the 7-day limit, and does the continuation pick up from its save?",
+   "what_was_done": "Read the running step's summary and per-cycle audit from the ended job's mirror, using the same limit script as before, and kept copies in the evidence. Continued the loop from the job's own output as a new 7-day job, then watched until its first save.",
+   "result": "The loop is at Gamma 4.65 going up (the frozen 4.6 step was skipped earlier). It has five of 25 cycles done and 167.3 CPU-hours spent in the step. Collisions per sphere by cycle: 188, about 968,000, about 25,000, about 1,013,000, and about 49,000, so the expensive cycles alternate. The cycle now running is an expensive one. The last save was 1.9 minutes old when the job was stopped. No slow stretch was recorded in the step, and there were no energy gains or audit failures. The new job saved for the first time at 08:17 UTC: same step, still five cycles, one more save, and 20 CPU-minutes added to the old total.",
+   "takeaway": "Almost nothing was lost at the limit, and the continuation resumed from where the job stopped. At about 33 CPU-hours a cycle, the 20 cycles left at Gamma 4.65 need about four more 7-day jobs, unless the cost changes. Unlike Gamma 4.6, cycles here do finish."
+  }
+ ],
+ "claims_changed": [],
+ "checker_findings_answered": [
+  {
+   "finding": "f* 0.84's weak way down sits right after the loop's frozen step at Gamma 4.55 was skipped, and neither the summary nor the state says so.",
+   "response": "The state now says that the weak stretch from Gamma 4.0 to 4.45 comes right after the skip (a restart from 4.6 straight to 4.5). It also says that neither way has snapshots above 4.6 (above 4.5 going up), so where the two ways part is unknown. The wording slip is noted: going down, Gamma 4.0 to 4.1 is labelled mixed and squares start at 4.15. The proposed fixed-Gamma test now starts from the saved Gamma 4.6 down state as well (see proposed directions)."
+  },
+  {
+   "finding": "The state leaves out that at the nudge's own size all ten slowly ramped loops of the unmodified engine with friction stopped short of 4.5.",
+   "response": "Added to the state's last statement, narrowed to what that experiment's outcome records. Nine of the ten loops stopped on the way up between Gamma 4.0 and 4.4, on an overlap, a freeze or the old CPU cap. The tenth (f* 0.27) failed on its first step at Gamma 3.0 (E0073)."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Run f* 0.84 for many more cycles at fixed Gamma, from three saved states: the way down at Gamma 4.6 (the state the loop restarted from after skipping its frozen step), the way down near 4.2, and the way up at the same Gamma. Check whether the weak pattern and the strong mixed pattern each persist.",
+   "rationale": "This is the largest up-down difference the line has found. Holding Gamma fixed separates a lag behind the ramp from two different states at the same drive. Starting from 4.6 also covers the stretch the skip jumped over (checker, Dec 20). It belongs to the hysteresis line rather than this fast pass."
+  },
+  {
+   "direction": "Replay the f* 0.44 overlap from its kept save on the node type that ran it.",
+   "rationale": "It would show whether the nudge's one overlap, which came after a long crawl, is the same failure as the unmodified engine's overlaps near the turn of the cycle."
+  },
+  {
+   "direction": "Make the up-versus-down cost table for f* 0.57, as was made for f* 0.84.",
+   "rationale": "It would show whether the expensive alternate cycles go with the drive or with the direction of the ramp."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 0.01,
+   "limit": 10000,
+   "note": "From program check (counts only written outcomes). Eight loop jobs on Hatteras use eight cores around the clock, about 1,350 CPU-hours a week: below 50%. The ended job used 168.0 CPU-hours."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.01,
+   "limit": 100,
+   "note": "Only reading scripts of seconds ran locally."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022",
+  "B0023"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-21T07:41:30Z",
+  "actual_start": "2026-12-21T07:49:37Z",
+  "ended": "2026-12-21T08:18:54Z",
+  "interruptions": [],
+  "interruptions_note": "Linux host: pmset not available. About 20 minutes were spent waiting for the new job's first save. No stall.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local scripts only (seconds each), timed by their run times.",
+  "cores_available": 2,
+  "cores_note": "/proc/loadavg 2.79 2.96 2.93 at the start; pod quota 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 39.5,
+   "end": 38.4
+  },
+  "disk_note": "df -h showed 39 GiB free at the start. At the end, 39,324 MiB were free (38.4 GiB, 41.2 decimal GB), against the 40 GB floor (B0023). sequel-data held 4.5 GB at both ends; this run added only small evidence copies in git, so the drop came from elsewhere on the shared disk. Applying the default of the open disk question: carry on while this program's data stays small.",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Six nudge loops on Hatteras: f* 0.30, 0.33, 0.38, 0.65 and 0.74 reach their limits about Dec 21 20:16 to 20:41Z; f* 0.27 (job 176872) about Dec 22 20:22Z."
+   },
+   {
+    "experiment_id": "E0295",
+    "reason": "The f* 0.50 continuation (job 182441); limit about Dec 28 07:53Z."
+   },
+   {
+    "experiment_id": "E0296",
+    "reason": "The f* 0.44 continuation (job 179296); limit about Dec 26 13:57Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
