@@ -298,6 +298,19 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0015 (nudge fast pass): five loops continued past their 7-day limits; Gamma 4.6 cycles still crawling (ran Dec 21 20:32Z, started by the service: job end)
+
+- f\* 0.30, 0.33, 0.38, 0.65 and 0.74 hit the cluster's 7-day limit between 20:18 and 20:42Z; saves 2.6 to 19.6 minutes
+  old, no energy gain or audit failure (`evidence/E0291/limit-20261221.json`, `limit-20261221b.json`). All five continued
+  from their own artifacts and seen saving on (`evidence/E0291/resume-check-20261221.json`, `-b`).
+- Still unfinished at Gamma 4.6 going up: f\* 0.38's restarted cycle (336 CPU-hours own, phase at least 0.889) and
+  f\* 0.30's third cycle (phase at least 0.913), each over five million collisions per sphere in that cycle.
+- Correction to the checker's Dec 21 review: a step's running collision total carries the previous step's; without it
+  f\* 0.50's running Gamma 4.65 cycle had about 452,000 collisions per sphere at its limit, below the finished dear
+  cycles (`evidence/L0015-running-cycle-20261221.json`, new `tools/l0015_running_cycle.py`). About three more 7-day jobs
+  for that step, estimated from finished cycles.
+- Summary: `sessions/2026-12-21-L0015-2.json`.
+
 ### L0015 (nudge fast pass): f\* 0.50 continued past its 7-day limit at Gamma 4.65, where every other cycle costs about a million collisions per sphere (ran Dec 21 07:49Z, started by the service: job end)
 
 - The f\* 0.50 loop (continued past its frozen 4.6 step, E0295) hit the cluster's 7-day limit at Gamma 4.65 going up:
