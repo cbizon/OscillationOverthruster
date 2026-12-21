@@ -537,13 +537,43 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   until a boundary measure that works at a third of a diameter shows a sharp
   edge. Line records stamped from the clock (11:15:05Z). State 394 words.
 
+- Dec 21 09:10Z run (service timer, daily report; summary
+  sessions/2026-12-21-L0029.json): all ten RUNNING. Reports 2026-12-21:
+  progress, up-down, spring-gap, hold-trend, residual-split, save-snapshot
+  (a, b-f), limit-outlook (95 h: yes 0.84 0.74 0.65 0.44; uncertain 0.50; no
+  0.57 0.38 0.27; 0.33 0.30 not priced), cpu-week (1,676.6 h, 16.8%).
+  - New tools/l0029_step_cycles.py -> evidence/E0294-step-cycles-084-2026-12-21.json:
+    0.84 expensive-cycle springs made, first3 -> last3: up 4.65 113.0M ->
+    113.4M (x1.00), up 4.7 x0.97; down 4.75 53M -> 66M (x1.24), 4.7 82M ->
+    117M (x1.43), 4.65 (19 cyc) 144M -> 179M (x1.24); down 4.65 last3 / up
+    4.65 = 1.58. Cost down/up at 4.65 1.6 (balanced). Pattern unknown until
+    fields (Dec 25). Contacts at down 4.7's end ~ up's, yet band variance was
+    0.116 vs up's higher: contacts don't track band variance one for one.
+  - 0.74: 2.1 686 s/cycle, 2.05 960, 2.0 1,994, 1.95 3,913 (2 cyc). Referee
+    miss 12.8 -> 14.6 -> 17.7 -> 17.5%; springs-counted 2.48e-4 -> 3.02e-4
+    -> 3.96e-4 -> 3.91e-4 (x1.6 from 2.1 to 2.0 vs cost x2.9): no blocker, no gains.
+  - Checker Dec 20-3 finding 1 (silent loops): all four saved past resume
+    (0.30 now step 4.6, 0.33 4.6 c1 cpu 107,604, 0.38 c8, 0.50 c17). New
+    tools/l0029_save_gaps.py over six syncs 09:11-10:20Z ->
+    evidence/E0294-save-gaps-2026-12-21.json. CPU min between consecutive
+    saves: 0.84 36-37, 0.74 15-28, 0.44 34-38, 0.65 88, 0.57 117, 0.50 138,
+    0.30 139. No save by 10:20Z: 0.33 163 min, 0.27 133, 0.38 115. Mean
+    expensive-cycle frame (1/32) 9-69 min; 0.33's gap = 3.5x its mean
+    expensive frame (frame cost bunched). Engine saves only at frame
+    boundaries (grapenuts scripts/sequel_long_contact.py save_inside_cycle),
+    so lost work on a stop can be > 2.7 h. Proposed (not done): save by CPU
+    time inside a frame.
+  - B0023 update: home disk 41.2 GB = 38.4 GiB free.
+  - Timer Dec 22 ~09:00Z.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 fourth round (submitted 08:36-08:46Z Dec 20, 5-day limit, 8G, 1 CPU;
   end ~Dec 25 08:36-08:46Z): f* 0.84 180596 (from A1100), 0.74 180598 (A1101),
   0.65 180600 (A1102), 0.57 180601 (A1103), 0.50 180602 (A1104), 0.44 180603
   (A1105), 0.38 180604 (A1106), 0.33 180606 (A1107), 0.30 180609 (A1108),
-  0.27 180610 (A1109). Output $ROBOROBO_OUT/loop. Resumed at: 0.84 4.65 down c9;
+  0.27 180610 (A1109). Output $ROBOROBO_OUT/loop. All ten seen saving past
+  their resume point by Dec 21 09:11Z. Resumed at: 0.84 4.65 down c9;
   0.74 2.1 down c18; 0.65 4.65 c17; 0.57 4.65 c1; 0.50 4.6 c16; 0.44 4.7 c11;
   0.38 4.6 c6; 0.33 4.6 c1; 0.30 4.55 c23; 0.27 4.55 c15.
 - At the limit: continue again the same way: for each ended job,
@@ -564,19 +594,23 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Dec 21 ~09:00Z timer: daily report from the mirror (progress, up_down,
+1. Dec 22 ~09:00Z timer: daily report from the mirror (progress, up_down,
    spring_gap, hold_trend, residual_split, save_snapshot, limit_outlook,
-   cpu_window). Check 0.30, 0.33, 0.38, 0.50 saved past their resume point
-   (the other six confirmed Dec 20 11:14Z). Cut the state to ~340 words
-   (statement 1 is the longest). Stamp line records from the clock.
+   cpu_window, step_cycles for f* 0.84's down steps vs up, save_gaps with
+   `date -u` taken right before each `program jobs`). Stamp line records
+   from the clock.
 2. f* 0.84 coming down below 4.65: does band variance reach the way up's
-   (0.68 at 4.65, rising below) or stay below it? Lag vs second state: run
-   kink_check + kink_split on each finished down step (fetch fields from the
-   artifact at the limit, or as a job) and compare the alternating part
-   within the step (first10 vs last10) and with the way up's at the same Gamma.
-3. f* 0.74 below Gamma 2.1 (flat-layer steps, priced dearest): cost per
-   cycle and audit miss (residual_split); blocker only if springs-counted
-   residual grows faster than the cost or any gain appears.
+   (0.68 at 4.65, rising below) or stay below it? Contacts in expensive
+   cycles now rise within and across down steps (1.24-1.43x within a step,
+   4.65 at 1.6x the way up's): the fields at the Dec 25 limit decide whether
+   the pattern rises with them. Run kink_check + kink_split on each finished
+   down step and compare with the way up's at the same Gamma.
+3. f* 0.74 below Gamma 1.95 (flat-layer steps): cost per cycle roughly
+   doubles each 0.05 step (0.55 h at 2.0, 1.1 h at 1.95); audit miss with
+   springs counted 4e-4, growing slower than the cost. Blocker only if
+   springs-counted residual grows faster than the cost or any gain appears.
+   At about 1 h a cycle and doubling, 1.9 to 1.7 may take days a step:
+   price them at the next report.
 4. At the Dec 25 limit: continue, survey, redraw pinned plot.
 5. Kink: compare with the nudge and baseline passes (L0015, L0016) at the
    same f*/Gamma (proposed, not asked).

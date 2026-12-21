@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-21",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's timer for the daily report on the ten grapenuts loops running on Hatteras. All ten are running and every one has saved since its restart. Coming down at f* 0.84, the contacts in each expensive cycle keep growing within and across steps, to 1.6 times the way up's at Gamma 4.65, but whether the pattern grows back can be seen only in the height fields at the Dec 25 limit. Saves inside a cycle came 1.5 to more than 2.7 hours apart at seven of the eight climbing loops, not every 20 minutes as set.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Coming down at f* 0.84 below Gamma 4.7, is the layer moving back toward the way up's state?",
+   "what_was_done": "Compared the spring contacts made and collisions per sphere in each expensive cycle of the steps coming down at Gamma 4.75, 4.7 and 4.65 with the steps going up at 4.7 and 4.65, from the job mirror.",
+   "result": "Going up, the contacts in an expensive cycle stayed level through each step. Coming down they rise through every step, by about a quarter at 4.75, about two fifths at 4.7 and about a quarter at 4.65 (nineteen of twenty-five cycles so far), and each step starts above the last one's start. At 4.65 the last three expensive cycles made about 1.6 times as many contacts as the way up's, and a cycle costs 1.6 times as much.",
+   "takeaway": "Something in the layer keeps growing coming down, but contacts are not the pattern: at 4.7 the contacts by the end of the step matched the way up while the pattern strength stayed below the cut-off. The height fields at the Dec 25 limit will tell. Evidence: evidence/E0294-step-cycles-084-2026-12-21.json, evidence/E0294-up-down-2026-12-21.json."
+  },
+  {
+   "experiment_id": "E0294",
+   "question": "At f* 0.74 below Gamma 2.1, does the cost or the energy audit's miss grow out of hand?",
+   "what_was_done": "Read the cost per cycle and the audit with and without the spring contacts' own losses for each step from 2.1 down to 1.95.",
+   "result": "A cycle cost about eleven minutes of CPU at 2.1, sixteen at 2.05, thirty-three at 2.0 and sixty-five at 1.95 (two cycles so far). The referee's audit misses by thirteen to eighteen percent, all losses; with the spring contacts' losses counted the leftover is 2.5 to 4 parts in ten thousand. From 2.1 to 2.0 it grew 1.6 times while the cost grew 2.9 times. No cycle gained energy.",
+   "takeaway": "No blocker: the leftover grows more slowly than the cost. The remaining steps down to 1.7 may take a day or more each if the doubling goes on. Evidence: evidence/E0294-residual-split-2026-12-21.json, evidence/E0294-progress-2026-12-21.json."
+  },
+  {
+   "experiment_id": "E0294",
+   "question": "Have the four loops that had not saved by yesterday's check (f* 0.30, 0.33, 0.38, 0.50) saved since, and how far apart do saves come?",
+   "what_was_done": "Synced the mirror six times between 09:11 and 10:20Z and recorded each loop's newest save time and CPU, with a new tool that turns these into gaps between saves.",
+   "result": "All four had saved by 09:11Z. Between consecutive saves seen, f* 0.84, 0.74 and 0.44 took fifteen to thirty-eight minutes of CPU, but f* 0.65 took eighty-eight, 0.57 one hundred and seventeen, and 0.50 and 0.30 about one hundred and thirty-nine. At 10:20Z f* 0.33 had not saved for one hundred and sixty-three minutes, f* 0.27 for one hundred and thirty-three, and f* 0.38 for one hundred and fifteen.",
+   "takeaway": "The engine saves inside a cycle only when one of the cycle's thirty-two recorded frames ends, and at the climbing loops one frame of an expensive cycle can run more than three times as long as the average one, so a stop can lose nearly three hours. Saving by CPU time inside a frame is proposed. Evidence: evidence/E0294-save-gaps-2026-12-21.json and the save snapshots of 2026-12-21."
+  }
+ ],
+ "claims_changed": [],
+ "checker_findings_answered": [
+  {
+   "finding": "The run said the four silent loops were not due to save because a cycle takes 7 to 22 CPU hours, but the engine saves inside a cycle every 20 CPU minutes, so their silence is unexplained.",
+   "response": "Agreed, the reason was wrong. All four have since saved. Measured over six syncs: saves come only at a recorded frame, and seven of the eight climbing loops went 1.5 to more than 2.7 hours between saves, up to 3.5 times the average frame of an expensive cycle, so the cost is bunched within the cycle. Saves inside a cycle don't keep lost work under 30 minutes at these loops; a save by CPU time inside a frame is proposed (evidence/E0294-save-gaps-2026-12-21.json). Progress note corrected."
+  },
+  {
+   "finding": "The state is shorter but still longer than the last review asked for.",
+   "response": "Statement 1 shortened, but this run added the f* 0.84 contact growth and the save gaps, so the state is 386 words. Of the cost statements, the next run keeps only the one with news."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Let grapenuts save inside a frame after a set CPU time, not only at the next of the 32 recorded frames, and use it from the next round of jobs at the Dec 25 limit.",
+   "rationale": "Seven of the eight climbing loops now go 1.5 to more than 2.7 hours between saves, against the program's rule of losing less than about 30 minutes on a stop. A save in the middle of a frame needs the resume to carry on to that frame's end, and a bitwise resume test like the earlier one."
+  },
+  {
+   "direction": "Write one cycle's energy flows term by term in grapenuts, as a short job at one step, to find the leftover of 1e-5 to 4e-4 that remains in the audit with the spring contacts counted.",
+   "rationale": "Any later claim for grapenuts needs a clean audit. The leftover is all losses and now grows as f* 0.74 goes below Gamma 2.1, so one cycle at 2.0 would show it largest."
+  },
+  {
+   "direction": "Run a second seed of the f* 0.84 loop through Gamma 5.2 to 4.4 only.",
+   "rationale": "One seed can't tell a second state from slow regrowth, and the growing contacts coming down make regrowth more likely to show within a few steps."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1676.6,
+   "limit": 10000,
+   "note": "This line's Hatteras use over the seven days to 09:14Z Dec 21 (evidence/E0294-cpu-week-2026-12-21.json), 16.8 percent. program check reports 0 percent because it sums only experiment outcomes."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.02,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.5,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 41.2,
+   "limit": 40,
+   "note": "41.2 decimal GB (38.4 GiB) free at start and end; under the floor if GiB is meant (blocker B0023, updated). This run wrote only small files in git."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022",
+  "B0023"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-21T09:10:57Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-21T09:10:57Z",
+  "ended": "2026-12-21T10:25:00Z",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container. About 60 minutes were spent waiting on purpose between mirror syncs to measure save gaps.",
+  "cpu_hours": 0.02,
+  "cpu_hours_note": "Local only: report tools, the frozen engine tests (39 s), six mirror syncs. Nothing was submitted.",
+  "cores_available": 36,
+  "cores_note": "40 processors minus a load average of about 3 to 4 (/proc/loadavg); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 41.2,
+   "end": 41.2
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras until about Dec 25 08:36-08:46Z; a timer starts the Dec 22 report."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
