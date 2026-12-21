@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-21",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This was a timer-started daily report with no Asked items and no claims, and its account can be trusted: every number I recomputed from the mirror matches, and it answered the last review's finding about the silent loops properly, by measuring the gaps between saves. Chris should know two things. First, saves come one and a half to nearly three hours apart at seven of the eight climbing loops, against the program's 30-minute rule; at 10:35Z f* 0.33 had gone about three hours without a save. Second, the run says f* 0.74's remaining steps down to Gamma 1.7 'may take a day or more each', but if the cost keeps doubling each step as measured, the five steps after 1.95 add up to about two months, which bears on the line's own close-at-2.3 option.",
+ "findings": [
+  {
+   "title": "The outlook for f* 0.74 below Gamma 1.95 understates what the run's own doubling implies.",
+   "detail": "A cycle cost about 11 CPU minutes at Gamma 2.1, 16 at 2.05, 33 at 2.0 and 65 at 1.95 (the last from two cycles only; evidence/E0294-progress-2026-12-21.json). The 1.95 step alone is priced at 17 to 25 hours (evidence/E0294-limit-outlook-2026-12-21.json). If the doubling goes on, the steps at 1.9, 1.85, 1.8, 1.75 and 1.7 take about 2, 4, 8, 16 and 32 days, about two months for this one loop before it turns back up. The summary says 'may take a day or more each', which is true but hides the size. The line's closes_when already offers Chris the choice to stop the way down at Gamma 2.3, so this number is what Chris needs to make that choice.",
+  "action": "Once the 1.95 step has finished, price the steps down to 1.7 from its full-step cost and state the total in days in the line's state. If it is more than a few weeks, put the close-at-2.3-or-continue choice to Chris as a question, with that number."
+ },
+  {
+   "title": "'A cycle costs 1.6 times as much' at f* 0.84, Gamma 4.65 coming down is an upper bound, and the evidence gives 1.38 by the other measure.",
+   "detail": "In evidence/E0294-up-down-2026-12-21.json the 1.6 ratio for the running step is marked upper_bound: true. Taken at the previous rate, the same file gives 1.38. Events per sphere in the costly cycles give 1.44. The contact ratio of 1.6 does hold for the last three costly cycles (179 against 113 million spring contacts); over the whole step it is 1.41. The summary's experiment text states the cost ratio flatly.",
+  "action": "Quote the cost ratio as 1.4 to 1.6 until the step finishes, then replace it with the finished step's figure."
+ },
+  {
+   "title": "'At 4.7 the contacts by the end of the step matched the way up' is loose: they ended about an eighth above it.",
+   "detail": "Coming down at Gamma 4.7, the last three costly cycles averaged 117 million spring contacts, against 104 million for the way up's last three (1.13 times). The way up's cycles varied by about ten percent from cycle to cycle, so 'matched' is a stretch but not wrong in direction. The takeaway, that contacts are not the pattern, rests on this. It also rests on the band variance at 4.7 coming down having been read at the end of the step, which the summary does not say.",
+  "action": "When the height fields come back at the Dec 25 limit, compare band variance and costly-cycle contacts cycle by cycle at Gamma 4.7 and 4.65 coming down, not only at the end of each step."
+ },
+  {
+   "title": "The audit test 'the leftover grows more slowly than the cost' compares two unrelated things.",
+   "detail": "At f* 0.74 from Gamma 2.3 to 2.0, the audit leftover with springs counted grew from 1.4 to 4.0 parts in ten thousand. Over the same steps the springs' share of the losses grew from 7.6 to 15 percent (evidence/E0294-residual-split-2026-12-21.json). So the leftover stays at about 0.2 to 0.26 percent of what the springs dissipate, and drifts slowly upward. That points to the springs' bookkeeping as the source, and it is a better reason not to raise a blocker than the comparison with CPU cost, which has no bearing on energy.",
+  "action": "Say in the state or the progress notes that the leftover follows the springs' share of the losses. Use that as the target of the proposed term-by-term audit of one cycle at Gamma 2.0."
+ },
+  {
+   "title": "The state is still 386 words, against the earlier 336 the last review asked for, and its fifth statement mixes cost and saving.",
+   "detail": "The state has six statements (down from 394 words to 386). The run says so itself and plans to keep only the cost statement that has news. The fifth statement carries the climbing loops' cost, f* 0.74's cost and the save gaps in one paragraph.",
+  "action": "At the next update, split or trim the fifth statement, and drop the f* 0.74 up-versus-down comparison from Gamma 6.25 to 3.2 if nothing new bears on it."
+ }
+ ],
+ "checked": [
+  "Rerunning the run's own tool on the mirror reproduces the f* 0.84 costly-cycle contacts exactly. Within each step they rise 1.24, 1.43 and 1.24 times at Gamma 4.75, 4.7 and 4.65 coming down, and stay flat going up (1.00 and 0.97). The cycle-by-cycle series shows a steady climb, not noise: 140 to 180 million at 4.65.",
+  "The step starts rise as stated (53, 82 and 144 million) and go past the way up's level of about 113 million at 4.65. So coming down, the contacts overshoot the way up's level rather than moving back to it, and the summary rightly does not read this as the pattern returning.",
+  "The save-gap figures match their snapshots. Each lower bound comes from a single sync (minutes since the last save), so a save missed between syncs cannot inflate them. Seven climbing loops go 1.5 to more than 2.7 hours between saves; f* 0.44 goes about 35 minutes.",
+  "At my 10:35Z look at the mirror, f* 0.33 had not saved since 07:37Z (about three hours), f* 0.27 since 08:07Z and f* 0.38 since 08:24Z. This is consistent with the run's account and has grown since.",
+  "f* 0.74's cost per cycle (686, 960, 1994 and 3913 CPU seconds from Gamma 2.1 to 1.95), its referee audit miss (13 to 18 percent) and its leftover with springs counted (2.5 to 4 parts in ten thousand) match the evidence. No cycle gained energy.",
+  "The last review's finding on the silent loops was answered with evidence, not assertion: the wrong reason was withdrawn, the four loops were shown to have saved, and a save by CPU time inside a frame was proposed.",
+  "No claims were proposed or changed and no experiment was registered. All work was the running experiment's daily report (E0294), and the service started the run on a timer with no Asked items.",
+  "All ten jobs were RUNNING at 10:35Z, about 26 hours into their round. program check passes; the latest approval is from Dec 2. sequel-data is 4.5 GB against a 15 GB ceiling, and tmp/ is empty. The budget figure of 1,677 CPU hours a week (17 percent) is in its evidence file."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started the run at 09:11Z. It committed at 10:25Z, well inside the two-hour limit; about an hour of that was spent waiting on purpose between mirror syncs to measure save gaps, which the question needed. The machine limited nothing, since all heavy work runs on Hatteras, and what waits is the ten loops until about Dec 25.",
+  "discrepancies": [
+   "The frozen engine tests wrote about 90 KB of pytest scratch to ~/.tmp/pytest-of-roborobo at 09:13Z, outside the program's two folders. pytest's default temporary folder did this, and it is not recorded in the summary.",
+   "Free disk at review time is 39 GB by df -h (binary units), in line with the recorded 41.2 decimal GB and blocker B0023. pmset is not available in this container, so sleep and wake could not be checked."
+  ]
+ }
+}
