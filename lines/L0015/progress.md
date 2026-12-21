@@ -88,7 +88,7 @@ evidence/E0291/limit-20261214.json, tools/l0015_limit_check.py). Limits ~Dec 21 
 | 0.33 | 176505 | A1070 | Dec 14 20:16Z | 4.9 down, cycle 14 (13 done) |
 | 0.38 | 176506 | A1071 | Dec 14 20:18Z | 4.6 up restarted cycle 2, 168.49 h own, phase >= 0.847 (Dec 20 09:32Z: 301.12 h own, still cycle 2, PASSED 300 h) |
 | 0.44 | **179296 (E0296)** | A1097 | Dec 19 13:57Z | 4.65 up (non-physical 4.6 up skipped, D0304); limit ~Dec 26 13:57Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0296-submit-044.sh AXXXX` |
-| 0.50 | **175397 (E0295)** | A1068 | Dec 14 07:34Z | 4.65 up (frozen 4.6 up skipped); limit ~Dec 21 07:35Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
+| 0.50 | **182441 (E0295)** | A1120 | Dec 21 07:52Z | 4.65 up, cycle 6 (5 done, 167.26 h step CPU, 494 saves); limit ~Dec 28 07:53Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
 | 0.57 | (176507 COMPLETED Dec 20 06:19Z, A1098) | A1072 | Dec 14 20:36Z | LOOP COMPLETE, labelled (E0297); nothing to continue |
 | 0.65 | 176508 | A1073 | Dec 14 20:37Z | 4.65 up, cycle 22 (4.6 up FINISHED) |
 | 0.74 | 176509 | A1074 | Dec 14 20:39Z | 4.6 down, cycle 10 (9 done) |
@@ -101,7 +101,7 @@ Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (0.27 ~Dec 22 20:22Z; the six E0291 above ~Dec 21 20:16-20:41Z; 0.50 (E0295) ~Dec 21 07:35Z; 0.44 (E0296, own script) ~Dec 26 13:57Z; each end starts the line):**
+**At each 7-day limit (0.27 ~Dec 22 20:22Z; the five E0291 above ~Dec 21 20:16-20:41Z; 0.50 (E0295) ~Dec 28 07:53Z; 0.44 (E0296, own script) ~Dec 26 13:57Z; each end starts the line):**
 continue from ITS OWN new artifact with
 `bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
 (NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
@@ -305,6 +305,24 @@ Seven-step stripes extension dropped. Use this tool for each loop as it complete
 (3) State's stop statement now distinct: L0016 Gamma 6 starts 12 distinct overlaps (18 rows) + 7 distinct freezes
 (11 rows) = 19 in at most 124 steps; nudge 3 in 418.
 No timer set: next job end (0.50 E0295, ~Dec 21 07:35Z) starts the line.
+
+## f* 0.50 (E0295) 7-day limit (Dec 21 07:49Z run, service, job 175397 TIMEOUT, A1120)
+
+evidence/E0295/limit-20261221.json (tools/l0015_limit_check.py OUT MIRROR/E0295 175397=0.50=A1120; its
+experiment_id field set to E0295 by hand; copies summary/audit/slurm *-20261221.* beside it). Cancelled
+07:35:47Z at 4.65 up, 5 of 25 cycles, 167.26 CPU-h, 494 saves inside cycles, save 1.9 min old, no slow
+stretch at all in the step, no energy gain or audit failure. Per cycle (collisions per sphere): 188,
+968,355, 24,644, 1,012,752, 48,726: every other cycle dear (~1M), running cycle 6 dear parity. At ~33
+CPU-h a cycle, ~20 cycles left is ~4 more 7-day jobs. Continued as job 182441 (E0295-submit-050.sh A1120)
+07:52Z. RESUMED (evidence/E0295/resume-check-20261221.json): first save 08:17Z, same step, cycles 5, saves
+495, CPU 20.3 min on from 602,137 s.
+Checker Dec 20-2 review answered in the state (D-none, wording only): (1) f* 0.84's weak way down
+4.0-4.45 follows the skipped frozen 4.55 step; neither way has snapshots above 4.5, so where the ways
+part is unknown; 4.0-4.1 down are 'mixed', squares from 4.15. A fixed-Gamma test should start from
+step 180 (4.6 down, the checkpoint E0292 started from, in A1045) as well as 4.2: proposed direction.
+(2) E0073 (L0016, 60,000 spheres, friction): nine of ten loops stopped going up between 4.0 and 4.4
+(overlap, freeze or old CPU cap), f* 0.27 on its first step at 3.0 (the checker's 'all ten between 4.0
+and 4.4' is narrowed to that).
 
 ## Frozen steps are abrupt and not specific to the nudge (Dec 14 20:14Z run, checker Dec 14)
 
