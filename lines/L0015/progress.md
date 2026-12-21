@@ -78,38 +78,58 @@ written and the pace through the cycle cannot be read from the summary.
 
 ## Jobs in flight (Hatteras, 7-day limit, 1 CPU, 4G; all E0291 unless said)
 
-Seven continued Dec 14 20:16-20:41Z (0.57 has since completed) from their 7-day-limit artifacts (where each stood:
-evidence/E0291/limit-20261214.json, tools/l0015_limit_check.py). Limits ~Dec 21 20:16-20:41Z.
+Five E0291 loops continued Dec 21 20:35-20:45Z from their 7-day-limit artifacts (where each stood:
+evidence/E0291/limit-20261221.json (0.33, 0.38) and limit-20261221b.json (0.65, 0.74, 0.30), tools/l0015_limit_check.py;
+summaries/audits/slurm logs copied to evidence/E0291/limit-20261221/). Limits ~Dec 28 20:35-20:45Z.
 
 | f* | job | input | started | where it starts |
 |---|---|---|---|---|
-| 0.27 | **176872** | A1096 | Dec 15 20:22Z | 4.55 up, cycle 14 (13 done, 231.96 h step CPU, 492 saves); limit ~Dec 22 20:22Z |
-| 0.30 | 176510 | A1075 | Dec 14 20:41Z | 4.6 up, third cycle (174.96 h step CPU, phase >= 0.869) |
-| 0.33 | 176505 | A1070 | Dec 14 20:16Z | 4.9 down, cycle 14 (13 done) |
-| 0.38 | 176506 | A1071 | Dec 14 20:18Z | 4.6 up restarted cycle 2, 168.49 h own, phase >= 0.847 (Dec 20 09:32Z: 301.12 h own, still cycle 2, PASSED 300 h) |
-| 0.44 | **179296 (E0296)** | A1097 | Dec 19 13:57Z | 4.65 up (non-physical 4.6 up skipped, D0304); limit ~Dec 26 13:57Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0296-submit-044.sh AXXXX` |
-| 0.50 | **182441 (E0295)** | A1120 | Dec 21 07:52Z | 4.65 up, cycle 6 (5 done, 167.26 h step CPU, 494 saves); limit ~Dec 28 07:53Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
-| 0.57 | (176507 COMPLETED Dec 20 06:19Z, A1098) | A1072 | Dec 14 20:36Z | LOOP COMPLETE, labelled (E0297); nothing to continue |
-| 0.65 | 176508 | A1073 | Dec 14 20:37Z | 4.65 up, cycle 22 (4.6 up FINISHED) |
-| 0.74 | 176509 | A1074 | Dec 14 20:39Z | 4.6 down, cycle 10 (9 done) |
+| 0.27 | **176872** | A1096 | Dec 15 20:22Z | 4.55 up, cycle 14 at Dec 15; limit ~Dec 22 20:22Z |
+| 0.30 | **183508** | A1125 | Dec 21 20:45Z | 4.6 up, third cycle (index 2), step 341.90 h, phase >= 0.9127, 761 stretches (none open at limit), 5.31M collisions/sphere in that cycle so far |
+| 0.33 | **183492** | A1121 | Dec 21 20:35Z | 4.85 down, cycle 5 (4 done: 262k, 12k, 442k, 17k collisions/sphere), step 80.27 h; running cycle 487k so far (dear parity) |
+| 0.38 | **183493** | A1122 | Dec 21 20:36Z | 4.6 up restarted cycle 2, step 424.88 h = 335.70 h own (offset 89.18), phase >= 0.88885, stretch OPEN at limit, 5.52M collisions/sphere in the cycle so far |
+| 0.44 | **179296 (E0296)** | A1097 | Dec 19 13:57Z | 4.65 up; limit ~Dec 26 13:57Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0296-submit-044.sh AXXXX` |
+| 0.50 | **182441 (E0295)** | A1120 | Dec 21 07:52Z | 4.65 up, cycle 6; limit ~Dec 28 07:53Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
+| 0.57 | (176507 COMPLETED Dec 20, A1098) | | | LOOP COMPLETE, labelled (E0297) |
+| 0.65 | **183503** | A1123 | Dec 21 20:43Z | 4.8 up, cycle 23 (22 done, cheap: 0.3k-30k), step 11.97 h |
+| 0.74 | **183505** | A1124 | Dec 21 20:44Z | 4.55 down, cycle 23 (22 done; 4.6 down FINISHED), step 49.79 h |
+| 0.84 | (COMPLETE Dec 10) | | | labelled (E0293) |
 
-At the limit: saves 0.6-19.1 min old, no slow stretch open in any loop, no energy gain or
-audit failure. Dec 15 02:55Z: all seven seen resuming from their saves (same step, CPU,
-saves and cycles count on; evidence/E0291/resume-check-20261215.json).
+Running-cycle collisions: tools/l0015_running_cycle.py OUT LABEL=SUMMARY,AUDIT,PREV_SUMMARY (subtracts the
+previous step's summary product: the counters carry over; carry checked exact, evidence/L0015-running-cycle-carry-20261221.json).
+Dec 21 readings: evidence/L0015-running-cycle-20261221.json (0.50, 0.33, 0.38), -20261221b.json (0.65, 0.74, 0.30).
+f* 0.50 4.65 running cycle 6: 451,768 at limit, 631,042 at 20:28Z (+12.5 CPU-h) -- below the finished dear
+cycles (968k, 1,013k). The checker's Dec 21 '1.28M' left out the carried 826,360 of step 83.
+
+At the Dec 21 limits: saves 2.6-19.6 min old, a slow stretch open only in f* 0.38, no energy gain or
+audit failure. Resume of the five: evidence/E0291/resume-check-20261221.json (see the Dec 21 20:32Z section).
 
 Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (0.27 ~Dec 22 20:22Z; the five E0291 above ~Dec 21 20:16-20:41Z; 0.50 (E0295) ~Dec 28 07:53Z; 0.44 (E0296, own script) ~Dec 26 13:57Z; each end starts the line):**
+**At each 7-day limit (0.27 ~Dec 22 20:22Z; the five E0291 above ~Dec 28 20:35-20:45Z; 0.50 (E0295) ~Dec 28 07:53Z; 0.44 (E0296, own script) ~Dec 26 13:57Z; each end starts the line):**
 continue from ITS OWN new artifact with
 `bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
 (NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
 min each; run it in the background with a long timeout, don't touch the tree
 while it runs). Report the age of the checkpoint it resumes from, and
 whether a slow stretch was open at the limit.
-f* 0.27 (limit ~Dec 15 20:07Z): `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX`
+f* 0.27 (limit ~Dec 22 20:22Z): `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX`
 (its own Gamma list from logs/E0204-gammas-027.txt, --first-hold 50, inside-cycle saves, snapshots).
+
+## Five loops at their 7-day limits (Dec 21 20:32Z run, service, jobs 176505/176506 TIMEOUT; 176508-176510 ended during the run)
+
+All five continued with E0291-submit.sh (logs/E0291-submit-20261221.log, -20261221b.log) and seen resuming: first save
+20:57-21:08Z, same step and cycles, saves +1, ~0.34 CPU-h on (evidence/E0291/resume-check-20261221.json, -b.json).
+Gamma 4.6 crawl: 0.38 phase 0.878055 (Dec 20 09:32Z) -> 0.88885 (Dec 21 20:16Z); 0.30 0.9054 (Dec 20 06:30Z) -> 0.9127.
+Running-cycle collisions (new tool): 0.38 cycle 2 5,521,465 /sphere; 0.30 cycle 3 5,309,960; 0.33 4.85 cycle 5 487,125
+(finished dear 262,128 and 441,614: growing); 0.74 15,513; 0.65 0.
+Checker Dec 21 answered: (1) carry correction (0.50 running cycle 451,768 at limit, 631,042 at 20:28Z; finished-cycle
+estimate 27.4 CPU-h/cycle, ~548 h, ~3.3 jobs left; assumes CPU follows collisions); (2) state says dear cycles are where
+the layer gives back the energy gained the cycle before; (3) next says eight loops; ledger times from date -u.
+Disk: 36,811 MiB free (35.9 GiB, 38.6 GB), under the floor in both units; B0023 carried; default applied (carry on).
+No timer set: next job end (0.27, ~Dec 22 20:22Z) starts the line.
 
 ## f* 0.84 froze at Gamma 4.55 down (Dec 9 12:15Z run, service, job 168552 FAILED)
 

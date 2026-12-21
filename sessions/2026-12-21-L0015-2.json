@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-21",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because two nudge loops' cluster jobs (f* 0.33 and 0.38) hit their 7-day limit; the three other loops of that batch (f* 0.30, 0.65, 0.74) hit theirs minutes later and were handled in the same run. All five were continued from saves 3 to 20 minutes old, and all five were seen saving on from their old totals. Both long Gamma 4.6 cycles (f* 0.38 and 0.30) are still unfinished after over five million collisions per sphere each. A correction to the checker's last review: the f* 0.50 cycle running at Gamma 4.65 is not yet dearer than the finished dear ones, because the step's running total carries the previous step's collisions.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Where did the five nudge loops stand when their cluster jobs hit the 7-day limit, and do their continuations pick up from their saves?",
+   "what_was_done": "Read each loop's running step from the ended jobs' mirrors with the same limit script as before, kept copies of the summaries, audits and job logs in the evidence, and continued each loop from its own job output as a new 7-day job. Then waited for the new jobs' first saves.",
+   "result": "f* 0.33 is at Gamma 4.85 coming down, with four of 25 cycles done in 80 CPU-hours: the cycles alternate between dear (about 262,000 and 442,000 collisions per sphere) and cheap (about 12,000 and 17,000), and the fifth, a dear one, had about 487,000 when stopped. f* 0.38 is still in its restarted second cycle at Gamma 4.6 going up: 336 CPU-hours of its own, furthest phase at least 0.889 (0.878 on Dec 20), and about 5.5 million collisions per sphere in that cycle so far; a slow stretch was open when the job stopped. f* 0.30 is still in its third cycle at Gamma 4.6 going up, phase at least 0.913, about 5.3 million collisions per sphere in that cycle, 342 CPU-hours in the step. f* 0.65 is at Gamma 4.8 going up and f* 0.74 at Gamma 4.55 coming down, each with 22 of 25 cycles done and nothing unusual; f* 0.74 has finished its Gamma 4.6 step on the way down. Saves were 2.6 to 19.6 minutes old at the limit. No energy gain or audit failure anywhere. Each new job's first save, between 20:57 and 21:08 UTC, shows the same step and cycle count, one more save than at the limit, and about 20 CPU-minutes added to the old total.",
+   "takeaway": "Little was lost at the limits. The two Gamma 4.6 cycles keep crawling forward by under a hundredth of a cycle a day (f* 0.38 from phase 0.878 on Dec 20 09:32Z to 0.889; f* 0.30 from 0.905 on Dec 20 06:30Z to 0.913), so they will likely run past another 7-day job."
+  },
+  {
+   "experiment_id": "E0295",
+   "question": "Checker, Dec 21: is the f* 0.50 cycle running at Gamma 4.65 already dearer than the finished ones, and how many more 7-day jobs does the step need, counting finished cycles only?",
+   "what_was_done": "Wrote a small script that takes the running cycle's collisions as the step summary's running total, minus the step's finished cycles from its audit, minus the previous step's running total (the engine's counters carry over from step to step). Checked that rule on four finished steps of two loops (exact to rounding), and applied it at the limit and again 12.5 CPU-hours later.",
+   "result": "The running sixth cycle had about 452,000 collisions per sphere at the limit and about 631,000 twelve and a half CPU-hours later. That is below both finished dear cycles (about 968,000 and 1,013,000), so there is no sign yet that the dear cycles are growing. The checker's figure of 1.28 million left out the 826,000 carried over from the Gamma 4.55 step. If CPU time follows collisions within the step (no CPU per cycle is recorded), the five finished cycles took about 137 CPU-hours, about 27 a cycle, so the 20 cycles left need about 550 CPU-hours, a little over three more 7-day jobs.",
+   "takeaway": "The estimate of the jobs left drops from about four to about three. Whether the dear cycles grow will show when the sixth one finishes."
+  }
+ ],
+ "claims_changed": [],
+ "checker_findings_answered": [
+  {
+   "finding": "The sixth cycle at Gamma 4.65, which was still running at the limit, already has more collisions than any finished cycle, and the summary and state do not say so.",
+   "response": "Checked, and the figure does not hold: the step's running total includes the previous step's collisions (826,360 per sphere for f* 0.50's Gamma 4.55 step), since the engine carries its counters from step to step. This rule reproduces exactly on four finished steps (evidence/L0015-running-cycle-carry-20261221.json). Without the carry, the sixth cycle had about 452,000 at the limit and 631,000 now, below both finished dear cycles. The estimate of jobs left was redone from the finished cycles only: about three, not four (evidence/L0015-running-cycle-20261221.json; it assumes CPU follows collisions). New script tools/l0015_running_cycle.py."
+  },
+  {
+   "finding": "The audit the run copied already shows what the alternating cost goes with, and the state still calls it wholly untested.",
+   "response": "The state now says that the dear cycles are those in which the layer gives back the energy gained in the cycle before (the audit's energy change and the energy lost in sphere-sphere collisions alternate with them), and keeps 'untested' for whether a million collisions per sphere in such a cycle is physical."
+  },
+  {
+   "finding": "The line's plan says \"Seven loops run on\" but then lists eight.",
+   "response": "The new next says eight. This run's ledger records are stamped with the time they were written."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Run f* 0.84 for many more cycles at fixed Gamma, from three saved states: the way down at Gamma 4.6, the way down near 4.2, and the way up at the same Gamma.",
+   "rationale": "The largest up-down difference the line has found; holding Gamma fixed separates a lag behind the ramp from two different states at the same drive. It belongs to the hysteresis line rather than this fast pass."
+  },
+  {
+   "direction": "Replay the f* 0.44 overlap from its kept save on the node type that ran it.",
+   "rationale": "It would show whether the nudge's one overlap, which came after a long crawl, is the same failure as the unmodified engine's overlaps near the turn of the cycle."
+  },
+  {
+   "direction": "Record CPU time per finished cycle in the engine's audit.",
+   "rationale": "Cost per cycle is now estimated by assuming CPU follows collisions; a direct figure would settle how many jobs a step needs and whether dear cycles cost more per collision."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 0.01,
+   "limit": 10000,
+   "note": "From program check (counts only written outcomes). Eight loop jobs on Hatteras use eight cores around the clock, about 1,350 CPU-hours a week: below 50%. The five jobs that ended used about 168 CPU-hours each (job records)."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.01,
+   "limit": 100,
+   "note": "Only reading scripts of seconds ran locally."
+  }
+ },
+ "open_blockers": ["B0010", "B0013", "B0014", "B0016", "B0018", "B0019", "B0020", "B0021", "B0022", "B0023"],
+ "run_conditions": {
+  "scheduled_start": "2026-12-21T20:32:00Z",
+  "actual_start": "2026-12-21T20:32:36Z",
+  "ended": "2026-12-21T21:10:28Z",
+  "interruptions": [],
+  "interruptions_note": "Linux host: pmset not available. About ten minutes waiting for the three later jobs to end, and about 25 minutes for the first saves of the five continuations. No stall.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local scripts only (seconds each).",
+  "cores_available": 2,
+  "cores_note": "uptime not available in the pod; pod quota 2 cores (B0022).",
+  "disk_free_gb": {"start": 36.0, "end": 35.9},
+  "disk_note": "df: 36,817 MiB free at the start (36.0 GiB, 38.6 decimal GB), under the 40 GB floor in either unit for the first time (B0023 updated). sequel-data 4.5 GB of its 15 GB. Applying the open disk question's default: carry on, bulk data stays on the cluster, only small files added locally.",
+  "unfinished_runs": [
+   {"experiment_id": "E0291", "reason": "Six nudge loops on Hatteras: f* 0.30, 0.33, 0.38, 0.65 and 0.74 continued tonight (limits about Dec 28 20:35 to 20:45Z); f* 0.27 (limit about Dec 22 20:22Z)."},
+   {"experiment_id": "E0295", "reason": "The f* 0.50 continuation; limit about Dec 28 07:53Z."},
+   {"experiment_id": "E0296", "reason": "The f* 0.44 continuation; limit about Dec 26 13:57Z."}
+  ],
+  "limits_hit": "none"
+ }
+}
