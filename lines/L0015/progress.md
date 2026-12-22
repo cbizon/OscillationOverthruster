@@ -153,7 +153,7 @@ Not yet done for 0.74 (nor 0.57): up-vs-down cost table (tools/l0015_updown_cost
 
 f* 0.27: evidence/E0291/limit-20261222-027.json, copies in evidence/E0291/limit-20261222-027/ (step 70 4.55 summary+audit,
 step 71 summary, slurm log): cancelled 20:23:21Z, 4.55 up COMPLETED, 4.6 up running cycle 1 (0 done), step 11.80 h,
-35 saves, save 9.3 min old, no slow stretch, no energy gain or audit failure. Continued as job 185166 (logs/E0291-submit-20261222-027.log).
+35 saves, save 9.3 min old, no slow stretch, no energy gain or audit failure. Continued as job 185166 (logs/E0291-submit-20261222-027.log); RESUMED: first save 20:49:56Z, 43,702 s (+20 min), 36 saves (evidence/E0291/resume-check-20261222-027.json). No timer set: next job end (0.44 E0296, ~Dec 26 13:57Z) starts the line.
 
 Checker Dec 21-2 (f* 0.33 expensive cycles growing) answered: evidence/L0015-running-cycle-20261222.json (summaries and
 audits COPIED to evidence/L0015-running-cycle-20261222/). 0.33 4.85 down: 6 cycles done (262,128 / 12,392 / 441,614 /
