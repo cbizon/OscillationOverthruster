@@ -588,6 +588,8 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
     vs 4.65 (0.92), ~13 h left.
   - Save gaps at 09:11:49Z: 0.38 303 min since last save (3.7 x mean costly
     frame), 0.27 274 (4.4 x), 0.30 131, 0.57 98, 0.33 73, 0.50 70.
+    Second sync 09:50Z (save-snapshot-2026-12-22-b): 0.38 saved 09:24Z
+    (gap 315 CPU min), 0.27 09:37Z (298), 0.57 121.
   - Checker Dec 21: (1) priced, number in state, question asked; (2) 4.65
     finished, 1.55 quoted; (3) cycle-by-cycle compare planned at Dec 25;
     (4) leftover vs spring share in state; (5) state 366 words, stmt 5 split

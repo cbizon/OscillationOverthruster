@@ -22,9 +22,9 @@
   {
    "experiment_id": "E0294",
    "question": "Are all ten loops running, how is the cost of the climbing loops moving, and how far apart are their saves?",
-   "what_was_done": "Collected the mirror (all ten jobs RUNNING about two days into their five-day round) and read each loop's newest save, cost per cycle, minutes since its last save, and whether its running step can finish before the limit in about 71 hours.",
-   "result": "f* 0.65 finished its Gamma 4.65 step (about 7.2 CPU hours a cycle) and started 4.7 at 09:02Z; f* 0.44's 4.7 step is level with its 4.65 step and will finish in about 13 hours. The other climbing loops take about 13 to 26 CPU hours a cycle at their newest save (f* 0.57 at 4.65; 0.50, 0.38, 0.33 and 0.30 at 4.6; 0.27 at 4.55), and none of those six will finish its step before the limit. At 09:12Z f* 0.38 had not saved for about five hours and f* 0.27 for about four and a half, about four times as long as an average frame of their expensive cycles; f* 0.30 for two hours.",
-   "takeaway": "Nothing is stuck by Slurm's account, but the gaps between saves have grown past yesterday's three hours, so a stop at the limit can lose several hours per loop. Saving by CPU time inside a frame stays proposed. This line used about 1,679 CPU hours of the 10,000 a week (17 percent). Evidence: evidence/E0294-save-gaps-2026-12-22.json, evidence/E0294-save-snapshot-2026-12-22.json, evidence/E0294-limit-outlook-2026-12-22.json, evidence/E0294-cpu-week-2026-12-22.json."
+   "what_was_done": "Collected the mirror (all ten jobs RUNNING about two days into their five-day round) and read each loop's newest save, cost per cycle, minutes since its last save, and whether its running step can finish before the limit in about 71 hours. Synced the mirror again at 09:50Z to see whether the two loops that had gone longest without a save were still saving.",
+   "result": "f* 0.65 finished its Gamma 4.65 step (about 7.2 CPU hours a cycle) and started 4.7 at 09:02Z; f* 0.44's 4.7 step is level with its 4.65 step and will finish in about 13 hours. The other climbing loops take about 13 to 26 CPU hours a cycle at their newest save (f* 0.57 at 4.65; 0.50, 0.38, 0.33 and 0.30 at 4.6; 0.27 at 4.55), and none of those six will finish its step before the limit. At 09:12Z f* 0.38 had not saved for about five hours and f* 0.27 for about four and a half, about four times as long as an average frame of their expensive cycles; f* 0.30 for two hours. By 09:50Z both had saved: f* 0.38 after about 315 CPU minutes since its previous save and f* 0.27 after about 298, about four times an average expensive-cycle frame; f* 0.57 took about 121.",
+   "takeaway": "Nothing is stuck: the two longest-silent loops saved within the run, but the gaps between saves have grown past yesterday's three hours, so a stop at the limit can lose several hours per loop. Saving by CPU time inside a frame stays proposed. This line used about 1,679 CPU hours of the 10,000 a week (17 percent). Evidence: evidence/E0294-save-gaps-2026-12-22.json, evidence/E0294-save-snapshot-2026-12-22.json, evidence/E0294-save-snapshot-2026-12-22-b.json, evidence/E0294-limit-outlook-2026-12-22.json, evidence/E0294-cpu-week-2026-12-22.json."
   }
  ],
  "claims_changed": [],
@@ -82,21 +82,20 @@
   "B0022",
   "B0023"
  ],
- "decisions_needing_you": null,
  "run_conditions": {
   "scheduled_start": "2026-12-22T09:10:39Z",
   "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
   "actual_start": "2026-12-22T09:10:39Z",
-  "ended": "ENDED",
+  "ended": "2026-12-22T09:53:00Z",
   "interruptions": [],
-  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container.",
+  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container. About 30 minutes were spent waiting on purpose for a second mirror sync at 09:50Z.",
   "cpu_hours": 0.02,
   "cpu_hours_note": "Local only: report tools, the frozen engine tests (37 s, pytest temporary files kept under sequel-data/tmp), mirror syncs. Nothing was submitted.",
   "cores_available": 37,
   "cores_note": "40 processors minus a load average of about 3 (/proc/loadavg 3.09); the pod is limited to 2 cores (B0022).",
   "disk_free_gb": {
    "start": 38.1,
-   "end": "END"
+   "end": 38.1
   },
   "unfinished_runs": [
    {
