@@ -322,6 +322,14 @@ The five options in `notes/contact-options.md`.
   in all ten slow loops (nine between Gamma 4.0 and 4.4, one on its first step, E0073).
 - Summary: `sessions/2026-12-21-L0015.json`.
 
+### L0029 (fast pass, grapenuts), coming down at f\* 0.84 the contacts level off at 1.6 times the way up's; f\* 0.74's flat-layer steps price at six weeks to five months (ran Dec 22 09:10Z, started by the service: timer)
+
+Session summary: `sessions/2026-12-22-L0029.json`. All ten loops running, about two days into their round.
+
+- f\* 0.84 coming down at Gamma 4.65 (finished): contacts in each expensive cycle levelled at about 180 million, 1.6 times the way up's; the step cost 1.55 times the way up's per cycle; the first cycles at 4.6 about twice (`evidence/E0294-step-cycles-084-2026-12-22.json`).
+- f\* 0.74 at Gamma 1.95: 1.2 CPU hours a cycle, 2.1 times the step before. If the doubling goes on, the steps to 1.7 take about three months and the way back up to 2.3 two more; about six weeks in all if it slows to 1.5 times a step (`evidence/E0294-flat-price-074-2026-12-22.json`). Chris is asked whether to turn it up at the Dec 25 limit.
+- Saves: f\* 0.38 and 0.27 had gone four and a half to five hours without one (`evidence/E0294-save-gaps-2026-12-22.json`).
+
 ### L0029 (fast pass, grapenuts), coming down at f\* 0.84 the contacts keep growing to 1.6 times the way up's at Gamma 4.65; saves come up to 2.7 hours apart (ran Dec 21 09:10Z, started by the service: timer)
 
 Session summary: `sessions/2026-12-21-L0029.json`. All ten loops running; all have saved since their restart.
@@ -4739,6 +4747,7 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 22 09:10Z run:** daily mirror report on the timer (Dec 23 about 09:00Z): f\* 0.84's cost and contacts coming down at Gamma 4.6, f\* 0.74's cost against its flat-layer price, gaps between saves. At the Dec 25 limit continue each loop (f\* 0.74 as Chris decides), survey, redraw the pinned plots (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 21 09:10Z run:** daily mirror report on the timer (Dec 22 about 09:00Z): f\* 0.84's contacts coming down against the way up's, f\* 0.74's cost below Gamma 1.95, gaps between saves. At the Dec 25 limit continue each loop, survey, redraw the pinned plots (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 20 11:11Z run:** daily mirror report on the timer (Dec 21 about 09:00Z), checking that f\* 0.30, 0.33, 0.38 and 0.50 have saved; then as from the Dec 20 10:04Z run (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 20 10:04Z run:** daily mirror report on the timer (Dec 21 about 09:00Z); at f\* 0.84 below Gamma 4.65 compare the swapping and tilt parts of the box-long wave with the way up's, within each step and step to step (`lines/L0029/progress.md`).

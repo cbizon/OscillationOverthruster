@@ -566,6 +566,35 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   - B0023 update: home disk 41.2 GB = 38.4 GiB free.
   - Timer Dec 22 ~09:00Z.
 
+- Dec 22 09:10Z run (service timer, daily report; summary
+  sessions/2026-12-22-L0029.json): all ten RUNNING (2 days in). Reports
+  2026-12-22: progress, up-down, spring-gap, hold-trend, residual-split,
+  save-snapshot, save-gaps (one sync), limit-outlook (71.4 h: yes 0.84 0.74
+  0.44; no 0.57 0.50 0.38 0.33 0.30 0.27; 0.65 just started 4.7), cpu-week
+  (1,678.9 h, 16.8%), step-cycles-084.
+  - 0.84: down 4.65 finished: cost 1.55 x up (springs 1.48, coll 1.38);
+    costly springs first3 144M -> last3 181M (x1.26) but last eight 176-185M:
+    levelled, 1.6 x up's 113M. Down 4.6: 4 cyc, costly 193M, 161M vs up
+    ~107M; cost 1.94-2.09 x up. 4.6 down finishes in ~56-60 h.
+  - 0.74: 1.95 at 22/25 cyc, 4,265 s/cycle (2.14 x 2.0). Collisions/sphere
+    within the step 1,404 -> ~2,000-2,100, still rising. New
+    tools/l0029_flat_price.py -> evidence/E0294-flat-price-074-2026-12-22.json:
+    1.9-1.7 at ratio 2.14: 102 d (151 d with up to 2.3, up priced = down,
+    assumed); ratio 2.11: 96/143 d; ratio 1.5: 25/42 d. Springs-counted
+    leftover 4.31e-4 = 0.27% of spring share 15.86% (2.0: 0.26%): follows
+    springs (checker Dec 21 finding 4). New question to Chris: turn 0.74 back
+    up at the Dec 25 limit or continue to 1.7 (default continue).
+  - 0.65 finished 4.65 (26,012 s/cycle), started 4.7 09:02Z. 0.44 4.7 flat
+    vs 4.65 (0.92), ~13 h left.
+  - Save gaps at 09:11:49Z: 0.38 303 min since last save (3.7 x mean costly
+    frame), 0.27 274 (4.4 x), 0.30 131, 0.57 98, 0.33 73, 0.50 70.
+  - Checker Dec 21: (1) priced, number in state, question asked; (2) 4.65
+    finished, 1.55 quoted; (3) cycle-by-cycle compare planned at Dec 25;
+    (4) leftover vs spring share in state; (5) state 366 words, stmt 5 split
+    (0.74 cost moved to its own), 0.74 up-vs-down 6.25-3.2 dropped.
+  - B0023 update: 38.1 GB = 35.5 GiB free. Pytest basetemp now under
+    sequel-data/tmp (review discrepancy). Timer Dec 23 ~09:00Z.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 fourth round (submitted 08:36-08:46Z Dec 20, 5-day limit, 8G, 1 CPU;
@@ -594,27 +623,31 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Dec 22 ~09:00Z timer: daily report from the mirror (progress, up_down,
+1. Dec 23 ~09:00Z timer: daily report from the mirror (progress, up_down,
    spring_gap, hold_trend, residual_split, save_snapshot, limit_outlook,
    cpu_window, step_cycles for f* 0.84's down steps vs up, save_gaps with
-   `date -u` taken right before each `program jobs`). Stamp line records
-   from the clock.
+   `date -u` taken right before each `program jobs`), flat_price for 0.74
+   once 1.95 finishes (compare 1.9's cost with the price). Stamp line
+   records from the clock. Run pytest with --basetemp under
+   sequel-data/tmp/l0029 (default writes to ~/.tmp).
 2. f* 0.84 coming down below 4.65: does band variance reach the way up's
    (0.68 at 4.65, rising below) or stay below it? Contacts in expensive
-   cycles now rise within and across down steps (1.24-1.43x within a step,
-   4.65 at 1.6x the way up's): the fields at the Dec 25 limit decide whether
-   the pattern rises with them. Run kink_check + kink_split on each finished
+   cycles rose within the down steps and levelled at ~180M (1.6x the way
+   up's) late in 4.65: the fields at the Dec 25 limit decide whether the
+   pattern did the same; compare cycle by cycle (checker Dec 21 finding 3). Run kink_check + kink_split on each finished
    down step and compare with the way up's at the same Gamma.
 3. f* 0.74 below Gamma 1.95 (flat-layer steps): cost per cycle roughly
    doubles each 0.05 step (0.55 h at 2.0, 1.1 h at 1.95); audit miss with
    springs counted 4e-4, growing slower than the cost. Blocker only if
    springs-counted residual grows faster than the cost or any gain appears.
-   At about 1 h a cycle and doubling, 1.9 to 1.7 may take days a step:
-   price them at the next report.
+   Priced Dec 22 (E0294-flat-price-074): 25 to 102 days to 1.7, 42 to 151
+   with the way up to 2.3; question to Chris pending. Leftover tracks the
+   springs' share (0.27% of it), not the cost.
 4. At the Dec 25 limit: continue, survey, redraw pinned plot.
 5. Kink: compare with the nudge and baseline passes (L0015, L0016) at the
    same f*/Gamma (proposed, not asked).
-6. Open questions to Chris: step length in the slow stretch (Dec 7; default
+6. Open questions to Chris: f* 0.74 at the Dec 25 limit, turn up or go on
+   to 1.7 (Dec 22; default go on); step length in the slow stretch (Dec 7; default
    keep 25); the "hold" alias on the clusterlifter term (Dec 10; default:
    leave it, say "Gamma step"/"step" in this line). Don't re-ask.
 7. Budget: quote the check's figure and the line's own job CPU (outcomes
