@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-22",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Every number I checked reproduces from files that match their recorded checksums. The f* 0.74 loop really is complete and clean, its labels match the earlier surveys step for step, and the f* 0.27 continuation picked up from its save. It answered my last challenge in full: the expensive cycles at f* 0.33 do keep growing, and the state now says so. One wording error reached the state: going down, f* 0.74's lower patterned range ends three steps lower than going up (Gamma 3.9 against 4.05), not two.",
+  "findings": [
+    {
+      "title": "The state, summary and outcome say f* 0.74's lower patterned range ends two steps lower coming down, but it is three steps.",
+      "detail": "With steps of 0.05, Gamma 4.05 (the last patterned step going up) and 3.9 (the last patterned step coming down) are three steps apart. The run's own up-and-down comparison file gives these two edges at the 0.15 cut-off. The upper range's 'two steps lower' (5.35 against 5.45) is right. The error is in the line's state, the outcome of the f* 0.74 pattern survey (E0298), the summary's experiment text and the headline's 'about two steps'. The difference itself is real in the data: from Gamma 3.85 to 4.05 the band variance coming down is between 0.11 and 0.15 below the value going up.",
+      "action": "At the next state update, change it to 'three steps lower (3.9 against 4.05)'. Use the same words wherever the f* 0.74 edges are quoted again."
+    },
+    {
+      "title": "'Two to five more 7-day jobs' for the f* 0.33 step counts the job already running as one of the 'more' jobs.",
+      "detail": "The estimate (about 330 CPU-hours if the expensive cycles stay at their last size, about 790 if they keep growing at the same pace) is measured from now. The arithmetic reproduces exactly: 19 cycles left, 10 of them expensive, at 15,257 collisions per sphere per CPU-hour. 330 and 790 CPU-hours are 2.0 and 4.7 weeks of one core from tonight. The running job still has about six of its seven days, so beyond it the step needs about one to four more jobs, not two to five. The line's note says 'two to five more weeks', which is right. The summary's wording is not.",
+      "action": "When the estimate is next quoted, give it either as weeks from now or as jobs after the current one."
+    },
+    {
+      "title": "The claim that f* 0.50's expensive cycles 'stay near a million' collisions per sphere rests on a cycle that has not finished.",
+      "detail": "The running sixth cycle at Gamma 4.65 has about 988,000 collisions per sphere so far. It has been rising since the limit (about 452,000, then 631,000, now 988,000). The two finished expensive cycles were about 968,000 and 1,013,000. So 988,000 is only a lower bound, and the cycle may still end well above them. The summary says 'so far', but the state's 'stay near a million' does not.",
+      "action": "At the next reading, record what the sixth cycle ends at. If it ends clearly above 1,013,000, change the state to say the expensive cycles may grow at f* 0.50 too."
+    },
+    {
+      "title": "The state's last statement carries step counts from December 20 that later steps have made out of date.",
+      "detail": "'3 stops in 418 steps (Gamma 4.5 and above)' comes from the stop-kinds count of December 20. Since then the loops have finished more steps at Gamma 4.5 and above, including three on f* 0.74's way down. The comparison with the unmodified engine still holds in kind. But the state is meant to hold top-level findings, and this run-count detail with a fixed date belongs in the progress notes. The fourth and fifth statements are also getting long with step-by-step Gamma values.",
+      "action": "When the state is next rewritten, cut the counts down to the finding (the nudge stops far less often than the unmodified engine) and move the numbers to progress.md, or recount them."
+    }
+  ],
+  "checked": [
+    "The service started this run for two job ends, with no instruction and nothing asked. All its work went to those jobs, the finished f* 0.74 loop and my last review's challenge.",
+    "My last challenge was answered as asked: f* 0.33's fifth cycle ended at about 517,000 collisions per sphere, above 442,000 and 262,000, and the state now says the expensive cycles grow there.",
+    "The f* 0.33 split reproduces. The step's own collisions (about 1.58 million) minus the six finished cycles leaves about 306,000 for the running seventh cycle.",
+    "Between the December 21 limit and tonight, f* 0.33 used 23.5 CPU-hours for about 362,000 collisions per sphere, about 15,400 an hour. That matches the step's average of 15,257, so over this stretch CPU does follow collisions, as the estimate assumes.",
+    "In every finished f* 0.33 and f* 0.50 cycle, the audit passes with no energy gains. Their saved summaries and audits match their recorded checksums.",
+    "I read the cluster output independently: the f* 0.74 loop's 51 new steps, Gamma 4.6 down to 2.1, all finished their 25 cycles with no slow stretches, audit failures or energy gains.",
+    "The f* 0.74 survey and both earlier surveys match their recorded checksums. All 69 shared steps agree, and 143 are newly labelled (54 not patterned, 57 mixed, 19 stripes, 13 squares).",
+    "The labels and band variances bear out the patterned range starting at Gamma 3.0 both ways. Below Gamma 3.3 and above 5.5 the two ways differ by at most 0.034, and going down the band variance is 0.03 to 0.09 higher from 5.2 to 5.45.",
+    "The f* 0.27 continuation resumed on the same step with no cycle finished. It has one more save, about twenty CPU-minutes on from the old total, and no energy gains. The step summary and job log copied at the limit match their checksums.",
+    "Seven loops are running and three of the ten are complete, as the plan says.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge.",
+    "The pinned phase diagram was redrawn in place with the f* 0.74 way down, and its caption gives the newest data's date.",
+    "program check passes, and the latest approval is from December 2.",
+    "tmp/ is empty, and the data folder holds 4.5 GB of its 15 GB limit. Nothing was written outside the allowed folders except the harness's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started within a minute of its scheduled time and took about 25 minutes, using seconds of local CPU and one tiny cluster job. Nothing was left waiting except the long loops themselves, and the machine limited nothing.",
+    "discrepancies": [
+      "The last commit is at 20:53:22Z, two minutes after the recorded end of 20:51:05Z, as in the last run.",
+      "Free disk is 35 GB (df), under the 40 GB floor, as the run reported and recorded in its disk blocker (B0023)."
+    ]
+  }
+}

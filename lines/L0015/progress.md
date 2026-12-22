@@ -78,13 +78,13 @@ written and the pace through the cycle cannot be read from the summary.
 
 ## Jobs in flight (Hatteras, 7-day limit, 1 CPU, 4G; all E0291 unless said)
 
-Five E0291 loops continued Dec 21 20:35-20:45Z from their 7-day-limit artifacts (where each stood:
+Four E0291 loops (0.30, 0.33, 0.38, 0.65) continued Dec 21 20:35-20:45Z (0.74's batch-mate ended COMPLETED Dec 22) from their 7-day-limit artifacts (where each stood:
 evidence/E0291/limit-20261221.json (0.33, 0.38) and limit-20261221b.json (0.65, 0.74, 0.30), tools/l0015_limit_check.py;
 summaries/audits/slurm logs copied to evidence/E0291/limit-20261221/). Limits ~Dec 28 20:35-20:45Z.
 
 | f* | job | input | started | where it starts |
 |---|---|---|---|---|
-| 0.27 | **176872** | A1096 | Dec 15 20:22Z | 4.55 up, cycle 14 at Dec 15; limit ~Dec 22 20:22Z |
+| 0.27 | **185166** | A1127 | Dec 22 20:29Z | 4.6 up, cycle 1 (0 done), step 11.80 h, 35 saves, save 9.3 min old at limit; limit ~Dec 29 20:29Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX` |
 | 0.30 | **183508** | A1125 | Dec 21 20:45Z | 4.6 up, third cycle (index 2), step 341.90 h, phase >= 0.9127, 761 stretches (none open at limit), 5.31M collisions/sphere in that cycle so far |
 | 0.33 | **183492** | A1121 | Dec 21 20:35Z | 4.85 down, cycle 5 (4 done: 262k, 12k, 442k, 17k collisions/sphere), step 80.27 h; running cycle 487k so far (dear parity) |
 | 0.38 | **183493** | A1122 | Dec 21 20:36Z | 4.6 up restarted cycle 2, step 424.88 h = 335.70 h own (offset 89.18), phase >= 0.88885, stretch OPEN at limit, 5.52M collisions/sphere in the cycle so far |
@@ -92,7 +92,7 @@ summaries/audits/slurm logs copied to evidence/E0291/limit-20261221/). Limits ~D
 | 0.50 | **182441 (E0295)** | A1120 | Dec 21 07:52Z | 4.65 up, cycle 6; limit ~Dec 28 07:53Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
 | 0.57 | (176507 COMPLETED Dec 20, A1098) | | | LOOP COMPLETE, labelled (E0297) |
 | 0.65 | **183503** | A1123 | Dec 21 20:43Z | 4.8 up, cycle 23 (22 done, cheap: 0.3k-30k), step 11.97 h |
-| 0.74 | **183505** | A1124 | Dec 21 20:44Z | 4.55 down, cycle 23 (22 done; 4.6 down FINISHED), step 49.79 h |
+| 0.74 | (183505 COMPLETED Dec 22, A1126) | | | LOOP COMPLETE, labelled (E0298) |
 | 0.84 | (COMPLETE Dec 10) | | | labelled (E0293) |
 
 Running-cycle collisions: tools/l0015_running_cycle.py OUT LABEL=SUMMARY,AUDIT,PREV_SUMMARY (subtracts the
@@ -108,7 +108,7 @@ Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (0.27 ~Dec 22 20:22Z; the five E0291 above ~Dec 28 20:35-20:45Z; 0.50 (E0295) ~Dec 28 07:53Z; 0.44 (E0296, own script) ~Dec 26 13:57Z; each end starts the line):**
+**At each 7-day limit (0.27 ~Dec 29 20:29Z; the four E0291 above ~Dec 28 20:35-20:45Z; 0.50 (E0295) ~Dec 28 07:53Z; 0.44 (E0296, own script) ~Dec 26 13:57Z; each end starts the line):**
 continue from ITS OWN new artifact with
 `bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
 (NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
@@ -130,6 +130,38 @@ estimate 27.4 CPU-h/cycle, ~548 h, ~3.3 jobs left; assumes CPU follows collision
 the layer gives back the energy gained the cycle before; (3) next says eight loops; ledger times from date -u.
 Disk: 36,811 MiB free (35.9 GiB, 38.6 GB), under the floor in both units; B0023 carried; default applied (carry on).
 No timer set: next job end (0.27, ~Dec 22 20:22Z) starts the line.
+
+## f* 0.74 loop COMPLETE; f* 0.27 continued (Dec 22 20:25Z run, service, jobs 183505 COMPLETED A1126, 176872 TIMEOUT A1127)
+
+f* 0.74: evidence/E0291/f074-complete-20261222.json (tools/l0015_e0292_check.py LOOP 180 JOBREC; experiment_id set
+to E0291 by hand): steps 180 (4.6 down, 164.9 CPU-h, even cycles dear: 204,909 vs odd 4,094 events/sphere) to 230
+(2.1 down) all completed 25 cycles, 101 fields, frames 0,8,16,24, no energy gain or audit failure; 238.0 CPU-h for the 51.
+'steps_before_first_all_completed False' is step 20 (2.0, cpu_budget, opening descent); steps 21-33 do not exist; way up
+began at 2.1 (step 34), way down ends at 2.1 -> loop closed. Snapshot switch came at 4.8 UP (step 88, 40 fields), so
+only 4.5-4.75 up (steps 82-87) lack snapshots.
+E0298 supported (job 185175, A1128, 35 s): survey mirror/E0298/hatteras-185175/out/E0298-survey-nudge-0.74.json;
+compare evidence/E0298-labels.json vs E0198 166995 and E0290 168540 0.74 surveys: 69/69 reproduced, 143 new
+(54 flat, 57 mixed, 19 stripes, 13 squares). Up: flat 2.1-2.95, mixed 3.0-3.8, squares 3.85-3.9, mixed 3.95-4.05,
+flat 4.1-4.45, missing 4.5-4.75, flat 4.8-5.4, mixed/stripes 5.45-7.0. Down: mixed/stripes/squares 6.95-5.35, flat
+5.3-4.75, squares 4.7-4.5, flat 4.45-3.95, mixed 3.9-3.0, flat 2.95-2.1. Up-down variance
+evidence/L0015-updown-variance-074-20261222.json: lower edge 3.0 both ways; down below up by 0.015-0.034 from 3.0 to
+3.3 (systematic, small), by up to 0.152 at 3.85-4.05 (runs >= 0.15: up [3.0,4.05], down [3.0,3.9]); down above up
+0.03-0.09 at 5.2-5.45 (up [5.45,7.0], down [5.35,6.95]); down [4.5,4.7] squares (up has no snapshots); above 5.5
+|diff| <= 0.034. Pinned diagram redrawn with E0298 added (redraw command: as Dec 20 + 
+MIRROR/E0298/hatteras-185175/out/E0298-survey-nudge-0.74.json after E0297's, same three --stopped).
+Not yet done for 0.74 (nor 0.57): up-vs-down cost table (tools/l0015_updown_costs.py).
+
+f* 0.27: evidence/E0291/limit-20261222-027.json, copies in evidence/E0291/limit-20261222-027/ (step 70 4.55 summary+audit,
+step 71 summary, slurm log): cancelled 20:23:21Z, 4.55 up COMPLETED, 4.6 up running cycle 1 (0 done), step 11.80 h,
+35 saves, save 9.3 min old, no slow stretch, no energy gain or audit failure. Continued as job 185166 (logs/E0291-submit-20261222-027.log); RESUMED: first save 20:49:56Z, 43,702 s (+20 min), 36 saves (evidence/E0291/resume-check-20261222-027.json). No timer set: next job end (0.44 E0296, ~Dec 26 13:57Z) starts the line.
+
+Checker Dec 21-2 (f* 0.33 expensive cycles growing) answered: evidence/L0015-running-cycle-20261222.json (summaries and
+audits COPIED to evidence/L0015-running-cycle-20261222/). 0.33 4.85 down: 6 cycles done (262,128 / 12,392 / 441,614 /
+17,090 / 516,885 / 26,837), running cycle 7 (expensive parity) at 305,503, step 103.72 h. Fifth ended ABOVE 442k: growing
+(cheap ones too). Estimate (CPU follows collisions, 15,257 collisions/sphere per CPU-h): 330 h left if flat, 789 h if
+growth goes on linearly (+127k per expensive cycle): 2.0 to 4.7 more 7-day jobs. Energy: expensive cycles -40k to -59k,
+pair loss -0.83M to -1.0M; cheap +40k. 0.50 4.65: running cycle 6 at 987,672 (step 203.43 h), level with 968k and 1,013k.
+State now says expensive cycles grow at 0.33 but not, so far, at 0.50.
 
 ## f* 0.84 froze at Gamma 4.55 down (Dec 9 12:15Z run, service, job 168552 FAILED)
 

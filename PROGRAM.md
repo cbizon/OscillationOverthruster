@@ -298,6 +298,20 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0015 (nudge fast pass): f\* 0.74 loop complete and labelled; f\* 0.27 continued at Gamma 4.6 (ran Dec 22 20:25Z, started by the service: job end)
+
+- f\* 0.74 finished its way down to Gamma 2.1 (job 183505, A1126): all 51 steps from 4.6 down ran 25 cycles with
+  snapshots, no energy gain or audit failure (`evidence/E0291/f074-complete-20261222.json`). Third complete loop.
+- Labelled (E0298): 69 of 69 earlier labels reproduced, 143 new. Lower edge of the patterned range 3.0 both ways; the
+  upper window reaches two steps lower going down (5.35 vs 5.45), the lower window ends two steps lower going
+  down (3.9 vs 4.05) (`evidence/E0298-labels.json`, `evidence/L0015-updown-variance-074-20261222.json`). Pinned
+  diagram redrawn.
+- f\* 0.27 hit its 7-day limit at Gamma 4.6 up, cycle 1, save 9.3 min old (`evidence/E0291/limit-20261222-027.json`);
+  continued as job 185166.
+- f\* 0.33's expensive cycles at Gamma 4.85 keep growing (262k, 442k, 517k collisions per sphere); 2 to 5 more 7-day
+  jobs for that step (`evidence/L0015-running-cycle-20261222.json`). f\* 0.50's are level.
+- Summary: `sessions/2026-12-22-L0015.json`.
+
 ### L0015 (nudge fast pass): five loops continued past their 7-day limits; Gamma 4.6 cycles still crawling (ran Dec 21 20:32Z, started by the service: job end)
 
 - f\* 0.30, 0.33, 0.38, 0.65 and 0.74 hit the cluster's 7-day limit between 20:18 and 20:42Z; saves 2.6 to 19.6 minutes
