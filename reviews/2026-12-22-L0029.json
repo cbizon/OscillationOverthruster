@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-22",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This was a daily report started by a timer, with no Asked items and no claims. Its account can be trusted: the numbers I recomputed from the evidence and the mirror match, with one small miscount, and it answered every point of the last review. Chris should know two things. First, the price for f* 0.74's flat-layer steps runs from six weeks to five months, but nothing measured supports the six-week end. Step-to-step cost ratios have risen, not fallen, from 1.3 to 1.4 and then to 2.1, so three to five months is the realistic range for this one loop. Second, f* 0.84's contacts coming down 'levelled' at about 180 million per expensive cycle on the evidence of the last six of its twelve expensive cycles, not eight as the summary says. They were still rising until midway through the step.",
+ "findings": [
+  {
+   "title": "The low end of f* 0.74's price, about six weeks if the cost growth slows to 1.5 times a step, is a made-up scenario that the data do not point to.",
+   "detail": "Cost per cycle coming down from Gamma 2.3 was 377, 424, 532, 531, 686, 960, 1,994 and 4,265 CPU seconds (evidence/E0294-flat-price-074-2026-12-22.json). Each step-to-step ratio is as high as the one before or higher: 1.29, 1.40, 2.08, 2.14. Both factors behind the cost are still growing. Collisions per sphere rose 1.63 times from Gamma 2.0 to 1.95. CPU per collision also rose, from about 1.7 to 2.2 seconds per collision-per-sphere unit (evidence/E0294-progress-2026-12-22.json). Within the 1.95 step, collisions per sphere went up from about 1,690 in its first three cycles to 2,030 in its last five. The 1.5 case is labelled as an assumption in the tool, but the line's state and the summary's takeaway give 'about six weeks' as one end of a range. The question to Chris rightly leads with the three-to-five-month figures.",
+  "action": "In the state, describe the 1.5-a-step case as a floor nobody has measured, not as a likely outcome, or drop it. When the 1.95 step finishes and the 1.9 step has a few cycles, reprice from the measured ratio and say whether the growth is slowing."
+ },
+  {
+   "title": "'The last eight expensive cycles all sat between 176 and 185 million' is wrong: that holds for the last six; the two before were 165 and 169 million.",
+   "detail": "The twelve expensive cycles of f* 0.84 coming down at Gamma 4.65 made 140, 146, 145, 155, 165, 169, 176, 180, 180, 185, 177 and 182 million spring contacts (evidence/E0294-step-cycles-084-2026-12-22.json). The progress notes repeat 'last eight 176-185M'. The levelling does hold over the last six cycles. But the series was still rising halfway through the step, so 'levelled' rests on about a dozen cycles' worth of the step's second half. The first two cycles at 4.6 (193 and 161 million) do not show a settled level either.",
+  "action": "Correct the count to six in the next report. Treat 'levelled at 1.6 times the way up's' as provisional until the Gamma 4.6 step has finished and its expensive cycles can be compared."
+ },
+  {
+   "title": "The new question about f* 0.74 overlaps the Dec 5 question, which is still open, and that question's price is now out of date.",
+   "detail": "The Dec 5 question asks whether the loops should go below Gamma 2.3 at all, and prices that at one to six more weeks per low-frequency loop. The new question asks the same choice for f* 0.74 alone, with a measured price of three to five months. The narrower question was prompted by the last review, and its new number is what Chris needs. But two open questions now cover one decision, and the older one shows a price the run's own evidence has replaced.",
+  "action": "Once Chris answers either question, close the other in questions_closed. If the Dec 5 question stays open, mention in the next summary's headline or note that its one-to-six-week price is out of date for f* 0.74."
+ },
+  {
+   "title": "At the end of the run three climbing loops had still not saved for about two to three hours; the summary reports only the two that did save.",
+   "detail": "At the 09:50Z sync, f* 0.30 had gone about 169 minutes without a save, and f* 0.33 and 0.50 about 110 minutes each (evidence/E0294-save-gaps-2026-12-22.json). The mirror at my 10:00Z look still showed f* 0.30's last save at 07:01Z. These gaps are about 1.0 to 2.5 times an average frame of their expensive cycles, so 'nothing is stuck' is fair. But the takeaway reads as if every slow loop had saved.",
+  "action": "In the next report, list every loop's minutes since its last save at the final sync, not only the ones that saved."
+ }
+ ],
+ "checked": [
+  "Every point of the last review was answered with evidence. f* 0.74's remaining steps were priced in days, and the choice was put to Chris. The f* 0.84 cost ratio at Gamma 4.65 now comes from the finished step (1.55 by CPU, 1.48 by contacts, 1.38 by collisions). The audit leftover is now tied to the springs' share of the losses. The state was trimmed from 386 to 366 words, and its cost and save statements were split.",
+  "The f* 0.84 figures match evidence/E0294-up-down-2026-12-22.json: 1.55, 1.48 and 1.38 at Gamma 4.65; at 4.6, 1.94 to 2.09 times by cost, with the running step marked as an upper bound; 193 and 161 million contacts in the first two expensive cycles at 4.6.",
+  "Rerunning the arithmetic of the f* 0.74 price tool by hand reproduces its scenarios: 95.6 to 101.5 days down to Gamma 1.7, and 142.5 to 150.5 days with the way back up to 2.3. The way-up assumption is labelled as one.",
+  "The save-gap figures match the two snapshots. f* 0.38 had gone 303 minutes without a save and f* 0.27 274 minutes at 09:12Z; both then saved, after about 315 and 298 CPU minutes. These are about 3.7 and 4.4 times an average expensive-cycle frame.",
+  "The weekly CPU figure (1,678.9 hours, 16.8 percent of 10,000) is in evidence/E0294-cpu-week-2026-12-22.json. f* 0.74's energy audit shows no energy gains and no cycles with a positive leftover. Its worst referee miss is 19 percent, at Gamma 1.95.",
+  "No claims were proposed or changed, and no experiment was registered. All the work was the running experiment's daily report (E0294), which is this line's own.",
+  "program check passes, and the latest approval is still from Dec 2. sequel-data is 4.5 GB against a 15 GB ceiling, and tmp/ is empty. The pytest scratch that went to ~/.tmp on Dec 21 was kept under sequel-data/tmp this time, and nothing new was written outside the program's folders. Free disk is 36 GiB (about 38 decimal GB), under the 40 GB floor, as recorded in blocker B0023."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started the run at 09:10Z, and the run committed by about 09:55Z, well inside its two-hour limit. About 30 minutes of that went, on purpose, to waiting for a second mirror sync to see whether the silent loops saved. All heavy work is on Hatteras, so the machine limited nothing; what waits is the ten loops, until about Dec 25.",
+  "discrepancies": [
+   "pmset is not available in this container, so sleep and wake could not be checked; the run says the same. Free disk at review time (36 GiB by df -h) matches the recorded 38.1 decimal GB."
+  ]
+ }
+}
