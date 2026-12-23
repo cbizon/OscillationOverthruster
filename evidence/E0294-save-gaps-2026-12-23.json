@@ -1,0 +1,334 @@
+{
+ "method": "How long each running loop goes between saves, from repeated mirror snapshots.\n\nusage: python3 tools/l0029_save_gaps.py PROGRESS.json OUT.json SNAP.json@SYNC_UTC [SNAP.json@SYNC_UTC ...]\n\nSNAP.json are tools/l0029_save_snapshot.py outputs taken right after a\n`program jobs` sync made at SYNC_UTC (the mirror is only as new as its sync).\nThe engine (grapenuts scripts/sequel_long_contact.py, run with\n--checkpoint-cpu-minutes 20) saves inside a cycle only at one of the 32\nrecorded frames of a cycle, at the first frame after 20 CPU minutes since the\nlast save, and at every cycle end; each save rewrites summary.json.  So at a\nsync, \"minutes since the last save\" = SYNC_UTC - summary mtime, and any gap\nabove 20 minutes means one frame of the cycle has been running for at least\n(gap - 20) minutes.  Loops are single-core, so wall minutes = CPU minutes.\n\nFor comparison each loop gets the mean CPU minutes of one frame (1/32 of a\ncycle) of its running step (the previous step if the running one has finished\nfewer than 2 cycles), overall and for its costly cycles (the loops\nalternate costly and cheap cycles; a costly cycle's CPU is taken as the step's\nCPU per cycle x costly events / mean events, both from PROGRESS.json).\nOnly the newest job per f* (as in the progress report) is used.",
+ "progress": "evidence/E0294-progress-2026-12-23.json",
+ "rows": [
+  {
+   "f_star": 0.84,
+   "job": "E0294/hatteras-180596",
+   "observations": [
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23.json",
+     "sync_utc": "2026-12-23T09:11:47Z",
+     "gamma": 4.6,
+     "cycles_completed": 12,
+     "summary_mtime_utc": "2026-12-23T09:02:20Z",
+     "cpu_seconds_at_save": 125158.2,
+     "minutes_since_save_at_sync": 9.4
+    },
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23-b.json",
+     "sync_utc": "2026-12-23T09:30:30Z",
+     "gamma": 4.6,
+     "cycles_completed": 12,
+     "summary_mtime_utc": "2026-12-23T09:02:20Z",
+     "cpu_seconds_at_save": 125158.2,
+     "minutes_since_save_at_sync": 28.2
+    }
+   ],
+   "distinct_saves_seen": 1,
+   "cpu_minutes_between_consecutive_saves_seen": [],
+   "longest_minutes_since_save_at_a_sync": 28.2,
+   "a_frame_has_run_at_least_minutes": 8.2,
+   "frame_cost_from": "running step",
+   "mean_frame_cpu_minutes_running_step": 5.4,
+   "mean_costly_frame_cpu_minutes_running_step": 10.4,
+   "longest_gap_over_mean_costly_frame": 0.79
+  },
+  {
+   "f_star": 0.74,
+   "job": "E0294/hatteras-180598",
+   "observations": [
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23.json",
+     "sync_utc": "2026-12-23T09:11:47Z",
+     "gamma": 1.9,
+     "cycles_completed": 10,
+     "summary_mtime_utc": "2026-12-23T08:55:49Z",
+     "cpu_seconds_at_save": 70957.0,
+     "minutes_since_save_at_sync": 16.0
+    },
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23-b.json",
+     "sync_utc": "2026-12-23T09:30:30Z",
+     "gamma": 1.9,
+     "cycles_completed": 10,
+     "summary_mtime_utc": "2026-12-23T09:17:28Z",
+     "cpu_seconds_at_save": 72250.4,
+     "minutes_since_save_at_sync": 13.0
+    }
+   ],
+   "distinct_saves_seen": 2,
+   "cpu_minutes_between_consecutive_saves_seen": [
+    21.6
+   ],
+   "longest_minutes_since_save_at_a_sync": 16.0,
+   "a_frame_has_run_at_least_minutes": 0.0,
+   "frame_cost_from": "running step",
+   "mean_frame_cpu_minutes_running_step": 3.7,
+   "mean_costly_frame_cpu_minutes_running_step": 3.8,
+   "longest_gap_over_mean_costly_frame": 0.0
+  },
+  {
+   "f_star": 0.65,
+   "job": "E0294/hatteras-180600",
+   "observations": [
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23.json",
+     "sync_utc": "2026-12-23T09:11:47Z",
+     "gamma": 4.7,
+     "cycles_completed": 2,
+     "summary_mtime_utc": "2026-12-23T07:49:37Z",
+     "cpu_seconds_at_save": 83824.7,
+     "minutes_since_save_at_sync": 82.2
+    },
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23-b.json",
+     "sync_utc": "2026-12-23T09:30:30Z",
+     "gamma": 4.7,
+     "cycles_completed": 2,
+     "summary_mtime_utc": "2026-12-23T09:14:04Z",
+     "cpu_seconds_at_save": 88870.2,
+     "minutes_since_save_at_sync": 16.4
+    }
+   ],
+   "distinct_saves_seen": 2,
+   "cpu_minutes_between_consecutive_saves_seen": [
+    84.1
+   ],
+   "longest_minutes_since_save_at_a_sync": 82.2,
+   "a_frame_has_run_at_least_minutes": 62.2,
+   "frame_cost_from": "running step",
+   "mean_frame_cpu_minutes_running_step": 21.8,
+   "mean_costly_frame_cpu_minutes_running_step": 41.3,
+   "longest_gap_over_mean_costly_frame": 1.51
+  },
+  {
+   "f_star": 0.57,
+   "job": "E0294/hatteras-180601",
+   "observations": [
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23.json",
+     "sync_utc": "2026-12-23T09:11:47Z",
+     "gamma": 4.65,
+     "cycles_completed": 7,
+     "summary_mtime_utc": "2026-12-23T07:27:03Z",
+     "cpu_seconds_at_save": 275829.5,
+     "minutes_since_save_at_sync": 104.7
+    },
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23-b.json",
+     "sync_utc": "2026-12-23T09:30:30Z",
+     "gamma": 4.65,
+     "cycles_completed": 7,
+     "summary_mtime_utc": "2026-12-23T07:27:03Z",
+     "cpu_seconds_at_save": 275829.5,
+     "minutes_since_save_at_sync": 123.5
+    }
+   ],
+   "distinct_saves_seen": 1,
+   "cpu_minutes_between_consecutive_saves_seen": [],
+   "longest_minutes_since_save_at_a_sync": 123.5,
+   "a_frame_has_run_at_least_minutes": 103.5,
+   "frame_cost_from": "running step",
+   "mean_frame_cpu_minutes_running_step": 20.5,
+   "mean_costly_frame_cpu_minutes_running_step": 44.4,
+   "longest_gap_over_mean_costly_frame": 2.33
+  },
+  {
+   "f_star": 0.5,
+   "job": "E0294/hatteras-180602",
+   "observations": [
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23.json",
+     "sync_utc": "2026-12-23T09:11:47Z",
+     "gamma": 4.6,
+     "cycles_completed": 20,
+     "summary_mtime_utc": "2026-12-23T06:08:16Z",
+     "cpu_seconds_at_save": 1047057.1,
+     "minutes_since_save_at_sync": 183.5
+    },
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23-b.json",
+     "sync_utc": "2026-12-23T09:30:30Z",
+     "gamma": 4.6,
+     "cycles_completed": 20,
+     "summary_mtime_utc": "2026-12-23T09:28:49Z",
+     "cpu_seconds_at_save": 1059034.3,
+     "minutes_since_save_at_sync": 1.7
+    }
+   ],
+   "distinct_saves_seen": 2,
+   "cpu_minutes_between_consecutive_saves_seen": [
+    199.6
+   ],
+   "longest_minutes_since_save_at_a_sync": 183.5,
+   "a_frame_has_run_at_least_minutes": 163.5,
+   "frame_cost_from": "running step",
+   "mean_frame_cpu_minutes_running_step": 27.3,
+   "mean_costly_frame_cpu_minutes_running_step": 50.2,
+   "longest_gap_over_mean_costly_frame": 3.25
+  },
+  {
+   "f_star": 0.44,
+   "job": "E0294/hatteras-180603",
+   "observations": [
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23.json",
+     "sync_utc": "2026-12-23T09:11:47Z",
+     "gamma": 4.75,
+     "cycles_completed": 2,
+     "summary_mtime_utc": "2026-12-23T08:38:52Z",
+     "cpu_seconds_at_save": 41345.5,
+     "minutes_since_save_at_sync": 32.9
+    },
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23-b.json",
+     "sync_utc": "2026-12-23T09:30:30Z",
+     "gamma": 4.75,
+     "cycles_completed": 2,
+     "summary_mtime_utc": "2026-12-23T09:16:37Z",
+     "cpu_seconds_at_save": 43600.8,
+     "minutes_since_save_at_sync": 13.9
+    }
+   ],
+   "distinct_saves_seen": 2,
+   "cpu_minutes_between_consecutive_saves_seen": [
+    37.6
+   ],
+   "longest_minutes_since_save_at_a_sync": 32.9,
+   "a_frame_has_run_at_least_minutes": 12.9,
+   "frame_cost_from": "running step",
+   "mean_frame_cpu_minutes_running_step": 10.8,
+   "mean_costly_frame_cpu_minutes_running_step": 13.7,
+   "longest_gap_over_mean_costly_frame": 0.94
+  },
+  {
+   "f_star": 0.38,
+   "job": "E0294/hatteras-180604",
+   "observations": [
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23.json",
+     "sync_utc": "2026-12-23T09:11:47Z",
+     "gamma": 4.6,
+     "cycles_completed": 10,
+     "summary_mtime_utc": "2026-12-23T08:12:47Z",
+     "cpu_seconds_at_save": 740860.2,
+     "minutes_since_save_at_sync": 59.0
+    },
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23-b.json",
+     "sync_utc": "2026-12-23T09:30:30Z",
+     "gamma": 4.6,
+     "cycles_completed": 10,
+     "summary_mtime_utc": "2026-12-23T08:12:47Z",
+     "cpu_seconds_at_save": 740860.2,
+     "minutes_since_save_at_sync": 77.7
+    }
+   ],
+   "distinct_saves_seen": 1,
+   "cpu_minutes_between_consecutive_saves_seen": [],
+   "longest_minutes_since_save_at_a_sync": 77.7,
+   "a_frame_has_run_at_least_minutes": 57.7,
+   "frame_cost_from": "running step",
+   "mean_frame_cpu_minutes_running_step": 38.6,
+   "mean_costly_frame_cpu_minutes_running_step": 71.2,
+   "longest_gap_over_mean_costly_frame": 0.81
+  },
+  {
+   "f_star": 0.33,
+   "job": "E0294/hatteras-180606",
+   "observations": [
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23.json",
+     "sync_utc": "2026-12-23T09:11:47Z",
+     "gamma": 4.6,
+     "cycles_completed": 3,
+     "summary_mtime_utc": "2026-12-23T06:45:03Z",
+     "cpu_seconds_at_save": 276522.8,
+     "minutes_since_save_at_sync": 146.7
+    },
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23-b.json",
+     "sync_utc": "2026-12-23T09:30:30Z",
+     "gamma": 4.6,
+     "cycles_completed": 3,
+     "summary_mtime_utc": "2026-12-23T06:45:03Z",
+     "cpu_seconds_at_save": 276522.8,
+     "minutes_since_save_at_sync": 165.4
+    }
+   ],
+   "distinct_saves_seen": 1,
+   "cpu_minutes_between_consecutive_saves_seen": [],
+   "longest_minutes_since_save_at_a_sync": 165.4,
+   "a_frame_has_run_at_least_minutes": 145.4,
+   "frame_cost_from": "running step",
+   "mean_frame_cpu_minutes_running_step": 48.0,
+   "mean_costly_frame_cpu_minutes_running_step": 133.6,
+   "longest_gap_over_mean_costly_frame": 1.09
+  },
+  {
+   "f_star": 0.3,
+   "job": "E0294/hatteras-180609",
+   "observations": [
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23.json",
+     "sync_utc": "2026-12-23T09:11:47Z",
+     "gamma": 4.6,
+     "cycles_completed": 2,
+     "summary_mtime_utc": "2026-12-23T05:12:21Z",
+     "cpu_seconds_at_save": 207000.5,
+     "minutes_since_save_at_sync": 239.4
+    },
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23-b.json",
+     "sync_utc": "2026-12-23T09:30:30Z",
+     "gamma": 4.6,
+     "cycles_completed": 2,
+     "summary_mtime_utc": "2026-12-23T05:12:21Z",
+     "cpu_seconds_at_save": 207000.5,
+     "minutes_since_save_at_sync": 258.1
+    }
+   ],
+   "distinct_saves_seen": 1,
+   "cpu_minutes_between_consecutive_saves_seen": [],
+   "longest_minutes_since_save_at_a_sync": 258.1,
+   "a_frame_has_run_at_least_minutes": 238.1,
+   "frame_cost_from": "running step",
+   "mean_frame_cpu_minutes_running_step": 53.9,
+   "mean_costly_frame_cpu_minutes_running_step": 99.0,
+   "longest_gap_over_mean_costly_frame": 2.4
+  },
+  {
+   "f_star": 0.27,
+   "job": "E0294/hatteras-180610",
+   "observations": [
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23.json",
+     "sync_utc": "2026-12-23T09:11:47Z",
+     "gamma": 4.55,
+     "cycles_completed": 18,
+     "summary_mtime_utc": "2026-12-23T06:46:49Z",
+     "cpu_seconds_at_save": 1058306.2,
+     "minutes_since_save_at_sync": 145.0
+    },
+    {
+     "snapshot": "evidence/E0294-save-snapshot-2026-12-23-b.json",
+     "sync_utc": "2026-12-23T09:30:30Z",
+     "gamma": 4.55,
+     "cycles_completed": 18,
+     "summary_mtime_utc": "2026-12-23T06:46:49Z",
+     "cpu_seconds_at_save": 1058306.2,
+     "minutes_since_save_at_sync": 163.7
+    }
+   ],
+   "distinct_saves_seen": 1,
+   "cpu_minutes_between_consecutive_saves_seen": [],
+   "longest_minutes_since_save_at_a_sync": 163.7,
+   "a_frame_has_run_at_least_minutes": 143.7,
+   "frame_cost_from": "running step",
+   "mean_frame_cpu_minutes_running_step": 30.6,
+   "mean_costly_frame_cpu_minutes_running_step": 56.3,
+   "longest_gap_over_mean_costly_frame": 2.55
+  }
+ ]
+}
