@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-23",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This was a daily report started by a timer. It had no Asked items and made no claims. Its account can be trusted: every figure I traced is in its evidence files, and it answered three of the last review's four points. Chris should know two things. First, the run says f* 0.84's Gamma 4.6 step 'should finish before the limit', but the margin is only about seven hours, and the expensive cycles are still growing. If that growth continues, the step runs out at about the limit. Second, the drop in f* 0.74's cost growth to 1.6 times a step looks real, but it compares ten early cycles with a whole finished step. Compared like with like, it is probably 1.6 to 1.75 times, so five to eight weeks is a fair price, not a generous one.",
+ "findings": [
+  {
+   "title": "f* 0.84's Gamma 4.6 step may not finish before the Dec 25 limit, although the run says it will.",
+   "detail": "The finish estimate of 38 to 40 hours, against 47.4 hours left (evidence/E0294-limit-outlook-2026-12-23.json), prices the 13 remaining cycles at the step's mean so far: 6,712 collisions per sphere in an expensive cycle. The six expensive cycles so far made 6,828, 5,818, 6,482, 6,672, 6,973 and 7,503 collisions per sphere (evidence/E0294-step-cycles-084-2026-12-23.json). A straight line through them rises about 200 a cycle. Carried forward, the seven expensive cycles left average about 8,000. At the step's cost of about 3 CPU seconds per collision-per-sphere, that comes to about 48 hours: at the limit, not seven hours inside it. Even if every remaining cycle stays at the latest value, it takes about 45 hours. The tool's own note says the save-time CPU slightly overstates cost, so the real margin is somewhere between these two figures. The 4.6 step is the one whose height fields the line will use to compare band variance cycle by cycle at the limit.",
+  "action": "In the Dec 24 report, reprice f* 0.84's finish from the trend of its latest expensive cycles, not the step mean. If it comes to more than about 44 hours, say in the plan what happens if 4.6 stops one or two cycles short: compare only the finished cycles, or continue the step after the limit."
+ },
+ {
+  "title": "f* 0.74's 1.63 ratio compares the first ten cycles of Gamma 1.9 with all 25 cycles of 1.95; within each step the cost rises, so this mixes two effects.",
+  "detail": "Collisions per sphere at 1.9 climbed from 2,201 in the first cycle to 2,870 to 3,030 in the last four. At 1.95 they climbed from 1,404 to about 2,100 to 2,200 (evidence/E0294-progress-2026-12-23.json). On the first ten cycles of each step, the ratio of collisions is 1.50 at 1.9 against 1.71 at 1.95, so the growth is indeed slowing. But if 1.9 carries on at about 2,950 a cycle, its whole-step mean will be about 1.46 times 1.95's in collisions. CPU per collision also grew, from 2.22 to 2.60 seconds per collision-per-sphere unit, which puts the whole-step cost at about 1.7 times 1.95. The run calls 1.63 'provisional and may rise', which is right. The headline's 'slowed from about 2.1 times a step to 1.6' reads more settled than that.",
+  "action": "When 1.9 finishes, reprice from the finished step's cost and say whether the slowing held. Until then, give the ratio as 1.6 to 1.75 rather than 1.6."
+ },
+ {
+  "title": "The run says the Dec 5 question (should the loops go below Gamma 2.3 at all) was closed on Dec 5, but no summary closes it.",
+  "detail": "The Dec 5 summary (sessions/2026-12-05-L0029.json) asks that question. Its questions_closed closes the Dec 4 question about spreading the loops over two weeks, not this one. No later summary lists it in questions_closed either. The progress notes say the service lists only the f* 0.74 question as open. That may be true if Chris answered the Dec 5 question on the dashboard, but nothing in the repository records an answer or a closure. If it is still open, it shows a price (one to six weeks per low-frequency loop) that the line's own evidence has replaced.",
+  "action": "Either point to where the Dec 5 question was answered or closed, or close it now in the next summary's questions_closed, word for word, saying the f* 0.74 question has replaced it."
+ },
+ {
+  "title": "The line's state grew from 366 to 398 words and holds detail that belongs in the progress notes.",
+  "detail": "The plan in lines/L0029/progress.md says to keep the state near 340 words. The new state adds step-level figures, such as '2.0 CPU hours a cycle', '218 million' and 'about 6 to 37 CPU hours a cycle', and spells out the saving mechanism ('at the end of one of a cycle's 32 recorded frames'). The two kink statements at the top have not changed since Dec 20. Each statement is still true, but the state is lengthening day by day instead of being synthesised.",
+  "action": "Rewrite the state to about 340 words. Keep one figure per statement, and move the per-step costs and save mechanics to the progress notes."
+ },
+ {
+  "title": "The record of which syncs were used for the save gaps is inconsistent, and the run's recorded end comes before its last commit.",
+  "detail": "The summary says three syncs (09:11Z, 09:16Z and 09:30Z). The progress notes say two (09:11:47Z and 09:16:07Z). The save-gap evidence uses 09:11:47Z and 09:30:30Z, with snapshots taken at 09:14:48Z and 09:30:53Z, so the numbers are right and the 09:16Z sync went unused. The run_conditions give the end as 09:31:09Z, but the commit is at 09:33:24Z and the map was built at 09:33:34Z.",
+  "action": "Correct the progress note's sync list in the next run, and take 'ended' after the final commit."
+ }
+ ],
+ "checked": [
+  "Three of the last review's four points were answered. The 1.5-a-step case is now called a floor nothing has measured. The f* 0.84 levelling count was corrected from eight to six. All ten loops' minutes since their last save are listed at the final sync.",
+  "f* 0.84's expensive-cycle contacts match the evidence: 140 to 185 million at Gamma 4.65 coming down, level only over the last six; 193, 161, 184, 190, 200 and 218 million at 4.6 coming down; 93 to 114 million going up at 4.6, first cycle aside.",
+  "The cost of a cycle at 4.6, down over up, is 2.20 by the newest save and 2.07 by the earlier rate (evidence/E0294-up-down-2026-12-23.json), as the summary says. The step is still running, so both are upper bounds.",
+  "f* 0.74's price reproduces. The 1.95 step cost 4,347 CPU seconds a cycle, 2.18 times 2.0. At 1.9 it is 7,096 seconds, 1.63 times 1.95. Down to Gamma 1.7 takes 33.6, 53.9 or 26.3 days at ratios of 1.63, 1.91 and 1.5, and 56.2, 84.4 or 45.8 days with the way back up to 2.3. The rest of the 1.9 step (29.6 hours) is included.",
+  "All ten loops' save gaps match the evidence. At 09:30:30Z they were 258 minutes for f* 0.30, 165 for 0.33, 164 for 0.27, 124 for 0.57, 78 for 0.38, 28 for 0.84, 16 for 0.65, 14 for 0.44, 13 for 0.74 and 2 for 0.50. f* 0.50's save came about 200 CPU minutes after its previous one.",
+  "The '12 to 37 CPU hours a cycle' for the climbing loops traces to the balanced cost per cycle in evidence/E0294-hold-trend-2026-12-23.json, marked there as upper bounds. Cost per finished cycle is 11 to 29 hours.",
+  "No energy gains in any running step of the ten loops. f* 0.74's leftover with the springs counted is 4.1 parts in ten thousand at 1.9. The weekly CPU figure (1,679 hours, 16.8 percent of 10,000) is in evidence/E0294-cpu-week-2026-12-23.json.",
+  "No claims were proposed or changed, and no experiment was registered. All the work was the running experiment's daily report (E0294), which belongs to this line.",
+  "program check passes, and the latest approval is still from Dec 2. sequel-data is 4.5 GB against a 15 GB ceiling, and tmp/ is empty. The run wrote nothing outside the program's folders apart from uv's own cache. Free disk is 35 GiB, under the 40 GB floor, as recorded in blocker B0023. The engine tests that were cut off at 87 percent are honestly reported as not passed."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started the run at 09:11Z, and it committed by 09:33Z, far inside its two-hour limit. All heavy work is on Hatteras, so the machine limited nothing except the local engine tests, which the two-core pod could not finish in the 300 seconds they were given. The ten loops wait until about Dec 25 08:40Z.",
+  "discrepancies": [
+   "The recorded end (09:31:09Z) is before the run's commit (09:33:24Z).",
+   "pmset is not available in this container, so sleep and wake could not be checked; the run says the same. Free disk at review time (35 GiB by df -h) is consistent with the recorded 36.9 decimal GB (34.4 GiB)."
+  ]
+ }
+}

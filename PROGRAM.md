@@ -298,6 +298,14 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), coming down at f\* 0.84 the contacts climb again at Gamma 4.6, to about twice the way up's; f\* 0.74's cost growth slowed to 1.6 times a step at 1.9 (ran Dec 23 09:11Z, started by the service: timer)
+
+Session summary: `sessions/2026-12-23-L0029.json`. All ten loops running, three days into their round (limit about Dec 25 08:36-08:46Z).
+
+- f\* 0.84 coming down at Gamma 4.6 (12 of 25 cycles): contacts in each expensive cycle rose from 161-193 million to 218 million, about twice the way up's 93 to 114 million; a cycle costs about 2.2 times the way up's. The level of about 180 million at 4.65 held for only that step's last six expensive cycles (`evidence/E0294-step-cycles-084-2026-12-23.json`).
+- f\* 0.74 at Gamma 1.9 (10 of 25 cycles): about 2.0 CPU hours a cycle, 1.6 times the 1.95 step (the two steps before were about 2.1 times each), still rising within the step. At 1.6 to 1.9 times a step the way down to 1.7 takes about five to eight weeks, eight to twelve with the way back up to 2.3 (`evidence/E0294-flat-price-074-2026-12-23.json`).
+- Saves, minutes since the last one at the 09:30Z sync: f\* 0.30 258, 0.33 165, 0.27 164, 0.57 124, 0.38 78, the other five under 30 (`evidence/E0294-save-gaps-2026-12-23.json`). Engine tests stopped by their 300-second limit at about 87 percent, no failure shown.
+
 ### L0015 (nudge fast pass): f\* 0.74 loop complete and labelled; f\* 0.27 continued at Gamma 4.6 (ran Dec 22 20:25Z, started by the service: job end)
 
 - f\* 0.74 finished its way down to Gamma 2.1 (job 183505, A1126): all 51 steps from 4.6 down ran 25 cycles with
