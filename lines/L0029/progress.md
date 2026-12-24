@@ -625,6 +625,53 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   - Checker finding 3: the Dec 5 question had already been closed on Dec 5;
     only the f* 0.74 question is open, so no overlap remains.
   - B0023 update: 36.9 GB = 34.4 GiB free. Timer Dec 24 ~09:00Z.
+  - Correction (checker Dec 23 finding 5): the save gaps used syncs
+    09:11:47Z and 09:30:30Z (snapshots 09:14:48Z, 09:30:53Z); the 09:16Z
+    sync went unused. The summary's `ended` (09:31:09Z) came before the
+    final commit (09:33:24Z): take `ended` after the commit.
+
+- Dec 24 09:14Z run (service timer, daily report; summary
+  sessions/2026-12-24-L0029.json): all ten RUNNING (4 days in). One sync
+  at 09:14:25Z (`date -u` just before `program jobs`). Reports 2026-12-24:
+  progress, up-down, spring-gap, hold-trend, residual-split,
+  save-snapshot, save-gaps, limit-outlook (23.4 h: yes 0.84 0.74; no the
+  other eight), cpu-week (1,678.9 h, 16.8%), step-cycles-084,
+  step-cycles-074, flat-price-074 (now takes extra ratios on the command
+  line), and two new ones:
+  - New tools/l0029_finish_trend.py (checker Dec 23 finding 1: price a
+    running step's rest from the trend of its latest cycles, not the step
+    mean) -> evidence/E0294-finish-trend-084-2026-12-24.json: 0.84 4.6
+    down, 20/25 cyc, CcCcC left: 18.1-19.8 h (stay-latest to trend over all
+    cycles) vs 23.4 h left; at 3.0 s per event-per-sphere (checker's
+    figure) ~20.6 h. Margin ~3-5 h. Costly springs at 4.6 down: 193 161
+    184 190 200 218 208 207 226 216 M; last five 207-226 (level ~215),
+    last3/up last3 = 216.5/106.5 = 2.03. Cost 2.16 (prev rate) - 2.22
+    (newest save) x up. If it stops short: compare finished cycles, finish
+    the step in round five.
+  - 0.74 1.9 NOT finished (21/25 at sync; 7.3-9.6 h left, i.e. ~17-19Z
+    Dec 24): evidence/E0294-ratio-074-2026-12-24.json: 1.73 x 1.95 so far,
+    whole step 1.70-1.77 (checker's 1.6-1.75 range, top of it). Events
+    ratio 1.49; CPU per event-per-sphere 2.22 -> 2.58. Price (flat-price
+    2026-12-24): r 1.70 39.2 d to 1.7 / 64.9 with up; r 1.77 44.4 / 72.2;
+    r 1.955 (mean of last two) 61.0 / 94.9; r 1.5 floor 26.9 / 47.4.
+    Audit at 1.9: referee 18.4%, springs-counted 4.12e-4 (spring share
+    15.5%), no gains. 1.85 will get ~3-4 cycles before the limit.
+  - Climbing: 0.44 4.75 c10 (3.6 h/cyc, falling x0.78), 0.65 4.7 c6
+    (8.1), 0.57 4.65 c9 (12.6), 0.50 4.6 c22 (14.4), 0.38 4.6 c10 (22.8),
+    0.33 4.6 c3 (47.6), 0.30 4.6 c4 (20.1), 0.27 4.55 c19 (17.6). 0.65 worst
+    referee 6.42% at 4.7 up (spring share 6.02%, springs-counted 1.25e-4).
+  - Save gaps at 09:14:25Z: 0.30 293 min, 0.33 270, 0.38 180, 0.50 63,
+    0.27 40, 0.44 27, 0.84 22, 0.57 12, 0.65 7, 0.74 2.
+  - Checker Dec 23: (1) finish repriced from trend; (2) 0.74 ratio given
+    as a range 1.70-1.77; (3) Dec 5 question closed in this summary's
+    questions_closed (replaced by the f* 0.74 question); (4) state
+    rewritten, 325 words; (5) corrected above.
+  - pytest (--basetemp tmp/l0029, timeout 900) killed by the tool's ~10 min
+    background limit at ~73%, no failure shown, stuck on one test (Dec 23:
+    87%). Next time run it in the foreground with a 600 s Bash timeout and
+    `-x --durations=10`, or skip if no engine code changed.
+  - B0023 update: 36.8 GB = 34.2 GiB free. Fallback timer Dec 25 10:59Z
+    (the jobs' end should start the run first).
 
 ## Jobs in flight (Hatteras)
 
@@ -654,14 +701,13 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Dec 24 ~09:00Z timer: daily report from the mirror (progress, up_down,
-   spring_gap, hold_trend, residual_split, save_snapshot, limit_outlook,
-   cpu_window, step_cycles for f* 0.84's down steps vs up, save_gaps with
-   `date -u` taken right before each `program jobs`, list ALL loops' gaps
-   at the last sync), flat_price for 0.74 (1.9 should be finished by then:
-   settle the ratio vs 1.95; call r 1.5 an unmeasured floor). Stamp line
-   records from the clock. Run pytest with --basetemp under
-   sequel-data/tmp/l0029 (default writes to ~/.tmp).
+1. Dec 25 limit (~08:36-08:46Z; jobs' end starts the run, fallback timer
+   10:59Z): collect the ten artifacts, continue each (command under Jobs),
+   survey jobs, combine survey, redraw pinned plots. Reprice 0.74 from the
+   finished 1.9 step (flat_price with the finished cost; extra ratios as
+   args). Check whether 0.84's 4.6 down finished (finish-trend said 18-20 h
+   of 23.4). Stamp line records from the clock. Run pytest with
+   --basetemp under sequel-data/tmp/l0029 and a 900 s timeout.
 2. f* 0.84 coming down below 4.65: does band variance reach the way up's
    (0.68 at 4.65, rising below) or stay below it? Contacts in expensive
    cycles rose within the down steps, sat at ~180M (1.6x up) over 4.65's last
@@ -672,8 +718,9 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    step to 1.95 (0.55 h at 2.0, 1.2 h at 1.95), x1.63 so far at 1.9 (2.0 h); audit miss with
    springs counted 4e-4, growing slower than the cost. Blocker only if
    springs-counted residual grows faster than the cost or any gain appears.
-   Priced Dec 23 (E0294-flat-price-074-2026-12-23): 34-54 days to 1.7,
-   56-84 with the way up to 2.3 (r 1.5 floor: 26/46); question to Chris pending. Leftover tracks the
+   Priced Dec 24 (E0294-flat-price-074-2026-12-24, r 1.70-1.77 from the
+   1.9 step's projected whole-step cost): 39-44 days to 1.7, 65-72 with
+   the way up to 2.3 (r 1.5 floor: 27/47); question to Chris pending. Leftover tracks the
    springs' share (0.27% of it), not the cost.
 4. At the Dec 25 limit: continue, survey, redraw pinned plot.
 5. Kink: compare with the nudge and baseline passes (L0015, L0016) at the

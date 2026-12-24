@@ -1,0 +1,3487 @@
+{
+ "source": "mirror of hatteras jobs E0274, E0294",
+ "method": "Cost of the same Gamma step on the way up and on the way down (L0029 loops).\n\nusage: python3 tools/l0029_up_down.py OUT.json\n\nThe loops run their Gamma steps in the order 3.0 -> 7.0 -> 1.7 -> 3.0, so a\nloop that has turned at 7.0 visits each Gamma between 3.0 and 7.0 twice.  For\nevery loop in the mirror (newest job per f*, as tools/l0029_mirror_report.py\npicks it) and every Gamma it has run both ways (the descending step finished,\nor running with at least 2 cycles), this gives for each direction the\nparity-balanced CPU s per cycle (tools/l0029_hold_trend.py `balanced`: CPU s\nper collision-per-sphere times the mean of the even- and odd-cycle means of\ncollisions per sphere), the costly- and cheap-cycle collisions per sphere\n(`kinds`: means over the step's last 10 cycles), the springs made per cycle\n(mean over all cycles), and the ratios down / up of the balanced cost, the\ncostly-cycle collisions, the parity-balanced collisions per sphere (mean of the\neven- and odd-cycle means) and the springs made per cycle.\n\nA running descending step's CPU is read at its newest save, partway through a\ncycle, so its balanced cost is high; it also gets the value at the CPU rate\n(per collision-per-sphere) of the loop's previous finished step\n(`down_over_up_balanced_prev_rate`; see tools/l0029_hold_trend.py), and the\ntwo bracket it while that rate is rising step to step.  `contrast` counts, over\nfinished descending steps, how often the costly cycle has more collisions per\nsphere going down than up (by 5% or more) and the cheap cycle fewer.\n",
+ "loops": [
+  {
+   "f_star": 0.74,
+   "job": "hatteras-180598",
+   "contrast": {
+    "finished_descending_steps": 80,
+    "costly_more_going_down_by_5pct": 44,
+    "cheap_fewer_going_down": 57
+   },
+   "pairs": [
+    {
+     "gamma": 6.95,
+     "up": {
+      "step": "step-079-g6.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 33.8,
+      "costly_cycle_events_per_sphere": 101.7,
+      "cheap_cycle_events_per_sphere": 82.3,
+      "events_per_sphere_balanced": 91.8,
+      "springs_made_per_cycle": 215906
+     },
+     "down": {
+      "step": "step-081-g6.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.2,
+      "costly_cycle_events_per_sphere": 107.1,
+      "cheap_cycle_events_per_sphere": 80.0,
+      "events_per_sphere_balanced": 92.8,
+      "springs_made_per_cycle": 215436
+     },
+     "down_over_up_balanced": 1.04,
+     "down_over_up_costly_events": 1.05,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 6.9,
+     "up": {
+      "step": "step-078-g6.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 34.6,
+      "costly_cycle_events_per_sphere": 105.5,
+      "cheap_cycle_events_per_sphere": 83.7,
+      "events_per_sphere_balanced": 93.5,
+      "springs_made_per_cycle": 219094
+     },
+     "down": {
+      "step": "step-082-g6.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.1,
+      "costly_cycle_events_per_sphere": 108.9,
+      "cheap_cycle_events_per_sphere": 79.4,
+      "events_per_sphere_balanced": 93.6,
+      "springs_made_per_cycle": 210843
+     },
+     "down_over_up_balanced": 1.01,
+     "down_over_up_costly_events": 1.03,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.96
+    },
+    {
+     "gamma": 6.85,
+     "up": {
+      "step": "step-077-g6.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 34.9,
+      "costly_cycle_events_per_sphere": 105.3,
+      "cheap_cycle_events_per_sphere": 84.2,
+      "events_per_sphere_balanced": 94.5,
+      "springs_made_per_cycle": 225902
+     },
+     "down": {
+      "step": "step-083-g6.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.5,
+      "costly_cycle_events_per_sphere": 107.7,
+      "cheap_cycle_events_per_sphere": 79.9,
+      "events_per_sphere_balanced": 94.6,
+      "springs_made_per_cycle": 224659
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 1.02,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.99
+    },
+    {
+     "gamma": 6.8,
+     "up": {
+      "step": "step-076-g6.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.1,
+      "costly_cycle_events_per_sphere": 102.7,
+      "cheap_cycle_events_per_sphere": 86.2,
+      "events_per_sphere_balanced": 94.8,
+      "springs_made_per_cycle": 221777
+     },
+     "down": {
+      "step": "step-084-g6.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.7,
+      "costly_cycle_events_per_sphere": 108.9,
+      "cheap_cycle_events_per_sphere": 80.5,
+      "events_per_sphere_balanced": 95.4,
+      "springs_made_per_cycle": 221566
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 1.06,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 6.75,
+     "up": {
+      "step": "step-075-g6.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.8,
+      "costly_cycle_events_per_sphere": 104.3,
+      "cheap_cycle_events_per_sphere": 89.2,
+      "events_per_sphere_balanced": 96.1,
+      "springs_made_per_cycle": 233610
+     },
+     "down": {
+      "step": "step-085-g6.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 36.8,
+      "costly_cycle_events_per_sphere": 112.4,
+      "cheap_cycle_events_per_sphere": 80.7,
+      "events_per_sphere_balanced": 96.4,
+      "springs_made_per_cycle": 235487
+     },
+     "down_over_up_balanced": 1.03,
+     "down_over_up_costly_events": 1.08,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.01
+    },
+    {
+     "gamma": 6.7,
+     "up": {
+      "step": "step-074-g6.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 37.0,
+      "costly_cycle_events_per_sphere": 106.0,
+      "cheap_cycle_events_per_sphere": 90.4,
+      "events_per_sphere_balanced": 97.5,
+      "springs_made_per_cycle": 236936
+     },
+     "down": {
+      "step": "step-086-g6.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 36.9,
+      "costly_cycle_events_per_sphere": 113.2,
+      "cheap_cycle_events_per_sphere": 81.4,
+      "events_per_sphere_balanced": 96.7,
+      "springs_made_per_cycle": 233211
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 1.07,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 0.98
+    },
+    {
+     "gamma": 6.65,
+     "up": {
+      "step": "step-073-g6.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 37.2,
+      "costly_cycle_events_per_sphere": 105.4,
+      "cheap_cycle_events_per_sphere": 91.1,
+      "events_per_sphere_balanced": 98.6,
+      "springs_made_per_cycle": 242037
+     },
+     "down": {
+      "step": "step-087-g6.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 37.9,
+      "costly_cycle_events_per_sphere": 111.6,
+      "cheap_cycle_events_per_sphere": 83.0,
+      "events_per_sphere_balanced": 97.6,
+      "springs_made_per_cycle": 245324
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 1.06,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 1.01
+    },
+    {
+     "gamma": 6.6,
+     "up": {
+      "step": "step-072-g6.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 38.0,
+      "costly_cycle_events_per_sphere": 103.7,
+      "cheap_cycle_events_per_sphere": 93.7,
+      "events_per_sphere_balanced": 99.6,
+      "springs_made_per_cycle": 242928
+     },
+     "down": {
+      "step": "step-088-g6.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 38.6,
+      "costly_cycle_events_per_sphere": 113.2,
+      "cheap_cycle_events_per_sphere": 84.1,
+      "events_per_sphere_balanced": 99.2,
+      "springs_made_per_cycle": 245684
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 1.09,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.01
+    },
+    {
+     "gamma": 6.55,
+     "up": {
+      "step": "step-071-g6.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 38.4,
+      "costly_cycle_events_per_sphere": 104.4,
+      "cheap_cycle_events_per_sphere": 97.9,
+      "events_per_sphere_balanced": 100.9,
+      "springs_made_per_cycle": 249567
+     },
+     "down": {
+      "step": "step-089-g6.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 40.7,
+      "costly_cycle_events_per_sphere": 114.5,
+      "cheap_cycle_events_per_sphere": 84.7,
+      "events_per_sphere_balanced": 100.2,
+      "springs_made_per_cycle": 256329
+     },
+     "down_over_up_balanced": 1.06,
+     "down_over_up_costly_events": 1.1,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 1.03
+    },
+    {
+     "gamma": 6.5,
+     "up": {
+      "step": "step-070-g6.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 38.9,
+      "costly_cycle_events_per_sphere": 105.5,
+      "cheap_cycle_events_per_sphere": 99.2,
+      "events_per_sphere_balanced": 102.1,
+      "springs_made_per_cycle": 253443
+     },
+     "down": {
+      "step": "step-090-g6.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 38.6,
+      "costly_cycle_events_per_sphere": 114.9,
+      "cheap_cycle_events_per_sphere": 86.9,
+      "events_per_sphere_balanced": 100.9,
+      "springs_made_per_cycle": 250760
+     },
+     "down_over_up_balanced": 0.99,
+     "down_over_up_costly_events": 1.09,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 0.99
+    },
+    {
+     "gamma": 6.45,
+     "up": {
+      "step": "step-069-g6.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 39.1,
+      "costly_cycle_events_per_sphere": 106.0,
+      "cheap_cycle_events_per_sphere": 100.0,
+      "events_per_sphere_balanced": 102.9,
+      "springs_made_per_cycle": 254283
+     },
+     "down": {
+      "step": "step-091-g6.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 39.1,
+      "costly_cycle_events_per_sphere": 116.5,
+      "cheap_cycle_events_per_sphere": 87.9,
+      "events_per_sphere_balanced": 102.2,
+      "springs_made_per_cycle": 262601
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 1.1,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 1.03
+    },
+    {
+     "gamma": 6.4,
+     "up": {
+      "step": "step-068-g6.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 40.8,
+      "costly_cycle_events_per_sphere": 105.0,
+      "cheap_cycle_events_per_sphere": 102.4,
+      "events_per_sphere_balanced": 104.1,
+      "springs_made_per_cycle": 255893
+     },
+     "down": {
+      "step": "step-092-g6.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 39.4,
+      "costly_cycle_events_per_sphere": 115.6,
+      "cheap_cycle_events_per_sphere": 89.6,
+      "events_per_sphere_balanced": 103.0,
+      "springs_made_per_cycle": 254527
+     },
+     "down_over_up_balanced": 0.97,
+     "down_over_up_costly_events": 1.1,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 0.99
+    },
+    {
+     "gamma": 6.35,
+     "up": {
+      "step": "step-067-g6.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 40.3,
+      "costly_cycle_events_per_sphere": 107.1,
+      "cheap_cycle_events_per_sphere": 102.8,
+      "events_per_sphere_balanced": 104.9,
+      "springs_made_per_cycle": 252994
+     },
+     "down": {
+      "step": "step-093-g6.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 40.2,
+      "costly_cycle_events_per_sphere": 117.0,
+      "cheap_cycle_events_per_sphere": 91.0,
+      "events_per_sphere_balanced": 104.1,
+      "springs_made_per_cycle": 259792
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 1.09,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 1.03
+    },
+    {
+     "gamma": 6.3,
+     "up": {
+      "step": "step-066-g6.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 40.5,
+      "costly_cycle_events_per_sphere": 107.5,
+      "cheap_cycle_events_per_sphere": 105.0,
+      "events_per_sphere_balanced": 105.8,
+      "springs_made_per_cycle": 256481
+     },
+     "down": {
+      "step": "step-094-g6.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 40.5,
+      "costly_cycle_events_per_sphere": 121.4,
+      "cheap_cycle_events_per_sphere": 92.0,
+      "events_per_sphere_balanced": 106.5,
+      "springs_made_per_cycle": 262481
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 1.13,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.02
+    },
+    {
+     "gamma": 6.25,
+     "up": {
+      "step": "step-065-g6.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 41.0,
+      "costly_cycle_events_per_sphere": 110.4,
+      "cheap_cycle_events_per_sphere": 105.1,
+      "events_per_sphere_balanced": 107.3,
+      "springs_made_per_cycle": 258392
+     },
+     "down": {
+      "step": "step-095-g6.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 42.3,
+      "costly_cycle_events_per_sphere": 120.9,
+      "cheap_cycle_events_per_sphere": 94.2,
+      "events_per_sphere_balanced": 108.2,
+      "springs_made_per_cycle": 273593
+     },
+     "down_over_up_balanced": 1.03,
+     "down_over_up_costly_events": 1.1,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.06
+    },
+    {
+     "gamma": 6.2,
+     "up": {
+      "step": "step-064-g6.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 41.1,
+      "costly_cycle_events_per_sphere": 112.3,
+      "cheap_cycle_events_per_sphere": 105.1,
+      "events_per_sphere_balanced": 108.6,
+      "springs_made_per_cycle": 260627
+     },
+     "down": {
+      "step": "step-096-g6.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 43.2,
+      "costly_cycle_events_per_sphere": 123.6,
+      "cheap_cycle_events_per_sphere": 96.5,
+      "events_per_sphere_balanced": 110.3,
+      "springs_made_per_cycle": 278133
+     },
+     "down_over_up_balanced": 1.05,
+     "down_over_up_costly_events": 1.1,
+     "down_over_up_events_balanced": 1.02,
+     "down_over_up_springs": 1.07
+    },
+    {
+     "gamma": 6.15,
+     "up": {
+      "step": "step-063-g6.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 42.8,
+      "costly_cycle_events_per_sphere": 112.2,
+      "cheap_cycle_events_per_sphere": 107.3,
+      "events_per_sphere_balanced": 109.7,
+      "springs_made_per_cycle": 262265
+     },
+     "down": {
+      "step": "step-097-g6.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 44.0,
+      "costly_cycle_events_per_sphere": 125.7,
+      "cheap_cycle_events_per_sphere": 98.3,
+      "events_per_sphere_balanced": 111.8,
+      "springs_made_per_cycle": 288668
+     },
+     "down_over_up_balanced": 1.03,
+     "down_over_up_costly_events": 1.12,
+     "down_over_up_events_balanced": 1.02,
+     "down_over_up_springs": 1.1
+    },
+    {
+     "gamma": 6.1,
+     "up": {
+      "step": "step-062-g6.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 42.6,
+      "costly_cycle_events_per_sphere": 115.4,
+      "cheap_cycle_events_per_sphere": 108.4,
+      "events_per_sphere_balanced": 112.1,
+      "springs_made_per_cycle": 270964
+     },
+     "down": {
+      "step": "step-098-g6.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 44.8,
+      "costly_cycle_events_per_sphere": 128.0,
+      "cheap_cycle_events_per_sphere": 99.4,
+      "events_per_sphere_balanced": 113.5,
+      "springs_made_per_cycle": 289554
+     },
+     "down_over_up_balanced": 1.05,
+     "down_over_up_costly_events": 1.11,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.07
+    },
+    {
+     "gamma": 6.05,
+     "up": {
+      "step": "step-061-g6.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 43.4,
+      "costly_cycle_events_per_sphere": 116.2,
+      "cheap_cycle_events_per_sphere": 110.2,
+      "events_per_sphere_balanced": 113.4,
+      "springs_made_per_cycle": 273281
+     },
+     "down": {
+      "step": "step-099-g6.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 45.5,
+      "costly_cycle_events_per_sphere": 127.7,
+      "cheap_cycle_events_per_sphere": 100.9,
+      "events_per_sphere_balanced": 114.5,
+      "springs_made_per_cycle": 296331
+     },
+     "down_over_up_balanced": 1.05,
+     "down_over_up_costly_events": 1.1,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.08
+    },
+    {
+     "gamma": 6.0,
+     "up": {
+      "step": "step-060-g6.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 44.1,
+      "costly_cycle_events_per_sphere": 120.3,
+      "cheap_cycle_events_per_sphere": 111.1,
+      "events_per_sphere_balanced": 115.4,
+      "springs_made_per_cycle": 282794
+     },
+     "down": {
+      "step": "step-100-g6.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 45.7,
+      "costly_cycle_events_per_sphere": 128.6,
+      "cheap_cycle_events_per_sphere": 103.0,
+      "events_per_sphere_balanced": 116.3,
+      "springs_made_per_cycle": 297664
+     },
+     "down_over_up_balanced": 1.04,
+     "down_over_up_costly_events": 1.07,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.05
+    },
+    {
+     "gamma": 5.95,
+     "up": {
+      "step": "step-059-g5.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 45.5,
+      "costly_cycle_events_per_sphere": 122.6,
+      "cheap_cycle_events_per_sphere": 112.3,
+      "events_per_sphere_balanced": 117.3,
+      "springs_made_per_cycle": 287029
+     },
+     "down": {
+      "step": "step-101-g5.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 47.6,
+      "costly_cycle_events_per_sphere": 131.1,
+      "cheap_cycle_events_per_sphere": 103.7,
+      "events_per_sphere_balanced": 117.7,
+      "springs_made_per_cycle": 304290
+     },
+     "down_over_up_balanced": 1.05,
+     "down_over_up_costly_events": 1.07,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.06
+    },
+    {
+     "gamma": 5.9,
+     "up": {
+      "step": "step-058-g5.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 47.8,
+      "costly_cycle_events_per_sphere": 125.6,
+      "cheap_cycle_events_per_sphere": 113.7,
+      "events_per_sphere_balanced": 119.2,
+      "springs_made_per_cycle": 297950
+     },
+     "down": {
+      "step": "step-102-g5.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 48.1,
+      "costly_cycle_events_per_sphere": 133.6,
+      "cheap_cycle_events_per_sphere": 105.9,
+      "events_per_sphere_balanced": 119.7,
+      "springs_made_per_cycle": 305298
+     },
+     "down_over_up_balanced": 1.01,
+     "down_over_up_costly_events": 1.06,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.02
+    },
+    {
+     "gamma": 5.85,
+     "up": {
+      "step": "step-057-g5.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 48.2,
+      "costly_cycle_events_per_sphere": 127.9,
+      "cheap_cycle_events_per_sphere": 114.7,
+      "events_per_sphere_balanced": 121.1,
+      "springs_made_per_cycle": 299467
+     },
+     "down": {
+      "step": "step-103-g5.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 48.7,
+      "costly_cycle_events_per_sphere": 134.3,
+      "cheap_cycle_events_per_sphere": 106.7,
+      "events_per_sphere_balanced": 121.1,
+      "springs_made_per_cycle": 313102
+     },
+     "down_over_up_balanced": 1.01,
+     "down_over_up_costly_events": 1.05,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.05
+    },
+    {
+     "gamma": 5.8,
+     "up": {
+      "step": "step-056-g5.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 48.5,
+      "costly_cycle_events_per_sphere": 131.3,
+      "cheap_cycle_events_per_sphere": 114.8,
+      "events_per_sphere_balanced": 122.9,
+      "springs_made_per_cycle": 305429
+     },
+     "down": {
+      "step": "step-104-g5.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 49.7,
+      "costly_cycle_events_per_sphere": 136.4,
+      "cheap_cycle_events_per_sphere": 110.6,
+      "events_per_sphere_balanced": 123.9,
+      "springs_made_per_cycle": 317065
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 1.04,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.04
+    },
+    {
+     "gamma": 5.75,
+     "up": {
+      "step": "step-055-g5.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 49.0,
+      "costly_cycle_events_per_sphere": 136.1,
+      "cheap_cycle_events_per_sphere": 115.2,
+      "events_per_sphere_balanced": 125.4,
+      "springs_made_per_cycle": 310207
+     },
+     "down": {
+      "step": "step-105-g5.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 51.0,
+      "costly_cycle_events_per_sphere": 140.2,
+      "cheap_cycle_events_per_sphere": 112.5,
+      "events_per_sphere_balanced": 126.4,
+      "springs_made_per_cycle": 331044
+     },
+     "down_over_up_balanced": 1.04,
+     "down_over_up_costly_events": 1.03,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.07
+    },
+    {
+     "gamma": 5.7,
+     "up": {
+      "step": "step-054-g5.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 51.2,
+      "costly_cycle_events_per_sphere": 138.2,
+      "cheap_cycle_events_per_sphere": 119.0,
+      "events_per_sphere_balanced": 128.6,
+      "springs_made_per_cycle": 325514
+     },
+     "down": {
+      "step": "step-106-g5.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 51.9,
+      "costly_cycle_events_per_sphere": 144.6,
+      "cheap_cycle_events_per_sphere": 113.5,
+      "events_per_sphere_balanced": 129.2,
+      "springs_made_per_cycle": 333700
+     },
+     "down_over_up_balanced": 1.01,
+     "down_over_up_costly_events": 1.05,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.03
+    },
+    {
+     "gamma": 5.65,
+     "up": {
+      "step": "step-053-g5.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 52.8,
+      "costly_cycle_events_per_sphere": 143.7,
+      "cheap_cycle_events_per_sphere": 121.7,
+      "events_per_sphere_balanced": 132.1,
+      "springs_made_per_cycle": 335867
+     },
+     "down": {
+      "step": "step-107-g5.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 54.1,
+      "costly_cycle_events_per_sphere": 150.3,
+      "cheap_cycle_events_per_sphere": 115.0,
+      "events_per_sphere_balanced": 132.3,
+      "springs_made_per_cycle": 350778
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 1.05,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.04
+    },
+    {
+     "gamma": 5.6,
+     "up": {
+      "step": "step-052-g5.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 54.9,
+      "costly_cycle_events_per_sphere": 147.2,
+      "cheap_cycle_events_per_sphere": 123.2,
+      "events_per_sphere_balanced": 135.1,
+      "springs_made_per_cycle": 349705
+     },
+     "down": {
+      "step": "step-108-g5.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 58.1,
+      "costly_cycle_events_per_sphere": 154.3,
+      "cheap_cycle_events_per_sphere": 117.7,
+      "events_per_sphere_balanced": 136.1,
+      "springs_made_per_cycle": 361038
+     },
+     "down_over_up_balanced": 1.06,
+     "down_over_up_costly_events": 1.05,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.03
+    },
+    {
+     "gamma": 5.55,
+     "up": {
+      "step": "step-051-g5.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 57.4,
+      "costly_cycle_events_per_sphere": 152.7,
+      "cheap_cycle_events_per_sphere": 124.6,
+      "events_per_sphere_balanced": 139.2,
+      "springs_made_per_cycle": 368939
+     },
+     "down": {
+      "step": "step-109-g5.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 59.2,
+      "costly_cycle_events_per_sphere": 158.2,
+      "cheap_cycle_events_per_sphere": 121.0,
+      "events_per_sphere_balanced": 139.5,
+      "springs_made_per_cycle": 379967
+     },
+     "down_over_up_balanced": 1.03,
+     "down_over_up_costly_events": 1.04,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.03
+    },
+    {
+     "gamma": 5.5,
+     "up": {
+      "step": "step-050-g5.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 61.7,
+      "costly_cycle_events_per_sphere": 159.1,
+      "cheap_cycle_events_per_sphere": 130.0,
+      "events_per_sphere_balanced": 144.6,
+      "springs_made_per_cycle": 404367
+     },
+     "down": {
+      "step": "step-110-g5.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 59.8,
+      "costly_cycle_events_per_sphere": 164.4,
+      "cheap_cycle_events_per_sphere": 124.6,
+      "events_per_sphere_balanced": 144.6,
+      "springs_made_per_cycle": 396127
+     },
+     "down_over_up_balanced": 0.97,
+     "down_over_up_costly_events": 1.03,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.98
+    },
+    {
+     "gamma": 5.45,
+     "up": {
+      "step": "step-049-g5.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 62.8,
+      "costly_cycle_events_per_sphere": 162.7,
+      "cheap_cycle_events_per_sphere": 132.0,
+      "events_per_sphere_balanced": 146.6,
+      "springs_made_per_cycle": 410861
+     },
+     "down": {
+      "step": "step-111-g5.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 64.1,
+      "costly_cycle_events_per_sphere": 170.8,
+      "cheap_cycle_events_per_sphere": 128.0,
+      "events_per_sphere_balanced": 149.4,
+      "springs_made_per_cycle": 425845
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 1.05,
+     "down_over_up_events_balanced": 1.02,
+     "down_over_up_springs": 1.04
+    },
+    {
+     "gamma": 5.4,
+     "up": {
+      "step": "step-048-g5.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 69.3,
+      "costly_cycle_events_per_sphere": 166.0,
+      "cheap_cycle_events_per_sphere": 132.7,
+      "events_per_sphere_balanced": 151.3,
+      "springs_made_per_cycle": 463103
+     },
+     "down": {
+      "step": "step-112-g5.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 68.7,
+      "costly_cycle_events_per_sphere": 176.7,
+      "cheap_cycle_events_per_sphere": 134.6,
+      "events_per_sphere_balanced": 154.9,
+      "springs_made_per_cycle": 443654
+     },
+     "down_over_up_balanced": 0.99,
+     "down_over_up_costly_events": 1.06,
+     "down_over_up_events_balanced": 1.02,
+     "down_over_up_springs": 0.96
+    },
+    {
+     "gamma": 5.35,
+     "up": {
+      "step": "step-047-g5.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 71.9,
+      "costly_cycle_events_per_sphere": 172.1,
+      "cheap_cycle_events_per_sphere": 137.7,
+      "events_per_sphere_balanced": 154.2,
+      "springs_made_per_cycle": 481026
+     },
+     "down": {
+      "step": "step-113-g5.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 71.9,
+      "costly_cycle_events_per_sphere": 182.1,
+      "cheap_cycle_events_per_sphere": 138.2,
+      "events_per_sphere_balanced": 160.3,
+      "springs_made_per_cycle": 480925
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 1.06,
+     "down_over_up_events_balanced": 1.04,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 5.3,
+     "up": {
+      "step": "step-046-g5.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 90.4,
+      "costly_cycle_events_per_sphere": 179.7,
+      "cheap_cycle_events_per_sphere": 146.7,
+      "events_per_sphere_balanced": 166.2,
+      "springs_made_per_cycle": 636841
+     },
+     "down": {
+      "step": "step-114-g5.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 73.8,
+      "costly_cycle_events_per_sphere": 184.7,
+      "cheap_cycle_events_per_sphere": 141.8,
+      "events_per_sphere_balanced": 164.0,
+      "springs_made_per_cycle": 483187
+     },
+     "down_over_up_balanced": 0.82,
+     "down_over_up_costly_events": 1.03,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 0.76
+    },
+    {
+     "gamma": 5.25,
+     "up": {
+      "step": "step-045-g5.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 116.0,
+      "costly_cycle_events_per_sphere": 213.0,
+      "cheap_cycle_events_per_sphere": 155.6,
+      "events_per_sphere_balanced": 186.1,
+      "springs_made_per_cycle": 852368
+     },
+     "down": {
+      "step": "step-115-g5.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 75.0,
+      "costly_cycle_events_per_sphere": 183.4,
+      "cheap_cycle_events_per_sphere": 141.6,
+      "events_per_sphere_balanced": 164.3,
+      "springs_made_per_cycle": 483420
+     },
+     "down_over_up_balanced": 0.65,
+     "down_over_up_costly_events": 0.86,
+     "down_over_up_events_balanced": 0.88,
+     "down_over_up_springs": 0.57
+    },
+    {
+     "gamma": 5.2,
+     "up": {
+      "step": "step-044-g5.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 131.9,
+      "costly_cycle_events_per_sphere": 220.8,
+      "cheap_cycle_events_per_sphere": 165.3,
+      "events_per_sphere_balanced": 198.2,
+      "springs_made_per_cycle": 1014310
+     },
+     "down": {
+      "step": "step-116-g5.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 78.3,
+      "costly_cycle_events_per_sphere": 190.2,
+      "cheap_cycle_events_per_sphere": 143.9,
+      "events_per_sphere_balanced": 168.8,
+      "springs_made_per_cycle": 519337
+     },
+     "down_over_up_balanced": 0.59,
+     "down_over_up_costly_events": 0.86,
+     "down_over_up_events_balanced": 0.85,
+     "down_over_up_springs": 0.51
+    },
+    {
+     "gamma": 5.15,
+     "up": {
+      "step": "step-043-g5.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 144.0,
+      "costly_cycle_events_per_sphere": 235.0,
+      "cheap_cycle_events_per_sphere": 176.2,
+      "events_per_sphere_balanced": 209.3,
+      "springs_made_per_cycle": 1095758
+     },
+     "down": {
+      "step": "step-117-g5.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 93.5,
+      "costly_cycle_events_per_sphere": 210.1,
+      "cheap_cycle_events_per_sphere": 154.2,
+      "events_per_sphere_balanced": 179.0,
+      "springs_made_per_cycle": 650247
+     },
+     "down_over_up_balanced": 0.65,
+     "down_over_up_costly_events": 0.89,
+     "down_over_up_events_balanced": 0.86,
+     "down_over_up_springs": 0.59
+    },
+    {
+     "gamma": 5.1,
+     "up": {
+      "step": "step-042-g5.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 171.3,
+      "costly_cycle_events_per_sphere": 282.7,
+      "cheap_cycle_events_per_sphere": 193.3,
+      "events_per_sphere_balanced": 231.5,
+      "springs_made_per_cycle": 1417423
+     },
+     "down": {
+      "step": "step-118-g5.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 128.0,
+      "costly_cycle_events_per_sphere": 253.8,
+      "cheap_cycle_events_per_sphere": 165.4,
+      "events_per_sphere_balanced": 206.3,
+      "springs_made_per_cycle": 959602
+     },
+     "down_over_up_balanced": 0.75,
+     "down_over_up_costly_events": 0.9,
+     "down_over_up_events_balanced": 0.89,
+     "down_over_up_springs": 0.68
+    },
+    {
+     "gamma": 5.05,
+     "up": {
+      "step": "step-041-g5.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 179.2,
+      "costly_cycle_events_per_sphere": 279.2,
+      "cheap_cycle_events_per_sphere": 191.9,
+      "events_per_sphere_balanced": 242.4,
+      "springs_made_per_cycle": 1431880
+     },
+     "down": {
+      "step": "step-119-g5.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 188.3,
+      "costly_cycle_events_per_sphere": 321.5,
+      "cheap_cycle_events_per_sphere": 178.3,
+      "events_per_sphere_balanced": 242.3,
+      "springs_made_per_cycle": 1536963
+     },
+     "down_over_up_balanced": 1.05,
+     "down_over_up_costly_events": 1.15,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.07
+    },
+    {
+     "gamma": 5.0,
+     "up": {
+      "step": "step-040-g5.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 209.4,
+      "costly_cycle_events_per_sphere": 316.6,
+      "cheap_cycle_events_per_sphere": 207.1,
+      "events_per_sphere_balanced": 265.5,
+      "springs_made_per_cycle": 1722382
+     },
+     "down": {
+      "step": "step-120-g5.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 213.1,
+      "costly_cycle_events_per_sphere": 366.1,
+      "cheap_cycle_events_per_sphere": 188.0,
+      "events_per_sphere_balanced": 269.8,
+      "springs_made_per_cycle": 1758276
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 1.16,
+     "down_over_up_events_balanced": 1.02,
+     "down_over_up_springs": 1.02
+    },
+    {
+     "gamma": 4.95,
+     "up": {
+      "step": "step-039-g4.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 237.9,
+      "costly_cycle_events_per_sphere": 357.8,
+      "cheap_cycle_events_per_sphere": 224.3,
+      "events_per_sphere_balanced": 297.1,
+      "springs_made_per_cycle": 1957342
+     },
+     "down": {
+      "step": "step-121-g4.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 245.3,
+      "costly_cycle_events_per_sphere": 394.3,
+      "cheap_cycle_events_per_sphere": 212.0,
+      "events_per_sphere_balanced": 296.9,
+      "springs_made_per_cycle": 2073871
+     },
+     "down_over_up_balanced": 1.03,
+     "down_over_up_costly_events": 1.1,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.06
+    },
+    {
+     "gamma": 4.9,
+     "up": {
+      "step": "step-038-g4.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 334.9,
+      "costly_cycle_events_per_sphere": 432.0,
+      "cheap_cycle_events_per_sphere": 255.5,
+      "events_per_sphere_balanced": 366.5,
+      "springs_made_per_cycle": 3005081
+     },
+     "down": {
+      "step": "step-122-g4.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 334.6,
+      "costly_cycle_events_per_sphere": 501.6,
+      "cheap_cycle_events_per_sphere": 227.7,
+      "events_per_sphere_balanced": 363.4,
+      "springs_made_per_cycle": 2920770
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 1.16,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 0.97
+    },
+    {
+     "gamma": 4.85,
+     "up": {
+      "step": "step-037-g4.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 570.9,
+      "costly_cycle_events_per_sphere": 573.4,
+      "cheap_cycle_events_per_sphere": 329.7,
+      "events_per_sphere_balanced": 504.0,
+      "springs_made_per_cycle": 5407482
+     },
+     "down": {
+      "step": "step-123-g4.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 467.6,
+      "costly_cycle_events_per_sphere": 658.6,
+      "cheap_cycle_events_per_sphere": 285.2,
+      "events_per_sphere_balanced": 447.2,
+      "springs_made_per_cycle": 4490101
+     },
+     "down_over_up_balanced": 0.82,
+     "down_over_up_costly_events": 1.15,
+     "down_over_up_events_balanced": 0.89,
+     "down_over_up_springs": 0.83
+    },
+    {
+     "gamma": 4.8,
+     "up": {
+      "step": "step-036-g4.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 1192.8,
+      "costly_cycle_events_per_sphere": 1001.8,
+      "cheap_cycle_events_per_sphere": 496.9,
+      "events_per_sphere_balanced": 795.5,
+      "springs_made_per_cycle": 12846433
+     },
+     "down": {
+      "step": "step-124-g4.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 942.8,
+      "costly_cycle_events_per_sphere": 1074.9,
+      "cheap_cycle_events_per_sphere": 376.5,
+      "events_per_sphere_balanced": 674.5,
+      "springs_made_per_cycle": 9382506
+     },
+     "down_over_up_balanced": 0.79,
+     "down_over_up_costly_events": 1.07,
+     "down_over_up_events_balanced": 0.85,
+     "down_over_up_springs": 0.73
+    },
+    {
+     "gamma": 4.75,
+     "up": {
+      "step": "step-035-g4.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 1924.3,
+      "costly_cycle_events_per_sphere": 1632.4,
+      "cheap_cycle_events_per_sphere": 668.7,
+      "events_per_sphere_balanced": 1121.8,
+      "springs_made_per_cycle": 20917985
+     },
+     "down": {
+      "step": "step-125-g4.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 1662.1,
+      "costly_cycle_events_per_sphere": 1628.8,
+      "cheap_cycle_events_per_sphere": 511.3,
+      "events_per_sphere_balanced": 971.4,
+      "springs_made_per_cycle": 17959354
+     },
+     "down_over_up_balanced": 0.86,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 0.87,
+     "down_over_up_springs": 0.86
+    },
+    {
+     "gamma": 4.7,
+     "up": {
+      "step": "step-034-g4.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 2746.1,
+      "costly_cycle_events_per_sphere": 1865.7,
+      "cheap_cycle_events_per_sphere": 895.8,
+      "events_per_sphere_balanced": 1443.6,
+      "springs_made_per_cycle": 31196180
+     },
+     "down": {
+      "step": "step-126-g4.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 3311.2,
+      "costly_cycle_events_per_sphere": 2663.6,
+      "cheap_cycle_events_per_sphere": 937.2,
+      "events_per_sphere_balanced": 1637.7,
+      "springs_made_per_cycle": 36670431
+     },
+     "down_over_up_balanced": 1.21,
+     "down_over_up_costly_events": 1.43,
+     "down_over_up_events_balanced": 1.13,
+     "down_over_up_springs": 1.18
+    },
+    {
+     "gamma": 4.65,
+     "up": {
+      "step": "step-033-g4.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 3602.4,
+      "costly_cycle_events_per_sphere": 2484.0,
+      "cheap_cycle_events_per_sphere": 1033.7,
+      "events_per_sphere_balanced": 1777.5,
+      "springs_made_per_cycle": 40409878
+     },
+     "down": {
+      "step": "step-127-g4.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 4985.2,
+      "costly_cycle_events_per_sphere": 3171.8,
+      "cheap_cycle_events_per_sphere": 1413.0,
+      "events_per_sphere_balanced": 2187.0,
+      "springs_made_per_cycle": 55978528
+     },
+     "down_over_up_balanced": 1.38,
+     "down_over_up_costly_events": 1.28,
+     "down_over_up_events_balanced": 1.23,
+     "down_over_up_springs": 1.39
+    },
+    {
+     "gamma": 4.6,
+     "up": {
+      "step": "step-032-g4.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 3616.6,
+      "costly_cycle_events_per_sphere": 2395.8,
+      "cheap_cycle_events_per_sphere": 1224.0,
+      "events_per_sphere_balanced": 1787.6,
+      "springs_made_per_cycle": 42676373
+     },
+     "down": {
+      "step": "step-128-g4.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 6458.6,
+      "costly_cycle_events_per_sphere": 4342.4,
+      "cheap_cycle_events_per_sphere": 1702.8,
+      "events_per_sphere_balanced": 2779.2,
+      "springs_made_per_cycle": 73329051
+     },
+     "down_over_up_balanced": 1.79,
+     "down_over_up_costly_events": 1.81,
+     "down_over_up_events_balanced": 1.55,
+     "down_over_up_springs": 1.72
+    },
+    {
+     "gamma": 4.55,
+     "up": {
+      "step": "step-031-g4.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 2197.7,
+      "costly_cycle_events_per_sphere": 1625.8,
+      "cheap_cycle_events_per_sphere": 959.9,
+      "events_per_sphere_balanced": 1232.5,
+      "springs_made_per_cycle": 24380316
+     },
+     "down": {
+      "step": "step-129-g4.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 3462.3,
+      "costly_cycle_events_per_sphere": 1988.2,
+      "cheap_cycle_events_per_sphere": 1123.7,
+      "events_per_sphere_balanced": 1640.5,
+      "springs_made_per_cycle": 38455060
+     },
+     "down_over_up_balanced": 1.58,
+     "down_over_up_costly_events": 1.22,
+     "down_over_up_events_balanced": 1.33,
+     "down_over_up_springs": 1.58
+    },
+    {
+     "gamma": 4.5,
+     "up": {
+      "step": "step-030-g4.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 874.1,
+      "costly_cycle_events_per_sphere": 845.9,
+      "cheap_cycle_events_per_sphere": 572.6,
+      "events_per_sphere_balanced": 671.5,
+      "springs_made_per_cycle": 9049925
+     },
+     "down": {
+      "step": "step-130-g4.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 699.9,
+      "costly_cycle_events_per_sphere": 657.2,
+      "cheap_cycle_events_per_sphere": 453.8,
+      "events_per_sphere_balanced": 584.3,
+      "springs_made_per_cycle": 6941605
+     },
+     "down_over_up_balanced": 0.8,
+     "down_over_up_costly_events": 0.78,
+     "down_over_up_events_balanced": 0.87,
+     "down_over_up_springs": 0.77
+    },
+    {
+     "gamma": 4.45,
+     "up": {
+      "step": "step-029-g4.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 308.6,
+      "costly_cycle_events_per_sphere": 427.2,
+      "cheap_cycle_events_per_sphere": 332.3,
+      "events_per_sphere_balanced": 379.2,
+      "springs_made_per_cycle": 2710911
+     },
+     "down": {
+      "step": "step-131-g4.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 232.0,
+      "costly_cycle_events_per_sphere": 369.7,
+      "cheap_cycle_events_per_sphere": 244.6,
+      "events_per_sphere_balanced": 315.7,
+      "springs_made_per_cycle": 1882355
+     },
+     "down_over_up_balanced": 0.75,
+     "down_over_up_costly_events": 0.87,
+     "down_over_up_events_balanced": 0.83,
+     "down_over_up_springs": 0.69
+    },
+    {
+     "gamma": 4.4,
+     "up": {
+      "step": "step-028-g4.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 132.2,
+      "costly_cycle_events_per_sphere": 279.0,
+      "cheap_cycle_events_per_sphere": 218.9,
+      "events_per_sphere_balanced": 247.1,
+      "springs_made_per_cycle": 928431
+     },
+     "down": {
+      "step": "step-132-g4.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 114.5,
+      "costly_cycle_events_per_sphere": 264.4,
+      "cheap_cycle_events_per_sphere": 196.9,
+      "events_per_sphere_balanced": 225.3,
+      "springs_made_per_cycle": 728002
+     },
+     "down_over_up_balanced": 0.87,
+     "down_over_up_costly_events": 0.95,
+     "down_over_up_events_balanced": 0.91,
+     "down_over_up_springs": 0.78
+    },
+    {
+     "gamma": 4.35,
+     "up": {
+      "step": "step-027-g4.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 77.4,
+      "costly_cycle_events_per_sphere": 205.6,
+      "cheap_cycle_events_per_sphere": 171.7,
+      "events_per_sphere_balanced": 186.8,
+      "springs_made_per_cycle": 425014
+     },
+     "down": {
+      "step": "step-133-g4.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 78.5,
+      "costly_cycle_events_per_sphere": 209.8,
+      "cheap_cycle_events_per_sphere": 155.1,
+      "events_per_sphere_balanced": 184.9,
+      "springs_made_per_cycle": 425568
+     },
+     "down_over_up_balanced": 1.01,
+     "down_over_up_costly_events": 1.02,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 4.3,
+     "up": {
+      "step": "step-026-g4.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 55.3,
+      "costly_cycle_events_per_sphere": 164.0,
+      "cheap_cycle_events_per_sphere": 147.8,
+      "events_per_sphere_balanced": 157.0,
+      "springs_made_per_cycle": 265446
+     },
+     "down": {
+      "step": "step-134-g4.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 56.0,
+      "costly_cycle_events_per_sphere": 171.7,
+      "cheap_cycle_events_per_sphere": 138.1,
+      "events_per_sphere_balanced": 157.4,
+      "springs_made_per_cycle": 256838
+     },
+     "down_over_up_balanced": 1.01,
+     "down_over_up_costly_events": 1.05,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.97
+    },
+    {
+     "gamma": 4.25,
+     "up": {
+      "step": "step-025-g4.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 43.2,
+      "costly_cycle_events_per_sphere": 144.5,
+      "cheap_cycle_events_per_sphere": 130.7,
+      "events_per_sphere_balanced": 136.3,
+      "springs_made_per_cycle": 176323
+     },
+     "down": {
+      "step": "step-135-g4.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 47.3,
+      "costly_cycle_events_per_sphere": 159.8,
+      "cheap_cycle_events_per_sphere": 123.6,
+      "events_per_sphere_balanced": 142.6,
+      "springs_made_per_cycle": 203014
+     },
+     "down_over_up_balanced": 1.09,
+     "down_over_up_costly_events": 1.11,
+     "down_over_up_events_balanced": 1.05,
+     "down_over_up_springs": 1.15
+    },
+    {
+     "gamma": 4.2,
+     "up": {
+      "step": "step-024-g4.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 37.7,
+      "costly_cycle_events_per_sphere": 131.3,
+      "cheap_cycle_events_per_sphere": 116.6,
+      "events_per_sphere_balanced": 124.3,
+      "springs_made_per_cycle": 142679
+     },
+     "down": {
+      "step": "step-136-g4.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 42.9,
+      "costly_cycle_events_per_sphere": 144.2,
+      "cheap_cycle_events_per_sphere": 123.1,
+      "events_per_sphere_balanced": 133.9,
+      "springs_made_per_cycle": 170402
+     },
+     "down_over_up_balanced": 1.14,
+     "down_over_up_costly_events": 1.1,
+     "down_over_up_events_balanced": 1.08,
+     "down_over_up_springs": 1.19
+    },
+    {
+     "gamma": 4.15,
+     "up": {
+      "step": "step-023-g4.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.2,
+      "costly_cycle_events_per_sphere": 129.0,
+      "cheap_cycle_events_per_sphere": 109.3,
+      "events_per_sphere_balanced": 117.8,
+      "springs_made_per_cycle": 124755
+     },
+     "down": {
+      "step": "step-137-g4.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 39.0,
+      "costly_cycle_events_per_sphere": 134.9,
+      "cheap_cycle_events_per_sphere": 115.0,
+      "events_per_sphere_balanced": 124.3,
+      "springs_made_per_cycle": 145588
+     },
+     "down_over_up_balanced": 1.11,
+     "down_over_up_costly_events": 1.05,
+     "down_over_up_events_balanced": 1.06,
+     "down_over_up_springs": 1.17
+    },
+    {
+     "gamma": 4.1,
+     "up": {
+      "step": "step-022-g4.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 31.2,
+      "costly_cycle_events_per_sphere": 122.6,
+      "cheap_cycle_events_per_sphere": 101.5,
+      "events_per_sphere_balanced": 111.1,
+      "springs_made_per_cycle": 112427
+     },
+     "down": {
+      "step": "step-138-g4.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 36.8,
+      "costly_cycle_events_per_sphere": 130.2,
+      "cheap_cycle_events_per_sphere": 107.2,
+      "events_per_sphere_balanced": 118.5,
+      "springs_made_per_cycle": 127462
+     },
+     "down_over_up_balanced": 1.18,
+     "down_over_up_costly_events": 1.06,
+     "down_over_up_events_balanced": 1.07,
+     "down_over_up_springs": 1.13
+    },
+    {
+     "gamma": 4.05,
+     "up": {
+      "step": "step-021-g4.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 31.1,
+      "costly_cycle_events_per_sphere": 116.2,
+      "cheap_cycle_events_per_sphere": 99.6,
+      "events_per_sphere_balanced": 107.6,
+      "springs_made_per_cycle": 104503
+     },
+     "down": {
+      "step": "step-139-g4.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 33.9,
+      "costly_cycle_events_per_sphere": 123.4,
+      "cheap_cycle_events_per_sphere": 103.1,
+      "events_per_sphere_balanced": 114.0,
+      "springs_made_per_cycle": 120975
+     },
+     "down_over_up_balanced": 1.09,
+     "down_over_up_costly_events": 1.06,
+     "down_over_up_events_balanced": 1.06,
+     "down_over_up_springs": 1.16
+    },
+    {
+     "gamma": 4.0,
+     "up": {
+      "step": "step-020-g4.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 28.5,
+      "costly_cycle_events_per_sphere": 109.8,
+      "cheap_cycle_events_per_sphere": 98.4,
+      "events_per_sphere_balanced": 102.8,
+      "springs_made_per_cycle": 98531
+     },
+     "down": {
+      "step": "step-140-g4.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 33.2,
+      "costly_cycle_events_per_sphere": 115.5,
+      "cheap_cycle_events_per_sphere": 103.0,
+      "events_per_sphere_balanced": 110.6,
+      "springs_made_per_cycle": 112728
+     },
+     "down_over_up_balanced": 1.16,
+     "down_over_up_costly_events": 1.05,
+     "down_over_up_events_balanced": 1.08,
+     "down_over_up_springs": 1.14
+    },
+    {
+     "gamma": 3.95,
+     "up": {
+      "step": "step-019-g3.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 27.5,
+      "costly_cycle_events_per_sphere": 102.1,
+      "cheap_cycle_events_per_sphere": 98.1,
+      "events_per_sphere_balanced": 99.9,
+      "springs_made_per_cycle": 94368
+     },
+     "down": {
+      "step": "step-141-g3.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 32.0,
+      "costly_cycle_events_per_sphere": 111.7,
+      "cheap_cycle_events_per_sphere": 100.7,
+      "events_per_sphere_balanced": 106.7,
+      "springs_made_per_cycle": 106769
+     },
+     "down_over_up_balanced": 1.16,
+     "down_over_up_costly_events": 1.09,
+     "down_over_up_events_balanced": 1.07,
+     "down_over_up_springs": 1.13
+    },
+    {
+     "gamma": 3.9,
+     "up": {
+      "step": "step-018-g3.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 27.1,
+      "costly_cycle_events_per_sphere": 99.7,
+      "cheap_cycle_events_per_sphere": 93.4,
+      "events_per_sphere_balanced": 95.6,
+      "springs_made_per_cycle": 89636
+     },
+     "down": {
+      "step": "step-142-g3.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 30.6,
+      "costly_cycle_events_per_sphere": 108.5,
+      "cheap_cycle_events_per_sphere": 94.4,
+      "events_per_sphere_balanced": 101.8,
+      "springs_made_per_cycle": 98040
+     },
+     "down_over_up_balanced": 1.13,
+     "down_over_up_costly_events": 1.09,
+     "down_over_up_events_balanced": 1.06,
+     "down_over_up_springs": 1.09
+    },
+    {
+     "gamma": 3.85,
+     "up": {
+      "step": "step-017-g3.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 26.1,
+      "costly_cycle_events_per_sphere": 97.1,
+      "cheap_cycle_events_per_sphere": 89.8,
+      "events_per_sphere_balanced": 92.9,
+      "springs_made_per_cycle": 86599
+     },
+     "down": {
+      "step": "step-143-g3.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 29.3,
+      "costly_cycle_events_per_sphere": 105.0,
+      "cheap_cycle_events_per_sphere": 89.9,
+      "events_per_sphere_balanced": 99.3,
+      "springs_made_per_cycle": 98161
+     },
+     "down_over_up_balanced": 1.12,
+     "down_over_up_costly_events": 1.08,
+     "down_over_up_events_balanced": 1.07,
+     "down_over_up_springs": 1.13
+    },
+    {
+     "gamma": 3.8,
+     "up": {
+      "step": "step-016-g3.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 26.4,
+      "costly_cycle_events_per_sphere": 93.7,
+      "cheap_cycle_events_per_sphere": 89.9,
+      "events_per_sphere_balanced": 91.3,
+      "springs_made_per_cycle": 88028
+     },
+     "down": {
+      "step": "step-144-g3.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 28.8,
+      "costly_cycle_events_per_sphere": 104.3,
+      "cheap_cycle_events_per_sphere": 86.9,
+      "events_per_sphere_balanced": 96.3,
+      "springs_made_per_cycle": 92139
+     },
+     "down_over_up_balanced": 1.09,
+     "down_over_up_costly_events": 1.11,
+     "down_over_up_events_balanced": 1.05,
+     "down_over_up_springs": 1.05
+    },
+    {
+     "gamma": 3.75,
+     "up": {
+      "step": "step-015-g3.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 26.3,
+      "costly_cycle_events_per_sphere": 91.5,
+      "cheap_cycle_events_per_sphere": 89.4,
+      "events_per_sphere_balanced": 90.3,
+      "springs_made_per_cycle": 87438
+     },
+     "down": {
+      "step": "step-145-g3.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 28.7,
+      "costly_cycle_events_per_sphere": 100.2,
+      "cheap_cycle_events_per_sphere": 87.3,
+      "events_per_sphere_balanced": 95.0,
+      "springs_made_per_cycle": 92725
+     },
+     "down_over_up_balanced": 1.09,
+     "down_over_up_costly_events": 1.1,
+     "down_over_up_events_balanced": 1.05,
+     "down_over_up_springs": 1.06
+    },
+    {
+     "gamma": 3.7,
+     "up": {
+      "step": "step-014-g3.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 26.2,
+      "costly_cycle_events_per_sphere": 89.5,
+      "cheap_cycle_events_per_sphere": 88.3,
+      "events_per_sphere_balanced": 89.1,
+      "springs_made_per_cycle": 86320
+     },
+     "down": {
+      "step": "step-146-g3.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 28.3,
+      "costly_cycle_events_per_sphere": 94.9,
+      "cheap_cycle_events_per_sphere": 87.3,
+      "events_per_sphere_balanced": 92.4,
+      "springs_made_per_cycle": 87438
+     },
+     "down_over_up_balanced": 1.08,
+     "down_over_up_costly_events": 1.06,
+     "down_over_up_events_balanced": 1.04,
+     "down_over_up_springs": 1.01
+    },
+    {
+     "gamma": 3.65,
+     "up": {
+      "step": "step-013-g3.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 26.5,
+      "costly_cycle_events_per_sphere": 92.3,
+      "cheap_cycle_events_per_sphere": 88.6,
+      "events_per_sphere_balanced": 89.4,
+      "springs_made_per_cycle": 87788
+     },
+     "down": {
+      "step": "step-147-g3.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 28.5,
+      "costly_cycle_events_per_sphere": 93.2,
+      "cheap_cycle_events_per_sphere": 87.9,
+      "events_per_sphere_balanced": 90.9,
+      "springs_made_per_cycle": 89557
+     },
+     "down_over_up_balanced": 1.08,
+     "down_over_up_costly_events": 1.01,
+     "down_over_up_events_balanced": 1.02,
+     "down_over_up_springs": 1.02
+    },
+    {
+     "gamma": 3.6,
+     "up": {
+      "step": "step-012-g3.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 27.5,
+      "costly_cycle_events_per_sphere": 95.2,
+      "cheap_cycle_events_per_sphere": 83.9,
+      "events_per_sphere_balanced": 89.6,
+      "springs_made_per_cycle": 87322
+     },
+     "down": {
+      "step": "step-148-g3.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 29.1,
+      "costly_cycle_events_per_sphere": 91.9,
+      "cheap_cycle_events_per_sphere": 89.3,
+      "events_per_sphere_balanced": 90.9,
+      "springs_made_per_cycle": 88842
+     },
+     "down_over_up_balanced": 1.06,
+     "down_over_up_costly_events": 0.97,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.02
+    },
+    {
+     "gamma": 3.55,
+     "up": {
+      "step": "step-011-g3.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 27.8,
+      "costly_cycle_events_per_sphere": 95.8,
+      "cheap_cycle_events_per_sphere": 86.4,
+      "events_per_sphere_balanced": 90.9,
+      "springs_made_per_cycle": 91616
+     },
+     "down": {
+      "step": "step-149-g3.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 29.4,
+      "costly_cycle_events_per_sphere": 93.3,
+      "cheap_cycle_events_per_sphere": 89.2,
+      "events_per_sphere_balanced": 91.7,
+      "springs_made_per_cycle": 89243
+     },
+     "down_over_up_balanced": 1.06,
+     "down_over_up_costly_events": 0.97,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 0.97
+    },
+    {
+     "gamma": 3.5,
+     "up": {
+      "step": "step-010-g3.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 28.9,
+      "costly_cycle_events_per_sphere": 97.8,
+      "cheap_cycle_events_per_sphere": 88.1,
+      "events_per_sphere_balanced": 93.0,
+      "springs_made_per_cycle": 95876
+     },
+     "down": {
+      "step": "step-150-g3.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 29.9,
+      "costly_cycle_events_per_sphere": 94.6,
+      "cheap_cycle_events_per_sphere": 92.9,
+      "events_per_sphere_balanced": 93.1,
+      "springs_made_per_cycle": 92488
+     },
+     "down_over_up_balanced": 1.03,
+     "down_over_up_costly_events": 0.97,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.96
+    },
+    {
+     "gamma": 3.45,
+     "up": {
+      "step": "step-009-g3.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 29.5,
+      "costly_cycle_events_per_sphere": 96.8,
+      "cheap_cycle_events_per_sphere": 91.1,
+      "events_per_sphere_balanced": 94.5,
+      "springs_made_per_cycle": 101215
+     },
+     "down": {
+      "step": "step-151-g3.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 30.5,
+      "costly_cycle_events_per_sphere": 99.0,
+      "cheap_cycle_events_per_sphere": 91.8,
+      "events_per_sphere_balanced": 94.8,
+      "springs_made_per_cycle": 96164
+     },
+     "down_over_up_balanced": 1.03,
+     "down_over_up_costly_events": 1.02,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.95
+    },
+    {
+     "gamma": 3.4,
+     "up": {
+      "step": "step-008-g3.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 29.3,
+      "costly_cycle_events_per_sphere": 99.2,
+      "cheap_cycle_events_per_sphere": 93.3,
+      "events_per_sphere_balanced": 95.8,
+      "springs_made_per_cycle": 103272
+     },
+     "down": {
+      "step": "step-152-g3.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 30.0,
+      "costly_cycle_events_per_sphere": 97.7,
+      "cheap_cycle_events_per_sphere": 93.2,
+      "events_per_sphere_balanced": 95.5,
+      "springs_made_per_cycle": 96910
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 0.98,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.94
+    },
+    {
+     "gamma": 3.35,
+     "up": {
+      "step": "step-007-g3.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 31.6,
+      "costly_cycle_events_per_sphere": 98.6,
+      "cheap_cycle_events_per_sphere": 96.0,
+      "events_per_sphere_balanced": 97.7,
+      "springs_made_per_cycle": 108570
+     },
+     "down": {
+      "step": "step-153-g3.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 31.5,
+      "costly_cycle_events_per_sphere": 100.2,
+      "cheap_cycle_events_per_sphere": 94.5,
+      "events_per_sphere_balanced": 97.3,
+      "springs_made_per_cycle": 100473
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 1.02,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.93
+    },
+    {
+     "gamma": 3.3,
+     "up": {
+      "step": "step-006-g3.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 31.5,
+      "costly_cycle_events_per_sphere": 99.4,
+      "cheap_cycle_events_per_sphere": 98.2,
+      "events_per_sphere_balanced": 99.3,
+      "springs_made_per_cycle": 111840
+     },
+     "down": {
+      "step": "step-154-g3.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 32.5,
+      "costly_cycle_events_per_sphere": 99.6,
+      "cheap_cycle_events_per_sphere": 98.1,
+      "events_per_sphere_balanced": 99.3,
+      "springs_made_per_cycle": 105389
+     },
+     "down_over_up_balanced": 1.03,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.94
+    },
+    {
+     "gamma": 3.25,
+     "up": {
+      "step": "step-005-g3.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 33.0,
+      "costly_cycle_events_per_sphere": 102.5,
+      "cheap_cycle_events_per_sphere": 98.2,
+      "events_per_sphere_balanced": 101.6,
+      "springs_made_per_cycle": 118770
+     },
+     "down": {
+      "step": "step-155-g3.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 33.7,
+      "costly_cycle_events_per_sphere": 106.1,
+      "cheap_cycle_events_per_sphere": 98.8,
+      "events_per_sphere_balanced": 100.9,
+      "springs_made_per_cycle": 108829
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 1.04,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 0.92
+    },
+    {
+     "gamma": 3.2,
+     "up": {
+      "step": "step-004-g3.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 32.7,
+      "costly_cycle_events_per_sphere": 104.0,
+      "cheap_cycle_events_per_sphere": 101.4,
+      "events_per_sphere_balanced": 103.0,
+      "springs_made_per_cycle": 123730
+     },
+     "down": {
+      "step": "step-156-g3.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 34.8,
+      "costly_cycle_events_per_sphere": 107.3,
+      "cheap_cycle_events_per_sphere": 102.1,
+      "events_per_sphere_balanced": 103.9,
+      "springs_made_per_cycle": 116353
+     },
+     "down_over_up_balanced": 1.06,
+     "down_over_up_costly_events": 1.03,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 0.94
+    },
+    {
+     "gamma": 3.15,
+     "up": {
+      "step": "step-003-g3.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 33.9,
+      "costly_cycle_events_per_sphere": 106.1,
+      "cheap_cycle_events_per_sphere": 103.2,
+      "events_per_sphere_balanced": 104.8,
+      "springs_made_per_cycle": 126984
+     },
+     "down": {
+      "step": "step-157-g3.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.6,
+      "costly_cycle_events_per_sphere": 107.7,
+      "cheap_cycle_events_per_sphere": 105.1,
+      "events_per_sphere_balanced": 106.1,
+      "springs_made_per_cycle": 124191
+     },
+     "down_over_up_balanced": 1.05,
+     "down_over_up_costly_events": 1.02,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 0.98
+    },
+    {
+     "gamma": 3.1,
+     "up": {
+      "step": "step-002-g3.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.2,
+      "costly_cycle_events_per_sphere": 106.9,
+      "cheap_cycle_events_per_sphere": 105.8,
+      "events_per_sphere_balanced": 107.0,
+      "springs_made_per_cycle": 133780
+     },
+     "down": {
+      "step": "step-158-g3.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 37.0,
+      "costly_cycle_events_per_sphere": 108.1,
+      "cheap_cycle_events_per_sphere": 106.0,
+      "events_per_sphere_balanced": 107.7,
+      "springs_made_per_cycle": 129704
+     },
+     "down_over_up_balanced": 1.05,
+     "down_over_up_costly_events": 1.01,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 0.97
+    },
+    {
+     "gamma": 3.05,
+     "up": {
+      "step": "step-001-g3.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 37.4,
+      "costly_cycle_events_per_sphere": 108.6,
+      "cheap_cycle_events_per_sphere": 108.1,
+      "events_per_sphere_balanced": 109.5,
+      "springs_made_per_cycle": 148318
+     },
+     "down": {
+      "step": "step-159-g3.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 37.8,
+      "costly_cycle_events_per_sphere": 110.7,
+      "cheap_cycle_events_per_sphere": 109.5,
+      "events_per_sphere_balanced": 109.1,
+      "springs_made_per_cycle": 136908
+     },
+     "down_over_up_balanced": 1.01,
+     "down_over_up_costly_events": 1.02,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.92
+    },
+    {
+     "gamma": 3.0,
+     "up": {
+      "step": "step-000-g3.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 39.7,
+      "costly_cycle_events_per_sphere": 113.6,
+      "cheap_cycle_events_per_sphere": 112.5,
+      "events_per_sphere_balanced": 109.8,
+      "springs_made_per_cycle": 161718
+     },
+     "down": {
+      "step": "step-160-g3.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 40.5,
+      "costly_cycle_events_per_sphere": 118.0,
+      "cheap_cycle_events_per_sphere": 112.1,
+      "events_per_sphere_balanced": 113.0,
+      "springs_made_per_cycle": 153881
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 1.04,
+     "down_over_up_events_balanced": 1.03,
+     "down_over_up_springs": 0.95
+    }
+   ]
+  },
+  {
+   "f_star": 0.84,
+   "job": "hatteras-180596",
+   "contrast": {
+    "finished_descending_steps": 47,
+    "costly_more_going_down_by_5pct": 7,
+    "cheap_fewer_going_down": 20
+   },
+   "pairs": [
+    {
+     "gamma": 6.95,
+     "up": {
+      "step": "step-079-g6.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 26.6,
+      "costly_cycle_events_per_sphere": 82.3,
+      "cheap_cycle_events_per_sphere": 58.1,
+      "events_per_sphere_balanced": 72.2,
+      "springs_made_per_cycle": 133370
+     },
+     "down": {
+      "step": "step-081-g6.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 26.0,
+      "costly_cycle_events_per_sphere": 93.7,
+      "cheap_cycle_events_per_sphere": 52.9,
+      "events_per_sphere_balanced": 70.8,
+      "springs_made_per_cycle": 129913
+     },
+     "down_over_up_balanced": 0.98,
+     "down_over_up_costly_events": 1.14,
+     "down_over_up_events_balanced": 0.98,
+     "down_over_up_springs": 0.97
+    },
+    {
+     "gamma": 6.9,
+     "up": {
+      "step": "step-078-g6.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 27.4,
+      "costly_cycle_events_per_sphere": 81.5,
+      "cheap_cycle_events_per_sphere": 60.2,
+      "events_per_sphere_balanced": 72.8,
+      "springs_made_per_cycle": 142054
+     },
+     "down": {
+      "step": "step-082-g6.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 26.5,
+      "costly_cycle_events_per_sphere": 76.5,
+      "cheap_cycle_events_per_sphere": 58.6,
+      "events_per_sphere_balanced": 70.6,
+      "springs_made_per_cycle": 134173
+     },
+     "down_over_up_balanced": 0.97,
+     "down_over_up_costly_events": 0.94,
+     "down_over_up_events_balanced": 0.97,
+     "down_over_up_springs": 0.94
+    },
+    {
+     "gamma": 6.85,
+     "up": {
+      "step": "step-077-g6.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 28.6,
+      "costly_cycle_events_per_sphere": 92.9,
+      "cheap_cycle_events_per_sphere": 59.3,
+      "events_per_sphere_balanced": 74.8,
+      "springs_made_per_cycle": 143539
+     },
+     "down": {
+      "step": "step-083-g6.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 27.3,
+      "costly_cycle_events_per_sphere": 86.9,
+      "cheap_cycle_events_per_sphere": 53.6,
+      "events_per_sphere_balanced": 72.6,
+      "springs_made_per_cycle": 134423
+     },
+     "down_over_up_balanced": 0.95,
+     "down_over_up_costly_events": 0.94,
+     "down_over_up_events_balanced": 0.97,
+     "down_over_up_springs": 0.94
+    },
+    {
+     "gamma": 6.8,
+     "up": {
+      "step": "step-076-g6.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 29.9,
+      "costly_cycle_events_per_sphere": 97.2,
+      "cheap_cycle_events_per_sphere": 59.6,
+      "events_per_sphere_balanced": 77.2,
+      "springs_made_per_cycle": 160004
+     },
+     "down": {
+      "step": "step-084-g6.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 28.4,
+      "costly_cycle_events_per_sphere": 94.6,
+      "cheap_cycle_events_per_sphere": 61.5,
+      "events_per_sphere_balanced": 75.1,
+      "springs_made_per_cycle": 148450
+     },
+     "down_over_up_balanced": 0.95,
+     "down_over_up_costly_events": 0.97,
+     "down_over_up_events_balanced": 0.97,
+     "down_over_up_springs": 0.93
+    },
+    {
+     "gamma": 6.75,
+     "up": {
+      "step": "step-075-g6.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 30.2,
+      "costly_cycle_events_per_sphere": 94.7,
+      "cheap_cycle_events_per_sphere": 59.1,
+      "events_per_sphere_balanced": 77.8,
+      "springs_made_per_cycle": 151493
+     },
+     "down": {
+      "step": "step-085-g6.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 28.9,
+      "costly_cycle_events_per_sphere": 100.0,
+      "cheap_cycle_events_per_sphere": 57.8,
+      "events_per_sphere_balanced": 76.3,
+      "springs_made_per_cycle": 146575
+     },
+     "down_over_up_balanced": 0.96,
+     "down_over_up_costly_events": 1.06,
+     "down_over_up_events_balanced": 0.98,
+     "down_over_up_springs": 0.97
+    },
+    {
+     "gamma": 6.7,
+     "up": {
+      "step": "step-074-g6.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 30.7,
+      "costly_cycle_events_per_sphere": 98.9,
+      "cheap_cycle_events_per_sphere": 57.4,
+      "events_per_sphere_balanced": 78.9,
+      "springs_made_per_cycle": 164021
+     },
+     "down": {
+      "step": "step-086-g6.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 30.8,
+      "costly_cycle_events_per_sphere": 94.7,
+      "cheap_cycle_events_per_sphere": 57.4,
+      "events_per_sphere_balanced": 77.4,
+      "springs_made_per_cycle": 158597
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 0.96,
+     "down_over_up_events_balanced": 0.98,
+     "down_over_up_springs": 0.97
+    },
+    {
+     "gamma": 6.65,
+     "up": {
+      "step": "step-073-g6.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 31.3,
+      "costly_cycle_events_per_sphere": 104.2,
+      "cheap_cycle_events_per_sphere": 56.5,
+      "events_per_sphere_balanced": 80.1,
+      "springs_made_per_cycle": 158842
+     },
+     "down": {
+      "step": "step-087-g6.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 31.9,
+      "costly_cycle_events_per_sphere": 100.6,
+      "cheap_cycle_events_per_sphere": 57.9,
+      "events_per_sphere_balanced": 80.5,
+      "springs_made_per_cycle": 160672
+     },
+     "down_over_up_balanced": 1.02,
+     "down_over_up_costly_events": 0.97,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.01
+    },
+    {
+     "gamma": 6.6,
+     "up": {
+      "step": "step-072-g6.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 32.7,
+      "costly_cycle_events_per_sphere": 108.1,
+      "cheap_cycle_events_per_sphere": 56.6,
+      "events_per_sphere_balanced": 82.0,
+      "springs_made_per_cycle": 174981
+     },
+     "down": {
+      "step": "step-088-g6.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 32.7,
+      "costly_cycle_events_per_sphere": 108.8,
+      "cheap_cycle_events_per_sphere": 56.9,
+      "events_per_sphere_balanced": 82.2,
+      "springs_made_per_cycle": 176492
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 1.01,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.01
+    },
+    {
+     "gamma": 6.55,
+     "up": {
+      "step": "step-071-g6.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 33.5,
+      "costly_cycle_events_per_sphere": 110.7,
+      "cheap_cycle_events_per_sphere": 55.6,
+      "events_per_sphere_balanced": 83.2,
+      "springs_made_per_cycle": 169340
+     },
+     "down": {
+      "step": "step-089-g6.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 32.6,
+      "costly_cycle_events_per_sphere": 111.2,
+      "cheap_cycle_events_per_sphere": 55.5,
+      "events_per_sphere_balanced": 82.8,
+      "springs_made_per_cycle": 168769
+     },
+     "down_over_up_balanced": 0.97,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 6.5,
+     "up": {
+      "step": "step-070-g6.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 34.7,
+      "costly_cycle_events_per_sphere": 113.5,
+      "cheap_cycle_events_per_sphere": 55.3,
+      "events_per_sphere_balanced": 84.5,
+      "springs_made_per_cycle": 184138
+     },
+     "down": {
+      "step": "step-090-g6.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 34.3,
+      "costly_cycle_events_per_sphere": 113.7,
+      "cheap_cycle_events_per_sphere": 54.8,
+      "events_per_sphere_balanced": 84.2,
+      "springs_made_per_cycle": 182733
+     },
+     "down_over_up_balanced": 0.99,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.99
+    },
+    {
+     "gamma": 6.45,
+     "up": {
+      "step": "step-069-g6.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.1,
+      "costly_cycle_events_per_sphere": 118.0,
+      "cheap_cycle_events_per_sphere": 54.4,
+      "events_per_sphere_balanced": 85.9,
+      "springs_made_per_cycle": 178080
+     },
+     "down": {
+      "step": "step-091-g6.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 34.1,
+      "costly_cycle_events_per_sphere": 115.5,
+      "cheap_cycle_events_per_sphere": 54.4,
+      "events_per_sphere_balanced": 85.4,
+      "springs_made_per_cycle": 177008
+     },
+     "down_over_up_balanced": 0.97,
+     "down_over_up_costly_events": 0.98,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 0.99
+    },
+    {
+     "gamma": 6.4,
+     "up": {
+      "step": "step-068-g6.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.6,
+      "costly_cycle_events_per_sphere": 120.2,
+      "cheap_cycle_events_per_sphere": 54.1,
+      "events_per_sphere_balanced": 87.1,
+      "springs_made_per_cycle": 192252
+     },
+     "down": {
+      "step": "step-092-g6.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 35.1,
+      "costly_cycle_events_per_sphere": 119.4,
+      "cheap_cycle_events_per_sphere": 54.0,
+      "events_per_sphere_balanced": 87.0,
+      "springs_made_per_cycle": 192851
+     },
+     "down_over_up_balanced": 0.99,
+     "down_over_up_costly_events": 0.99,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 6.35,
+     "up": {
+      "step": "step-067-g6.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 36.5,
+      "costly_cycle_events_per_sphere": 124.3,
+      "cheap_cycle_events_per_sphere": 53.7,
+      "events_per_sphere_balanced": 88.9,
+      "springs_made_per_cycle": 188277
+     },
+     "down": {
+      "step": "step-093-g6.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 36.3,
+      "costly_cycle_events_per_sphere": 123.4,
+      "cheap_cycle_events_per_sphere": 54.1,
+      "events_per_sphere_balanced": 88.9,
+      "springs_made_per_cycle": 188984
+     },
+     "down_over_up_balanced": 0.99,
+     "down_over_up_costly_events": 0.99,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 6.3,
+     "up": {
+      "step": "step-066-g6.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 38.3,
+      "costly_cycle_events_per_sphere": 125.9,
+      "cheap_cycle_events_per_sphere": 53.1,
+      "events_per_sphere_balanced": 90.3,
+      "springs_made_per_cycle": 206149
+     },
+     "down": {
+      "step": "step-094-g6.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 37.7,
+      "costly_cycle_events_per_sphere": 128.0,
+      "cheap_cycle_events_per_sphere": 53.7,
+      "events_per_sphere_balanced": 90.3,
+      "springs_made_per_cycle": 204966
+     },
+     "down_over_up_balanced": 0.98,
+     "down_over_up_costly_events": 1.02,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.99
+    },
+    {
+     "gamma": 6.25,
+     "up": {
+      "step": "step-065-g6.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 38.6,
+      "costly_cycle_events_per_sphere": 130.8,
+      "cheap_cycle_events_per_sphere": 52.5,
+      "events_per_sphere_balanced": 91.7,
+      "springs_made_per_cycle": 197899
+     },
+     "down": {
+      "step": "step-095-g6.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 38.3,
+      "costly_cycle_events_per_sphere": 132.2,
+      "cheap_cycle_events_per_sphere": 52.8,
+      "events_per_sphere_balanced": 92.3,
+      "springs_made_per_cycle": 200229
+     },
+     "down_over_up_balanced": 0.99,
+     "down_over_up_costly_events": 1.01,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 1.01
+    },
+    {
+     "gamma": 6.2,
+     "up": {
+      "step": "step-064-g6.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 39.8,
+      "costly_cycle_events_per_sphere": 134.9,
+      "cheap_cycle_events_per_sphere": 52.6,
+      "events_per_sphere_balanced": 93.7,
+      "springs_made_per_cycle": 218773
+     },
+     "down": {
+      "step": "step-096-g6.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 39.3,
+      "costly_cycle_events_per_sphere": 134.7,
+      "cheap_cycle_events_per_sphere": 52.6,
+      "events_per_sphere_balanced": 93.7,
+      "springs_made_per_cycle": 219441
+     },
+     "down_over_up_balanced": 0.99,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 6.15,
+     "up": {
+      "step": "step-063-g6.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 39.8,
+      "costly_cycle_events_per_sphere": 139.0,
+      "cheap_cycle_events_per_sphere": 51.8,
+      "events_per_sphere_balanced": 95.3,
+      "springs_made_per_cycle": 211209
+     },
+     "down": {
+      "step": "step-097-g6.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 39.3,
+      "costly_cycle_events_per_sphere": 139.3,
+      "cheap_cycle_events_per_sphere": 52.0,
+      "events_per_sphere_balanced": 95.5,
+      "springs_made_per_cycle": 211476
+     },
+     "down_over_up_balanced": 0.99,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 6.1,
+     "up": {
+      "step": "step-062-g6.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 42.1,
+      "costly_cycle_events_per_sphere": 143.2,
+      "cheap_cycle_events_per_sphere": 51.9,
+      "events_per_sphere_balanced": 97.5,
+      "springs_made_per_cycle": 233949
+     },
+     "down": {
+      "step": "step-098-g6.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 42.2,
+      "costly_cycle_events_per_sphere": 143.9,
+      "cheap_cycle_events_per_sphere": 51.9,
+      "events_per_sphere_balanced": 97.5,
+      "springs_made_per_cycle": 233866
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 6.05,
+     "up": {
+      "step": "step-061-g6.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 43.1,
+      "costly_cycle_events_per_sphere": 147.3,
+      "cheap_cycle_events_per_sphere": 51.0,
+      "events_per_sphere_balanced": 99.7,
+      "springs_made_per_cycle": 227713
+     },
+     "down": {
+      "step": "step-099-g6.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 41.7,
+      "costly_cycle_events_per_sphere": 148.6,
+      "cheap_cycle_events_per_sphere": 50.8,
+      "events_per_sphere_balanced": 99.6,
+      "springs_made_per_cycle": 227270
+     },
+     "down_over_up_balanced": 0.97,
+     "down_over_up_costly_events": 1.01,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 1.0
+    },
+    {
+     "gamma": 6.0,
+     "up": {
+      "step": "step-060-g6.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 44.9,
+      "costly_cycle_events_per_sphere": 153.3,
+      "cheap_cycle_events_per_sphere": 50.9,
+      "events_per_sphere_balanced": 101.9,
+      "springs_made_per_cycle": 253692
+     },
+     "down": {
+      "step": "step-100-g6.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 44.7,
+      "costly_cycle_events_per_sphere": 153.3,
+      "cheap_cycle_events_per_sphere": 50.9,
+      "events_per_sphere_balanced": 101.8,
+      "springs_made_per_cycle": 252214
+     },
+     "down_over_up_balanced": 1.0,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.99
+    },
+    {
+     "gamma": 5.95,
+     "up": {
+      "step": "step-059-g5.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 46.5,
+      "costly_cycle_events_per_sphere": 157.5,
+      "cheap_cycle_events_per_sphere": 50.4,
+      "events_per_sphere_balanced": 104.3,
+      "springs_made_per_cycle": 247110
+     },
+     "down": {
+      "step": "step-101-g5.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 45.4,
+      "costly_cycle_events_per_sphere": 158.7,
+      "cheap_cycle_events_per_sphere": 50.2,
+      "events_per_sphere_balanced": 104.3,
+      "springs_made_per_cycle": 245373
+     },
+     "down_over_up_balanced": 0.98,
+     "down_over_up_costly_events": 1.01,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.99
+    },
+    {
+     "gamma": 5.9,
+     "up": {
+      "step": "step-058-g5.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 48.1,
+      "costly_cycle_events_per_sphere": 164.4,
+      "cheap_cycle_events_per_sphere": 49.6,
+      "events_per_sphere_balanced": 107.1,
+      "springs_made_per_cycle": 278039
+     },
+     "down": {
+      "step": "step-102-g5.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 47.3,
+      "costly_cycle_events_per_sphere": 163.2,
+      "cheap_cycle_events_per_sphere": 49.8,
+      "events_per_sphere_balanced": 106.6,
+      "springs_made_per_cycle": 272930
+     },
+     "down_over_up_balanced": 0.98,
+     "down_over_up_costly_events": 0.99,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.98
+    },
+    {
+     "gamma": 5.85,
+     "up": {
+      "step": "step-057-g5.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 49.1,
+      "costly_cycle_events_per_sphere": 169.7,
+      "cheap_cycle_events_per_sphere": 49.4,
+      "events_per_sphere_balanced": 109.6,
+      "springs_made_per_cycle": 269530
+     },
+     "down": {
+      "step": "step-103-g5.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 48.0,
+      "costly_cycle_events_per_sphere": 169.1,
+      "cheap_cycle_events_per_sphere": 49.6,
+      "events_per_sphere_balanced": 109.3,
+      "springs_made_per_cycle": 265114
+     },
+     "down_over_up_balanced": 0.98,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.98
+    },
+    {
+     "gamma": 5.8,
+     "up": {
+      "step": "step-056-g5.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 52.3,
+      "costly_cycle_events_per_sphere": 176.3,
+      "cheap_cycle_events_per_sphere": 49.3,
+      "events_per_sphere_balanced": 112.9,
+      "springs_made_per_cycle": 303906
+     },
+     "down": {
+      "step": "step-104-g5.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 50.8,
+      "costly_cycle_events_per_sphere": 175.8,
+      "cheap_cycle_events_per_sphere": 49.2,
+      "events_per_sphere_balanced": 112.2,
+      "springs_made_per_cycle": 299023
+     },
+     "down_over_up_balanced": 0.97,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 0.98
+    },
+    {
+     "gamma": 5.75,
+     "up": {
+      "step": "step-055-g5.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 54.4,
+      "costly_cycle_events_per_sphere": 183.1,
+      "cheap_cycle_events_per_sphere": 48.9,
+      "events_per_sphere_balanced": 116.0,
+      "springs_made_per_cycle": 299337
+     },
+     "down": {
+      "step": "step-105-g5.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 52.2,
+      "costly_cycle_events_per_sphere": 181.5,
+      "cheap_cycle_events_per_sphere": 48.5,
+      "events_per_sphere_balanced": 115.3,
+      "springs_made_per_cycle": 291540
+     },
+     "down_over_up_balanced": 0.96,
+     "down_over_up_costly_events": 0.99,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 0.97
+    },
+    {
+     "gamma": 5.7,
+     "up": {
+      "step": "step-054-g5.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 57.7,
+      "costly_cycle_events_per_sphere": 191.1,
+      "cheap_cycle_events_per_sphere": 47.9,
+      "events_per_sphere_balanced": 119.2,
+      "springs_made_per_cycle": 337637
+     },
+     "down": {
+      "step": "step-106-g5.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 56.2,
+      "costly_cycle_events_per_sphere": 188.9,
+      "cheap_cycle_events_per_sphere": 48.4,
+      "events_per_sphere_balanced": 118.5,
+      "springs_made_per_cycle": 328506
+     },
+     "down_over_up_balanced": 0.97,
+     "down_over_up_costly_events": 0.99,
+     "down_over_up_events_balanced": 0.99,
+     "down_over_up_springs": 0.97
+    },
+    {
+     "gamma": 5.65,
+     "up": {
+      "step": "step-053-g5.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 58.8,
+      "costly_cycle_events_per_sphere": 196.9,
+      "cheap_cycle_events_per_sphere": 47.4,
+      "events_per_sphere_balanced": 121.9,
+      "springs_made_per_cycle": 325935
+     },
+     "down": {
+      "step": "step-107-g5.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 57.7,
+      "costly_cycle_events_per_sphere": 196.7,
+      "cheap_cycle_events_per_sphere": 47.9,
+      "events_per_sphere_balanced": 121.8,
+      "springs_made_per_cycle": 319488
+     },
+     "down_over_up_balanced": 0.98,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 1.0,
+     "down_over_up_springs": 0.98
+    },
+    {
+     "gamma": 5.6,
+     "up": {
+      "step": "step-052-g5.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 62.1,
+      "costly_cycle_events_per_sphere": 202.9,
+      "cheap_cycle_events_per_sphere": 46.8,
+      "events_per_sphere_balanced": 125.0,
+      "springs_made_per_cycle": 372923
+     },
+     "down": {
+      "step": "step-108-g5.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 60.9,
+      "costly_cycle_events_per_sphere": 204.4,
+      "cheap_cycle_events_per_sphere": 47.7,
+      "events_per_sphere_balanced": 126.0,
+      "springs_made_per_cycle": 367236
+     },
+     "down_over_up_balanced": 0.98,
+     "down_over_up_costly_events": 1.01,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 0.98
+    },
+    {
+     "gamma": 5.55,
+     "up": {
+      "step": "step-051-g5.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 65.5,
+      "costly_cycle_events_per_sphere": 212.7,
+      "cheap_cycle_events_per_sphere": 46.2,
+      "events_per_sphere_balanced": 128.4,
+      "springs_made_per_cycle": 370459
+     },
+     "down": {
+      "step": "step-109-g5.55",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 63.5,
+      "costly_cycle_events_per_sphere": 213.5,
+      "cheap_cycle_events_per_sphere": 47.1,
+      "events_per_sphere_balanced": 130.3,
+      "springs_made_per_cycle": 362522
+     },
+     "down_over_up_balanced": 0.97,
+     "down_over_up_costly_events": 1.0,
+     "down_over_up_events_balanced": 1.01,
+     "down_over_up_springs": 0.98
+    },
+    {
+     "gamma": 5.5,
+     "up": {
+      "step": "step-050-g5.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 64.9,
+      "costly_cycle_events_per_sphere": 211.7,
+      "cheap_cycle_events_per_sphere": 44.5,
+      "events_per_sphere_balanced": 128.7,
+      "springs_made_per_cycle": 404007
+     },
+     "down": {
+      "step": "step-110-g5.5",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 67.3,
+      "costly_cycle_events_per_sphere": 220.6,
+      "cheap_cycle_events_per_sphere": 46.6,
+      "events_per_sphere_balanced": 134.1,
+      "springs_made_per_cycle": 409791
+     },
+     "down_over_up_balanced": 1.04,
+     "down_over_up_costly_events": 1.04,
+     "down_over_up_events_balanced": 1.04,
+     "down_over_up_springs": 1.01
+    },
+    {
+     "gamma": 5.45,
+     "up": {
+      "step": "step-049-g5.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 67.5,
+      "costly_cycle_events_per_sphere": 217.4,
+      "cheap_cycle_events_per_sphere": 43.2,
+      "events_per_sphere_balanced": 129.2,
+      "springs_made_per_cycle": 388188
+     },
+     "down": {
+      "step": "step-111-g5.45",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 70.2,
+      "costly_cycle_events_per_sphere": 229.6,
+      "cheap_cycle_events_per_sphere": 46.0,
+      "events_per_sphere_balanced": 138.2,
+      "springs_made_per_cycle": 401546
+     },
+     "down_over_up_balanced": 1.04,
+     "down_over_up_costly_events": 1.06,
+     "down_over_up_events_balanced": 1.07,
+     "down_over_up_springs": 1.03
+    },
+    {
+     "gamma": 5.4,
+     "up": {
+      "step": "step-048-g5.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 75.7,
+      "costly_cycle_events_per_sphere": 222.6,
+      "cheap_cycle_events_per_sphere": 41.7,
+      "events_per_sphere_balanced": 136.1,
+      "springs_made_per_cycle": 479346
+     },
+     "down": {
+      "step": "step-112-g5.4",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 70.4,
+      "costly_cycle_events_per_sphere": 230.8,
+      "cheap_cycle_events_per_sphere": 44.8,
+      "events_per_sphere_balanced": 138.3,
+      "springs_made_per_cycle": 428108
+     },
+     "down_over_up_balanced": 0.93,
+     "down_over_up_costly_events": 1.04,
+     "down_over_up_events_balanced": 1.02,
+     "down_over_up_springs": 0.89
+    },
+    {
+     "gamma": 5.35,
+     "up": {
+      "step": "step-047-g5.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 91.1,
+      "costly_cycle_events_per_sphere": 251.7,
+      "cheap_cycle_events_per_sphere": 43.3,
+      "events_per_sphere_balanced": 149.0,
+      "springs_made_per_cycle": 591546
+     },
+     "down": {
+      "step": "step-113-g5.35",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 72.4,
+      "costly_cycle_events_per_sphere": 235.2,
+      "cheap_cycle_events_per_sphere": 44.4,
+      "events_per_sphere_balanced": 139.4,
+      "springs_made_per_cycle": 400594
+     },
+     "down_over_up_balanced": 0.79,
+     "down_over_up_costly_events": 0.93,
+     "down_over_up_events_balanced": 0.94,
+     "down_over_up_springs": 0.68
+    },
+    {
+     "gamma": 5.3,
+     "up": {
+      "step": "step-046-g5.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 127.3,
+      "costly_cycle_events_per_sphere": 266.0,
+      "cheap_cycle_events_per_sphere": 42.3,
+      "events_per_sphere_balanced": 171.7,
+      "springs_made_per_cycle": 978580
+     },
+     "down": {
+      "step": "step-114-g5.3",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 71.0,
+      "costly_cycle_events_per_sphere": 233.3,
+      "cheap_cycle_events_per_sphere": 43.3,
+      "events_per_sphere_balanced": 138.7,
+      "springs_made_per_cycle": 423724
+     },
+     "down_over_up_balanced": 0.56,
+     "down_over_up_costly_events": 0.88,
+     "down_over_up_events_balanced": 0.81,
+     "down_over_up_springs": 0.43
+    },
+    {
+     "gamma": 5.25,
+     "up": {
+      "step": "step-045-g5.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 193.9,
+      "costly_cycle_events_per_sphere": 353.2,
+      "cheap_cycle_events_per_sphere": 49.9,
+      "events_per_sphere_balanced": 209.0,
+      "springs_made_per_cycle": 1476080
+     },
+     "down": {
+      "step": "step-115-g5.25",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 77.6,
+      "costly_cycle_events_per_sphere": 256.4,
+      "cheap_cycle_events_per_sphere": 43.6,
+      "events_per_sphere_balanced": 143.8,
+      "springs_made_per_cycle": 448424
+     },
+     "down_over_up_balanced": 0.4,
+     "down_over_up_costly_events": 0.73,
+     "down_over_up_events_balanced": 0.69,
+     "down_over_up_springs": 0.3
+    },
+    {
+     "gamma": 5.2,
+     "up": {
+      "step": "step-044-g5.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 239.5,
+      "costly_cycle_events_per_sphere": 420.1,
+      "cheap_cycle_events_per_sphere": 58.2,
+      "events_per_sphere_balanced": 233.4,
+      "springs_made_per_cycle": 2013931
+     },
+     "down": {
+      "step": "step-116-g5.2",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 108.7,
+      "costly_cycle_events_per_sphere": 302.9,
+      "cheap_cycle_events_per_sphere": 45.4,
+      "events_per_sphere_balanced": 164.3,
+      "springs_made_per_cycle": 746689
+     },
+     "down_over_up_balanced": 0.45,
+     "down_over_up_costly_events": 0.72,
+     "down_over_up_events_balanced": 0.7,
+     "down_over_up_springs": 0.37
+    },
+    {
+     "gamma": 5.15,
+     "up": {
+      "step": "step-043-g5.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 273.1,
+      "costly_cycle_events_per_sphere": 429.3,
+      "cheap_cycle_events_per_sphere": 57.3,
+      "events_per_sphere_balanced": 252.8,
+      "springs_made_per_cycle": 2157346
+     },
+     "down": {
+      "step": "step-117-g5.15",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 125.0,
+      "costly_cycle_events_per_sphere": 303.1,
+      "cheap_cycle_events_per_sphere": 44.6,
+      "events_per_sphere_balanced": 176.3,
+      "springs_made_per_cycle": 842251
+     },
+     "down_over_up_balanced": 0.46,
+     "down_over_up_costly_events": 0.71,
+     "down_over_up_events_balanced": 0.7,
+     "down_over_up_springs": 0.39
+    },
+    {
+     "gamma": 5.1,
+     "up": {
+      "step": "step-042-g5.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 318.9,
+      "costly_cycle_events_per_sphere": 468.9,
+      "cheap_cycle_events_per_sphere": 58.9,
+      "events_per_sphere_balanced": 275.9,
+      "springs_made_per_cycle": 2738803
+     },
+     "down": {
+      "step": "step-118-g5.1",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 184.6,
+      "costly_cycle_events_per_sphere": 403.5,
+      "cheap_cycle_events_per_sphere": 52.1,
+      "events_per_sphere_balanced": 215.1,
+      "springs_made_per_cycle": 1482949
+     },
+     "down_over_up_balanced": 0.58,
+     "down_over_up_costly_events": 0.86,
+     "down_over_up_events_balanced": 0.78,
+     "down_over_up_springs": 0.54
+    },
+    {
+     "gamma": 5.05,
+     "up": {
+      "step": "step-041-g5.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 381.9,
+      "costly_cycle_events_per_sphere": 539.5,
+      "cheap_cycle_events_per_sphere": 63.8,
+      "events_per_sphere_balanced": 306.1,
+      "springs_made_per_cycle": 3089622
+     },
+     "down": {
+      "step": "step-119-g5.05",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 279.9,
+      "costly_cycle_events_per_sphere": 501.7,
+      "cheap_cycle_events_per_sphere": 61.2,
+      "events_per_sphere_balanced": 269.7,
+      "springs_made_per_cycle": 2219335
+     },
+     "down_over_up_balanced": 0.73,
+     "down_over_up_costly_events": 0.93,
+     "down_over_up_events_balanced": 0.88,
+     "down_over_up_springs": 0.72
+    },
+    {
+     "gamma": 5.0,
+     "up": {
+      "step": "step-040-g5.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 463.9,
+      "costly_cycle_events_per_sphere": 656.2,
+      "cheap_cycle_events_per_sphere": 69.8,
+      "events_per_sphere_balanced": 354.5,
+      "springs_made_per_cycle": 4179720
+     },
+     "down": {
+      "step": "step-120-g5.0",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 415.3,
+      "costly_cycle_events_per_sphere": 600.7,
+      "cheap_cycle_events_per_sphere": 66.1,
+      "events_per_sphere_balanced": 336.3,
+      "springs_made_per_cycle": 3584062
+     },
+     "down_over_up_balanced": 0.9,
+     "down_over_up_costly_events": 0.92,
+     "down_over_up_events_balanced": 0.95,
+     "down_over_up_springs": 0.86
+    },
+    {
+     "gamma": 4.95,
+     "up": {
+      "step": "step-039-g4.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 535.8,
+      "costly_cycle_events_per_sphere": 721.2,
+      "cheap_cycle_events_per_sphere": 71.6,
+      "events_per_sphere_balanced": 407.5,
+      "springs_made_per_cycle": 4679435
+     },
+     "down": {
+      "step": "step-121-g4.95",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 503.6,
+      "costly_cycle_events_per_sphere": 759.2,
+      "cheap_cycle_events_per_sphere": 72.2,
+      "events_per_sphere_balanced": 384.7,
+      "springs_made_per_cycle": 4216192
+     },
+     "down_over_up_balanced": 0.94,
+     "down_over_up_costly_events": 1.05,
+     "down_over_up_events_balanced": 0.94,
+     "down_over_up_springs": 0.9
+    },
+    {
+     "gamma": 4.9,
+     "up": {
+      "step": "step-038-g4.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 840.1,
+      "costly_cycle_events_per_sphere": 950.7,
+      "cheap_cycle_events_per_sphere": 79.0,
+      "events_per_sphere_balanced": 546.4,
+      "springs_made_per_cycle": 8363657
+     },
+     "down": {
+      "step": "step-122-g4.9",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 718.6,
+      "costly_cycle_events_per_sphere": 935.8,
+      "cheap_cycle_events_per_sphere": 80.0,
+      "events_per_sphere_balanced": 484.9,
+      "springs_made_per_cycle": 6611573
+     },
+     "down_over_up_balanced": 0.86,
+     "down_over_up_costly_events": 0.98,
+     "down_over_up_events_balanced": 0.89,
+     "down_over_up_springs": 0.79
+    },
+    {
+     "gamma": 4.85,
+     "up": {
+      "step": "step-037-g4.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 1146.8,
+      "costly_cycle_events_per_sphere": 1271.3,
+      "cheap_cycle_events_per_sphere": 96.5,
+      "events_per_sphere_balanced": 694.9,
+      "springs_made_per_cycle": 10971608
+     },
+     "down": {
+      "step": "step-123-g4.85",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 1056.8,
+      "costly_cycle_events_per_sphere": 1259.3,
+      "cheap_cycle_events_per_sphere": 85.2,
+      "events_per_sphere_balanced": 631.1,
+      "springs_made_per_cycle": 9374499
+     },
+     "down_over_up_balanced": 0.92,
+     "down_over_up_costly_events": 0.99,
+     "down_over_up_events_balanced": 0.91,
+     "down_over_up_springs": 0.85
+    },
+    {
+     "gamma": 4.8,
+     "up": {
+      "step": "step-036-g4.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 2240.7,
+      "costly_cycle_events_per_sphere": 1818.5,
+      "cheap_cycle_events_per_sphere": 118.0,
+      "events_per_sphere_balanced": 1080.8,
+      "springs_made_per_cycle": 22709824
+     },
+     "down": {
+      "step": "step-124-g4.8",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 1936.4,
+      "costly_cycle_events_per_sphere": 1947.4,
+      "cheap_cycle_events_per_sphere": 118.7,
+      "events_per_sphere_balanced": 943.4,
+      "springs_made_per_cycle": 18756162
+     },
+     "down_over_up_balanced": 0.86,
+     "down_over_up_costly_events": 1.07,
+     "down_over_up_events_balanced": 0.87,
+     "down_over_up_springs": 0.83
+    },
+    {
+     "gamma": 4.75,
+     "up": {
+      "step": "step-035-g4.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 3825.0,
+      "costly_cycle_events_per_sphere": 2922.6,
+      "cheap_cycle_events_per_sphere": 170.4,
+      "events_per_sphere_balanced": 1623.4,
+      "springs_made_per_cycle": 36610950
+     },
+     "down": {
+      "step": "step-125-g4.75",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 3325.8,
+      "costly_cycle_events_per_sphere": 2833.9,
+      "cheap_cycle_events_per_sphere": 146.9,
+      "events_per_sphere_balanced": 1426.3,
+      "springs_made_per_cycle": 30687457
+     },
+     "down_over_up_balanced": 0.87,
+     "down_over_up_costly_events": 0.97,
+     "down_over_up_events_balanced": 0.88,
+     "down_over_up_springs": 0.84
+    },
+    {
+     "gamma": 4.7,
+     "up": {
+      "step": "step-034-g4.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 5278.2,
+      "costly_cycle_events_per_sphere": 3910.6,
+      "cheap_cycle_events_per_sphere": 208.0,
+      "events_per_sphere_balanced": 2129.5,
+      "springs_made_per_cycle": 55294220
+     },
+     "down": {
+      "step": "step-126-g4.7",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 5240.7,
+      "costly_cycle_events_per_sphere": 4312.5,
+      "cheap_cycle_events_per_sphere": 199.5,
+      "events_per_sphere_balanced": 2064.1,
+      "springs_made_per_cycle": 53279195
+     },
+     "down_over_up_balanced": 0.99,
+     "down_over_up_costly_events": 1.1,
+     "down_over_up_events_balanced": 0.97,
+     "down_over_up_springs": 0.96
+    },
+    {
+     "gamma": 4.65,
+     "up": {
+      "step": "step-033-g4.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 5620.6,
+      "costly_cycle_events_per_sphere": 4332.0,
+      "cheap_cycle_events_per_sphere": 245.5,
+      "events_per_sphere_balanced": 2268.4,
+      "springs_made_per_cycle": 55757755
+     },
+     "down": {
+      "step": "step-127-g4.65",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 8730.9,
+      "costly_cycle_events_per_sphere": 6451.0,
+      "cheap_cycle_events_per_sphere": 286.8,
+      "events_per_sphere_balanced": 3130.8,
+      "springs_made_per_cycle": 82383507
+     },
+     "down_over_up_balanced": 1.55,
+     "down_over_up_costly_events": 1.49,
+     "down_over_up_events_balanced": 1.38,
+     "down_over_up_springs": 1.48
+    },
+    {
+     "gamma": 4.6,
+     "up": {
+      "step": "step-032-g4.6",
+      "outcome": "completed",
+      "cycles": 25,
+      "cpu_s_per_cycle_balanced": 4740.1,
+      "costly_cycle_events_per_sphere": 4015.2,
+      "cheap_cycle_events_per_sphere": 251.4,
+      "events_per_sphere_balanced": 2052.4,
+      "springs_made_per_cycle": 53792154
+     },
+     "down": {
+      "step": "step-128-g4.6",
+      "outcome": "running",
+      "cycles": 20,
+      "cpu_s_per_cycle_balanced": 10532.1,
+      "costly_cycle_events_per_sphere": 7421.0,
+      "cheap_cycle_events_per_sphere": 376.1,
+      "events_per_sphere_balanced": 3664.2,
+      "springs_made_per_cycle": 103975622,
+      "cpu_s_per_cycle_balanced_prev_rate": 10218.3,
+      "upper_bound": true
+     },
+     "down_over_up_balanced": 2.22,
+     "down_over_up_costly_events": 1.85,
+     "down_over_up_events_balanced": 1.79,
+     "down_over_up_springs": 1.93,
+     "down_over_up_balanced_prev_rate": 2.16
+    }
+   ]
+  }
+ ]
+}
