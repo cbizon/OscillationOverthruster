@@ -1,0 +1,98 @@
+{
+ "date": "2026-12-24",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Daily report from the job mirror on the ten grapenuts loops, all still running on Hatteras until about 08:40Z on Dec 25. Coming down at f* 0.84, the contacts in each expensive cycle at Gamma 4.6 levelled at about twice the way up's, and carrying the latest cycles' trend forward the step should finish three to five hours before the limit. f* 0.74's Gamma 1.9 step was not finished yet (21 of 25 cycles); its whole-step cost projects to 1.70 to 1.77 times the 1.95 step's, which prices the way down to 1.7 at about six weeks, about ten with the way back up to 2.3.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "How do the ten grapenuts loops stand four days into their fourth five-day round: does f* 0.84's Gamma 4.6 step coming down finish before the limit, what does a step cost f* 0.74 in the flat layer now, and how long do the loops go between saves?",
+   "what_was_done": "Synced the job mirror once and ran the daily reports on it: progress, costs against the way up, step-to-step cost ratios, energy audit, saves. A new small tool carries the latest cycles' straight-line trend forward to price the rest of a running step, as the checker asked, instead of using the step's mean. The flat-layer price tool now also takes chosen ratios.",
+   "result": "f* 0.84 at Gamma 4.6 coming down has 20 of its 25 cycles done; the spring contacts in its expensive cycles were 207 to 226 million over the last five, about twice the way up's 107 million, and a cycle costs about 2.2 times the way up's. The last five cycles need about 18 to 20 hours by the trend, against 23.4 hours left. f* 0.74 at Gamma 1.9 has 21 of 25 cycles done and finishes about 17:00 to 19:00Z today; so far it costs 1.73 times a cycle at 1.95, and with the last four cycles priced from the trend the whole step comes to 1.70 to 1.77 times. Collisions grew less (1.49 times) than the cost; the CPU per collision also rose. The eight climbing loops, at Gamma 4.55 to 4.75, cost about 3.6 to 48 CPU hours a cycle, and none finishes its running step before the limit. At the sync, f* 0.30 had gone 293 minutes without a save, 0.33 270 and 0.38 180; the others under about an hour. No energy gain anywhere; the audit leftover with springs counted stays at 4e-4 of the throughput or less. Evidence: evidence/E0294-finish-trend-084-2026-12-24.json, evidence/E0294-ratio-074-2026-12-24.json, evidence/E0294-flat-price-074-2026-12-24.json, evidence/E0294-save-gaps-2026-12-24.json.",
+   "takeaway": "The f* 0.84 step whose height fields will be compared cycle by cycle with the way up at the limit should be complete. f* 0.74's cost growth did slow, from about 2.1 times a step to about 1.7 to 1.8, but not to the 1.5 that would make the flat layer cheap: about six weeks more to Gamma 1.7 at one core."
+  }
+ ],
+ "claims_changed": [],
+ "questions_closed": [
+  "Should the grapenuts loops go below Gamma 2.3 into the nearly flat layer at all? Those holds are about three quarters of the price (about 6,500 of 8,500 CPU hours) and keep a low-frequency loop running for one to six more weeks after its patterned range is done."
+ ],
+ "questions_closed_note": "The Dec 5 question had not been closed in any summary (checker, Dec 23). Its default (go on into the flat layer) was applied: f* 0.74 is now there, and the open Dec 22 question about f* 0.74 at the Dec 25 limit, with the measured price, replaces it. The other nine loops reach Gamma 2.3 only weeks from now.",
+ "questions": [],
+ "checker_review_answered": [
+  "Finding 1 (f* 0.84's 4.6 finish): repriced from the trend of the latest cycles (evidence/E0294-finish-trend-084-2026-12-24.json): 18.1 to 19.8 hours for the last five cycles against 23.4 left; about 20.6 hours even at the checker's 3.0 CPU seconds per collision-per-sphere. Plan if it stops short: compare its finished cycles only, and finish the step in the next round, which resumes it where it stopped.",
+  "Finding 2 (f* 0.74's ratio): given as a range, 1.70 to 1.77 for the whole step (evidence/E0294-ratio-074-2026-12-24.json), from 21 cycles done plus the rest priced from the trend; repriced at those ratios. The step finishes after this run; the next run reprices from the finished step.",
+  "Finding 3 (Dec 5 question): closed in questions_closed above, word for word.",
+  "Finding 4 (state length): state rewritten as a whole to 325 words, one figure per statement; per-step costs and save mechanics moved to the progress notes.",
+  "Finding 5 (sync list, end time): progress note corrected (syncs 09:11:47Z and 09:30:30Z used); this run's 'ended' is taken after its final commit."
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Let grapenuts save inside a frame after a set CPU time, not only at the next of the 32 recorded frames, and use it from the round after Dec 25.",
+   "rationale": "Loops still go up to about five hours between saves against the program's 30 minutes; at the Dec 25 limit eight loops stop partway through a step. Needs a resume test like the earlier bitwise one."
+  },
+  {
+   "direction": "Run a second seed of the f* 0.84 loop through Gamma 5.2 to 4.4 only.",
+   "rationale": "Coming down the contacts sit at about twice the way up's at 4.6; one seed cannot tell a second state from slow regrowth."
+  },
+  {
+   "direction": "Write one cycle's energy flows term by term in grapenuts as a short job at f* 0.74, Gamma 2.0, aimed at the springs' bookkeeping.",
+   "rationale": "The audit leftover stays at about a quarter of a percent of what the springs dissipate as their share grows; any later claim for grapenuts needs a clean audit."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1678.9,
+   "limit": 10000,
+   "note": "This line's Hatteras use over the seven days to 09:14Z Dec 24 (evidence/E0294-cpu-week-2026-12-24.json), 16.8 percent; under 50 percent. program check reports 0 percent because it sums only experiment outcomes."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.1,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.5,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 36.8,
+   "limit": 40,
+   "note": "36.8 decimal GB (34.2 GiB) free at start, under the 40 GB floor in either unit (blocker B0023, updated). The space is used outside the program; this run wrote only small files in git."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022",
+  "B0023"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-24T09:14:03Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-24T09:14:03Z",
+  "ended": "PLACEHOLDER",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container.",
+  "cpu_hours": 0.1,
+  "cpu_hours_note": "Local only: report tools, one mirror sync, and the frozen engine tests (PYTEST). Nothing was submitted.",
+  "cores_available": 35,
+  "cores_note": "40 processors minus a load average of about 4.6 (/proc/loadavg 3.82 4.56 4.65); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 36.8,
+   "end": 36.8
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras until about Dec 25 08:36-08:46Z; their end starts the run that continues them (fallback timer Dec 25 10:59Z)."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

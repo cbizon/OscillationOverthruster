@@ -1,0 +1,86 @@
+{
+ "method": "Hours a running step still needs if its costly and cheap cycles keep their\nrecent straight-line trend, instead of the step's mean (limit_outlook).\n\nusage: python3 tools/l0029_finish_trend.py STEP_CYCLES.json STEP LIMIT_OUTLOOK.json F_STAR CYCLES_PER_STEP OUT.json\n\nFrom STEP_CYCLES.json (tools/l0029_step_cycles.py) take the step's events per\nsphere cycle by cycle, split by parity (costly / cheap).  Fit a straight line\nto the last N cycles of each parity (N = all, last 6, last 4) and carry it\nforward over the cycles left; also give the \"stay at the latest value\" case.\nCPU seconds per event-per-sphere come from LIMIT_OUTLOOK.json's row for the\nloop (its low and high finish hours divided by its mean-priced events left),\nso the result is in the same units as limit_outlook.\n",
+ "step": "step-128-g4.6",
+ "f_star": 0.84,
+ "cycles_done": 20,
+ "kinds_left": "CcCcC",
+ "hours_left_to_limit": 23.4,
+ "cpu_s_per_event_per_sphere": [
+  2.794,
+  2.877
+ ],
+ "mean_priced_hours": [
+  16.8,
+  17.3
+ ],
+ "costly_series": [
+  6828.2,
+  5817.6,
+  6481.6,
+  6671.8,
+  6973.3,
+  7502.7,
+  7213.4,
+  7197.1,
+  7740.3,
+  7451.7
+ ],
+ "cheap_series": [
+  315.8,
+  249.2,
+  306.5,
+  296.0,
+  357.5,
+  356.4,
+  303.9,
+  389.6,
+  379.9,
+  450.7
+ ],
+ "cases": {
+  "trend_all": {
+   "events_per_sphere_left": [
+    7814.5,
+    426.1,
+    7964.8,
+    441.7,
+    8115.1
+   ],
+   "hours_low": 19.2,
+   "hours_high": 19.8
+  },
+  "trend_last6": {
+   "events_per_sphere_left": [
+    7655.3,
+    435.2,
+    7743.5,
+    453.0,
+    7831.8
+   ],
+   "hours_low": 18.7,
+   "hours_high": 19.3
+  },
+  "trend_last4": {
+   "events_per_sphere_left": [
+    7715.1,
+    488.7,
+    7841.0,
+    531.8,
+    7966.8
+   ],
+   "hours_low": 19.0,
+   "hours_high": 19.6
+  },
+  "stay_latest": {
+   "events_per_sphere_left": [
+    7451.7,
+    450.7,
+    7451.7,
+    450.7,
+    7451.7
+   ],
+   "hours_low": 18.1,
+   "hours_high": 18.6
+  }
+ }
+}

@@ -1,7 +1,9 @@
 """Price of the rest of one loop's way down to Gamma 1.7 and back up to 2.3,
 from the measured cost per cycle of its latest steps.
 
-usage: python3 tools/l0029_flat_price.py PROGRESS.json F_STAR OUT.json
+usage: python3 tools/l0029_flat_price.py PROGRESS.json F_STAR OUT.json [R ...]
+
+Extra R values on the command line are priced as further scenarios (ratio_R).
 
 PROGRESS.json is a `tools/l0029_mirror_report.py loops` report.  Takes the
 loop's down steps (finished, and the running one) with their CPU s per cycle.
@@ -35,7 +37,8 @@ rest_of_running = (CYC - last_cyc) * last_cost / 3600
 gammas_down = [round(last_g - 0.05 * k, 2) for k in range(1, 100) if last_g - 0.05 * k > 1.7 - 1e-9]
 cost_at = {g: s for g, _, s in measured}
 scen = {}
-for name, r in (("last_ratio", r_last), ("mean_last_two_ratios", r_mean2), ("slowing_1.5", 1.5)):
+extra = [(f"ratio_{a}", float(a)) for a in sys.argv[4:]]
+for name, r in [("last_ratio", r_last), ("mean_last_two_ratios", r_mean2), ("slowing_1.5", 1.5)] + extra:
     c, steps = last_cost, []
     for g in gammas_down:
         c *= r
