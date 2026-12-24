@@ -80,7 +80,7 @@
   "interruptions": [],
   "interruptions_note": "None seen; pmset and memory_pressure are not available in this container.",
   "cpu_hours": 0.1,
-  "cpu_hours_note": "Local only: report tools, one mirror sync, and the frozen engine tests (PYTEST). Nothing was submitted.",
+  "cpu_hours_note": "Local only: report tools, one mirror sync, and the frozen engine tests. The tests (900-second timeout on the command) were stopped by the tool's background limit after about ten minutes, standing at about 73 percent of the suite with one skip and no failure shown; they hung on one test, as on Dec 23 (87 percent). Not counted as passed. Nothing was submitted.",
   "cores_available": 35,
   "cores_note": "40 processors minus a load average of about 4.6 (/proc/loadavg 3.82 4.56 4.65); the pod is limited to 2 cores (B0022).",
   "disk_free_gb": {
@@ -93,6 +93,6 @@
     "reason": "Ten loops continue on Hatteras until about Dec 25 08:36-08:46Z; their end starts the run that continues them (fallback timer Dec 25 10:59Z)."
    }
   ],
-  "limits_hit": "none"
+  "limits_hit": "The engine tests did not finish in the time allowed (pod limited to two cores, B0022); no science was limited."
  }
 }

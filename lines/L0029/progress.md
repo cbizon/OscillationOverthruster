@@ -666,6 +666,10 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
     as a range 1.70-1.77; (3) Dec 5 question closed in this summary's
     questions_closed (replaced by the f* 0.74 question); (4) state
     rewritten, 325 words; (5) corrected above.
+  - pytest (--basetemp tmp/l0029, timeout 900) killed by the tool's ~10 min
+    background limit at ~73%, no failure shown, stuck on one test (Dec 23:
+    87%). Next time run it in the foreground with a 600 s Bash timeout and
+    `-x --durations=10`, or skip if no engine code changed.
   - B0023 update: 36.8 GB = 34.2 GiB free. Fallback timer Dec 25 10:59Z
     (the jobs' end should start the run first).
 
