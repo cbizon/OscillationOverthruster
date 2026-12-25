@@ -298,6 +298,14 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), all ten loops continued at their fourth limit; coming down at f\* 0.84 to Gamma 4.55 the layer still has a fifth of the way up's pattern, a steady tilt, though its contacts doubled; f\* 0.74's 1.9 step cost 1.69 times the step before (ran Dec 25 08:49Z, started by the service: jobs ended)
+
+Session summary: `sessions/2026-12-25-L0029.json`. The ten round-four jobs ended at the 5-day limit as planned; each loop was continued from its saved state (fifth round, limit about Dec 30 08:50-08:58Z), and the pattern survey and pinned plots were brought up to date (`evidence/E0294-survey-2026-12-25.json`).
+
+- f\* 0.84 coming down, Gamma 4.75 to 4.55: band variance 0.09 to 0.16 against the way up's 0.60 to 0.78. Coming down the layer holds a steady tilt of about 0.3 particle diameters. On the way up at 4.6 and 4.65 the two halves swapped by 0.3 to 0.55 diameters every cycle (`evidence/E0294-kink-split-084-2026-12-25.json`). Contacts in each expensive cycle at 4.6 kept climbing, to about 240 million, 2.1 times the way up's; a cycle cost 2.3 times the way up's (`evidence/E0294-up-down-2026-12-25.json`). The 4.55 step's first expensive cycle made about half as many contacts as 4.6's (one cycle only).
+- f\* 0.74: the finished 1.9 step cost 7,348 CPU seconds a cycle, 1.69 times the 1.95 step. The way down to 1.7 now prices at about 33 to 45 days, 57 to 72 with the way back up to 2.3, for 1.69 to 1.94 times a step (`evidence/E0294-flat-price-074-2026-12-25.json`).
+- The pinned plot's lower edge now follows the data, so f\* 0.74's flat-layer steps (about 0.005) are shown.
+
 ### L0029 (fast pass, grapenuts), f\* 0.84's Gamma 4.6 step coming down should finish about four hours before the Dec 25 limit, its contacts levelled at twice the way up's; f\* 0.74's cost rises about 1.7 to 1.8 times a step at 1.9 (ran Dec 24 09:14Z, started by the service: timer)
 
 Session summary: `sessions/2026-12-24-L0029.json`. All ten loops running, four days into their round (limit about Dec 25 08:36-08:46Z).
@@ -4777,6 +4785,7 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 25 08:49Z run:** ten loops (fifth round) run to about Dec 30 08:50-08:58Z; a daily timer (next Dec 26 about 09:12Z) reads the mirror: f\* 0.84's Gamma 4.55 step coming down, and f\* 0.74's 1.85 step (finishing about Dec 27, then reprice). At the Dec 30 limit continue, survey, redraw the pinned plots, and check f\* 0.84's down steps for a steady tilt or a side-swapping wave against the way up (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 24 09:14Z run:** the jobs ending at the Dec 25 limit (about 08:36-08:46Z) start the next run: continue each loop (f\* 0.74 down to 1.7 unless Chris decides otherwise), survey next to the data, redraw the pinned plots, compare f\* 0.84's band variance and contacts cycle by cycle at Gamma 4.7, 4.65 and 4.6 coming down against the way up, and reprice f\* 0.74 from its finished 1.9 step (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 22 09:10Z run:** daily mirror report on the timer (Dec 23 about 09:00Z): f\* 0.84's cost and contacts coming down at Gamma 4.6, f\* 0.74's cost against its flat-layer price, gaps between saves. At the Dec 25 limit continue each loop (f\* 0.74 as Chris decides), survey, redraw the pinned plots (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 21 09:10Z run:** daily mirror report on the timer (Dec 22 about 09:00Z): f\* 0.84's contacts coming down against the way up's, f\* 0.74's cost below Gamma 1.95, gaps between saves. At the Dec 25 limit continue each loop, survey, redraw the pinned plots (`lines/L0029/progress.md`).
