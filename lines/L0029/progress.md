@@ -726,8 +726,18 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   0.021 0.031 0.040 0.052 0.067 0.087 0.116 0.142 0.156 (5.0..4.6), ratio
   0.10 -> 0.22; tilt grew 0.314->0.327 (4.65), 0.335->0.343 (4.6): slow regrowth
   open. (3) f* 0.30 4.6 0.194 (5 cyc), 0.33 4.6 0.201 (6 cyc), above 0.15 cut.
-  (4) 0.74 price range now 26.0-45.0 d (1.54-1.94x), 46.6-71.9 with up.
+  (4) 0.74 price range now 26.0-45.0 d, 46.6-71.9 with up (low end is the
+  r 1.5 case; at the measured 1.54: 27.6 / 48.7; at 1.935: 45.0 / 71.9).
   State rewritten (429 words; trim toward ~340 next time).
+
+- Dec 25 11:08Z run (third today, the Dec 24 fallback timer for the Dec 25
+  limit; summary sessions/2026-12-25-L0029-3.json). Nothing to collect: ten
+  fifth-round jobs RUNNING ~2 h 15 m. Answered checker review
+  reviews/2026-12-25-L0029-2.json: (1) state now says 0.84's down branch
+  crossed the 0.15 cut-off at 4.6 (0.156) while ~1/5 of the way up's;
+  "weaker than the way up", not "weak". (2) Price ranges above relabelled
+  with the ratio each was computed at (1.5 -> 26.0/46.6; 1.543 -> 27.6/48.7;
+  1.617 -> 30.4/52.5; 1.935 -> 45.0/71.9). Daily timer Dec 26 ~09:12Z still set.
 
 ## Jobs in flight (Hatteras)
 
@@ -760,7 +770,8 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    does it stay there, and does band variance move at the limit?
 2. f* 0.74 1.85 finishes ~Dec 27 23Z: reprice with flat_price (extra ratios
    1.5, the measured one, the mean of the last two finished). Give the price
-   as a range including the two-step mean (checker Dec 24 finding 1).
+   as a range including the two-step mean (checker Dec 24 finding 1), each
+   end labelled with the ratio it was computed at (checker Dec 25 #2).
    Audit: blocker only if springs-counted leftover grows faster than cost or
    any gain appears.
 3. Dec 30 limit (~08:50-08:58Z; jobs' end starts the run): collect, continue
@@ -768,7 +779,8 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    plot. Run kink_check + kink_split on 0.84 down 4.55 / 4.5 vs up (step-031
    4.55, step-030 4.5 on the way up; down step-129, step-130). Fit 0.84's
    down/up band ratio against step number (5.0..4.5) once 4.55 and 4.5 are
-   finished; judge levelling only on finished steps. Check f* 0.30 and 0.33
+   finished; judge levelling only on finished steps; mark the cut-off
+   crossing (4.6, 0.156) and say "weaker than the way up", not "weak". Check f* 0.30 and 0.33
    stay above the 0.15 cut-off at the finished 4.6 step.
 4. Kink: compare with the nudge and baseline passes (L0015, L0016) at the
    same f*/Gamma (proposed, not asked). Proposed too: split f* 0.84's extra
