@@ -298,6 +298,10 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0029 (fast pass, grapenuts), second run Dec 25: no new data; f\* 0.84's doubled contacts coming down were a surge at Gamma 4.65 to 4.6 only, and its down-branch pattern strength has risen at every step since 5.0, so a slow regrowth is open (ran Dec 25 09:55Z, started by the service: jobs already collected)
+
+Session summary: `sessions/2026-12-25-L0029-2.json`. Started by the same ended jobs the 08:49Z run had already collected; the ten fifth-round loops are running. This run answered the checker's review: the line's state now gives f\* 0.84's down-over-up contacts step by step (0.83 to 0.96 at Gamma 4.8 to 4.7, 1.5 and 2.1 at 4.65 and 4.6, 1.3 early in 4.55), the down branch's pattern strength rising from 0.021 at 5.0 to 0.156 at 4.6 (a tenth to a fifth of the way up's), f\* 0.30 and 0.33 back above the pattern cut-off early in their 4.6 steps, and f\* 0.74's price as four to six and a half weeks to Gamma 1.7 (`evidence/E0294-up-down-2026-12-25.json`, `evidence/E0294-band-up-down-2026-12-25.json`, `evidence/E0294-flat-price-074-2026-12-25.json`).
+
 ### L0029 (fast pass, grapenuts), all ten loops continued at their fourth limit; coming down at f\* 0.84 to Gamma 4.55 the layer still has a fifth of the way up's pattern, a steady tilt, though its contacts doubled; f\* 0.74's 1.9 step cost 1.69 times the step before (ran Dec 25 08:49Z, started by the service: jobs ended)
 
 Session summary: `sessions/2026-12-25-L0029.json`. The ten round-four jobs ended at the 5-day limit as planned; each loop was continued from its saved state (fifth round, limit about Dec 30 08:50-08:58Z), and the pattern survey and pinned plots were brought up to date (`evidence/E0294-survey-2026-12-25.json`).
@@ -4785,6 +4789,7 @@ These are findings, not edits; the referee is his.
 
 ## Next
 
+- **Fast pass, grapenuts (L0029), from the Dec 25 09:55Z run:** as the 08:49Z run says, plus: fit f\* 0.84's down-over-up pattern ratio against step number once its 4.55 and 4.5 down steps finish, check that f\* 0.30 and 0.33 stay above the pattern cut-off when their 4.6 steps finish, and reprice f\* 0.74 from its 1.85 step including that step's ratio (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 25 08:49Z run:** ten loops (fifth round) run to about Dec 30 08:50-08:58Z; a daily timer (next Dec 26 about 09:12Z) reads the mirror: f\* 0.84's Gamma 4.55 step coming down, and f\* 0.74's 1.85 step (finishing about Dec 27, then reprice). At the Dec 30 limit continue, survey, redraw the pinned plots, and check f\* 0.84's down steps for a steady tilt or a side-swapping wave against the way up (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 24 09:14Z run:** the jobs ending at the Dec 25 limit (about 08:36-08:46Z) start the next run: continue each loop (f\* 0.74 down to 1.7 unless Chris decides otherwise), survey next to the data, redraw the pinned plots, compare f\* 0.84's band variance and contacts cycle by cycle at Gamma 4.7, 4.65 and 4.6 coming down against the way up, and reprice f\* 0.74 from its finished 1.9 step (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 22 09:10Z run:** daily mirror report on the timer (Dec 23 about 09:00Z): f\* 0.84's cost and contacts coming down at Gamma 4.6, f\* 0.74's cost against its flat-layer price, gaps between saves. At the Dec 25 limit continue each loop (f\* 0.74 as Chris decides), survey, redraw the pinned plots (`lines/L0029/progress.md`).

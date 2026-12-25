@@ -716,6 +716,19 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
     job, `-x --durations=10`, to name any hanging test).
   - B0023 update: 37.0 GB = 34.5 GiB free. Timer Dec 26 ~09:12Z.
 
+- Dec 25 09:55Z run (second today, started by the service for the same ended
+  jobs the 08:49Z run had already collected: 180601-180610, surveys 190627-190641;
+  summary sessions/2026-12-25-L0029-2.json). No new data; ten fifth-round jobs
+  RUNNING (~1 h in). Answered checker Dec 25 review (all figures reproduce):
+  (1) contacts down/up springs 0.83 (4.8) 0.84 (4.75) 0.96 (4.7) 1.48 (4.65)
+  2.09 (4.6, ~2.2 at step end) 1.34 (4.55, 3 cyc): a surge, not the down state;
+  also 0.3-0.4 at 5.2-5.25 down. (2) band down rose every step since 5.0:
+  0.021 0.031 0.040 0.052 0.067 0.087 0.116 0.142 0.156 (5.0..4.6), ratio
+  0.10 -> 0.22; tilt grew 0.314->0.327 (4.65), 0.335->0.343 (4.6): slow regrowth
+  open. (3) f* 0.30 4.6 0.194 (5 cyc), 0.33 4.6 0.201 (6 cyc), above 0.15 cut.
+  (4) 0.74 price range now 26.0-45.0 d (1.54-1.94x), 46.6-71.9 with up.
+  State rewritten (429 words; trim toward ~340 next time).
+
 ## Jobs in flight (Hatteras)
 
 - E0294 fifth round (submitted 08:50-08:57Z Dec 25, 5-day limit, 8G, 1 CPU;
@@ -753,11 +766,14 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 3. Dec 30 limit (~08:50-08:58Z; jobs' end starts the run): collect, continue
    each loop (command under Jobs), survey jobs, combine survey, redraw pinned
    plot. Run kink_check + kink_split on 0.84 down 4.55 / 4.5 vs up (step-031
-   4.55, step-030 4.5 on the way up; down step-129, step-130).
+   4.55, step-030 4.5 on the way up; down step-129, step-130). Fit 0.84's
+   down/up band ratio against step number (5.0..4.5) once 4.55 and 4.5 are
+   finished; judge levelling only on finished steps. Check f* 0.30 and 0.33
+   stay above the 0.15 cut-off at the finished 4.6 step.
 4. Kink: compare with the nudge and baseline passes (L0015, L0016) at the
-   same f*/Gamma (proposed, not asked). Proposed too: what in f* 0.84's down
-   steps doubles the contacts without pattern (per-cycle contact counts by
-   height or by phase).
+   same f*/Gamma (proposed, not asked). Proposed too: split f* 0.84's extra
+   contacts by height and phase, 4.6 down (2.1x) against 4.7 down (equal
+   contacts, same weak state).
 5. Open question to Chris: f* 0.74 at the Dec 25 limit, turn up or go on to
    1.7 (Dec 22; default go on, applied Dec 25). Still listed open; don't
    re-ask. Earlier defaults still applied: 25 cycles a step; say "Gamma
