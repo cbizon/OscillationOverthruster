@@ -1,0 +1,257 @@
+{
+ "what": "Price of f* 0.74's way down to Gamma 1.7 and back up to 2.3 from its measured cost per cycle",
+ "source": "evidence/E0294-progress-2026-12-25.json",
+ "method": "Price of the rest of one loop's way down to Gamma 1.7 and back up to 2.3,\nfrom the measured cost per cycle of its latest steps.\n\nusage: python3 tools/l0029_flat_price.py PROGRESS.json F_STAR OUT.json [R ...]\n\nExtra R values on the command line are priced as further scenarios (ratio_R).\n\nPROGRESS.json is a `tools/l0029_mirror_report.py loops` report.  Takes the\nloop's down steps (finished, and the running one) with their CPU s per cycle.\nThe running step's cost is its CPU at the newest save over its finished\ncycles (a little high, since the save falls partway into a cycle).\n\nEach further 0.05 step down is priced as the step before times a ratio r, for\nthree r: the last measured step-to-step ratio, the mean of the last two, and a\nslowing case r = 1.5.  25 cycles a step, one core, so CPU hours = wall hours.\nThe way back up from 1.75 to 2.3 is not measured; it is priced as the same\ncost per cycle as the way down at the same Gamma (an assumption: on the\npatterned steps the two ways differed by up to about 2x either way).\n",
+ "measured_down_steps_columns": [
+  "gamma",
+  "cycles",
+  "cpu_s_per_cycle"
+ ],
+ "measured_down_steps": [
+  [
+   2.3,
+   25,
+   376.8
+  ],
+  [
+   2.25,
+   25,
+   423.8
+  ],
+  [
+   2.2,
+   25,
+   532.0
+  ],
+  [
+   2.15,
+   25,
+   530.7
+  ],
+  [
+   2.1,
+   25,
+   686.1
+  ],
+  [
+   2.05,
+   25,
+   959.5
+  ],
+  [
+   2.0,
+   25,
+   1994.1
+  ],
+  [
+   1.95,
+   25,
+   4346.5
+  ],
+  [
+   1.9,
+   25,
+   7348.3
+  ],
+  [
+   1.85,
+   5,
+   11339.5
+  ]
+ ],
+ "running_step_rest_hours": 63.0,
+ "scenarios": {
+  "last_ratio": {
+   "ratio_per_step": 1.543,
+   "steps_down": [
+    [
+     1.8,
+     17499,
+     121.5
+    ],
+    [
+     1.75,
+     27003,
+     187.5
+    ],
+    [
+     1.7,
+     41669,
+     289.4
+    ]
+   ],
+   "down_to_1.7_hours": 661.4,
+   "down_to_1.7_days": 27.6,
+   "up_1.75_to_2.3_hours_assumed_same_as_down": 507.2,
+   "total_days": 48.7
+  },
+  "mean_last_two_ratios": {
+   "ratio_per_step": 1.617,
+   "steps_down": [
+    [
+     1.8,
+     18335,
+     127.3
+    ],
+    [
+     1.75,
+     29645,
+     205.9
+    ],
+    [
+     1.7,
+     47933,
+     332.9
+    ]
+   ],
+   "down_to_1.7_hours": 729.1,
+   "down_to_1.7_days": 30.4,
+   "up_1.75_to_2.3_hours_assumed_same_as_down": 531.4,
+   "total_days": 52.5
+  },
+  "slowing_1.5": {
+   "ratio_per_step": 1.5,
+   "steps_down": [
+    [
+     1.8,
+     17009,
+     118.1
+    ],
+    [
+     1.75,
+     25514,
+     177.2
+    ],
+    [
+     1.7,
+     38271,
+     265.8
+    ]
+   ],
+   "down_to_1.7_hours": 624.1,
+   "down_to_1.7_days": 26.0,
+   "up_1.75_to_2.3_hours_assumed_same_as_down": 493.5,
+   "total_days": 46.6
+  },
+  "ratio_1.5": {
+   "ratio_per_step": 1.5,
+   "steps_down": [
+    [
+     1.8,
+     17009,
+     118.1
+    ],
+    [
+     1.75,
+     25514,
+     177.2
+    ],
+    [
+     1.7,
+     38271,
+     265.8
+    ]
+   ],
+   "down_to_1.7_hours": 624.1,
+   "down_to_1.7_days": 26.0,
+   "up_1.75_to_2.3_hours_assumed_same_as_down": 493.5,
+   "total_days": 46.6
+  },
+  "ratio_1.69": {
+   "ratio_per_step": 1.69,
+   "steps_down": [
+    [
+     1.8,
+     19164,
+     133.1
+    ],
+    [
+     1.75,
+     32387,
+     224.9
+    ],
+    [
+     1.7,
+     54734,
+     380.1
+    ]
+   ],
+   "down_to_1.7_hours": 801.1,
+   "down_to_1.7_days": 33.4,
+   "up_1.75_to_2.3_hours_assumed_same_as_down": 556.2,
+   "total_days": 56.6
+  },
+  "ratio_1.77": {
+   "ratio_per_step": 1.77,
+   "steps_down": [
+    [
+     1.8,
+     20071,
+     139.4
+    ],
+    [
+     1.75,
+     35526,
+     246.7
+    ],
+    [
+     1.7,
+     62880,
+     436.7
+    ]
+   ],
+   "down_to_1.7_hours": 885.8,
+   "down_to_1.7_days": 36.9,
+   "up_1.75_to_2.3_hours_assumed_same_as_down": 584.3,
+   "total_days": 61.3
+  },
+  "ratio_1.935": {
+   "ratio_per_step": 1.935,
+   "steps_down": [
+    [
+     1.8,
+     21942,
+     152.4
+    ],
+    [
+     1.75,
+     42458,
+     294.8
+    ],
+    [
+     1.7,
+     82156,
+     570.5
+    ]
+   ],
+   "down_to_1.7_hours": 1080.7,
+   "down_to_1.7_days": 45.0,
+   "up_1.75_to_2.3_hours_assumed_same_as_down": 645.4,
+   "total_days": 71.9
+  },
+  "ratio_2.0": {
+   "ratio_per_step": 2.0,
+   "steps_down": [
+    [
+     1.8,
+     22679,
+     157.5
+    ],
+    [
+     1.75,
+     45358,
+     315.0
+    ],
+    [
+     1.7,
+     90716,
+     630.0
+    ]
+   ],
+   "down_to_1.7_hours": 1165.5,
+   "down_to_1.7_days": 48.6,
+   "up_1.75_to_2.3_hours_assumed_same_as_down": 670.7,
+   "total_days": 76.5
+  }
+ }
+}
