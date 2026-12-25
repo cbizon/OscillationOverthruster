@@ -43,7 +43,10 @@ if a.survey:
             loops[round(lp["f_star"], 2)] = lp["steps"]
 
 ymax = max([r.get("band_variance") or 0 for st in loops.values() for r in st] + [1.0]) * 1.5
-ymin = 0.01
+# lowest completed value / 2, so flat-layer steps (band variance ~0.005) stay on the plot
+_vals = [r["band_variance"] for st in loops.values() for r in st
+         if r.get("outcome") == "completed" and (r.get("band_variance") or 0) > 0]
+ymin = min([0.01] + [v / 2 for v in _vals])
 fig, axes = plt.subplots(2, 5, figsize=(17, 7.2), sharex=True, sharey=True)
 for ax, f in zip(axes.ravel(), FSTARS):
     ax.set_title("f* = %.2f" % f, fontsize=11)
@@ -98,5 +101,5 @@ fig.suptitle("Fast pass with grapenuts (spring stiffness 1e10, 20 kicks per cont
              "Dotted line: patterned threshold 0.15 D$^2$. Drawn %s from %s."
              % (a.date, Path(a.survey).name if a.survey else "no data (no loop has run yet)"),
              fontsize=10.5)
-fig.tight_layout(rect=(0, 0.04, 1, 0.90))
+fig.tight_layout(rect=(0, 0.07, 1, 0.90))
 fig.savefig(a.out)
