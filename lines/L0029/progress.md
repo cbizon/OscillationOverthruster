@@ -673,16 +673,56 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   - B0023 update: 36.8 GB = 34.2 GiB free. Fallback timer Dec 25 10:59Z
     (the jobs' end should start the run first).
 
+- Dec 25 08:49Z run (started by the service: round-four jobs ended TIMEOUT
+  at the 5-day limit, A1129-A1138; summary sessions/2026-12-25-L0029.json):
+  - Fifth round submitted 08:50-08:57Z (same command, helper
+    tmp/l0029/resub.sh loops over the ten job records; scratch, recreate):
+    0.84 190611 (A1129), 0.74 190612 (A1130), 0.65 190613 (A1131), 0.57
+    190614 (A1132), 0.50 190616 (A1133), 0.44 190619 (A1134), 0.38 190620
+    (A1135), 0.33 190621 (A1136), 0.30 190624 (A1137), 0.27 190625 (A1138).
+    Positions at the limit: 0.84 4.55 down c3; 0.74 1.85 down c5; 0.65 4.7
+    c12; 0.57 4.65 c11; 0.50 4.6 c22; 0.44 4.75 c18; 0.38 4.6 c11; 0.33 4.6
+    c5; 0.30 4.6 c4; 0.27 4.55 c21 (evidence/E0294-progress-2026-12-25.json).
+    Round four: 10 x 120.0 CPU-h = 1,200 CPU-h (job records).
+  - Surveys 190627-190644 (A1139-A1148) -> evidence/E0294-survey-2026-12-25.json;
+    band up/down evidence/E0294-band-up-down-2026-12-25.json. 0.84 down
+    4.75 0.087, 4.7 0.116, 4.65 0.142, 4.6 0.156, 4.55 (3 cyc) 0.156 vs up
+    0.60-0.78: ratio 0.145-0.216, levelling. 0.74 down 2.0-1.85 0.0054-0.0058
+    (flat). Climbing: 0.65 4.7 0.102, 0.57 4.65 0.072, 0.50 4.6 0.062, 0.44
+    4.75 27.1, 0.38 4.6 0.102, 0.33 4.6 0.201, 0.30 4.6 0.194, 0.27 4.55 0.099.
+  - Kink check/split on fetched 0.84 fields (A1129 up 4.6/4.65 = step-032/033,
+    down 4.65/4.6 = step-127/128; sha256 in the evidence):
+    evidence/E0294-kink-check-084-2026-12-25.json, -kink-split-. Up: swaps
+    24/24, alt 0.29-0.55 D at phases 0,2,3, static <0.1. Down: 0/24 swaps,
+    static tilt 0.26-0.34 D, alt 0.00-0.07, no growth first10 -> last10.
+  - Contacts (evidence/E0294-step-cycles-084-2026-12-25.json, up-down):
+    4.6 down costly springs 193 161 184 190 200 218 208 207 226 216 232 242
+    241 M: did NOT level (Dec 24 said ~215; wrong); cost 2.30 x up, springs
+    2.09 x, events 1.85 x. 4.55 down first costly cycle 113 M, 4,284
+    events/sphere (4.6 last 8,175): 1.6 x up events, 1.34 x springs; one cycle.
+  - 0.74 reprice (evidence/E0294-flat-price-074-2026-12-25.json): 1.9 whole
+    step 7,348.3 s/cycle = 1.691 x 1.95 (projected 1.70-1.77; checker
+    1.73-1.77: came in just under). Finished-step ratios 2.08, 2.18, 1.69;
+    mean of last two finished 1.935. Days to 1.7 / with up to 2.3: r 1.5
+    26.0/46.6, 1.69 33.4/56.6, 1.77 36.9/61.3, 1.935 45.0/71.9, 2.0
+    48.6/76.5. 1.85 (5 cyc) 11,340 s/cycle = 1.54 x (provisional; within-step
+    cost has risen in every earlier step), ~63 h left -> ~Dec 27 23Z.
+  - Pinned plot redrawn; tools/l0029_phase_diagram.py floor now min(0.01,
+    lowest completed / 2), legend given more room.
+  - Checker Dec 24: (1) repriced from the finished step, range with
+    two-step mean in state; (2) settled by the finished step (1.69); (3)
+    engine tests: no engine or ramp code changed since c74e87a, so not run;
+    from now on run only when engine/ramp code changes (then as a Hatteras
+    job, `-x --durations=10`, to name any hanging test).
+  - B0023 update: 37.0 GB = 34.5 GiB free. Timer Dec 26 ~09:12Z.
+
 ## Jobs in flight (Hatteras)
 
-- E0294 fourth round (submitted 08:36-08:46Z Dec 20, 5-day limit, 8G, 1 CPU;
-  end ~Dec 25 08:36-08:46Z): f* 0.84 180596 (from A1100), 0.74 180598 (A1101),
-  0.65 180600 (A1102), 0.57 180601 (A1103), 0.50 180602 (A1104), 0.44 180603
-  (A1105), 0.38 180604 (A1106), 0.33 180606 (A1107), 0.30 180609 (A1108),
-  0.27 180610 (A1109). Output $ROBOROBO_OUT/loop. All ten seen saving past
-  their resume point by Dec 21 09:11Z. Resumed at: 0.84 4.65 down c9;
-  0.74 2.1 down c18; 0.65 4.65 c17; 0.57 4.65 c1; 0.50 4.6 c16; 0.44 4.7 c11;
-  0.38 4.6 c6; 0.33 4.6 c1; 0.30 4.55 c23; 0.27 4.55 c15.
+- E0294 fifth round (submitted 08:50-08:57Z Dec 25, 5-day limit, 8G, 1 CPU;
+  end ~Dec 30 08:50-08:58Z): f* 0.84 190611 (from A1129), 0.74 190612
+  (A1130), 0.65 190613 (A1131), 0.57 190614 (A1132), 0.50 190616 (A1133),
+  0.44 190619 (A1134), 0.38 190620 (A1135), 0.33 190621 (A1136), 0.30
+  190624 (A1137), 0.27 190625 (A1138). Output $ROBOROBO_OUT/loop.
 - At the limit: continue again the same way: for each ended job,
   `program submit --host hatteras --experiment E0294 --time 5-00:00:00 --mem 8G
   --cpus 1 --input <artifact>:out/loop --tree
@@ -697,40 +737,34 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   into line/L0029 after committing your own job records.
 - Earlier rounds: E0274 168196-168213 ended Dec 10; E0294 168924,
   168936-168944 ended Dec 15 (A1076-A1085); 176625-176637 ended Dec 20
-  (A1100-A1109).
+  (A1100-A1109); 180596-180610 ended Dec 25 (A1129-A1138).
 
 ## Next
 
-1. Dec 25 limit (~08:36-08:46Z; jobs' end starts the run, fallback timer
-   10:59Z): collect the ten artifacts, continue each (command under Jobs),
-   survey jobs, combine survey, redraw pinned plots. Reprice 0.74 from the
-   finished 1.9 step (flat_price with the finished cost; extra ratios as
-   args). Check whether 0.84's 4.6 down finished (finish-trend said 18-20 h
-   of 23.4). Stamp line records from the clock. Run pytest with
-   --basetemp under sequel-data/tmp/l0029 and a 900 s timeout.
-2. f* 0.84 coming down below 4.65: does band variance reach the way up's
-   (0.68 at 4.65, rising below) or stay below it? Contacts in expensive
-   cycles rose within the down steps, sat at ~180M (1.6x up) over 4.65's last
-   six costly cycles, then climbed again at 4.6 to ~218M (2x up): the fields at the Dec 25 limit decide whether the
-   pattern did the same; compare cycle by cycle (checker Dec 21 finding 3). Run kink_check + kink_split on each finished
-   down step and compare with the way up's at the same Gamma.
-3. f* 0.74 below Gamma 1.95 (flat-layer steps): cost per cycle x2.1 per
-   step to 1.95 (0.55 h at 2.0, 1.2 h at 1.95), x1.63 so far at 1.9 (2.0 h); audit miss with
-   springs counted 4e-4, growing slower than the cost. Blocker only if
-   springs-counted residual grows faster than the cost or any gain appears.
-   Priced Dec 24 (E0294-flat-price-074-2026-12-24, r 1.70-1.77 from the
-   1.9 step's projected whole-step cost): 39-44 days to 1.7, 65-72 with
-   the way up to 2.3 (r 1.5 floor: 27/47); question to Chris pending. Leftover tracks the
-   springs' share (0.27% of it), not the cost.
-4. At the Dec 25 limit: continue, survey, redraw pinned plot.
-5. Kink: compare with the nudge and baseline passes (L0015, L0016) at the
-   same f*/Gamma (proposed, not asked).
-6. Open questions to Chris: f* 0.74 at the Dec 25 limit, turn up or go on
-   to 1.7 (Dec 22; default go on) is the only one the service lists as open
-   (Dec 23). Earlier defaults still applied: keep 25 cycles a step; say
-   "Gamma step"/"step" in this line. Don't re-ask.
-7. Budget: quote the check's figure and the line's own job CPU (outcomes
-   only count). Keep the state near 340 words.
+1. Daily timer (Dec 26 ~09:12Z): mirror report (progress, up-down,
+   step-cycles-084 for step-129-g4.55, save-gaps). Watch f* 0.84 4.55 down:
+   first costly cycle fell to ~half of 4.6's contacts (113 M vs 241 M) -
+   does it stay there, and does band variance move at the limit?
+2. f* 0.74 1.85 finishes ~Dec 27 23Z: reprice with flat_price (extra ratios
+   1.5, the measured one, the mean of the last two finished). Give the price
+   as a range including the two-step mean (checker Dec 24 finding 1).
+   Audit: blocker only if springs-counted leftover grows faster than cost or
+   any gain appears.
+3. Dec 30 limit (~08:50-08:58Z; jobs' end starts the run): collect, continue
+   each loop (command under Jobs), survey jobs, combine survey, redraw pinned
+   plot. Run kink_check + kink_split on 0.84 down 4.55 / 4.5 vs up (step-031
+   4.55, step-030 4.5 on the way up; down step-129, step-130).
+4. Kink: compare with the nudge and baseline passes (L0015, L0016) at the
+   same f*/Gamma (proposed, not asked). Proposed too: what in f* 0.84's down
+   steps doubles the contacts without pattern (per-cycle contact counts by
+   height or by phase).
+5. Open question to Chris: f* 0.74 at the Dec 25 limit, turn up or go on to
+   1.7 (Dec 22; default go on, applied Dec 25). Still listed open; don't
+   re-ask. Earlier defaults still applied: 25 cycles a step; say "Gamma
+   step"/"step" in this line.
+6. Budget: quote the check's figure and the line's own job CPU (outcomes
+   only count). Keep the state near 340 words. Engine tests only when engine
+   or ramp code changes.
 
 ## Notes
 

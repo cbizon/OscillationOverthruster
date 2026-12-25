@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-25",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run because all ten fast-pass loops reached their five-day limit. Each was continued from where it stopped, the pattern survey and the pinned plot were brought up to date, and f* 0.74's way down was repriced from its finished Gamma 1.9 step. Coming down at f* 0.84 to Gamma 4.55, the layer still has only about a fifth of the way up's pattern strength, and it holds a steady tilt instead of the way up's side-swapping wave, although it makes about twice the contacts. f* 0.74's remaining flat-layer steps now price at about five to six and a half weeks, eight to ten with the way back up.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Where do the ten grapenuts loops stand at the end of their fourth five-day round? Coming down at f* 0.84, did the pattern grow along with the extra contacts? And what does f* 0.74's finished Gamma 1.9 step say about the cost of the rest of its way down?",
+   "what_was_done": "Continued all ten loops on Hatteras for a fifth five-day round from the state each had saved. Ran the pattern survey next to the stored height fields of each loop and combined the results. Fetched f* 0.84's height fields at Gamma 4.6 and 4.65 in both directions, and checked whether the box-long wave swaps sides from cycle to cycle or stands still. Compared contacts and cost per cycle between the way up and the way down, and repriced f* 0.74 from the finished step. Redrew the pinned plot. Its lower edge now follows the data, so f* 0.74's nearly flat steps are visible.",
+   "result": "f* 0.84 finished its Gamma 4.6 step coming down and has three cycles of 4.55. From 4.75 down to 4.55 its band variance rose only from 0.09 to 0.16, against 0.60 to 0.78 at the same Gamma on the way up, so about a fifth of the way up's. The last two values are equal, so it looks to be levelling. The height fields show the difference in kind. Coming down, the layer holds the same tilt of about 0.3 particle diameters every cycle and never swaps sides in 24 cycle pairs, and this did not grow within a step. On the way up at the same Gamma the two halves swapped by 0.3 to 0.55 diameters every cycle. Yet the contacts made in each expensive cycle at 4.6 coming down kept climbing over the step, to about 240 million, 2.1 times the way up's, and a cycle cost 2.3 times as much. The Dec 24 report said they had levelled at about 215 million; that was wrong, as they rose further. The first expensive cycle at 4.55 made about half as many contacts as the last ones at 4.6, but that is a single cycle. f* 0.74's Gamma 1.9 step cost 7,348 CPU seconds a cycle, 1.69 times the 1.95 step, just under the 1.70 to 1.77 projected. Its band variance stays about 0.005 from Gamma 2.0 down, a flat layer. The eight climbing loops stand at Gamma 4.55 to 4.75. At f* 0.50, 0.57 and 0.65 the pattern is weak and slowly growing again (0.06 to 0.10); at 0.44 it is a strong box-long wave (27).",
+   "takeaway": "At f* 0.84 the way down and the way up differ over at least Gamma 4.75 to 4.55: different pattern strength and a different kind of motion at the same driving. That is hysteresis in this one seed. A slow regrowth on a timescale longer than 25 cycles is not yet ruled out, but there is no sign of it within the steps. The doubled contacts coming down do not show up as pattern, so contact counts are not a stand-in for pattern strength here. For f* 0.74 the step-to-step cost ratios measured on finished steps are 2.08, 2.18 and 1.69. Carrying 1.69 forward (the last step) or 1.94 (the mean of the last two) gives 33 to 45 days to Gamma 1.7, and 57 to 72 days with the way back up to 2.3. A slower 1.5 would give 26 and 47 days."
+  }
+ ],
+ "claims_changed": [],
+ "questions_closed": [],
+ "questions_closed_note": "The open question about f* 0.74 (continue to 1.7 or turn back up at the Dec 25 limit) is not closed. Its default (continue down) was applied this run, but the loop could still be turned back up at any later limit if Chris prefers. Its price has fallen since it was asked: about 33 to 45 days to 1.7 and 57 to 72 with the way back up, against the roughly three and five months the question quoted.",
+ "questions": [],
+ "checker_review_answered": [
+  "Finding 1 (six-week price rests on one step's ratio): repriced from the finished 1.9 step's cost (1.69 times the 1.95 step). The state now gives a range that includes the mean of the last two finished steps (1.94): 33 to 45 days to Gamma 1.7, 57 to 72 with the way back up.",
+  "Finding 2 (the low end of the ratio assumed an unmeasured collision rate): the finished step settles it at 1.69, slightly below both the earlier range and the checker's 1.73 to 1.77.",
+  "Finding 3 (engine tests cut off two days running): not run this run, since no engine or loop-driver code has changed since the loops started. From now on they run only when that code changes, and then as a Hatteras job with the slowest tests listed, to name the one that hangs. Noted in the line's progress file."
+ ],
+ "proposed_directions": [
+  {
+   "direction": "At f* 0.84, find what doubles the contacts coming down without any pattern: split each expensive cycle's contacts by height in the layer and by phase of the cycle, way up against way down at Gamma 4.6.",
+   "rationale": "Contacts have been treated as a proxy for how much the layer moves. Here they double while the pattern stays at a fifth of the way up's, so the proxy fails exactly where hysteresis shows. Knowing where the extra contacts sit tells whether the down state is a different, more compacted state or just a more jostled one."
+  },
+  {
+   "direction": "Compare f* 0.84's down-branch tilt and up-branch swapping wave with the nudge and baseline passes (L0015, L0016) at the same f* and Gamma.",
+   "rationale": "This shows whether the two states belong to grapenuts' long-contact treatment or appear with the other methods too. That decides whether the hysteresis is physics or method."
+  },
+  {
+   "direction": "Run a second seed of f* 0.84 only, over Gamma 5.0 to 4.5 on the way down, starting from the saved Gamma 7.0 state.",
+   "rationale": "A single seed can't tell a second state from very slow regrowth. A second seed through just the stretch that differs costs a few days of one core, not a full loop."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1679,
+   "limit": 10000,
+   "note": "This line's Hatteras use over the seven days to 09:15Z Dec 25, from the job records: round four's ten jobs ran 120.0 CPU hours each (1,200), plus round three's last about 47.9 hours each (Dec 18 09:15Z to its Dec 20 08:35Z end, 479), plus a few minutes of round five and the surveys. That is 16.8 percent, under 50 percent. program check reports 0 percent because it sums only experiment outcomes."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.05,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.5,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 37.0,
+   "limit": 40,
+   "note": "37.0 decimal GB (34.5 GiB) free, under the 40 GB floor in either unit (blocker B0023, updated). The space is used outside the program; this run fetched only four small field files to scratch and removed them."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022",
+  "B0023"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-25T08:49:29Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-25T08:49:29Z",
+  "ended": "2026-12-25T09:18:02Z",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container.",
+  "cpu_hours": 0.05,
+  "cpu_hours_note": "Local only: mirror syncs, report tools, the kink check on four 0.66 MB fields and two plot drawings, a few minutes in all. On Hatteras the ten survey jobs used about 0.06 CPU hours together. The ten loops just started.",
+  "cores_available": 38,
+  "cores_note": "40 processors minus a load average of about 1.8 (/proc/loadavg 1.20 1.76 2.50); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 37.0,
+   "end": 37.0
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras until about Dec 30 08:50-08:58Z (fifth five-day round); their end starts the run that continues them; a daily timer (Dec 26 about 09:12Z) reads the mirror in between."
+   }
+  ],
+  "limits_hit": "none",
+  "ended_note": "Taken after the run's records were committed; only this field is committed after it."
+ }
+}
