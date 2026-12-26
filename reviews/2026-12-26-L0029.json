@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-26",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This was a ten-minute daily timer run with no Asked items and no claims. It read the cluster's mirror of the ten running loops, and its account can be trusted: every figure I checked reproduces from its evidence, and the last review's correction went into the state as asked. The one thing Chris should know is missing from the line's state. Six of the eight climbing loops now take roughly half a day to more than a day per cycle at Gamma 4.6 to 4.7. At one core, a 25-cycle step there takes two to four weeks, and the state prices only f* 0.74's way down.",
+ "findings": [
+  {
+   "title": "The state does not say that the climbing loops have slowed to roughly half a day to more than a day per cycle, though that decides when the line can close.",
+   "detail": "In evidence/E0294-progress-2026-12-26.json the running step's CPU seconds per cycle are about 103,000 at f* 0.33, 95,000 at 0.30, 82,000 at 0.38, 57,000 at 0.27, 54,000 at 0.50 and 41,000 at 0.57. That is about 11 to 29 hours a cycle. These are read at the newest save, so they are a little high. f* 0.33 finished no cycle in the past day (five cycles of its 4.6 step then and now), and f* 0.30 finished one. At these rates a single 25-cycle step takes about twelve to thirty days, and the loops are only at Gamma 4.55 to 4.8 of the 7.0 they must reach before turning. The state's statement on the climbing loops gives only their Gamma and pattern strength. The line's closes_when still expects all ten loops to run all 213 steps. The state spends a whole statement on f* 0.74's price, while the slower and larger problem goes unmentioned. Earlier summaries reported these per-cycle costs, so this is an omission from the state, not a wrong number.",
+   "action": "Add one statement to the state giving the climbing loops' current cost per cycle at Gamma 4.6, and roughly how long a step takes at that cost. Then either redo the climb price (the last one is from Dec 20) or say in next when it will be redone. If at this pace the plan cannot finish in any time Chris would accept, ask Chris once in questions whether to shorten the steps through the slow stretch, which closes_when already names as an option."
+  },
+  {
+   "title": "The update dropped the band-variance comparison of the way up and the way down from the line's artifacts, but the state still cites it.",
+   "detail": "The second statement of the new state cites evidence/E0294-band-up-down-2026-12-25.json. The Dec 25 update listed it among the artifacts, and this update's list leaves it out. The file is still in the repository, so nothing is lost, but the dashboard no longer links it from the line.",
+   "action": "Put the file back in the artifacts list at the next update."
+  }
+ ],
+ "checked": [
+  "The last review's one finding was answered. The contacts statement now ends 'while the pattern grew from about an eighth to a fifth of the way up's', and it no longer contradicts the statement before it.",
+  "f* 0.84 coming down at Gamma 4.55: the costly cycles made 113 to 131 million spring contacts, against 161 to 242 million in the 4.6 step. Over fifteen cycles that is 2.01 times the way up's contacts and 2.48 times its cost (2.45 at the previous step's CPU rate). All of this matches the evidence.",
+  "The 2.0 times compares a fifteen-cycle mean on the way down, with one more cheap cycle than costly, against a 25-cycle mean on the way up. The extra cheap cycle biases the ratio low, so the reported doubling is not overstated.",
+  "f* 0.74's 1.85 step: twelve cycles at about 12,000 CPU seconds each, 1.63 times the 1.9 step. The price is 26.5 to 46.6 days to Gamma 1.7, and 47.9 to 74.7 days with the way back up, so the state's 'four to six and a half weeks, seven to ten and a half' is right. Each range is labelled with its ratio (1.5 to 1.94), as asked two reviews ago.",
+  "f* 0.44 finished Gamma 4.75 at 0.72 times the cost per cycle of 4.7 and has started 4.8. No loop shows an energy gain or a positive leftover in any cycle.",
+  "This week's Hatteras use is 1,676.8 CPU hours of 10,000 (about 17 percent), as the summary says. The run registered no experiment and changed no claim. It added only a note, an update, a blocker carry-forward, evidence files and the summary.",
+  "The state has six statements in 382 words, and next holds no questions. The open question on f* 0.74's way down is not asked again.",
+  "program check passes, and the latest approval is still from Dec 2. sequel-data is 4.5 GB against the 15 GB ceiling, and tmp/ is empty. Nothing new was written outside the program's folders except the harness's own files and uv's cache. Free disk is 35 GiB (about 37 GB), under the 40 GB floor, as the open blocker (B0023) records."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 09:23Z and committed at 09:33Z. It was a short mirror report while all ten loops run on Hatteras until about Dec 30, so the local machine limited nothing; the climbing loops' slowness is a cost of the science, not a machine limit.",
+  "discrepancies": [
+   "pmset is not available in this container, so sleep and wake could not be checked. Free disk, the running jobs and the end time (just before the 09:33:46Z commit) match the recorded values."
+  ]
+ }
+}
