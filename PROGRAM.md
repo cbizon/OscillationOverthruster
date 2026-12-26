@@ -334,6 +334,19 @@ Session summary: `sessions/2026-12-23-L0029.json`. All ten loops running, three 
 - f\* 0.74 at Gamma 1.9 (10 of 25 cycles): about 2.0 CPU hours a cycle, 1.6 times the 1.95 step (the two steps before were about 2.1 times each), still rising within the step. At 1.6 to 1.9 times a step the way down to 1.7 takes about five to eight weeks, eight to twelve with the way back up to 2.3 (`evidence/E0294-flat-price-074-2026-12-23.json`).
 - Saves, minutes since the last one at the 09:30Z sync: f\* 0.30 258, 0.33 165, 0.27 164, 0.57 124, 0.38 78, the other five under 30 (`evidence/E0294-save-gaps-2026-12-23.json`). Engine tests stopped by their 300-second limit at about 87 percent, no failure shown.
 
+### L0015 (nudge fast pass): f\* 0.44 continued past its 7-day limit at Gamma 4.65, whose second cycle crawls like those at 4.6; f\* 0.50's expensive cycles grow, f\* 0.33's have levelled (ran Dec 26 14:10Z, started by the service: job end)
+
+- f\* 0.44 (job 179296, A1149) spent its whole week in the second cycle of Gamma 4.65 going up (the step after the
+  overlapped 4.6): 166.9 CPU-hours, 2.6 million collisions per sphere so far, phase at least 0.927, no slow stretch open,
+  save 19 minutes old, no energy gain or audit failure (`evidence/E0296/limit-20261226.json`,
+  `evidence/E0296/running-cycle-20261226.json`). Continued as job 192888, which picked up from that save (`evidence/E0296/resume-check-20261226.json`).
+- Checker Dec 22 answered: f\* 0.50's sixth cycle at Gamma 4.65 ended at 1.13 million collisions per sphere, above the
+  earlier 0.97 and 1.01 million, so its expensive cycles grow; about 3.8 to 5.3 weeks of CPU left in that step. f\* 0.33's
+  at 4.85 down have levelled near half a million since the third; about 1.4 to 1.9 weeks left
+  (`evidence/L0015-running-cycle-20261226.json`, `evidence/L0015-cycles-left-20261226.json`). f\* 0.74's lower patterned
+  range ends three steps lower coming down (3.9 against 4.05), not two; state corrected.
+- Summary: `sessions/2026-12-26-L0015.json`.
+
 ### L0015 (nudge fast pass): f\* 0.74 loop complete and labelled; f\* 0.27 continued at Gamma 4.6 (ran Dec 22 20:25Z, started by the service: job end)
 
 - f\* 0.74 finished its way down to Gamma 2.1 (job 183505, A1126): all 51 steps from 4.6 down ran 25 cycles with
@@ -4806,6 +4819,9 @@ These are findings, not edits; the referee is his.
 - **Fast pass, grapenuts (L0029), from the Dec 21 09:10Z run:** daily mirror report on the timer (Dec 22 about 09:00Z): f\* 0.84's contacts coming down against the way up's, f\* 0.74's cost below Gamma 1.95, gaps between saves. At the Dec 25 limit continue each loop, survey, redraw the pinned plots (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 20 11:11Z run:** daily mirror report on the timer (Dec 21 about 09:00Z), checking that f\* 0.30, 0.33, 0.38 and 0.50 have saved; then as from the Dec 20 10:04Z run (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 20 10:04Z run:** daily mirror report on the timer (Dec 21 about 09:00Z); at f\* 0.84 below Gamma 4.65 compare the swapping and tilt parts of the box-long wave with the way up's, within each step and step to step (`lines/L0029/progress.md`).
+- **Nudge fast pass (L0015), from the Dec 26 14:10Z run:** no timer; the next 7-day limits (Dec 28 07:53Z for f\* 0.50, Dec 28
+  20:35-20:45Z for four, Dec 29 20:29Z for f\* 0.27, Jan 2 14:14Z for f\* 0.44) start the line, which continues each loop, reads the
+  long cycles at Gamma 4.6 and 4.65, labels finished loops and compares band variance up and down (`lines/L0015/progress.md`).
 - **Nudge fast pass (L0015), from the Dec 20 09:43Z run:** no timer; the loops' 7-day limits (Dec 21 07:35Z for f\* 0.50, Dec 21
   20:16-20:41Z for five, Dec 22 for f\* 0.27, Dec 26 for f\* 0.44) start the line, which continues each loop, labels finished ones and
   compares band variance up and down as for f\* 0.57 and 0.84 (`lines/L0015/progress.md`).

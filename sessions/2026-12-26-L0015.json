@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-26",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "Started because the f* 0.44 loop's job hit its 7-day limit. That loop spent the whole week in one unfinished cycle at Gamma 4.65, the step after the 4.6 step that stopped on two spheres overlapping, so 4.65 crawls the way 4.6 does at other frequencies; it was continued from a save 19 minutes old. Answering the checker: f* 0.50's expensive cycles at Gamma 4.65 grow (the sixth reached 1.13 million collisions per sphere, above 0.97 and 1.01 million), while f* 0.33's at 4.85 coming down have stayed near half a million since the third.",
+ "experiments": [
+  {
+   "experiment_id": "E0296",
+   "question": "Where did the f* 0.44 loop stand at its 7-day limit, and does its continuation pick up from its save?",
+   "what_was_done": "Read the running step from the job's cluster output, kept copies of its summary, energy audit and log, split the step's collisions into the finished cycle and the running one, and continued the loop from the job's own output as a new 7-day job.",
+   "result": "The loop was at Gamma 4.65 going up, with one cycle done (cheap: about two hundred collisions per sphere) and the second unfinished after the whole week, about one hundred sixty-seven CPU-hours and about 2.6 million collisions per sphere, having reached at least phase 0.927 of the cycle through eighty-three slow stretches, none open at the limit. Its last save was nineteen minutes old; no energy gain or audit failure. The new job picked up from that save: its first save came twenty-two minutes after it was submitted, in the same step and cycle, with the step's CPU carried on from 166.9 to 167.2 hours and one more save.",
+   "takeaway": "Skipping the overlapped Gamma 4.6 step did not avoid the slow region: the next step up crawls in its second cycle just as 4.6 does at f* 0.30 and 0.38. The step cannot be judged until that cycle finishes."
+  },
+  {
+   "experiment_id": "E0295",
+   "question": "Checker: does the sixth cycle of f* 0.50's Gamma 4.65 step end above the earlier expensive cycles?",
+   "what_was_done": "Read the step's latest summary and audit from the running job's mirror and split finished from running cycles; estimated the CPU left from the step's own pace, assuming CPU follows collisions.",
+   "result": "Yes: it ended at about 1.13 million collisions per sphere, against 0.97 and 1.01 million for the two before; the eighth cycle, also expensive, is already past 1.14 million. Seven of twenty-five cycles are done after about two hundred ninety-three CPU-hours; about 640 to 890 more CPU-hours are left, roughly four to five weeks, which is three to five more 7-day jobs after the current one.",
+   "takeaway": "The expensive cycles grow at f* 0.50 as well as earlier at f* 0.33; the state now says so."
+  },
+  {
+   "experiment_id": "E0291",
+   "question": "Checker: do f* 0.33's expensive cycles at Gamma 4.85 coming down keep growing, and how long does that step have left?",
+   "what_was_done": "Same reading of the running job's latest summary and audit.",
+   "result": "They grew over the first three (0.26, 0.44, 0.52 million collisions per sphere) and then stayed between 0.47 and 0.52 million for the next three. Twelve of twenty-five cycles are done; about 230 to 330 CPU-hours are left, one and a half to two weeks, about one 7-day job after the current one.",
+   "takeaway": "At f* 0.33 the growth has stopped for now; the state says they grew and then levelled."
+  }
+ ],
+ "claims_changed": [],
+ "checker_findings_answered": [
+  {
+   "finding": "The state, summary and outcome say f* 0.74's lower patterned range ends two steps lower coming down, but it is three steps.",
+   "response": "State corrected to 'its lower range ends three steps lower (3.9 against 4.05)', and the same words used in PROGRAM.md and progress.md. The f* 0.74 survey's outcome record is append-only and was not rewritten; this correction stands next to it."
+  },
+  {
+   "finding": "'Two to five more 7-day jobs' for the f* 0.33 step counts the job already running as one of the 'more' jobs.",
+   "response": "Estimates are now given as weeks from now and as jobs after the current one (evidence/L0015-cycles-left-20261226.json, new tools/l0015_cycles_left.py): f* 0.33 about one job after the current one, f* 0.50 three to five."
+  },
+  {
+   "finding": "The claim that f* 0.50's expensive cycles 'stay near a million' collisions per sphere rests on a cycle that has not finished.",
+   "response": "The sixth cycle ended at 1,134,492, clearly above 1,012,752 (evidence/L0015-running-cycle-20261226.json); the state now says they grow at f* 0.50."
+  },
+  {
+   "finding": "The state's last statement carries step counts from December 20 that later steps have made out of date.",
+   "response": "Counts cut from the state; the finding (the nudge stops far less often than the unmodified engine) kept; the counts stay in progress.md with their date."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Replay the f* 0.44 overlap at Gamma 4.6 from its kept save on the node type that ran it.",
+   "rationale": "The loop has moved past it, but the overlap is the nudge's only non-physical stop; a replay would show whether it is the same failure as the unmodified engine's overlaps, and costs one short job."
+  },
+  {
+   "direction": "Run f* 0.74 and 0.84 for many more cycles at fixed Gamma from saved states on both ways where they differ (0.74 near 3.9-4.05 and 5.35-5.45).",
+   "rationale": "Holding Gamma fixed separates a lag behind the ramp from two states at the same drive; it belongs to the hysteresis line rather than this fast pass."
+  },
+  {
+   "direction": "Build the up-vs-down cost table for the complete f* 0.57 and 0.74 loops, as done for 0.84.",
+   "rationale": "Seconds of work from recorded audits; shows whether the expensive cycles near Gamma 4.6 differ between the two ways in every loop."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 0.02,
+   "limit": 10000,
+   "note": "From program check (counts only written outcomes). Seven loop jobs on Hatteras use seven cores around the clock, about 1,180 CPU-hours a week: below 50%. The job that ended used 168.0 CPU-hours (job record)."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100,
+   "note": "Only reading scripts of seconds ran locally."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022",
+  "B0023"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-26T14:10:00Z",
+  "actual_start": "2026-12-26T14:10:28Z",
+  "ended": "2026-12-26T14:38:33Z",
+  "interruptions": [],
+  "interruptions_note": "Linux host: pmset not available. About 23 minutes waiting for the f* 0.44 continuation to write its first save. No stall.",
+  "cpu_hours": 0.0,
+  "cpu_hours_note": "Local scripts only (seconds each); no simulation ran locally.",
+  "cores_available": 2,
+  "cores_note": "uptime not available in the pod; pod quota 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 34.3,
+   "end": 34.3
+  },
+  "disk_note": "df: 35,128 MiB free at the start (34.3 GiB, 36.8 decimal GB), under the 40 GB floor in either unit (B0023 carried); sequel-data 4.5 GB of 15. Default of the open question applied: carry on, only small files locally.",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Five nudge loops on Hatteras: f* 0.30, 0.33, 0.38 and 0.65 (limits about Dec 28 20:35 to 20:45Z) and f* 0.27 (about Dec 29 20:29Z)."
+   },
+   {
+    "experiment_id": "E0295",
+    "reason": "The f* 0.50 continuation; limit about Dec 28 07:53Z."
+   },
+   {
+    "experiment_id": "E0296",
+    "reason": "The f* 0.44 continuation, job 192888, continued tonight; limit about Jan 2 14:14Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
