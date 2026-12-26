@@ -739,6 +739,31 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   with the ratio each was computed at (1.5 -> 26.0/46.6; 1.543 -> 27.6/48.7;
   1.617 -> 30.4/52.5; 1.935 -> 45.0/71.9). Daily timer Dec 26 ~09:12Z still set.
 
+- Dec 26 09:23Z run (service timer, daily report; summary
+  sessions/2026-12-26-L0029.json): all ten RUNNING (~1 day in). One sync at
+  09:23:47Z. Reports 2026-12-26: progress, up-down, step-cycles-084 (4.55 and
+  4.6 down), step-cycles-074 (1.85), hold-trend, save-snapshot, save-gaps,
+  flat-price-074, cpu-week (1,676.8 h, 16.8%).
+  - 0.84 4.55 down, 15 cyc: costly springs 113 118 121 117 129 126 131 M
+    (last3/first3 1.10) vs 4.6 down 161-242 M: stays ~half of 4.6. But vs up
+    4.55: springs 2.01 x, events 1.75 x, cost 2.48 x (prev-rate 2.45). The
+    Dec 25 "1.3 x in first cycles" came from 3 cycles and did not last.
+    Costly events/sphere 4,284 -> 4,791. Residual ~3.0-3.3%, no gains.
+  - 0.74 1.85 down, 12/25 cyc: 11,971.5 s/cycle (newest save) = 1.63 x 1.9
+    (7,348.3). Costly events/sphere 3,706 -> 4,391, still rising. Price
+    (days to 1.7 / with up to 2.3): r 1.5 26.5/47.9; r 1.629 31.6/54.9; r
+    1.66 32.9/56.7; r 1.935 46.6/74.7. 13 cycles left at >= 12,000 s -> 
+    ~Dec 28 05Z or later.
+  - Climbing: 0.44 finished 4.75 (11,620 s/cycle, 0.71 x 4.7), started 4.8;
+    0.65 4.7 c16; 0.57 4.65 c13; 0.50 4.6 c24; 0.38 4.6 c12; 0.33 4.6 c5 (no
+    cycle in a day); 0.30 4.6 c5; 0.27 4.55 c23.
+  - Save gaps at sync: 0.33 271 min, 0.38 242, 0.50 98, 0.57 56, 0.30 51,
+    0.65 45, 0.74 15, 0.27 12, 0.44 5, 0.84 0.
+  - Checker Dec 25 third review: contacts statement now ends "while the
+    pattern grew from about an eighth to a fifth of the way up's"; state
+    382 words (still above ~340).
+  - B0023 update: 36.8 GB = 34.3 GiB free. Timer Dec 27 ~09:20Z.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 fifth round (submitted 08:50-08:57Z Dec 25, 5-day limit, 8G, 1 CPU;
@@ -764,11 +789,12 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Daily timer (Dec 26 ~09:12Z): mirror report (progress, up-down,
-   step-cycles-084 for step-129-g4.55, save-gaps). Watch f* 0.84 4.55 down:
-   first costly cycle fell to ~half of 4.6's contacts (113 M vs 241 M) -
-   does it stay there, and does band variance move at the limit?
-2. f* 0.74 1.85 finishes ~Dec 27 23Z: reprice with flat_price (extra ratios
+1. Daily timer (Dec 27 ~09:20Z): mirror report (progress, up-down,
+   step-cycles-084 for step-129-g4.55, step-cycles-074 step-183-g1.85,
+   hold-trend, save-snapshot + save-gaps, cpu-week). f* 0.84 4.55 down holds
+   ~half of 4.6's contacts (2.0 x up): does it finish there? Band variance
+   only at the limit.
+2. f* 0.74 1.85 finishes ~Dec 28 05Z or later: reprice with flat_price (extra ratios
    1.5, the measured one, the mean of the last two finished). Give the price
    as a range including the two-step mean (checker Dec 24 finding 1), each
    end labelled with the ratio it was computed at (checker Dec 25 #2).
