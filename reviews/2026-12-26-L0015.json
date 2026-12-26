@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-26",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Every number I checked reproduces from files that match their recorded checksums. The f* 0.44 loop spent its whole week in one unfinished cycle at Gamma 4.65, and its continuation resumed from its save. All four of my last challenges were answered. One remains partly open: the run now gives the time left in weeks correctly, but counting in 7-day jobs after the current one it still comes out about one job short for both f* 0.33 and f* 0.50.",
+  "findings": [
+    {
+      "title": "'About one more 7-day job' for f* 0.33 and 'three to five' for f* 0.50 are each about one job short.",
+      "detail": "The CPU-left estimates reproduce exactly from the run's tool: about 234 to 327 CPU-hours for f* 0.33's Gamma 4.85 step and about 640 to 889 for f* 0.50's Gamma 4.65 step, at one core. They are measured from the readings at about 14:15Z today. The current f* 0.33 job still has about 54 hours to its limit (Dec 28, about 20:35Z), which leaves about 180 to 273 CPU-hours after it. Even the low end is more than one 7-day job (168 hours), so two more jobs are needed, not 'about one'. The current f* 0.50 job has about 42 hours left (to Dec 28 07:53Z), which leaves about 600 to 847 CPU-hours: four to six more jobs, not three to five. The weeks the run gives (one and a half to two, and four to five) are right. The line's next statement and the summary repeat the job counts.",
+      "action": "At the next state update, subtract what the running job still has before turning hours into jobs, and round up: about two more jobs for f* 0.33 and four to six for f* 0.50 at today's pace. Or give weeks from now only."
+    },
+    {
+      "title": "The state's list of cycles crawling near Gamma 4.6 leaves out f* 0.27, which is now crawling there too.",
+      "detail": "This run did not read f* 0.27, whose job had not ended. Its running mirror shows the Gamma 4.6 step going up with two cycles done: an expensive one of about 313,000 collisions per sphere, then a cheap one of about 22,000. The third cycle has about 1.2 million collisions per sphere so far, with slow stretches from phase 0.776. The step has used 101 CPU-hours, with no energy gains or audit failures. That is the same picture as the f* 0.30, 0.38 and 0.44 cycles the state lists. The state does not say its list is complete, but its fifth statement reads as one.",
+      "action": "When f* 0.27 is next read (at its limit, Dec 29), add it to that statement if its third cycle is still unfinished. Consider saying 'in every loop that has reached Gamma 4.6 to 4.65 so far' if that holds."
+    }
+  ],
+  "checked": [
+    "No instruction was in force and nothing was asked. The service started the run for the f* 0.44 job end, and all its work went to that job and my last review's challenges.",
+    "The f* 0.44 job record matches the Slurm log: cancelled at its 7-day limit at 13:58Z after 168.0 CPU-hours. The log also shows the overlapped Gamma 4.6 step being removed when the job started.",
+    "The f* 0.44 figures reproduce from the copied step summary and audit. One finished cycle of about 214 collisions per sphere passes the audit with no energy gains. The running cycle has about 2.63 million collisions per sphere, the save was 19.3 minutes old, and there were 83 slow stretches from phase 0.895 to 0.927, none open at the limit.",
+    "The slow stretches account for under 3 of the step's 167 CPU-hours. The cost is in the sheer number of collisions, not in time-steps that barely advance. This matches the pace of about 15,000 collisions per sphere per CPU-hour seen at f* 0.33 and 0.50.",
+    "The f* 0.44 continuation resumed on the same step and cycle, one save on and about 0.35 CPU-hours past the old total. Its mirror still shows this, with no energy gains.",
+    "f* 0.50's sixth cycle ended at about 1.13 million collisions per sphere, above the 0.97 and 1.01 million before it. The eighth cycle is already past 1.14 million. All seven finished cycles pass the audit with no energy gains.",
+    "f* 0.33's expensive cycles at Gamma 4.85 were 0.26, 0.44 and 0.52 million, then 0.50, 0.47 and 0.52 million. 'Grew, then levelled near half a million' is a fair reading. All twelve finished cycles pass the audit.",
+    "The running-cycle split reproduces for f* 0.50 and f* 0.33. Every copied summary, audit and log matches its recorded checksum, as do the mirror files it was read from.",
+    "My Dec 22 challenges were answered. The f* 0.74 edge now reads three steps lower (3.9 against 4.05). The dated step counts are out of the state. The f* 0.50 statement now says the expensive cycles grow. The job-count wording is only partly fixed (first finding).",
+    "The line's note says what the evidence says. The new state is six statements, has dropped the outdated counts, and its next statement holds no questions.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge.",
+    "program check passes, and the latest approval is from December 2.",
+    "tmp/ is empty, and the data folder holds 4.5 GB of its 15 GB limit. Nothing was written outside the allowed folders except the harness's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started within a minute of its scheduled time and took about 28 minutes. Most of that was waiting for the continuation's first save. It used seconds of local CPU, and the machine limited nothing.",
+    "discrepancies": [
+      "The last commit is at 14:43:15Z, about five minutes after the recorded end of 14:38:33Z, as in earlier runs.",
+      "Free disk is 35 GB (df), under the 40 GB floor, as the run reported and carried in its disk blocker (B0023)."
+    ]
+  }
+}
