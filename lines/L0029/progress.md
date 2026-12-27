@@ -764,6 +764,34 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
     382 words (still above ~340).
   - B0023 update: 36.8 GB = 34.3 GiB free. Timer Dec 27 ~09:20Z.
 
+- Dec 27 09:32Z run (service timer, daily report; summary
+  sessions/2026-12-27-L0029.json): all ten RUNNING (~2 days in). Sync
+  09:33-09:34Z. Reports 2026-12-27: progress, up-down, step-cycles-084 (4.55,
+  4.5 down), step-cycles-074 (1.85), hold-trend, save-snapshot + save-gaps,
+  flat-price-074 (extra 1.5 1.935), climb-price, cpu-week (1,678.6 h, 16.8%),
+  and new step-days (tools/l0029_step_days.py HOLD_TREND CLIMB_PRICE OUT:
+  days per 25-cycle step at each loop's present cost).
+  - 0.84 finished 4.55 down: costly springs 113-131 M flat (last3/first3
+    1.035); vs up 4.55 springs 2.06 x, cost 2.47 x, costly events 1.68 x;
+    0.65 x the 4.6 down step's cost. 4.5 down c2: first costly cycle 152 M
+    springs, 5,464 events/sphere; 9.4 x up's springs (up 4.5 was cheap, 8.6
+    M/cycle). ~2.1 days left in 4.5.
+  - 0.74 1.85 c19, 12,121.6 s/cycle = 1.65 x 1.9; ~20 h left -> ~Dec 28 06Z.
+    Price to 1.7 / with up to 2.3: r 1.5 25.8/47.5 d; r 1.65 31.9/55.7; r
+    1.935 46.2/74.6.
+  - 0.50 finished 4.6 (53,719 s/cycle, 4.39 x 4.55), started 4.65 (c1).
+    0.65 4.7 c20; 0.57 4.65 c15; 0.44 4.8 c11; 0.38 4.6 c12; 0.33 4.6 c6;
+    0.30 4.6 c6; 0.27 4.55 c23.
+  - Checker Dec 26 (1): state now has a statement on the climbing loops'
+    cost: days per step 12.6 (0.57), 15.5 (0.50), 25.9 (0.38), 26.3 (0.30),
+    29.6 (0.33), 18.0 (0.27), 6.2 (0.65), 2.5 (0.44); prev-rate lower
+    (11.2-23.5). Climb price redone: longest loop to Gamma 7.0 low 48-58 d,
+    peak46 53-78, flat465 71-108, plateau46 185-293, mid 210-327 (prev-rate
+    to newest-save). Asked Chris once (Dec 27): shorten steps through
+    Gamma 4.5-5.0? Default: keep 25 cycles. (2) band-up-down-2026-12-25 put
+    back in the artifacts.
+  - B0023 update: 36.7 GB = 34.2 GiB free. Timer Dec 28 ~09:30Z.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 fifth round (submitted 08:50-08:57Z Dec 25, 5-day limit, 8G, 1 CPU;
@@ -789,11 +817,11 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Daily timer (Dec 27 ~09:20Z): mirror report (progress, up-down,
-   step-cycles-084 for step-129-g4.55, step-cycles-074 step-183-g1.85,
-   hold-trend, save-snapshot + save-gaps, cpu-week). f* 0.84 4.55 down holds
-   ~half of 4.6's contacts (2.0 x up): does it finish there? Band variance
-   only at the limit.
+1. Daily timer (Dec 28 ~09:30Z): mirror report (progress, up-down,
+   step-cycles-084 for step-130-g4.5, step-cycles-074 step-183-g1.85 and
+   step-184-g1.8 once started, hold-trend, save-snapshot + save-gaps,
+   climb-price + step-days, cpu-week). Band variance only at the limit.
+   Keep the state's climbing-cost statement current (checker Dec 26).
 2. f* 0.74 1.85 finishes ~Dec 28 05Z or later: reprice with flat_price (extra ratios
    1.5, the measured one, the mean of the last two finished). Give the price
    as a range including the two-step mean (checker Dec 24 finding 1), each
@@ -812,9 +840,9 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    same f*/Gamma (proposed, not asked). Proposed too: split f* 0.84's extra
    contacts by height and phase, 4.6 down (2.1x) against 4.7 down (equal
    contacts, same weak state).
-5. Open question to Chris: f* 0.74 at the Dec 25 limit, turn up or go on to
-   1.7 (Dec 22; default go on, applied Dec 25). Still listed open; don't
-   re-ask. Earlier defaults still applied: 25 cycles a step; say "Gamma
+5. Open questions to Chris: f* 0.74 at the Dec 25 limit, turn up or go on to
+   1.7 (Dec 22; default go on, applied Dec 25); shorten steps through the
+   slow stretch (Dec 27; default keep 25 cycles). Don't re-ask either. Earlier defaults still applied: 25 cycles a step; say "Gamma
    step"/"step" in this line.
 6. Budget: quote the check's figure and the line's own job CPU (outcomes
    only count). Keep the state near 340 words. Engine tests only when engine

@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-27",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Started by this line's daily timer to read the mirror of the ten fifth-round loops, all still running on Hatteras. The checker's main point holds: at f* 0.30 to 0.57 one twenty-five-cycle Gamma step now takes twelve to thirty days on one core, so the slowest loop needs seven weeks or more just to reach Gamma 7.0. Chris is asked once whether to shorten the steps through that stretch. Coming down at f* 0.84, the Gamma 4.55 step finished at twice the way up's contacts.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "How are the ten loops of the fast pass with grapenuts getting on, two days into their fifth five-day round, and how long will the climbing loops take at their present cost?",
+   "what_was_done": "Read the small files the cluster copies back for each running loop and ran the line's report tools on them: cost per cycle, contacts, the same step going up against coming down, and save times. Redid the price of the rest of the climb to Gamma 7.0 and of f* 0.74's way down. A new small tool gives the days one twenty-five-cycle step takes on one core at each loop's present cost.",
+   "result": "All ten are running. At the cost of their present step, one step takes about twelve and a half days at f* 0.57, fifteen and a half at 0.50, twenty-six at 0.38 and 0.30, thirty at 0.33 and eighteen at 0.27. f* 0.65 takes six days a step and f* 0.44, which is already past the slow stretch, two and a half. For the slowest loop, the climb to Gamma 7.0 is priced at seven to fifteen weeks if the cost falls after Gamma 4.6 or 4.65, and six months to a year if it stays at its peak up to 4.95. The way back down is not priced. f* 0.84 finished its Gamma 4.55 step coming down. It made 2.06 times the way up's spring contacts at a steady rate and cost 2.47 times as much. Its 4.5 step began at about nine times the way up's contacts, where the way up was cheap. f* 0.74's 1.85 step has done nineteen of its twenty-five cycles at 1.65 times the cost of the 1.9 step. f* 0.50 finished Gamma 4.6 at 4.39 times the cost of the 4.55 step. No cycle anywhere gained energy.",
+   "takeaway": "At the planned twenty-five cycles a step, the climbing loops will hold the line open for months, not weeks. Whether to shorten the steps through Gamma 4.5 to 5.0 is a protocol choice for Chris. Until Chris answers, the steps stay at twenty-five cycles. The pattern itself can only be measured at the Dec 30 limit."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [
+  {
+   "question": "At the planned 25 cycles a Gamma step, the climbing loops at f* 0.30 to 0.57 now take 12 to 30 days per step around Gamma 4.6 on one core, and the slowest needs about seven to fifteen weeks to reach Gamma 7.0 (more if the cost stays high to 5.0), before the way down. Should the steps between Gamma 4.5 and 5.0 be shortened (for example to 10 cycles), at the price of a less settled pattern at each step, or kept at 25?",
+   "why_it_matters": "It sets whether the pass finishes in about two months or in half a year or more. The number of cycles a step is part of the pass's protocol, which the line keeps the same across the passes it is compared with.",
+   "default_if_unanswered": "Keep 25 cycles a step and continue each loop at its 5-day limit, reporting the cost daily."
+  }
+ ],
+ "questions_closed": [],
+ "checker_review_answered": [
+  "Finding 1 (the state left out how slow the climbing loops are): the state now has a statement giving 6 to 28 CPU hours a cycle, 12 to 30 days a step at f* 0.30 to 0.57, and the redone climb price to Gamma 7.0 (evidence/E0294-step-days-2026-12-27.json, evidence/E0294-climb-price-2026-12-27.json). The next field says the climb price is redone in every daily report. Chris is asked once whether to shorten the steps through the slow stretch.",
+  "Finding 2 (the up-and-down pattern comparison was dropped from the artifacts): evidence/E0294-band-up-down-2026-12-25.json is back in the line's artifacts."
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Split f* 0.84's extra contacts coming down by height in the layer and by phase of the cycle, comparing the Gamma 4.6 down step (2.1 times the way up's contacts) with the 4.7 down step (the same weak down state, equal contacts).",
+   "rationale": "Says what the surge is without a confound from the down state itself; the checker's suggestion, and cheap on fields and logs already stored."
+  },
+  {
+   "direction": "Rerun f* 0.84's way down from Gamma 5.2 with a second seed, and fit the down-over-up pattern ratio against step number on this seed once 4.55 and 4.5 finish.",
+   "rationale": "The fit is free and tells a steady regrowth from a levelling; the second seed separates a second state from a slow regrowth, the question the state leaves open."
+  },
+  {
+   "direction": "Compare the kink and the down-branch tilt with the nudge and baseline passes (L0015, L0016) at the same f* and Gamma.",
+   "rationale": "Shows whether the sideways-stuck down state belongs to grapenuts' long contacts or to the layer."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1678.6,
+   "limit": 10000,
+   "note": "This line's Hatteras use over the seven days to Dec 27 09:34Z, from job records and the running jobs' elapsed time (evidence/E0294-cpu-week-2026-12-27.json): 16.8 percent, under 50 percent. program check reports 0 percent because it sums only experiment outcomes."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.02,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.5,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 36.7,
+   "limit": 40,
+   "note": "36.7 decimal GB (34.2 GiB) free, under the 40 GB floor (blocker B0023, open, updated). Nothing was fetched this run."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022",
+  "B0023"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-27T09:32:08Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-27T09:32:08Z",
+  "ended": "2026-12-27T09:36:38Z",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container.",
+  "cpu_hours": 0.02,
+  "cpu_hours_note": "Local only: program jobs, program check and the report tools, about a minute of CPU. No job was started on Hatteras.",
+  "cores_available": 37,
+  "cores_note": "40 processors minus a load average of about 3 (/proc/loadavg 3.49 3.13 3.15); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 36.7,
+   "end": 36.7
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on Hatteras (jobs 190611 to 190625) until about Dec 30 08:50-08:58Z; the jobs ending start the next run, and the daily timer (Dec 28 about 09:36Z) reads the mirror before then."
+   }
+  ],
+  "limits_hit": "none",
+  "ended_note": "Taken just before the final commit."
+ }
+}

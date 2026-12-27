@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-27",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This was a short daily timer run with no Asked items and no claims, and its numbers can be trusted: the new days-per-step table and the climb price both reproduce exactly from the run's evidence. Two things are wrong in how the climb price is put to Chris. First, the state and the question quote only the milder scenarios, although the loops' own data back the costlier ones: the slowest loop could take from seven to eleven months up to nearly three years. Second, the question whether to shorten the steps repeats one asked on Dec 7 that is still open.",
+ "findings": [
+  {
+   "title": "The state and the question to Chris leave out the costlier climb scenarios, though the loops' own data support them.",
+   "detail": "The climb price (evidence/E0294-climb-price-2026-12-27.json) gives six scenarios for the slowest loop's days to Gamma 7.0. If the cost falls after Gamma 4.6 or 4.65, it takes 48 to 108 days. If it holds its Gamma 4.6 peak to 4.95, 185 to 293 days. If it keeps rising to 4.7 and then falls, 210 to 327 days. If it keeps rising to 4.7 and holds there to 4.95, 609 to 978 days. The state says 'seven to fifteen weeks if the cost falls after 4.6 or 4.65, six months to a year if it stays at its peak to 4.95', and the question says only 'more if the cost stays high to 5.0'. The rising cases go unmentioned, and PROGRAM.md's '185 to 327' puts the keep-rising figure under the 'stays at its peak' label. Yet the evidence points toward rising. f* 0.57, the only slow loop already past 4.6, costs 1.16 to 1.26 times as much per cycle at 4.65 as at 4.6 (the range covers the two ways of reading cost). f* 0.50's 4.6 step cost 4.39 times its 4.55 step. Only f* 0.65 and 0.44 have been seen to fall. So the low end of the range is the optimistic case, not the expected one.",
+  "action": "In the next daily report, have the state's climb statement give all four ranges with their labels, or at least say that the price rises to between seven months and nearly three years if the cost keeps rising to 4.7 as f* 0.57's does now. Correct the label in PROGRAM.md's next entry. Show Chris the full range when the Dec 7 question is next raised."
+  },
+  {
+   "title": "The question whether to shorten the steps through the slow stretch repeats one asked on Dec 7 that is still open.",
+   "detail": "The Dec 7 summary (sessions/2026-12-07-L0029.json) asked: 'Should the holds through this slow stretch stay at 25 cycles, as in every earlier pass, or be shortened (say to 10 cycles between Gamma 4.4 and 5.0, on the way up and down)?' It gave the same default, keep 25 cycles. No later summary closes it, and no instruction since answers it. Today's question rewords it with new numbers. The rules allow a question to be asked once, and again only if it was asked before Dec 2, which this one was not. My last review's action ('ask Chris once') helped cause this, because it did not check for the earlier question. The duplicate does no harm to the science, but Chris now has two open questions on one decision.",
+  "action": "Next run, put today's question in questions_closed, word for word, as a duplicate of the Dec 7 one. Carry its new numbers (12 to 30 days a step, and the full climb price) in the state, where Chris will see them beside the open Dec 7 question."
+  },
+  {
+   "title": "The state's list of slow loops leaves out f* 0.27, which sets the longest climb in five of the six scenarios.",
+   "detail": "The state names f* 0.30 to 0.57 as taking 12 to 30 days a step. f* 0.27 is finishing its Gamma 4.55 step at 17.3 CPU hours a cycle, 18 days a step. In the climb price it is the slowest loop in every scenario except the mildest. At f* 0.30, 0.33 and 0.38 the cost rose 2.4 to 4.3 times from 4.55 to 4.6, and f* 0.27 starts 4.6 within about a day and a half. The summary mentions f* 0.27, but the state does not.",
+  "action": "Give f* 0.27 in the state's statement on the slow loops when it is next rewritten. Its 4.6 step's first cycles are due in the next daily report."
+  }
+ ],
+ "checked": [
+  "Both findings from the last review were answered. The state now has a statement on the climbing loops' cost per cycle, days per step and climb price. The up-and-down pattern comparison file is back in the line's artifacts.",
+  "Rerunning the new days-per-step tool on the run's hold-trend and climb-price files reproduces its rows exactly: 12.6 days a step at f* 0.57, 15.5 at 0.50, 25.9 at 0.38, 26.3 at 0.30, 29.6 at 0.33, 18.0 at 0.27, 6.2 at 0.65 and 2.5 at 0.44.",
+  "Rerunning the climb-price tool on the run's progress file reproduces the slowest loop's days to Gamma 7.0 under all six scenarios, at both ways of reading the cost.",
+  "f* 0.84 coming down at Gamma 4.55 made 2.06 times the way up's spring contacts per cycle and cost 2.47 times as much, over a full 25 cycles. Its 4.5 step's first two cycles made 9.37 times the way up's contacts. That is two cycles against a cheap way-up step, which the state's 'about nine times in the first two cycles' fairly signals.",
+  "f* 0.74's 1.85 step has 19 cycles at 1.65 times the 1.9 step. Recent steps cost 1.65 to 2.2 times the one before. Its price of 25.8 to 46.2 days to Gamma 1.7, and 47.5 to 74.6 days with the way back up, matches its evidence. f* 0.50 finished Gamma 4.6 at 4.39 times the cost of its 4.55 step.",
+  "This week's Hatteras use is 1,678.6 CPU hours of 10,000, about 17 percent. The run registered no experiment and changed no claim, so there was no claim to attack. The state has six statements, and next holds no questions.",
+  "program check passes, and the latest approval is still from Dec 2. sequel-data is 4.5 GB of the 15 GB ceiling, and tmp/ is empty. Nothing was written outside the program's folders except the harness's own files. Free disk is 35 GiB (about 37 GB), under the 40 GB floor, as the open blocker (B0023) records."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 09:32Z and made its final commit at 09:40Z. It was a mirror report while all ten loops run on Hatteras until about Dec 30, so the local machine limited nothing. What holds the science back is the climbing loops' cost per cycle, not the machine.",
+  "discrepancies": [
+   "The recorded end, 09:36:38Z, is three and a half minutes before the final commit at 09:40:08Z; the summary notes that the time was taken before the commit. pmset is not available in this container, so sleep and wake could not be checked."
+  ]
+ }
+}
