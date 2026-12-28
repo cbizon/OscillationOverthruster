@@ -78,20 +78,20 @@ written and the pace through the cycle cannot be read from the summary.
 
 ## Jobs in flight (Hatteras, 7-day limit, 1 CPU, 4G; all E0291 unless said)
 
-Four E0291 loops (0.30, 0.33, 0.38, 0.65) continued Dec 21 20:35-20:45Z (0.74's batch-mate ended COMPLETED Dec 22) from their 7-day-limit artifacts (where each stood:
+Four E0291 loops (0.30, 0.33, 0.38, 0.65) continued again Dec 28 20:50-20:53Z (logs/E0291-submit-20261228.log; their limits ~Jan 4 20:50Z; see the Dec 28 20:47Z section); before that Dec 21 20:35-20:45Z (0.74's batch-mate ended COMPLETED Dec 22) from their 7-day-limit artifacts (where each stood:
 evidence/E0291/limit-20261221.json (0.33, 0.38) and limit-20261221b.json (0.65, 0.74, 0.30), tools/l0015_limit_check.py;
 summaries/audits/slurm logs copied to evidence/E0291/limit-20261221/). Limits ~Dec 28 20:35-20:45Z.
 
 | f* | job | input | started | where it starts |
 |---|---|---|---|---|
 | 0.27 | **185166** | A1127 | Dec 22 20:29Z | 4.6 up, cycle 1 (0 done), step 11.80 h, 35 saves, save 9.3 min old at limit; limit ~Dec 29 20:29Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX` |
-| 0.30 | **183508** | A1125 | Dec 21 20:45Z | 4.6 up, third cycle (index 2), step 341.90 h, phase >= 0.9127, 761 stretches (none open at limit), 5.31M collisions/sphere in that cycle so far |
-| 0.33 | **183492** | A1121 | Dec 21 20:35Z | 4.85 down, cycle 5 (4 done: 262k, 12k, 442k, 17k collisions/sphere), step 80.27 h; running cycle 487k so far (dear parity) |
-| 0.38 | **183493** | A1122 | Dec 21 20:36Z | 4.6 up restarted cycle 2, step 424.88 h = 335.70 h own (offset 89.18), phase >= 0.88885, stretch OPEN at limit, 5.52M collisions/sphere in the cycle so far |
+| 0.30 | **198869** | A1154 | Dec 28 20:52Z | 4.6 up, third cycle (index 2), step 508.96 h, phase >= 0.95346, 1,419 stretches (none open at limit), 8.14M collisions/sphere in that cycle so far; limit ~Jan 4 20:53Z |
+| 0.33 | **198863** | A1151 | Dec 28 20:50Z | 4.85 down, cycle 15 (14 done; dear 262k-586k, cheap 12k-31k), step 247.31 h, running cycle 364k (dear parity); 213-287 h left: one job after this one; limit ~Jan 4 20:50Z |
+| 0.38 | **198865** | A1152 | Dec 28 20:51Z | 4.6 up restarted cycle 2, step 592.04 h = 502.86 h own (offset 89.18), phase >= 0.94203, stretch OPEN at limit, 8.39M collisions/sphere in the cycle so far; limit ~Jan 4 20:51Z |
 | 0.44 | **192888 (E0296)** | A1149 | Dec 26 14:14Z | 4.65 up second cycle (1 done), step 166.9 h, 484 saves, phase >= 0.92693, 2.63M collisions/sphere in the cycle; limit ~Jan 2 14:14Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0296-submit-044.sh AXXXX` |
 | 0.50 | **197147 (E0295)** | A1150 | Dec 28 08:05Z | 4.65 up, running cycle 8 (7 done), step 334.18 h, 986 saves, save 20.1 min old at limit, running cycle 1.80M collisions/sphere; limit ~Jan 4 08:05Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
 | 0.57 | (176507 COMPLETED Dec 20, A1098) | | | LOOP COMPLETE, labelled (E0297) |
-| 0.65 | **183503** | A1123 | Dec 21 20:43Z | 4.8 up, cycle 23 (22 done, cheap: 0.3k-30k), step 11.97 h |
+| 0.65 | **198867** | A1153 | Dec 28 20:52Z | reached 7.0 (step 132) and is coming DOWN: 4.65 down (step 179), 11 of 25 done (dear 107k-173k), step 57.30 h, running cycle 137k; 61-73 h left in the step, then 4.6 down; limit ~Jan 4 20:52Z |
 | 0.74 | (183505 COMPLETED Dec 22, A1126) | | | LOOP COMPLETE, labelled (E0298) |
 | 0.84 | (COMPLETE Dec 10) | | | labelled (E0293) |
 
@@ -118,6 +118,33 @@ whether a slow stretch was open at the limit.
 f* 0.27 (limit ~Dec 22 20:22Z): `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX`
 (its own Gamma list from logs/E0204-gammas-027.txt, --first-hold 50, inside-cycle saves, snapshots).
 
+## Four loops at their 7-day limits (Dec 28 20:47Z run, service, jobs 183492/183493/183503/183508 TIMEOUT, A1151-A1154)
+
+evidence/E0291/limit-20261228.json (tools/l0015_limit_check.py), copies in evidence/E0291/limit-20261228/ (summary,
+audit, previous step's summary, slurm log per loop). Saves 3.2-12.5 min old; slow stretch open only in 0.38; no
+energy gain or audit failure. Continued with E0291-submit.sh as 198863 (0.33), 198865 (0.38), 198867 (0.65), 198869
+(0.30). Resume check: evidence/E0291/resume-check-20261228.json: all four resumed at 21:18Z (same step, saves +1, ~0.34 CPU-h on).
+- 0.38 restarted 4.6 cycle: 502.86 h own, phase 0.88885 -> >= 0.94203 in the week (0.053/week), 8,394,929
+  collisions/sphere (5.52M Dec 21) (evidence/E0291/running-cycle-20261228b.json).
+- 0.30 third 4.6 cycle: phase 0.9127 -> 0.95346 (0.041/week), 8,142,795 collisions/sphere (5.31M Dec 21).
+  At these paces each needs about 1.1 more weeks (0.058 and 0.047 of a cycle left), if the pace holds to phase 1.
+- 0.33 4.85 down: dear cycles 262k, 442k, 517k, 499k, 470k, 516k, 586k (13th the highest); cheap 12k-31k;
+  running 15th 364k at step 247.31 h. Left 213 h (flat) to 287 h (linear): one job after the current
+  (evidence/E0291/cycles-left-20261228.json).
+- 0.65: went from 4.8 up to the top (7.0, step 132) and down to 4.65 (step 179) in the week; step cost rises
+  steeply toward 4.6 down (4.85 2.3 h, 4.8 5.6, 4.75 15.8, 4.7 53.6). 4.65 down alternates (dear 107k-173k,
+  cheap 2k-3k); 61-73 h left in the step.
+- 0.50 4.65 (job 197147 running): running cycle 8 at 1,981,463 at 346.72 h (20:43Z). Checker Dec 28 finding 1:
+  cycle 8 began about 217 h into the step (~Dec 23), so at the limit it had run ~117 CPU-h (~5 days), not
+  "~2 days"; now ~130 h, against ~64-75 h for each finished dear cycle. Left: 637 h flat, 879 h linear, 1,086 h if
+  cycle 8 ended now and later dear ones equal it (6.5 weeks; 6 jobs after 197147, which has ~155 h left)
+  (evidence/E0295/cycles-left-20261228b.json, from evidence/E0295/running-cycle-20261228b.json).
+- Checker finding 2: tools/l0015_cycles_left.py now makes the 'running ends now' estimate and the
+  jobs-after-current counts itself (LABEL=CYCLES[:JOB_H_LEFT]); it reproduces the morning's hand-made 988.2 h from
+  evidence/E0295/running-cycle-20261228.json. Finding 3: state's crawl statement cut to its finding; per-cycle
+  numbers live here.
+No timer set: next job end (0.27, 185166, ~Dec 29 20:29Z) starts the line.
+
 ## f* 0.50 at its 7-day limit at Gamma 4.65 up (Dec 28 08:02Z run, service, job 182441 TIMEOUT, A1150)
 
 evidence/E0295/limit-20261228.json (tools/l0015_limit_check.py OUT MIRROR/E0295 182441=0.50=A1150; experiment_id set to
@@ -125,7 +152,7 @@ E0295 by hand; copies step-084-g4.65-summary/audit-20261228.json, slurm-182441-2
 (4.65 up) 7 of 25 cycles, step 334.18 CPU-h, 986 saves, save 20.1 min old, NO slow stretch in the step, no energy gain or
 audit failure. Cycles (collisions/sphere): 188, 968k, 24.6k, 1,013k, 48.7k, 1,134k, 59.0k; running cycle 8 (dear parity)
 1,799,285 (evidence/E0295/running-cycle-20261228.json, PREV = step 83 summary). It was at 1,144,033 on Dec 26 14:15Z
-(41.4 CPU-h earlier): cycle 8 has taken ~2 days and is already 59% above cycle 6. Cycles left
+(41.4 CPU-h earlier): cycle 8 had run ~117 CPU-h (~5 days; corrected Dec 28 evening, checker) and is already 59% above cycle 6. Cycles left
 (evidence/E0295/cycles-left-20261228.json): flat 636 h, linear 878 h (both understate: built from finished cycles); if the
 running cycle ended now and later dear ones equal it, 988 h = 5.9 weeks, 5 jobs after 197147. Give weeks from now.
 Continued as job 197147 (logs/E0295-submit-20261228.log, 08:05Z); RESUMED: first save seen 08:30Z, 987 saves, +20.1 CPU-min (evidence/E0295/resume-check-20261228.json). No timer set: next job ends (four E0291 loops ~Dec 28 20:35Z) start the line.
