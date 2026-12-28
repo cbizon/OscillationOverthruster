@@ -1,0 +1,97 @@
+{
+ "date": "2026-12-28",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Daily report on the ten fast-pass loops with grapenuts, all still running on the cluster until about Dec 30. f* 0.84 came down through the slow stretch from Gamma 4.5 to 2.9 in a day, and f* 0.74 finished its Gamma 1.85 step coming down at 1.59 times the cost of the step before; the first cycle of its 1.8 step cost twice as much again while doing only about a tenth more work, which points to a slower node more than to the physics. The climb price for the slowest loop now runs, by scenario, from about seven weeks to two and a half years.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "How are the ten loops getting on three days into their fifth five-day round, what does f* 0.74's finished Gamma 1.85 step do to the price of its way down, and what is the full price of the climb?",
+   "what_was_done": "Read the small files the cluster copies back for each loop and ran the line's report tools: progress, the same step going up against coming down, per-cycle work of chosen steps, cost trend, save times, the climb price and days per step, this week's cluster CPU, and f*'s 0.74 way-down price. Compared the first cycle of f* 0.74's Gamma 1.8 step with the whole 1.85 and 1.9 steps, per unit of work.",
+   "result": "All ten are running, with no energy gains anywhere. f* 0.84 finished Gamma 4.5 coming down, its extra contacts falling about sixfold within the step, and then every step down to 2.95 in a day; from 4.45 to 3.9 coming down it still makes one to two times the way up's spring contacts, and the same as the way up from 3.85. f* 0.74 finished 1.85 at 11,711 CPU seconds a cycle, 1.59 times the 1.9 step. Its first 1.8 cycle took 24,688 seconds, 2.11 times, while its collisions rose only 1.12 times and its spring kicks 1.19 times, so the CPU per spring kick rose 1.78 times after being steady from 1.9 to 1.85. Priced at that cost, with each later step 1.5 to 2.1 times the one before, the way to 1.7 takes 34 to 54 days, and 60 to 84 days with the way back up to 2.3. Climbing: a 25-cycle step takes 12 to 33 days at f* 0.27 to 0.57; f* 0.57 still rises at 4.65 and f* 0.50's first 4.65 cycle cost 1.64 times its 4.6 step. The slowest loop, f* 0.27, reaches Gamma 7.0 in 47 to 73 days if the cost falls after 4.6, 101 if it holds through 4.65, 275 if it stays at its 4.6 peak up to 4.95, 309 if it keeps rising to 4.7 and then falls, and 923 if it rises to 4.7 and holds. This week the line used 1,679 cluster CPU hours, 17 percent of the budget.",
+   "takeaway": "f* 0.84's way down is now past the costly stretch and will reach the flat layer below Gamma 2.3 within days, where f* 0.74 shows each step can cost much more than the last. The doubling at f* 0.74's 1.8 step rests on one cycle and is mostly a change in cost per unit of work, so the high end of its price is likely too high; the next report will show it. The climb price depends almost entirely on whether the cost keeps rising past 4.6, and the two loops past it so far disagree."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [
+  "The loops now spend one to three days on each 25-cycle step near Gamma 4.5 to 4.6, and the cost is still rising. Should the holds through this slow stretch stay at 25 cycles, as in every earlier pass, or be shortened (say to 10 cycles between Gamma 4.4 and 5.0, on the way up and down)?"
+ ],
+ "questions_closed_note": "The Dec 7 question is the same decision as the Dec 27 one (whether to shorten steps through the slow stretch), which carries today's numbers and is the one shown to Chris as open; the Dec 7 one is closed here so one question stays open on it (checker Dec 27 finding 2). Its default, keep 25 cycles, is still applied.",
+ "checker_review_answered": [
+  "Finding 1 (climb price quoted only for the mild scenarios): the state's climb statement now gives all scenarios with their labels: seven to ten weeks if the cost falls after 4.6, fourteen weeks if it holds through 4.65, nine to ten months if it stays at its 4.6 peak to 4.95 or rises to 4.7 and falls, two and a half years if it rises to 4.7 and holds, and says the cost still rises past 4.6 at f* 0.57 and 0.50. The PROGRAM.md entry for today corrects the Dec 27 label (293 days was stay-at-peak, 327 rise-to-4.7-then-fall).",
+  "Finding 2 (duplicate question): the run prompt shows Chris the Dec 27 question as open and not the Dec 7 one, so the Dec 7 question is the one closed here, word for word, rather than the Dec 27 one; this keeps exactly one open question on the decision, the one with the current numbers. Not re-asked.",
+  "Finding 3 (f* 0.27 left out): the state's statement now covers f* 0.27 to 0.57; f* 0.27 started its 4.6 step early Dec 28 (no cycle finished yet) and sets the longest climb."
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Split f* 0.84's extra contacts coming down by height in the layer and by phase of the cycle, comparing the Gamma 4.6 down step (2.1 times the way up's contacts) with the 4.7 down step (equal contacts).",
+   "rationale": "Says what the surge is, now that it is seen to fade within the 4.5 step; cheap on stored fields and logs."
+  },
+  {
+   "direction": "Rerun f* 0.84's way down from Gamma 5.2 with a second seed.",
+   "rationale": "Separates a second down state from a slow regrowth of the pattern, the question the state leaves open."
+  },
+  {
+   "direction": "Compare the kink and the down-branch tilt with the nudge and baseline passes (L0015, L0016) at the same f* and Gamma.",
+   "rationale": "Shows whether the sideways-stuck down state belongs to grapenuts' long contacts or to the layer."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1678.7,
+   "limit": 10000,
+   "note": "This line's cluster use over the seven days to Dec 28 09:49Z (evidence/E0294-cpu-week-2026-12-28.json): 16.8 percent, under 50 percent. program check reports 0 percent because it sums only experiment outcomes."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.02,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.5,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 36.9,
+   "limit": 40,
+   "note": "36.9 decimal GB (34.4 GiB) free, under the 40 GB floor (blocker B0023, open, updated)."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022",
+  "B0023"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-28T09:49:23Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-28T09:49:23Z",
+  "ended": "2026-12-28T09:58:36Z",
+  "ended_note": "Taken just before the final commit.",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container.",
+  "cpu_hours": 0.02,
+  "cpu_hours_note": "Local only: program jobs, program check and the report tools, about a minute of CPU. No cluster job was started.",
+  "cores_available": 36,
+  "cores_note": "40 processors minus a load average of about 4 (/proc/loadavg 4.80 4.14 3.25); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 36.9,
+   "end": 36.9
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on the cluster (jobs 190611 to 190625) until about Dec 30 08:50-08:58Z; their ending starts the next run, and the daily timer (Dec 29 about 09:50Z) reads the mirror before then."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

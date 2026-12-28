@@ -792,6 +792,38 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
     back in the artifacts.
   - B0023 update: 36.7 GB = 34.2 GiB free. Timer Dec 28 ~09:30Z.
 
+- Dec 28 09:49Z run (service timer, daily report; summary
+  sessions/2026-12-28-L0029.json): all ten RUNNING (~3 days in). Sync
+  09:49:40Z. Reports 2026-12-28: progress, up-down, hold-trend,
+  save-snapshot + save-gaps, climb-price, step-days, cpu-week (1,678.7 h,
+  16.8%), step-cycles-074 (1.85, 1.8), step-cycles-084 (4.55, 4.5, 4.45),
+  flat-price-074 (extra 1.5 1.59 1.64), and new first-cycle-074 (inline
+  script, method in the file).
+  - 0.84 finished 4.5 down (2,333.6 s/cycle, 2.78 x up; costly springs fell
+    152 M -> 22 M within the step, last3/first3 0.51) and every step to 2.95
+    in a day; running 2.9 down c23 (43 s/cycle). Down/up springs 4.45-3.9:
+    1.13-2.16; 3.85 down ~1. 162 holds of 213 done. Heading into the flat
+    layer (0.74's down costs: 2.15 531 s, 2.0 1,994 s, 1.85 11,711 s).
+  - 0.74 finished 1.85: 11,711.3 s/cycle = 1.594 x 1.9 (7,348.3). 1.8 c1
+    (step started 02:44Z, c1 saved 09:38Z): 24,687.7 s = 2.11 x; events
+    1.12 x, kick forces 1.19 x, springs 1.15 x; CPU per kick 4.62 (1.9),
+    4.36 (1.85), 7.75 us (1.8 c1) -> 1.78 x: likely a slower node, one cycle.
+    Price (all scenarios assume 1.8 stays at 24,688): to 1.7 / with up
+    r 1.5 33.6/59.9 d; 1.59 36.3/63.1; 1.64 (mean of last two finished
+    ratios 1.69, 1.59) 37.8/65.0; 2.108 (1.8 c1 ratio) 53.7/84.2. 1.8 at
+    that rate: ~7 days a step; ~7 cycles by the limit.
+  - Climbing: 0.65 4.7 c24 (0.83 x 4.65); 0.57 4.65 c17 (1.16-1.26 x 4.6);
+    0.50 4.65 c1 (88,189 s = 1.64 x 4.6); 0.44 4.8 c22 (0.71 x); 0.38 4.6 c14;
+    0.33 4.6 c7; 0.30 4.6 c6; 0.27 finished 4.55 (58,898 s/cycle), 4.6 c0.
+    Days/step: 0.57 12.6, 0.50 15.5, 0.38 24.1, 0.33 32.6, 0.30 30.5, 0.27
+    17.0 (prev-rate 11.6-23.6). Climb, longest loop days: low 47.5-61.4,
+    peak46 73.3, flat465 101.1, plateau46 275.4, mid 308.6, high 923.1.
+  - Checker Dec 27: (1) all climb scenarios in the state, PROGRAM.md label
+    corrected; (2) closed the Dec 7 question word for word (the prompt shows
+    the Dec 27 one as open, not Dec 7's), so one stays open; (3) f* 0.27 in
+    the state. State 496 words: over target; trim next update.
+  - B0023 update: 36.9 GB = 34.4 GiB free. Timer Dec 29 ~09:50Z.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 fifth round (submitted 08:50-08:57Z Dec 25, 5-day limit, 8G, 1 CPU;
@@ -817,12 +849,12 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Daily timer (Dec 28 ~09:30Z): mirror report (progress, up-down,
-   step-cycles-084 for step-130-g4.5, step-cycles-074 step-183-g1.85 and
-   step-184-g1.8 once started, hold-trend, save-snapshot + save-gaps,
+1. Daily timer (Dec 29 ~09:50Z): mirror report (progress, up-down,
+   step-cycles-074 step-184-g1.8 (CPU per kick: back to ~4.4 us or still
+   ~7.7?), first-cycle style check, step-cycles-084 for the newest down steps, hold-trend, save-snapshot + save-gaps,
    climb-price + step-days, cpu-week). Band variance only at the limit.
    Keep the state's climbing-cost statement current (checker Dec 26).
-2. f* 0.74 1.85 finishes ~Dec 28 05Z or later: reprice with flat_price (extra ratios
+2. f* 0.74 1.8 step (~7 days at its first-cycle cost): reprice daily with flat_price (extra ratios
    1.5, the measured one, the mean of the last two finished). Give the price
    as a range including the two-step mean (checker Dec 24 finding 1), each
    end labelled with the ratio it was computed at (checker Dec 25 #2).
@@ -842,10 +874,10 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    contacts, same weak state).
 5. Open questions to Chris: f* 0.74 at the Dec 25 limit, turn up or go on to
    1.7 (Dec 22; default go on, applied Dec 25); shorten steps through the
-   slow stretch (Dec 27; default keep 25 cycles). Don't re-ask either. Earlier defaults still applied: 25 cycles a step; say "Gamma
+   slow stretch (Dec 27; default keep 25 cycles; the Dec 7 duplicate closed Dec 28). Don't re-ask either. Earlier defaults still applied: 25 cycles a step; say "Gamma
    step"/"step" in this line.
 6. Budget: quote the check's figure and the line's own job CPU (outcomes
-   only count). Keep the state near 340 words. Engine tests only when engine
+   only count). Keep the state near 340 words (Dec 28 update was 496: trim). Engine tests only when engine
    or ramp code changes.
 
 ## Notes
