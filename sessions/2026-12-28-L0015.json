@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-28",
+  "line_id": "L0015",
+  "instruction": "none: started by the service for job",
+  "answers": [],
+  "headline": "The f* 0.50 loop's job hit its 7-day limit, which started this run. The loop is still on its Gamma 4.65 step going up, with 7 of 25 cycles done after 334 CPU-hours. Its eighth cycle, an expensive one, has not finished and is already at 1.8 million collisions per sphere. The three expensive cycles before it ended at 0.97, 1.01 and 1.13 million, so the step's expensive cycles keep growing and this one has jumped. The loop was continued from a save 20 minutes old. Answering the checker: job counts are corrected, and f* 0.27's third Gamma 4.6 cycle is added to the list of cycles that crawl.",
+  "experiments": [
+    {
+      "experiment_id": "E0295",
+      "question": "Where did the f* 0.50 loop stand at its 7-day limit, does its continuation pick up from its save, and how much of the Gamma 4.65 step is left?",
+      "what_was_done": "Read the running step from the job's cluster output and kept copies of its summary, energy audit and log in the record. Split the step's collisions into the finished cycles and the running one. Estimated the CPU left from the step's own pace, assuming CPU time follows the collision count. Continued the loop from the job's own output as a new 7-day job and checked its first save.",
+      "result": "The loop was at Gamma 4.65 going up, seven of twenty-five cycles done, after three hundred thirty-four CPU-hours for the step. The cycles still alternate: the cheap ones cost about two hundred to sixty thousand collisions per sphere, and the expensive ones grew from 0.97 to 1.01 to 1.13 million. The eighth cycle, expensive, has run about two days and is at 1.80 million so far, unfinished. On December 26 it was at 1.14 million. There was no slow stretch anywhere in the step and no energy gain or audit failure, and the last save was twenty minutes old. Estimates built from the finished cycles (four to five weeks) are now too low, because the running cycle already costs more than any finished one. If it ended now and every later expensive cycle cost the same, about 990 more CPU-hours would be left. That is about six weeks from now: the job just started plus at least five more 7-day jobs. The new job picked up from that save. Its first save came about twenty-five minutes after it was submitted, in the same step and cycle, with the step's CPU carried on by twenty minutes and one more save.",
+      "takeaway": "At f* 0.50 the expensive cycles at Gamma 4.65 are growing faster, not levelling. This step will take at least six more weeks at one core, and longer if the growth goes on."
+    },
+    {
+      "experiment_id": "E0291",
+      "question": "Checker: is f* 0.27, now at Gamma 4.6 going up, crawling like the other loops there?",
+      "what_was_done": "Read its running step from the job's mirror, which is up to date because the job is still running. Kept copies of the summary and audit in the record and split the step's collisions the same way.",
+      "result": "Yes. Two cycles are done: an expensive one of about 313 thousand collisions per sphere, then a cheap one of about 22 thousand. The third cycle is at 1.85 million so far and unfinished. Sixty slow stretches have taken it from phase 0.776 to at least 0.791, though they account for only about one of the step's 143 CPU-hours. No energy gain or audit failure.",
+      "takeaway": "The state's list of cycles crawling near Gamma 4.6 and 4.65 going up now includes f* 0.27. It is not 'every loop': f* 0.33 and 0.65 passed 4.6 going up earlier."
+    }
+  ],
+  "claims_changed": [],
+  "checker_findings_answered": [
+    {
+      "finding": "'About one more 7-day job' for f* 0.33 and 'three to five' for f* 0.50 are each about one job short.",
+      "response": "Agreed. Hours are now turned into jobs only after subtracting what the running job still has, and then rounded up. That gives f* 0.33 two more jobs after the one ending tonight (about Dec 28 20:35Z), from the Dec 26 reading. For f* 0.50, a new reading this run (evidence/E0295/cycles-left-20261228.json) gives at least about six weeks from now: five or more jobs after the one just started. The state's next statement gives weeks from now with these counts."
+    },
+    {
+      "finding": "The state's list of cycles crawling near Gamma 4.6 leaves out f* 0.27, which is now crawling there too.",
+      "response": "Read today from its running mirror (evidence/E0291/f027-running-cycle-20261228.json): the third Gamma 4.6 cycle is unfinished at 1.85 million collisions per sphere, with slow stretches from phase 0.776. It is added to the list. The list is not called complete: f* 0.33 and 0.65 passed Gamma 4.6 going up earlier without such a crawl being recorded. It will be read again at its limit (Dec 29)."
+    }
+  ],
+  "questions": [],
+  "questions_closed": [],
+  "proposed_directions": [
+    {
+      "direction": "Replay the f* 0.44 overlap at Gamma 4.6 from its kept save on the type of node that ran it.",
+      "rationale": "The overlap is the nudge's only non-physical stop. A replay would show whether it is the same failure as the overlaps in the unmodified engine, and it costs one short job."
+    },
+    {
+      "direction": "Before f* 0.50 spends six or more weeks at Gamma 4.65, compare one of its expensive cycles there with the plain engine started from the same save (the comparison L0018 would make).",
+      "rationale": "The expensive cycles are growing faster at f* 0.50, and whether that is physics or the nudge is untested. One cycle of comparison from a kept save is far cheaper than the weeks left."
+    },
+    {
+      "direction": "Build the table of cost going up against coming down for the complete f* 0.57 and 0.74 loops, as was done for 0.84.",
+      "rationale": "It takes seconds, from audits already recorded, and shows whether the expensive cycles near Gamma 4.6 differ between the two ways in every loop."
+    }
+  ],
+  "budget": {
+    "cpu_hours_week": {
+      "spent": 0.01,
+      "limit": 10000,
+      "note": "From program check, which counts only written outcomes. Seven loop jobs on Hatteras use seven cores around the clock, about 1,180 CPU-hours a week: under 50%. The job that ended used about 168 CPU-hours (its 7-day limit at one core; job record evidence/E0295/hatteras-182441.json)."
+    },
+    "cpu_hours_per_run": {
+      "spent": 0.0,
+      "limit": 100,
+      "note": "Only reading scripts that take seconds ran locally."
+    }
+  },
+  "open_blockers": [
+    "B0010",
+    "B0013",
+    "B0014",
+    "B0016",
+    "B0018",
+    "B0019",
+    "B0020",
+    "B0021",
+    "B0022",
+    "B0023"
+  ],
+  "run_conditions": {
+    "scheduled_start": "2026-12-28T08:02:00Z",
+    "actual_start": "2026-12-28T08:02:13Z",
+    "ended": "2026-12-28T08:31:13Z",
+    "interruptions": [],
+    "interruptions_note": "Linux host, so pmset is not available. Most of the run was spent waiting for the f* 0.50 continuation to write its first save. No stall.",
+    "cpu_hours": 0.0,
+    "cpu_hours_note": "Local scripts only, seconds each; no simulation ran locally.",
+    "cores_available": 2,
+    "cores_note": "uptime is not available in the pod; the pod's quota is 2 cores (B0022).",
+    "disk_free_gb": {
+      "start": 34.4,
+      "end": 34.4
+    },
+    "disk_note": "df at 08:08Z: 36,907,663,360 bytes free (34.4 GiB, 36.9 decimal GB). That is under the 40 GB floor in either unit, so B0023 is carried. sequel-data holds 4.5 GB of its 15. The default of the open question was applied: carry on, with only small files kept locally.",
+    "unfinished_runs": [
+      {
+        "experiment_id": "E0291",
+        "reason": "Five nudge loops on Hatteras: f* 0.30, 0.33, 0.38 and 0.65 reach their limits about Dec 28 20:35 to 20:45Z, and f* 0.27 about Dec 29 20:29Z."
+      },
+      {
+        "experiment_id": "E0295",
+        "reason": "The f* 0.50 continuation, job 197147, started this run; its limit is about Jan 4 08:05Z."
+      },
+      {
+        "experiment_id": "E0296",
+        "reason": "The f* 0.44 continuation, job 192888; its limit is about Jan 2 14:14Z."
+      }
+    ],
+    "limits_hit": "none"
+  }
+}

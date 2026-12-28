@@ -338,6 +338,19 @@ Session summary: `sessions/2026-12-23-L0029.json`. All ten loops running, three 
 - f\* 0.74 at Gamma 1.9 (10 of 25 cycles): about 2.0 CPU hours a cycle, 1.6 times the 1.95 step (the two steps before were about 2.1 times each), still rising within the step. At 1.6 to 1.9 times a step the way down to 1.7 takes about five to eight weeks, eight to twelve with the way back up to 2.3 (`evidence/E0294-flat-price-074-2026-12-23.json`).
 - Saves, minutes since the last one at the 09:30Z sync: f\* 0.30 258, 0.33 165, 0.27 164, 0.57 124, 0.38 78, the other five under 30 (`evidence/E0294-save-gaps-2026-12-23.json`). Engine tests stopped by their 300-second limit at about 87 percent, no failure shown.
 
+### L0015 (nudge fast pass): f\* 0.50 continued past its 7-day limit at Gamma 4.65; its eighth cycle, unfinished, is already 1.8 million collisions per sphere (ran Dec 28 08:02Z, started by the service: job end)
+
+- f\* 0.50 (job 182441, A1150) at Gamma 4.65 going up: 7 of 25 cycles after 334 CPU-hours; expensive cycles 0.97, 1.01,
+  1.13 million collisions per sphere, and the eighth (expensive) at 1.80 million and unfinished; no slow stretch, save 20
+  minutes old, no energy gain or audit failure (`evidence/E0295/limit-20261228.json`, `evidence/E0295/running-cycle-20261228.json`).
+  At least about six weeks of CPU left in that step (`evidence/E0295/cycles-left-20261228.json`). Continued as job 197147
+  (`evidence/E0295/resume-check-20261228.json`).
+- Checker Dec 26 answered: job counts now subtract what the running job still has and round up (f\* 0.33 two more jobs
+  after the one ending tonight; f\* 0.50 five or more after the new one); f\* 0.27's third Gamma 4.6 cycle, read from its
+  running mirror, also crawls (1.85 million collisions per sphere so far, slow stretches from phase 0.776;
+  `evidence/E0291/f027-running-cycle-20261228.json`) and is in the state's list.
+- Summary: `sessions/2026-12-28-L0015.json`.
+
 ### L0015 (nudge fast pass): f\* 0.44 continued past its 7-day limit at Gamma 4.65, whose second cycle crawls like those at 4.6; f\* 0.50's expensive cycles grow, f\* 0.33's have levelled (ran Dec 26 14:10Z, started by the service: job end)
 
 - f\* 0.44 (job 179296, A1149) spent its whole week in the second cycle of Gamma 4.65 going up (the step after the

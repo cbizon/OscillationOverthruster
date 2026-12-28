@@ -89,7 +89,7 @@ summaries/audits/slurm logs copied to evidence/E0291/limit-20261221/). Limits ~D
 | 0.33 | **183492** | A1121 | Dec 21 20:35Z | 4.85 down, cycle 5 (4 done: 262k, 12k, 442k, 17k collisions/sphere), step 80.27 h; running cycle 487k so far (dear parity) |
 | 0.38 | **183493** | A1122 | Dec 21 20:36Z | 4.6 up restarted cycle 2, step 424.88 h = 335.70 h own (offset 89.18), phase >= 0.88885, stretch OPEN at limit, 5.52M collisions/sphere in the cycle so far |
 | 0.44 | **192888 (E0296)** | A1149 | Dec 26 14:14Z | 4.65 up second cycle (1 done), step 166.9 h, 484 saves, phase >= 0.92693, 2.63M collisions/sphere in the cycle; limit ~Jan 2 14:14Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0296-submit-044.sh AXXXX` |
-| 0.50 | **182441 (E0295)** | A1120 | Dec 21 07:52Z | 4.65 up, cycle 6; limit ~Dec 28 07:53Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
+| 0.50 | **197147 (E0295)** | A1150 | Dec 28 08:05Z | 4.65 up, running cycle 8 (7 done), step 334.18 h, 986 saves, save 20.1 min old at limit, running cycle 1.80M collisions/sphere; limit ~Jan 4 08:05Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0295-submit-050.sh AXXXX` |
 | 0.57 | (176507 COMPLETED Dec 20, A1098) | | | LOOP COMPLETE, labelled (E0297) |
 | 0.65 | **183503** | A1123 | Dec 21 20:43Z | 4.8 up, cycle 23 (22 done, cheap: 0.3k-30k), step 11.97 h |
 | 0.74 | (183505 COMPLETED Dec 22, A1126) | | | LOOP COMPLETE, labelled (E0298) |
@@ -108,7 +108,7 @@ Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (0.27 ~Dec 29 20:29Z; the four E0291 above ~Dec 28 20:35-20:45Z; 0.50 (E0295) ~Dec 28 07:53Z; 0.44 (E0296, own script) ~Jan 2 14:14Z; each end starts the line):**
+**At each 7-day limit (0.27 ~Dec 29 20:29Z; the four E0291 above ~Dec 28 20:35-20:45Z; 0.50 (E0295, job 197147) ~Jan 4 08:05Z; 0.44 (E0296, own script) ~Jan 2 14:14Z; each end starts the line):**
 continue from ITS OWN new artifact with
 `bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
 (NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
@@ -117,6 +117,21 @@ while it runs). Report the age of the checkpoint it resumes from, and
 whether a slow stretch was open at the limit.
 f* 0.27 (limit ~Dec 22 20:22Z): `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX`
 (its own Gamma list from logs/E0204-gammas-027.txt, --first-hold 50, inside-cycle saves, snapshots).
+
+## f* 0.50 at its 7-day limit at Gamma 4.65 up (Dec 28 08:02Z run, service, job 182441 TIMEOUT, A1150)
+
+evidence/E0295/limit-20261228.json (tools/l0015_limit_check.py OUT MIRROR/E0295 182441=0.50=A1150; experiment_id set to
+E0295 by hand; copies step-084-g4.65-summary/audit-20261228.json, slurm-182441-20261228.out): cancelled 07:53:19Z, step 84
+(4.65 up) 7 of 25 cycles, step 334.18 CPU-h, 986 saves, save 20.1 min old, NO slow stretch in the step, no energy gain or
+audit failure. Cycles (collisions/sphere): 188, 968k, 24.6k, 1,013k, 48.7k, 1,134k, 59.0k; running cycle 8 (dear parity)
+1,799,285 (evidence/E0295/running-cycle-20261228.json, PREV = step 83 summary). It was at 1,144,033 on Dec 26 14:15Z
+(41.4 CPU-h earlier): cycle 8 has taken ~2 days and is already 59% above cycle 6. Cycles left
+(evidence/E0295/cycles-left-20261228.json): flat 636 h, linear 878 h (both understate: built from finished cycles); if the
+running cycle ended now and later dear ones equal it, 988 h = 5.9 weeks, 5 jobs after 197147. Give weeks from now.
+Continued as job 197147 (logs/E0295-submit-20261228.log, 08:05Z); RESUMED: first save seen 08:30Z, 987 saves, +20.1 CPU-min (evidence/E0295/resume-check-20261228.json). No timer set: next job ends (four E0291 loops ~Dec 28 20:35Z) start the line.
+f* 0.27 read from its running mirror (checker Dec 26 finding 2): evidence/E0291/f027-running-cycle-20261228.json, copies in
+evidence/E0291/f027-20261228/: 4.6 up, 2 done (313k, 22k), third cycle 1,853,076 so far, step 142.64 h, 60 slow stretches
+(1.16 h) from phase 0.776 to >= 0.791, 418 saves. Added to the state's crawl list.
 
 ## f* 0.44 at its 7-day limit at Gamma 4.65 up (Dec 26 14:10Z run, service, job 179296 TIMEOUT, A1149)
 
