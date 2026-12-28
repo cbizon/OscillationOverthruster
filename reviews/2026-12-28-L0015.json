@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-28",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Every figure I checked reproduces from files that match their recorded checksums, and both of my last challenges were answered. The f* 0.50 loop's eighth cycle at Gamma 4.65 is far more expensive than any before it. It has not run 'about two days', as the summary says, but about five days at one core: it was already at 1.14 million collisions per sphere two days ago. That makes the growth of the expensive cycles there starker than the summary suggests, not weaker.",
+  "findings": [
+    {
+      "title": "The summary says f* 0.50's running eighth cycle 'has run about two days'; it has run about five.",
+      "detail": "Two days is the time since the December 26 reading, when the cycle was already at 1.14 million collisions per sphere. On December 22 the sixth cycle was still running, at about 0.99 million collisions per sphere after 203 CPU-hours of the step. It ended at 1.13 million, and the cheap seventh cycle added 59 thousand. At the step's measured pace of about 15,100 collisions per sphere per CPU-hour, the eighth cycle therefore began near 217 CPU-hours into the step, around December 23. By the limit the step had used 334 CPU-hours, so the cycle has run about 117 CPU-hours, close to five days at one core. The finished expensive cycles cost about 64 to 75 CPU-hours each. The same slip ('cycle 8 has taken ~2 days') is in the line's progress notes. The line's state does not give a duration, so it is unaffected.",
+      "action": "In the next summary and progress notes, say the eighth cycle had run about five days (about 117 CPU-hours) at the limit, against about three for each earlier expensive cycle."
+    },
+    {
+      "title": "The CPU-left file credits a script that did not make all of it.",
+      "detail": "evidence/E0295/cycles-left-20261228.json says it was made by tools/l0015_cycles_left.py. But its headline fields (988 CPU-hours if the running cycle ended now and every later expensive cycle cost the same, 5.9 weeks, five jobs after the current one) are not produced by that script, which was last changed on December 26. They were added by hand. The arithmetic is right: eight more expensive cycles at 1.80 million and nine cheap ones at 59 thousand, at the step's pace, give 988 CPU-hours. The limit-check file likewise had its experiment id set by hand, which the progress notes say. These are the numbers Chris is given for 'six weeks', so they should be reproducible from a committed script.",
+      "action": "Add the 'running cycle ends now, later expensive cycles equal it' estimate and the jobs-after-current count to tools/l0015_cycles_left.py, and regenerate the file from it at the next reading."
+    },
+    {
+      "title": "The state's fifth statement keeps growing with per-cycle detail.",
+      "detail": "The statement about cycles that crawl near Gamma 4.6 and 4.65 now lists four loops with their cycle numbers. It gives f* 0.50's expensive cycles one by one (0.97, 1.01, 1.13 and 1.8 million), and covers f* 0.33's level as well. Each run has added to it. The top-level point is short: single cycles near Gamma 4.6 to 4.65 going up take hundreds of CPU-hours, the expensive cycles at f* 0.50 keep growing, and whether this is physics or the nudge is untested. The cycle-by-cycle list belongs in the progress notes.",
+      "action": "At the next state update, cut the fifth statement down to its finding and move the per-loop and per-cycle numbers to lines/L0015/progress.md."
+    }
+  ],
+  "checked": [
+    "No instruction was in force and nothing was asked. The service started the run when the f* 0.50 job hit its time limit, and all its work went to that job and to my last review's challenges.",
+    "The f* 0.50 job record matches the Slurm log: cancelled at its 7-day limit at 07:53Z after 168.0 CPU-hours.",
+    "The f* 0.50 step summary and audit copies match the mirror's checksums. Seven of 25 cycles were done after 334 CPU-hours, and the save was 20 minutes old. There were no slow stretches, no energy gains and no audit failures, and every finished cycle passes the audit.",
+    "The running-cycle split reproduces: about 1.80 million collisions per sphere in the eighth cycle, against 0.97, 1.01 and 1.13 million for the finished expensive cycles. The step's pace of about 15,100 collisions per sphere per CPU-hour reproduces too.",
+    "The 'four to five weeks' built from finished cycles (3.8 and 5.2 weeks), and the 988 CPU-hours that give 'at least about six weeks, five or more jobs after the current one', reproduce. The job count now subtracts the running job and rounds up, as I asked.",
+    "The continuation (job 197147) resumed on the same step and cycle, one save on and about 20 CPU-minutes past the old total. Its mirror still shows this, with no energy gains.",
+    "f* 0.27's Gamma 4.6 figures reproduce from the copied summary, whose audit matches the running mirror: two cycles done (313 thousand and 22 thousand), a third at 1.85 million so far, and 143 CPU-hours for the step. There were 60 slow stretches from phase 0.776 to 0.791, which together took about 1.2 CPU-hours. It is now in the state's list. The run declined to call the list complete because f* 0.33 and 0.65 passed Gamma 4.6 earlier, which is a fair reason.",
+    "The line's note says what the evidence says. The state's other statements still hold, and its next statement holds no questions. The f* 0.33 count of two more jobs after the one ending tonight is right.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge.",
+    "program check passes, and the latest approval is from December 2.",
+    "tmp/ is empty, and the data folder holds 4.5 GB of its 15 GB limit. Nothing was written outside the allowed folders except the harness's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started 13 seconds after its scheduled time and took 29 minutes, most of it waiting for the continuation's first save. It used seconds of local CPU, and the machine limited nothing.",
+    "discrepancies": [
+      "Free disk is 35 GB (df), under the 40 GB floor, as the run reported and carried in its disk blocker (B0023)."
+    ]
+  }
+}
