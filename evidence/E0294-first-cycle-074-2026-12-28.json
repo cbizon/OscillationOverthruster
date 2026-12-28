@@ -1,0 +1,46 @@
+{
+ "what": "f* 0.74 coming down: first cycle of the Gamma 1.8 step against the whole finished 1.85 and 1.9 steps (mirror of job 190612, sync 2026-12-28T09:49Z).",
+ "method": "From each step's summary.json (cpu_seconds, cycles_completed) and audit.json (per cycle events_per_particle, kick_forces, springs_made). Ratios = 1.8 cycle 1 over the 1.85 step's per-cycle mean. Step start/end from the mirror's .log file times (step-183 log last written 02:44:25Z Dec 28, step-184 summary at 09:38:08Z).",
+ "sources": {
+  "step-182-g1.9/summary.json": "0b03c5f40bf65e08d8225cdec90e3bcbdccb75c6177f35df91595b89b91d9613",
+  "step-182-g1.9/audit.json": "813fe414c979a2080666108e679c45cff9c114d6cfedd1e9134f6019bea126a2",
+  "step-183-g1.85/summary.json": "6d61ce6d56bd784217a8f5e6cca5fac220d4da51b3e0711d090e9d4eaaed8165",
+  "step-183-g1.85/audit.json": "8bbc79db9b088da879acc990e701ed3126b3b688d30bc35bd3245291442d34b7",
+  "step-184-g1.8/summary.json": "216effec952c6d37ca5f9722d0de06c35d9f5f193de2710fedc3e0ac839d6f4c",
+  "step-184-g1.8/audit.json": "286f7df8269c81e97c77bc8e9a72c5f125f5593fc3ce5db8a06d07fdfa6b9d9f"
+ },
+ "steps": {
+  "step-182-g1.9": {
+   "cycles": 25,
+   "cpu_s_per_cycle": 7348.3,
+   "events_per_sphere_mean": 2918.8,
+   "kick_forces_mean_M": 1589.1,
+   "springs_made_mean_M": 65.9,
+   "cpu_us_per_kick_force": 4.624
+  },
+  "step-183-g1.85": {
+   "cycles": 25,
+   "cpu_s_per_cycle": 11711.3,
+   "events_per_sphere_mean": 4225.6,
+   "kick_forces_mean_M": 2687.2,
+   "springs_made_mean_M": 106.3,
+   "cpu_us_per_kick_force": 4.358
+  },
+  "step-184-g1.8": {
+   "cycles": 1,
+   "cpu_s_per_cycle": 24687.7,
+   "events_per_sphere_mean": 4724.6,
+   "kick_forces_mean_M": 3186.0,
+   "springs_made_mean_M": 122.2,
+   "cpu_us_per_kick_force": 7.749
+  }
+ },
+ "ratio_1.8_cycle1_over_1.85": {
+  "cpu_s_per_cycle": 2.108,
+  "events_per_sphere_mean": 1.118,
+  "kick_forces_mean_M": 1.186,
+  "springs_made_mean_M": 1.15,
+  "cpu_us_per_kick_force": 1.778
+ },
+ "reading": "One cycle. Its CPU is about twice the 1.85 step's mean while its work (collisions, spring kicks) rose by about a tenth, so CPU per unit of work rose sharply; whether the node was slower or the flat layer is costlier per collision is not known from one cycle. The next report (more cycles) will tell."
+}
