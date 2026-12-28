@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-28",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Every figure I checked reproduces from the run's own scripts, using copies that match the cluster mirror's checksums, and all three of my morning challenges were answered properly. One wording overstates. The run says the f* 0.50 step at Gamma 4.65 needs 'at least about six and a half weeks'. That is not a floor: it assumes every later expensive cycle costs as much as the running eighth one, which is already about 1.7 times any finished one. If later expensive cycles fall back to their earlier size, the same file gives about 3.8 weeks.",
+  "findings": [
+    {
+      "title": "'At least about six and a half weeks' for f* 0.50's Gamma 4.65 step is one scenario, not a lower bound.",
+      "detail": "The 6.47 weeks (1,086 CPU-hours) in evidence/E0295/cycles-left-20261228b.json is the 'running cycle ends now' estimate. It assumes all eight later expensive cycles each cost what the eighth has cost so far, 1.98 million collisions per sphere. The three finished expensive cycles cost 0.97, 1.01 and 1.13 million. The same file's 'flat' estimate is 637 CPU-hours, about 3.8 weeks. It credits the running cycle with what it has done and lets later expensive cycles cost what the last finished one did. That is the lower of the run's scenarios. The script's own description says correctly what each estimate assumes, but the summary's experiment result, the line's next and PROGRAM.md all say 'at least'. My morning review let 'at least about six weeks' pass in the same way. The direction of the error is the safe one for planning, but it is still stated as a bound it is not.",
+      "action": "In the next state, next and summary, give f* 0.50's time left as a range with its assumptions. About 3.8 weeks if later expensive cycles go back to the size of the finished ones, about 6.5 if they equal the eighth, and more if they keep growing."
+    },
+    {
+      "title": "The run's records were committed about twelve minutes after the end time it recorded.",
+      "detail": "run_conditions gives the end as 21:18:27Z, but the commit holding the summary and ledger records is from 21:30:26Z. The run still finished well within its 120-minute limit, so this costs nothing. It means only that 'ended' marks the last reading, not the end of the run.",
+      "action": "Record 'ended' after the final commit, or say what it marks."
+    }
+  ],
+  "checked": [
+    "No instruction was in force and nothing was asked. The service started the run when four jobs hit their 7-day limit, and all the work went to those jobs, to the f* 0.50 reading and to my morning challenges.",
+    "The four ended jobs' records show TIMEOUT at 168.0 CPU-hours each, as the summary says.",
+    "The summaries and energy audits for f* 0.30, 0.33, 0.38 and 0.65 copied into the evidence match the mirror's checksums. The same holds for f* 0.50's copied summary and audit against the checksums in its running-cycle file.",
+    "Rerunning the running-cycle script on those copies gives the same running cycles: 8.39 million collisions per sphere for f* 0.38, 8.14 million for f* 0.30, 364 thousand for f* 0.33, 137 thousand for f* 0.65 and 1.98 million for f* 0.50.",
+    "Rerunning the CPU-left script gives the same estimates: 213 to 287 CPU-hours for f* 0.33, 61 to 73 for f* 0.65, and 637, 879 and 1,086 for f* 0.50. It also reproduces the morning's hand-made 988 CPU-hours, so my second morning challenge is resolved.",
+    "f* 0.65's step costs coming down reproduce from the mirror: 2.3, 5.6, 15.8 and 53.6 CPU-hours at Gamma 4.85, 4.8, 4.75 and 4.7. The loop did reach Gamma 7.0.",
+    "The phase reached in the f* 0.38 and 0.30 Gamma 4.6 cycles (0.942 and 0.953, up from 0.889 and 0.913) matches the limit files. 'About a week more each at this pace' is the right arithmetic, and it is labelled as a guide, not a forecast.",
+    "All four continuations resumed in the same step and cycle with one more save, and the mirror now shows each about a third of a CPU-hour further on still. There are no energy gains or audit failures in any loop.",
+    "The eighth cycle's duration was corrected to about five days (about 130 CPU-hours by the evening) in the summary and progress notes, as I asked.",
+    "The state's crawl statement was cut to its finding. The state has six statements and its next holds no questions. The line's note says what the evidence says.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge.",
+    "program check passes, and the latest approval is from December 2.",
+    "tmp/ is empty, and the data folder holds 4.5 GB of its 15 GB limit. Nothing was written outside the allowed folders except the harness's and uv's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started 13 seconds after its scheduled time and finished well inside its limit. It continued all four loops and checked each one resumed. It used seconds of local CPU, and the machine limited nothing.",
+    "discrepancies": [
+      "Free disk is 35.9 billion bytes (about 33.4 GiB), under the 40 GB floor, as the run reported and carried in its disk blocker (B0023). The run gave its disk figures in GiB, which it said in its note.",
+      "The recorded end, 21:18Z, comes before the run's final commit at 21:30Z."
+    ]
+  }
+}
