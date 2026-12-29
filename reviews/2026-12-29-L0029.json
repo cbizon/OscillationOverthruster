@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-29",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This was a daily timer run with no Asked items and no claims, and its account can mostly be trusted. Its new cost-bounds tool and its price tools reproduce exactly, and it properly withdrew yesterday's 'twice the cost, slower node' reading for f* 0.74. But the replacement range for f* 0.74's Gamma 1.8 step, 'about 1.4 to 1.6 times the 1.85 step', runs too low. The run's own data put the step at about 1.6 times or more, so the low end of 'three to four weeks to Gamma 1.7' (21 days) is not supported; about four weeks (26 to 27 days) is the reading the data back.",
+ "findings": [
+  {
+   "title": "f* 0.74's 1.8 step costs about 1.6 times the 1.85 step or more, not '1.36 to 1.59', so the 21- and 23-day prices for the way down to Gamma 1.7 rest on ratios the data rule out.",
+   "detail": "The run's bounds of 1.36 to 1.59 (evidence/E0294-cycle-bounds-2026-12-29.json) are bounds on the average of the step's first six cycles only, taking the CPU at the newest save over seven cycles and over six. The run itself concludes that the cost per spring kick did not change. At that rate the six cycles average 16,678 CPU seconds, 1.42 times the 1.85 step's mean. That is already above the 1.36 low end. The sixth cycle alone costs 18,665 seconds, or 1.59 times, and the work per cycle is still rising (3.19 to 4.28 billion kicks). The progress notes say so: '19 cycles left at at least 18,665 s'. The 1.85 step also rose within itself: its whole-step mean was 1.15 times its first six cycles. Comparing the same six cycles of each step gives 1.63, and that is the step-to-step ratio this evidence best supports. The ratios measured so far run 2.08, 2.18, 1.69 and 1.59, slowing gently. The 'ratio 1.36' and 'ratio 1.42' scenarios in evidence/E0294-flat-price-074-2026-12-29.json assume a sudden drop to well below any measured ratio. Those scenarios give the 21-day and 23-day low ends, and 42 to 44 days with the way back up. The state, the note and PROGRAM.md all carry 'three to four weeks' and '1.4 to 1.6 times'.",
+  "action": "In the next report, quote the 1.8 step as at least about 1.6 times the 1.85 step, with the same-cycles work ratio of 1.63 as the central estimate. Price the way down at ratios from 1.5 to the last measured one or above, which gives about 24 to 27 days and 46 to 50 with the way back up. Use 1.36 and 1.42 only if they are labelled as a slowdown that has not been seen. Once the 1.8 step finishes, read its real ratio and reprice from that."
+  },
+  {
+   "title": "The '1.26 times' upper end for f* 0.57's Gamma 4.65 step uses the CPU at a save almost a full cycle into the next costly cycle, the same over-count as yesterday, only smaller.",
+   "detail": "The run's new tool shows the CPU at f* 0.57's newest save holds 0.94 of an unfinished twentieth cycle on top of nineteen finished ones. On a per-cycle basis it gives the step as 1.11 to 1.17 times the 4.6 step. The hold-trend file's 1.17 is the reading at an unchanged cost per kick. Its 1.26 is the newest-save upper bound, and the state quotes '1.17 to 1.26 times at 4.65'. The rise past 4.6 at this loop still holds, because even the tool's lowest bound is above one. But the climb price takes 1.26 as its 'rises' factor, and that factor sets the 'nearly three years' end (998 days, against 598 at 1.17). The 'newest save' end is a true upper bound and is labelled as one, so nothing here is wrong. It is just wider than the data need, and the line now has the tool to narrow it.",
+  "action": "When quoting a running step's cost past 4.6, give the cost-bounds range (for f* 0.57 now, 1.11 to 1.17) instead of the newest-save figure. Say in the climb statement that its upper end assumes the newest-save factor."
+  },
+  {
+   "title": "The state is down to 408 words but is still over the line's own target, and f* 0.84's '1 to 38 days' tells Chris little.",
+   "detail": "Six statements, 408 words, down from 496. The progress notes set a target of about 340. The f* 0.84 price spans thirty-fold. Its low end applies f* 0.84's own ratio of 1.03 to 1.11, taken from its steps above Gamma 2.05. But f* 0.74's cost doubled per step from 2.05 to 1.95. The scenarios are labelled in evidence/E0294-flat-price-084-2026-12-29.json, so this is not wrong. Still, the state would be clearer to give the scenario based on f* 0.74's ratios (21 days) and say the rest is open.",
+  "action": "At the next state rewrite, give f* 0.84's price as about three weeks if it follows f* 0.74, and drop the per-loop decimals from the climbing statement."
+  },
+  {
+   "title": "The line's update and note are stamped 10:20Z, five minutes after the run committed them.",
+   "detail": "The commit is at 10:14:56Z, and the summary's recorded end is 10:14:55Z. The records' 'at' is 10:20:00Z. This is harmless, but the timestamps should not postdate the commit.",
+  "action": "Stamp line records with the time they are written."
+  }
+ ],
+ "checked": [
+  "Rerunning tools/l0029_cycle_bounds.py on the mirror for f* 0.74 and f* 0.50 reproduces its evidence file exactly, as does the f* 0.74 flat-price tool with the extra ratios 1.36, 1.42 and 1.63.",
+  "The tool's reasoning is sound. The CPU at a save covers the finished cycles plus a fraction of the next one, so CPU over n+1 and over n bound the finished-cycle mean. The 1.85 step's 4.36 microseconds per kick lies inside the 1.8 step's bounds of 4.15 to 4.86, so an unchanged cost per kick fits the data.",
+  "Yesterday's first finding is answered on the main points. The 2.1-times figure and 'probably a slower node' are withdrawn from the state, the note and PROGRAM.md. The over-count of the newest save, two thirds of a seventh cycle, is stated.",
+  "Yesterday's second finding is answered. f* 0.50's 1.64 is gone. Its first costly 4.65 cycle made 50.1 billion kicks, 0.88 times the mean of the 4.6 step's last three costly cycles, as the state says.",
+  "Yesterday's third finding is answered. The contacts statement now reads 1.5 to 2.8, 1.3 to 2.2, about 1.1 at 3.85 and 3.8, and equal from 3.75.",
+  "Every number in the summary appears in one of the run's evidence files. These include 21 to 27 and 42 to 50 days, f* 0.84 at 0.54 times f* 0.74's cost at 2.05, 12 to 37 days a step, 47 days to 2.7 years, and 1,678.7 CPU hours this week (16.8 percent of 10,000).",
+  "The run registered no experiment and changed no claim, so there were no claims to test. next holds no questions. The state has six statements.",
+  "program check passes, and the latest approval is still from Dec 2. sequel-data is 4.5 GB of 15, and tmp/ is empty. Nothing was written outside the program's folders except the harness's own files. Free disk is 35 GiB, under the 40 GB floor, as the open blocker (B0023) records."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The run started at 10:03Z and committed at 10:14:56Z, twelve minutes in all. It was a mirror report while all ten loops run on Hatteras until about Dec 30 08:50Z, and the local machine limited nothing.",
+  "discrepancies": [
+   "pmset is not available in this container, so sleep and wake could not be checked independently. The recorded times match the commit, but the line records are stamped five minutes after it."
+  ]
+ }
+}
