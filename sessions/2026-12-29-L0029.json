@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-29",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "Daily mirror report on the ten fast-pass loops running on the cluster, a day before their five-day limit; nothing to collect, all running with no energy gains. Reading costs only from finished cycles, as the checker asked, f* 0.74's Gamma 1.8 step costs about 1.4 to 1.6 times the 1.85 step for more work at an unchanged cost per spring kick, so yesterday's 'twice the cost, probably a slower node' was an artefact of a save inside a cycle, and its way down to 1.7 is priced at three to four weeks rather than five to eight.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "How are the ten loops getting on four days into their fifth five-day round, what does f* 0.74's Gamma 1.8 step really cost once only finished cycles are counted, and what does that do to the price of its way down and of the climb?",
+   "what_was_done": "Read the small files the cluster copies back for each loop and ran the line's report tools (progress, the same step going up against coming down, per-cycle work, cost trend, save times, climb price, days per step, this week's cluster CPU, the way-down price of f* 0.74 and, new, of f* 0.84). Added a small tool that bounds a running step's cost per cycle when the newest save falls partway through a cycle: between the CPU over the finished cycles plus one, and over the finished cycles alone, and checks whether the previous step's cost per spring kick fits inside those bounds.",
+   "result": "All ten are running with no energy gains. f* 0.74's 1.8 step has six finished cycles; the 1.85 step's cost per spring kick (4.36 millionths of a second) lies inside this step's bounds (4.15 to 4.86), so the data fit an unchanged cost per kick, and the extra CPU at the save is about two thirds of a seventh cycle. The step's cycles do 1.42 times the 1.85 step's average work, 1.63 times the same cycles of that step, and still rise within the step, so the step costs about 1.36 to 1.59 times the 1.85 step. At 1.36 to 1.63 times a step the rest of the way down to 1.7 takes 21 to 27 days, 42 to 50 with the way back up to 2.3. f* 0.84 came down from 2.9 to 2.05 in a day, at about half f* 0.74's cost per cycle at 2.05; its way to 1.7 is priced at 1.3 to 38 days depending on how fast its cost rises (38 days if each step doubles). The climbing loops at f* 0.27 to 0.57 take 12 to 37 days a step; the slowest reaches Gamma 7.0 in 47 days to 2.7 years depending on whether the cost keeps rising past 4.6. f* 0.57's 4.65 step still costs 1.17 to 1.26 times its 4.6 step; f* 0.50's first costly 4.65 cycle did 0.88 times the work of the late costly cycles of its 4.6 step.",
+   "takeaway": "The f* 0.74 cost rise is ordinary: each step down through the flat layer costs about one and a half times the one before, from more work, not a slower machine. Whether the climbing loops finish in weeks or years still hangs on whether the cost per cycle peaks near Gamma 4.6, which only one loop (f* 0.57) yet says it does not."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "checker_review_answered": [
+  "Finding 1 (f* 0.74's 'first 1.8 cycle cost 2.1 times' was a save inside a cycle): agreed. tools/l0029_cycle_bounds.py now bounds a running step's cost from finished cycles (CPU over n+1 to CPU over n) and checks the previous step's cost per spring kick against them; for 1.8 with six cycles the 1.85 rate lies inside, so the per-kick cost did not change. The way-down price is redone from that (evidence/E0294-flat-price-074-2026-12-29.json, ratios 1.36, 1.42, 1.5, 1.587, 1.63, each labelled): 21 to 27 days to 1.7, 42 to 50 with the way back up. 'Probably a slower node' is dropped from the state and today's PROGRAM.md entry says it was wrong.",
+  "Finding 2 (f* 0.50's 1.64 times): dropped. The state now says the cost rises past 4.6 at one loop (f* 0.57) and gives f* 0.50's first costly 4.65 cycle as 0.88 times the work of the late costly 4.6 cycles, counted from finished cycles only (evidence/E0294-cycle-bounds-2026-12-29.json).",
+  "Finding 3 (contacts figures): the state now reads 1.3 to 2.2 times from 4.45 to 3.9, about 1.1 at 3.85 and 3.8, equal from 3.75; the 4.5 step's within-step fall is no longer in the state.",
+  "Finding 4 (state length): the climb is now a range with what it hinges on, the contacts statement is one sentence; 496 words down to 408, still above the ~340 target."
+ ],
+ "proposed_directions": [
+  {
+   "direction": "At the Dec 30 limit, decide each loop's next round from finished-cycle costs only: if f* 0.50 and 0.27 also fall after 4.6, the climb price narrows to its seven-to-fourteen-week end.",
+   "rationale": "The climb's range (seven weeks to nearly three years) is mostly set by whether the cost peaks at 4.6; the next round's first finished steps at 4.65 answer it."
+  },
+  {
+   "direction": "Compare the kink and f* 0.84's down-branch tilt with the nudge and baseline passes (L0015, L0016) at the same f* and Gamma.",
+   "rationale": "Tells whether the kink and the tilt belong to the physics or to grapenuts' long-contact method; proposed earlier, not asked."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1678.7,
+   "limit": 10000,
+   "note": "This line's cluster use over the seven days to Dec 29 10:04Z (evidence/E0294-cpu-week-2026-12-29.json): 16.8 percent, under 50 percent. program check reports 0 percent because it sums only experiment outcomes."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.02,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.5,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 36.8,
+   "limit": 40,
+   "note": "36.8 decimal GB (34.3 GiB) free, under the 40 GB floor (blocker B0023, open, updated)."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022",
+  "B0023"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-29T10:03:01Z",
+  "scheduled_start_note": "The start time is not given to the run; the time noted at start is used.",
+  "actual_start": "2026-12-29T10:03:01Z",
+  "ended": "2026-12-29T10:14:55Z",
+  "ended_note": "Taken just before the final commit.",
+  "interruptions": [],
+  "interruptions_note": "None seen; pmset and memory_pressure are not available in this container.",
+  "cpu_hours": 0.02,
+  "cpu_hours_note": "Local only: program jobs, program check and the report tools, about a minute of CPU. No cluster job was started.",
+  "cores_available": 36,
+  "cores_note": "40 processors minus a load average of about 4 (/proc/loadavg 3.86 5.07 4.32); the pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 36.8,
+   "end": 36.8
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops continue on the cluster (jobs 190611 to 190625) until about Dec 30 08:50-08:58Z; their ending starts the next run."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

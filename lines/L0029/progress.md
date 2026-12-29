@@ -824,6 +824,43 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
     the state. State 496 words: over target; trim next update.
   - B0023 update: 36.9 GB = 34.4 GiB free. Timer Dec 29 ~09:50Z.
 
+- Dec 29 10:03Z run (service timer, daily report; summary
+  sessions/2026-12-29-L0029.json): all ten RUNNING (~4 days in). Sync
+  10:04Z. Reports 2026-12-29: progress, up-down, hold-trend, save-snapshot +
+  save-gaps, climb-price, step-days, cpu-week (1,678.7 h, 16.8%),
+  step-cycles-074 (1.85, 1.8), step-cycles-084 (2.15, 2.1, 2.05),
+  flat-price-074 (extra 1.36 1.42 1.63), flat-price-084 (new; extra 1.5 1.81
+  2.0), and new cycle-bounds (tools/l0029_cycle_bounds.py OUT JOB PREV RUN ...).
+  - Checker Dec 28 #1: the 24,688 s "first 1.8 cycle" was CPU to a save inside
+    cycle 2. cycle_bounds: 1.8 with 6 cycles, 111,506.6 s; per-cycle 15,929 to
+    18,584 (n+1 / n); CPU per kick bounds 4.146-4.856 us contain 1.85's 4.358
+    -> unchanged per-kick cost; at 4.358 the remainder is 0.67 of cycle 7.
+    Work: 1.42 x 1.85's mean kicks, 1.63 x 1.85's same cycles 1-6; cycles
+    still rising (3.19 -> 4.28 G kicks). Step ratio bounds 1.36-1.587.
+    "Slower node" dropped. Price to 1.7 / with up: r 1.36 21.3/42.4 d; 1.42
+    22.6/43.9; 1.5 24.3/46.1; 1.587 (newest-save) 26.2/48.4; 1.63 27.1/49.6.
+    19 cycles left in 1.8 at >= 18,665 s (newest cycle) -> >= 4.1 days.
+  - Checker #2: f* 0.50's 1.64 dropped. 4.65 has 3 cycles (cheap 0.03 G
+    kicks, costly 50.07 G, cheap 4.38 G); costly 50.07 = 0.882 x mean of 4.6's
+    last three costly (54.95, 57.26, 58.11). No sign yet of a rise past 4.6.
+    f* 0.57 4.65 c19: 1.17 (prev-rate) to 1.26 (newest save) x 4.6, balanced.
+  - Checker #3, #4: contacts statement shortened (1.5-2.8 at 4.65-4.5; 1.3-2.2
+    4.45-3.9; ~1.1 at 3.85, 3.8; equal from 3.75); climb as a range. State
+    408 words (from 496); target ~340.
+  - 0.84 down: 2.9 -> 2.05 in a day (running 2.05 c9, 516.6 s/cycle; 0.74 at
+    2.05 was 962.7, so 0.54 x). Step-to-step 2.4..2.05: 1.08, 1.13, 1.2, 1.13,
+    1.34, 0.96, 1.11. 179 holds done. Price to 1.7 / with up: last 1.11
+    1.7/3.7 d; 1.5 7.3/12.7; 1.81 (geometric mean of 0.74's ratios 2.05->1.8)
+    21.0/33.1; 2.0 38.1/57.6.
+  - Climbing: 0.65 4.75 c5; 0.57 4.65 c19; 0.50 4.65 c3; 0.44 4.85 c10; 0.38
+    4.6 c14; 0.33 4.6 c7; 0.30 4.6 c7; 0.27 4.6 c2. Days/step (newest
+    save/prev-rate): 0.57 12.7/11.7, 0.50 24.5/16.5, 0.38 25.9/17.0, 0.33
+    37.3/23.6, 0.30 26.6/21.0, 0.27 21.1/14.8. Climb, longest loop days
+    (newest/prev-rate): low 68.5/47.5, flat465 99.1/66.5, plateau46
+    290.4/185.1, mid 325.0/203.0, high 998.2/598.0.
+  - B0023 update: 36.8 GB = 34.3 GiB free. No timer set: the jobs' end
+    (Dec 30 ~08:50Z) starts the next run.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 fifth round (submitted 08:50-08:57Z Dec 25, 5-day limit, 8G, 1 CPU;
@@ -849,15 +886,17 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Daily timer (Dec 29 ~09:50Z): mirror report (progress, up-down,
-   step-cycles-074 step-184-g1.8 (CPU per kick: back to ~4.4 us or still
-   ~7.7?), first-cycle style check, step-cycles-084 for the newest down steps, hold-trend, save-snapshot + save-gaps,
-   climb-price + step-days, cpu-week). Band variance only at the limit.
-   Keep the state's climbing-cost statement current (checker Dec 26).
-2. f* 0.74 1.8 step (~7 days at its first-cycle cost): reprice daily with flat_price (extra ratios
-   1.5, the measured one, the mean of the last two finished). Give the price
-   as a range including the two-step mean (checker Dec 24 finding 1), each
-   end labelled with the ratio it was computed at (checker Dec 25 #2).
+1. After the Dec 30 continuation, set a daily timer for the mirror report
+   (progress, up-down, step-cycles-074/084, hold-trend, save-snapshot +
+   save-gaps, climb-price + step-days, cpu-week, cycle-bounds for 0.74 and the
+   slow climbers). Read a running step's cost only from finished cycles:
+   cycle_bounds (n+1 / n) and the previous step's CPU per kick; never one
+   cycle's save CPU as a per-cycle cost (checker Dec 28). Band variance only
+   at the limit. Keep the state's climbing-cost statement current.
+2. f* 0.74 1.8 step (>= 4 days left): reprice daily with flat_price (extra
+   ratios: the cycle-bounds low end, 1.5, the same-cycles work ratio), each
+   end labelled with its ratio. f* 0.84 entering the flat layer: flat_price
+   0.84 with 1.5, 1.81 (0.74's geometric mean), 2.0.
    Audit: blocker only if springs-counted leftover grows faster than cost or
    any gain appears.
 3. Dec 30 limit (~08:50-08:58Z; jobs' end starts the run): collect, continue
@@ -877,7 +916,7 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    slow stretch (Dec 27; default keep 25 cycles; the Dec 7 duplicate closed Dec 28). Don't re-ask either. Earlier defaults still applied: 25 cycles a step; say "Gamma
    step"/"step" in this line.
 6. Budget: quote the check's figure and the line's own job CPU (outcomes
-   only count). Keep the state near 340 words (Dec 28 update was 496: trim). Engine tests only when engine
+   only count). Keep the state near 340 words (Dec 29 update was 408). Engine tests only when engine
    or ramp code changes.
 
 ## Notes
