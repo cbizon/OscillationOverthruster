@@ -84,7 +84,7 @@ summaries/audits/slurm logs copied to evidence/E0291/limit-20261221/). Limits ~D
 
 | f* | job | input | started | where it starts |
 |---|---|---|---|---|
-| 0.27 | **185166** | A1127 | Dec 22 20:29Z | 4.6 up, cycle 1 (0 done), step 11.80 h, 35 saves, save 9.3 min old at limit; limit ~Dec 29 20:29Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX` |
+| 0.27 | **199839** | A1155 | Dec 29 20:44Z | 4.6 up, third cycle (2 done: 313k, 22k), running cycle 2.43M collisions/sphere, step 178.92 h, 521 saves, save 5.3 min old at limit, 103 stretches (none open), phase >= 0.8036; limit ~Jan 5 20:44Z; continue with `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX` |
 | 0.30 | **198869** | A1154 | Dec 28 20:52Z | 4.6 up, third cycle (index 2), step 508.96 h, phase >= 0.95346, 1,419 stretches (none open at limit), 8.14M collisions/sphere in that cycle so far; limit ~Jan 4 20:53Z |
 | 0.33 | **198863** | A1151 | Dec 28 20:50Z | 4.85 down, cycle 15 (14 done; dear 262k-586k, cheap 12k-31k), step 247.31 h, running cycle 364k (dear parity); 213-287 h left: one job after this one; limit ~Jan 4 20:50Z |
 | 0.38 | **198865** | A1152 | Dec 28 20:51Z | 4.6 up restarted cycle 2, step 592.04 h = 502.86 h own (offset 89.18), phase >= 0.94203, stretch OPEN at limit, 8.39M collisions/sphere in the cycle so far; limit ~Jan 4 20:51Z |
@@ -108,7 +108,7 @@ Restarted cycle own cost = step CPU minus 155.744 (0.44) / 151.835 (0.50) /
 89.180 (0.38) h; see the section above. E0288 (i) (carried into E0291) falsified for a loop if a
 restarted cycle passes 300 CPU-h unfinished.
 
-**At each 7-day limit (0.27 ~Dec 29 20:29Z; the four E0291 above ~Dec 28 20:35-20:45Z; 0.50 (E0295, job 197147) ~Jan 4 08:05Z; 0.44 (E0296, own script) ~Jan 2 14:14Z; each end starts the line):**
+**At each 7-day limit (0.27 ~Jan 5 20:44Z; the four E0291 above ~Jan 4 20:50Z; 0.50 (E0295, job 197147) ~Jan 4 08:05Z; 0.44 (E0296, own script) ~Jan 2 14:14Z; each end starts the line):**
 continue from ITS OWN new artifact with
 `bash ~/Projects/experiments/sequel-data/logs/E0291-submit.sh F=AXXXX ...`
 (NOT E0288-submit.sh: it has no snapshots), one submit after another (2.5-7
@@ -117,6 +117,21 @@ while it runs). Report the age of the checkpoint it resumes from, and
 whether a slow stretch was open at the limit.
 f* 0.27 (limit ~Dec 22 20:22Z): `bash ~/Projects/experiments/sequel-data/logs/E0291-submit-027.sh AXXXX`
 (its own Gamma list from logs/E0204-gammas-027.txt, --first-hold 50, inside-cycle saves, snapshots).
+
+## f* 0.27 at its 7-day limit (Dec 29 20:41Z run, service, job 185166 TIMEOUT, A1155)
+
+evidence/E0291/limit-20261229-027.json (tools/l0015_limit_check.py OUT MIRROR/E0291 185166=0.27=A1155), copies in
+evidence/E0291/limit-20261229-027/ (step 71 summary+audit, step 70 summary, slurm log): cancelled 20:29:47Z, step 71 (4.6 up),
+2 of 25 cycles, step 178.92 CPU-h, 521 saves, save 5.3 min old, 103 slow stretches, none open, no energy gain or audit failure.
+Running third cycle 2,433,476 collisions/sphere (1,853,076 on Dec 28 at 142.64 h; cycles 1-2: 313,036 and 22,294)
+(evidence/E0291/f027-running-cycle-20261229.json). Phase (max end/reached phase of slow_episodes in cycle index 2; NOTE the
+summary field is `slow_episodes`) 0.7910 -> 0.8036 in 36.3 CPU-h = 0.058/week; 565 h (3.4 weeks) to phase 1 at that pace
+(evidence/E0291/f027-pace-20261229.json, inline script). Continued as job 199839 (logs/E0291-submit-20261229-027.log, 20:44Z).
+RESUMED: first save 21:06:11Z, 522 saves, 179.261 h (+0.343 h), same step and cycle (evidence/E0291/resume-check-20261229-027.json).
+Checker Dec 28 (second) answered: (1) f* 0.50 time left now a range: ~3.8 weeks (flat, 637 h), ~6.5 (running-ends-now,
+1,086 h), more if growing; never "at least". (2) run_conditions 'ended' recorded after the final commit.
+Disk: 54,514,688,000 bytes free at 20:45Z, above the floor; B0023 resolved (reopen if it falls again).
+No timer set: next job end (0.44 E0296, ~Jan 2 14:14Z) starts the line.
 
 ## Four loops at their 7-day limits (Dec 28 20:47Z run, service, jobs 183492/183493/183503/183508 TIMEOUT, A1151-A1154)
 
@@ -143,7 +158,7 @@ energy gain or audit failure. Continued with E0291-submit.sh as 198863 (0.33), 1
   jobs-after-current counts itself (LABEL=CYCLES[:JOB_H_LEFT]); it reproduces the morning's hand-made 988.2 h from
   evidence/E0295/running-cycle-20261228.json. Finding 3: state's crawl statement cut to its finding; per-cycle
   numbers live here.
-No timer set: next job end (0.27, 185166, ~Dec 29 20:29Z) starts the line.
+No timer set: next job end (0.27, 185166, ~Dec 29 20:29Z) started the line (done, see above).
 
 ## f* 0.50 at its 7-day limit at Gamma 4.65 up (Dec 28 08:02Z run, service, job 182441 TIMEOUT, A1150)
 

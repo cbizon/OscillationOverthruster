@@ -1,0 +1,98 @@
+{
+ "date": "2026-12-29",
+ "line_id": "L0015",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The f* 0.27 nudge loop reached its 7-day limit, which started this run. It was continued from a save 5 minutes old, and the new job was seen picking up from it. The loop's third cycle at Gamma 4.6 going up is still unfinished at 2.4 million collisions per sphere, about eight times the step's first expensive cycle. Nothing new about the patterns.",
+ "experiments": [
+  {
+   "experiment_id": "E0291",
+   "question": "Where did the f* 0.27 loop stand at its 7-day limit, did its continuation pick up from its save, and how fast is its long Gamma 4.6 cycle moving?",
+   "what_was_done": "Read the running step from the job's cluster output and kept copies of its summary, energy audit, the previous step's summary and the job log in the record. Split the step's collisions into its finished cycles and the running one. Measured how far the running cycle got between the Dec 28 reading and the limit. Continued the loop as a new 7-day job and checked its first save.",
+   "result": "The job stopped at 20:29Z in the Gamma 4.6 step going up, with two of 25 cycles done, about 179 CPU-hours spent in the step, a save 5.3 minutes old, 103 slow stretches and none open, and no energy gain or energy-audit failure (evidence/E0291/limit-20261229-027.json). The running third cycle is at 2.43 million collisions per sphere (1.85 million on Dec 28; the first cycle took 0.31 million and the second, cheap one 0.02 million) (evidence/E0291/f027-running-cycle-20261229.json). The furthest point it has reached went from 0.791 to at least 0.804 of the cycle in 36 CPU-hours, about 0.06 of a cycle a week; at that pace the cycle would end in about 3.4 weeks, with 22 cycles of the step still to run after it (evidence/E0291/f027-pace-20261229.json). The new job (199839) wrote its first save at 21:06Z in the same step and cycle, one save on and about 0.34 CPU-hours further (evidence/E0291/resume-check-20261229-027.json).",
+   "takeaway": "f* 0.27 now crawls at Gamma 4.6 like f* 0.30 and 0.38 did: one cycle taking weeks. Its pace is the slowest of the three, and the number is only a guide, since the pace along a cycle has varied about threefold between readings."
+  }
+ ],
+ "claims_changed": [],
+ "checker_findings_answered": [
+  {
+   "finding": "'At least about six and a half weeks' for f* 0.50's Gamma 4.65 step is one scenario, not a lower bound.",
+   "response": "Agreed. The line's next now gives a range with its assumptions: about 3.8 weeks if the later expensive cycles go back to the size of the finished ones, about 6.5 weeks if they equal the running eighth cycle (already about 1.7 times any finished one), and more if they keep growing (evidence/E0295/cycles-left-20261228b.json). PROGRAM.md's section for this run says the same."
+  },
+  {
+   "finding": "The run's records were committed about twelve minutes after the end time it recorded.",
+   "response": "This run's 'ended' is taken after the final commit of the summary and records; a later commit that only fixes this time is not counted."
+  }
+ ],
+ "questions": [],
+ "questions_closed": [],
+ "proposed_directions": [
+  {
+   "direction": "Before f* 0.50 spends four to seven weeks at Gamma 4.65, compare one of its expensive cycles there with the plain engine started from the same save (the comparison L0018 would make).",
+   "rationale": "Single cycles near Gamma 4.6 and 4.65 now take weeks in four loops (f* 0.27, 0.30, 0.38, 0.50), and whether that is physics or the nudge is untested. One cycle of comparison from a kept save is far cheaper than the weeks left."
+  },
+  {
+   "direction": "Replay the f* 0.44 overlap at Gamma 4.6 from its kept save on the type of node that ran it.",
+   "rationale": "The overlap is the nudge's only non-physical stop. A replay would show whether it is the same failure as the overlaps in the unmodified engine, and it costs one short job."
+  },
+  {
+   "direction": "Build the table of cost going up against coming down for the complete f* 0.57 and 0.74 loops, as was done for 0.84.",
+   "rationale": "It takes seconds, from audits already recorded, and shows whether the expensive cycles near Gamma 4.6 differ between the two ways in every loop."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 0.01,
+   "limit": 10000,
+   "note": "From program check, which counts only written outcomes. Seven loop jobs on Hatteras use seven cores around the clock, about 1,180 CPU-hours a week: under 50%. The job that ended used 168.0 CPU-hours (job record evidence/E0291/hatteras-185166.json)."
+  },
+  "cpu_hours_per_run": {
+   "spent": 0.0,
+   "limit": 100,
+   "note": "Only reading scripts that take seconds ran locally."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-29T20:41:00Z",
+  "actual_start": "2026-12-29T20:41:02Z",
+  "ended": "2026-12-29T21:09:09Z",
+  "ended_note": "Taken just before the final commit of the summary and records, which followed within a minute.",
+  "interruptions": [],
+  "interruptions_note": "Linux host, so pmset is not available. No stall; part of the run was waiting for the continuation to write its first save.",
+  "cpu_hours": 0.0,
+  "cpu_hours_note": "Local scripts only, seconds each; no simulation ran locally.",
+  "cores_available": 2,
+  "cores_note": "uptime is not available in the pod; the pod's quota is 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 50.8,
+   "end": 50.8
+  },
+  "disk_note": "df at 20:45Z: 54,514,688,000 bytes free (54.5 decimal GB, 50.8 GiB; figures in GiB), above the 40 GB floor in either unit, so B0023 was marked resolved. sequel-data 4.5 GB of 15. End: 54,513,111,040 bytes free (50.8 GiB).",
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0291",
+    "reason": "Five nudge loops on Hatteras: f* 0.27, continued this run as job 199839 (limit about Jan 5 20:44Z), and f* 0.30, 0.33, 0.38 and 0.65 (limits about Jan 4 20:50Z)."
+   },
+   {
+    "experiment_id": "E0295",
+    "reason": "The f* 0.50 continuation, job 197147; its limit is about Jan 4 08:05Z."
+   },
+   {
+    "experiment_id": "E0296",
+    "reason": "The f* 0.44 continuation, job 192888; its limit is about Jan 2 14:14Z."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

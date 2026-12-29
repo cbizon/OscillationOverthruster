@@ -298,6 +298,18 @@ The five options in `notes/contact-options.md`.
 
 ## Current state
 
+### L0015 (nudge fast pass): f\* 0.27 continued past its 7-day limit; its third Gamma 4.6 cycle is at 2.4 million collisions per sphere (ran Dec 29 20:41Z, started by the service: job end)
+
+- Job 185166 (A1155) hit its limit in the third cycle of the Gamma 4.6 step going up: save 5.3 minutes old, 103 slow stretches, none open,
+  no energy gain or audit failure (`evidence/E0291/limit-20261229-027.json`); continued as job 199839, limit about Jan 5 20:44Z.
+- That cycle: 2.43 million collisions per sphere (first expensive cycle of the step 0.31 million), phase from 0.791 to at least 0.804 in
+  36 CPU-hours, about 3.4 weeks to its end at that pace, 22 cycles of the step still to run (`evidence/E0291/f027-running-cycle-20261229.json`,
+  `evidence/E0291/f027-pace-20261229.json`).
+- Checker Dec 28 answered: f\* 0.50's time left given as a range (about 3.8 weeks if later expensive cycles go back to the finished ones'
+  size, about 6.5 if they equal the running eighth, more if they grow); "ended" now recorded after the final commit.
+- Home disk back above the 40 GB floor (54.5 GB free); B0023 resolved.
+- Summary: `sessions/2026-12-29-L0015.json`.
+
 ### L0015 (nudge fast pass): four loops continued past their 7-day limits; f\* 0.38's and 0.30's single Gamma 4.6 cycles still unfinished, f\* 0.65 over the top and coming down (ran Dec 28 20:47Z, started by the service: job end)
 
 - Jobs 183492, 183493, 183503, 183508 (A1151-A1154) hit their limits with saves 3 to 13 minutes old, no energy gain or audit
@@ -4859,6 +4871,9 @@ These are findings, not edits; the referee is his.
 - **Fast pass, grapenuts (L0029), from the Dec 21 09:10Z run:** daily mirror report on the timer (Dec 22 about 09:00Z): f\* 0.84's contacts coming down against the way up's, f\* 0.74's cost below Gamma 1.95, gaps between saves. At the Dec 25 limit continue each loop, survey, redraw the pinned plots (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 20 11:11Z run:** daily mirror report on the timer (Dec 21 about 09:00Z), checking that f\* 0.30, 0.33, 0.38 and 0.50 have saved; then as from the Dec 20 10:04Z run (`lines/L0029/progress.md`).
 - **Fast pass, grapenuts (L0029), from the Dec 20 10:04Z run:** daily mirror report on the timer (Dec 21 about 09:00Z); at f\* 0.84 below Gamma 4.65 compare the swapping and tilt parts of the box-long wave with the way up's, within each step and step to step (`lines/L0029/progress.md`).
+- **Nudge fast pass (L0015), from the Dec 29 20:41Z run:** no timer; the next job ends (f\* 0.44 Jan 2 14:14Z, f\* 0.50 Jan 4 08:05Z,
+  four loops about Jan 4 20:50Z, f\* 0.27 Jan 5 20:44Z) start the line, which continues each loop, reads the long cycles at Gamma 4.6
+  and 4.65, labels finished loops and compares band variance up and down (`lines/L0015/progress.md`).
 - **Nudge fast pass (L0015), from the Dec 28 20:47Z run:** no timer; the next job ends (f\* 0.27 Dec 29 20:29Z, f\* 0.44 Jan 2
   14:14Z, f\* 0.50 Jan 4 08:05Z, the four continued tonight about Jan 4 20:50Z) start the line, which continues each loop, reads the
   long cycles at Gamma 4.6 and 4.65, labels finished loops and compares band variance up and down (`lines/L0015/progress.md`).
