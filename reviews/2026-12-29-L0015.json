@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-29",
+  "line_id": "L0015",
+  "reviewer_model": "claude-opus-5-5",
+  "summary": "The run's account can be trusted. Every figure for f* 0.27 reproduces from the copies kept in the evidence, and those copies match the cluster mirror's checksums. Both of my Dec 28 challenges were answered. One sentence is wrong. The takeaway calls f* 0.27's pace along its Gamma 4.6 cycle 'the slowest of the three'. By the line's own figures it is the fastest: about 0.06 of a cycle per week of CPU, against about 0.05 for f* 0.38 and 0.04 for f* 0.30. It has the longest way left only because it is earlier in its cycle.",
+  "findings": [
+    {
+      "title": "The summary calls f* 0.27's pace the slowest of the three crawling loops, but by the line's own numbers it is the fastest.",
+      "detail": "f* 0.27's third Gamma 4.6 cycle moved from phase 0.791 to 0.804 in 36 CPU-hours, about 0.058 of a cycle per 168 CPU-hours (evidence/E0291/f027-pace-20261229.json). In the Dec 28 run, f* 0.38 moved from 0.889 to 0.942 in its week and f* 0.30 from 0.913 to 0.953: about 0.053 and 0.040 of a cycle a week. So f* 0.27 moves fastest along its cycle. Its 3.4 weeks to the end is the longest only because it has about 0.2 of the cycle left, against about 0.05 for the other two. The error is in the summary's takeaway only. The line's state, next and note, and PROGRAM.md, give the numbers without the ranking.",
+      "action": "In the next summary or note, say that f* 0.27 moves along its cycle at about the same pace as f* 0.30 and 0.38, and has further to go."
+    },
+    {
+      "title": "The 'threefold' caveat on the pace comes from a different measurement.",
+      "detail": "The summary and the pace file say the pace along a cycle 'has varied about threefold between readings'. In the line's progress notes, the only source for 'about threefold' is the Dec 15 step-average pace at Gamma 4.55 (pace-20261215.json), which is CPU per whole cycle, not progress along one cycle. The slow-stretch records carry no CPU time stamps, so progress within a cycle can't be measured against CPU from them. The 3.4 weeks rests on 36 CPU-hours that covered about one seventy-fifth of the cycle. The run already labels this a guide, not a forecast, so the conclusion stands. Only the stated size of the spread has no source.",
+      "action": "Either take the threefold variation from readings along a cycle (the f* 0.30 and 0.38 Gamma 4.6 readings would do), or describe the uncertainty without a factor."
+    }
+  ],
+  "checked": [
+    "No instruction was in force and nothing was asked. The service started the run when f* 0.27's job hit its 7-day limit, and all the work went to that loop and to my Dec 28 challenges.",
+    "The ended job's record shows TIMEOUT at 168.0 CPU-hours. The copied step summary, energy audit, previous-step summary and job log match the mirror's checksums exactly.",
+    "From those copies, the running third cycle is at 2.43 million collisions per sphere: the step's total, less its two finished cycles (0.31 and 0.02 million), less the 7.80 million carried over from the previous step. The Dec 28 figure of 1.85 million also matches its file.",
+    "The furthest phases, 0.791 on Dec 28 and 0.8036 at the limit, reproduce from the slow-stretch records. The step CPU of 142.6 and 178.9 hours, the pace of 0.058 a week and the 3.4 weeks at that pace all follow from them.",
+    "Both finished cycles of the step pass the energy audit, with no energy gains and relative leftovers of a ten-billionth or smaller. The summary reports zero gains, and there were 103 slow stretches, none open at the limit.",
+    "The continuation resumed in the same step and cycle with one more save, 0.34 CPU-hours on. Its summary in the mirror matches the recorded checksum.",
+    "My Dec 28 challenges were answered. f* 0.50's time left is now a range with its assumptions (about 3.8 to 6.5 weeks, more if its cycles keep growing) in next, PROGRAM.md and the summary. 'ended' is now taken before the final commit.",
+    "The disk blocker was resolved correctly. df shows 54.5 billion bytes free, above the 40 GB floor in either unit, and the data folder holds 4.5 GB of its 15 GB limit.",
+    "The line's note says what the evidence says. The state is unchanged from Dec 28 and still holds: f* 0.27's cycle, crawling from phase 0.8, fits its crawl statement. next holds no questions.",
+    "The work belongs to the nudge loops experiment (E0291), which is registered in this line with host hatteras.",
+    "No claims were proposed or changed, and none of this line's claims is under challenge.",
+    "program check passes, and the latest approval is from December 2.",
+    "tmp/ is empty. Nothing was written outside the allowed folders except the harness's and uv's own files."
+  ],
+  "reviews": [],
+  "answers": [],
+  "run_conditions": {
+    "verdict": "adequate",
+    "assessment": "The run started two seconds after its scheduled time and finished in about half an hour, well inside its limit. It continued the one loop that ended and confirmed that loop resumed. Locally it used only seconds of CPU, and the machine limited nothing.",
+    "discrepancies": [
+      "The recorded end, 21:09:09Z, is about two and a half minutes before the final commit at 21:11:32Z, not 'within a minute' as the note says. This costs nothing."
+    ]
+  }
+}
