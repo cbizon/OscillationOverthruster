@@ -861,63 +861,95 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   - B0023 update: 36.8 GB = 34.3 GiB free. No timer set: the jobs' end
     (Dec 30 ~08:50Z) starts the next run.
 
+- Dec 30 09:05Z run (service: E0294 fifth round ended TIMEOUT, A1156-A1165;
+  summary sessions/2026-12-30-L0029.json): continued all ten (sixth round,
+  jobs below; the new mirrors show each copied loop resumed at its step), ten
+  survey jobs (200455-200468, all steps labelled, none missing) combined as
+  evidence/E0294-survey-2026-12-30.json; pinned plot redrawn. Reports
+  2026-12-30: progress, cycle-bounds (0.74, 0.50, 0.57, 0.27, 0.38, 0.33,
+  0.30), climb-price, flat-price-074 (1.369 1.5 1.603), flat-price-084 (inline:
+  1.9 step had no finished cycle; r 1.5 12.0 d, 1.81 25.1, 2.0 37.8, last ratio
+  2.712 140.6), band-up-down, kink-check-084 + kink-split-084 (4.55, 4.5).
+  - Positions at the limit: 0.84 finished 1.95 down (2,104.8 s/cycle, 2.71 x
+    2.0), 1.9 just started; 0.74 1.8 c11; 0.65 4.75 c11; 0.57 4.65 c21; 0.50
+    4.65 c5; 0.44 4.9 c5; 0.38 4.6 c16; 0.33 4.6 c9; 0.30 4.6 c8; 0.27 4.6 c2.
+  - Days per step from cycle bounds: 0.57 11.5-12.0, 0.50 12.5-15.0, 0.38
+    22.8-24.2, 0.33 25.2-28.0, 0.30 26.3-29.6, 0.27 20.1-30.1 (2 cycles);
+    0.74 1.8 4.6-5.1. Step ratios: 0.57 4.65/4.6 1.11-1.16; 0.50 0.78-0.94
+    (falls); 0.74 1.8/1.85 per-cycle 1.369-1.493, same-cycles work 1.603.
+    Climb, slowest loop days (prev-rate/newest): low 45.7/63.7, flat465
+    64.7/88.2, plateau46 183.6/241.5, mid 202.1/271.3, high 599.8/828.9.
+  - Band up/down 0.84: down/up <0.25 from 5.0 to 4.1 (min 0.076 at 4.3),
+    0.81 at 3.9, ~1 from 3.85 to 3.4, 1.16 at 3.35 rising to 4.11 at 3.0;
+    patterned down not up 3.3-3.2. 4.55 0.193, 4.5 0.162 (from 5.0: 0.136,
+    0.114, 0.104, 0.11, 0.122, 0.145, 0.183, 0.209, 0.216, 0.193, 0.162:
+    rose to 4.6 then fell; no fit done, the down side only rose then fell).
+  - Kink check 0.84: up 4.55 and 4.5 swap every cycle (24 of 24 flips);
+    down 4.55 and 4.5 never swap (0 of 24), tilt amplitude ~0.34 D at phase 0.
+  - f* 0.30/0.33 vs cut-off at 4.6: not judged, 4.6 still unfinished.
+  - Checker Dec 29: (1) 0.74 quoted 1.5-1.6 x with 1.6 the same-cycles
+    ratio; 1.369 kept only in the evidence as an unseen slowdown; (2) 0.57
+    quoted from cycle bounds 1.11-1.16; climb upper end described; (3) state
+    343 words, 0.84 price "about three and a half weeks if it follows 0.74";
+    (4) records stamped with the time written.
+  - Line update appended twice (second corrects the f* 0.84 ratio wording
+    and the climb scenarios). Timer Dec 31 ~09:26Z (daily report).
+
 ## Jobs in flight (Hatteras)
 
-- E0294 fifth round (submitted 08:50-08:57Z Dec 25, 5-day limit, 8G, 1 CPU;
-  end ~Dec 30 08:50-08:58Z): f* 0.84 190611 (from A1129), 0.74 190612
-  (A1130), 0.65 190613 (A1131), 0.57 190614 (A1132), 0.50 190616 (A1133),
-  0.44 190619 (A1134), 0.38 190620 (A1135), 0.33 190621 (A1136), 0.30
-  190624 (A1137), 0.27 190625 (A1138). Output $ROBOROBO_OUT/loop.
-- At the limit: continue again the same way: for each ended job,
+- E0294 sixth round (submitted 09:07-09:14Z Dec 30, 5-day limit, 8G, 1 CPU;
+  end ~Jan 4 09:07-09:14Z): f* 0.84 200441 (from A1156), 0.74 200442
+  (A1157), 0.65 200443 (A1158), 0.57 200446 (A1159), 0.50 200447 (A1160),
+  0.44 200448 (A1161), 0.38 200449 (A1162), 0.33 200451 (A1163), 0.30
+  200452 (A1164), 0.27 200454 (A1165). Output $ROBOROBO_OUT/loop.
+- At the limit: continue again the same way: for each ended job, take
+  command[2] of its record evidence/E0294/hatteras-<job>.json and
   `program submit --host hatteras --experiment E0294 --time 5-00:00:00 --mem 8G
   --cpus 1 --input <artifact>:out/loop --tree
-  grapenuts=/Users/bizon/Projects/experiments/sequel-data/grapenuts:6424052 -- bash -c "<record command[2]>"`
+  grapenuts=/Users/bizon/Projects/experiments/sequel-data/grapenuts:6424052 -- bash -c "<command[2]>"`
   (the copy step refuses if $ROBOROBO_OUT/loop exists). Then survey jobs:
   `program submit --host hatteras --experiment E0294 --time 4:00:00 --mem 4G
   --cpus 1 --input A<art>:out/loop -- bash -c 'uv run python
   tools/l0013_phase_survey.py $ROBOROBO_OUT/E0294-survey-grapenuts-F.json
-  grapenuts:F=$ROBOROBO_IN/loop'` (~10 s each); combine as
-  evidence/E0294-survey-<date>.json (sources with sha256, as Dec 20).
+  grapenuts:F=$ROBOROBO_IN/loop'` (~10 s each, done within minutes); combine
+  as evidence/E0294-survey-<date>.json (sources with sha256, as Dec 30).
 - The service records ended jobs on main while the run works: merge main
   into line/L0029 after committing your own job records.
 - Earlier rounds: E0274 168196-168213 ended Dec 10; E0294 168924,
   168936-168944 ended Dec 15 (A1076-A1085); 176625-176637 ended Dec 20
-  (A1100-A1109); 180596-180610 ended Dec 25 (A1129-A1138).
+  (A1100-A1109); 180596-180610 ended Dec 25 (A1129-A1138); 190611-190625
+  ended Dec 30 (A1156-A1165).
 
 ## Next
 
-1. After the Dec 30 continuation, set a daily timer for the mirror report
-   (progress, up-down, step-cycles-074/084, hold-trend, save-snapshot +
-   save-gaps, climb-price + step-days, cpu-week, cycle-bounds for 0.74 and the
-   slow climbers). Read a running step's cost only from finished cycles:
-   cycle_bounds (n+1 / n) and the previous step's CPU per kick; never one
-   cycle's save CPU as a per-cycle cost (checker Dec 28). Band variance only
-   at the limit. Keep the state's climbing-cost statement current.
-2. f* 0.74 1.8 step (>= 4 days left): reprice daily with flat_price (extra
-   ratios: the cycle-bounds low end, 1.5, the same-cycles work ratio), each
-   end labelled with its ratio. f* 0.84 entering the flat layer: flat_price
-   0.84 with 1.5, 1.81 (0.74's geometric mean), 2.0.
-   Audit: blocker only if springs-counted leftover grows faster than cost or
-   any gain appears.
-3. Dec 30 limit (~08:50-08:58Z; jobs' end starts the run): collect, continue
-   each loop (command under Jobs), survey jobs, combine survey, redraw pinned
-   plot. Run kink_check + kink_split on 0.84 down 4.55 / 4.5 vs up (step-031
-   4.55, step-030 4.5 on the way up; down step-129, step-130). Fit 0.84's
-   down/up band ratio against step number (5.0..4.5) once 4.55 and 4.5 are
-   finished; judge levelling only on finished steps; mark the cut-off
-   crossing (4.6, 0.156) and say "weaker than the way up", not "weak". Check f* 0.30 and 0.33
-   stay above the 0.15 cut-off at the finished 4.6 step.
-4. Kink: compare with the nudge and baseline passes (L0015, L0016) at the
-   same f*/Gamma (proposed, not asked). Proposed too: split f* 0.84's extra
-   contacts by height and phase, 4.6 down (2.1x) against 4.7 down (equal
-   contacts, same weak state).
-5. Open questions to Chris: f* 0.74 at the Dec 25 limit, turn up or go on to
-   1.7 (Dec 22; default go on, applied Dec 25); shorten steps through the
-   slow stretch (Dec 27; default keep 25 cycles; the Dec 7 duplicate closed Dec 28). Don't re-ask either. Earlier defaults still applied: 25 cycles a step; say "Gamma
-   step"/"step" in this line.
-6. Budget: quote the check's figure and the line's own job CPU (outcomes
-   only count). Keep the state near 340 words (Dec 29 update was 408). Engine tests only when engine
-   or ramp code changes.
+1. Daily mirror report (timer Dec 31): progress, cycle-bounds for 0.74 and
+   the slow climbers, climb-price, flat-price 074/084, hold-trend,
+   save-snapshot + save-gaps, up-down, cpu-week. Read a running step's cost
+   only from finished cycles (cycle_bounds); never one save's CPU as a
+   per-cycle cost; quote running steps past 4.6 as cycle-bound ranges.
+   Note: a just-restarted job's mirror holds the copied loop, so its first
+   step shows 0 cycles; flat_price fails on a running step with 0 cycles
+   (price inline from the last finished step, as Dec 30).
+2. f* 0.74 1.8 step (14 cycles left, ~2.5-3 days -> ~Jan 2): when finished,
+   read its real ratio to 1.85 and reprice to 1.7 from it. f* 0.84 1.9: price
+   with 1.5, 1.81 (0.74's geometric mean), 2.0 and its last ratio (2.71),
+   each labelled.
+3. Slow climbers: when 0.38, 0.33, 0.30 finish 4.6 (~2-3 weeks), check them
+   against the pattern cut-off (0.15) and their 4.65 cost against 4.6. f*
+   0.50's 4.65 falls below 4.6 so far (0.78-0.94); confirm on finished step.
+4. Jan 4 limit (~09:07-09:14Z; jobs' end starts the run): collect, continue
+   each loop, survey, combine, redraw pinned plot, band-up-down.
+5. Kink/tilt: compare with the nudge and baseline passes (L0015, L0016) at
+   the same f*/Gamma (proposed, not asked). The low-Gamma side of the loop
+   (0.84 patterned down to 3.2, 0.74 to 3.0) is a second hysteresis region:
+   once each loop's way back up from 1.7 reaches 3.0, compare.
+6. Open questions to Chris: f* 0.74 at the Dec 25 limit, turn up or go on to
+   1.7 (Dec 22; default go on, applied); shorten steps through the slow
+   stretch (Dec 27; default keep 25 cycles). Don't re-ask either. 25 cycles a
+   step; say "Gamma step"/"step" in this line.
+7. Budget: quote the check's figure and the line's own job CPU (outcomes
+   only count). Keep the state near 340 words. Stamp records with the time
+   they are written. Engine tests only when engine or ramp code changes.
 
 ## Notes
 
