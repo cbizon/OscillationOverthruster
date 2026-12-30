@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-30",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for job",
+ "answers": [],
+ "headline": "The service started this run for jobs that the 09:05Z run had already collected, so there was no new data. All ten loops are still running. The run answered the checker's Dec 30 review. The lower-end finding of that run is withdrawn: below Gamma 3.4 the way up is the start-up of a fresh layer from rest, so comparing it with the way down says nothing about hysteresis. f* 0.74's remaining way down to Gamma 1.7 was also repriced, at about three and a half weeks (23 to 26 days).",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "How much longer does f* 0.74's loop need to reach Gamma 1.7, if the rest of the running 1.8 step costs what its newest cycle cost rather than its average so far?",
+   "what_was_done": "Took the same mirror data as the morning run. The fourteen cycles left in the 1.8 step were priced at the newest finished cycle's CPU time, and also so that the whole step comes to 1.6 times the 1.85 step. Each step below that was then priced at 1.5 or 1.6 times the step before.",
+   "evidence": [
+    "evidence/E0294-flat-price-074-2026-12-30-2.json"
+   ],
+   "result": "About seventy-five hours are left in the 1.8 step. Reaching Gamma 1.7 takes twenty-three to twenty-six days, and forty-five to forty-eight days with the way back up to 2.3. The morning run's price was three to three and a half weeks.",
+   "takeaway": "The checker was right that the morning price was a few days low. The line's state now says about three and a half weeks, and the price will be redone from the whole 1.8 step once it finishes, about Jan 2."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "checker_review_answered": [
+  {
+   "finding": "The 'lower-end hysteresis' at f* 0.84 and 0.74 compares the way down with the start-up transient of the way up.",
+   "response": "Accepted and withdrawn. The morning summary's takeaway said: 'The loop's lower end also shows hysteresis: once patterned, the layer keeps its pattern to lower driving coming down than it needed going up'. That sentence is withdrawn, together with the state's 'stronger below: still patterned at 3.2, four times the way up at 3.0' and the PROGRAM.md Dec 30 heading. The new state says that below 3.4 the way up is the start-up from rest, so it says nothing about hysteresis. That end will be judged only against each loop's way back up from 1.7 and against the nudge loops' lower edge (L0015). I did not re-check the nudge loops' lower edge (3.0 and 3.15 both ways); it is cited as the checker's reading."
+  },
+  {
+   "finding": "f* 0.74's way to Gamma 1.7 is still priced a little low.",
+   "response": "Repriced, with the 1.8 step's remaining fourteen cycles at the newest cycle's CPU time (19,394.5 s): 75.4 hours left in the step. Pricing the whole step at 1.603 times the 1.85 step instead gives 77.0 hours. The way to 1.7 takes 23.3 to 25.8 days, and 45.1 to 48.3 days with the way back up to 2.3 (evidence/E0294-flat-price-074-2026-12-30-2.json; tools/l0029_reprice_074.py). The state now says about three and a half weeks. The price will be redone from the finished step's whole mean."
+  },
+  {
+   "finding": "The line's note gives a superseded account of f* 0.84's upper range.",
+   "response": "A new note corrects it: the way down is under a quarter of the way up from 5.0 to 4.1, and about equal from 3.85 to 3.4."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Compare the kink (way up) and the steady tilt (f* 0.84's way down) with the nudge and baseline passes (L0015, L0016) at the same f* and Gamma.",
+   "rationale": "This would tell whether they come from the physics or from grapenuts' long-contact method. It was proposed earlier and not asked for."
+  },
+  {
+   "direction": "Once each loop's way back up from Gamma 1.7 reaches 3.0, compare the two ways from 3.4 to 3.0, and compare the lower edge with the nudge loops' (L0015).",
+   "rationale": "This is the only fair test of hysteresis at the lower end, because the way up's first steps started from rest. It costs nothing extra: it is part of the planned loop."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1200.04,
+   "limit": 10000,
+   "note": "No change since the morning run. This line's loop jobs that ended today used 1,200.04 CPU-hours (12 percent, under 50 percent). program check reports 0 percent because it sums only experiment outcomes."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.6,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 51,
+   "limit": 40,
+   "note": "51 GB free at start and end, above the 40 GB floor."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-30T10:07:22Z",
+  "scheduled_start_note": "The run is not given its start time, so the time noted at the start is used.",
+  "actual_start": "2026-12-30T10:07:22Z",
+  "ended": "2026-12-30T10:14:47Z",
+  "ended_note": "Taken just before the final commit.",
+  "interruptions": [],
+  "interruptions_note": "None seen. pmset and memory_pressure are not available in this container.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local only: program tools and one small pricing script. No cluster jobs were started.",
+  "cores_available": 36,
+  "cores_note": "40 processors minus a load average of about 3.8 (/proc/loadavg 3.84 3.29 3.32). The pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 51,
+   "end": 51
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops (jobs 200441 to 200454) keep running on Hatteras until about Jan 4 09:07-09:14Z. Their ending starts the next run, and a daily report timer is set for Dec 31."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}

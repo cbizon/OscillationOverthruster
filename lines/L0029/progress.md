@@ -895,6 +895,21 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   - Line update appended twice (second corrects the f* 0.84 ratio wording
     and the climb scenarios). Timer Dec 31 ~09:26Z (daily report).
 
+- Dec 30 10:07Z run (service, for jobs the 09:05Z run had already collected:
+  190624/190625 A1164/A1165, surveys 200455-200468 A1166-A1175; summary
+  sessions/2026-12-30-L0029-2.json). No new data; ten sixth-round jobs RUNNING
+  (~1 h in). Checker Dec 30 answered: (1) WITHDRAWN: the lower-end
+  "hysteresis" (0.84 patterned down to 3.2, 4x up at 3.0; 0.74 3.15-3.0)
+  compared the way down with the way up's start from rest at 3.0 (D0282):
+  not evidence. State stmt 2 and the PROGRAM.md Dec 30 heading rewritten.
+  Judge the lower end only against the way back up from 1.7, and against
+  L0015's lower edge (checker: nudge 3.0 / 3.15 both ways at 0.74 / 0.84; not
+  re-checked by me). (2) 0.74 repriced with tools/l0029_reprice_074.py ->
+  evidence/E0294-flat-price-074-2026-12-30-2.json: rest of 1.8 at newest cycle
+  19,394.5 s = 75.4 h (or whole step 1.603 x 1.85 -> 77.0 h); to 1.7 23.3-25.8
+  d, with up to 2.3 45.1-48.3 d. State: "about three and a half weeks". (3)
+  Correcting note appended (0.84 down under a quarter 5.0-4.1, equal 3.85-3.4).
+
 ## Jobs in flight (Hatteras)
 
 - E0294 sixth round (submitted 09:07-09:14Z Dec 30, 5-day limit, 8G, 1 CPU;
@@ -941,8 +956,9 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
    each loop, survey, combine, redraw pinned plot, band-up-down.
 5. Kink/tilt: compare with the nudge and baseline passes (L0015, L0016) at
    the same f*/Gamma (proposed, not asked). The low-Gamma side of the loop
-   (0.84 patterned down to 3.2, 0.74 to 3.0) is a second hysteresis region:
-   once each loop's way back up from 1.7 reaches 3.0, compare.
+   is NOT yet evidence of hysteresis (the way up there started from rest):
+   once each loop's way back up from 1.7 reaches 3.0, compare that with the
+   way down, and with L0015's lower edge.
 6. Open questions to Chris: f* 0.74 at the Dec 25 limit, turn up or go on to
    1.7 (Dec 22; default go on, applied); shorten steps through the slow
    stretch (Dec 27; default keep 25 cycles). Don't re-ask either. 25 cycles a
