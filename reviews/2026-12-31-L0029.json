@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-31",
+ "line_id": "L0029",
+ "reviewer_model": "claude-opus-5-5",
+ "summary": "This timer-started daily report can be trusted on its facts: every number matches the evidence, the loops are healthy, and it made no claims. Two of its forecasts are lower than the cluster's own data supports. The line's state gives f* 0.84's way down to Gamma 1.7 as 'two and a half to six and a half weeks', from cost ratios the agent chose, when the measured ratio prices it at about twelve weeks (85 days). The 'days a step' for the slowest climbing loops are averages that include their cheap first cycles, so they understate what the newest cycles cost (f* 0.30: 31 to 44 days, not 28.5 to 32).",
+ "findings": [
+  {
+   "title": "The state's 'two and a half to six and a half weeks' for f* 0.84 to reach Gamma 1.7 leaves out the scenarios based on measured costs, which come to twelve to fifteen weeks.",
+   "detail": "In the pricing evidence (evidence/E0294-flat-price-084-2026-12-31.json), f* 0.84's cost per cycle on the way down went from about 780 CPU seconds at Gamma 2.0 to 2,100 at 1.95 (2.7 times), then to about 4,800 to 5,100 at 1.9 (2.3 to 2.4 times). The pricing tool's own scenarios built from those measured ratios give 85 days to 1.7 at the last ratio and 103 days at the mean of the last two. With the way back up to 2.3, that is 121 and 145 days. The summary and the state report only the cases where each step costs 1.5 times or 2.0 times the step before: 18.5 and 44.8 days. No measured ratio for this loop is that low. f* 0.74's ratio did fall to about 1.5, but f* 0.74 was at 1.69 at Gamma 1.9, where f* 0.84 is at 2.4. The progress notes record the 85-day case, but nothing Chris reads first does. Yesterday's state said 'if it follows f* 0.74', and that condition has been dropped from today's sentence. This matters because closes_when lets Chris stop the way down at Gamma 2.3 if the flat-layer steps are not worth their weeks.",
+   "action": "At the Jan 2 run, rewrite the state's f* 0.84 sentence to give the range including the measured-ratio case (about 18 to 85 days to Gamma 1.7). Say which ratio each end assumes, and why a ratio below the measured one is plausible, if it is. Reprice once the 1.9 step has finished."
+  },
+  {
+   "title": "The 'days a step' for the slowest climbing loops average in their cheap first cycles, so they understate what the newest cycles cost, worst at f* 0.30.",
+   "detail": "The cycle-bounds figures divide a step's total CPU by its finished cycles. At Gamma 4.6 those cycles include the step's cheaper first cycles, and the costly cycles are still getting dearer. At f* 0.38, spring kicks per costly cycle went from 53 to 99 billion. At f* 0.30 they went from 78 to 120 billion. The daily progress files bracket when each cycle ended. From them, f* 0.30's cycles five to eight took between 108,000 and 153,000 CPU seconds each, which is 31 to 44 days for a 25-cycle step. The summary says 28.5 to 32. f* 0.38's cycles nine to sixteen took 85,000 to 107,000 seconds each, 25 to 31 days a step against the 24 to 26 quoted. f* 0.33's recent cycles, 86,000 to 129,000 seconds, span its quoted 27 to 30 days. The low end of 'the slowest loop reaches Gamma 7.0 in 46 to 82 days if its cost peaks at 4.6' rests on the previous step's cost per collision. The pricing tool itself calls that low while that cost is rising, and it is rising here. Priced at what the step has cost so far, the same case gives about 60 days for f* 0.33 and 0.30. The summary does call these scenarios, not forecasts, and the high end of 82 days still covers my estimates. This is the same problem the Dec 30 review raised for f* 0.74, where the fix was to price the rest of a step at its newest cycles' cost. That fix was not carried over to the climbing loops.",
+   "action": "Price a running step's remaining cycles from its recent cycles: take the difference between two daily snapshots and the cycles finished in between, or use the newest costly-and-cheap pair. Do this for f* 0.38, 0.33 and 0.30 as for f* 0.74. Then restate the days a step, and drop or relabel the 46-day low end as a lower bound that is already passed."
+  },
+  {
+   "title": "The summary says 'this morning' twice when it means the previous day's report.",
+   "detail": "The result text says 'this morning's reading of 1.5 to 1.6' for f* 0.74 and 'this morning's falls past 4.6' for f* 0.50. Both readings come from the Dec 30 09:05Z run, a day earlier. PROGRAM.md says correctly 'the Dec 30 below its 4.6 step'. A reader on Jan 1 could take these as corrections made the same day.",
+   "action": "Name the date in future summaries ('the Dec 30 reading')."
+  }
+ ],
+ "checked": [
+  "Every number in the summary's result text is in the evidence files. They include f* 0.84 at 17 of 25 cycles and 2.29 to 2.43 times the 1.95 step, and f* 0.74 at 16 of 25 and 1.405 to 1.493 times. f* 0.57 is at 1.12 to 1.17 times. f* 0.50's balanced kick ratio is 1.11. f* 0.38 is at 4.1 to 4.36 times and 24.1 to 25.6 days. f* 0.65 is at 0.66 to 0.70 times. The weekly CPU is 1,676.0 hours.",
+  "All eleven source files listed in the daily evidence match the checksums recorded there.",
+  "f* 0.74's 19 to 21 days to Gamma 1.7 is reasonable. Its step-to-step ratios have fallen steadily (2.2, 1.7, 1.6, 1.5), so carrying the latest ratio forward is not optimistic. Pricing the rest of the 1.8 step at its newest cycle (18,335 seconds) adds about a day.",
+  "The drop from yesterday's 23 to 26 days for f* 0.74 is explained. The five cycles finished since then averaged under 17,500 seconds, below the 19,395-second cycle yesterday's price assumed.",
+  "The withdrawal of 'f* 0.50 falls past 4.6' is supported: its balanced kick ratio is 1.11, and its newest costly cycle is 0.93 times the 4.6 step's last three. The state now says 'about equal so far'.",
+  "No loop shows an energy gain or a cycle with a positive energy residual in any step. The audit failures are the known all-loss limit of grapenuts, and the state still says no claim is made for grapenuts.",
+  "The new note and the state's rewritten third and fourth statements match the evidence, apart from the f* 0.84 range above. The state still has five statements, and next holds no questions.",
+  "With no instruction, an empty answers list is correct. The run made no claims and changed no claim, and the previous review left no open findings.",
+  "program check passes, and the latest approval is still from Dec 2. sequel-data is 4.6 GB of its 15 GB limit, tmp/ is empty, and 51 GB of disk is free, above the 40 GB floor. Nothing was written outside the program's folders except harness and uv cache files."
+ ],
+ "reviews": [],
+ "answers": [],
+ "run_conditions": {
+  "verdict": "adequate",
+  "assessment": "The timer started the run at 09:36Z. It committed the report at 09:41Z and a field-name fix to the summary at 09:46Z, about ten minutes in all, which is enough for a report from copied-back files. The ten loops keep running on Hatteras until about Jan 4, and the machine limited nothing.",
+  "discrepancies": [
+   "The recorded end of 09:45Z is a minute before the second commit at 09:46Z, which fixed the summary's field names. This is trivial.",
+   "pmset is not available in this container, so sleep and wake could not be checked. Free disk and the size of sequel-data match what the run recorded."
+  ]
+ }
+}
