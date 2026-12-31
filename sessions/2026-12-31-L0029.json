@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-31",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "The line's own timer started this run for the daily report on the ten loops. All ten are running, about a day into their sixth five-day round. Nothing needed deciding. f* 0.84 coming down is at Gamma 1.9, where a step costs 2.3 to 2.4 times the 1.95 step, so it is heading into the same slow flat-layer stretch as f* 0.74. f* 0.74 should finish its 1.8 step around Jan 2, and needs about 19 to 21 days more to reach 1.7. At f* 0.38 the Gamma 4.6 step costs more than four times its 4.55 step and is still getting dearer, at about 24 to 26 days a step.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "Where are the ten loops, and how long will their next stretches take?",
+   "what_was_done": "Read the small files the cluster copies back about each running loop. Then read each running step's cost only from cycles that have finished, as a range, and repriced the two loops that are coming down to Gamma 1.7. No new jobs, and no pattern survey: the loops are still running.",
+   "result": "f* 0.84 is coming down through Gamma 1.9, with 17 of 25 cycles done. Each cycle costs 2.3 to 2.4 times a cycle of the 1.95 step, and the 1.95 step already cost 2.7 times the 2.0 step. f* 0.74 has done 16 of 25 cycles at Gamma 1.8, each costing 1.4 to 1.5 times a 1.85 cycle (this morning's reading of 1.5 to 1.6 used the same-cycles work ratio). Of the climbing loops: f* 0.44 is almost at Gamma 5.0 and cheap (half a day a step). f* 0.65 at 4.75 costs about two-thirds of its 4.7 step (4 days a step). f* 0.57 is nearly through 4.65, at 1.12 to 1.17 times its 4.6 step (12 days a step). f* 0.50's 4.65 step has done about the same work per cycle as its 4.6 step, 1.11 times when cheap and dear cycles are weighted equally. Its newest dear cycle was below 4.6's, so this morning's 'falls past 4.6' is not borne out yet. The three slowest loops have finished no new cycle since yesterday. f* 0.38 at 4.6 costs 4.1 to 4.4 times its 4.55 step, and the spring kicks in its dear cycles are still rising, about 24 to 26 days a step. f* 0.33 (2.2 to 2.4 times) and f* 0.30 (2.9 to 3.3 times) take about 27 to 32 days a step at 4.6. f* 0.27 has only two cycles at 4.6, so its range is wide, 27 to 41 days.",
+   "takeaway": "Nothing changes the plan. The loops keep 25 cycles a step, and f* 0.74 goes on down to 1.7. f* 0.74 reaches 1.7 in about 19 to 21 days, or about six weeks with the way back up to 2.3. f* 0.84 could take anywhere from two and a half weeks (if each step costs 1.5 times the one before) to six and a half (if each costs twice the one before; 18.5 to 44.8 days). Above 4.6 the slowest climbing loop is priced at 46 to 82 days to Gamma 7.0 if its cost peaks at 4.6. The upper end is held up by f* 0.27's two-cycle reading, and it goes to hundreds of days if the cost keeps rising to 4.7. Treat these as scenarios, not forecasts.",
+   "evidence": [
+    "evidence/E0294-daily-2026-12-31.json",
+    "evidence/E0294-cycle-bounds-2026-12-31.json",
+    "evidence/E0294-progress-2026-12-31.json",
+    "evidence/E0294-step-days-2026-12-31.json",
+    "evidence/E0294-climb-price-2026-12-31.json",
+    "evidence/E0294-flat-price-074-2026-12-31.json",
+    "evidence/E0294-flat-price-084-2026-12-31.json",
+    "evidence/E0294-hold-trend-2026-12-31.json",
+    "evidence/E0294-up-down-2026-12-31.json",
+    "evidence/E0294-save-snapshot-2026-12-31.json",
+    "evidence/E0294-save-gaps-2026-12-31.json",
+    "evidence/E0294-cpu-week-2026-12-31.json"
+   ]
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "checker_review_answered": [],
+ "proposed_directions": [
+  {
+   "direction": "Compare the kink on the way up and the steady tilt on f* 0.84's way down with the nudge and baseline passes (L0015, L0016) at the same f* and Gamma.",
+   "rationale": "This would tell whether they come from the physics or from grapenuts' long-contact method. It was proposed earlier and has not been asked for."
+  },
+  {
+   "direction": "Once each loop's way back up from Gamma 1.7 reaches 3.0, compare it with the way down, and with the nudge loops' lower edge.",
+   "rationale": "That is the only valid test of hysteresis at the loop's lower end, because the first way up there started from a layer at rest."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1676.0,
+   "limit": 10000,
+   "note": "This line's Hatteras jobs used 1,676.0 CPU-hours in the seven days to Dec 31 09:37Z (16.8 percent, under 50 percent; evidence/E0294-cpu-week-2026-12-31.json). program check reports 0 percent because it sums only experiment outcomes."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.6,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 51,
+   "limit": 40,
+   "note": "51 GB free at the start and at the end, above the 40 GB floor."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2026-12-31T09:35:58Z",
+  "scheduled_start_note": "The run is not given its start time, so the time noted at the start is used.",
+  "actual_start": "2026-12-31T09:35:58Z",
+  "ended": "2026-12-31T09:45:00Z",
+  "ended_note": "Taken just before the final commit.",
+  "interruptions": [],
+  "interruptions_note": "None seen. pmset and memory_pressure are not available in this container. program jobs plus check ran longer than the 120 s tool limit and finished in the background, which cost nothing.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local only: program tools and the report scripts. No cluster jobs were started.",
+  "cores_available": 38,
+  "cores_note": "40 processors minus a load average of about 2 (/proc/loadavg 1.10 2.02 1.90). The pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 51,
+   "end": 51
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops (jobs 200441 to 200454) run on Hatteras until about Jan 4 09:07-09:14Z, and their ending starts the next run. A timer is set for Jan 2 about 10:00Z to reprice f* 0.74 from its finished 1.8 step."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
