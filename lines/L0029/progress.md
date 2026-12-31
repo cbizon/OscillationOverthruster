@@ -910,6 +910,35 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   d, with up to 2.3 45.1-48.3 d. State: "about three and a half weeks". (3)
   Correcting note appended (0.84 down under a quarter 5.0-4.1, equal 3.85-3.4).
 
+- Dec 31 09:36Z run (service timer, daily report; summary
+  sessions/2026-12-31-L0029.json): all ten RUNNING (~1 day into round six).
+  Sync 09:37Z. Reports 2026-12-31: progress, save-snapshot + save-gaps,
+  hold-trend, climb-price, up-down, cycle-bounds (all but 0.44), step-days,
+  flat-price-084 (extra 1.5 1.81 2.0), flat-price-074 (extra 1.405 1.493 1.5),
+  cpu-week (1,676.0 h, 16.8%), and daily (derived: days/step from cycle
+  bounds, parity-balanced kick ratios; caveat that cpu/(n+1) is not a sure
+  lower bound when the running cycle is a costly one).
+  - 0.84 1.9 c17: 4,822-5,106 s/cycle = 2.29-2.43 x 1.95 (kicks 2.6 x);
+    1.4-1.5 d a step. To 1.7 / with up: r 1.5 18.5/32.0 d, 1.81 32.6/51.9,
+    2.0 44.8/68.5, last 2.426 85.0/121.4.
+  - 0.74 1.8 c16: 16,453-17,481 s/cycle = 1.405-1.493 x 1.85; newest cycle
+    18,335 s at 1.85's per-kick rate; ~1.8 d left -> ~Jan 2 05-10Z. To 1.7 /
+    with up: r 1.405 18.9/39.4 d, 1.493 20.6/41.6, 1.5 20.8/41.8 (flat_price
+    prices 1.8's rest at its newest-save mean; at the newest cycle it is ~2 h
+    more).
+  - Climbing: 0.65 4.75 c17 (0.66-0.70 x 4.7, 4.0-4.2 d/step); 0.57 4.65 c23
+    (1.12-1.17 x, 11.6-12.1 d); 0.50 4.65 c5, no new cycle (bounds 1.03-1.24,
+    balanced kicks 1.11 x, newest costly 0.93 x 4.6's last three costly:
+    "falls" withdrawn, about equal); 0.44 4.95 c22 (0.5 d); 0.38 4.6 c16 (4.10-
+    4.36 x 4.55, costly kicks 52.9 -> 98.8 G still rising, 24.1-25.6 d); 0.33
+    4.6 c9 (2.17-2.41 x, 27.3-30.3 d); 0.30 4.6 c8 (2.92-3.29 x, 28.5-32.1 d);
+    0.27 4.6 c2 (27.3-41.0 d). 0.38/0.33/0.30/0.27/0.50 no new finished cycle
+    since Dec 30. Climb, slowest loop days (prev-rate/newest): low 45.7/82.3,
+    flat465 64.7/116.1, plateau46 183.6/327.4, mid 202.1/363.6, high
+    599.8/1106.1 (newest side inflated by 0.27's two-cycle reading).
+  - State statements 3 and 4 rewritten (360 words). Timer Jan 2 ~10:00Z
+    (skip Jan 1: little changes in a day; 0.74's 1.8 finishes ~Jan 2).
+
 ## Jobs in flight (Hatteras)
 
 - E0294 sixth round (submitted 09:07-09:14Z Dec 30, 5-day limit, 8G, 1 CPU;
@@ -937,7 +966,7 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Daily mirror report (timer Dec 31): progress, cycle-bounds for 0.74 and
+1. Mirror report (timer Jan 2 ~10:00Z): progress, cycle-bounds for 0.74 and
    the slow climbers, climb-price, flat-price 074/084, hold-trend,
    save-snapshot + save-gaps, up-down, cpu-week. Read a running step's cost
    only from finished cycles (cycle_bounds); never one save's CPU as a
