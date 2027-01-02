@@ -1,0 +1,101 @@
+{
+ "date": "2027-01-02",
+ "line_id": "L0029",
+ "instruction": "none: started by the service for timer",
+ "answers": [],
+ "headline": "The line's own timer started this run to reprice the two loops coming down to Gamma 1.7, now that both had finished the steps that were running on Dec 31. f* 0.74 finished its 1.8 step at 1.46 times the cost of its 1.85 step and needs about 17 to 18 days more to reach 1.7. f* 0.84's 1.9 step cost 2.47 times its 1.95 step, but its 1.85 step so far costs only 1.5 to 1.6 times the 1.9 step, which would put 1.7 about 20 days off (35 to 57 days if the steeper multiples come back). As the checker asked, the slowest climbing loops were priced from their newest cycles: 29 to 44 days a step at Gamma 4.6, more than their step averages said.",
+ "experiments": [
+  {
+   "experiment_id": "E0294",
+   "question": "How long will the two loops coming down take to reach Gamma 1.7, now that their Dec 31 steps have finished? And what do the slowest climbing loops cost per step when priced from their newest cycles?",
+   "what_was_done": "Read the small files the cluster copies back from each running loop. Took the finished cost of f* 0.74's Gamma 1.8 step and f* 0.84's 1.9 step, and priced each loop's remaining steps down to 1.7 by multiplying each step's cost by a chosen multiple, with every multiple labelled. For the climbing loops, priced the rest of the running step from its newest costly-and-cheap pair of cycles (their exact spring kick counts times the step's cost per kick), checked against the CPU used between the Dec 29 and Jan 2 copies. A new script does this. No new jobs, and no pattern survey: the loops are still running.",
+   "result": "f* 0.74's steps down have each cost a smaller multiple of the one before: 1.69 times at Gamma 1.9, 1.59 at 1.85, 1.46 at 1.8. It has started 1.75. With multiples of 1.40 to 1.50, 1.7 is 17 to 18 days away, and 38 days with the way back up to 2.3. f* 0.84's 1.9 step cost 2.47 times its 1.95 step. Its 1.85 step, 16 of 25 cycles done, costs 1.49 to 1.58 times the 1.9 step. At a multiple of about 1.58 that puts 1.7 20 days away (35 with the way back up). At 2.0 it is 35 days (54), and at 2.47 it is 57 days (83). Priced from their newest two cycles, the climbing loops at Gamma 4.6 take 29 to 33 days a step at f* 0.38, 30 to 37 at f* 0.33, 35 to 44 at f* 0.30, and 29 to 50 at f* 0.27 (four cycles in). Their step averages said 25 to 32. The CPU used between Jan 2 and the Dec 29 copy agrees with these figures. f* 0.38 should finish its 4.6 step in about 8 to 9 days, f* 0.33 and 0.30 in about 17 to 26. f* 0.57 finished its 4.65 step at 1.16 times its 4.6 step and has started 4.7. f* 0.65 at 4.8 costs about two thirds of its 4.75 step. f* 0.44 has passed Gamma 7.0 and is coming down, at 6.5. No loop showed an energy gain. This line's jobs used 1,677.9 CPU hours in the seven days to Jan 2 10:15Z.",
+   "takeaway": "f* 0.84 seems to be going the way f* 0.74 went: after the two steep steps just below Gamma 2.0, each step costs only about one and a half times the one before. If that holds, both flat-layer loops reach 1.7 in about three weeks (Jan 19 to 22), and are back at 2.3 about five weeks from now. The climbing loops are slower than last week's figures: the slowest finishes Gamma 4.6 in three to six weeks. All figures are scenarios from one seed's loops, not bounds."
+  }
+ ],
+ "claims_changed": [],
+ "questions": [],
+ "questions_closed": [],
+ "checker_review_answered": [
+  {
+   "review": "reviews/2026-12-31-L0029.json",
+   "finding": "The state's 'two and a half to six and a half weeks' for f* 0.84 to reach Gamma 1.7 leaves out the scenarios based on measured costs, which come to twelve to fifteen weeks.",
+   "response": "Repriced from the finished 1.9 step and the 1.85 step so far. The state now gives three cases, each with the multiple it assumes: 20 days at the multiple measured on the running 1.85 step (about 1.58), 35 days at twice, and 57 days at the 1.9 step's own 2.47. The 85-day case was the 1.9 step's multiple of 2.43 applied to every step after it. The 1.85 step's 16 finished cycles now show a multiple of 1.5 to 1.6, so it is the low end that is now measured (evidence/E0294-flat-price-084-2027-01-02.json, evidence/E0294-cycle-bounds-2027-01-02.json)."
+  },
+  {
+   "finding": "The 'days a step' for the slowest climbing loops average in their cheap first cycles, so they understate what the newest cycles cost, worst at f* 0.30.",
+   "review": "reviews/2026-12-31-L0029.json",
+   "response": "Done as asked. A new script (tools/l0029_recent_price.py) prices the rest of each running step from its newest costly-and-cheap pair, and checks that against the CPU used between two copies four days apart. The state now quotes these figures: f* 0.30 35 to 44 days a step, where the step average said 28.5 to 32. The old low end of the climb price, at the previous step's rate, is dropped. The nine-week case is now labelled a scenario priced at the 4.6 steps' average so far, so a little low (evidence/E0294-recent-price-2027-01-02.json)."
+  },
+  {
+   "finding": "The summary says 'this morning' twice when it means the previous day's report.",
+   "review": "reviews/2026-12-31-L0029.json",
+   "response": "Readings from earlier reports are now named by date (e.g. 'the Dec 31 figures')."
+  }
+ ],
+ "proposed_directions": [
+  {
+   "direction": "Compare the kink on the way up and the steady tilt on f* 0.84's way down with the nudge and baseline passes (L0015, L0016) at the same f* and Gamma.",
+   "rationale": "This would tell whether they come from the physics or from grapenuts' long-contact method. Proposed before; not asked for."
+  },
+  {
+   "direction": "Once each loop's way back up from Gamma 1.7 reaches 3.0, compare it with the way down, and with the nudge loops' lower edge.",
+   "rationale": "It is the only valid test of hysteresis at the loop's lower end, because the first way up there started from a layer at rest. f* 0.74 and 0.84 could be back at 3.0 in about six weeks."
+  }
+ ],
+ "budget": {
+  "cpu_hours_week": {
+   "spent": 1677.9,
+   "limit": 10000,
+   "note": "This line's Hatteras jobs used 1,677.9 CPU hours in the seven days to Jan 2 10:15Z (16.8 percent, under 50 percent; evidence/E0294-cpu-week-2027-01-02.json). program check reports 0 percent because it sums only experiment outcomes."
+  },
+  "cpu_hours_local_this_run": {
+   "spent": 0.01,
+   "limit": 100
+  },
+  "disk_gb": {
+   "spent": 4.6,
+   "limit": 15
+  },
+  "disk_free_gb": {
+   "spent": 51,
+   "limit": 40,
+   "note": "51 GB free at the start and at the end, above the 40 GB floor."
+  }
+ },
+ "open_blockers": [
+  "B0010",
+  "B0013",
+  "B0014",
+  "B0016",
+  "B0018",
+  "B0019",
+  "B0020",
+  "B0021",
+  "B0022"
+ ],
+ "run_conditions": {
+  "scheduled_start": "2027-01-02T10:14:05Z",
+  "scheduled_start_note": "The run is not given its start time, so the time noted at the start is used.",
+  "actual_start": "2027-01-02T10:14:05Z",
+  "ended": "2027-01-02T10:20:44Z",
+  "ended_note": "Taken just before the final commit.",
+  "interruptions": [],
+  "interruptions_note": "None seen. pmset, memory_pressure, uptime and free are not available in this container.",
+  "cpu_hours": 0.01,
+  "cpu_hours_note": "Local only: program tools and the report scripts. No cluster jobs were started.",
+  "cores_available": 37,
+  "cores_note": "40 processors minus a load average of about 3 (/proc/loadavg 3.11 2.67 2.13). The pod is limited to 2 cores (B0022).",
+  "disk_free_gb": {
+   "start": 51,
+   "end": 51
+  },
+  "unfinished_runs": [
+   {
+    "experiment_id": "E0294",
+    "reason": "Ten loops (jobs 200441 to 200454) run on Hatteras until about Jan 4 09:07-09:14Z, and their ending starts the next run."
+   }
+  ],
+  "limits_hit": "none"
+ }
+}
