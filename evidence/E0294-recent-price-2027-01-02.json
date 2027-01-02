@@ -1,0 +1,246 @@
+{
+ "method": "Price a running Gamma step's remaining cycles from its newest cycles, not its step mean.\n\nusage: python3 tools/l0029_recent_price.py CYCLE_BOUNDS.json OUT.json OLD_SNAP.json NEW_SNAP.json [F_STAR ...]\n\nWhy: a step's mean CPU per cycle (cycle bounds) includes its cheap first\ncycles; in the loops climbing through Gamma 4.6 the costly cycles are still\ngetting dearer, so the mean understates what the rest of the step costs.\n\nTwo readings per loop (default f* 0.27 0.30 0.33 0.38 0.50 0.57):\n\n1. newest_pair: the spring kicks of the newest finished costly + cheap cycle\n   pair (audit kick counts, exact) times the running step's CPU microseconds\n   per kick (both bounds from tools/l0029_cycle_bounds.py), halved: CPU s per\n   cycle of the newest pair.  Assumes a kick costs the same in the newest\n   cycles as the step average (costly cycles dominate both).\n2. snapshot_diff: CPU and finished cycles at two mirror snapshots\n   (tools/l0029_save_snapshot.py).  Each save covers the finished cycles plus\n   part (0 <= x < 1) of the next, so the work between the two saves is\n   between dn - 1 and dn + 1 cycles: CPU s per cycle in\n   [dCPU / (dn + 1), dCPU / (dn - 1)] (upper bound only if dn >= 2).\n   Alternating loops: an odd dn mixes one extra costly or cheap cycle.\n\nDays per 25-cycle step and days left in the running step (25 - n cycles, less\nnothing for the part of the next cycle already done, so a little high) use\nreading 1.  One core, CPU s = wall s.\n",
+ "sources": [
+  "evidence/E0294-cycle-bounds-2027-01-02.json",
+  "evidence/E0294-save-snapshot-2026-12-29.json",
+  "evidence/E0294-save-snapshot-2027-01-02.json"
+ ],
+ "rows": [
+  {
+   "f_star": 0.27,
+   "running_step": "step-032-g4.6",
+   "cycles_finished": 4,
+   "step_mean_cpu_s_per_cycle_bounds": [
+    89134.4,
+    111418.0
+   ],
+   "newest_pair_cycles": [
+    3,
+    4
+   ],
+   "newest_pair_kicks_G": 115.254,
+   "newest_pair_cpu_s_per_cycle_bounds": [
+    99694.7,
+    171786.1
+   ],
+   "days_per_25_cycle_step_newest_pair": [
+    28.8,
+    49.7
+   ],
+   "days_left_in_step_newest_pair": [
+    24.2,
+    41.8
+   ],
+   "snapshot_diff": {
+    "from": [
+     2,
+     145810.0,
+     "2026-12-29T09:46:46Z"
+    ],
+    "to": [
+     4,
+     445671.9,
+     "2027-01-02T03:27:15Z"
+    ],
+    "d_cpu_s": 299861.9,
+    "d_cycles": 2,
+    "cpu_s_per_cycle_lower": 99954.0,
+    "cpu_s_per_cycle_upper": 299861.9
+   }
+  },
+  {
+   "f_star": 0.3,
+   "running_step": "step-032-g4.6",
+   "cycles_finished": 10,
+   "step_mean_cpu_s_per_cycle_bounds": [
+    96883.9,
+    106572.3
+   ],
+   "newest_pair_cycles": [
+    9,
+    10
+   ],
+   "newest_pair_kicks_G": 136.997,
+   "newest_pair_cpu_s_per_cycle_bounds": [
+    119803.9,
+    151313.2
+   ],
+   "days_per_25_cycle_step_newest_pair": [
+    34.7,
+    43.8
+   ],
+   "days_left_in_step_newest_pair": [
+    20.8,
+    26.3
+   ],
+   "snapshot_diff": {
+    "from": [
+     7,
+     721416.6,
+     "2026-12-29T05:38:06Z"
+    ],
+    "to": [
+     10,
+     1065723.1,
+     "2027-01-02T06:06:44Z"
+    ],
+    "d_cpu_s": 344306.5,
+    "d_cycles": 3,
+    "cpu_s_per_cycle_lower": 86076.6,
+    "cpu_s_per_cycle_upper": 172153.3
+   }
+  },
+  {
+   "f_star": 0.33,
+   "running_step": "step-032-g4.6",
+   "cycles_finished": 11,
+   "step_mean_cpu_s_per_cycle_bounds": [
+    93918.4,
+    102456.4
+   ],
+   "newest_pair_cycles": [
+    10,
+    11
+   ],
+   "newest_pair_kicks_G": 126.5,
+   "newest_pair_cpu_s_per_cycle_bounds": [
+    104552.2,
+    126120.5
+   ],
+   "days_per_25_cycle_step_newest_pair": [
+    30.3,
+    36.5
+   ],
+   "days_left_in_step_newest_pair": [
+    16.9,
+    20.4
+   ],
+   "snapshot_diff": {
+    "from": [
+     7,
+     787133.7,
+     "2026-12-29T08:34:55Z"
+    ],
+    "to": [
+     11,
+     1127020.5,
+     "2027-01-02T08:48:04Z"
+    ],
+    "d_cpu_s": 339886.8,
+    "d_cycles": 4,
+    "cpu_s_per_cycle_lower": 67977.4,
+    "cpu_s_per_cycle_upper": 113295.6
+   }
+  },
+  {
+   "f_star": 0.38,
+   "running_step": "step-032-g4.6",
+   "cycles_finished": 18,
+   "step_mean_cpu_s_per_cycle_bounds": [
+    83351.6,
+    87982.2
+   ],
+   "newest_pair_cycles": [
+    17,
+    18
+   ],
+   "newest_pair_kicks_G": 108.879,
+   "newest_pair_cpu_s_per_cycle_bounds": [
+    101203.0,
+    114595.1
+   ],
+   "days_per_25_cycle_step_newest_pair": [
+    29.3,
+    33.2
+   ],
+   "days_left_in_step_newest_pair": [
+    8.2,
+    9.3
+   ],
+   "snapshot_diff": {
+    "from": [
+     14,
+     1252628.6,
+     "2026-12-29T08:11:25Z"
+    ],
+    "to": [
+     18,
+     1583680.1,
+     "2027-01-02T05:58:02Z"
+    ],
+    "d_cpu_s": 331051.5,
+    "d_cycles": 4,
+    "cpu_s_per_cycle_lower": 66210.3,
+    "cpu_s_per_cycle_upper": 110350.5
+   }
+  },
+  {
+   "f_star": 0.5,
+   "running_step": "step-033-g4.65",
+   "cycles_finished": 9,
+   "step_mean_cpu_s_per_cycle_bounds": [
+    51295.0,
+    56994.4
+   ],
+   "newest_pair_cycles": [
+    8,
+    9
+   ],
+   "newest_pair_kicks_G": 52.277,
+   "newest_pair_cpu_s_per_cycle_bounds": [
+    50708.7,
+    62105.1
+   ],
+   "days_per_25_cycle_step_newest_pair": [
+    14.7,
+    18.0
+   ],
+   "days_left_in_step_newest_pair": [
+    9.4,
+    11.5
+   ],
+   "snapshot_diff": {
+    "from": [
+     3,
+     176665.4,
+     "2026-12-29T09:31:48Z"
+    ],
+    "to": [
+     9,
+     512949.5,
+     "2027-01-02T07:47:47Z"
+    ],
+    "d_cpu_s": 336284.1,
+    "d_cycles": 6,
+    "cpu_s_per_cycle_lower": 48040.6,
+    "cpu_s_per_cycle_upper": 67256.8
+   }
+  },
+  {
+   "f_star": 0.57,
+   "running_step": "step-034-g4.7",
+   "cycles_finished": 2,
+   "step_mean_cpu_s_per_cycle_bounds": [
+    32140.1,
+    48210.2
+   ],
+   "newest_pair_cycles": [
+    1,
+    2
+   ],
+   "newest_pair_kicks_G": 35.793,
+   "newest_pair_cpu_s_per_cycle_bounds": [
+    24822.4,
+    48213.2
+   ],
+   "days_per_25_cycle_step_newest_pair": [
+    7.2,
+    14.0
+   ],
+   "days_left_in_step_newest_pair": [
+    6.6,
+    12.8
+   ]
+  }
+ ]
+}

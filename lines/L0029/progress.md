@@ -939,6 +939,38 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
   - State statements 3 and 4 rewritten (360 words). Timer Jan 2 ~10:00Z
     (skip Jan 1: little changes in a day; 0.74's 1.8 finishes ~Jan 2).
 
+- Jan 2 10:14Z run (service timer, reprice; summary
+  sessions/2027-01-02-L0029.json): all ten RUNNING (~3 days into round six).
+  Sync 10:15Z. Reports 2027-01-02: progress, save-snapshot, save-gaps,
+  cycle-bounds (all ten), recent-price (NEW tool tools/l0029_recent_price.py:
+  newest costly+cheap pair's kicks x step's us/kick bounds, checked by CPU
+  between the Dec 29 and Jan 2 snapshots), flat-price 074 (extra 1.40 1.46
+  1.5) and 084 (extra 1.5 1.58 2.0 2.467), climb-price, hold-trend,
+  step-days, up-down, cpu-week (1,677.9 h, 16.8%), daily (finished ratios).
+  - 0.74 finished 1.8 at 17,101.0 s/cycle: ratios 1.69 (1.9), 1.594 (1.85),
+    1.460 (1.8). On 1.75 (1 cycle). To 1.7 17.3-18.0 d (r 1.40-1.5), 38 d with
+    up to 2.3 -> 1.7 ~Jan 19-20.
+  - 0.84 finished 1.9 at 5,192.1 s/cycle = 2.467 x 1.95. 1.85 c16: 7,742-8,226
+    s/cycle = 1.49-1.58 x 1.9 (kicks still creeping up, 1.66 x mean). To 1.7 /
+    with up: r 1.5 17.8/32.2, 1.58 19.9/35.1, 2.0 34.2/53.9, 2.467 57.0/82.7.
+    1.85 ends in ~0.9 d.
+  - Climbers, newest pair (d/step; d left in 4.6): 0.38 29.3-33.2 (8.2-9.3),
+    0.33 30.3-36.5 (16.9-20.4), 0.30 34.7-43.8 (20.8-26.3), 0.27 28.8-49.7
+    (24.2-41.8, 4 cycles), 0.50 4.65 14.7-18.0 (9.4-11.5). Snapshot diffs
+    agree. 0.57 finished 4.65 at 1.159 x 4.6 (41,490.6 s/cycle), on 4.7 c2
+    (first costly 33.7 G kicks vs ~31 G at 4.65). 0.65 4.8 c12 0.62-0.68 x 4.75.
+    0.44 passed 7.0, coming down at 6.5 (~2 min a cycle).
+  - Climb price (scenarios, step-mean start): slowest loop low 64.8 d,
+    flat465 91.1, plateau46 255.5, mid 278.4, high 858; prev-rate low (48.3)
+    dropped from prose as already passed.
+  - Save gaps: 0.27 407.8 min since last save at the sync (longest yet),
+    0.38 257, 0.30 248: a kill mid-frame loses hours (known engine limit).
+  - Checker Dec 31 answered: (1) 0.84 state gives 20/35/57 d with multiples;
+    (2) climbers priced from newest cycles; (3) earlier readings named by date.
+  - State rewritten twice (second: nine-week climb labelled a scenario, f*
+    0.27 added; 447 words, over the 340 target). No timer set: Jan 4 job ends
+    start the next run.
+
 ## Jobs in flight (Hatteras)
 
 - E0294 sixth round (submitted 09:07-09:14Z Dec 30, 5-day limit, 8G, 1 CPU;
@@ -966,35 +998,34 @@ Since Dec 5 the holds run in the order 3.0 -> 7.0 -> 1.7 -> 3.0 (D0280).
 
 ## Next
 
-1. Mirror report (timer Jan 2 ~10:00Z): progress, cycle-bounds for 0.74 and
-   the slow climbers, climb-price, flat-price 074/084, hold-trend,
-   save-snapshot + save-gaps, up-down, cpu-week. Read a running step's cost
-   only from finished cycles (cycle_bounds); never one save's CPU as a
-   per-cycle cost; quote running steps past 4.6 as cycle-bound ranges.
-   Note: a just-restarted job's mirror holds the copied loop, so its first
-   step shows 0 cycles; flat_price fails on a running step with 0 cycles
-   (price inline from the last finished step, as Dec 30).
-2. f* 0.74 1.8 step (14 cycles left, ~2.5-3 days -> ~Jan 2): when finished,
-   read its real ratio to 1.85 and reprice to 1.7 from it. f* 0.84 1.9: price
-   with 1.5, 1.81 (0.74's geometric mean), 2.0 and its last ratio (2.71),
-   each labelled.
-3. Slow climbers: when 0.38, 0.33, 0.30 finish 4.6 (~2-3 weeks), check them
-   against the pattern cut-off (0.15) and their 4.65 cost against 4.6. f*
-   0.50's 4.65 falls below 4.6 so far (0.78-0.94); confirm on finished step.
-4. Jan 4 limit (~09:07-09:14Z; jobs' end starts the run): collect, continue
-   each loop, survey, combine, redraw pinned plot, band-up-down.
-5. Kink/tilt: compare with the nudge and baseline passes (L0015, L0016) at
+1. Jan 4 limit (~09:07-09:14Z; jobs' end starts the run): collect, continue
+   each loop (recipe above), survey, combine, redraw pinned plot,
+   band-up-down. Then the mirror reports as Jan 2 (incl. recent-price with
+   the Jan 2 snapshot as OLD). A just-restarted job's mirror holds the copied
+   loop, so its first step shows 0 cycles; flat_price fails on a running step
+   with 0 cycles (price inline from the last finished step, as Dec 30).
+   Read a running step's cost only from finished cycles (cycle_bounds) and
+   the newest pair (recent_price); never one save's CPU as a per-cycle cost.
+2. f* 0.84: 1.85 finishes ~Jan 3; reprice to 1.7 from its finished multiple
+   (now 1.49-1.58). f* 0.74: 1.75 multiple once it has several cycles.
+   Always quote every scenario with its multiple, including the steep ones.
+3. Slow climbers: f* 0.38 finishes 4.6 ~Jan 10-11, 0.33/0.30 ~Jan 19-28,
+   0.27 ~Jan 26-Feb 13: check each against the pattern cut-off (0.15) and
+   their 4.65 cost against 4.6. f* 0.50's 4.65 about equal to 4.6 so far
+   (0.92-1.03); confirm on finished step (~Jan 12-14).
+4. Kink/tilt: compare with the nudge and baseline passes (L0015, L0016) at
    the same f*/Gamma (proposed, not asked). The low-Gamma side of the loop
    is NOT yet evidence of hysteresis (the way up there started from rest):
    once each loop's way back up from 1.7 reaches 3.0, compare that with the
    way down, and with L0015's lower edge.
-6. Open questions to Chris: f* 0.74 at the Dec 25 limit, turn up or go on to
+5. Open questions to Chris: f* 0.74 at the Dec 25 limit, turn up or go on to
    1.7 (Dec 22; default go on, applied); shorten steps through the slow
    stretch (Dec 27; default keep 25 cycles). Don't re-ask either. 25 cycles a
    step; say "Gamma step"/"step" in this line.
-7. Budget: quote the check's figure and the line's own job CPU (outcomes
-   only count). Keep the state near 340 words. Stamp records with the time
-   they are written. Engine tests only when engine or ramp code changes.
+6. Budget: quote the check's figure and the line's own job CPU (outcomes
+   only count). Bring the state back near 340 words. Stamp records with the
+   time they are written. Name earlier readings by date, never "this
+   morning". Engine tests only when engine or ramp code changes.
 
 ## Notes
 
